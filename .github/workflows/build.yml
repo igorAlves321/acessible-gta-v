@@ -1,0 +1,55 @@
+# Compila o mod a cada push na main e em todo PR pra main, e guarda a DLL
+# pronta como artefato por 7 dias.
+#
+# Roda no Linux de propósito: o projeto compila lá (pacotes de referência do
+# .NET Framework) e o runner Linux gasta 1 minuto por minuto, contra 2 do
+# Windows. Costuma levar 1 a 2 minutos.
+#
+# Mudança só em documentação (.md, docs/, .claude/) não dispara o build.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - ".claude/**"
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - ".claude/**"
+  workflow_dispatch:
+
+# Um push novo cancela o build anterior do mesmo branch.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Compilar
+        run: dotnet build -c Release
+
+      - name: Guardar o mod compilado
+        uses: actions/upload-artifact@v4
+        with:
+          name: GtaAcessivel
+          path: |
+            GTA/bin/Release/*.dll
+            GTA/bin/Release/GtaAcessivel/
+          retention-days: 7

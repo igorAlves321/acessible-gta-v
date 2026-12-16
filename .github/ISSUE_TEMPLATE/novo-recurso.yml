@@ -1,0 +1,23 @@
+name: Novo recurso
+description: Ideia de algo que o mod deveria fazer.
+title: "[Recurso]: "
+labels: ["recurso"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Que dificuldade isso resolve?
+      description: O que hoje não dá pra fazer no jogo sem enxergar.
+    validations:
+      required: true
+  - type: textarea
+    id: como
+    attributes:
+      label: Como deveria funcionar?
+      description: Tecla, o que seria falado ou tocado, e quando.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Escreva @claude no texto se quiser que o Claude Code comece a trabalhar nisso.

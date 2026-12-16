@@ -1,0 +1,67 @@
+# CLAUDE.md
+
+Guia para quem trabalha neste repositório, humano ou IA. O `AGENTS.md` aponta pra cá. Se algo precisa ser dito, diga aqui, num lugar só.
+
+## O que é
+
+GTA Acessível: mod para o modo história do GTA V de PC (versão Legacy) que deixa o jogo jogável por pessoas cegas. Fala pelo leitor de tela (NVDA, JAWS, ou a voz do Windows) e, mais pra frente, sons de orientação.
+
+Projeto privado, feito pelo Igor e um amigo. Os dois são cegos e usam NVDA. Escreva respostas, comentários de PR e mensagens de commit em português.
+
+## Regras que não se quebram
+
+1. **Nenhum código do GTA11y nem do gta11y-revo.** Nenhum dos dois tem licença, então o código é do autor. A organização do projeto segue a do Revo, e eles servem de referência de ideias e de quais natives existem. Mas não copie função, trecho, string, tabela, comentário, nome de variável peculiar ou arquivo de dados deles. Ao escrever, escreva do zero. Se um diff parecer tirado de lá, pare e avise.
+2. **Tudo o que o mod faz é ouvido, não visto.** Um recurso que falha calado é igual a um que nunca existiu. Erro tem que virar fala (`Fala.Pedir(..., PrioridadeDaFala.Critica)`) e linha no log. Um texto errado é pior que nenhum texto.
+3. **Só modo história.** Nunca escreva nada que funcione no GTA Online ou ajude a burlar o anti-cheat.
+4. **Nada de dados pessoais** em log, config ou commit.
+
+## Comandos
+
+```
+dotnet build -c Release
+```
+
+- Compila no Windows e no Linux (usa os pacotes de referência do .NET Framework 4.8).
+- Saída em `GTA/bin/Release/`.
+- Se a pasta `scripts` do jogo existir, o build copia o mod pra lá (propriedade `PastaScriptsGta` no csproj, ou `-p:PastaScriptsGta="..."`).
+- Não tem teste automatizado. Teste no jogo é feito pelo Igor e pelo amigo. Depois de mudar algo, sempre diga o que testar no jogo e com quais teclas.
+
+## Arquitetura
+
+- `GTA/ModPrincipal.cs`: o script. O Script Hook V .NET cria essa classe ao carregar `scripts\GtaAcessivel.dll`. Tem o ciclo de vida: construtor (log, config, teclas, Tolk), `AoTick` (a cada frame), `AoApertarTecla`, `ExecutarAcao` (o `switch` que liga ação a recurso) e `AoEncerrar`.
+- `ModPrincipal` é `partial`. **Cada recurso é um arquivo em `GTA/`** que continua a mesma classe (ex.: `Localizacao.cs`). Não aumente o `ModPrincipal.cs` com lógica de recurso.
+- `GTA/Configuracao.cs`: `gtaAcessivel.json` em `Documentos\Rockstar Games\GTA V\ModSettings`, e a classe `Acoes` com o nome de cada ação.
+- `GTA/Tolk.cs`: P/Invoke do `Tolk.dll`. Só a `Fala` usa.
+- `GTA/Core/Fala.cs`: toda fala passa por `Fala.Pedir(texto, prioridade)`. O `ModPrincipal` chama `Fala.Despachar()` uma vez no fim de cada tick: a maior prioridade interrompe, o resto entra na fila, e `Ambiente` só fala com o leitor quieto.
+- `GTA/Core/Sons.cs`: toca `.wav` de `scripts\GtaAcessivel\sons\` com NAudio.
+- `GTA/Core/Teclas.cs`: lê "Ctrl+NumPad0" e acha a ação de uma tecla.
+- `GTA/Core/Log.cs` e `Caminhos.cs`: log em `ModSettings\gtaAcessivel.log`, e as pastas.
+- `GTA/scripts/`: dados do mod, copiados pra `scripts\GtaAcessivel\`.
+- `RecursosExternos/native/`: Tolk e clientes de leitor (fora do Git). `RecursosExternos/sons/`: os `.wav`.
+- `docs/planos/`: um arquivo por plano ou etapa. `CHANGELOG.md`: toda mudança visível entra lá.
+
+## Convenções
+
+- Nomes em português (classes, métodos, variáveis, mensagens), sem acento em identificador.
+- Fala curta, a informação mais importante primeiro ("Grove Street, Davis" e não "Você está na rua...").
+- Teclas no teclado numérico, como no Revo, sempre configuráveis via `Configuracao.Teclas`. Antes de escolher uma, confira se o jogo já usa.
+- Natives com `Function.Call(Hash.NOME, ...)`. Prefira a API gerenciada do SHVDN quando ela existir.
+- Cada ação e cada tick de recurso protegidos por try/catch que loga e fala o erro (o `ModPrincipal` já faz isso pras ações).
+- Mudou algo que o jogador nota? Anote no `CHANGELOG.md` e no README (teclas e configuração).
+
+## Armadilhas
+
+- **Thread:** natives e a `Fala` só na thread do script (tick e eventos de tecla). Callback do NAudio roda em outra thread: lá, nada de native nem `Fala.Pedir`.
+- **Tick pesado trava o jogo.** Nada de loop grande, leitura de arquivo ou alocação por frame. Use intervalo (só a cada N ms) pra varreduras.
+- **Tolk** é 64 bits e fica na pasta do `GTA5.exe`, não em `scripts`. Sem ele, o mod roda mudo (o log diz).
+- **SHVDN 3.6.0** é o do NuGet e é o alvo. O `ScriptHookVDotNet3.dll` nunca vai junto do mod.
+- **GTA V Enhanced** não roda Script Hook V. Só Legacy.
+- **Script Hook V** quebra a cada atualização do jogo até sair versão nova. "Parou de falar depois de atualizar o jogo" quase sempre é isso.
+- **NumLock** desligado transforma NumPad0 em Insert: a tecla do mod não dispara.
+- `GET_NAME_OF_ZONE` devolve código ("DOWNT"); o nome vem de `Game.GetLocalizedString`.
+
+## Agentes e skills
+
+- `.claude/agents/`: `gta-implementador` (escreve recursos), `gta-revisor` (revisa diff contra estas regras), `pesquisador-natives` (descobre qual native ou API do SHVDN usar, sem escrever código).
+- `.claude/skills/`: `novo-recurso`, `nova-tecla`, `usar-native`. Veja `.claude/skills/README.md`.
+- `.claude/rules/`: lembretes que carregam quando arquivos específicos são abertos.

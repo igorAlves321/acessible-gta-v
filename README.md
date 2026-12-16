@@ -138,6 +138,36 @@ Nunca chame o `Tolk` direto. Use `Fala.Pedir("texto")`. A fala sai no fim do fra
 4. Se ele precisar rodar todo frame, chame ele no `AoTick`.
 5. Anote a mudança no `CHANGELOG.md`.
 
+## Claude Code no repo
+
+O repo já vem pronto pro Claude Code:
+
+- `CLAUDE.md`: o contexto do projeto, as regras e as armadilhas. O `AGENTS.md` aponta pra ele.
+- `.claude/agents/`: `gta-implementador`, `gta-revisor` e `pesquisador-natives`.
+- `.claude/skills/`: `novo-recurso`, `nova-tecla` e `usar-native`. O `README.md` de lá explica como usar.
+- `.claude/rules/`: lembretes que carregam ao abrir certos arquivos.
+- `.claude/settings.json`: libera `dotnet build` e comandos de leitura do git sem perguntar.
+
+## Automações no GitHub
+
+- **Build** (`.github/workflows/build.yml`): compila a cada push na main e em todo PR, e guarda o mod compilado por 7 dias na aba Actions. Roda no Linux, leva de 1 a 2 minutos e não roda quando só muda documentação.
+- **Claude Code** (`.github/workflows/claude.yml`): escreva `@claude` numa issue, num comentário ou numa revisão de PR, e o Claude responde ou faz a mudança numa branch. Só roda quando tem `@claude`. Cada chamada costuma levar de 3 a 10 minutos de Actions no Linux e usa o limite do seu plano do Claude.
+- **Modelos de issue**: "Problema" e "Novo recurso", em português.
+
+Repo privado tem uma cota de minutos de Actions por mês, que depende do plano da conta do GitHub. Runner Linux conta 1 minuto por minuto, e Windows conta 2. Por isso os dois workflows usam Linux. A aba Actions das configurações da conta mostra o quanto já foi usado.
+
+### O secret que falta
+
+O workflow do Claude precisa de um secret chamado `CLAUDE_CODE_OAUTH_TOKEN`. Só o dono do repo pode colocar:
+
+1. No computador, com o Claude Code instalado, rode `claude setup-token` e copie o token que ele mostrar.
+2. No GitHub, abra o repo, vá em Settings, depois Secrets and variables, depois Actions, e aperte "New repository secret".
+3. Nome: `CLAUDE_CODE_OAUTH_TOKEN`. Valor: o token. Salve.
+
+O app do Claude no GitHub também precisa ter acesso a este repo.
+
+Se preferir pagar por uso com uma chave da API em vez do plano, crie o secret `ANTHROPIC_API_KEY` e troque, no `claude.yml`, a linha `claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}` por `anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}`.
+
 ## Estado atual
 
 O projeto compila, mas ainda não foi testado dentro do jogo.

@@ -1,0 +1,29 @@
+name: Problema
+description: Algo no mod não funciona, fala errado ou não fala.
+title: "[Problema]: "
+labels: ["problema"]
+body:
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu?
+      description: O que você fez (teclas, onde estava no jogo) e o que ouviu.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que deveria acontecer?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Trecho do log
+      description: De Documentos\Rockstar Games\GTA V\ModSettings\gtaAcessivel.log. Só a parte do erro.
+      render: text
+  - type: input
+    id: versoes
+    attributes:
+      label: Versões
+      description: Versão do jogo, do Script Hook V, do SHVDN e o leitor de tela.

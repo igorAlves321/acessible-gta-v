@@ -8,4 +8,7 @@
 - Ctrl+NumPad 0: data e hora do jogo.
 - Ctrl+NumPad 2: liga e desliga as teclas do mod.
 - Ctrl+Shift+NumPad 0: recarrega a configuração.
+- Integração com Claude Code: CLAUDE.md, agentes, skills e regras em `.claude/`.
+- Workflows do GitHub: build a cada push e PR, e Claude Code ao escrever @claude.
+- Modelos de issue em português.
 - Configuração e log em `Documentos\Rockstar Games\GTA V\ModSettings`.
