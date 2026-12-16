@@ -1,30 +1,34 @@
+using System.Globalization;
 using GTA;
 using GTA.Math;
 using GTA.Native;
-using GtaAcessivel.Nucleo;
 
-namespace GtaAcessivel.Recursos
+namespace GtaAcessivel
 {
     /// <summary>
-    /// Fala onde o jogador está: nome da rua (e cruzamento, se houver) e bairro.
-    /// Os nomes vêm do próprio jogo, no idioma em que ele está.
+    /// Recurso de localização: onde o jogador está, e data e hora do jogo.
+    /// Os nomes de rua e bairro vêm do próprio jogo, no idioma em que ele está.
     /// </summary>
-    public class Localizacao : IRecurso
+    public partial class ModPrincipal
     {
-        public void AoTick()
+        private static readonly CultureInfo PtBr = new CultureInfo("pt-BR");
+
+        /// <summary>Rua, cruzamento (se houver), bairro e dinheiro.</summary>
+        private void FalarLocalizacao()
         {
+            Ped jogador = Game.Player.Character;
+            string texto = DescreverLugar(jogador.Position);
+            texto += ". " + Game.Player.Money.ToString("N0", PtBr) + " dólares.";
+            Fala.Pedir(texto);
         }
 
-        public bool AoAcionar(string acao)
+        private void FalarDataEHora()
         {
-            if (acao != Acoes.FalarLocalizacao)
-                return false;
-
-            Fala.Falar(Descrever(Game.Player.Character.Position));
-            return true;
+            var data = World.CurrentDate;
+            Fala.Pedir(data.ToString("HH:mm", PtBr) + ", " + data.ToString("dddd, d 'de' MMMM", PtBr) + ".");
         }
 
-        public static string Descrever(Vector3 posicao)
+        public static string DescreverLugar(Vector3 posicao)
         {
             string rua = NomeDaRua(posicao, out string cruzamento);
             string bairro = NomeDoBairro(posicao);
@@ -60,7 +64,7 @@ namespace GtaAcessivel.Recursos
         public static string NomeDoBairro(Vector3 posicao)
         {
             // GET_NAME_OF_ZONE devolve um código curto (ex.: "DOWNT");
-            // o texto traduzido vem da tabela de textos do jogo.
+            // o nome traduzido vem da tabela de textos do jogo.
             string codigo = Function.Call<string>(Hash.GET_NAME_OF_ZONE, posicao.X, posicao.Y, posicao.Z);
             if (string.IsNullOrEmpty(codigo))
                 return null;

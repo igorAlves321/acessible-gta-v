@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 
-namespace GtaAcessivel.Nucleo
+namespace GtaAcessivel
 {
     /// <summary>
-    /// Converte as teclas do config.json ("Shift+F9") em Keys
+    /// Converte as teclas da configuração ("Ctrl+NumPad0") em Keys
     /// e diz qual ação uma tecla apertada dispara.
     /// </summary>
     public class Teclas
@@ -16,21 +16,20 @@ namespace GtaAcessivel.Nucleo
         {
             foreach (var par in config.Teclas)
             {
-                if (TentarLer(par.Value, out Keys tecla))
-                {
-                    if (_acaoPorTecla.ContainsKey(tecla))
-                        Log.Erro($"A tecla {par.Value} está em duas ações. Ficou só em {_acaoPorTecla[tecla]}.");
-                    else
-                        _acaoPorTecla[tecla] = par.Key;
-                }
-                else
+                if (!TentarLer(par.Value, out Keys tecla))
                 {
                     Log.Erro($"Tecla inválida para {par.Key}: \"{par.Value}\".");
+                    continue;
                 }
+
+                if (_acaoPorTecla.TryGetValue(tecla, out string jaUsada))
+                    Log.Erro($"A tecla {par.Value} está em {jaUsada} e em {par.Key}. Ficou só em {jaUsada}.");
+                else
+                    _acaoPorTecla[tecla] = par.Key;
             }
         }
 
-        /// <summary>Retorna o nome da ação da tecla, ou null se a tecla não faz nada.</summary>
+        /// <summary>Nome da ação da tecla, ou null se a tecla não faz nada no mod.</summary>
         public string AcaoDe(KeyEventArgs e)
         {
             return _acaoPorTecla.TryGetValue(e.KeyData, out string acao) ? acao : null;

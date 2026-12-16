@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using Newtonsoft.Json;
 
-namespace GtaAcessivel.Nucleo
+namespace GtaAcessivel
 {
     /// <summary>
-    /// Configuração do mod, lida de scripts/GtaAcessivel/config.json.
+    /// Configuração do mod, em Documentos\Rockstar Games\GTA V\ModSettings\gtaAcessivel.json.
     /// Se o arquivo não existir, é criado com os valores padrão.
     /// </summary>
     public class Configuracao
@@ -18,14 +18,16 @@ namespace GtaAcessivel.Nucleo
         public bool AnunciarAoCarregar { get; set; } = true;
 
         /// <summary>
-        /// Teclas de cada ação. O valor é o nome da tecla do Windows Forms
-        /// (ex.: "F9", "NumPad5", "L"), com modificadores opcionais separados
-        /// por "+" (ex.: "Shift+F9").
+        /// Tecla de cada ação. O valor é o nome da tecla do Windows Forms
+        /// (ex.: "NumPad0", "F9", "L"), com Ctrl, Shift ou Alt opcionais
+        /// separados por "+" (ex.: "Ctrl+NumPad0").
         /// </summary>
         public Dictionary<string, string> Teclas { get; set; } = new Dictionary<string, string>
         {
-            [Acoes.FalarLocalizacao] = "F9",
-            [Acoes.RecarregarConfiguracao] = "Shift+F9",
+            [Acoes.FalarLocalizacao] = "NumPad0",
+            [Acoes.FalarDataEHora] = "Ctrl+NumPad0",
+            [Acoes.LigarDesligarTeclas] = "Ctrl+NumPad2",
+            [Acoes.RecarregarConfiguracao] = "Ctrl+Shift+NumPad0",
         };
 
         public static Configuracao Carregar()
@@ -42,10 +44,9 @@ namespace GtaAcessivel.Nucleo
                     return padrao;
                 }
 
-                var lida = JsonConvert.DeserializeObject<Configuracao>(File.ReadAllText(arquivo))
-                           ?? padrao;
+                var lida = JsonConvert.DeserializeObject<Configuracao>(File.ReadAllText(arquivo)) ?? padrao;
 
-                // Garante que ações novas tenham tecla mesmo em configs antigas.
+                // Ações novas ganham a tecla padrão mesmo em arquivos antigos.
                 foreach (var par in padrao.Teclas)
                 {
                     if (!lida.Teclas.ContainsKey(par.Key))
@@ -65,7 +66,7 @@ namespace GtaAcessivel.Nucleo
         {
             try
             {
-                Directory.CreateDirectory(Caminhos.PastaDoMod);
+                Directory.CreateDirectory(Caminhos.PastaDeConfiguracao);
                 File.WriteAllText(Caminhos.ArquivoDeConfiguracao,
                     JsonConvert.SerializeObject(this, Formatting.Indented));
             }
@@ -76,10 +77,12 @@ namespace GtaAcessivel.Nucleo
         }
     }
 
-    /// <summary>Nomes das ações usados no config.json.</summary>
+    /// <summary>Nomes das ações, os mesmos usados no arquivo de configuração.</summary>
     public static class Acoes
     {
         public const string FalarLocalizacao = "FalarLocalizacao";
+        public const string FalarDataEHora = "FalarDataEHora";
+        public const string LigarDesligarTeclas = "LigarDesligarTeclas";
         public const string RecarregarConfiguracao = "RecarregarConfiguracao";
     }
 }

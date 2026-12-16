@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>GtaAcessivel</AssemblyName>
+    <RootNamespace>GtaAcessivel</RootNamespace>
+    <Version>0.1.0</Version>
+    <Product>GTA Acessível</Product>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <!-- Pasta "scripts" do GTA V na sua máquina. Se ela existir, todo build copia
+       o mod pra lá, pra dar pra testar direto. Mude aqui ou passe
+       -p:PastaScriptsGta="..." no dotnet build. -->
+  <PropertyGroup>
+    <PastaScriptsGta Condition="'$(PastaScriptsGta)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Grand Theft Auto V\scripts</PastaScriptsGta>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Permite compilar sem o .NET Framework instalado (inclusive no Linux). -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+
+    <!-- O ScriptHookVDotNet3.dll já vem com o SHVDN instalado no jogo, então
+         só usamos pra compilar e nunca copiamos. -->
+    <PackageReference Include="ScriptHookVDotNet3" Version="3.6.0" IncludeAssets="compile" PrivateAssets="all" />
+
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Dados do mod (mapas, tabelas de nomes...). Tudo em GTA\scripts\ vai pro
+         build e é lido de scripts\GtaAcessivel\ no jogo. -->
+    <None Include="scripts\**\*" Exclude="scripts\.gitkeep" Link="GtaAcessivel\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+
+    <!-- Sons do mod (.wav). Vão pra scripts\GtaAcessivel\sons\. -->
+    <None Include="..\RecursosExternos\sons\*.wav" Link="GtaAcessivel\sons\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+
+    <!-- Tolk e os clientes de leitor de tela (64 bits). Ficam na raiz do build
+         porque no jogo vão na pasta do GTA5.exe, não em scripts. -->
+    <None Include="..\RecursosExternos\native\*.dll" Link="native\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Windows Forms só pelas teclas (KeyEventArgs). Referência direta em vez de
+         UseWindowsForms pra continuar compilando fora do Windows. -->
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+
+  <!-- Depois do build, copia o mod pra pasta scripts do jogo, se ela existir.
+       ContinueOnError pra não quebrar o build com o jogo aberto (DLL travada). -->
+  <Target Name="CopiarParaOJogo" AfterTargets="Build" Condition="Exists('$(PastaScriptsGta)')">
+    <ItemGroup>
+      <ArquivosDoMod Include="$(OutDir)GtaAcessivel.dll;$(OutDir)NAudio*.dll;$(OutDir)Newtonsoft.Json.dll;$(OutDir)Microsoft.Win32.Registry.dll;$(OutDir)System.Security.*.dll" />
+      <DadosDoMod Include="$(OutDir)GtaAcessivel\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ArquivosDoMod)" DestinationFolder="$(PastaScriptsGta)" SkipUnchangedFiles="true" ContinueOnError="true" />
+    <Copy SourceFiles="@(DadosDoMod)" DestinationFolder="$(PastaScriptsGta)\GtaAcessivel\%(RecursiveDir)" SkipUnchangedFiles="true" ContinueOnError="true" />
+    <Message Importance="high" Text="GTA Acessível: copiado para $(PastaScriptsGta)" />
+  </Target>
+
+</Project>

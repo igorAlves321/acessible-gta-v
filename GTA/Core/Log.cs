@@ -1,24 +1,22 @@
 using System;
 using System.IO;
 
-namespace GtaAcessivel.Nucleo
+namespace GtaAcessivel
 {
     /// <summary>
-    /// Log simples em scripts/GtaAcessivel/log.txt, pra investigar problemas
-    /// sem precisar de tela.
+    /// Log em Documentos\Rockstar Games\GTA V\ModSettings\gtaAcessivel.log.
+    /// Recomeça a cada vez que o jogo abre.
     /// </summary>
     public static class Log
     {
         private static readonly object Trava = new object();
 
-        public static string Arquivo => Path.Combine(Caminhos.PastaDoMod, "log.txt");
-
         public static void Limpar()
         {
             try
             {
-                Directory.CreateDirectory(Caminhos.PastaDoMod);
-                File.WriteAllText(Arquivo, string.Empty);
+                Directory.CreateDirectory(Caminhos.PastaDeConfiguracao);
+                File.WriteAllText(Caminhos.ArquivoDeLog, string.Empty);
             }
             catch
             {
@@ -37,8 +35,8 @@ namespace GtaAcessivel.Nucleo
             {
                 lock (Trava)
                 {
-                    Directory.CreateDirectory(Caminhos.PastaDoMod);
-                    File.AppendAllText(Arquivo,
+                    Directory.CreateDirectory(Caminhos.PastaDeConfiguracao);
+                    File.AppendAllText(Caminhos.ArquivoDeLog,
                         $"[{DateTime.Now:HH:mm:ss}] {nivel}: {mensagem}{Environment.NewLine}");
                 }
             }

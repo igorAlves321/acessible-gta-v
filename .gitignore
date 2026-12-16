@@ -1,16 +1,22 @@
 # Build
-bin/
-obj/
+[Bb]in/
+[Oo]bj/
 *.user
 *.suo
 .vs/
 .vscode/
 .idea/
+*.binlog
 
 # NuGet
 packages/
 *.nupkg
 
-# Arquivos que cada um tem localmente (DLLs de terceiros e do jogo)
-lib/
+# DLLs do Tolk e dos leitores de tela: cada um coloca as suas (veja RecursosExternos/native/LEIA-ME.md)
+RecursosExternos/native/*.dll
+
+# Logs
 *.log
+
+# Pacotes montados à mão
+dist/

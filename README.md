@@ -2,7 +2,7 @@
 
 Mod para GTA V que torna o jogo acessível.
 
-O objetivo é deixar o modo história do GTA V de PC jogável por pessoas cegas, com fala pelo leitor de tela (NVDA, JAWS etc.) e sons de orientação. O projeto ainda está no começo: por enquanto ele só fala quando carrega e diz onde você está.
+O objetivo é deixar o modo história do GTA V de PC jogável por pessoas cegas, com fala pelo leitor de tela (NVDA, JAWS etc.) e sons de orientação. O projeto ainda está no começo: por enquanto ele fala quando carrega, diz onde você está e diz a data e a hora do jogo.
 
 ## Aviso importante: só modo história
 
@@ -10,25 +10,33 @@ Não entre no GTA Online com este mod (nem com o Script Hook V) instalado. O Scr
 
 ## Sobre o código
 
-Todo o código deste repositório foi escrito do zero. Ele não usa código do GTA11y nem do gta11y-revo. Esses projetos serviram só como referência de ideias e de quais funções do jogo existem.
+A organização do projeto segue a do gta11y-revo, pra quem conhece ele se achar aqui. Mas todo o código deste repositório foi escrito do zero: ele não usa código do GTA11y nem do gta11y-revo, que só serviram de referência de ideias, de organização e de quais funções do jogo existem.
 
 ## Requisitos
 
 - **GTA V Legacy de PC** (Steam, Epic ou Rockstar). A versão Enhanced ainda não é suportada pelo Script Hook V.
 - **Script Hook V**, de Alexander Blade (`ScriptHookV.dll` e `dinput8.dll`), na versão que bate com a do seu jogo.
 - **Script Hook V .NET (SHVDN) v3**, com a pasta `scripts` criada dentro da pasta do jogo.
-- **.NET Framework 4.8** instalado no Windows (já vem no Windows 10 e 11 atualizados).
-- **Tolk**, a biblioteca que fala no leitor de tela, na versão de 64 bits: `Tolk.dll` e `nvdaControllerClient64.dll` (e, se usar JAWS, `SAAPI64.dll`).
+- **.NET Framework 4.8** no Windows (já vem no Windows 10 e 11 atualizados).
+- **Tolk**, na versão de 64 bits: `Tolk.dll` e `nvdaControllerClient64.dll` (e, se usar JAWS, `SAAPI64.dll`).
 
 ## Como compilar
 
-Precisa do .NET SDK 8 ou mais novo. Funciona no Windows, e também compila no Linux, porque o projeto usa os pacotes de referência do .NET Framework.
+Precisa do .NET SDK 8 ou mais novo. Compila no Windows e também no Linux.
 
 ```
 dotnet build -c Release
 ```
 
-O resultado fica em `src/GtaAcessivel/bin/Release/`.
+O resultado fica em `GTA/bin/Release/`.
+
+Se a pasta `scripts` do seu jogo existir, o build já copia o mod pra lá. O caminho padrão é o da Steam. Se o seu for outro, passe ele assim:
+
+```
+dotnet build -c Release -p:PastaScriptsGta="D:\Jogos\Grand Theft Auto V\scripts"
+```
+
+Ou mude a propriedade `PastaScriptsGta` no `GTA/GtaAcessivel.csproj`.
 
 ## Onde colocar os arquivos
 
@@ -38,73 +46,97 @@ Na pasta do GTA V (onde fica o `GTA5.exe`):
 - `nvdaControllerClient64.dll`
 - `SAAPI64.dll` (só se usar JAWS)
 
-Na pasta `scripts`, dentro da pasta do GTA V:
+Se você colocar essas DLLs em `RecursosExternos/native/`, o build deixa uma cópia em `GTA/bin/Release/native/`, mas elas não vão pro Git.
+
+Na pasta `scripts`, dentro da pasta do GTA V (o build faz isso sozinho se achar a pasta):
 
 - `GtaAcessivel.dll`
 - `Newtonsoft.Json.dll`
 - todos os `NAudio*.dll`
 - `Microsoft.Win32.Registry.dll`, `System.Security.AccessControl.dll` e `System.Security.Principal.Windows.dll`
+- a pasta `GtaAcessivel`, quando tiver sons ou dados
 
 Não copie o `ScriptHookVDotNet3.dll` do build: ele já vem com o SHVDN instalado no jogo.
 
-Na primeira vez que o jogo carrega o mod, ele cria a pasta `scripts/GtaAcessivel` com:
+A configuração e o log ficam em `Documentos\Rockstar Games\GTA V\ModSettings`:
 
-- `config.json`: a configuração e as teclas.
-- `log.txt`: o registro do que o mod fez, útil pra achar erros. Ele é apagado a cada vez que o jogo abre.
+- `gtaAcessivel.json`: a configuração e as teclas. É criado na primeira vez que o mod carrega.
+- `gtaAcessivel.log`: o registro do que o mod fez, útil pra achar erros. Recomeça a cada vez que o jogo abre.
 
 ## Teclas
 
+As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa estar ligado.
+
 | Tecla | O que faz |
 |---|---|
-| F9 | Fala a rua, o cruzamento (se houver) e o bairro onde você está |
-| Shift+F9 | Recarrega o `config.json` sem fechar o jogo |
-
-Os nomes de rua e bairro vêm do próprio jogo, no idioma em que ele está.
+| NumPad 0 | Fala a rua, o cruzamento (se houver), o bairro e quanto dinheiro você tem |
+| Ctrl+NumPad 0 | Fala a hora e a data do jogo |
+| Ctrl+NumPad 2 | Liga e desliga todas as teclas do mod |
+| Ctrl+Shift+NumPad 0 | Recarrega a configuração sem fechar o jogo |
 
 ## Configuração
 
-O `config.json` fica assim:
+O `gtaAcessivel.json` fica assim:
 
 ```json
 {
   "UsarSapiSeNaoHouverLeitor": true,
   "AnunciarAoCarregar": true,
   "Teclas": {
-    "FalarLocalizacao": "F9",
-    "RecarregarConfiguracao": "Shift+F9"
+    "FalarLocalizacao": "NumPad0",
+    "FalarDataEHora": "Ctrl+NumPad0",
+    "LigarDesligarTeclas": "Ctrl+NumPad2",
+    "RecarregarConfiguracao": "Ctrl+Shift+NumPad0"
   }
 }
 ```
 
 - **UsarSapiSeNaoHouverLeitor:** se nenhum leitor de tela estiver aberto, fala com a voz do Windows.
 - **AnunciarAoCarregar:** fala "GTA Acessível carregado" quando o jogo termina de carregar.
-- **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `F9`, `NumPad5` ou `L`. Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`, por exemplo `Ctrl+F9`. Cuidado com teclas que o jogo já usa.
+- **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L`. Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
 
-Depois de mudar o arquivo, aperte Shift+F9 no jogo.
+Depois de mudar o arquivo, aperte Ctrl+Shift+NumPad 0 no jogo.
 
 ## Estrutura do projeto
 
 ```
-src/GtaAcessivel/
-  ModPrincipal.cs     ponto de entrada; registra os recursos e distribui as teclas
-  Nucleo/             peças comuns
-    Fala.cs           fala pelo leitor de tela (Tolk)
-    Configuracao.cs   leitura e gravação do config.json
-    Teclas.cs         converte "Shift+F9" em tecla e acha a ação
-    Log.cs            log em scripts/GtaAcessivel/log.txt
-    Caminhos.cs       pastas do mod
-  Recursos/           um arquivo por recurso
-    IRecurso.cs       o que todo recurso implementa
-    Localizacao.cs    fala rua e bairro
+GTA/                      o projeto do mod
+  GtaAcessivel.csproj
+  ModPrincipal.cs         o script: iniciar, tick, teclas, encerrar
+  Localizacao.cs          recurso: onde estou, data e hora
+  Configuracao.cs         gtaAcessivel.json e nomes das ações
+  Tolk.cs                 ponte direta pro Tolk.dll
+  Core/                   peças que todo recurso usa
+    Fala.cs               fala com prioridade (Ambiente, Informativa, Crítica)
+    Sons.cs               toca os .wav com o NAudio
+    Teclas.cs             converte "Ctrl+NumPad0" em tecla e acha a ação
+    Log.cs                gtaAcessivel.log
+    Caminhos.cs           pastas do mod
+  scripts/                dados do mod (mapas, tabelas), vão pra scripts\GtaAcessivel\
+RecursosExternos/
+  native/                 Tolk e clientes de leitor de tela (fora do Git)
+  sons/                   sons .wav do mod
+docs/planos/              planos e anotações de cada etapa
+CHANGELOG.md              o que mudou em cada versão
 ```
+
+O `ModPrincipal` é uma classe parcial: cada recurso fica no seu arquivo, mas continua sendo a mesma classe, então todos enxergam a configuração e o estado do mod.
+
+### Como falar
+
+Nunca chame o `Tolk` direto. Use `Fala.Pedir("texto")`. A fala sai no fim do frame, junto com as outras pedidas no mesmo frame, na ordem de prioridade:
+
+- `PrioridadeDaFala.Critica`: perigo, chegada. Sempre interrompe.
+- `PrioridadeDaFala.Informativa`: resposta a uma tecla. É o padrão.
+- `PrioridadeDaFala.Ambiente`: informação de fundo. Só fala se o leitor estiver quieto.
 
 ### Como adicionar um recurso
 
-1. Crie uma classe em `Recursos/` que implemente `IRecurso`.
-2. Se ela usar uma tecla nova, adicione o nome da ação em `Acoes` e a tecla padrão em `Configuracao.Teclas`.
-3. Registre o recurso no construtor do `ModPrincipal` com `_recursos.Add(...)`.
-
-O NAudio já está no projeto para os sons de orientação que vierem depois.
+1. Crie um arquivo em `GTA/`, por exemplo `Veiculos.cs`, com `public partial class ModPrincipal` e os métodos do recurso.
+2. Se ele usar uma tecla, adicione o nome da ação em `Acoes` e a tecla padrão em `Configuracao.Teclas`, no `Configuracao.cs`.
+3. Ligue a ação ao método no `switch` de `ExecutarAcao`, no `ModPrincipal.cs`.
+4. Se ele precisar rodar todo frame, chame ele no `AoTick`.
+5. Anote a mudança no `CHANGELOG.md`.
 
 ## Estado atual
 
