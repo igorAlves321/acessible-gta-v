@@ -1,0 +1,16 @@
+# Build
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+
+# NuGet
+packages/
+*.nupkg
+
+# Arquivos que cada um tem localmente (DLLs de terceiros e do jogo)
+lib/
+*.log
