@@ -20,7 +20,7 @@ namespace GtaAcessivel
             new ItemDeMenu("Situação", Situacao),
             new ItemDeMenu("Dinheiro", () => Game.Player.Money.ToString("N0", Idioma.PtBr) + " dólares"));
 
-        private static string Vida()
+        public static string Vida()
         {
             return Eu.IsDead
                 ? "morto"

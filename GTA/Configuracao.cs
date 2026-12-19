@@ -64,6 +64,9 @@ namespace GtaAcessivel
         /// <summary>Avisos de perigos e coisas úteis a pé.</summary>
         public ConfiguracaoDosArredores Arredores { get; set; } = new ConfiguracaoDosArredores();
 
+        /// <summary>Aviso de fogo.</summary>
+        public ConfiguracaoDosExtras Extras { get; set; } = new ConfiguracaoDosExtras();
+
         /// <summary>
         /// Tecla de cada ação. O valor é o nome da tecla do Windows Forms
         /// (ex.: "NumPad0", "F9", "L"), com Ctrl, Shift ou Alt opcionais
@@ -121,6 +124,8 @@ namespace GtaAcessivel
                     lida.Combate = new ConfiguracaoDoCombate();
                 if (lida.Arredores == null)
                     lida.Arredores = new ConfiguracaoDosArredores();
+                if (lida.Extras == null)
+                    lida.Extras = new ConfiguracaoDosExtras();
                 if (lida.Direcao == null)
                     lida.Direcao = new ConfiguracaoDaDirecao();
 

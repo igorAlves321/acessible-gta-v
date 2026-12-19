@@ -126,6 +126,7 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Combate**, **Avisos a pé** e **Direção:** consulta e liga ou desliga cada aviso (veja as partes deles abaixo).
 - **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.
 - **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo.
+- **Extras:** começar e parar um tumulto, ver a situação dele, achar e apagar fogo, e tomar refrigerante ou cerveja (veja a parte deles abaixo).
 - **Funções:** reparar e desvirar o veículo, encher vida e colete, subir e baixar o nível de procurado, marcar waypoint onde você está.
 
 Num item de valor, NumPad 2 **acompanha** o item: ele passa a ser falado sozinho quando muda, no máximo a cada 3 segundos. Dá pra acompanhar vários. Ex.: acompanhe Vida e ela é falada quando você se machuca; acompanhe Lugar e o mod fala cada rua nova. Aperte de novo no mesmo item pra parar. A lista de acompanhados zera quando o jogo fecha.
@@ -151,6 +152,14 @@ Andando a pé, o mod avisa sozinho:
 - **Portas e itens de pegar por perto**, desligados de fábrica.
 
 Ligue ou desligue cada um no menu "Avisos a pé".
+
+### Extras
+
+**Tumulto:** as pessoas da rua brigam entre si, em quatro fases que sobem em cinco minutos. Você não é alvo. Se alguém se virar contra você, o mod avisa e tira essa pessoa da briga. Para sozinho se você morrer, for preso, trocar de personagem ou entrar numa cena ou missão.
+
+**Fogo:** o mod avisa fogo por perto, com lado e distância, e quando você ou o seu veículo está queimando. Três estalos graves tocam do lado do fogo. "Apagar fogo em volta" apaga tudo em 30 metros. O aviso pode ser desligado no menu.
+
+**Bebidas:** refrigerante recupera um pouco da vida. Cerveja faz o personagem cambalear por um minuto cada, até três. "Cortar efeito da bebida" acaba na hora.
 
 ### Piloto automático
 
@@ -321,6 +330,11 @@ O `gtaAcessivel.json` fica assim:
     "QuedaMinima": 1.5,
     "VolumeDosTons": 0.5,
     "AnotarFolegoNoLog": true
+  },
+  "Extras": {
+    "AvisarFogo": true,
+    "RaioDoFogo": 20.0,
+    "VolumeDoTomDeFogo": 0.5
   }
 }
 ```
@@ -331,7 +345,7 @@ O `gtaAcessivel.json` fica assim:
 - **LimiteDeItensNasListas:** quantos itens cada lista lê no máximo.
 - **DetalharListasDeProximidade:** com `true`, as listas dizem o que pessoas e veículos estão fazendo (andando, dirigindo, parado, velocidade, quantas pessoas dentro, sirene) e se a porta está aberta, fechada ou trancada.
 - **ModoDoAssistenteDeDirecao:** `Desligado`, `Assistivo` ou `Completo`.
-- **Direcao:** cada `AvisoDe...` pode ser `Fala`, `Tom` ou `Desligado`. `ForcaDoVolante` é o quanto o modo Completo corrige o volante. `SegundosAteOCarroDaFrente` é a distância que ele mantém.
+- **Direcao:** cada `AvisoDe...` pode ser `Fala`, `Tom` ou `Desligado`. `ForcaDoVolante` é o quanto o modo Completo corrige o volante, de 0 a 2. `SegundosAteOCarroDaFrente` é a distância que ele mantém, de 0,5 a 5 segundos.
 - **TonsDoAssistenteDeDirecao:** com `false`, os três tons do assistente param. A fala continua.
 - **VolumeDosTonsDoAssistente:** de 0 a 1.
 - **SegurarAceleradorColadoEmObstaculo:** com `false`, o assistente não segura o carro parado perto de um obstáculo.
@@ -340,6 +354,7 @@ O `gtaAcessivel.json` fica assim:
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
 - **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. O resto liga e desliga cada aviso, e também está no menu.
 - **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `VolumeDosTons` vai de 0 a 1. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
+- **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1.
 - **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L` (no teclado numérico, `Add` é o Mais, `Subtract` é o Menos e `Decimal` é o ponto). Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
 
 Depois de mudar o arquivo, aperte Ctrl+Shift+NumPad 0 no jogo.
@@ -367,6 +382,7 @@ GTA/                      o projeto do mod
   Direcao/                recurso: assistente de direção (freio, avisos, faixa, encostar)
   Combate/                recurso: inimigos, mira, acertos e munição
   Arredores/              recurso: avisos a pé (queda, água, veículo vindo, portas)
+  Extras/                 recurso: tumulto, aviso de fogo e bebidas
   Funcoes/                recurso: teleporte e criação de veículos
   Menu/                   recurso: menu do mod
     MenuDoMod.cs          navegar e acompanhar itens
@@ -397,6 +413,9 @@ GTA/                      o projeto do mod
     Agua.cs               altura da água num ponto
     TarefaDoJogo.cs       diz se uma tarefa ainda está ativa
     TesteDeEspaco.cs      diz se um espaço está livre
+    ParteDoTick.cs        parte do tick que não cala as outras se der erro
+    Interrupcao.cs        diz quando desfazer o que o mod mudou no jogo
+    TextoDePosicao.cs     "12 metros, à direita, acima"
     MomentoDoJogo.cs      diz se dá pra agir agora, ou o motivo
     FiltroDeRepeticao.cs  ignora tecla segurada
     Idioma.cs             português do Brasil pra números e datas

@@ -1,0 +1,242 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using GTA;
+
+namespace GtaAcessivel
+{
+    /// <summary>
+    /// As pessoas da rua brigam entre si, em fases que sobem com o tempo. Aqui
+    /// ficam o começo, o fim, as fases e o que é falado; as brigas em si estão em
+    /// BrigasDeRua. O jogador nunca é alvo.
+    /// </summary>
+    public sealed class Tumulto
+    {
+        private const int IntervaloDaGuardaMs = 200;
+        private const int IntervaloDasBrigasMs = 2000;
+        private const int IntervaloDosXingamentosMs = 2500;
+        private const int IntervaloEntreAvisosDeBrigaMs = 8000;
+
+        /// <summary>Esse tempo sem briga nenhuma merece explicação, e de novo a cada tanto.</summary>
+        private const int SemBrigaAteAvisarMs = 25000;
+
+        private const float BrigaPertoDoJogador = 10f;
+        private const float AlcanceDosXingamentos = 25f;
+
+        // Falas que o próprio jogo tem, na voz de cada pessoa.
+        private static readonly string[] Xingamentos = { "GENERIC_INSULT_MED", "GENERIC_INSULT_HIGH" };
+
+        private readonly Func<Ped, string> _descrever;
+        private readonly BrigasDeRua _brigas = new BrigasDeRua();
+        private readonly Interrupcao _interrupcao = new Interrupcao();
+        private readonly Intervalo _guarda = new Intervalo(IntervaloDaGuardaMs);
+        private readonly Intervalo _manutencao = new Intervalo(IntervaloDasBrigasMs);
+        private readonly Intervalo _xingamento = new Intervalo(IntervaloDosXingamentosMs);
+        private readonly Intervalo _avisoDeBriga = new Intervalo(IntervaloEntreAvisosDeBrigaMs);
+        private readonly Persistencia _semBriga = new Persistencia();
+        private readonly Random _sorte = new Random();
+
+        private bool _ativo;
+        private int _comecouEm;
+        private int _fase;
+        private bool _falouBrigaDaFase;
+
+        /// <param name="descrever">Quem é a pessoa e onde está ("Homem, 8 metros, à direita").</param>
+        public Tumulto(Func<Ped, string> descrever)
+        {
+            _descrever = descrever;
+        }
+
+        private static Ped Eu => Game.Player.Character;
+
+        private FaseDoTumulto Fase => FaseDoTumulto.Todas[_fase];
+
+        public void Comecar()
+        {
+            string impedimento = MotivoPraNaoComecar();
+            if (impedimento != null)
+            {
+                Fala.Pedir(impedimento);
+                return;
+            }
+
+            _fase = 0;
+            _falouBrigaDaFase = false;
+            _semBriga.Zerar();
+            _comecouEm = Game.GameTime;
+            _interrupcao.Comecar();
+            _brigas.Comecar(Eu);
+            _ativo = true;
+            _brigas.Manter(Eu, Fase.MaximoDeBrigas, Game.GameTime);
+
+            string gente = _brigas.Disponiveis.Count == 0 ? " Ninguém por perto ainda." : "";
+            Fala.Pedir("Tumulto começou, " + DescreverFase() + "." + gente);
+        }
+
+        public void Parar()
+        {
+            if (!_ativo)
+            {
+                Fala.Pedir("Não tem tumulto agora.");
+                return;
+            }
+
+            Desfazer();
+            Fala.Pedir("Tumulto parado.");
+        }
+
+        /// <summary>Chamado a cada tick.</summary>
+        /// <param name="calado">Não anuncia o andamento agora; o perigo pro jogador ainda é falado.</param>
+        public void Tick(bool calado)
+        {
+            if (!_ativo || Game.IsPaused)
+                return;
+
+            int agora = Game.GameTime;
+            if (_guarda.Passou(agora) && !ContinuaSeguro())
+                return;
+
+            if (_manutencao.Passou(agora))
+            {
+                _brigas.Manter(Eu, Fase.MaximoDeBrigas, agora);
+                if (!calado)
+                    Narrar(agora);
+            }
+
+            if (_xingamento.Passou(agora))
+                AlguemXinga();
+        }
+
+        /// <summary>Para sem falar e devolve todo mundo ao que era.</summary>
+        public void Desfazer()
+        {
+            _ativo = false;
+            _brigas.Desfazer();
+        }
+
+        /// <summary>"fase 2 de 4, primeiras brigas, 4 pessoas brigando", ou "parado".</summary>
+        public string Situacao()
+        {
+            if (!_ativo)
+                return "parado";
+
+            // Cada briga tem duas pessoas.
+            int brigando = _brigas.Acontecendo.Count() * 2;
+            return DescreverFase() + ", " + (brigando == 0 ? "ninguém brigando" : brigando + " pessoas brigando");
+        }
+
+        public string BrigaMaisPerto()
+        {
+            Ped pessoa = MaisPerto(_brigas.Acontecendo);
+            return pessoa == null ? "nenhuma" : _descrever(pessoa);
+        }
+
+        private string DescreverFase()
+        {
+            return "fase " + (_fase + 1) + " de " + FaseDoTumulto.Todas.Length + ", " + Fase.Nome;
+        }
+
+        private string MotivoPraNaoComecar()
+        {
+            if (_ativo)
+                return "O tumulto já está acontecendo: " + Situacao() + ".";
+            if (Game.IsMissionActive)
+                return "Agora não dá, você está numa missão.";
+            return MomentoDoJogo.MotivoPraNaoAgir();
+        }
+
+        /// <summary>Para se algo interrompeu o jogo livre, e tira da briga quem atacar o jogador.</summary>
+        private bool ContinuaSeguro()
+        {
+            string motivo = _interrupcao.Motivo();
+            if (motivo != null)
+            {
+                Desfazer();
+                Fala.Pedir("O tumulto parou: " + motivo + ".");
+                return false;
+            }
+
+            Ped agressor = _brigas.QuemAtaca(Eu);
+            if (agressor != null)
+            {
+                string quem = _descrever(agressor);
+                _brigas.Expulsar(agressor, Eu);
+                Fala.Pedir("Alguém do tumulto virou contra você: " + quem + ". Tirei da briga.",
+                    PrioridadeDaFala.Critica);
+            }
+
+            return true;
+        }
+
+        private void Narrar(int agora)
+        {
+            SubirDeFase(agora);
+            AvisarBrigas(agora);
+            AvisarFaltaDeBrigas(agora);
+        }
+
+        private void SubirDeFase(int agora)
+        {
+            int nova = FaseDoTumulto.IndiceEm(agora - _comecouEm);
+            if (nova == _fase)
+                return;
+
+            _fase = nova;
+            _falouBrigaDaFase = false;
+            _semBriga.Zerar();
+            Fala.Pedir("Tumulto, " + DescreverFase() + ".");
+        }
+
+        /// <summary>Fala a primeira briga de cada fase e as que começam perto do jogador.</summary>
+        private void AvisarBrigas(int agora)
+        {
+            Briga nova = _brigas.Acontecendo.FirstOrDefault(b => !b.Avisada && MereceAviso(b));
+            if (nova == null || !_avisoDeBriga.Passou(agora))
+                return;
+
+            nova.Avisada = true;
+            _falouBrigaDaFase = true;
+            Fala.Pedir("Briga: " + _descrever(MaisPerto(new[] { nova })) + ".");
+        }
+
+        private bool MereceAviso(Briga briga)
+        {
+            return !_falouBrigaDaFase || Distancia(briga.Um) <= BrigaPertoDoJogador;
+        }
+
+        /// <summary>Tumulto sem briga parece defeito: diz o porquê.</summary>
+        private void AvisarFaltaDeBrigas(int agora)
+        {
+            bool faltando = Fase.MaximoDeBrigas > 0 && !_brigas.Acontecendo.Any();
+            if (!_semBriga.Durou(faltando, agora, SemBrigaAteAvisarMs))
+                return;
+
+            _semBriga.Zerar();
+            Fala.Pedir(_brigas.Disponiveis.Count < 2
+                ? "Tumulto sem brigas: pouca gente na rua aqui."
+                : "Tumulto sem brigas: as pessoas por perto não estão brigando.");
+        }
+
+        /// <summary>O barulho do tumulto vem da voz das pessoas. Espera o leitor de tela acabar.</summary>
+        private void AlguemXinga()
+        {
+            if (Fala.Ocupada)
+                return;
+
+            // IsDead também é true pra quem já sumiu do mundo.
+            List<Ped> perto = _brigas.Disponiveis.FindAll(p => !p.IsDead && Distancia(p) <= AlcanceDosXingamentos);
+            if (perto.Count == 0)
+                return;
+
+            perto[_sorte.Next(perto.Count)].PlayAmbientSpeech(
+                Xingamentos[_sorte.Next(Xingamentos.Length)], SpeechModifier.ForceShouted);
+        }
+
+        private static Ped MaisPerto(IEnumerable<Briga> brigas)
+        {
+            return brigas.SelectMany(b => new[] { b.Um, b.Outro }).OrderBy(Distancia).FirstOrDefault();
+        }
+
+        private static float Distancia(Ped pessoa) => pessoa.Position.DistanceTo(Eu.Position);
+    }
+}

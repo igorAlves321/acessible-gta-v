@@ -80,6 +80,9 @@ namespace GtaAcessivel
             new ParteDoTick("no leitor de menu", TickLeitorDeMenu),
             new ParteDoTick("no leitor de celular", TickLeitorDeCelular),
             new ParteDoTick("no radar", TickRadar),
+
+            // Antes do combate: quem virou contra o jogador sai do tumulto antes de contar como inimigo.
+            new ParteDoTick("nos extras", TickExtras),
             new ParteDoTick("no combate", TickCombate),
             new ParteDoTick("nos avisos a pé", TickArredores),
             new ParteDoTick("no acompanhamento do menu", TickAcompanhamento),
@@ -188,6 +191,7 @@ namespace GtaAcessivel
             Log.Info("Encerrando o GTA Acessível.");
             EncerrarPiloto();
             EncerrarFuncoes();
+            EncerrarExtras();
             Sons.PararTodos();
             Tons.Encerrar();
             Fala.Encerrar();

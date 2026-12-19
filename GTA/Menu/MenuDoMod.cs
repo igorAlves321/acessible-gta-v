@@ -33,6 +33,7 @@ namespace GtaAcessivel
             MenuDeTeleporte.Criar(TeleporteDoJogador, MarcadorSeguidoOuMaisPerto),
             CriarVeiculo.Menu,
             MenuDeFuncoes.Criar(),
+            MenuDosExtras.Criar(_tumulto, _bebida, _apagador),
         };
 
         private void TrocarDeMenu(int passo)

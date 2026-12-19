@@ -1,0 +1,15 @@
+namespace GtaAcessivel
+{
+    /// <summary>Ajustes dos extras, dentro do gtaAcessivel.json. Tumulto e bebida só começam por comando.</summary>
+    public class ConfiguracaoDosExtras
+    {
+        /// <summary>Avisa fogo por perto, e quando você ou o seu veículo está pegando fogo.</summary>
+        public bool AvisarFogo { get; set; } = true;
+
+        /// <summary>Até onde procura fogo, em metros.</summary>
+        public float RaioDoFogo { get; set; } = 20f;
+
+        /// <summary>Volume do tom de fogo, de 0 a 1. Zero deixa só a fala.</summary>
+        public float VolumeDoTomDeFogo { get; set; } = 0.5f;
+    }
+}
