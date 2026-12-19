@@ -1,0 +1,252 @@
+using System;
+using System.Windows.Forms;
+using GTA;
+using GTA.Math;
+using GTA.Native;
+
+namespace GtaAcessivel
+{
+    /// <summary>
+    /// Piloto automático: o próprio jogo leva o jogador até o waypoint do mapa. Aqui
+    /// fica o que é igual em todo jeito de ir: ligar, desligar, trocar de destino e
+    /// devolver o controle. Cada jeito (carro, a pé, helicóptero...) tem a sua classe,
+    /// e a situação do jogador escolhe qual.
+    /// </summary>
+    public partial class ModPrincipal
+    {
+        private const string NoControle = "Você está no controle.";
+        private const string PilotoDesligado = "Piloto automático desligado. ";
+
+        /// <summary>Se o waypoint mudar mais que isso, o piloto troca de destino.</summary>
+        private const float MudancaDeWaypoint = 30f;
+
+        /// <summary>No ar, o segundo aperto da tecla vale até esse tempo depois do primeiro.</summary>
+        private const int TempoPraConfirmarMs = 6000;
+
+        private readonly JeitoDeIr[] _jeitosDeIr =
+        {
+            new PilotoDeCarro(),
+            new PilotoAPe(),
+            new PilotoDeHelicoptero(),
+            new PilotoDeAviao(),
+            new PilotoDeBarco(),
+        };
+
+        private readonly Intervalo _checagemDoPiloto = new Intervalo(500);
+        private JeitoDeIr _jeitoDoPiloto;
+        private Vector3? _pilotoDestino;
+        private int _confirmarDesligarAte;
+
+        /// <summary>O mod está levando o jogador. Outros recursos consultam pra não atrapalhar.</summary>
+        private bool _pilotoLigado => _jeitoDoPiloto != null;
+
+        /// <summary>NumPad asterisco: liga ou desliga o piloto automático.</summary>
+        private void AlternarPilotoAutomatico()
+        {
+            if (_pilotoLigado)
+                PedirPraDesligarPiloto();
+            else
+                LigarPiloto();
+        }
+
+        private void LigarPiloto()
+        {
+            Ped jogador = Game.Player.Character;
+            Vehicle veiculo = jogador.IsInVehicle() ? jogador.CurrentVehicle : null;
+            if (veiculo != null && veiculo.Driver != jogador)
+            {
+                Fala.Pedir("Sente no banco do motorista pra usar o piloto automático.");
+                return;
+            }
+
+            JeitoDeIr jeito = Array.Find(_jeitosDeIr, j => j.Serve(veiculo));
+            if (jeito == null)
+            {
+                Fala.Pedir("O piloto automático não funciona neste veículo.");
+                return;
+            }
+
+            Vector3? destino = LerWaypoint();
+            jeito.Preparar(jogador, veiculo);
+            string recusa = MotivoDoJogo(jogador) != null
+                ? "Agora não dá pra ligar o piloto automático."
+                : jeito.RecusaParaLigar() ?? jeito.RecusaDoDestino(destino);
+            if (recusa != null)
+            {
+                Fala.Pedir(recusa);
+                return;
+            }
+
+            _jeitoDoPiloto = jeito;
+            _pilotoDestino = destino;
+            _confirmarDesligarAte = 0;
+            _checagemDoPiloto.Reiniciar(Game.GameTime);
+            jeito.Partir(destino);
+
+            Log.Info(jeito.GetType().Name + " ligado. Destino: " + (destino?.ToString() ?? "nenhum"));
+        }
+
+        /// <summary>No chão desliga na hora. No ar, avisa antes e espera o segundo aperto.</summary>
+        private void PedirPraDesligarPiloto()
+        {
+            if (_jeitoDoPiloto.EstaNoAr && Game.GameTime > _confirmarDesligarAte)
+            {
+                _confirmarDesligarAte = Game.GameTime + TempoPraConfirmarMs;
+                Fala.Pedir("Você está no ar. Aperte de novo pra assumir o controle.", PrioridadeDaFala.Critica);
+                return;
+            }
+
+            DesligarPiloto(new FimDoPiloto(PilotoDesligado + NoControle, PrioridadeDaFala.Informativa), false);
+        }
+
+        // As setas também mexem no celular do jogo: fora do piloto, o mod fica quieto.
+
+        /// <summary>Seta direita: mais rápido. Só faz algo com o piloto ligado.</summary>
+        private void AumentarVelocidadeDoPiloto() => _jeitoDoPiloto?.MudarVelocidade(1);
+
+        /// <summary>Seta esquerda: mais devagar. Só faz algo com o piloto ligado.</summary>
+        private void DiminuirVelocidadeDoPiloto() => _jeitoDoPiloto?.MudarVelocidade(-1);
+
+        /// <summary>Seta pra cima: mais alto. Só faz algo com o piloto de helicóptero ou avião.</summary>
+        private void AumentarAltitudeDoPiloto() => MudarAltitudeDoPiloto(1);
+
+        /// <summary>Seta pra baixo: mais baixo. Só faz algo com o piloto de helicóptero ou avião.</summary>
+        private void DiminuirAltitudeDoPiloto() => MudarAltitudeDoPiloto(-1);
+
+        private void MudarAltitudeDoPiloto(int sentido)
+        {
+            if (_pilotoLigado && _jeitoDoPiloto.TemAltitude && !CelularNaMao())
+                _jeitoDoPiloto.MudarAltitude(sentido);
+        }
+
+        /// <summary>Chamado a cada tick.</summary>
+        private void TickPilotoAutomatico()
+        {
+            if (!_pilotoLigado || Game.IsPaused)
+                return;
+
+            try
+            {
+                SegurarCelularNoVoo();
+
+                FimDoPiloto fim = _jeitoDoPiloto.ConferirTodoFrame();
+                if (fim != null)
+                    DesligarPiloto(fim, false);
+                else if (_checagemDoPiloto.Passou(Game.GameTime))
+                    ConferirPiloto();
+            }
+            catch (Exception ex)
+            {
+                Log.Erro("Erro no piloto automático.", ex);
+                if (_pilotoLigado)
+                    DesligarPiloto(new FimDoPiloto("Erro no piloto automático. " + NoControle), false);
+            }
+        }
+
+        private void ConferirPiloto()
+        {
+            string motivo = _jeitoDoPiloto.MotivoPraParar() ?? MotivoDoJogo(_jeitoDoPiloto.Jogador);
+            if (motivo != null)
+            {
+                DesligarPiloto(new FimDoPiloto(PilotoDesligado + motivo, PrioridadeDaFala.Informativa), true);
+                return;
+            }
+
+            if (TrocouDeDestino())
+                return;
+
+            FimDoPiloto fim = _jeitoDoPiloto.Conferir();
+            if (fim != null)
+                DesligarPiloto(fim, false);
+        }
+
+        /// <summary>Waypoint novo no meio do caminho: troca de destino.</summary>
+        private bool TrocouDeDestino()
+        {
+            Vector3? waypoint = LerWaypoint();
+            if (waypoint == null || (_pilotoDestino != null
+                && Geometria.Distancia2D(waypoint.Value, _pilotoDestino.Value) <= MudancaDeWaypoint))
+                return false;
+
+            _pilotoDestino = waypoint;
+            string recusa = _jeitoDoPiloto.RecusaDoDestino(waypoint);
+            if (recusa != null)
+            {
+                Fala.Pedir(recusa + " Continuo pro destino anterior.");
+                return true;
+            }
+
+            _jeitoDoPiloto.IrPara(waypoint.Value);
+            float distancia = Geometria.Distancia2D(_jeitoDoPiloto.Jogador.Position, waypoint.Value);
+            Fala.Pedir("Novo destino. " + TextoDeDistancia.MetrosOuQuilometros(distancia) + ".");
+            return true;
+        }
+
+        /// <summary>O que o jogo fez que impede qualquer piloto de continuar, ou null.</summary>
+        private static string MotivoDoJogo(Ped jogador)
+        {
+            if (!jogador.Exists() || jogador.IsDead)
+                return "Você morreu.";
+            if (Function.Call<bool>(Hash.IS_PLAYER_BEING_ARRESTED, Game.Player, true))
+                return "Você foi preso.";
+
+            bool jogoNoControle = Game.Player.Character != jogador
+                || !Game.Player.CanControlCharacter
+                || Function.Call<bool>(Hash.IS_CUTSCENE_PLAYING)
+                || Function.Call<bool>(Hash.IS_PLAYER_SWITCH_IN_PROGRESS);
+            return jogoNoControle ? "O jogo assumiu o controle." : null;
+        }
+
+        /// <param name="fim">O que falar.</param>
+        /// <param name="situacaoMudou">
+        /// O jogador saiu, morreu ou entrou numa cena: a tarefa dele pode já ser do jogo.
+        /// </param>
+        private void DesligarPiloto(FimDoPiloto fim, bool situacaoMudou)
+        {
+            JeitoDeIr jeito = _jeitoDoPiloto;
+            _jeitoDoPiloto = null;
+            _pilotoDestino = null;
+
+            // Fala antes de mexer no jogo: se a limpeza falhar, o aviso já saiu.
+            bool forcadoNoAr = situacaoMudou && jeito.EstaNoAr;
+            Fala.Pedir(forcadoNoAr ? fim.Aviso + " Você está no ar." : fim.Aviso,
+                forcadoNoAr ? PrioridadeDaFala.Critica : fim.Prioridade);
+            Log.Info(fim.Aviso);
+
+            Ped jogador = jeito.Jogador;
+            if (!jogador.Exists())
+                return;
+
+            jeito.Encerrar();
+            if (!situacaoMudou || jeito.TarefaAindaEhMinha())
+                jogador.Task.ClearAll();
+        }
+
+        /// <summary>
+        /// A seta pra cima abre o celular do jogo. Enquanto ela muda a altitude, o
+        /// celular fica guardado; se já estiver na mão, as setas são dele.
+        /// </summary>
+        private void SegurarCelularNoVoo()
+        {
+            if (_jeitoDoPiloto.TemAltitude && _teclasLigadas
+                && _teclas.TeclaDe(Acoes.AumentarAltitudeDoPiloto) == Keys.Up && !CelularNaMao())
+                Game.DisableControlThisFrame(GTA.Control.Phone);
+        }
+
+        private static bool CelularNaMao() => ScriptRodando(Game.GenerateHash(ScriptDoCelularNaMao));
+
+        /// <summary>Posição do waypoint do mapa, com a altura do chão, ou null se não há waypoint.</summary>
+        private static Vector3? LerWaypoint()
+        {
+            if (!Game.IsWaypointActive)
+                return null;
+
+            Vector3 posicao = World.WaypointPosition;
+            float chao = World.GetGroundHeight(new Vector2(posicao.X, posicao.Y));
+            if (chao > 0f)
+                posicao.Z = chao;
+
+            return posicao;
+        }
+    }
+}

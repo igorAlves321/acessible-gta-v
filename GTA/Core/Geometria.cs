@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using GTA;
 using GTA.Math;
 
@@ -53,6 +54,21 @@ namespace GtaAcessivel
             Vector3 adiante = DirecaoNoChao(quem.ForwardVector);
             frente = Vector3.Dot(adiante, rumo);
             direita = Vector3.Dot(ADireitaDe(adiante), rumo);
+        }
+
+        /// <summary>O próprio centro e, depois, anéis cada vez maiores em volta dele, na mesma altura.</summary>
+        public static IEnumerable<Vector3> PontosEmVolta(Vector3 centro, float passo, float raioMaximo, int porAnel)
+        {
+            yield return centro;
+            for (float raio = passo; raio <= raioMaximo; raio += passo)
+            {
+                for (int i = 0; i < porAnel; i++)
+                {
+                    double angulo = 2.0 * Math.PI * i / porAnel;
+                    yield return centro + new Vector3(
+                        (float)Math.Cos(angulo) * raio, (float)Math.Sin(angulo) * raio, 0f);
+                }
+            }
         }
     }
 }

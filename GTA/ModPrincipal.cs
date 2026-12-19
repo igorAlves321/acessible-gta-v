@@ -109,6 +109,8 @@ namespace GtaAcessivel
             [Acoes.AlternarPilotoAutomatico] = AlternarPilotoAutomatico,
             [Acoes.AumentarVelocidadeDoPiloto] = AumentarVelocidadeDoPiloto,
             [Acoes.DiminuirVelocidadeDoPiloto] = DiminuirVelocidadeDoPiloto,
+            [Acoes.AumentarAltitudeDoPiloto] = AumentarAltitudeDoPiloto,
+            [Acoes.DiminuirAltitudeDoPiloto] = DiminuirAltitudeDoPiloto,
             [Acoes.ProximoMarcador] = () => PercorrerMarcadores(1),
             [Acoes.MarcadorAnterior] = () => PercorrerMarcadores(-1),
             [Acoes.DirecaoERastreamento] = DirecaoERastreamento,
