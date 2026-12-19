@@ -1,0 +1,110 @@
+# Como funciona o mod
+
+Este é o primeiro de três arquivos de ajuda:
+
+1. **Como funciona** (este): ativar, teclas, controle e todas as opções.
+2. [Cidade e mobilidade](2-cidade-e-mobilidade.md): andar, dirigir, achar lugares e não se perder.
+3. [Missões, combate e celular](3-missoes-combate-e-celular.md): jogar a história, lutar, usar o celular e o menu de pausa.
+
+## O que ele é
+
+O GTA Acessível deixa o modo história do GTA V jogável sem enxergar. Ele fala pelo seu leitor de tela (NVDA, JAWS ou a voz do Windows) e toca bipes que mostram onde estão as coisas. Use fone de ouvido: muitos sons dizem o lado.
+
+Ele só funciona no modo história. **Nunca entre no GTA Online com o mod instalado.** O jogo fecha sozinho, e mod no Online pode dar banimento.
+
+## Como ativar
+
+Instalar está explicado no [README](../../README.md), em "Requisitos" e "Onde colocar os arquivos". Com tudo no lugar:
+
+1. Abra o leitor de tela.
+2. Ligue o NumLock. Sem ele, as teclas do mod não funcionam.
+3. Abra o GTA V no modo história.
+4. Espere. A tela inicial e o carregamento são mudos, porque o mod só começa dentro da partida.
+5. Quando ouvir **"GTA Acessível carregado. Modo história"**, pode jogar.
+
+Não precisa ligar mais nada: ele já começa ativo. Ctrl+NumPad 2 desliga e liga as teclas do mod.
+
+## As duas formas de usar
+
+- **Pelas teclas:** cada coisa tem uma tecla no teclado numérico. É o jeito mais rápido.
+- **Pelo menu do mod:** só existe na fala, não aparece na tela e não para o jogo. Quase tudo está nele, e é por ele que se joga no controle.
+
+## Pelo teclado
+
+**Onde estou e o que tem perto**
+
+- NumPad 0: rua, bairro e quanto dinheiro você tem.
+- Ctrl+NumPad 0: hora e data do jogo.
+- NumPad Barra: um toque diz o que tem em volta, dois toques o que tem à frente, e segurar diz onde você está.
+- NumPad 4, 5, 6 e 8: veículos, portas, pessoas e objetos por perto.
+- NumPad ponto: um toque diz pra onde você está virado, e dois ligam o bipe até o destino.
+
+**Ir pros lugares**
+
+- NumPad Mais e NumPad Menos: próximo marcador do mapa e o anterior.
+- NumPad asterisco: liga e desliga o piloto automático.
+- Ctrl+NumPad asterisco: troca o modo do assistente de direção.
+- Ctrl+NumPad Barra: liga e desliga o radar de bipes.
+
+**Menu do mod**
+
+- NumPad 7 e 9: menu anterior e próximo.
+- NumPad 1 e 3: item anterior e próximo.
+- NumPad 2: escolhe o item.
+
+**O mod em si**
+
+- Ctrl+NumPad 2: liga e desliga as teclas do mod.
+- Ctrl+Shift+NumPad 0: lê de novo o arquivo de configuração.
+- F11: recarrega o mod, se estiver configurado no Script Hook V .NET.
+
+## Pelo controle
+
+Feito com o controle do Xbox em mente.
+
+1. **Segure o R3** (apertar o analógico direito) **e aperte o R1** (RB). O menu do mod abre.
+2. **Direcional pra cima e pra baixo:** anda nos itens.
+3. **Direcional pros lados:** troca de menu.
+4. **A:** escolhe.
+5. **B**, ou R3 e R1 de novo: fecha.
+
+Aperte o R3 primeiro. Se o R1 for antes, o personagem pode se encostar numa parede pra se proteger, que é o que o R1 faz no jogo.
+
+Com o menu aberto o jogo continua. Você ainda anda, olha, mira, atira, acelera e freia. Os outros botões ficam pro menu até você fechar.
+
+O primeiro menu é o **Comandos**, que tem o que no teclado é tecla: onde estou, o que tem em volta, marcadores, bipe, piloto automático, listas, radar e hora.
+
+O **Start** abre o menu de pausa, que o mod também lê.
+
+Pra trocar os botões, mude `Atalho` em `Controle`, no arquivo de configuração. Exemplo: `"L3+R1"`. O menu também fecha sozinho quando começa uma cena, quando você passa pro teclado ou quando chega uma ligação.
+
+## Os menus do mod
+
+- **Comandos:** as ações que no teclado têm tecla própria.
+- **Jogador:** vida, colete, procurado, arma, munição, situação e dinheiro.
+- **Veículo:** velocidade, motor, lataria, pneus, faróis e mais.
+- **Mundo:** lugar, direção, hora, data e clima.
+- **Combate:** inimigos por perto e os avisos de luta.
+- **Avisos a pé:** queda, água, veículo vindo, portas e itens.
+- **Direção:** assistente, encostar o carro, estilo do piloto e avisos de rua.
+- **Teleporte:** waypoint, marcador, casa, loja de armas, oficina, hospital e outros.
+- **Criar veículo:** escolha a categoria e depois o modelo.
+- **Funções:** reparar e desvirar o veículo, encher vida e colete, nível de procurado, marcar waypoint aqui.
+- **Extras:** tumulto, fogo e bebidas.
+- **Seguranças:** chamar seguranças e o mordomo.
+- **Idioma:** português, inglês, espanhol ou o do Windows.
+
+Ao andar, o menu toca os mesmos sons dos menus do GTA. Pra tirar, ponha `"SonsDosMenus": false` na configuração.
+
+Item que é uma **ação**: escolher faz na hora. Item que é um **valor**, como Vida: escolher faz o mod acompanhar, e ele fala sozinho quando o valor muda. Escolha de novo pra parar.
+
+## Configuração
+
+As opções principais mudam pelos menus e ficam guardadas. O resto está em `Documentos\Rockstar Games\GTA V\ModSettings\gtaAcessivel.json`, um arquivo de texto. O README explica cada linha. Depois de mudar, aperte Ctrl+Shift+NumPad 0 no jogo.
+
+## Quando algo dá errado
+
+- **O mod ficou mudo no meio do jogo:** provavelmente você saiu com Alt+Tab, e o jogo abriu a pausa que congela o mod. Volte pro jogo e aperte Esc uma vez. Pra evitar, vá em Configurações, Gráficos, e desligue "Pausar quando o jogo sai da frente".
+- **As teclas não respondem:** confira o NumLock. Se ele estiver ligado, aperte Ctrl+NumPad 2.
+- **Parou de falar depois de uma atualização do jogo:** o Script Hook V precisa de versão nova. Espere ela sair.
+- **Outro erro:** o mod fala que deu erro e anota em `gtaAcessivel.log`, na mesma pasta da configuração. Mande esse arquivo pra quem cuida do mod.

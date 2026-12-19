@@ -4,6 +4,14 @@ Mod para GTA V que torna o jogo acessível.
 
 O objetivo é deixar o modo história do GTA V de PC jogável por pessoas cegas, com fala pelo leitor de tela (NVDA, JAWS etc.) e sons de orientação. O projeto ainda está no começo: por enquanto ele fala quando carrega, diz onde você está e diz a data e a hora do jogo.
 
+## Aprender a jogar
+
+Os arquivos de ajuda ensinam a usar o mod, do começo:
+
+1. [Como funciona](docs/ajuda/1-como-funciona.md): ativar, teclas, controle e as opções.
+2. [Cidade e mobilidade](docs/ajuda/2-cidade-e-mobilidade.md): andar, dirigir e achar lugares.
+3. [Missões, combate e celular](docs/ajuda/3-missoes-combate-e-celular.md): a história, a luta, o celular e o menu de pausa.
+
 ## Aviso importante: só modo história
 
 Não entre no GTA Online com este mod (nem com o Script Hook V) instalado. Mods no online podem dar banimento.
@@ -93,6 +101,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | Ctrl+NumPad 0 | Fala a hora e a data do jogo |
 | Ctrl+NumPad 2 | Liga e desliga todas as teclas do mod |
 | Ctrl+Shift+NumPad 0 | Recarrega a configuração sem fechar o jogo |
+| F11 | Recarrega o mod inteiro sem fechar o jogo (é do Script Hook V .NET, veja abaixo) |
 | NumPad 4 | Lista os veículos por perto |
 | NumPad 5 | Lista as portas e portões por perto |
 | NumPad 6 | Lista as pessoas por perto |
@@ -105,21 +114,25 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | NumPad ponto, um toque | Fala pra onde você está virado (norte, nordeste...) |
 | NumPad ponto, dois toques | Liga ou desliga o bipe que guia até o waypoint. Sem waypoint, guia até o marcador mais perto |
 | Ctrl+NumPad asterisco | Troca o modo do assistente de direção: Desligado, Assistivo, Completo |
-| Esc | Abre o menu de pausa sem pausar, pro mod conseguir ler |
+| Esc, P ou Start do controle | Abre o menu de pausa, com o tempo do jogo parado e o mod lendo |
 | NumPad Barra (/) | Um toque: o que tem em volta. Dois toques: o que tem à frente. Segurar: onde estou |
 | Ctrl+NumPad Barra | Liga e desliga o radar de bipes |
 | NumPad 7 / 9 | Menu do mod: menu anterior ou próximo |
 | NumPad 1 / 3 | Menu do mod: item anterior ou próximo |
+| No controle, segurar R3 e apertar R1 | Abre e fecha o menu do mod: direcional anda, A escolhe, B fecha |
 | NumPad 2 | Menu do mod: escolhe o item. Comando é executado; valor passa a ser acompanhado, ou para de ser |
+
+Pra usar o F11, abra o `ScriptHookVDotNet.ini`, na pasta do GTA V, e troque `ReloadKeyBinding=None` por `ReloadKeyBinding=F11`. Serve pra testar uma versão nova do mod: copie o `GtaAcessivel.dll` pra pasta `scripts` com o jogo aberto, aperte F11 e espere o "GTA Acessível carregado".
 
 As listas vão do mais perto pro mais longe. Cada item diz o que é, a distância em metros e a direção na bússola, e a altura quando está 2 metros ou mais acima ou abaixo de você. O nome do veículo vem do próprio jogo. Pessoas são ditas pelo tipo (Homem, Mulher, Policial, Michael...). Objetos ainda não têm nome, só o tamanho. Se tiver mais itens que o limite, a lista termina com "e mais 3".
 
-O bipe sai do lado em que o alvo está, fica mais rápido quanto mais perto e mais grave quando o alvo está atrás de você. São sempre dois toques curtos e iguais: agudos e lisos no waypoint, mais graves no marcador. A uns 10 metros ele fala que você chegou e desliga. Dirigindo, ele também fala as curvas da rota do GPS do jogo.
+O bipe sai do lado em que o alvo está, fica mais rápido quanto mais perto e mais grave quando o alvo está atrás de você. São sempre dois toques curtos e iguais: agudos e lisos no waypoint, mais graves no marcador. A uns 10 metros do waypoint, ou 4 do marcador, ele fala que você chegou e desliga. Dirigindo, ele também fala as curvas da rota do GPS do jogo.
 
 ### Menu do mod
 
 O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e funciona a qualquer hora. Cada item é lido na hora, e o menu lembra onde você parou.
 
+- **Comandos:** o que no teclado tem tecla própria, como onde estou, marcadores, piloto automático e listas. Serve pra quem joga pelo controle.
 - **Jogador:** vida, colete, procurado (estrelas, e se a polícia perdeu você de vista), arma, munição, situação (a pé, nadando, caindo, em cobertura...) e dinheiro.
 - **Veículo:** velocidade, nome, motor, lataria, tanque, pneus furados, posição (no chão, no ar, de cabeça pra baixo), faróis, passageiros, altura do chão e trem de pouso. A pé, diz "sem veículo".
 - **Mundo:** lugar, pra onde você está virado, hora, data, clima e próximo clima.
@@ -129,6 +142,10 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Seguranças:** chamar e comandar seguranças, e o mordomo, que traz um veículo ou dirige pra você (veja a parte deles abaixo).
 - **Extras:** começar e parar um tumulto, ver a situação dele, achar e apagar fogo, e tomar refrigerante ou cerveja (veja a parte deles abaixo).
 - **Funções:** reparar e desvirar o veículo, encher vida e colete, subir e baixar o nível de procurado, marcar waypoint onde você está.
+
+Andar e escolher tocam os sons dos menus do jogo. Desligue com `SonsDosMenus: false`.
+
+**No controle do Xbox,** segure o R3 (analógico direito) e aperte o R1 (RB) pra abrir. O direcional anda: cima e baixo nos itens, lados nos menus. A escolhe e B fecha. Com ele aberto, você continua andando, olhando, mirando, atirando e dirigindo, e os outros botões ficam pro menu.
 
 Num item de valor, NumPad 2 **acompanha** o item: ele passa a ser falado sozinho quando muda, no máximo a cada 3 segundos. Dá pra acompanhar vários. Ex.: acompanhe Vida e ela é falada quando você se machuca; acompanhe Lugar e o mod fala cada rua nova. Aperte de novo no mesmo item pra parar. A lista de acompanhados zera quando o jogo fecha.
 
@@ -177,6 +194,9 @@ No banco do motorista de um carro, moto ou caminhão, o NumPad asterisco passa a
 - Marcar um waypoint no meio do caminho troca o destino.
 - Na chegada ele diz "Chegou ao destino" e devolve o controle.
 - Se o carro ficar parado uns 8 segundos longe do destino, ele refaz a rota.
+- Se o destino é um marcador escolhido com NumPad Mais, ele entra devagar no marcador, até dentro de garagem. Se não der, para e diz a que distância ficou.
+- Se o marcador escolhido é de alguém dirigindo, ele persegue o carro da pessoa, sem esperar sinal: avisa quem está na frente, se ela está escapando e quando alcança. As setas mudam o limite de velocidade. Escolher outro marcador larga a perseguição e vai até ele.
+- No menu "Direção", "Estilo do piloto de carro" escolhe entre calmo (respeita sinal, começa a 50 km/h) e corrida (não espera sinal, começa a 130 km/h e, seguindo alguém, tenta passar na frente). Corrida também serve pra fugir da polícia.
 - Sair do banco do motorista ou o carro quebrar desliga o piloto, falando o motivo.
 - As setas só mudam a velocidade com o piloto ligado. Fora dele, continuam sendo do jogo (celular).
 
@@ -203,21 +223,50 @@ Quando ele freia sozinho, fala "Freio automático".
 
 No Assistivo e no Completo, o mod também avisa quando você sai da pista, entra na contramão, chega num cruzamento, vai rápido demais pra uma curva forte (só no Assistivo) ou acelera sem sair do lugar. No menu Direção, cada aviso de rua pode ser fala, tom ou desligado; o de carro preso liga e desliga.
 
-No **Completo**, você acelera e o mod segura o carro na faixa, reduz antes das curvas e mantém distância do carro da frente. Mexeu no volante, o controle é seu na hora. Se o mod não souber onde está a faixa, ele solta o volante e avisa. Nos cruzamentos, quem escolhe o caminho é você. Com o menu de pausa aberto pelo mod, que não pausa o jogo, ele continua guiando.
+No **Completo**, você acelera e o mod segura o carro na faixa, reduz antes das curvas e mantém distância do carro da frente. Mexeu no volante, o controle é seu na hora. Se o mod não souber onde está a faixa, ele solta o volante e avisa. Nos cruzamentos, quem escolhe o caminho é você. Com o menu de pausa aberto, o tempo para e o carro também.
 
 **Encostar o carro**, no menu Direção, reduz na sua faixa e depois para o carro na beira direita da pista. Freio ou volante cancela. Na contramão ele não encosta.
 
 ### Menu de pausa e celular
 
-O pause de verdade do GTA V congela o mod, e aí ele não fala nada. Por isso o **Esc** abre o mesmo menu de pausa sem pausar o jogo, e o mod lê. O **P** continua abrindo o pause normal, que fica mudo.
+O pause de verdade do GTA V congela o mod, e aí ele não fala nada. Por isso o **Esc**, o **P** e o **Start** do controle abrem o mesmo menu, com tudo no mesmo lugar, mas quem para o tempo é o mod, que continua lendo. Só durante uma cena ou a troca de personagem o tempo não para.
 
 - Dentro do menu, mexa com as setas ou WASD, Enter pra entrar e Backspace ou Esc pra voltar. Esc na barra de abas fecha o menu.
-- Ao abrir ele diz "Menu de pausa, Mapa, aba". Na barra de abas, esquerda e direita dizem o nome da aba. O nome vem do próprio jogo, no idioma em que ele está (em português, se o jogo estiver em português).
-- Dentro de uma aba, cada opção nova diz "Item desconhecido". O jogo não entrega o texto da opção, e os nomes ainda não foram mapeados. O mod não chuta nome.
-- O celular diz quando abre (com a marca do aparelho: iFruit, Badger ou Facade), quando fecha, qual app abriu (Contatos, Mensagens, E-mail, Internet, Câmera...) e o número da opção focada ("Item 3"). Ao voltar pra tela inicial, diz "Tela inicial".
-- Com o menu de pausa aberto, o celular fica quieto.
+- Ao abrir ele diz "Menu de pausa. Mapa, aba". Na barra de abas, esquerda e direita dizem o nome da aba.
+- Em **Configurações**, ele diz a categoria, o nome da opção e o valor: "Legendas: desligado", "Volume da música: 9 de 10". Esquerda e direita mudam e ele fala o valor novo. Cada toque muda um passo, mesmo segurando. Numa lista, Enter também avança.
+- O jogo só grava ao fechar o menu. Nessa hora o mod confere e, se algum valor falado não bateu, diz o certo.
+- Em **Configurar teclas**, ele diz o comando e a tecla principal: "Correr: Shift esquerdo". Enter troca: aperte a tecla nova e ele fala como ficou.
+- Avisos do jogo que pedem resposta são lidos, no idioma do jogo.
+- **Mapa:** na aba, diz onde você está. Com Enter você entra no mapa. As setas pulam de marcador em marcador, e ele diz o nome, o lugar e a distância de você. W, A, S e D movem o cursor: solte, e ele diz onde parou e o marcador mais perto. Enter marca o destino, e Enter de novo no mesmo lugar tira. Dentro de uma casa o jogo abre a planta dela, e ali não dá pra marcar: Caps Lock troca pro mapa da cidade. O tempo do jogo só anda enquanto você mexe no mapa, porque sem isso o jogo não move o cursor.
+- **Resumo:** o objetivo da missão e os últimos diálogos e ajudas que apareceram na tela. O mod só conhece o que apareceu depois que ele carregou. Precisa do Script Hook V .NET 3.7.0-nightly de dezembro de 2026 ou mais novo; sem ele, o mod avisa.
+- **Estatísticas:** os números principais de cada categoria. Esquerda e direita trocam de personagem.
+- **Jogo:** o nome das missões pra repetir, e quantos jogos salvos existem e qual é o mais novo. Cuidado: Enter numa missão da lista começa ela na hora.
+- O que ele ainda não lê: o texto das notificações, o nome de cada jogo salvo quando há mais de um (aí ele diz só o número), o valor das opções de salvamento, do Rockstar Editor e da estação de rádio, e a tecla secundária. Onde não sabe o nome, diz "Item desconhecido".
+- Se você sair do jogo com Alt+Tab, ele abre o pause que congela o mod, e tudo fica mudo até você apertar Esc. Pra evitar, desligue em Configurações, Gráficos, "Pausar quando o jogo sai da frente".
+- O celular diz "Celular" ao abrir e "Celular guardado" ao guardar. A tela inicial é uma grade de três por três e começa no meio, em Contatos: as setas andam pros quatro lados, e o mod diz o nome do app e quantas novidades tem ("E-mail, 1 novo").
+- Dentro dos apps ele diz o nome de cada linha: o contato, quem mandou a mensagem, o remetente e o assunto do e-mail, o ajuste com o valor ("Ringtone: Ringtone 2") e os itens da checklist. Abrir uma mensagem ou um e-mail lê o texto inteiro. Os nomes de pessoas e empresas vêm do jogo, no idioma dele.
+- Numa ligação, ele diz com quem é e lê as opções que aparecem. No serviço de emergência: "Qual serviço? Bombeiros", e as setas andam por ambulância e polícia. Nas perguntas de sim ou não, diz qual tecla responde o quê. Quando alguém liga, diz quem é. Também lê o menu que alguns contatos abrem: ligar, sair juntos ou cancelar o encontro.
+- No celular, o mod ainda não lê as páginas da Internet, a câmera e os números do progresso na checklist. Numa versão do jogo que não seja a 3889, ele avisa e diz só os números.
+- Com o menu de pausa aberto, o celular fica quieto. Com o celular na mão, o Esc é dele.
 
 Desligue tudo com `LeitorDeMenuECelular: false`. Aí o Esc volta a pausar normalmente. Ctrl+NumPad 2 (teclas do mod desligadas) também devolve o Esc pro jogo.
+
+### Idioma
+
+O mod fala em português, inglês ou espanhol. Ele usa o idioma do Windows; se for um que o mod não tem, fala em inglês. Pra trocar, vá com NumPad 7 ou 9 até o menu **Idioma** e aperte NumPad 2: ele passa por automático, português, inglês e espanhol, e já confirma no idioma novo.
+
+Os textos do próprio jogo seguem o idioma do jogo. Se o jogo está em outro idioma, o mod traduz as opções do celular e os marcadores comuns do mapa, e os nomes de pessoas e empresas ficam como são.
+
+Cada idioma é um arquivo de texto em `scripts\GtaAcessivel\idiomas\`, com uma linha `texto em português=tradução` por fala. Pra fazer um novo, copie o `en.txt` com o código do idioma no nome (`fr.txt`) e traduza o lado direito. O que faltar sai em português e fica anotado no log.
+
+### Trocar de personagem
+
+Segure o **Alt esquerdo** (no controle, o direcional pra baixo) pra abrir a roda. O mod diz quem está destacado, quem é o atual e quem mais já está liberado na história.
+
+- Escolha com as setas: esquerda Michael, cima Franklin, direita Trevor. O mouse e o analógico direito também escolhem. Solte pra trocar.
+- Embaixo fica o GTA Online. As setas não vão pra lá, e se o mouse for, o mod avisa pra não soltar.
+- Sem a roda: F5 é Michael, F6 é Franklin, F7 é Trevor. Não aperte F8, que é o Online.
+- O lugar da roda na memória muda a cada versão do jogo. Numa versão que o mod não conhece, ele avisa e sobram as teclas F5 a F7.
 
 ### Radar de bipes
 
@@ -241,7 +290,7 @@ Se o radar não tiver conseguido olhar, ele fala "O radar não conseguiu olhar a
 
 ## Extrator do menu de pausa
 
-O `ExtratorGtaAcessivel.exe` tira o `pausemenu.xml` de dentro dos arquivos `.rpf` da sua cópia do jogo. É dele que vão sair os nomes das opções do menu de pausa. Roda uma vez só, não vai junto do mod e não muda nada no jogo.
+O `ExtratorGtaAcessivel.exe` tira o `pausemenu.xml` de dentro dos arquivos `.rpf` da sua cópia do jogo. O leitor do menu de pausa não precisa mais dele, e na versão 3889 do jogo ele não acha todas as chaves. Roda uma vez só, não vai junto do mod e não muda nada no jogo.
 
 1. Pegue o `ExtratorGtaAcessivel.exe` e o `ExtratorGtaAcessivel.exe.config` em `Extrator/bin/Release/`, ou no artefato do build no GitHub.
 2. Abra um prompt de comando e rode o extrator passando a pasta do jogo entre aspas:
@@ -260,6 +309,7 @@ O `gtaAcessivel.json` fica assim:
 
 ```json
 {
+  "Idioma": "Automatico",
   "UsarSapiSeNaoHouverLeitor": true,
   "AnunciarAoCarregar": true,
   "RaioDasListasDeProximidade": 25.0,
@@ -271,6 +321,11 @@ O `gtaAcessivel.json` fica assim:
   "SegurarAceleradorColadoEmObstaculo": true,
   "NavegacaoCurvaACurva": true,
   "LeitorDeMenuECelular": true,
+  "SonsDosMenus": true,
+  "Controle": {
+    "Ligado": true,
+    "Atalho": "R3+R1"
+  },
   "Teclas": {
     "FalarLocalizacao": "NumPad0",
     "FalarDataEHora": "Ctrl+NumPad0",
@@ -320,6 +375,7 @@ O `gtaAcessivel.json` fica assim:
     "Volume": 0.5
   },
   "Direcao": {
+    "EstiloDoPiloto": "Calmo",
     "AvisoDeSaidaDaPista": "Fala",
     "AvisoDeContramao": "Fala",
     "AvisoDeCruzamento": "Fala",
@@ -356,6 +412,7 @@ O `gtaAcessivel.json` fica assim:
 }
 ```
 
+- **Idioma:** `Automatico` usa o do Windows. Ou `pt`, `en`, `es`, ou o nome de outro arquivo da pasta de idiomas.
 - **UsarSapiSeNaoHouverLeitor:** se nenhum leitor de tela estiver aberto, fala com a voz do Windows.
 - **AnunciarAoCarregar:** fala "GTA Acessível carregado" quando o jogo termina de carregar.
 - **RaioDasListasDeProximidade:** até quantos metros as listas procuram.
@@ -367,7 +424,9 @@ O `gtaAcessivel.json` fica assim:
 - **VolumeDosTonsDoAssistente:** de 0 a 1.
 - **SegurarAceleradorColadoEmObstaculo:** com `false`, o assistente não segura o carro parado perto de um obstáculo.
 - **NavegacaoCurvaACurva:** dirigindo com o bipe do alvo ligado, fala as curvas da rota do GPS do jogo ("Vire à esquerda em 120 metros", depois "Vire à esquerda agora"). Com `false`, fica só o bipe.
-- **LeitorDeMenuECelular:** com `false`, o mod não lê o menu de pausa nem o celular, e o Esc volta a pausar o jogo.
+- **LeitorDeMenuECelular:** com `false`, o mod não lê o menu de pausa nem o celular, e o Esc, o P e o Start voltam a pausar o jogo.
+- **SonsDosMenus:** com `false`, o menu do mod não toca os sons do jogo.
+- **Controle:** `Ligado: false` desliga o menu pelo controle. `Atalho` são os botões que abrem o menu do mod. Segure o primeiro e aperte o outro. Valem R1, R2, R3, L1, L2, L3, A, B, X, Y e os nomes do Xbox (RB, RT, RS, LB, LT, LS).
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
 - **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. O resto liga e desliga cada aviso, e também está no menu.
 - **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `VolumeDosTons` vai de 0 a 1. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
@@ -387,8 +446,9 @@ GTA/                      o projeto do mod
   Proximidades.cs         recurso: listas de veículos, portas, pessoas e objetos por perto
   Marcadores.cs           recurso: marcadores do mapa, waypoint e bipe até o alvo
   CurvaACurva.cs          recurso: curvas da rota do GPS faladas ao dirigir
-  LeitorDeMenu.cs         recurso: Esc abre o menu de pausa sem pausar e o mod lê
-  LeitorDeCelular.cs      recurso: lê o celular (abrir, fechar, app, opção)
+  MenuDePausa/            recurso: Esc, P e Start abrem o menu de pausa e o mod lê
+  Personagens/            recurso: fala quem está destacado na roda de personagens
+  Celular/                recurso: lê o celular, com uma classe por tela (início, contatos, ligação, mensagens, e-mail, ajustes, checklist)
   ProtecaoOnline.cs       recurso: aviso ao entrar no GTA Online
   Piloto/                 recurso: piloto automático, com uma classe por jeito de ir (carro, a pé, helicóptero, avião, barco)
   Radar/                  recurso: radar de bipes
@@ -407,11 +467,14 @@ GTA/                      o projeto do mod
     MenuDoMod.cs          navegar e acompanhar itens
     MenuDoJogador.cs, MenuDoVeiculo.cs, MenuDoMundo.cs   os itens de cada menu
     Acompanhamento.cs     itens falados sozinhos quando mudam
+  Controle/               recurso: o menu do mod pelo controle (R3 e R1)
   Configuracao.cs         gtaAcessivel.json e nomes das ações
   Tolk.cs                 ponte direta pro Tolk.dll
+  Idiomas/                idioma da fala: Idioma.cs (qual é e as traduções), Texto.cs (traduz uma fala) e a troca pelo menu
   Core/                   peças que todo recurso usa
     Fala.cs               fala com prioridade (Ambiente, Informativa, Crítica)
     Sons.cs               toca os .wav com o NAudio
+    SonsDoJogo.cs         os sons de navegar dos menus do jogo
     Tons.cs               gera tons na hora (avisos que mudam de altura, nota que desliza, lado do fone)
     Sonda.cs              cápsula lançada no mundo pra achar parede, sem travar o tick
     Geometria.cs          distância, lado e direção no plano do chão
@@ -439,16 +502,18 @@ GTA/                      o projeto do mod
     TextoDePosicao.cs     "12 metros, à direita, acima"
     MomentoDoJogo.cs      diz se dá pra agir agora, ou o motivo
     FiltroDeRepeticao.cs  ignora tecla segurada
-    Idioma.cs             português do Brasil pra números e datas
+    TextosNaTela.cs       a legenda e a caixa de ajuda que estão na tela
+    MemoriaDoJogo.cs      ler a memória dos scripts do jogo
     Teclas.cs             converte "Ctrl+NumPad0" em tecla e acha a ação
     Log.cs                gtaAcessivel.log
     Caminhos.cs           pastas do mod
-  scripts/                dados do mod (mapas, tabelas), vão pra scripts\GtaAcessivel\
+  scripts/                dados do mod (as traduções em idiomas/), vão pra scripts\GtaAcessivel\
 Iniciador/                IniciadorGtaAcessivel.exe, fala ao abrir e ao fechar o jogo
 Extrator/                 ExtratorGtaAcessivel.exe, tira o pausemenu.xml dos .rpf do jogo
 RecursosExternos/
   native/                 Tolk e clientes de leitor de tela (fora do Git)
   sons/                   sons .wav do mod
+docs/ajuda/               como jogar com o mod, pra quem joga
 docs/planos/              planos e anotações de cada etapa
 CHANGELOG.md              o que mudou em cada versão
 ```

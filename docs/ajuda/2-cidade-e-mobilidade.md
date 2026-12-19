@@ -1,0 +1,93 @@
+# Cidade e mobilidade
+
+Como andar, dirigir e achar lugares em Los Santos. As teclas são do mod, a não ser quando diz que são do jogo. No controle, tudo o que tem NumPad aqui está no menu do mod (segure R3 e aperte R1). Veja [Como funciona](1-como-funciona.md).
+
+## Primeiro: saber onde você está
+
+- **NumPad 0** diz a rua e o bairro.
+- **NumPad ponto**, um toque, diz pra onde você está virado.
+- **NumPad Barra**, um toque, diz o que tem na frente, à direita, atrás e à esquerda.
+- **NumPad Barra**, dois toques, varre a frente e diz onde tem passagem. Bom pra achar porta, beco ou vão.
+
+## O radar de bipes
+
+Ele fica ligado e bipa a coisa mais perto.
+
+- **O lado do fone** é o lado da coisa. Atrás toca no meio, mais grave e em dois toques.
+- **Bipe lento** é longe. **Rápido** é perto. Quase sem pausa é encostando.
+- **O som** diz o que é: macio é pessoa, áspero é carro andando, grave é parede ou poste, bem agudo é obstáculo baixo, na altura do joelho.
+- **A nota subindo** quer dizer que está chegando perto. Descendo, se afastando.
+
+Ctrl+NumPad Barra liga e desliga. Desligado, as perguntas do que tem em volta e à frente também não respondem.
+
+## Andar a pé
+
+No jogo: W, A, S e D andam, Shift corre, Espaço pula. No controle: analógico esquerdo, A pra correr, X pra pular.
+
+O mod avisa sozinho queda, água funda, veículo vindo na sua direção e quando você entra ou sai de um lugar fechado. Se quiser saber das portas e dos itens perto, ligue no menu "Avisos a pé".
+
+## Escolher um destino
+
+Há três jeitos:
+
+1. **Pelos marcadores:** NumPad Mais passa por eles, do mais perto pro mais longe, e já marca o destino e liga o bipe.
+2. **Pelo mapa:** Esc, e Enter na aba Mapa. As setas pulam de marcador em marcador, e Enter marca. W, A, S e D movem o cursor à vontade.
+3. **Por tipo de lugar:** o menu "Teleporte" leva você direto pra casa, loja de armas, oficina, hospital e outros.
+
+## Seguir o bipe
+
+Dois toques no **NumPad ponto** ligam o bipe até o destino. São dois toques curtos.
+
+1. Gire até o som ficar no meio do fone.
+2. Se ele estiver mais grave, o destino está atrás de você: vire.
+3. Ande. Quanto mais rápido, mais perto.
+4. O mod fala quando você chega.
+
+Dirigindo com o bipe ligado, ele também fala as curvas: "Vire à esquerda em 120 metros".
+
+## Pegar um carro
+
+1. **NumPad 4** lista os veículos por perto, com distância e direção.
+2. Chegue perto e aperte **F** (no controle, **Y**) pra entrar. A mesma tecla sai.
+
+Roubar carro na frente da polícia dá estrela. Sem carro por perto, use o menu "Criar veículo".
+
+## Dirigir
+
+No jogo: W acelera, S freia e dá ré, A e D viram, Espaço é o freio de mão, E buzina. No controle: RT acelera, LT freia, o analógico esquerdo vira, RB é o freio de mão.
+
+### Deixar o jogo dirigir
+
+Marque um destino, entre no carro e aperte **NumPad asterisco**. O piloto leva você e avisa quando chega.
+
+- As setas esquerda e direita mudam a velocidade. No controle, use "Piloto mais rápido" e "Piloto mais devagar", no menu Comandos.
+- Sem destino, ele passeia pela cidade.
+- No menu "Direção", o estilo **calmo** respeita o sinal, e **corrida** vai rápido e não espera.
+
+O piloto também funciona a pé, de helicóptero, de avião já voando e de barco. A pé, ele não espera os carros pra atravessar.
+
+### Dirigir você mesmo, com ajuda
+
+**Ctrl+NumPad asterisco** troca o modo do assistente. No controle, está no menu "Direção".
+
+- **Assistivo:** você dirige, e ele avisa e freia antes de bater.
+- **Completo:** você acelera, e ele segura a faixa, reduz nas curvas e mantém distância.
+
+Os sons: um tom limpo que sobe quer dizer que tem algo à frente. Um zumbido quer dizer freie agora. Um ronco grave quer dizer que você está colado num obstáculo: dê ré.
+
+Pra parar com segurança, use "Encostar o carro" no menu "Direção".
+
+## Se algo der errado
+
+- **Carro preso:** dê ré. Se não sair, use "Desvirar veículo" ou "Reparar veículo" no menu "Funções".
+- **Perdido num lugar sem saída:** use o menu "Teleporte". Evite no meio de uma missão, porque pode atrapalhar.
+- **Caiu na água:** o mod avisa água funda antes. Dentro dela, siga o bipe até a terra.
+
+## Um primeiro passeio
+
+1. NumPad 0, pra saber onde está.
+2. NumPad 4, pra achar um carro.
+3. Entre com F, ou Y no controle.
+4. NumPad Mais até ouvir um lugar que interessa.
+5. NumPad asterisco, e o piloto leva você.
+6. No caminho, aperte NumPad 0 de vez em quando pra conhecer as ruas.

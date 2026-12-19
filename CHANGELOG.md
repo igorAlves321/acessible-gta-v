@@ -16,6 +16,7 @@
 - O menu do mod toca os sons de navegar do GTA ao andar, trocar de menu e escolher. Configuração nova: `SonsDosMenus`.
 - Menu do mod pelo controle: segure R3 e aperte R1. O direcional anda, A escolhe e B fecha. Os botões mudam em `Controle`, na configuração.
 - Menu "Comandos" novo, o primeiro da lista: onde estou, marcadores, bipe, piloto, listas e radar, sem precisar do teclado numérico.
+- Arquivos de ajuda em `docs/ajuda/`.
 - Segurar esquerda ou direita numa opção do menu de pausa muda um passo só.
 - Roda de personagens (Alt esquerdo, ou direcional pra baixo no controle): fala quem está destacado antes de você soltar, quem é o atual e quem já está liberado. As setas escolhem: esquerda Michael, cima Franklin, direita Trevor.
 - Com o celular na mão, o Esc só volta ou guarda o celular, sem abrir o menu de pausa.

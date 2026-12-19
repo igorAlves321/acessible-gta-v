@@ -30,13 +30,16 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Preciso de... | Use |
 |---|---|
 | Falar | `Fala.Pedir` |
+| Escrever um texto que vai ser falado | `Texto.De("...")`, ou `Texto.De("... {0}", x)`, na hora de falar (tradução em `GTA/scripts/idiomas/`) |
 | Tocar um bipe gerado / um `.wav` | `Tons.Tocar` / `Sons.Tocar` |
+| Tocar o som de navegar dos menus do jogo | `SonsDoJogo` |
 | Distância, lado, direção no chão | `Geometria` |
 | Ponto cardeal, "à direita", "a nordeste" | `Bussola` |
 | "12 metros", "2,4 quilômetros" | `TextoDeDistancia` |
 | Veículo atual, nome dele, se é de rua | `Veiculos` |
 | Jogador ou carro, altura dos pés e do peito | `Corpo` |
 | Texto do jogo já conferido | `TextoDoJogo` |
+| Ler a memória dos scripts do jogo, saber a versão dele | `MemoriaDoJogo` |
 | Rodar só a cada N ms no tick | `Intervalo` |
 | Tempo real (nunca `Environment.TickCount`) | `Relogio.Agora` |
 | Toque, toque duplo, segurar | `GestoDeTecla` |
@@ -75,6 +78,7 @@ dotnet build -c Release
 
 - Compila no Windows e no Linux (usa os pacotes de referência do .NET Framework 4.8).
 - Saída em `GTA/bin/Release/`.
+- Com o jogo aberto também: a DLL não fica travada. Depois de copiar, F11 no jogo recarrega o mod (precisa de `ReloadKeyBinding=F11` no `ScriptHookVDotNet.ini`).
 - Se a pasta `scripts` do jogo existir, o build copia o mod pra lá (propriedade `PastaScriptsGta` no csproj, ou `-p:PastaScriptsGta="..."`).
 - Não tem teste automatizado. Teste no jogo é feito pelo Igor e pelo amigo. Depois de mudar algo, sempre diga o que testar no jogo e com quais teclas.
 
@@ -83,6 +87,7 @@ dotnet build -c Release
 - `GTA/ModPrincipal.cs`: o script. O Script Hook V .NET cria essa classe ao carregar `scripts\GtaAcessivel.dll`. Tem o ciclo de vida: construtor (log, config, teclas, Tolk), `AoTick` (a cada frame), `CriarPartesDoTick` (a lista do que roda no tick), `AoApertarTecla`, `LigarAcoes` (a tabela que liga cada ação ao método do recurso) e `AoEncerrar`.
 - `ModPrincipal` é `partial`. **Cada recurso é um arquivo em `GTA/`** que continua a mesma classe (ex.: `Localizacao.cs`), ou uma pasta quando ele é grande (`Radar/`). Não aumente o `ModPrincipal.cs` com lógica de recurso.
 - `GTA/Configuracao.cs`: `gtaAcessivel.json` em `Documentos\Rockstar Games\GTA V\ModSettings`, e a classe `Acoes` com o nome de cada ação.
+- `GTA/Idiomas/`: `Idioma.cs` (escolhe o idioma e lê `scripts/idiomas/xx.txt`), `Texto.cs` (traduz uma fala) e a troca pelo menu. O código é escrito em português, que é a chave da tradução: mudou um texto, mude a chave em `en.txt` e `es.txt`. Linha `jogo:CHAVE=texto` traduz um rótulo do jogo quando ele está em outro idioma, e `marcador:Nome=texto`, um marcador do mapa.
 - `GTA/Tolk.cs`: P/Invoke do `Tolk.dll`. Só a `Fala` usa.
 - `GTA/Core/Fala.cs`: toda fala passa por `Fala.Pedir(texto, prioridade)`. O `ModPrincipal` chama `Fala.Despachar()` uma vez no fim de cada tick: a maior prioridade interrompe, o resto entra na fila, e `Ambiente` só fala com o leitor quieto.
 - `GTA/Core/Sons.cs`: toca `.wav` de `scripts\GtaAcessivel\sons\` com NAudio.
@@ -94,6 +99,11 @@ dotnet build -c Release
 - `GTA/Piloto/`: `PilotoAutomatico.cs` (ligar, desligar, destino, motivo) e uma classe por jeito de ir, filhas de `JeitoDeIr`. Jeito novo é uma classe e uma linha em `_jeitosDeIr`.
 - `GTA/Direcao/`: assistente de direção, um arquivo por assunto (a lista está no topo do `AssistenteDeDirecao.cs`).
 - `GTA/Segurancas/`: seguranças e mordomo. `CentralDeSegurancas` recebe as ordens; serviço novo do mordomo é uma classe filha de `ServicoDoMordomo`.
+- `GTA/MenuDePausa/`: `LeitorDeMenu.cs` (abrir, fechar, conferir), `LeituraDoMenuDePausa` (do aviso do jogo pro texto da linha), `AbasDoMenuDePausa`, `ValoresDoMenu` e as tabelas: `TelasDoMenu`, `ConfiguracoesDoJogo` e `TeclasDoJogo`. Opção nova é uma linha na tabela. O conteúdo de cada categoria é uma classe filha de `ConteudoDoMenu` e uma linha em `ConteudosDoMenu`; o mapa é o `MapaDoMenu`.
+- `GTA/Celular/`: `LeitorDeCelular.cs` (abrir, guardar, app, linha focada), `MemoriaDoCelular` (os lugares da memória, por versão do jogo) e uma classe por tela, filhas de `ListaDoCelular`. Tela nova é uma classe e uma linha em `CriarListasDoCelular`.
+- `GTA/Personagens/`: `TrocaDePersonagem.cs` (fala) e `RodaDePersonagens` (lê a memória do script da roda). Versão nova do jogo é uma linha em `InicioPorVersao`.
+- `GTA/Controle/`: o menu do mod pelo controle (R3 e R1). Ação nova com tecla ganha também uma linha no `GTA/Menu/MenuDeComandos.cs`, senão quem joga no controle não chega nela.
+- `docs/ajuda/`: ensina a jogar com o mod, em linguagem simples. Mudou uma tecla ou um menu, atualize lá.
 - `GTA/Extras/`: tumulto, aviso de fogo e bebidas.
 - `GTA/Combate/`, `GTA/Arredores/` (avisos a pé), `GTA/Funcoes/` (teleporte e criar veículo) e `GTA/Menu/` (menu do mod): um recurso por pasta.
 - `GTA/ProtecaoOnline.cs`: percebe a troca pro GTA Online, fala o aviso e grava `ModSettings\gtaAcessivel-online.txt`.
@@ -123,6 +133,10 @@ dotnet build -c Release
 - **NumLock** desligado transforma NumPad0 em Insert: a tecla do mod não dispara.
 - **Antes do modo história carregar, o mod não roda.** O Script Hook V só executa scripts dentro da partida. Tela inicial, escolha de modo e carregamento ficam com o iniciador.
 - **No GTA Online o Script Hook V fecha o jogo.** O mod não impede isso e não deve tentar. Ele só avisa.
+- **O menu de pausa só grava as configurações ao fechar.** Com ele aberto, `Game.GetProfileSetting` devolve o valor antigo.
+- **Alt+Tab abre o pause que congela os scripts**, se "Pausar quando o jogo sai da frente" estiver ligado no jogo. O mod fica mudo até o Esc.
+- **Com o menu de pausa do mod aberto, o tempo do jogo está parado** (`MundoParado`), e `Game.GameTime` não anda. O que roda dentro do menu usa `Relogio.Agora`. O mapa só se move com o tempo andando, então dentro dele o tempo volta enquanto o jogador mexe (`CursorDoMapa.Mexendo`). Mudar um valor também precisa do tempo: sem ele, o menu para de responder (`ControlesDoMenu.MudandoValor`).
+- **Os globais dos scripts mudam de lugar a cada versão do jogo.** Antes de ler, confira a versão e o tamanho da lista. Errado, o mod falaria um nome trocado.
 - `GET_NAME_OF_ZONE` devolve código ("DOWNT"); o nome vem de `Game.GetLocalizedString`.
 
 ## Agentes e skills
