@@ -107,9 +107,9 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | Esc | Abre o menu de pausa sem pausar, pro mod conseguir ler |
 | NumPad Barra (/) | Um toque: o que tem em volta. Dois toques: o que tem à frente. Segurar: onde estou |
 | Ctrl+NumPad Barra | Liga e desliga o radar de bipes |
-| NumPad 7 / 9 | Menu do mod: menu anterior ou próximo (Jogador, Veículo, Mundo) |
+| NumPad 7 / 9 | Menu do mod: menu anterior ou próximo |
 | NumPad 1 / 3 | Menu do mod: item anterior ou próximo |
-| NumPad 2 | Menu do mod: acompanha o item, ou para de acompanhar |
+| NumPad 2 | Menu do mod: escolhe o item. Comando é executado; valor passa a ser acompanhado, ou para de ser |
 
 As listas vão do mais perto pro mais longe. Cada item diz o que é, a distância em metros e a direção na bússola, e a altura quando está 2 metros ou mais acima ou abaixo de você. O nome do veículo vem do próprio jogo. Pessoas são ditas pelo tipo (Homem, Mulher, Policial, Michael...). Objetos ainda não têm nome, só o tamanho. Se tiver mais itens que o limite, a lista termina com "e mais 3".
 
@@ -122,8 +122,34 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Jogador:** vida, colete, procurado (estrelas, e se a polícia perdeu você de vista), arma, munição, situação (a pé, nadando, caindo, em cobertura...) e dinheiro.
 - **Veículo:** velocidade, nome, motor, lataria, tanque, pneus furados, posição (no chão, no ar, de cabeça pra baixo), faróis, passageiros, altura do chão e trem de pouso. A pé, diz "sem veículo".
 - **Mundo:** lugar, pra onde você está virado, hora, data, clima e próximo clima.
+- **Combate** e **Avisos a pé:** consulta e liga ou desliga cada aviso (veja as partes deles abaixo).
+- **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.
+- **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo.
+- **Funções:** reparar e desvirar o veículo, encher vida e colete, subir e baixar o nível de procurado, marcar waypoint onde você está.
 
-NumPad 2 **acompanha** o item: ele passa a ser falado sozinho quando muda, no máximo a cada 3 segundos. Dá pra acompanhar vários. Ex.: acompanhe Vida e ela é falada quando você se machuca; acompanhe Lugar e o mod fala cada rua nova. Aperte de novo no mesmo item pra parar. A lista de acompanhados zera quando o jogo fecha.
+Num item de valor, NumPad 2 **acompanha** o item: ele passa a ser falado sozinho quando muda, no máximo a cada 3 segundos. Dá pra acompanhar vários. Ex.: acompanhe Vida e ela é falada quando você se machuca; acompanhe Lugar e o mod fala cada rua nova. Aperte de novo no mesmo item pra parar. A lista de acompanhados zera quando o jogo fecha.
+
+### Combate
+
+O mod avisa quando aparece inimigo, quantos são e onde está o mais próximo, e diz quando o perigo acabou. Cada inimigo próximo bipa do lado dele: um som áspero que despenca, mais grave se ele está atrás de você. Com a arma apontada, o mod diz quem está na mira e se morreu.
+
+Estalo agudo é acerto, estalo com uma nota mais aguda é tiro na cabeça, e três notas descendo é morte. Só tocam quando foi você.
+
+Ao trocar de arma, ele fala o nome e a munição, e avisa pente baixo, pente vazio e fim da munição.
+
+No menu "Combate" você consulta os inimigos e liga ou desliga cada aviso. "Prender a mira no inimigo" vem desligado: ligado, segurar o botão de mirar vira a mira pro inimigo visível mais perto do centro. Só funciona a pé e com arma de fogo.
+
+### Avisos a pé
+
+Andando a pé, o mod avisa sozinho:
+
+- **Queda ou barranco à frente**, com a altura aproximada da queda e um tom que despenca.
+- **Água funda à frente**, com um tom grave.
+- **Veículo vindo na sua direção**, com o lado e duas notas que sobem.
+- **Lugar fechado e escada de mão**, quando você entra e sai.
+- **Portas e itens de pegar por perto**, desligados de fábrica.
+
+Ligue ou desligue cada um no menu "Avisos a pé".
 
 ### Piloto automático
 
@@ -248,6 +274,28 @@ O `gtaAcessivel.json` fica assim:
     "NotaCarroParado": 480.0,
     "NotaParede": 330.0,
     "NotaObstaculoBaixo": 1320.0
+  },
+  "Combate": {
+    "AvisarInimigos": true,
+    "BiparInimigos": true,
+    "RaioDosInimigos": 80.0,
+    "FalarNaMira": true,
+    "PrenderMira": false,
+    "TonsDeAcerto": true,
+    "AvisarMunicao": true,
+    "Volume": 0.5
+  },
+  "Arredores": {
+    "AvisarQueda": true,
+    "AvisarAgua": true,
+    "AvisarVeiculoVindo": true,
+    "AvisarLugarFechado": true,
+    "AvisarEscadaDeMao": true,
+    "AvisarPortas": false,
+    "AvisarItens": false,
+    "QuedaMinima": 1.5,
+    "VolumeDosTons": 0.5,
+    "AnotarFolegoNoLog": true
   }
 }
 ```
@@ -264,6 +312,8 @@ O `gtaAcessivel.json` fica assim:
 - **NavegacaoCurvaACurva:** dirigindo com o bipe do alvo ligado, fala as curvas da rota do GPS do jogo ("Vire à esquerda em 120 metros", depois "Vire à esquerda agora"). Com `false`, fica só o bipe.
 - **LeitorDeMenuECelular:** com `false`, o mod não lê o menu de pausa nem o celular, e o Esc volta a pausar o jogo.
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
+- **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. O resto liga e desliga cada aviso, e também está no menu.
+- **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `VolumeDosTons` vai de 0 a 1. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
 - **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L` (no teclado numérico, `Add` é o Mais, `Subtract` é o Menos e `Decimal` é o ponto). Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
 
 Depois de mudar o arquivo, aperte Ctrl+Shift+NumPad 0 no jogo.
@@ -289,6 +339,9 @@ GTA/                      o projeto do mod
     RadarBipes.cs         escolhe qual zona bipa, quando e com que som
     RadarConsulta.cs      a tecla de consulta (NumPad Barra)
     ConfiguracaoDoRadar.cs, ZonaDoRadar.cs, PosturaDoRadar.cs, LequeDeSondas.cs
+  Combate/                recurso: inimigos, mira, acertos e munição
+  Arredores/              recurso: avisos a pé (queda, água, veículo vindo, portas)
+  Funcoes/                recurso: teleporte e criação de veículos
   Menu/                   recurso: menu do mod
     MenuDoMod.cs          navegar e acompanhar itens
     MenuDoJogador.cs, MenuDoVeiculo.cs, MenuDoMundo.cs   os itens de cada menu
@@ -311,6 +364,12 @@ GTA/                      o projeto do mod
     GestoDeTecla.cs       toque, toque duplo e segurar
     Numeros.cs            limitar valor, porcentagem, dar a volta numa lista
     MenuFalado.cs         menu que só existe na fala
+    Armas.cs              nome e munição da arma
+    Pessoas.cs            policial ou não, linha de visão
+    Terreno.cs            chão, água e rua mais perto
+    TesteDeEspaco.cs      diz se um espaço está livre
+    MomentoDoJogo.cs      diz se dá pra agir agora, ou o motivo
+    FiltroDeRepeticao.cs  ignora tecla segurada
     Idioma.cs             português do Brasil pra números e datas
     Teclas.cs             converte "Ctrl+NumPad0" em tecla e acha a ação
     Log.cs                gtaAcessivel.log
