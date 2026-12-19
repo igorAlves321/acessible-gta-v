@@ -1,4 +1,3 @@
-using System.Globalization;
 using GTA;
 using GTA.Math;
 using GTA.Native;
@@ -11,21 +10,19 @@ namespace GtaAcessivel
     /// </summary>
     public partial class ModPrincipal
     {
-        private static readonly CultureInfo PtBr = new CultureInfo("pt-BR");
-
         /// <summary>Rua, cruzamento (se houver), bairro e dinheiro.</summary>
         private void FalarLocalizacao()
         {
             Ped jogador = Game.Player.Character;
             string texto = DescreverLugar(jogador.Position);
-            texto += ". " + Game.Player.Money.ToString("N0", PtBr) + " dólares.";
+            texto += ". " + Game.Player.Money.ToString("N0", Idioma.PtBr) + " dólares.";
             Fala.Pedir(texto);
         }
 
         private void FalarDataEHora()
         {
             var data = World.CurrentDate;
-            Fala.Pedir(data.ToString("HH:mm", PtBr) + ", " + data.ToString("dddd, d 'de' MMMM", PtBr) + ".");
+            Fala.Pedir(data.ToString("HH:mm", Idioma.PtBr) + ", " + data.ToString("dddd, d 'de' MMMM", Idioma.PtBr) + ".");
         }
 
         public static string DescreverLugar(Vector3 posicao)

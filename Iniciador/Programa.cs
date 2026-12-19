@@ -17,10 +17,6 @@ namespace GtaAcessivel.Iniciador
 
         private static readonly string PastaDoJogo = AppDomain.CurrentDomain.BaseDirectory;
 
-        private static readonly string ArquivoMarcaOnline = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-            "Rockstar Games", "GTA V", "ModSettings", "gtaAcessivel-online.txt");
-
         [STAThread]
         private static int Main()
         {
@@ -147,8 +143,8 @@ namespace GtaAcessivel.Iniciador
         {
             try
             {
-                return File.Exists(ArquivoMarcaOnline)
-                    && File.GetLastWriteTime(ArquivoMarcaOnline) >= inicio;
+                return File.Exists(Caminhos.ArquivoMarcaOnline)
+                    && File.GetLastWriteTime(Caminhos.ArquivoMarcaOnline) >= inicio;
             }
             catch (Exception)
             {

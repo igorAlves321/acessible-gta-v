@@ -4,20 +4,18 @@ using NAudio.Wave.SampleProviders;
 
 namespace GtaAcessivel
 {
-    public enum FormaDoTom
-    {
-        /// <summary>Tom limpo.</summary>
-        Seno,
-
-        /// <summary>Tom áspero, que zumbe.</summary>
-        Serra,
-    }
-
     public enum FormaDeOnda
     {
+        /// <summary>Limpo.</summary>
         Seno,
+
+        /// <summary>Macio.</summary>
         Triangulo,
+
+        /// <summary>Oco, de videogame antigo.</summary>
         Quadrada,
+
+        /// <summary>Áspero, que zumbe.</summary>
         DenteDeSerra,
     }
 
@@ -47,7 +45,7 @@ namespace GtaAcessivel
 
     /// <summary>
     /// Tons gerados na hora (sem arquivo .wav), pra avisos que mudam de altura,
-    /// ritmo ou lado, como os do assistente de direção e os do radar.
+    /// ritmo ou lado, como os do assistente de direção, os do radar e o bipe do alvo.
     /// Uma saída de áudio estéreo só, aberta no primeiro tom, com um mixer:
     /// vários tons podem tocar juntos sem abrir um dispositivo por bipe.
     ///
@@ -96,25 +94,48 @@ namespace GtaAcessivel
             }
         }
 
+        /// <summary>
+        /// Dá outra chance à saída de som depois de uma falha (ex.: o fone foi
+        /// ligado agora). Chame quando o jogador pedir um som. Se falhar, avisa de novo.
+        /// </summary>
+        public static bool TentarDeNovo()
+        {
+            _falhou = false;
+            return Iniciar();
+        }
+
+        /// <summary>Toca um tom reto, igual nos dois lados do fone.</summary>
         /// <param name="frequencia">Em Hz.</param>
         /// <param name="duracaoMs">Duração do tom.</param>
         /// <param name="volume">De 0 a 1.</param>
-        public static void Tocar(float frequencia, int duracaoMs, FormaDoTom forma, float volume)
+        public static void Tocar(float frequencia, int duracaoMs, FormaDeOnda onda, float volume)
+        {
+            var gerador = new SignalGenerator(TaxaDeAmostragem, 1)
+            {
+                Type = TipoNoNAudio(onda),
+                Frequency = frequencia,
+                Gain = Numeros.Limitar01(volume),
+            };
+
+            Misturar(new MonoToStereoSampleProvider(gerador.Take(TimeSpan.FromMilliseconds(duracaoMs))));
+        }
+
+        /// <summary>Toca um bipe com nota que desliza, lado do fone e atraso.</summary>
+        public static void Tocar(Tom tom)
+        {
+            if (tom.Duracao > 0f && tom.Frequencia > 0f)
+                Misturar(new GeradorDeTom(tom, TaxaDeAmostragem));
+        }
+
+        /// <summary>Põe um som pra tocar junto com os que já estão tocando.</summary>
+        private static void Misturar(ISampleProvider som)
         {
             if (!Iniciar())
                 return;
 
             try
             {
-                var gerador = new SignalGenerator(TaxaDeAmostragem, 1)
-                {
-                    Type = forma == FormaDoTom.Serra ? SignalGeneratorType.SawTooth : SignalGeneratorType.Sin,
-                    Frequency = frequencia,
-                    Gain = Math.Max(0f, Math.Min(1f, volume)),
-                };
-
-                // Igual nos dois lados do fone.
-                _mixer.AddMixerInput(new MonoToStereoSampleProvider(gerador.Take(TimeSpan.FromMilliseconds(duracaoMs))));
+                _mixer.AddMixerInput(som);
             }
             catch (Exception ex)
             {
@@ -122,19 +143,18 @@ namespace GtaAcessivel
             }
         }
 
-        /// <summary>Toca um bipe com nota que desliza, lado do fone e atraso.</summary>
-        public static void Tocar(Tom tom)
+        private static SignalGeneratorType TipoNoNAudio(FormaDeOnda onda)
         {
-            if (tom.Duracao <= 0f || tom.Frequencia <= 0f || !Iniciar())
-                return;
-
-            try
+            switch (onda)
             {
-                _mixer.AddMixerInput(new GeradorDeTom(tom, TaxaDeAmostragem));
-            }
-            catch (Exception ex)
-            {
-                Log.Erro("Falha ao tocar um bipe.", ex);
+                case FormaDeOnda.Triangulo:
+                    return SignalGeneratorType.Triangle;
+                case FormaDeOnda.Quadrada:
+                    return SignalGeneratorType.Square;
+                case FormaDeOnda.DenteDeSerra:
+                    return SignalGeneratorType.SawTooth;
+                default:
+                    return SignalGeneratorType.Sin;
             }
         }
 
@@ -180,10 +200,10 @@ namespace GtaAcessivel
             {
                 _tom = tom;
                 WaveFormat = WaveFormat.CreateIeeeFloatWaveFormat(taxa, 2);
-                _ganho = Limitar(tom.Volume, 0f, 1f);
+                _ganho = Numeros.Limitar01(tom.Volume);
 
                 // Pan de potência constante: o meio não fica mais baixo que os lados.
-                double angulo = (Limitar(tom.Lado, -1f, 1f) + 1.0) * Math.PI / 4.0;
+                double angulo = (Numeros.Limitar(tom.Lado, -1f, 1f) + 1.0) * Math.PI / 4.0;
                 _ganhoEsquerda = (float)Math.Cos(angulo);
                 _ganhoDireita = (float)Math.Sin(angulo);
 
@@ -246,11 +266,6 @@ namespace GtaAcessivel
                     default:
                         return (float)Math.Sin(2.0 * Math.PI * fase);
                 }
-            }
-
-            private static float Limitar(float valor, float min, float max)
-            {
-                return valor < min ? min : (valor > max ? max : valor);
             }
         }
     }

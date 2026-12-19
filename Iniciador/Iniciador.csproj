@@ -20,6 +20,8 @@
   <ItemGroup>
     <!-- Mesma ponte pro Tolk que o mod usa. -->
     <Compile Include="..\GTA\Tolk.cs" Link="Tolk.cs" />
+    <!-- E as mesmas pastas, pra marca do Online ser lida onde o mod grava. -->
+    <Compile Include="..\GTA\Core\Caminhos.cs" Link="Caminhos.cs" />
   </ItemGroup>
 
 </Project>

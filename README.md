@@ -263,7 +263,12 @@ GTA/                      o projeto do mod
   ProtecaoOnline.cs       recurso: aviso ao entrar no GTA Online
   PilotoAutomatico.cs     recurso: piloto automático de carro até o waypoint
   AssistenteDeDirecao.cs  recurso: assistente de direção (avisa e freia antes de bater)
-  Radar.cs                recurso: radar de bipes e a tecla de consulta (NumPad Barra)
+  Radar/                  recurso: radar de bipes
+    Radar.cs              o ciclo: varrer, bipar, ligar e desligar
+    RadarVarredura.cs     acha o que tem em cada zona
+    RadarBipes.cs         escolhe qual zona bipa, quando e com que som
+    RadarConsulta.cs      a tecla de consulta (NumPad Barra)
+    ConfiguracaoDoRadar.cs, ZonaDoRadar.cs, PosturaDoRadar.cs, LequeDeSondas.cs
   Configuracao.cs         gtaAcessivel.json e nomes das ações
   Tolk.cs                 ponte direta pro Tolk.dll
   Core/                   peças que todo recurso usa
@@ -271,6 +276,16 @@ GTA/                      o projeto do mod
     Sons.cs               toca os .wav com o NAudio
     Tons.cs               gera tons na hora (avisos que mudam de altura, nota que desliza, lado do fone)
     Sonda.cs              cápsula lançada no mundo pra achar parede, sem travar o tick
+    Geometria.cs          distância, lado e direção no plano do chão
+    Bussola.cs            direção em palavras (nordeste, à direita, atrás)
+    TextoDeDistancia.cs   distância em palavras (12 metros, 2,4 quilômetros)
+    TextoDoJogo.cs        textos do jogo, só quando servem pra ser falados
+    Veiculos.cs           veículo atual, nome dele, se é de rua
+    Corpo.cs              o jogador ou o carro dele, altura dos pés e do peito
+    Intervalo.cs          roda algo só a cada N milissegundos
+    GestoDeTecla.cs       toque, toque duplo e segurar
+    Numeros.cs            limitar valor, dar a volta numa lista
+    Idioma.cs             português do Brasil pra números e datas
     Teclas.cs             converte "Ctrl+NumPad0" em tecla e acha a ação
     Log.cs                gtaAcessivel.log
     Caminhos.cs           pastas do mod
@@ -296,9 +311,9 @@ Nunca chame o `Tolk` direto. Use `Fala.Pedir("texto")`. A fala sai no fim do fra
 
 ### Como adicionar um recurso
 
-1. Crie um arquivo em `GTA/`, por exemplo `Veiculos.cs`, com `public partial class ModPrincipal` e os métodos do recurso.
+1. Crie um arquivo em `GTA/`, por exemplo `Velocimetro.cs`, com `public partial class ModPrincipal` e os métodos do recurso.
 2. Se ele usar uma tecla, adicione o nome da ação em `Acoes` e a tecla padrão em `Configuracao.Teclas`, no `Configuracao.cs`.
-3. Ligue a ação ao método no `switch` de `ExecutarAcao`, no `ModPrincipal.cs`.
+3. Ligue a ação ao método com uma linha em `LigarAcoes`, no `ModPrincipal.cs`.
 4. Se ele precisar rodar todo frame, chame ele no `AoTick`.
 5. Anote a mudança no `CHANGELOG.md`.
 

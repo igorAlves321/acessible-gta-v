@@ -86,9 +86,9 @@ namespace GtaAcessivel
             }
 
             Ped jogador = Game.Player.Character;
-            Vehicle veiculo = jogador.CurrentVehicle;
-            if (veiculo == null || !veiculo.Exists() || veiculo.IsDead
-                || veiculo.Driver != jogador || !EhVeiculoDeRua(veiculo))
+            Vehicle veiculo = Veiculos.AtualDe(jogador);
+            if (veiculo == null || veiculo.IsDead
+                || veiculo.Driver != jogador || !Veiculos.EhDeRua(veiculo))
             {
                 ZerarAssistente();
                 return;
@@ -193,7 +193,7 @@ namespace GtaAcessivel
                 if (JogadorAcelerando() && agora >= _proximoRonco)
                 {
                     _proximoRonco = agora + 700;
-                    Tons.Tocar(70f, 250, FormaDoTom.Serra, volume);
+                    Tons.Tocar(70f, 250, FormaDeOnda.DenteDeSerra, volume);
                 }
                 return;
             }
@@ -203,20 +203,20 @@ namespace GtaAcessivel
 
             if (tempo <= TempoParaZumbir)
             {
-                float urgencia = Limitar01((TempoParaZumbir - tempo) / (TempoParaZumbir - 0.2f));
+                float urgencia = Numeros.Limitar01((TempoParaZumbir - tempo) / (TempoParaZumbir - 0.2f));
                 if (agora >= _proximoTomDeFreio)
                 {
                     _proximoTomDeFreio = agora + (int)(300 - 220 * urgencia);
-                    Tons.Tocar(280f, 60, FormaDoTom.Serra, volume * (0.5f + 0.5f * urgencia));
+                    Tons.Tocar(280f, 60, FormaDeOnda.DenteDeSerra, volume * (0.5f + 0.5f * urgencia));
                 }
             }
             else if (tempo <= TempoParaAvisar)
             {
-                float urgencia = Limitar01((TempoParaAvisar - tempo) / (TempoParaAvisar - TempoParaZumbir));
+                float urgencia = Numeros.Limitar01((TempoParaAvisar - tempo) / (TempoParaAvisar - TempoParaZumbir));
                 if (agora >= _proximoTomDeAviso)
                 {
                     _proximoTomDeAviso = agora + (int)(450 - 250 * urgencia);
-                    Tons.Tocar(600f + 900f * urgencia, 70, FormaDoTom.Seno, volume * 0.7f);
+                    Tons.Tocar(600f + 900f * urgencia, 70, FormaDeOnda.Seno, volume * 0.7f);
                 }
             }
         }
@@ -225,14 +225,14 @@ namespace GtaAcessivel
         {
             var (traseiraBaixa, frenteAlta) = veiculo.Model.Dimensions;
             float meiaLargura = (frenteAlta.X - traseiraBaixa.X) / 2f;
-            float raio = Math.Max(0.4f, Math.Min(1.2f, meiaLargura));
+            float raio = Numeros.Limitar(meiaLargura, 0.4f, 1.2f);
 
             // Começa logo à frente do para-choque, perto da altura do capô.
             float altura = traseiraBaixa.Z + raio + 0.3f;
             _testeInicio = veiculo.GetOffsetPosition(new Vector3(0f, frenteAlta.Y + 0.2f, altura));
             _testeDirecao = frente;
 
-            float alcance = Math.Max(8f, Math.Min(80f, Math.Max(0f, velocidadeFrente) * (TempoParaAvisar + 0.5f) + 4f));
+            float alcance = Numeros.Limitar(Math.Max(0f, velocidadeFrente) * (TempoParaAvisar + 0.5f) + 4f, 8f, 80f);
             Vector3 fim = _testeInicio + frente * alcance;
 
             _testeFrente = ShapeTest.StartTestSweptSphere(_testeInicio, fim, raio,
@@ -260,8 +260,7 @@ namespace GtaAcessivel
             // Chão e rampa (normal apontando pra cima) não contam como obstáculo.
             if (!resultado.DidHit || resultado.SurfaceNormal.Z > 0.7f)
             {
-                _tempoAteBater = float.PositiveInfinity;
-                _distanciaAoObstaculo = float.PositiveInfinity;
+                EsquecerObstaculo();
                 return;
             }
 
@@ -280,10 +279,13 @@ namespace GtaAcessivel
             _segurando = false;
             _avisouBloqueio = false;
             _testePendente = false;
+            EsquecerObstaculo();
+        }
+
+        private void EsquecerObstaculo()
+        {
             _tempoAteBater = float.PositiveInfinity;
             _distanciaAoObstaculo = float.PositiveInfinity;
         }
-
-        private static float Limitar01(float valor) => Math.Max(0f, Math.Min(1f, valor));
     }
 }

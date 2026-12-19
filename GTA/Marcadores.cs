@@ -2,8 +2,6 @@ using System;
 using System.Collections.Generic;
 using GTA;
 using GTA.Math;
-using NAudio.Wave;
-using NAudio.Wave.SampleProviders;
 
 namespace GtaAcessivel
 {
@@ -39,6 +37,8 @@ namespace GtaAcessivel
         private const int ValidadeDaListaDeMarcadoresMs = 2000;
         private const int JanelaDoToqueDuploMs = 350;
         private const float DistanciaDeChegada = 10f;
+        private const float DuracaoDoBipeDoAlvo = 0.09f; // segundos
+        private const float VolumeDoBipeDoAlvo = 0.25f;
 
         private enum TipoDeAlvo { Nenhum, Waypoint, Marcador }
 
@@ -53,8 +53,6 @@ namespace GtaAcessivel
         private Blip _marcadorSeguido;
         private string _nomeDoMarcadorSeguido;
         private int _proximoBipeDoAlvo;
-
-        private readonly BipeDoAlvo _bipeDoAlvo = new BipeDoAlvo();
 
         /// <summary>
         /// Pra onde o jogador está indo: o marcador seguido ou, sem ele, o
@@ -100,7 +98,7 @@ namespace GtaAcessivel
             int total = _marcadores.Count;
             _indiceDoMarcador = _indiceDoMarcador < 0
                 ? (passo > 0 ? 0 : total - 1)
-                : ((_indiceDoMarcador + passo) % total + total) % total;
+                : Numeros.AndarEmCirculo(_indiceDoMarcador, passo, total);
 
             Blip marcador = _marcadores[_indiceDoMarcador];
             if (!marcador.Exists())
@@ -136,7 +134,7 @@ namespace GtaAcessivel
             {
                 _temToqueDaDirecao = true;
                 _ultimoToqueDaDirecao = agora;
-                Fala.Pedir("Virado para " + PontoCardeal(Game.Player.Character.ForwardVector) + ".");
+                Fala.Pedir("Virado para " + Bussola.PontoCardeal(Game.Player.Character.ForwardVector) + ".");
                 return;
             }
 
@@ -156,6 +154,7 @@ namespace GtaAcessivel
 
             if (Game.IsWaypointActive)
             {
+                Tons.TentarDeNovo();
                 _alvo = TipoDeAlvo.Waypoint;
                 _marcadorSeguido = null;
                 _proximoBipeDoAlvo = 0;
@@ -183,6 +182,7 @@ namespace GtaAcessivel
 
         private void SeguirMarcador(Blip marcador, string nome)
         {
+            Tons.TentarDeNovo();
             _alvo = TipoDeAlvo.Marcador;
             _marcadorSeguido = marcador;
             _nomeDoMarcadorSeguido = nome;
@@ -205,57 +205,14 @@ namespace GtaAcessivel
             try
             {
                 Ped jogador = Game.Player.Character;
-                if (!jogador.Exists())
+                if (!jogador.Exists() || !AlvoAindaExiste(out Vector3 destino))
                     return;
 
-                Vector3 destino;
-                if (_alvo == TipoDeAlvo.Waypoint)
-                {
-                    if (!Game.IsWaypointActive)
-                    {
-                        PararDeSeguir();
-                        Fala.Pedir("Waypoint removido. Bipe desligado.");
-                        return;
-                    }
-
-                    destino = World.WaypointPosition;
-                }
-                else
-                {
-                    if (_marcadorSeguido == null || !_marcadorSeguido.Exists())
-                    {
-                        PararDeSeguir();
-                        Fala.Pedir("O marcador sumiu do mapa. Bipe desligado.");
-                        return;
-                    }
-
-                    destino = _marcadorSeguido.Position;
-                }
-
-                float distancia = Distancia2D(jogador.Position, destino);
+                float distancia = Geometria.Distancia2D(jogador.Position, destino);
                 if (distancia <= DistanciaDeChegada)
-                {
-                    string onde = _alvo == TipoDeAlvo.Waypoint ? "ao waypoint" : "em " + _nomeDoMarcadorSeguido;
-                    PararDeSeguir();
-                    Fala.Pedir("Você chegou " + onde + ".", PrioridadeDaFala.Critica);
-                    return;
-                }
-
-                int agora = Game.GameTime;
-                if (agora < _proximoBipeDoAlvo)
-                    return;
-
-                // Perto bipa a cada 200 ms, a partir de 500 metros a cada 1 segundo.
-                float fatorDeDistancia = Math.Min(distancia / 500f, 1f);
-                _proximoBipeDoAlvo = agora + 200 + (int)(800 * fatorDeDistancia);
-
-                LadoDoAlvo(jogador, destino, out float frente, out float direita);
-                float frequencia = _alvo == TipoDeAlvo.Waypoint ? 660f : 440f;
-                if (frente < 0f)
-                    frequencia *= 0.75f;
-
-                var forma = _alvo == TipoDeAlvo.Waypoint ? SignalGeneratorType.Sin : SignalGeneratorType.Triangle;
-                _bipeDoAlvo.Tocar(frequencia, forma, direita);
+                    AvisarChegada();
+                else
+                    BiparAlvo(jogador, destino, distancia);
             }
             catch (Exception ex)
             {
@@ -265,9 +222,65 @@ namespace GtaAcessivel
             }
         }
 
-        private void EncerrarMarcadores()
+        /// <summary>Lê onde o alvo está. Se ele sumiu, para de seguir e avisa.</summary>
+        private bool AlvoAindaExiste(out Vector3 destino)
         {
-            _bipeDoAlvo.Dispose();
+            destino = Vector3.Zero;
+
+            if (_alvo == TipoDeAlvo.Waypoint)
+            {
+                if (Game.IsWaypointActive)
+                {
+                    destino = World.WaypointPosition;
+                    return true;
+                }
+
+                PararDeSeguir();
+                Fala.Pedir("Waypoint removido. Bipe desligado.");
+                return false;
+            }
+
+            if (_marcadorSeguido != null && _marcadorSeguido.Exists())
+            {
+                destino = _marcadorSeguido.Position;
+                return true;
+            }
+
+            PararDeSeguir();
+            Fala.Pedir("O marcador sumiu do mapa. Bipe desligado.");
+            return false;
+        }
+
+        private void AvisarChegada()
+        {
+            string onde = _alvo == TipoDeAlvo.Waypoint ? "ao waypoint" : "em " + _nomeDoMarcadorSeguido;
+            PararDeSeguir();
+            Fala.Pedir("Você chegou " + onde + ".", PrioridadeDaFala.Critica);
+        }
+
+        /// <summary>Bipa do lado do alvo: mais rápido quanto mais perto, mais grave se ele está atrás.</summary>
+        private void BiparAlvo(Ped jogador, Vector3 destino, float distancia)
+        {
+            int agora = Game.GameTime;
+            if (agora < _proximoBipeDoAlvo)
+                return;
+
+            // Perto bipa a cada 200 ms, a partir de 500 metros a cada 1 segundo.
+            float fatorDeDistancia = Math.Min(distancia / 500f, 1f);
+            _proximoBipeDoAlvo = agora + 200 + (int)(800 * fatorDeDistancia);
+
+            Geometria.LadoDoAlvo(jogador, destino, out float frente, out float direita);
+            bool ehWaypoint = _alvo == TipoDeAlvo.Waypoint;
+            float nota = ehWaypoint ? 660f : 440f;
+
+            Tons.Tocar(new Tom
+            {
+                Frequencia = frente < 0f ? nota * 0.75f : nota,
+                Duracao = DuracaoDoBipeDoAlvo,
+                Volume = VolumeDoBipeDoAlvo,
+                Lado = direita,
+                Onda = ehWaypoint ? FormaDeOnda.Seno : FormaDeOnda.Triangulo,
+            });
         }
 
         private void AtualizarListaDeMarcadores()
@@ -296,7 +309,8 @@ namespace GtaAcessivel
                 _marcadores.Add(marcador);
             }
 
-            _marcadores.Sort((a, b) => Distancia2D(aqui, a.Position).CompareTo(Distancia2D(aqui, b.Position)));
+            _marcadores.Sort((a, b) => Geometria.Distancia2D(aqui, a.Position)
+                .CompareTo(Geometria.Distancia2D(aqui, b.Position)));
 
             if (atual != null)
                 _indiceDoMarcador = _marcadores.FindIndex(m => m.Handle == atual.Handle);
@@ -371,189 +385,11 @@ namespace GtaAcessivel
         {
             Ped jogador = Game.Player.Character;
             Vector3 aqui = jogador.Position;
-            float distancia = Distancia2D(aqui, destino);
 
-            LadoDoAlvo(jogador, destino, out float frente, out float direita);
-            return FalarDistancia(distancia) + " " + DirecaoNaBussola(destino.X - aqui.X, destino.Y - aqui.Y)
-                + ", " + LadoRelativo(frente, direita);
-        }
-
-        /// <summary>Ponto cardeal pra onde uma direção aponta, sem preposição ("nordeste"). No mapa do GTA, Y cresce pro norte e X pro leste.</summary>
-        private static string PontoCardeal(Vector3 direcao)
-        {
-            // Graus no sentido do relógio a partir do norte.
-            double graus = Math.Atan2(direcao.X, direcao.Y) * 180.0 / Math.PI;
-            if (graus < 0)
-                graus += 360.0;
-
-            string[] nomes = { "norte", "nordeste", "leste", "sudeste", "sul", "sudoeste", "oeste", "noroeste" };
-            int fatia = (int)Math.Floor((graus + 22.5) / 45.0) % 8;
-            return nomes[fatia];
-        }
-
-        /// <summary>Onde o alvo está em relação a quem anda: à frente, à direita, atrás...</summary>
-        private static string LadoRelativo(float frente, float direita)
-        {
-            // Graus no sentido do relógio a partir da frente do jogador.
-            double graus = Math.Atan2(direita, frente) * 180.0 / Math.PI;
-            double absoluto = Math.Abs(graus);
-            bool paraDireita = graus > 0;
-
-            if (absoluto <= 22.5)
-                return "à frente";
-            if (absoluto <= 67.5)
-                return paraDireita ? "à frente pela direita" : "à frente pela esquerda";
-            if (absoluto <= 112.5)
-                return paraDireita ? "à direita" : "à esquerda";
-            if (absoluto <= 157.5)
-                return paraDireita ? "atrás pela direita" : "atrás pela esquerda";
-            return "atrás";
-        }
-
-        /// <summary>
-        /// Quanto o alvo está à frente e à direita do jogador, de -1 a 1.
-        /// No carro, a frente do jogador é a frente do carro.
-        /// </summary>
-        private static void LadoDoAlvo(Ped jogador, Vector3 destino, out float frente, out float direita)
-        {
-            Vector3 aqui = jogador.Position;
-            var paraODestino = new Vector3(destino.X - aqui.X, destino.Y - aqui.Y, 0f);
-            if (paraODestino.Length() < 0.001f)
-            {
-                frente = 1f;
-                direita = 0f;
-                return;
-            }
-
-            paraODestino.Normalize();
-
-            Vector3 adiante = jogador.ForwardVector;
-            adiante.Z = 0f;
-            if (adiante.Length() < 0.001f)
-                adiante = new Vector3(0f, 1f, 0f);
-            adiante.Normalize();
-
-            // Girar "adiante" 90 graus no sentido do relógio, visto de cima.
-            var aDireita = new Vector3(adiante.Y, -adiante.X, 0f);
-
-            frente = Vector3.Dot(adiante, paraODestino);
-            direita = Vector3.Dot(aDireita, paraODestino);
-        }
-
-        /// <summary>
-        /// Toca bipes curtos de tom gerado, com lado (pan). Mantém uma saída de
-        /// áudio aberta com um mixer, e cada bipe entra no mixer, então não abre
-        /// e fecha o dispositivo a cada bipe.
-        /// </summary>
-        private sealed class BipeDoAlvo : IDisposable
-        {
-            private const int TaxaDeAmostragem = 44100;
-            private const float Volume = 0.25f;
-            private const int DuracaoMs = 90;
-
-            private WaveOutEvent _saida;
-            private MixingSampleProvider _mixer;
-            private bool _falhou;
-
-            public void Tocar(float frequencia, SignalGeneratorType forma, float lado)
-            {
-                if (_falhou)
-                    return;
-
-                try
-                {
-                    if (_saida == null)
-                        Abrir();
-
-                    var tom = new SignalGenerator(TaxaDeAmostragem, 1)
-                    {
-                        Frequency = frequencia,
-                        Type = forma,
-                        Gain = Volume,
-                    };
-
-                    var curto = new RampaDeVolume(tom, TaxaDeAmostragem * DuracaoMs / 1000);
-                    var comLado = new PanningSampleProvider(curto) { Pan = Math.Max(-1f, Math.Min(1f, lado)) };
-                    _mixer.AddMixerInput(comLado);
-                }
-                catch (Exception ex)
-                {
-                    // Sem placa de som ou NAudio quebrado: avisa uma vez e fica quieto.
-                    _falhou = true;
-                    Log.Erro("Não deu pra tocar o bipe do alvo.", ex);
-                    Fala.Pedir("Não deu pra tocar o bipe do alvo. Veja o log.", PrioridadeDaFala.Critica);
-                }
-            }
-
-            private void Abrir()
-            {
-                _mixer = new MixingSampleProvider(WaveFormat.CreateIeeeFloatWaveFormat(TaxaDeAmostragem, 2))
-                {
-                    ReadFully = true,
-                };
-                _saida = new WaveOutEvent { DesiredLatency = 100 };
-                _saida.Init(_mixer);
-                _saida.Play();
-            }
-
-            public void Dispose()
-            {
-                try
-                {
-                    _saida?.Stop();
-                    _saida?.Dispose();
-                }
-                catch (Exception ex)
-                {
-                    Log.Erro("Falha ao fechar o áudio do bipe do alvo.", ex);
-                }
-
-                _saida = null;
-                _mixer = null;
-            }
-        }
-
-        /// <summary>
-        /// Corta o tom num tamanho fixo e sobe e desce o volume nas pontas,
-        /// pra o bipe não estalar.
-        /// </summary>
-        private sealed class RampaDeVolume : ISampleProvider
-        {
-            private readonly ISampleProvider _origem;
-            private readonly int _total;
-            private readonly int _rampa;
-            private int _lidas;
-
-            public RampaDeVolume(ISampleProvider origem, int amostras)
-            {
-                _origem = origem;
-                _total = amostras;
-                _rampa = Math.Max(1, origem.WaveFormat.SampleRate / 200); // 5 ms
-            }
-
-            public WaveFormat WaveFormat => _origem.WaveFormat;
-
-            public int Read(float[] buffer, int offset, int count)
-            {
-                int restantes = _total - _lidas;
-                if (restantes <= 0)
-                    return 0;
-
-                int lidas = _origem.Read(buffer, offset, Math.Min(count, restantes));
-                for (int i = 0; i < lidas; i++)
-                {
-                    int posicao = _lidas + i;
-                    float ganho = 1f;
-                    if (posicao < _rampa)
-                        ganho = posicao / (float)_rampa;
-                    else if (_total - posicao < _rampa)
-                        ganho = (_total - posicao) / (float)_rampa;
-                    buffer[offset + i] *= ganho;
-                }
-
-                _lidas += lidas;
-                return lidas;
-            }
+            Geometria.LadoDoAlvo(jogador, destino, out float frente, out float direita);
+            return TextoDeDistancia.MetrosOuQuilometros(Geometria.Distancia2D(aqui, destino))
+                + " " + Bussola.Direcao(destino - aqui)
+                + ", " + Bussola.LadoRelativo(frente, direita);
         }
     }
 }

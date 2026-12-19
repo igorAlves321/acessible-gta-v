@@ -1,0 +1,110 @@
+using System;
+using System.Windows.Forms;
+using GTA;
+
+namespace GtaAcessivel
+{
+    /// <summary>
+    /// Consulta do radar, no NumPad Barra: um toque fala o que tem em volta,
+    /// dois toques varrem a frente atrás de passagem, segurar fala onde você está.
+    /// </summary>
+    public partial class ModPrincipal
+    {
+        private readonly GestoDeTecla _gestoDaConsulta = new GestoDeTecla();
+        private readonly LequeDeSondas _leque = new LequeDeSondas();
+
+        /// <summary>A tecla de consulta desceu. O resto é decidido no tick, quando ela sobe.</summary>
+        private void ApertouConsultaDoRadar() => _gestoDaConsulta.Apertar(Environment.TickCount);
+
+        private void TickConsultaDoRadar(int agora)
+        {
+            bool continuaApertada = _gestoDaConsulta.Apertada && Game.IsKeyPressed(TeclaDeConsulta());
+
+            switch (_gestoDaConsulta.Atualizar(continuaApertada, agora))
+            {
+                case Gesto.Toque:
+                    FalarEmVolta();
+                    break;
+                case Gesto.ToqueDuplo:
+                    FalarOQueTemAFrente(agora);
+                    break;
+                case Gesto.Segurar:
+                    FalarOndeEstou();
+                    break;
+            }
+
+            if (_leque.Ativo && _leque.Terminou(agora))
+                FalarLeque();
+        }
+
+        /// <summary>A tecla sozinha, sem Ctrl, Shift ou Alt, que é como o jogo informa se está apertada.</summary>
+        private Keys TeclaDeConsulta()
+        {
+            Keys tecla = _teclas.TeclaDe(Acoes.ConsultarRadar) & Keys.KeyCode;
+            return tecla == Keys.None ? Keys.Divide : tecla;
+        }
+
+        /// <summary>Um toque: a coisa mais perto em cada direção, começando pela frente.</summary>
+        private void FalarEmVolta()
+        {
+            if (AvisouRadarDesligado())
+                return;
+
+            Fala.Pedir("Frente: " + _zonas[ZonaFrente].Descrever()
+                + ". Direita: " + _zonas[ZonaDireita].Descrever()
+                + ". Atrás: " + _zonas[ZonaAtras].Descrever()
+                + ". Esquerda: " + _zonas[ZonaEsquerda].Descrever() + ".");
+        }
+
+        /// <summary>
+        /// Dois toques: a pé, lança o leque de sondas e fala quanto está livre à
+        /// frente e onde tem passagem. No carro, fala só a frente.
+        /// </summary>
+        private void FalarOQueTemAFrente(int agora)
+        {
+            if (AvisouRadarDesligado())
+                return;
+
+            Ped eu = Game.Player.Character;
+            if (Veiculos.AtualDe(eu) != null)
+            {
+                Fala.Pedir("Frente: " + _zonas[ZonaFrente].Descrever() + ".");
+                return;
+            }
+
+            if (!_leque.Ativo)
+                _leque.Lancar(eu, agora);
+        }
+
+        private void FalarLeque()
+        {
+            Ped eu = Game.Player.Character;
+            string texto = _leque.Descrever(eu.Exists() ? Corpo.AlturaDosPes(eu) : 0f);
+            if (texto != null)
+            {
+                Fala.Pedir(texto);
+                return;
+            }
+
+            Log.Erro("O leque de \"o que tem à frente\" não recebeu resposta do jogo.");
+            Fala.Pedir("Não deu pra olhar à frente agora. Tente de novo.", PrioridadeDaFala.Critica);
+        }
+
+        /// <summary>Segurar: rua, bairro e pra onde você está virado.</summary>
+        private void FalarOndeEstou()
+        {
+            Entity corpo = Corpo.De(Game.Player.Character);
+            Fala.Pedir(DescreverLugar(corpo.Position) + ". Virado para o "
+                + Bussola.PontoCardealDoHeading(corpo.Heading) + ".");
+        }
+
+        private bool AvisouRadarDesligado()
+        {
+            if (_config.Radar.Ligado)
+                return false;
+
+            Fala.Pedir("Radar desligado.");
+            return true;
+        }
+    }
+}

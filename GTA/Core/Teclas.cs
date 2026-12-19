@@ -11,6 +11,7 @@ namespace GtaAcessivel
     public class Teclas
     {
         private readonly Dictionary<Keys, string> _acaoPorTecla = new Dictionary<Keys, string>();
+        private readonly Dictionary<string, Keys> _teclaPorAcao = new Dictionary<string, Keys>();
 
         public Teclas(Configuracao config)
         {
@@ -21,6 +22,8 @@ namespace GtaAcessivel
                     Log.Erro($"Tecla inválida para {par.Key}: \"{par.Value}\".");
                     continue;
                 }
+
+                _teclaPorAcao[par.Key] = tecla;
 
                 if (_acaoPorTecla.TryGetValue(tecla, out string jaUsada))
                     Log.Erro($"A tecla {par.Value} está em {jaUsada} e em {par.Key}. Ficou só em {jaUsada}.");
@@ -33,6 +36,12 @@ namespace GtaAcessivel
         public string AcaoDe(KeyEventArgs e)
         {
             return _acaoPorTecla.TryGetValue(e.KeyData, out string acao) ? acao : null;
+        }
+
+        /// <summary>Tecla configurada pra uma ação, ou Keys.None se ela não tem tecla válida.</summary>
+        public Keys TeclaDe(string acao)
+        {
+            return _teclaPorAcao.TryGetValue(acao, out Keys tecla) ? tecla : Keys.None;
         }
 
         public static bool TentarLer(string texto, out Keys tecla)

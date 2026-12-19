@@ -1,0 +1,34 @@
+using GTA;
+using GTA.Math;
+
+namespace GtaAcessivel
+{
+    /// <summary>O "corpo" do jogador no mundo: ele mesmo a pé, ou o veículo em que está.</summary>
+    public static class Corpo
+    {
+        /// <summary>Acima disso do chão, a altura é de queda ou pulo e não serve pra achar os pés.</summary>
+        private const float AlturaMaximaEmPe = 3f;
+
+        private const float AlturaDoPeito = 1.0f;
+
+        public static Entity De(Ped pessoa) => (Entity)Veiculos.AtualDe(pessoa) ?? pessoa;
+
+        /// <summary>Altura (Z) do chão debaixo da pessoa.</summary>
+        public static float AlturaDosPes(Ped pessoa)
+        {
+            float altura = pessoa.HeightAboveGround;
+            bool confiavel = altura > 0f && altura < AlturaMaximaEmPe;
+            return pessoa.Position.Z - (confiavel ? altura : 1f);
+        }
+
+        /// <summary>Ponto na altura do peito, de onde saem as sondas de parede.</summary>
+        public static Vector3 Peito(Ped pessoa) => NaAltura(pessoa, AlturaDoPeito);
+
+        /// <summary>Ponto no eixo da pessoa, a tantos metros dos pés.</summary>
+        public static Vector3 NaAltura(Ped pessoa, float metrosDosPes)
+        {
+            Vector3 posicao = pessoa.Position;
+            return new Vector3(posicao.X, posicao.Y, AlturaDosPes(pessoa) + metrosDosPes);
+        }
+    }
+}

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Windows.Forms;
 using GTA;
 
@@ -14,6 +15,7 @@ namespace GtaAcessivel
     /// </summary>
     public partial class ModPrincipal : Script
     {
+        private readonly Dictionary<string, Action> _recursoPorAcao;
         private Configuracao _config;
         private Teclas _teclas;
         private bool _teclasLigadas = true;
@@ -24,8 +26,8 @@ namespace GtaAcessivel
             Log.Limpar();
             Log.Info("Iniciando o GTA Acessível.");
 
-            _config = Configuracao.Carregar();
-            _teclas = new Teclas(_config);
+            CarregarConfiguracao();
+            _recursoPorAcao = LigarAcoes();
             Fala.Iniciar(_config.UsarSapiSeNaoHouverLeitor);
 
             Tick += AoTick;
@@ -84,7 +86,8 @@ namespace GtaAcessivel
 
             try
             {
-                ExecutarAcao(acao);
+                if (_recursoPorAcao.TryGetValue(acao, out Action executar))
+                    executar();
             }
             catch (Exception ex)
             {
@@ -93,94 +96,52 @@ namespace GtaAcessivel
             }
         }
 
-        /// <summary>Liga cada ação ao recurso que cuida dela.</summary>
-        private void ExecutarAcao(string acao)
+        /// <summary>Liga cada ação ao recurso que cuida dela. Ação nova é uma linha aqui.</summary>
+        private Dictionary<string, Action> LigarAcoes() => new Dictionary<string, Action>
         {
-            switch (acao)
-            {
-                case Acoes.FalarLocalizacao:
-                    FalarLocalizacao();
-                    break;
+            [Acoes.FalarLocalizacao] = FalarLocalizacao,
+            [Acoes.FalarDataEHora] = FalarDataEHora,
+            [Acoes.ListarVeiculos] = ListarVeiculosProximos,
+            [Acoes.ListarPortas] = ListarPortasProximas,
+            [Acoes.ListarPessoas] = ListarPessoasProximas,
+            [Acoes.ListarObjetos] = ListarObjetosProximos,
+            [Acoes.AlternarPilotoAutomatico] = AlternarPilotoAutomatico,
+            [Acoes.AumentarVelocidadeDoPiloto] = AumentarVelocidadeDoPiloto,
+            [Acoes.DiminuirVelocidadeDoPiloto] = DiminuirVelocidadeDoPiloto,
+            [Acoes.ProximoMarcador] = () => PercorrerMarcadores(1),
+            [Acoes.MarcadorAnterior] = () => PercorrerMarcadores(-1),
+            [Acoes.DirecaoERastreamento] = DirecaoERastreamento,
+            [Acoes.AlternarAssistenteDeDirecao] = AlternarAssistenteDeDirecao,
+            [Acoes.AbrirMenuDePausa] = AbrirMenuDePausaSemPausar,
+            [Acoes.ConsultarRadar] = ApertouConsultaDoRadar,
+            [Acoes.LigarDesligarRadar] = LigarDesligarRadar,
+            [Acoes.LigarDesligarTeclas] = LigarDesligarTeclas,
+            [Acoes.RecarregarConfiguracao] = RecarregarConfiguracao,
+        };
 
-                case Acoes.FalarDataEHora:
-                    FalarDataEHora();
-                    break;
+        private void LigarDesligarTeclas()
+        {
+            _teclasLigadas = !_teclasLigadas;
+            Fala.Pedir(_teclasLigadas ? "Teclas do mod ligadas." : "Teclas do mod desligadas.");
+        }
 
-                case Acoes.ListarVeiculos:
-                    ListarVeiculosProximos();
-                    break;
+        private void RecarregarConfiguracao()
+        {
+            CarregarConfiguracao();
+            ReiniciarCurvaACurva();
+            Fala.Pedir("Configuração recarregada.");
+        }
 
-                case Acoes.ListarPortas:
-                    ListarPortasProximas();
-                    break;
-
-                case Acoes.ListarPessoas:
-                    ListarPessoasProximas();
-                    break;
-
-                case Acoes.ListarObjetos:
-                    ListarObjetosProximos();
-                    break;
-
-                case Acoes.AlternarPilotoAutomatico:
-                    AlternarPilotoAutomatico();
-                    break;
-
-                case Acoes.AumentarVelocidadeDoPiloto:
-                    AumentarVelocidadeDoPiloto();
-                    break;
-
-                case Acoes.DiminuirVelocidadeDoPiloto:
-                    DiminuirVelocidadeDoPiloto();
-                    break;
-
-                case Acoes.ProximoMarcador:
-                    PercorrerMarcadores(1);
-                    break;
-
-                case Acoes.MarcadorAnterior:
-                    PercorrerMarcadores(-1);
-                    break;
-
-                case Acoes.DirecaoERastreamento:
-                    DirecaoERastreamento();
-                    break;
-
-                case Acoes.AlternarAssistenteDeDirecao:
-                    AlternarAssistenteDeDirecao();
-                    break;
-
-                case Acoes.AbrirMenuDePausa:
-                    AbrirMenuDePausaSemPausar();
-                    break;
-
-                case Acoes.ConsultarRadar:
-                    ApertouConsultaDoRadar();
-                    break;
-
-                case Acoes.LigarDesligarRadar:
-                    LigarDesligarRadar();
-                    break;
-
-                case Acoes.LigarDesligarTeclas:
-                    _teclasLigadas = !_teclasLigadas;
-                    Fala.Pedir(_teclasLigadas ? "Teclas do mod ligadas." : "Teclas do mod desligadas.");
-                    break;
-
-                case Acoes.RecarregarConfiguracao:
-                    _config = Configuracao.Carregar();
-                    _teclas = new Teclas(_config);
-                    ReiniciarCurvaACurva();
-                    Fala.Pedir("Configuração recarregada.");
-                    break;
-            }
+        private void CarregarConfiguracao()
+        {
+            _config = Configuracao.Carregar();
+            _teclas = new Teclas(_config);
         }
 
         private void AoEncerrar(object sender, EventArgs e)
         {
             Log.Info("Encerrando o GTA Acessível.");
             Sons.PararTodos();
-            EncerrarMarcadores();
             Tons.Encerrar();
             Fala.Encerrar();
         }

@@ -1,0 +1,58 @@
+using System;
+using GTA;
+using GTA.Math;
+
+namespace GtaAcessivel
+{
+    /// <summary>
+    /// Contas de posição no plano do chão (sem a altura), pra todo recurso
+    /// medir distância e lado do mesmo jeito. No mapa do GTA, X cresce pro
+    /// leste e Y cresce pro norte.
+    /// </summary>
+    public static class Geometria
+    {
+        private const float TamanhoMinimo = 0.0001f;
+
+        public static float Distancia2D(Vector3 a, Vector3 b)
+        {
+            float dx = a.X - b.X;
+            float dy = a.Y - b.Y;
+            return (float)Math.Sqrt(dx * dx + dy * dy);
+        }
+
+        /// <summary>Tira a altura do vetor.</summary>
+        public static Vector3 SemAltura(Vector3 v) => new Vector3(v.X, v.Y, 0f);
+
+        /// <summary>Direção no plano do chão, com tamanho 1. Sem direção nenhuma, devolve o norte.</summary>
+        public static Vector3 DirecaoNoChao(Vector3 v)
+        {
+            Vector3 plano = SemAltura(v);
+            float tamanho = plano.Length();
+            return tamanho > TamanhoMinimo ? plano / tamanho : new Vector3(0f, 1f, 0f);
+        }
+
+        /// <summary>A direita de quem olha pra "frente": 90 graus no sentido do relógio, visto de cima.</summary>
+        public static Vector3 ADireitaDe(Vector3 frente) => new Vector3(frente.Y, -frente.X, 0f);
+
+        /// <summary>
+        /// Quanto o alvo está à frente e à direita de uma entidade, de -1 a 1.
+        /// No carro, a frente do jogador é a frente do carro.
+        /// </summary>
+        public static void LadoDoAlvo(Entity quem, Vector3 alvo, out float frente, out float direita)
+        {
+            Vector3 ateOAlvo = SemAltura(alvo - quem.Position);
+            if (ateOAlvo.Length() < 0.001f)
+            {
+                // Em cima do alvo: não há lado.
+                frente = 1f;
+                direita = 0f;
+                return;
+            }
+
+            Vector3 rumo = DirecaoNoChao(ateOAlvo);
+            Vector3 adiante = DirecaoNoChao(quem.ForwardVector);
+            frente = Vector3.Dot(adiante, rumo);
+            direita = Vector3.Dot(ADireitaDe(adiante), rumo);
+        }
+    }
+}

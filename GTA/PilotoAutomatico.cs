@@ -1,5 +1,3 @@
-using System;
-using System.Globalization;
 using GTA;
 using GTA.Math;
 using GTA.Native;
@@ -28,7 +26,6 @@ namespace GtaAcessivel
         /// <summary>Se o waypoint mudar mais que isso, o piloto troca de destino.</summary>
         private const float MudancaDeWaypoint = 30f;
 
-        private const int IntervaloDoPilotoMs = 500;
         private const int TempoParadoAteReplanejarMs = 8000;
 
         /// <summary>Respeita sinal, para pra carros e pedestres e contorna obstáculos.</summary>
@@ -38,7 +35,7 @@ namespace GtaAcessivel
         private Vehicle _pilotoVeiculo;
         private bool _pilotoTemDestino;
         private Vector3 _pilotoDestino;
-        private int _pilotoProximaChecagem;
+        private readonly Intervalo _checagemDoPiloto = new Intervalo(500);
         private int _pilotoParadoDesde;
 
         private int _pilotoVelocidadeKmh = 50;
@@ -68,7 +65,7 @@ namespace GtaAcessivel
                 return;
             }
 
-            if (!EhVeiculoDeRua(veiculo))
+            if (!Veiculos.EhDeRua(veiculo))
             {
                 Fala.Pedir("Por enquanto o piloto automático só funciona em carro, moto e caminhão.");
                 return;
@@ -81,14 +78,14 @@ namespace GtaAcessivel
             _pilotoVeiculo = veiculo;
             _pilotoLigado = true;
             _pilotoParadoDesde = 0;
-            _pilotoProximaChecagem = Game.GameTime + IntervaloDoPilotoMs;
+            _checagemDoPiloto.Reiniciar(Game.GameTime);
 
             if (TentarLerWaypoint(out Vector3 destino))
             {
                 IrPara(jogador, veiculo, destino);
-                float distancia = Distancia2D(jogador.Position, destino);
+                float distancia = Geometria.Distancia2D(jogador.Position, destino);
                 Fala.Pedir("Piloto automático indo pro waypoint a " + _pilotoVelocidadeKmh
-                    + " quilômetros por hora. " + FalarDistancia(distancia) + ".");
+                    + " quilômetros por hora. " + TextoDeDistancia.MetrosOuQuilometros(distancia) + ".");
             }
             else
             {
@@ -112,7 +109,7 @@ namespace GtaAcessivel
             if (!_pilotoLigado)
                 return;
 
-            int nova = Math.Max(VelocidadeMinimaKmh, Math.Min(VelocidadeMaximaKmh, _pilotoVelocidadeKmh + passoKmh));
+            int nova = Numeros.Limitar(_pilotoVelocidadeKmh + passoKmh, VelocidadeMinimaKmh, VelocidadeMaximaKmh);
             if (nova == _pilotoVelocidadeKmh)
             {
                 Fala.Pedir(passoKmh > 0 ? "Velocidade máxima." : "Velocidade mínima.");
@@ -127,10 +124,8 @@ namespace GtaAcessivel
         /// <summary>Chamado a cada tick. Confere chegada, saída do carro e carro travado.</summary>
         private void TickPilotoAutomatico()
         {
-            if (!_pilotoLigado || Game.GameTime < _pilotoProximaChecagem)
+            if (!_pilotoLigado || !_checagemDoPiloto.Passou(Game.GameTime))
                 return;
-
-            _pilotoProximaChecagem = Game.GameTime + IntervaloDoPilotoMs;
 
             Ped jogador = Game.Player.Character;
             if (_pilotoVeiculo == null || !_pilotoVeiculo.Exists() || _pilotoVeiculo.IsDead)
@@ -147,17 +142,18 @@ namespace GtaAcessivel
 
             // Waypoint novo no meio do caminho: troca de destino.
             if (TentarLerWaypoint(out Vector3 waypoint)
-                && (!_pilotoTemDestino || Distancia2D(waypoint, _pilotoDestino) > MudancaDeWaypoint))
+                && (!_pilotoTemDestino || Geometria.Distancia2D(waypoint, _pilotoDestino) > MudancaDeWaypoint))
             {
                 IrPara(jogador, _pilotoVeiculo, waypoint);
-                Fala.Pedir("Novo destino. " + FalarDistancia(Distancia2D(jogador.Position, waypoint)) + ".");
+                float ateODestino = Geometria.Distancia2D(jogador.Position, waypoint);
+                Fala.Pedir("Novo destino. " + TextoDeDistancia.MetrosOuQuilometros(ateODestino) + ".");
                 return;
             }
 
             if (!_pilotoTemDestino)
                 return;
 
-            float distancia = Distancia2D(jogador.Position, _pilotoDestino);
+            float distancia = Geometria.Distancia2D(jogador.Position, _pilotoDestino);
             float velocidade = _pilotoVeiculo.Speed;
 
             if (distancia <= RaioDeChegada && velocidade < 1.5f)
@@ -232,36 +228,6 @@ namespace GtaAcessivel
                 posicao.Z = chao;
 
             return true;
-        }
-
-        private static bool EhVeiculoDeRua(Vehicle veiculo)
-        {
-            switch (veiculo.ClassType)
-            {
-                case VehicleClass.Boats:
-                case VehicleClass.Helicopters:
-                case VehicleClass.Planes:
-                case VehicleClass.Trains:
-                    return false;
-                default:
-                    return true;
-            }
-        }
-
-        private static float Distancia2D(Vector3 a, Vector3 b)
-        {
-            float dx = a.X - b.X;
-            float dy = a.Y - b.Y;
-            return (float)Math.Sqrt(dx * dx + dy * dy);
-        }
-
-        private static string FalarDistancia(float metros)
-        {
-            if (metros < 1000f)
-                return ((int)Math.Round(metros)) + " metros";
-
-            string km = (metros / 1000f).ToString("0.#", PtBr);
-            return km + (km == "1" ? " quilômetro" : " quilômetros");
         }
     }
 }

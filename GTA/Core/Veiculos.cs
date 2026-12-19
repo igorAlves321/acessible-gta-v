@@ -1,0 +1,42 @@
+using GTA;
+
+namespace GtaAcessivel
+{
+    /// <summary>Perguntas sobre veículos que vários recursos fazem.</summary>
+    public static class Veiculos
+    {
+        /// <summary>O veículo em que a pessoa está, ou null se ela está a pé.</summary>
+        public static Vehicle AtualDe(Ped pessoa)
+        {
+            Vehicle veiculo = pessoa.CurrentVehicle;
+            return veiculo != null && veiculo.Exists() ? veiculo : null;
+        }
+
+        /// <summary>
+        /// Nome do veículo vindo do próprio jogo, no idioma dele. Se o jogo não
+        /// tiver nome pro modelo, cai pra classe ("Sedã") e, no fim, pra "Veículo",
+        /// pra nenhum veículo sumir da fala por falta de nome.
+        /// </summary>
+        public static string Nome(Vehicle veiculo)
+        {
+            return TextoDoJogo.Ler(() => veiculo.LocalizedName)
+                ?? TextoDoJogo.Ler(() => veiculo.ClassLocalizedName)
+                ?? "Veículo";
+        }
+
+        /// <summary>Carro, moto, caminhão e afins: o que anda na rua.</summary>
+        public static bool EhDeRua(Vehicle veiculo)
+        {
+            switch (veiculo.ClassType)
+            {
+                case VehicleClass.Boats:
+                case VehicleClass.Helicopters:
+                case VehicleClass.Planes:
+                case VehicleClass.Trains:
+                    return false;
+                default:
+                    return true;
+            }
+        }
+    }
+}

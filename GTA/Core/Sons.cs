@@ -28,7 +28,7 @@ namespace GtaAcessivel
 
             try
             {
-                var leitor = new AudioFileReader(arquivo) { Volume = Math.Max(0f, Math.Min(1f, volume)) };
+                var leitor = new AudioFileReader(arquivo) { Volume = Numeros.Limitar01(volume) };
                 var saida = new WaveOutEvent();
                 saida.Init(leitor);
                 saida.PlaybackStopped += (s, e) =>

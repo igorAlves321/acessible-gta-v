@@ -36,7 +36,6 @@ namespace GtaAcessivel
             { "appzit", "ZiT" },
         };
 
-        private const int IntervaloDosAppsMs = 250;
         private const int IntervaloDaSelecaoMs = 200;
         private const int TempoMaximoDaRespostaMs = 1000;
         private const int EsperaDepoisDeTrocarDeTelaMs = 400;
@@ -57,7 +56,7 @@ namespace GtaAcessivel
         private int _proximaSelecaoEm;
         private int _respostasPerdidas;
 
-        private int _proximaChecagemDosAppsEm;
+        private readonly Intervalo _checagemDosApps = new Intervalo(250);
         private int _appAberto = -1;          // índice em AppsDoCelular, -1 = tela inicial
 
         private int _linhaDoCelular = int.MinValue;
@@ -117,11 +116,8 @@ namespace GtaAcessivel
             if (!_celularAberto)
                 return;
 
-            if (agora >= _proximaChecagemDosAppsEm)
-            {
-                _proximaChecagemDosAppsEm = agora + IntervaloDosAppsMs;
+            if (_checagemDosApps.Passou(agora))
                 ChecarAppAberto(agora, podeFalar);
-            }
 
             AtualizarSelecaoDoCelular(agora);
 
@@ -149,8 +145,7 @@ namespace GtaAcessivel
         {
             _celularAberto = true;
             _appAberto = -1;
-            _linhaDoCelular = int.MinValue;
-            _linhaFalada = int.MinValue;
+            EsquecerLinhaDoCelular();
             _voltouPraTelaInicial = false;
             _respostasPerdidas = 0;
             _ignorarLinhaAte = agora + EsperaDepoisDeTrocarDeTelaMs;
@@ -179,11 +174,16 @@ namespace GtaAcessivel
         {
             _celularAberto = false;
             _appAberto = -1;
-            _linhaDoCelular = int.MinValue;
-            _linhaFalada = int.MinValue;
+            EsquecerLinhaDoCelular();
             _respostaDaSelecao = 0;
             _etapaDaSelecao = EtapaDaSelecao.Parada;
             Log.Info("Leitor de celular: fechado.");
+        }
+
+        private void EsquecerLinhaDoCelular()
+        {
+            _linhaDoCelular = int.MinValue;
+            _linhaFalada = int.MinValue;
         }
 
         private void ChecarAppAberto(int agora, bool podeFalar)
@@ -205,8 +205,7 @@ namespace GtaAcessivel
             _appAberto = app;
 
             // A opção lida até agora era da tela anterior: descarta e espera a nova.
-            _linhaDoCelular = int.MinValue;
-            _linhaFalada = int.MinValue;
+            EsquecerLinhaDoCelular();
             _ignorarLinhaAte = agora + EsperaDepoisDeTrocarDeTelaMs;
 
             if (app >= 0)

@@ -1,3 +1,4 @@
+using System;
 using GTA;
 using GTA.Math;
 
@@ -17,9 +18,16 @@ namespace GtaAcessivel
         /// <summary>O jogo não respondeu nesse tempo: o pedido é descartado.</summary>
         private const int EsperaMaximaMs = 500;
 
+        /// <summary>Leitura mais velha que isso não diz mais onde a parede está.</summary>
+        private const int ValidadeDaLeituraMs = 600;
+
+        /// <summary>O que conta como parede: o mapa e os objetos (pessoas e veículos vêm da lista do jogo).</summary>
+        public const IntersectFlags CamadasDeParede = IntersectFlags.Map | IntersectFlags.Objects;
+
         private ShapeTestHandle _pedido;
         private bool _aguardando;
         private int _lancadaEm;
+        private Vector3 _origem;
 
         /// <summary>Distância até a batida, ou -1 se não bateu em nada (ou ainda não leu).</summary>
         public float Distancia { get; private set; } = -1f;
@@ -30,8 +38,6 @@ namespace GtaAcessivel
 
         /// <summary>Game.GameTime da última leitura que chegou. Zero = nunca leu.</summary>
         public int LidaEm { get; private set; }
-
-        private Vector3 _origem;
 
         /// <summary>Tem pedido lançado esperando resposta do jogo.</summary>
         public bool Aguardando => _aguardando;
@@ -108,6 +114,21 @@ namespace GtaAcessivel
             PontoDaBatida = resultado.HitPosition;
             NormalDaBatida = normal;
             Distancia = (PontoDaBatida - _origem).Length();
+        }
+
+        /// <summary>
+        /// A sonda bateu em algo que bloqueia o caminho? Chão e rampa (superfície
+        /// virada pra cima) não contam, nem teto e marquise bem acima da cabeça,
+        /// nem leitura velha.
+        /// </summary>
+        public bool BateuEmObstaculo(float alturaDosPes)
+        {
+            if (Distancia < 0f || LidaEm == 0 || Game.GameTime - LidaEm > ValidadeDaLeituraMs)
+                return false;
+
+            bool chaoOuRampa = NormalDaBatida.Z > 0.7f;
+            bool tetoAlto = PontoDaBatida.Z - alturaDosPes > 2.4f && Math.Abs(NormalDaBatida.Z) > 0.85f;
+            return !chaoOuRampa && !tetoAlto;
         }
     }
 }

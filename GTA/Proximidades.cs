@@ -31,132 +31,94 @@ namespace GtaAcessivel
 
         private void ListarVeiculosProximos()
         {
-            if (ListaRepetida(Acoes.ListarVeiculos))
-                return;
+            Vehicle veiculoDoJogador = Veiculos.AtualDe(Game.Player.Character);
 
-            Ped jogador = Game.Player.Character;
-            Vehicle veiculoDoJogador = jogador.CurrentVehicle;
-            bool detalhar = _config.DetalharListasDeProximidade;
-            var itens = new List<ItemProximo>();
-
-            foreach (Vehicle veiculo in World.GetNearbyVehicles(jogador.Position, RaioDasListas()))
-            {
-                try
+            ListarProximos(Acoes.ListarVeiculos, "Veículos", "Nenhum veículo por perto.",
+                (jogador, raio) => World.GetNearbyVehicles(jogador.Position, raio),
+                veiculo =>
                 {
-                    if (veiculo == null || !veiculo.Exists() || !veiculo.IsVisible || veiculo.IsDead)
-                        continue;
-                    if (veiculoDoJogador != null && veiculo == veiculoDoJogador)
-                        continue;
+                    if (veiculo.IsDead || (veiculoDoJogador != null && veiculo == veiculoDoJogador))
+                        return null;
 
-                    string descricao = NomeDoVeiculo(veiculo);
-                    if (detalhar)
-                        descricao += SituacaoDoVeiculo(veiculo);
-
-                    itens.Add(MontarItem(jogador.Position, veiculo.Position, descricao));
-                }
-                catch (Exception ex)
-                {
-                    // Um veículo que some no meio da varredura não pode derrubar a lista toda.
-                    Log.Erro("Veículo ignorado na lista.", ex);
-                }
-            }
-
-            FalarLista("Veículos", "Nenhum veículo por perto.", itens);
+                    string nome = Veiculos.Nome(veiculo);
+                    return _config.DetalharListasDeProximidade ? nome + SituacaoDoVeiculo(veiculo) : nome;
+                });
         }
 
         private void ListarPortasProximas()
         {
-            if (ListaRepetida(Acoes.ListarPortas))
-                return;
-
-            Ped jogador = Game.Player.Character;
-            bool detalhar = _config.DetalharListasDeProximidade;
-            var itens = new List<ItemProximo>();
-
-            foreach (Prop objeto in World.GetNearbyProps(jogador.Position, RaioDasListas()))
-            {
-                try
+            ListarProximos(Acoes.ListarPortas, "Portas", "Nenhuma porta por perto.",
+                (jogador, raio) => World.GetNearbyProps(jogador.Position, raio),
+                objeto =>
                 {
-                    if (!ObjetoValidoParaLista(objeto, jogador))
-                        continue;
-                    if (!PortaNoSistemaDoJogo(objeto, out int idDaPorta))
-                        continue;
+                    if (NaMaoDoJogador(objeto) || !PortaNoSistemaDoJogo(objeto, out int idDaPorta))
+                        return null;
 
-                    string descricao = "Porta ou portão";
-                    if (detalhar)
-                        descricao += ", " + EstadoDaPorta(idDaPorta);
-
-                    itens.Add(MontarItem(jogador.Position, objeto.Position, descricao));
-                }
-                catch (Exception ex)
-                {
-                    Log.Erro("Porta ignorada na lista.", ex);
-                }
-            }
-
-            FalarLista("Portas", "Nenhuma porta por perto.", itens);
+                    const string nome = "Porta ou portão";
+                    return _config.DetalharListasDeProximidade ? nome + ", " + EstadoDaPorta(idDaPorta) : nome;
+                });
         }
 
         private void ListarPessoasProximas()
         {
-            if (ListaRepetida(Acoes.ListarPessoas))
-                return;
-
-            Ped jogador = Game.Player.Character;
-            bool detalhar = _config.DetalharListasDeProximidade;
-            var itens = new List<ItemProximo>();
-
-            foreach (Ped pessoa in World.GetNearbyPeds(jogador, RaioDasListas()))
-            {
-                try
+            ListarProximos(Acoes.ListarPessoas, "Pessoas", "Ninguém por perto.",
+                (jogador, raio) => World.GetNearbyPeds(jogador, raio),
+                pessoa =>
                 {
-                    if (pessoa == null || !pessoa.Exists() || !pessoa.IsVisible || pessoa.IsDead)
-                        continue;
-                    if (pessoa == jogador)
-                        continue;
+                    if (pessoa.IsDead || pessoa == Game.Player.Character)
+                        return null;
 
-                    string descricao = QuemEPessoa(pessoa);
-                    if (detalhar)
-                        descricao += ", " + OQueAPessoaFaz(pessoa);
-
-                    itens.Add(MontarItem(jogador.Position, pessoa.Position, descricao));
-                }
-                catch (Exception ex)
-                {
-                    Log.Erro("Pessoa ignorada na lista.", ex);
-                }
-            }
-
-            FalarLista("Pessoas", "Ninguém por perto.", itens);
+                    string quem = QuemEPessoa(pessoa);
+                    return _config.DetalharListasDeProximidade ? quem + ", " + OQueAPessoaFaz(pessoa) : quem;
+                });
         }
 
         private void ListarObjetosProximos()
         {
-            if (ListaRepetida(Acoes.ListarObjetos))
+            ListarProximos(Acoes.ListarObjetos, "Objetos", "Nenhum objeto por perto.",
+                (jogador, raio) => World.GetNearbyProps(jogador.Position, raio),
+                objeto =>
+                {
+                    // Portas e portões ficam na lista de portas.
+                    bool ignorar = NaMaoDoJogador(objeto) || PortaNoSistemaDoJogo(objeto, out _);
+                    return ignorar ? null : TamanhoDoObjeto(objeto);
+                });
+        }
+
+        /// <summary>
+        /// O caminho de toda lista: varre, descreve cada coisa visível e fala.
+        /// Uma lista nova só precisa dizer o que buscar e como descrever.
+        /// </summary>
+        /// <param name="buscar">Recebe o jogador e o raio em metros.</param>
+        /// <param name="descrever">Texto do item, ou null pra deixar ele fora da lista.</param>
+        private void ListarProximos<T>(string acao, string titulo, string textoVazio,
+            Func<Ped, float, T[]> buscar, Func<T, string> descrever) where T : Entity
+        {
+            if (ListaRepetida(acao))
                 return;
 
             Ped jogador = Game.Player.Character;
             var itens = new List<ItemProximo>();
 
-            foreach (Prop objeto in World.GetNearbyProps(jogador.Position, RaioDasListas()))
+            foreach (T coisa in buscar(jogador, RaioDasListas()))
             {
                 try
                 {
-                    if (!ObjetoValidoParaLista(objeto, jogador))
-                        continue;
-                    // Portas e portões ficam na lista de portas.
-                    if (PortaNoSistemaDoJogo(objeto, out _))
+                    if (coisa == null || !coisa.Exists() || !coisa.IsVisible)
                         continue;
 
-                    itens.Add(MontarItem(jogador.Position, objeto.Position, TamanhoDoObjeto(objeto)));
+                    string descricao = descrever(coisa);
+                    if (descricao != null)
+                        itens.Add(MontarItem(jogador.Position, coisa.Position, descricao));
                 }
                 catch (Exception ex)
                 {
-                    Log.Erro("Objeto ignorado na lista.", ex);
+                    // Uma coisa que some no meio da varredura não pode derrubar a lista toda.
+                    Log.Erro("Item ignorado na lista " + titulo + ".", ex);
                 }
             }
 
-            FalarLista("Objetos", "Nenhum objeto por perto.", itens);
+            FalarLista(titulo, textoVazio, itens);
         }
 
         // ------------------------------------------------------------------
@@ -182,15 +144,12 @@ namespace GtaAcessivel
 
         private static ItemProximo MontarItem(Vector3 origem, Vector3 alvo, string descricao)
         {
-            float dx = alvo.X - origem.X;
-            float dy = alvo.Y - origem.Y;
-
             return new ItemProximo
             {
                 Descricao = descricao,
-                DistanciaNoChao = (float)Math.Sqrt(dx * dx + dy * dy),
+                DistanciaNoChao = Geometria.Distancia2D(origem, alvo),
                 DiferencaDeAltura = alvo.Z - origem.Z,
-                Direcao = DirecaoNaBussola(dx, dy),
+                Direcao = Bussola.Direcao(alvo - origem),
             };
         }
 
@@ -215,7 +174,7 @@ namespace GtaAcessivel
                 ItemProximo item = itens[i];
                 texto.Append(item.Descricao)
                      .Append(", ")
-                     .Append(FalarMetros(item.DistanciaNoChao))
+                     .Append(TextoDeDistancia.Metros(item.DistanciaNoChao))
                      .Append(' ')
                      .Append(item.Direcao);
 
@@ -223,7 +182,7 @@ namespace GtaAcessivel
                 if (Math.Abs(item.DiferencaDeAltura) >= 2f)
                 {
                     texto.Append(", ")
-                         .Append(FalarMetros(Math.Abs(item.DiferencaDeAltura)))
+                         .Append(TextoDeDistancia.Metros(Math.Abs(item.DiferencaDeAltura)))
                          .Append(item.DiferencaDeAltura > 0 ? " acima" : " abaixo");
                 }
 
@@ -238,54 +197,9 @@ namespace GtaAcessivel
             Fala.Pedir(texto.ToString().TrimEnd());
         }
 
-        private static string FalarMetros(float metros)
-        {
-            int inteiro = (int)Math.Round(metros);
-            if (inteiro <= 1)
-                return inteiro == 1 ? "1 metro" : "menos de 1 metro";
-            return inteiro + " metros";
-        }
-
-        /// <summary>
-        /// Direção do alvo em 8 pontos da bússola. No mapa do GTA, Y cresce pro
-        /// norte e X cresce pro leste.
-        /// </summary>
-        private static string DirecaoNaBussola(float dx, float dy)
-        {
-            // Ângulo medido a partir do norte, no sentido horário (90 = leste).
-            double graus = Math.Atan2(dx, dy) * 180.0 / Math.PI;
-            if (graus < 0)
-                graus += 360.0;
-
-            int setor = (int)Math.Floor((graus + 22.5) / 45.0) % 8;
-            switch (setor)
-            {
-                case 0: return "ao norte";
-                case 1: return "a nordeste";
-                case 2: return "a leste";
-                case 3: return "a sudeste";
-                case 4: return "ao sul";
-                case 5: return "a sudoeste";
-                case 6: return "a oeste";
-                default: return "a noroeste";
-            }
-        }
-
         // ------------------------------------------------------------------
         // Veículos
         // ------------------------------------------------------------------
-
-        /// <summary>
-        /// Nome do veículo vindo do próprio jogo, no idioma dele. Se o jogo não
-        /// tiver nome pro modelo, cai pra classe ("Sedã") e, no fim, pra "Veículo",
-        /// pra nenhum veículo sumir da lista por falta de nome.
-        /// </summary>
-        private static string NomeDoVeiculo(Vehicle veiculo)
-        {
-            string nome = TextoDoJogoValido(() => veiculo.LocalizedName)
-                ?? TextoDoJogoValido(() => veiculo.ClassLocalizedName);
-            return nome ?? "Veículo";
-        }
 
         private static string SituacaoDoVeiculo(Vehicle veiculo)
         {
@@ -300,7 +214,7 @@ namespace GtaAcessivel
             {
                 Vector3 frente = veiculo.ForwardVector;
                 texto.Append(", a ").Append(kmPorHora).Append(" quilômetros por hora indo ")
-                     .Append(DirecaoNaBussola(frente.X, frente.Y));
+                     .Append(Bussola.Direcao(frente));
             }
 
             Ped motorista = veiculo.Driver;
@@ -363,7 +277,7 @@ namespace GtaAcessivel
             if (pessoa.IsInVehicle())
             {
                 Vehicle veiculo = pessoa.CurrentVehicle;
-                string nome = veiculo != null ? NomeDoVeiculo(veiculo) : "veículo";
+                string nome = veiculo != null ? Veiculos.Nome(veiculo) : "veículo";
                 bool dirige = veiculo != null && veiculo.Driver == pessoa;
                 return (dirige ? "dirigindo " : "dentro de ") + nome;
             }
@@ -393,11 +307,11 @@ namespace GtaAcessivel
 
             Vector3 frente = pessoa.ForwardVector;
             if (pessoa.IsSprinting)
-                return "correndo rápido " + DirecaoNaBussola(frente.X, frente.Y);
+                return "correndo rápido " + Bussola.Direcao(frente);
             if (pessoa.IsRunning)
-                return "correndo " + DirecaoNaBussola(frente.X, frente.Y);
+                return "correndo " + Bussola.Direcao(frente);
             if (pessoa.IsWalking)
-                return "andando " + DirecaoNaBussola(frente.X, frente.Y);
+                return "andando " + Bussola.Direcao(frente);
 
             return "parada";
         }
@@ -406,13 +320,7 @@ namespace GtaAcessivel
         // Portas e objetos
         // ------------------------------------------------------------------
 
-        private static bool ObjetoValidoParaLista(Prop objeto, Ped jogador)
-        {
-            return objeto != null
-                && objeto.Exists()
-                && objeto.IsVisible
-                && !objeto.IsAttachedTo(jogador);
-        }
+        private static bool NaMaoDoJogador(Prop objeto) => objeto.IsAttachedTo(Game.Player.Character);
 
         /// <summary>
         /// Pergunta ao sistema de portas do jogo se o objeto é uma porta ou
@@ -458,30 +366,6 @@ namespace GtaAcessivel
                 return "Objeto pequeno";
             int metros = (int)Math.Round(largura);
             return metros <= 1 ? "Objeto de 1 metro" : "Objeto de " + metros + " metros";
-        }
-
-        /// <summary>
-        /// Texto vindo do jogo, ou null quando ele não serve pra ser falado
-        /// (vazio, "NULL", "CARNOTFOUND" ou com códigos de formatação "~").
-        /// </summary>
-        private static string TextoDoJogoValido(Func<string> ler)
-        {
-            string texto;
-            try
-            {
-                texto = ler();
-            }
-            catch
-            {
-                return null;
-            }
-
-            if (string.IsNullOrWhiteSpace(texto))
-                return null;
-            texto = texto.Trim();
-            if (texto == "NULL" || texto == "CARNOTFOUND" || texto.IndexOf('~') >= 0)
-                return null;
-            return texto;
         }
     }
 }

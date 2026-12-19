@@ -157,7 +157,7 @@ namespace GtaAcessivel
                         {
                             _profundidadeNoMenu--;
                             if (_profundidadeNoMenu == 0)
-                                Fala.Pedir(NomeDaAba(_abaAtual) + ", aba");
+                                FalarAba(_abaAtual);
                         }
                         return true;
                 }
@@ -175,10 +175,11 @@ namespace GtaAcessivel
             if (_profundidadeNoMenu != 0)
                 return;
 
-            int total = AbasDoMenuDePausa.GetLength(0);
-            _abaAtual = ((_abaAtual + direcao) % total + total) % total;
-            Fala.Pedir(NomeDaAba(_abaAtual) + ", aba");
+            _abaAtual = Numeros.AndarEmCirculo(_abaAtual, direcao, AbasDoMenuDePausa.GetLength(0));
+            FalarAba(_abaAtual);
         }
+
+        private static void FalarAba(int indice) => Fala.Pedir(NomeDaAba(indice) + ", aba");
 
         private static string NomeDaAba(int indice)
         {
@@ -202,29 +203,13 @@ namespace GtaAcessivel
             for (int i = 0; i < total; i++)
             {
                 string chave = AbasDoMenuDePausa[i, 0];
-                string doJogo = TextoDoJogo(chave);
+                string doJogo = TextoDoJogo.DaChave(chave);
                 if (doJogo == null)
                     Log.Info("Leitor de menu: o jogo não tem o texto " + chave + "; usando \"" + AbasDoMenuDePausa[i, 1] + "\".");
                 nomes[i] = doJogo ?? AbasDoMenuDePausa[i, 1];
             }
 
             _nomesDasAbas = nomes;
-        }
-
-        /// <summary>Texto do jogo para uma chave, ou null se o jogo não tiver.</summary>
-        private static string TextoDoJogo(string chave)
-        {
-            string texto = Game.GetLocalizedString(chave);
-            if (string.IsNullOrWhiteSpace(texto) || texto == chave || texto == "NULL")
-                return null;
-
-            // Os textos do menu vêm em maiúsculas ("CONFIGURAÇÕES"); o leitor
-            // de tela soletra ou grita. Deixa só a primeira letra maiúscula.
-            texto = texto.Trim();
-            if (texto == texto.ToUpper(PtBr))
-                texto = texto.Substring(0, 1) + texto.Substring(1).ToLower(PtBr);
-
-            return texto;
         }
 
         private void TickLeitorDeMenu()
@@ -261,13 +246,9 @@ namespace GtaAcessivel
 
             if (ativo && !_menuVisto)
             {
+                ZerarEstadoDoMenu();
                 _menuVisto = true;
-                _menuAnunciado = false;
                 _menuAbertoEm = agora;
-                _profundidadeNoMenu = 0;
-                _abaAtual = 0;
-                _menuFocado = _itemFocado = int.MinValue;
-                _menuCandidato = _itemCandidato = int.MinValue;
             }
             else if (!ativo && _menuVisto)
             {
@@ -329,12 +310,7 @@ namespace GtaAcessivel
                 Fala.Pedir("Item desconhecido");
         }
 
-        private bool EscAbreOMenuPeloMod()
-        {
-            return _config.Teclas.TryGetValue(Acoes.AbrirMenuDePausa, out string texto)
-                && Teclas.TentarLer(texto, out Keys tecla)
-                && tecla == Keys.Escape;
-        }
+        private bool EscAbreOMenuPeloMod() => _teclas.TeclaDe(Acoes.AbrirMenuDePausa) == Keys.Escape;
 
         private void SegurarVoltarDoEscQueAbriu(int agora)
         {

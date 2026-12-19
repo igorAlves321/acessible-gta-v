@@ -1,6 +1,6 @@
 ---
 paths:
-  - "GTA/*.cs"
+  - "GTA/**/*.cs"
 ---
 
 # Natives e tick

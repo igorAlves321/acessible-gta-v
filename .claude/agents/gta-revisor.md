@@ -18,8 +18,9 @@ Pra branch local: `git diff origin/main...HEAD`. Pra PR: `gh pr diff <n>`. Leia 
 4. **Tick.** Trabalho pesado por frame (varrer entidades, ler arquivo, montar listas grandes) sem intervalo?
 5. **Teclas.** Ação nova sem entrada em `Acoes` e `Configuracao.Teclas`? Tecla padrão que o jogo já usa ou que repete outra?
 6. **Fala.** Chamada direta ao `Tolk`? Prioridade errada (aviso de perigo como `Ambiente`)? Frase longa com o importante no fim?
-7. **Docs.** Mudança visível sem `CHANGELOG.md`? Tecla ou config sem README?
-8. **Build.** Rode `dotnet build -c Release` e relate avisos novos.
+7. **Repetição.** Função ou classe nova que o `GTA/Core/` já tem, ou a mesma conta em dois recursos? Método fazendo mais de uma coisa?
+8. **Docs.** Mudança visível sem `CHANGELOG.md`? Tecla ou config sem README?
+9. **Build.** Rode `dotnet build -c Release` e relate avisos novos.
 
 ## Resposta
 

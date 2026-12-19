@@ -4,6 +4,7 @@ using System.Reflection;
 
 namespace GtaAcessivel
 {
+    /// <summary>Pastas e arquivos do mod. O iniciador também compila este arquivo.</summary>
     public static class Caminhos
     {
         /// <summary>Pasta "scripts" do GTA V, onde fica o GtaAcessivel.dll.</summary>
@@ -24,5 +25,8 @@ namespace GtaAcessivel
         public static string ArquivoDeConfiguracao => Path.Combine(PastaDeConfiguracao, "gtaAcessivel.json");
 
         public static string ArquivoDeLog => Path.Combine(PastaDeConfiguracao, "gtaAcessivel.log");
+
+        /// <summary>Marca que o mod grava ao perceber a troca pro Online e o iniciador lê.</summary>
+        public static string ArquivoMarcaOnline => Path.Combine(PastaDeConfiguracao, "gtaAcessivel-online.txt");
     }
 }

@@ -18,23 +18,13 @@ namespace GtaAcessivel
     /// </summary>
     public partial class ModPrincipal
     {
-        private const int IntervaloProtecaoOnlineMs = 250;
-
-        private int _ultimaChecagemOnline;
+        private readonly Intervalo _checagemDoOnline = new Intervalo(250);
         private bool _avisouOnline;
-
-        public static string ArquivoMarcaOnline =>
-            Path.Combine(Caminhos.PastaDeConfiguracao, "gtaAcessivel-online.txt");
 
         private void TickProtecaoOnline()
         {
-            if (_avisouOnline)
+            if (_avisouOnline || !_checagemDoOnline.Passou(Game.GameTime))
                 return;
-
-            int agora = Game.GameTime;
-            if (agora - _ultimaChecagemOnline < IntervaloProtecaoOnlineMs)
-                return;
-            _ultimaChecagemOnline = agora;
 
             if (!EntrandoNoOnline())
                 return;
@@ -63,7 +53,7 @@ namespace GtaAcessivel
             try
             {
                 Directory.CreateDirectory(Caminhos.PastaDeConfiguracao);
-                File.WriteAllText(ArquivoMarcaOnline, DateTime.Now.ToString("o"));
+                File.WriteAllText(Caminhos.ArquivoMarcaOnline, DateTime.Now.ToString("o"));
             }
             catch (Exception ex)
             {
