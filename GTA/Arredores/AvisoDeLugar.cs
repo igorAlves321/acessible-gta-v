@@ -25,7 +25,7 @@ namespace GtaAcessivel
 
             // A leitura continua com o aviso desligado, pra ele voltar sabendo onde o jogador está.
             Ped eu = Game.Player.Character;
-            bool fechado = Function.Call<int>(Hash.GET_INTERIOR_FROM_ENTITY, eu) != 0;
+            bool fechado = Corpo.EmInterior(eu);
             if (_lugarFechado.Mudou(fechado, agora) && _config.Arredores.AvisarLugarFechado)
                 Fala.Pedir(fechado ? "Entrou em lugar fechado." : "Saiu do lugar fechado.");
 
