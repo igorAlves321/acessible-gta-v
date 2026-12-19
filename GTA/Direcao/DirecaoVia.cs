@@ -18,6 +18,7 @@ namespace GtaAcessivel
         private const float CaminhoMaximo = 250f;
 
         private readonly CaminhoAFrente _caminho = new CaminhoAFrente();
+        private readonly CurvasDoCaminho _curvas = new CurvasDoCaminho();
         private readonly Intervalo _atualizacaoDoCaminho = new Intervalo(IntervaloDoCaminhoMs);
         private readonly VolanteDividido _volante = new VolanteDividido();
         private readonly FreioDividido _freio = new FreioDividido();
@@ -35,8 +36,12 @@ namespace GtaAcessivel
             {
                 _volante.Observar(Game.GameTime);
                 _freio.Observar();
+                _modLimitou = false;
                 if (!PodeUsarRadarAgora())
+                {
+                    ZerarContagens();
                     return;
+                }
 
                 if (_atualizacaoDoCaminho.Passou(Game.GameTime))
                 {
@@ -44,15 +49,18 @@ namespace GtaAcessivel
                     AvisarSobreAVia(veiculo, velocidade);
                 }
 
-                AvisarSePreso(veiculo, velocidade);
                 if (_encostando)
                     Encostar(veiculo, velocidade);
                 else
                     DirigirNoModoCompleto(veiculo, velocidade);
+
+                // Por último: precisa saber se foi o próprio mod que segurou o carro.
+                AvisarSePreso(veiculo, velocidade);
             }
             catch (Exception ex)
             {
                 _viaFalhou = true;
+                _encostando = false; // a fala de erro abaixo já devolve o volante
                 ZerarVia();
                 Log.Erro("Erro no assistente de direção (dados de rua).", ex);
                 Fala.Pedir("Erro no assistente de direção. O volante é seu. Só o freio automático continua.",
@@ -66,28 +74,45 @@ namespace GtaAcessivel
             if (!_temDadosDeRua)
             {
                 _caminho.Limpar();
+                _curvas.Limpar();
                 return;
             }
 
             float alcance = Numeros.Limitar(velocidade * SegundosDeCaminho, CaminhoMinimo, CaminhoMaximo);
             _caminho.Atualizar(veiculo.Position, veiculo.ForwardVector, alcance, Game.GameTime);
+            _curvas.Atualizar(_caminho, veiculo.Position);
         }
 
-        /// <summary>O mod não pode mexer no carro agora: solta tudo e, se estava encostando, avisa.</summary>
-        private void LargarDirecao(string motivo)
+        /// <summary>O carro está indo pra trás: solta tudo e, se estava encostando, avisa.</summary>
+        private void LargarDirecaoDeRe()
         {
-            CancelarEncostar(motivo);
-            SoltarFaixa(motivo);
+            CancelarEncostar("O carro está indo pra trás.");
+            SoltarFaixa("O carro está indo pra trás.");
+            ZerarContagens();
         }
 
         /// <summary>Saiu do carro, trocou de modo ou ligou o piloto: esquece a rua.</summary>
         private void ZerarVia()
         {
-            LargarDirecao("");
+            SoltarFaixa("O assistente parou.");
             _caminho.Limpar();
+            _curvas.Limpar();
             _temDadosDeRua = false;
+            ZerarContagens();
             ZerarAvisosDaVia();
             ZerarModoCompleto();
+        }
+
+        /// <summary>
+        /// Ninguém está conferindo as situações agora. Quando voltar a conferir,
+        /// cada uma tem que durar de novo pra valer.
+        /// </summary>
+        private void ZerarContagens()
+        {
+            ZerarContagensDosAvisos();
+            ZerarContagensDaFaixa();
+            _paradoEncostando.Zerar();
+            _semPistaEncostando.Zerar();
             _preso.Zerar();
         }
 

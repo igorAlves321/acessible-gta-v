@@ -191,7 +191,8 @@ namespace GtaAcessivel
             return virado != null && !MesmoPonto(virado.Fim, anterior.Inicio) ? virado : null;
         }
 
-        private static bool MesmoPonto(Vector3 a, Vector3 b)
+        /// <summary>Os dois são o mesmo nó de rua?</summary>
+        public static bool MesmoPonto(Vector3 a, Vector3 b)
         {
             return Geometria.Distancia2D(a, b) < ToleranciaDaEmenda && Math.Abs(a.Z - b.Z) < ToleranciaDeAltura;
         }

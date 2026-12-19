@@ -4,7 +4,8 @@ namespace GtaAcessivel
 {
     /// <summary>
     /// Carro preso: o jogador acelera e não sai do lugar. Diz o que está na frente
-    /// e sugere a saída. Não mexe no carro nem teleporta.
+    /// e sugere a saída. Não mexe no carro nem teleporta. Se é o próprio mod que
+    /// segura o carro (trânsito parado, caminho bloqueado), ele não está preso.
     /// </summary>
     public partial class ModPrincipal
     {
@@ -17,12 +18,20 @@ namespace GtaAcessivel
         private readonly Persistencia _preso = new Persistencia();
         private int _proximoAvisoDePreso;
 
+        /// <summary>Neste frame, o mod tirou o acelerador pra respeitar um limite de velocidade.</summary>
+        private bool _modLimitou;
+
         private void AvisarSePreso(Vehicle veiculo, float velocidade)
         {
+            // "Caminho bloqueado à frente" acabou de explicar: espera antes de falar outra coisa.
+            if (_segurando)
+                _proximoAvisoDePreso = Game.GameTime + IntervaloEntreAvisosDePresoMs;
+
+            bool modSegurando = _segurando || _modLimitou;
             bool vigiando = _config.Direcao.AvisarCarroPreso
                 && _config.ModoDoAssistenteDeDirecao != ModoDoAssistente.Desligado
                 && !_encostando && !MenuDePausaAberto;
-            bool preso = vigiando && velocidade < VelocidadeParadoAssistente
+            bool preso = vigiando && !modSegurando && velocidade < VelocidadeParadoAssistente
                 && veiculo.IsEngineRunning && JogadorQuerAndar();
 
             int agora = Game.GameTime;

@@ -10,39 +10,24 @@ namespace GtaAcessivel
     /// </summary>
     public partial class ModPrincipal
     {
-        private const int TempoMaximoPraEncostarMs = 30000;
         private const int TempoParadoPraTerminarMs = 1500;
+
+        /// <summary>Parado com o mod acelerando: pode ser só um carro pesado saindo do lugar.</summary>
+        private const int TempoSemSairDoLugarMs = 4000;
+
         private const int TempoSemPistaPraDesistirMs = 1000;
+        private const float EspacoAteABeira = 0.5f; // metros
 
-        // Distâncias em metros, velocidades em m/s, freada em m/s².
-        private const float FreadaAoEncostar = 2f;
-        private const float DistanciaMinimaPraEncostar = 25f;
-        private const float FolgaPraFrear = 10f;
-        private const float VelocidadeMaximaEncostando = 10f;
-        private const float EspacoAteABeira = 0.5f;
-        private const float EncostadoDeVerdade = 1f;
-
-        /// <summary>Chegando na vaga ainda longe da beira, anda mais um pouco pra terminar de entrar.</summary>
-        private const float PassoExtra = 8f;
-        private const float MaximoDePassosExtras = 40f;
-
-        /// <summary>Não para em cima do cruzamento: passa dele e anda mais isso.</summary>
-        private const float DepoisDoCruzamento = 25f;
-        private const float AntesDoFimDaRua = 10f;
-
-        // O acelerador leve que o mod usa pra chegar na beira quando o carro já está devagar.
+        /// <summary>O quanto do acelerador o mod usa pra chegar na beira, de 0 a 1.</summary>
         private const float AceleradorLeve = 0.35f;
-        private const float VelocidadeDoAceleradorLeve = 4f;
 
         /// <summary>Abaixo disso o freio viraria ré: quem segura é o freio de mão.</summary>
         private const float VelocidadeDoFreioDeMao = 1.5f;
 
         private readonly Persistencia _paradoEncostando = new Persistencia();
         private readonly Persistencia _semPistaEncostando = new Persistencia();
+        private readonly ParadaNaBeira _parada = new ParadaNaBeira();
         private bool _encostando;
-        private int _encostarAte;
-        private float _faltaPraParar;
-        private float _metrosExtras;
 
         /// <summary>Item do menu: começa a encostar ou, se já está encostando, cancela.</summary>
         private void AlternarEncostar()
@@ -64,19 +49,16 @@ namespace GtaAcessivel
                 return;
             }
 
-            float velocidade = veiculo.Speed;
             _encostando = true;
-            _encostarAte = Game.GameTime + TempoMaximoPraEncostarMs;
-            _faltaPraParar = Math.Max(DistanciaMinimaPraEncostar,
-                velocidade * velocidade / (2f * FreadaAoEncostar) + FolgaPraFrear);
-            _metrosExtras = 0f;
+            _parada.Comecar(veiculo.Speed);
             _paradoEncostando.Zerar();
             _semPistaEncostando.Zerar();
+            ZerarContagensDaFaixa();
             _volante.EsquecerJogador();
             _freio.EsquecerJogador();
 
-            Log.Info("Encostando: faltam " + FaltaDeLado(veiculo).ToString("F1") + " m de lado e "
-                + _faltaPraParar.ToString("F0") + " m de rua, trecho de " + _caminho.Atual);
+            Log.Info("Encostando a " + veiculo.Speed.ToString("F1") + " m/s: faltam "
+                + FaltaDeLado(veiculo).ToString("F1") + " m de lado, trecho de " + _caminho.Atual);
             Fala.Pedir("Encostando à direita. Freio ou volante cancela.");
         }
 
@@ -97,7 +79,7 @@ namespace GtaAcessivel
                 return "Você está na contramão. Volte pra sua faixa antes de encostar.";
 
             bool jaEncostado = veiculo.Speed < VelocidadeParadoAssistente
-                && Math.Abs(FaltaDeLado(veiculo)) <= EncostadoDeVerdade;
+                && Math.Abs(FaltaDeLado(veiculo)) <= ParadaNaBeira.Encostado;
             return jaEncostado ? "Você já está encostado." : null;
         }
 
@@ -111,7 +93,7 @@ namespace GtaAcessivel
             }
 
             string semPista = PorQueNaoGuiar(veiculo)
-                ?? Seguir(veiculo, velocidade, pista => LateralDaBeira(veiculo, pista));
+                ?? Seguir(veiculo, velocidade, pista => LateralPraEncostar(veiculo, pista));
             if (_semPistaEncostando.Durou(semPista != null, Game.GameTime, TempoSemPistaPraDesistirMs))
             {
                 Log.Info("Sem pista pra encostar. " + semPista);
@@ -119,7 +101,8 @@ namespace GtaAcessivel
                 return;
             }
 
-            if (_paradoEncostando.Durou(velocidade < VelocidadeParadoAssistente, Game.GameTime, TempoParadoPraTerminarMs))
+            int espera = _parada.PrecisaAcelerar(velocidade) ? TempoSemSairDoLugarMs : TempoParadoPraTerminarMs;
+            if (_paradoEncostando.Durou(velocidade < VelocidadeParadoAssistente, Game.GameTime, espera))
             {
                 TerminarDeEncostar(veiculo);
                 return;
@@ -137,7 +120,15 @@ namespace GtaAcessivel
                 return "Você pegou o volante.";
             if (_freio.JogadorFreando)
                 return "Você freou.";
-            return Game.GameTime > _encostarAte ? "Demorou demais." : null;
+            return _parada.Demorou ? "Demorou demais." : null;
+        }
+
+        /// <summary>Rápido, continua na faixa; só vai pro lado depois de reduzir.</summary>
+        private float LateralPraEncostar(Vehicle veiculo, TrechoDePista pista)
+        {
+            return _parada.Reduzindo
+                ? pista.CentroDaFaixaMaisPerto(pista.Lateral(veiculo.Position))
+                : LateralDaBeira(veiculo, pista);
         }
 
         private static float LateralDaBeira(Vehicle veiculo, TrechoDePista pista)
@@ -155,33 +146,18 @@ namespace GtaAcessivel
 
         private void AtualizarQuantoFalta(Vehicle veiculo, float velocidade)
         {
-            float andou = velocidade * Game.LastFrameTime;
-            _faltaPraParar = Math.Max(0f, _faltaPraParar - andou);
-
-            bool longeDaBeira = FaltaDeLado(veiculo) > EncostadoDeVerdade;
-            if (_faltaPraParar < PassoExtra && longeDaBeira && _metrosExtras < MaximoDePassosExtras)
-            {
-                _faltaPraParar = PassoExtra;
-                _metrosExtras += andou;
-            }
+            _parada.Andar(velocidade, Game.LastFrameTime, FaltaDeLado(veiculo));
 
             int cruzamento = ProximoCruzamento();
             if (cruzamento >= 0)
-            {
-                float ateOCruzamento = _caminho.DistanciaAteOFimDo(cruzamento, veiculo.Position);
-                if (ateOCruzamento < _faltaPraParar + PassoExtra)
-                    _faltaPraParar = Math.Max(_faltaPraParar, ateOCruzamento + DepoisDoCruzamento);
-            }
-
-            // A rua acaba antes: melhor parar cedo do que sair dela.
+                _parada.PassarDoCruzamento(_caminho.DistanciaAteOFimDo(cruzamento, veiculo.Position));
             if (_caminho.Acaba)
-                _faltaPraParar = Math.Min(_faltaPraParar,
-                    Math.Max(0f, _caminho.DistanciaAteOFim(veiculo.Position) - AntesDoFimDaRua));
+                _parada.PararAntesDoFim(_caminho.DistanciaAteOFim(veiculo.Position));
         }
 
         private void LevarAteAParada(float velocidade)
         {
-            float alvo = Math.Min(VelocidadeMaximaEncostando, (float)Math.Sqrt(2f * FreadaAoEncostar * _faltaPraParar));
+            float alvo = _parada.VelocidadeAlvo;
             if (LimitarVelocidade(velocidade, alvo))
             {
                 if (alvo < VelocidadeDoFreioDeMao && velocidade < VelocidadeDoFreioDeMao)
@@ -190,7 +166,7 @@ namespace GtaAcessivel
             }
 
             // Se o freio automático tirou o acelerador neste frame, o jogo ignora este valor.
-            if (velocidade < Math.Min(alvo - 1f, VelocidadeDoAceleradorLeve))
+            if (_parada.PrecisaAcelerar(velocidade))
                 Game.SetControlValueNormalized(Control.VehicleAccelerate, AceleradorLeve);
         }
 
@@ -201,13 +177,14 @@ namespace GtaAcessivel
             Log.Info("Terminei de encostar. Falta de lado: " + falta.ToString("F1") + " m.");
 
             string texto = "Carro parado.";
-            if (Math.Abs(falta) <= EncostadoDeVerdade)
+            if (Math.Abs(falta) <= ParadaNaBeira.Encostado)
                 texto = "Carro encostado.";
             else if (falta > 0f)
                 texto = "Carro parado, mas a " + TextoDeDistancia.Metros(falta) + " da beira da pista.";
             Fala.Pedir(texto + " O volante é seu.", PrioridadeDaFala.Critica);
         }
 
+        /// <summary>Para de encostar com o jogador dirigindo: o volante volta pra ele.</summary>
         private void CancelarEncostar(string motivo)
         {
             if (!_encostando)
@@ -216,6 +193,22 @@ namespace GtaAcessivel
             _encostando = false;
             string explicacao = motivo.Length > 0 ? motivo + " " : "";
             Fala.Pedir("Encostar cancelado. " + explicacao + "O volante é seu.", PrioridadeDaFala.Critica);
+        }
+
+        /// <summary>
+        /// O jogador não está mais dirigindo: saiu, morreu, o carro quebrou ou o
+        /// piloto assumiu. Não há volante pra devolver, e o piloto já fala por
+        /// si. Nos outros casos, só diz que desistiu.
+        /// </summary>
+        private void EsquecerEncostar()
+        {
+            if (!_encostando)
+                return;
+
+            _encostando = false;
+            Log.Info("Encostar cancelado: o jogador não está mais dirigindo.");
+            if (!_pilotoLigado)
+                Fala.Pedir("Encostar cancelado.");
         }
     }
 }

@@ -73,6 +73,9 @@ namespace GtaAcessivel
             ? Canteiro / 2f + FaixasContrarias * LarguraDaFaixa
             : MetadeDaMaoUnica;
 
+        /// <summary>O quanto a pista montada se afasta da linha do meio, pro lado mais largo.</summary>
+        public float AteABeiraMaisLonge => Math.Max(AteABeiraDireita, AteABeiraEsquerda);
+
         // Em mão única, os nós do jogo ficam no meio do conjunto de faixas.
         private float MetadeDaMaoUnica => (FaixasNoSentido + FaixasContrarias) * LarguraDaFaixa / 2f;
 

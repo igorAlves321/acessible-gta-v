@@ -203,9 +203,9 @@ Quando ele freia sozinho, fala "Freio automático".
 
 No Assistivo e no Completo, o mod também avisa quando você sai da pista, entra na contramão, chega num cruzamento, vai rápido demais pra uma curva forte (só no Assistivo) ou acelera sem sair do lugar. No menu Direção, cada aviso de rua pode ser fala, tom ou desligado; o de carro preso liga e desliga.
 
-No **Completo**, você acelera e o mod segura o carro na faixa, reduz antes das curvas e mantém distância do carro da frente. Mexeu no volante, o controle é seu na hora. Se o mod não souber onde está a faixa, ele solta o volante e avisa. Nos cruzamentos, quem escolhe o caminho é você.
+No **Completo**, você acelera e o mod segura o carro na faixa, reduz antes das curvas e mantém distância do carro da frente. Mexeu no volante, o controle é seu na hora. Se o mod não souber onde está a faixa, ele solta o volante e avisa. Nos cruzamentos, quem escolhe o caminho é você. Com o menu de pausa aberto pelo mod, que não pausa o jogo, ele continua guiando.
 
-**Encostar o carro**, no menu Direção, para o carro na beira direita da pista. Freio ou volante cancela. Na contramão ele não encosta.
+**Encostar o carro**, no menu Direção, reduz na sua faixa e depois para o carro na beira direita da pista. Freio ou volante cancela. Na contramão ele não encosta.
 
 ### Menu de pausa e celular
 
