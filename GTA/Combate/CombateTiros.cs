@@ -46,6 +46,13 @@ namespace GtaAcessivel
                 return;
 
             Weapon arma = Game.Player.Character.Weapons.Current;
+
+            // Celular e outras coisas na mão são "arma" pro jogo, mas sem grupo. Ignorar
+            // aqui faz guardar o celular não virar uma troca: quem já estava desarmado
+            // não ouve "desarmado" de novo, e quem perdeu a arma ouve.
+            if (arma.Group == 0)
+                return;
+
             AvisoDeMunicao aviso = _vigiaDeMunicao.Atualizar(arma);
             if (_config.Combate.AvisarMunicao)
                 FalarDaMunicao(aviso, arma);
@@ -72,10 +79,6 @@ namespace GtaAcessivel
 
         private static void FalarTrocaDeArma(Weapon arma)
         {
-            // Celular e outras coisas na mão são "arma" pro jogo, mas sem grupo.
-            if (arma.Group == 0)
-                return;
-
             // Entrar num veículo guarda a arma sozinho; isso não é uma troca.
             if (arma.Group == WeaponGroup.Unarmed && Game.Player.Character.IsInVehicle())
                 return;

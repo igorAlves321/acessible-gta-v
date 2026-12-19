@@ -205,6 +205,7 @@ namespace GtaAcessivel
         {
             Log.Info("Encerrando o GTA Acessível.");
             EncerrarPiloto();
+            SoltarTelaDoCelular();
             EncerrarFuncoes();
             EncerrarExtras();
             EncerrarSegurancas();

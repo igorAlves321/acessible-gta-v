@@ -10,9 +10,12 @@
 - Ctrl+NumPad asterisco: assistente de direção no modo Assistivo. Calcula o tempo até bater no que está à frente, avisa com um tom que sobe, zumbe e freia sozinho antes da batida, e segura o acelerador quando você está parado colado num obstáculo (com um ronco grave). Tons e volume configuráveis.
 - Navegação curva a curva: dirigindo com o bipe do alvo ligado, fala "Vire à esquerda em 120 metros" e "Vire à esquerda agora", pela rota do GPS do jogo. Dá pra desligar com `NavegacaoCurvaACurva` na configuração.
 - Esc: abre o menu de pausa sem pausar, pro mod ler. Fala abrir e fechar, o nome da aba na barra de abas e "Item desconhecido" nas opções, que ainda não têm nome mapeado. O P continua com o pause normal.
-- Leitor do celular: abrir e fechar com a marca do aparelho, o app que abriu, a volta pra tela inicial e o número da opção focada.
 - Idiomas: o mod fala em português, inglês ou espanhol, pelo idioma do Windows ou pela escolha no menu novo "Idioma" (NumPad 7 ou 9, e NumPad 2 troca). Cada idioma é um arquivo de texto em `scripts\GtaAcessivel\idiomas\`.
+- Correção: fechar o celular dava erro no leitor.
+- Leitor do celular: diz o nome de cada app, contato, mensagem, e-mail, ajuste e item da checklist, lê o texto das mensagens e dos e-mails que você abre, e diz com quem é a ligação. Ao guardar, diz "Celular guardado".
+- Ligações: o mod lê as opções do contato (bombeiros, ambulância e polícia no serviço de emergência), as perguntas de sim ou não com a tecla de cada uma, quem está ligando e o menu de alguns contatos. Nas mensagens que pedem resposta, avisa que Enter aceita e Esc recusa.
 - Com o jogo em outro idioma, as opções do celular e os marcadores comuns do mapa saem traduzidos; os nomes próprios ficam como são.
+- Guardar o celular não diz mais "desarmado" se você já estava desarmado antes de pegar ele.
 - Configuração nova: `LeitorDeMenuECelular` liga e desliga os dois leitores.
 - Os nomes das abas do menu de pausa agora vêm do texto do próprio jogo, no idioma dele.
 - ExtratorGtaAcessivel.exe: programa de linha de comando que tira o `pausemenu.xml` dos `.rpf` da cópia do jogo, achando as chaves no GTA5.exe. Fala tudo em texto simples pro leitor de tela.
@@ -46,6 +49,7 @@
 - Correção: sem waypoint, o piloto usa o marcador que você está seguindo. Antes, perto do destino, ele pedia pra marcar um waypoint.
 - Correção: o piloto a pé não para mais longe de um destino que já estava perto.
 - Correção: a mira presa não segura mais em inimigo escondido atrás de um carro. Se só a cabeça aparece, mira nela.
+- Correção: o leitor de celular lê o aparelho que está na mão, e não mais o da marca do personagem. No prólogo ele pedia ao jogo um celular que não existia ali.
 
 ## 0.1.0 (não testada no jogo)
 
