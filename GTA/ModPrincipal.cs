@@ -78,6 +78,7 @@ namespace GtaAcessivel
             new ParteDoTick("no assistente de direção", TickAssistenteDeDirecao),
             new ParteDoTick("na navegação curva a curva", TickCurvaACurva),
             new ParteDoTick("no leitor de menu", TickLeitorDeMenu),
+            new ParteDoTick("ao guardar os textos do Resumo", TickHistoricoDoResumo),
             new ParteDoTick("no leitor de celular", TickLeitorDeCelular),
             new ParteDoTick("no radar", TickRadar),
 
@@ -153,7 +154,7 @@ namespace GtaAcessivel
             [Acoes.MarcadorAnterior] = () => PercorrerMarcadores(-1),
             [Acoes.DirecaoERastreamento] = DirecaoERastreamento,
             [Acoes.AlternarAssistenteDeDirecao] = AlternarAssistenteDeDirecao,
-            [Acoes.AbrirMenuDePausa] = AbrirMenuDePausaSemPausar,
+            [Acoes.AbrirMenuDePausa] = AbrirMenuPeloEsc,
             [Acoes.ConsultarRadar] = ApertouConsultaDoRadar,
             [Acoes.LigarDesligarRadar] = LigarDesligarRadar,
             [Acoes.MenuAnterior] = () => TrocarDeMenu(-1),
@@ -204,6 +205,7 @@ namespace GtaAcessivel
         private void AoEncerrar(object sender, EventArgs e)
         {
             Log.Info("Encerrando o GTA Acessível.");
+            _mundo.Soltar();
             EncerrarPiloto();
             SoltarTelaDoCelular();
             EncerrarFuncoes();
