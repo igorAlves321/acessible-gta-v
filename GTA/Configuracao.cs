@@ -12,6 +12,9 @@ namespace GtaAcessivel
     /// </summary>
     public class Configuracao
     {
+        /// <summary>A configuração em uso, pros menus, que são criados antes de ela ser lida.</summary>
+        public static Configuracao Atual { get; set; }
+
         /// <summary>Usa a voz do Windows (SAPI) se nenhum leitor de tela estiver aberto.</summary>
         public bool UsarSapiSeNaoHouverLeitor { get; set; } = true;
 
@@ -54,6 +57,9 @@ namespace GtaAcessivel
 
         /// <summary>Inimigos por perto, mira, sons de acerto e munição.</summary>
         public ConfiguracaoDoCombate Combate { get; set; } = new ConfiguracaoDoCombate();
+
+        /// <summary>Avisos de perigos e coisas úteis a pé.</summary>
+        public ConfiguracaoDosArredores Arredores { get; set; } = new ConfiguracaoDosArredores();
 
         /// <summary>
         /// Tecla de cada ação. O valor é o nome da tecla do Windows Forms
@@ -106,6 +112,8 @@ namespace GtaAcessivel
                     lida.Radar = new ConfiguracaoDoRadar();
                 if (lida.Combate == null)
                     lida.Combate = new ConfiguracaoDoCombate();
+                if (lida.Arredores == null)
+                    lida.Arredores = new ConfiguracaoDosArredores();
 
                 // Ações novas ganham a tecla padrão mesmo em arquivos antigos.
                 foreach (var par in padrao.Teclas)

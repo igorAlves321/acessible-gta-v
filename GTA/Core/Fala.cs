@@ -36,6 +36,9 @@ namespace GtaAcessivel
 
         public static string LeitorDetectado { get; private set; }
 
+        /// <summary>O leitor está falando. Nem todo leitor informa isso; na dúvida, false.</summary>
+        public static bool Ocupada => LeitorOcupado();
+
         public static void Iniciar(bool usarSapiSeNaoHouverLeitor)
         {
             if (Ativa)

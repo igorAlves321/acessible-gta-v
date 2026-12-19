@@ -22,6 +22,7 @@ namespace GtaAcessivel
             MenuDoVeiculo.Criar(),
             MenuDoMundo.Criar(),
             CriarMenuDoCombate(),
+            MenuDosArredores.Criar(),
         };
 
         private readonly Acompanhamento _acompanhamento = new Acompanhamento();

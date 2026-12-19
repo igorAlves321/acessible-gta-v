@@ -60,6 +60,7 @@ namespace GtaAcessivel
                     TickLeitorDeCelular();
                     TickRadar();
                     TickCombate();
+                    TickArredores();
                     TickAcompanhamento();
                 }
             }
@@ -143,6 +144,7 @@ namespace GtaAcessivel
         private void CarregarConfiguracao()
         {
             _config = Configuracao.Carregar();
+            Configuracao.Atual = _config;
             _teclas = new Teclas(_config);
         }
 
