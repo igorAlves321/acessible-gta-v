@@ -35,6 +35,25 @@ namespace GtaAcessivel
         /// <summary>A direita de quem olha pra "frente": 90 graus no sentido do relógio, visto de cima.</summary>
         public static Vector3 ADireitaDe(Vector3 frente) => new Vector3(frente.Y, -frente.X, 0f);
 
+        /// <summary>Quantos graus virar de uma direção pra outra. Positivo = pra direita.</summary>
+        public static float GrausPraDireita(Vector3 de, Vector3 para)
+        {
+            return (float)(Math.Atan2(Vector3.Dot(ADireitaDe(de), para), Vector3.Dot(de, para)) * 180.0 / Math.PI);
+        }
+
+        /// <summary>Heading do GTA: 0 = norte, cresce no sentido contrário ao do relógio (90 = oeste).</summary>
+        public static float HeadingDe(Vector3 direcao)
+        {
+            return (float)((Math.Atan2(-direcao.X, direcao.Y) * 180.0 / Math.PI + 360.0) % 360.0);
+        }
+
+        /// <summary>Direção no chão pra onde um Heading do GTA aponta.</summary>
+        public static Vector3 DirecaoDoHeading(float heading)
+        {
+            double radianos = heading * Math.PI / 180.0;
+            return new Vector3((float)-Math.Sin(radianos), (float)Math.Cos(radianos), 0f);
+        }
+
         /// <summary>
         /// Quanto o alvo está à frente e à direita de uma entidade, de -1 a 1.
         /// No carro, a frente do jogador é a frente do carro.

@@ -104,7 +104,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | NumPad Menos | Mesmo que o NumPad Mais, mas volta pro marcador anterior |
 | NumPad ponto, um toque | Fala pra onde você está virado (norte, nordeste...) |
 | NumPad ponto, dois toques | Liga ou desliga o bipe que guia até o waypoint. Sem waypoint, guia até o marcador mais perto |
-| Ctrl+NumPad asterisco | Liga e desliga o assistente de direção (modo Assistivo) |
+| Ctrl+NumPad asterisco | Troca o modo do assistente de direção: Desligado, Assistivo, Completo |
 | Esc | Abre o menu de pausa sem pausar, pro mod conseguir ler |
 | NumPad Barra (/) | Um toque: o que tem em volta. Dois toques: o que tem à frente. Segurar: onde estou |
 | Ctrl+NumPad Barra | Liga e desliga o radar de bipes |
@@ -123,7 +123,7 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Jogador:** vida, colete, procurado (estrelas, e se a polícia perdeu você de vista), arma, munição, situação (a pé, nadando, caindo, em cobertura...) e dinheiro.
 - **Veículo:** velocidade, nome, motor, lataria, tanque, pneus furados, posição (no chão, no ar, de cabeça pra baixo), faróis, passageiros, altura do chão e trem de pouso. A pé, diz "sem veículo".
 - **Mundo:** lugar, pra onde você está virado, hora, data, clima e próximo clima.
-- **Combate** e **Avisos a pé:** consulta e liga ou desliga cada aviso (veja as partes deles abaixo).
+- **Combate**, **Avisos a pé** e **Direção:** consulta e liga ou desliga cada aviso (veja as partes deles abaixo).
 - **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.
 - **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo.
 - **Funções:** reparar e desvirar o veículo, encher vida e colete, subir e baixar o nível de procurado, marcar waypoint onde você está.
@@ -173,7 +173,7 @@ No helicóptero e no avião, as setas pra cima e pra baixo mudam a altitude; nes
 
 ### Assistente de direção
 
-Vem desligado. Ctrl+NumPad asterisco liga o modo Assistivo e guarda a escolha na configuração. Nele, você dirige e o mod olha à frente do carro: calcula em quanto tempo você bate no que está lá (carro, pessoa, parede, objeto) e avisa ou freia conforme esse tempo. Quanto mais rápido você vai, mais cedo ele age. Com o piloto automático ligado, o assistente fica quieto.
+Vem desligado. Ctrl+NumPad asterisco passa pelos modos Desligado, Assistivo e Completo, e guarda a escolha na configuração. No Assistivo, você dirige e o mod olha à frente do carro: calcula em quanto tempo você bate no que está lá (carro, pessoa, parede, objeto) e avisa ou freia conforme esse tempo. Quanto mais rápido você vai, mais cedo ele age. Com o piloto automático ligado, o assistente fica quieto.
 
 Os três tons:
 
@@ -181,7 +181,13 @@ Os três tons:
 - **Zumbido fixo:** freia agora. Começa uns 1,8 segundo antes da batida e fica mais rápido e mais alto.
 - **Ronco grave:** você está parado, colado num obstáculo, e tentando acelerar. O mod segura o acelerador até o caminho abrir. Dá pra dar ré normalmente.
 
-Quando ele freia sozinho, fala "Freio automático". Ele ainda não vira o volante, não olha pra trás na ré e não avisa curva, contramão nem cruzamento.
+Quando ele freia sozinho, fala "Freio automático".
+
+No Assistivo e no Completo, o mod também avisa quando você sai da pista, entra na contramão, chega num cruzamento, vai rápido demais pra uma curva forte (só no Assistivo) ou acelera sem sair do lugar. No menu Direção, cada aviso de rua pode ser fala, tom ou desligado; o de carro preso liga e desliga.
+
+No **Completo**, você acelera e o mod segura o carro na faixa, reduz antes das curvas e mantém distância do carro da frente. Mexeu no volante, o controle é seu na hora. Se o mod não souber onde está a faixa, ele solta o volante e avisa. Nos cruzamentos, quem escolhe o caminho é você.
+
+**Encostar o carro**, no menu Direção, para o carro na beira direita da pista. Freio ou volante cancela. Na contramão ele não encosta.
 
 ### Menu de pausa e celular
 
@@ -295,6 +301,15 @@ O `gtaAcessivel.json` fica assim:
     "AvisarMunicao": true,
     "Volume": 0.5
   },
+  "Direcao": {
+    "AvisoDeSaidaDaPista": "Fala",
+    "AvisoDeContramao": "Fala",
+    "AvisoDeCruzamento": "Fala",
+    "AvisoDeCurvaForte": "Fala",
+    "AvisarCarroPreso": true,
+    "ForcaDoVolante": 1.0,
+    "SegundosAteOCarroDaFrente": 1.6
+  },
   "Arredores": {
     "AvisarQueda": true,
     "AvisarAgua": true,
@@ -315,7 +330,8 @@ O `gtaAcessivel.json` fica assim:
 - **RaioDasListasDeProximidade:** até quantos metros as listas procuram.
 - **LimiteDeItensNasListas:** quantos itens cada lista lê no máximo.
 - **DetalharListasDeProximidade:** com `true`, as listas dizem o que pessoas e veículos estão fazendo (andando, dirigindo, parado, velocidade, quantas pessoas dentro, sirene) e se a porta está aberta, fechada ou trancada.
-- **ModoDoAssistenteDeDirecao:** `Desligado` ou `Assistivo`.
+- **ModoDoAssistenteDeDirecao:** `Desligado`, `Assistivo` ou `Completo`.
+- **Direcao:** cada `AvisoDe...` pode ser `Fala`, `Tom` ou `Desligado`. `ForcaDoVolante` é o quanto o modo Completo corrige o volante. `SegundosAteOCarroDaFrente` é a distância que ele mantém.
 - **TonsDoAssistenteDeDirecao:** com `false`, os três tons do assistente param. A fala continua.
 - **VolumeDosTonsDoAssistente:** de 0 a 1.
 - **SegurarAceleradorColadoEmObstaculo:** com `false`, o assistente não segura o carro parado perto de um obstáculo.
@@ -342,13 +358,13 @@ GTA/                      o projeto do mod
   LeitorDeCelular.cs      recurso: lê o celular (abrir, fechar, app, opção)
   ProtecaoOnline.cs       recurso: aviso ao entrar no GTA Online
   Piloto/                 recurso: piloto automático, com uma classe por jeito de ir (carro, a pé, helicóptero, avião, barco)
-  AssistenteDeDirecao.cs  recurso: assistente de direção (avisa e freia antes de bater)
   Radar/                  recurso: radar de bipes
     Radar.cs              o ciclo: varrer, bipar, ligar e desligar
     RadarVarredura.cs     acha o que tem em cada zona
     RadarBipes.cs         escolhe qual zona bipa, quando e com que som
     RadarConsulta.cs      a tecla de consulta (NumPad Barra)
     ConfiguracaoDoRadar.cs, ZonaDoRadar.cs, PosturaDoRadar.cs, LequeDeSondas.cs
+  Direcao/                recurso: assistente de direção (freio, avisos, faixa, encostar)
   Combate/                recurso: inimigos, mira, acertos e munição
   Arredores/              recurso: avisos a pé (queda, água, veículo vindo, portas)
   Funcoes/                recurso: teleporte e criação de veículos

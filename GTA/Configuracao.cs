@@ -30,7 +30,7 @@ namespace GtaAcessivel
         /// <summary>Nas listas, diz o que pessoas e veículos estão fazendo e se a porta está aberta.</summary>
         public bool DetalharListasDeProximidade { get; set; } = false;
 
-        /// <summary>Assistente de direção: "Desligado" ou "Assistivo" (avisa e freia antes de bater).</summary>
+        /// <summary>Assistente de direção: "Desligado", "Assistivo" (avisa e freia antes de bater) ou "Completo" (também segura a faixa e a velocidade).</summary>
         [JsonConverter(typeof(StringEnumConverter))]
         public ModoDoAssistente ModoDoAssistenteDeDirecao { get; set; } = ModoDoAssistente.Desligado;
 
@@ -42,6 +42,9 @@ namespace GtaAcessivel
 
         /// <summary>Parado e colado num obstáculo à frente, o assistente não deixa acelerar.</summary>
         public bool SegurarAceleradorColadoEmObstaculo { get; set; } = true;
+
+        /// <summary>Avisos sobre a rua e ajustes do modo Completo do assistente.</summary>
+        public ConfiguracaoDaDirecao Direcao { get; set; } = new ConfiguracaoDaDirecao();
 
         /// <summary>Dirigindo com o bipe do alvo ligado, fala as curvas da rota do GPS do jogo.</summary>
         public bool NavegacaoCurvaACurva { get; set; } = true;
@@ -116,6 +119,8 @@ namespace GtaAcessivel
                     lida.Combate = new ConfiguracaoDoCombate();
                 if (lida.Arredores == null)
                     lida.Arredores = new ConfiguracaoDosArredores();
+                if (lida.Direcao == null)
+                    lida.Direcao = new ConfiguracaoDaDirecao();
 
                 // Ações novas ganham a tecla padrão mesmo em arquivos antigos.
                 foreach (var par in padrao.Teclas)

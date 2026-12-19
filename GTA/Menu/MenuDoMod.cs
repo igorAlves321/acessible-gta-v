@@ -6,27 +6,14 @@ namespace GtaAcessivel
     /// Menu do mod: NumPad 7 e 9 trocam de menu, 1 e 3 andam nos itens, e 2
     /// escolhe: executa um comando, ou acompanha um valor, que passa a ser falado
     /// sozinho quando muda.
-    /// Menu novo é uma linha em _menus.
+    /// Menu novo é uma linha em CriarMenus.
     /// </summary>
     public partial class ModPrincipal
     {
         // Tempo entre as falas dos itens acompanhados, pra velocidade não falar sem parar.
         private const int IntervaloDoAcompanhamentoMs = 3000;
 
-        private MenuFalado[] _menusCriados;
-
-        // Criados no primeiro uso: há menu que lê o estado do mod, e ele só existe depois do construtor.
-        private MenuFalado[] _menus => _menusCriados ??= new[]
-        {
-            MenuDoJogador.Criar(),
-            MenuDoVeiculo.Criar(),
-            MenuDoMundo.Criar(),
-            CriarMenuDoCombate(),
-            MenuDosArredores.Criar(),
-            MenuDeTeleporte.Criar(TeleporteDoJogador, MarcadorSeguidoOuMaisPerto),
-            CriarVeiculo.Menu,
-            MenuDeFuncoes.Criar(),
-        };
+        private readonly MenuFalado[] _menus;
 
         private readonly Acompanhamento _acompanhamento = new Acompanhamento();
         private readonly Intervalo _checagemDoAcompanhamento = new Intervalo(IntervaloDoAcompanhamentoMs);
@@ -34,6 +21,19 @@ namespace GtaAcessivel
         private int _indiceDoMenu;
 
         private MenuFalado MenuAtual => _menus[_indiceDoMenu];
+
+        private MenuFalado[] CriarMenus() => new[]
+        {
+            MenuDoJogador.Criar(),
+            MenuDoVeiculo.Criar(),
+            MenuDoMundo.Criar(),
+            CriarMenuDoCombate(),
+            MenuDosArredores.Criar(),
+            MenuDaDirecao.Criar(() => _config, AlternarAssistenteDeDirecao, AlternarEncostar),
+            MenuDeTeleporte.Criar(TeleporteDoJogador, MarcadorSeguidoOuMaisPerto),
+            CriarVeiculo.Menu,
+            MenuDeFuncoes.Criar(),
+        };
 
         private void TrocarDeMenu(int passo)
         {
