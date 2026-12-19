@@ -114,7 +114,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 
 As listas vão do mais perto pro mais longe. Cada item diz o que é, a distância em metros e a direção na bússola, e a altura quando está 2 metros ou mais acima ou abaixo de você. O nome do veículo vem do próprio jogo. Pessoas são ditas pelo tipo (Homem, Mulher, Policial, Michael...). Objetos ainda não têm nome, só o tamanho. Se tiver mais itens que o limite, a lista termina com "e mais 3".
 
-O bipe sai do lado em que o alvo está, fica mais rápido quanto mais perto e mais grave quando o alvo está atrás de você. Waypoint tem um bipe agudo e liso, marcador tem um bipe mais grave. A uns 10 metros ele fala que você chegou e desliga. Dirigindo, ele também fala as curvas da rota do GPS do jogo.
+O bipe sai do lado em que o alvo está, fica mais rápido quanto mais perto e mais grave quando o alvo está atrás de você. São sempre dois toques curtos e iguais: agudos e lisos no waypoint, mais graves no marcador. A uns 10 metros ele fala que você chegou e desliga. Dirigindo, ele também fala as curvas da rota do GPS do jogo.
 
 ### Menu do mod
 
