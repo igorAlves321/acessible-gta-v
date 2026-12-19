@@ -15,8 +15,8 @@ namespace GtaAcessivel
             new ItemDeMenu("Vida", Vida),
             new ItemDeMenu("Colete", Colete),
             new ItemDeMenu("Procurado", Procurado),
-            new ItemDeMenu("Arma", Arma),
-            new ItemDeMenu("Munição", Municao),
+            new ItemDeMenu("Arma", () => Armas.Nome(Eu.Weapons.Current)),
+            new ItemDeMenu("Munição", () => Armas.Municao(Eu.Weapons.Current)),
             new ItemDeMenu("Situação", Situacao),
             new ItemDeMenu("Dinheiro", () => Game.Player.Money.ToString("N0", Idioma.PtBr) + " dólares"));
 
@@ -41,31 +41,6 @@ namespace GtaAcessivel
             string texto = estrelas == 1 ? "1 estrela" : estrelas + " estrelas";
             bool despistou = Function.Call<bool>(Hash.ARE_PLAYER_STARS_GREYED_OUT, Game.Player);
             return despistou ? texto + ", a polícia perdeu você de vista" : texto;
-        }
-
-        private static string Arma()
-        {
-            Weapon arma = Eu.Weapons.Current;
-            return arma.Group == WeaponGroup.Unarmed
-                ? "desarmado"
-                : TextoDoJogo.Ler(() => arma.LocalizedName) ?? "sem nome no jogo";
-        }
-
-        private static string Municao()
-        {
-            Weapon arma = Eu.Weapons.Current;
-            switch (arma.Group)
-            {
-                case WeaponGroup.Unarmed:
-                case WeaponGroup.Melee:
-                    return "esta arma não usa";
-                case WeaponGroup.Thrown:
-                    return arma.Ammo.ToString();
-                default:
-                    // Ammo é o total, contando o que já está no pente.
-                    int noPente = arma.AmmoInClip;
-                    return noPente + " no pente, " + System.Math.Max(0, arma.Ammo - noPente) + " de reserva";
-            }
         }
 
         private static string Situacao()

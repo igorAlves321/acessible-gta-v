@@ -1,0 +1,33 @@
+namespace GtaAcessivel
+{
+    /// <summary>Ajustes do combate, dentro do gtaAcessivel.json.</summary>
+    public class ConfiguracaoDoCombate
+    {
+        /// <summary>Diz quantos inimigos tem por perto, onde está o mais próximo e quando o perigo acabou.</summary>
+        public bool AvisarInimigos { get; set; } = true;
+
+        /// <summary>Bipa do lado de cada um dos inimigos mais próximos.</summary>
+        public bool BiparInimigos { get; set; } = true;
+
+        /// <summary>Até onde procura inimigos, em metros.</summary>
+        public float RaioDosInimigos { get; set; } = 80f;
+
+        /// <summary>Com a arma apontada, diz quem está na mira e se morreu.</summary>
+        public bool FalarNaMira { get; set; } = true;
+
+        /// <summary>
+        /// Com o botão de mirar apertado, vira a mira sozinha pro inimigo visível
+        /// mais perto do centro e segura nele. Mexe na câmera, por isso vem desligado.
+        /// </summary>
+        public bool PrenderMira { get; set; } = false;
+
+        /// <summary>Sons de acerto, tiro na cabeça e morte causados por você.</summary>
+        public bool TonsDeAcerto { get; set; } = true;
+
+        /// <summary>Diz a arma e a munição ao trocar, e avisa quando o pente está acabando.</summary>
+        public bool AvisarMunicao { get; set; } = true;
+
+        /// <summary>Volume dos sons do combate, de 0 a 1.</summary>
+        public float Volume { get; set; } = 0.5f;
+    }
+}

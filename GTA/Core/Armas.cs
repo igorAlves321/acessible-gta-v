@@ -1,0 +1,53 @@
+using System;
+using GTA;
+
+namespace GtaAcessivel
+{
+    /// <summary>Nome e munição de uma arma em palavras, iguais em todos os recursos.</summary>
+    public static class Armas
+    {
+        /// <summary>Nome vindo do próprio jogo ("Pistola"), ou "desarmado".</summary>
+        public static string Nome(Weapon arma)
+        {
+            return arma.Group == WeaponGroup.Unarmed
+                ? "desarmado"
+                : TextoDoJogo.Ler(() => arma.LocalizedName) ?? "sem nome no jogo";
+        }
+
+        /// <summary>"12 no pente, 48 de reserva", ou só a quantidade no que é de arremessar.</summary>
+        public static string Municao(Weapon arma)
+        {
+            switch (arma.Group)
+            {
+                case WeaponGroup.Unarmed:
+                case WeaponGroup.Melee:
+                    return "esta arma não usa";
+                case WeaponGroup.Thrown:
+                    return arma.Ammo.ToString();
+                default:
+                    // Ammo é o total, contando o que já está no pente.
+                    int noPente = arma.AmmoInClip;
+                    return noPente + " no pente, " + Math.Max(0, arma.Ammo - noPente) + " de reserva";
+            }
+        }
+
+        /// <summary>Arma de fogo ou de choque: atira mirando e tem pente.</summary>
+        public static bool EhDeFogo(Weapon arma)
+        {
+            switch (arma.Group)
+            {
+                case WeaponGroup.Pistol:
+                case WeaponGroup.SMG:
+                case WeaponGroup.AssaultRifle:
+                case WeaponGroup.MG:
+                case WeaponGroup.Shotgun:
+                case WeaponGroup.Sniper:
+                case WeaponGroup.Stungun:
+                case WeaponGroup.Heavy:
+                    return true;
+                default:
+                    return false;
+            }
+        }
+    }
+}
