@@ -20,29 +20,29 @@ namespace GtaAcessivel
     /// <summary>Pergunta ao jogo sobre as ruas em volta. Leitura estranha é tratada como falta de leitura.</summary>
     public static class LeitorDePista
     {
-        private const float RaioDosNosCarregados = 60f;
-        private const int MaximoDeFaixas = 12;
-        private const float CanteiroMaximo = 60f;
-        private const float ComprimentoMaximo = 600f;
-        private const float BeiraMaxima = 40f;
+        /// <summary>Metros em volta do carro que precisam estar carregados. Nada além disso pode ser conferido.</summary>
+        private const float RaioConhecido = 75f;
 
-        // Parâmetros da busca de nós: inclui ruas de pouco movimento e pesa mais
-        // a diferença de altura, pra não pegar o viaduto de cima.
+        /// <summary>Trecho menor que isso, em metros, não tem rumo confiável.</summary>
+        private const float ComprimentoMinimo = 1f;
+
+        // Busca do rumo de um nó. Inclui ruas de pouco movimento. O ponto da busca é
+        // o próprio nó, com a altura dele, então altura e distância pesam igual.
         private const int IncluirNosDesligados = 1;
-        private const float PesoDaAltura = 3f;
+        private const float PesoDaAltura = 1f;
 
         /// <summary>Acima disso (cosseno de uns 45 graus) o rumo do nó tem lado certo.</summary>
         private const float AlinhamentoDoNo = 0.7f;
 
         /// <summary>
-        /// O jogo carrega os nós aos poucos. Sem eles, as outras perguntas
-        /// respondem "não achei", o que é diferente de "não tem rua".
+        /// O jogo já carregou as ruas em volta? Se não, nenhum aviso de pista vale,
+        /// nem o de que o carro saiu dela.
         /// </summary>
         public static bool TemDados(Vector3 ponto)
         {
             return Function.Call<bool>(Hash.ARE_NODES_LOADED_FOR_AREA,
-                ponto.X - RaioDosNosCarregados, ponto.Y - RaioDosNosCarregados,
-                ponto.X + RaioDosNosCarregados, ponto.Y + RaioDosNosCarregados);
+                ponto.X - RaioConhecido, ponto.Y - RaioConhecido,
+                ponto.X + RaioConhecido, ponto.Y + RaioConhecido);
         }
 
         /// <summary>O asfalto (ou a terra da estrada) está debaixo deste ponto?</summary>
@@ -59,14 +59,15 @@ namespace GtaAcessivel
             var faixasDeIda = new OutputArgument();
             var faixasDeVolta = new OutputArgument();
             var canteiro = new OutputArgument();
-            bool achou = Function.Call<bool>(Hash.GET_CLOSEST_ROAD, ponto.X, ponto.Y, ponto.Z, 1f, 1,
+            bool achou = Function.Call<bool>(Hash.GET_CLOSEST_ROAD, ponto.X, ponto.Y, ponto.Z,
+                ComprimentoMinimo, 1 /* qualquer número de faixas */,
                 inicio, fim, faixasDeIda, faixasDeVolta, canteiro, soRuasPrincipais);
             if (!achou)
                 return null;
 
             var trecho = new TrechoDePista(inicio.GetResult<Vector3>(), fim.GetResult<Vector3>(),
                 faixasDeIda.GetResult<int>(), faixasDeVolta.GetResult<int>(), canteiro.GetResult<float>());
-            if (!Plausivel(trecho))
+            if (!ServePraGuiar(trecho, ponto))
                 return null;
 
             return Vector3.Dot(trecho.Rumo, Geometria.SemAltura(rumo)) >= 0f ? trecho : trecho.Invertido();
@@ -83,14 +84,19 @@ namespace GtaAcessivel
                 trecho.EstreitarAte(beira);
         }
 
-        private static bool Plausivel(TrechoDePista trecho)
+        /// <summary>
+        /// A pista que sai dessas medidas existe perto do ponto? Em vez de julgar
+        /// cada número, monta a pista e confere o resultado: ela tem que ter rumo,
+        /// ter faixa pra andar, e caber e passar na área que o jogo carregou. Uma
+        /// leitura com lixo dá uma pista enorme ou longe daqui.
+        /// </summary>
+        private static bool ServePraGuiar(TrechoDePista trecho, Vector3 ponto)
         {
-            int ida = trecho.FaixasNoSentido;
-            int volta = trecho.FaixasContrarias;
-            return ida >= 0 && volta >= 0 && ida + volta > 0
-                && ida <= MaximoDeFaixas && volta <= MaximoDeFaixas
-                && trecho.Canteiro <= CanteiroMaximo
-                && trecho.Comprimento >= 1f && trecho.Comprimento <= ComprimentoMaximo;
+            bool temFaixa = Math.Min(trecho.FaixasNoSentido, trecho.FaixasContrarias) >= 0
+                && Math.Max(trecho.FaixasNoSentido, trecho.FaixasContrarias) > 0;
+            return temFaixa && trecho.Comprimento >= ComprimentoMinimo
+                && trecho.AteABeiraMaisLonge <= RaioConhecido
+                && trecho.DistanciaAteAPista(ponto) <= RaioConhecido;
         }
 
         private static PropriedadesDoNo LerNo(Vector3 no)
@@ -142,7 +148,7 @@ namespace GtaAcessivel
                 meio.X, meio.Y, meio.Z, Geometria.HeadingDe(trecho.Direita), ponto);
 
             beira = achou ? trecho.Lateral(ponto.GetResult<Vector3>()) : 0f;
-            return achou && beira > 0f && beira < BeiraMaxima;
+            return achou && beira > 0f;
         }
     }
 }

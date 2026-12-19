@@ -39,8 +39,6 @@ namespace GtaAcessivel
         /// <summary>Um cruzamento grande tem vários nós: perto assim, é o mesmo.</summary>
         private const float TamanhoDoCruzamento = 45f;
 
-        private const float TamanhoDaCurva = 30f;
-
         /// <summary>Freada (m/s²) que a curva pede e já merece aviso.</summary>
         private const float FreadaQueMereceAviso = 2f;
         private const float DistanciaDeCurvaJa = 15f;
@@ -52,18 +50,30 @@ namespace GtaAcessivel
         private bool _avisouFora;
         private int _proximoAvisoDeContramao;
         private Vector3 _ultimoCruzamento;
-        private Vector3 _ultimaCurva;
+        private readonly CurvasAnunciadas _curvasAvisadas = new CurvasAnunciadas();
+
+        /// <summary>
+        /// A navegação curva a curva já disse onde virar. Falar do cruzamento por
+        /// cima cortaria a instrução.
+        /// </summary>
+        private bool NavegacaoJaDisseOndeVirar => _avisosDaCurva > 0;
 
         private void AvisarSobreAVia(Vehicle veiculo, float velocidade)
         {
             bool calado = _config.ModoDoAssistenteDeDirecao == ModoDoAssistente.Desligado
                 || _encostando || MenuDePausaAberto || !_temDadosDeRua;
             if (calado)
+            {
+                ZerarContagensDosAvisos();
                 return;
+            }
 
             AvisarSaidaDaPista(veiculo, velocidade);
             if (!_caminho.Confiavel)
+            {
+                _naContramao.Zerar();
                 return;
+            }
 
             AvisarContramao(veiculo.Position, velocidade);
             if (velocidade < VelocidadeMinimaDosAvisos)
@@ -73,7 +83,7 @@ namespace GtaAcessivel
 
             // No Completo o mod reduz sozinho e diz "Reduzindo": pedir "reduza" confundiria.
             if (_config.ModoDoAssistenteDeDirecao != ModoDoAssistente.Completo)
-                AvisarCurvaForte(veiculo.Position, velocidade);
+                AvisarCurvaForte(velocidade);
         }
 
         private void AvisarSaidaDaPista(Vehicle veiculo, float velocidade)
@@ -187,9 +197,7 @@ namespace GtaAcessivel
                 return;
 
             _ultimoCruzamento = cruzamento;
-
-            // A navegação já disse onde virar: falar por cima cortaria a instrução.
-            if (_avisosDaCurva > 0 && _config.Direcao.AvisoDeCruzamento == FormaDeAviso.Fala)
+            if (NavegacaoJaDisseOndeVirar && _config.Direcao.AvisoDeCruzamento == FormaDeAviso.Fala)
                 return;
 
             Avisar(_config.Direcao.AvisoDeCruzamento,
@@ -211,14 +219,12 @@ namespace GtaAcessivel
             return -1;
         }
 
-        private void AvisarCurvaForte(Vector3 posicao, float velocidade)
+        private void AvisarCurvaForte(float velocidade)
         {
-            CurvaAFrente curva = CurvaAFrente.MaisUrgente(_caminho, posicao, velocidade);
-            if (curva == null || curva.FreadaNecessaria(velocidade) < FreadaQueMereceAviso
-                || Geometria.Distancia2D(curva.Ponto, _ultimaCurva) < TamanhoDaCurva)
+            CurvaAFrente curva = _curvas.MaisUrgente(velocidade);
+            if (curva == null || curva.FreadaNecessaria(velocidade) < FreadaQueMereceAviso || !_curvasAvisadas.EhNova(curva))
                 return;
 
-            _ultimaCurva = curva.Ponto;
             LogarCurva("Curva forte", curva, velocidade);
             string reduza = curva.Distancia < DistanciaDeCurvaJa
                 ? ", reduza já."
@@ -259,15 +265,19 @@ namespace GtaAcessivel
             }
         }
 
-        private void ZerarAvisosDaVia()
+        private void ZerarContagensDosAvisos()
         {
             _fora.Zerar();
             _naPista.Zerar();
             _naContramao.Zerar();
+        }
+
+        private void ZerarAvisosDaVia()
+        {
             _estavaNaPista = false;
             _avisouFora = false;
             _ultimoCruzamento = Vector3.Zero;
-            _ultimaCurva = Vector3.Zero;
+            _curvasAvisadas.Limpar();
         }
     }
 }

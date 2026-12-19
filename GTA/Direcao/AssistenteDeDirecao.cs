@@ -43,6 +43,7 @@ namespace GtaAcessivel
         {
             _config.ModoDoAssistenteDeDirecao = ModoSeguinte(_config.ModoDoAssistenteDeDirecao);
             _config.Salvar();
+            CancelarEncostar("");
             ZerarAssistente();
             DarOutraChanceAVia();
 
@@ -81,6 +82,7 @@ namespace GtaAcessivel
             Vehicle veiculo = ligado && !_pilotoLigado ? CarroQueOJogadorDirige() : null;
             if (veiculo == null)
             {
+                EsquecerEncostar();
                 ZerarAssistente();
                 return;
             }
@@ -102,7 +104,7 @@ namespace GtaAcessivel
                 _assistenteAgindo = false;
                 _freioArmado = false;
                 _segurando = false;
-                LargarDirecao("O carro está indo pra trás.");
+                LargarDirecaoDeRe();
                 return;
             }
 

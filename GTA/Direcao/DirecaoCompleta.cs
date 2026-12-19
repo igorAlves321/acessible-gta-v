@@ -17,7 +17,10 @@ namespace GtaAcessivel
         /// <summary>Torto mais que isso em relação à rua, o jogador está fazendo outra coisa.</summary>
         private const float DesvioMaximoDoRumo = 40f; // graus
 
-        private const int EsperaPraAvisarDaFaixaMs = 1000;
+        // Perder a faixa precisa ser dito logo. Achar de novo só depois de firme,
+        // pra não ficar alternando as duas falas onde os dados da rua falham.
+        private const int EsperaPraAvisarSemFaixaMs = 1000;
+        private const int EsperaPraAvisarComFaixaMs = 5000;
         private const float SegundosPraAvisarFimDoCaminho = 4f;
         private const float DistanciaMinimaDoFimDoCaminho = 30f;
 
@@ -51,16 +54,17 @@ namespace GtaAcessivel
         private bool _volantePerdido;
         private bool _rodaJaVirou;
         private int _proximaFalaDoCarro;
-        private Vector3 _ultimaCurvaReduzida;
+        private readonly CurvasAnunciadas _curvasReduzidas = new CurvasAnunciadas();
         private Vector3 _ultimoFimAvisado;
 
         private void DirigirNoModoCompleto(Vehicle veiculo, float velocidade)
         {
-            // Com o menu aberto o controle é do menu, e o mod não toma o carro.
-            if (_config.ModoDoAssistenteDeDirecao != ModoDoAssistente.Completo || MenuDePausaAberto)
+            if (_config.ModoDoAssistenteDeDirecao != ModoDoAssistente.Completo)
                 return;
 
-            LimitarPelaCurva(veiculo, velocidade);
+            // O menu de pausa do mod não para o jogo: com ele aberto o carro continua
+            // andando, e é quando o jogador menos pode dirigir. O mod segue guiando.
+            LimitarPelaCurva(velocidade);
             LimitarPeloCarroDaFrente(velocidade);
             ManterNaFaixa(veiculo, velocidade);
             AvisarFimDoCaminho(veiculo, velocidade);
@@ -110,7 +114,10 @@ namespace GtaAcessivel
 
             bool freioDeMaoPuxado = Game.IsControlPressed(Control.VehicleHandbrake);
             if (velocidade < VelocidadeMinimaDaFaixa || freioDeMaoPuxado)
+            {
+                _rodaSemResposta.Zerar();
                 return null;
+            }
 
             float correcao = CorrecaoDeFaixa.Calcular(veiculo, mira, velocidade, _config.Direcao.ForcaDoVolante);
             _volante.Corrigir(correcao, Numeros.Limitar(Game.LastFrameTime, 0.005f, 0.1f));
@@ -155,14 +162,14 @@ namespace GtaAcessivel
         {
             bool dependeDoMod = !_volante.JogadorComAMao && velocidade >= VelocidadeMinimaDaFaixa;
             int agora = Game.GameTime;
-            if (_semFaixa.Durou(semFaixa && dependeDoMod, agora, EsperaPraAvisarDaFaixaMs)
+            if (_semFaixa.Durou(semFaixa && dependeDoMod, agora, EsperaPraAvisarSemFaixaMs)
                 && !_avisouSemFaixa && !_volantePerdido)
             {
                 _avisouSemFaixa = true;
                 Fala.Pedir("Não sei onde está a faixa. O volante é seu.", PrioridadeDaFala.Critica);
             }
 
-            if (_comFaixa.Durou(!semFaixa && dependeDoMod, agora, EsperaPraAvisarDaFaixaMs) && _avisouSemFaixa)
+            if (_comFaixa.Durou(!semFaixa && dependeDoMod, agora, EsperaPraAvisarComFaixaMs) && _avisouSemFaixa)
             {
                 _avisouSemFaixa = false;
                 Fala.Pedir("Segurando a faixa de novo.");
@@ -190,18 +197,13 @@ namespace GtaAcessivel
             Fala.Pedir("O assistente perdeu o volante. Dirija você.", PrioridadeDaFala.Critica);
         }
 
-        private void LimitarPelaCurva(Vehicle veiculo, float velocidade)
+        private void LimitarPelaCurva(float velocidade)
         {
-            CurvaAFrente curva = _caminho.Confiavel
-                ? CurvaAFrente.MaisUrgente(_caminho, veiculo.Position, velocidade)
-                : null;
-            if (curva == null || !LimitarVelocidade(velocidade, curva.VelocidadePermitida(FreadaConfortavel)))
+            CurvaAFrente curva = _curvas.MaisUrgente(velocidade);
+            if (curva == null || !LimitarVelocidade(velocidade, curva.VelocidadePermitida(FreadaConfortavel))
+                || !_curvasReduzidas.EhNova(curva))
                 return;
 
-            if (Geometria.Distancia2D(curva.Ponto, _ultimaCurvaReduzida) < TamanhoDaCurva)
-                return;
-
-            _ultimaCurvaReduzida = curva.Ponto;
             LogarCurva("Reduzindo pra curva", curva, velocidade);
             Fala.Pedir("Reduzindo. Curva à " + curva.Lado + ".");
         }
@@ -233,6 +235,7 @@ namespace GtaAcessivel
             if (velocidade < limite - FolgaDoAcelerador)
                 return false;
 
+            _modLimitou = true;
             Game.DisableControlThisFrame(Control.VehicleAccelerate);
 
             // Com o freio automático agindo, escrever uma força menor soltaria o freio dele.
@@ -257,16 +260,24 @@ namespace GtaAcessivel
                 return;
 
             _ultimoFimAvisado = fim;
+            if (NavegacaoJaDisseOndeVirar)
+                return;
+
             Fala.Pedir("Não achei caminho reto. Escolha o lado em " + TextoDeDistancia.MetrosRedondos(distancia) + ".",
                 PrioridadeDaFala.Critica);
         }
 
-        private void ZerarModoCompleto()
+        private void ZerarContagensDaFaixa()
         {
             _semFaixa.Zerar();
             _comFaixa.Zerar();
+            _rodaSemResposta.Zerar();
+        }
+
+        private void ZerarModoCompleto()
+        {
             _avisouSemFaixa = false;
-            _ultimaCurvaReduzida = Vector3.Zero;
+            _curvasReduzidas.Limpar();
             _ultimoFimAvisado = Vector3.Zero;
         }
     }
