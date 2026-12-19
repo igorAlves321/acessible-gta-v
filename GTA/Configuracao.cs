@@ -40,6 +40,9 @@ namespace GtaAcessivel
         /// <summary>Parado e colado num obstáculo à frente, o assistente não deixa acelerar.</summary>
         public bool SegurarAceleradorColadoEmObstaculo { get; set; } = true;
 
+        /// <summary>Dirigindo com o bipe do alvo ligado, fala as curvas da rota do GPS do jogo.</summary>
+        public bool NavegacaoCurvaACurva { get; set; } = true;
+
         /// <summary>
         /// Tecla de cada ação. O valor é o nome da tecla do Windows Forms
         /// (ex.: "NumPad0", "F9", "L"), com Ctrl, Shift ou Alt opcionais

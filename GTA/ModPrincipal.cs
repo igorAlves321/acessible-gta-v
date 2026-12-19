@@ -52,6 +52,7 @@ namespace GtaAcessivel
                     TickPilotoAutomatico();
                     TickMarcadores();
                     TickAssistenteDeDirecao();
+                    TickCurvaACurva();
                 }
             }
             catch (Exception ex)
@@ -150,6 +151,7 @@ namespace GtaAcessivel
                 case Acoes.RecarregarConfiguracao:
                     _config = Configuracao.Carregar();
                     _teclas = new Teclas(_config);
+                    ReiniciarCurvaACurva();
                     Fala.Pedir("Configuração recarregada.");
                     break;
             }

@@ -107,7 +107,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 
 As listas vão do mais perto pro mais longe. Cada item diz o que é, a distância em metros e a direção na bússola, e a altura quando está 2 metros ou mais acima ou abaixo de você. O nome do veículo vem do próprio jogo. Pessoas são ditas pelo tipo (Homem, Mulher, Policial, Michael...). Objetos ainda não têm nome, só o tamanho. Se tiver mais itens que o limite, a lista termina com "e mais 3".
 
-O bipe sai do lado em que o alvo está, fica mais rápido quanto mais perto e mais grave quando o alvo está atrás de você. Waypoint tem um bipe agudo e liso, marcador tem um bipe mais grave. A uns 10 metros ele fala que você chegou e desliga.
+O bipe sai do lado em que o alvo está, fica mais rápido quanto mais perto e mais grave quando o alvo está atrás de você. Waypoint tem um bipe agudo e liso, marcador tem um bipe mais grave. A uns 10 metros ele fala que você chegou e desliga. Dirigindo, ele também fala as curvas da rota do GPS do jogo.
 
 ### Piloto automático
 
@@ -148,6 +148,7 @@ O `gtaAcessivel.json` fica assim:
   "TonsDoAssistenteDeDirecao": true,
   "VolumeDosTonsDoAssistente": 0.5,
   "SegurarAceleradorColadoEmObstaculo": true,
+  "NavegacaoCurvaACurva": true,
   "Teclas": {
     "FalarLocalizacao": "NumPad0",
     "FalarDataEHora": "Ctrl+NumPad0",
@@ -177,6 +178,7 @@ O `gtaAcessivel.json` fica assim:
 - **TonsDoAssistenteDeDirecao:** com `false`, os três tons do assistente param. A fala continua.
 - **VolumeDosTonsDoAssistente:** de 0 a 1.
 - **SegurarAceleradorColadoEmObstaculo:** com `false`, o assistente não segura o carro parado perto de um obstáculo.
+- **NavegacaoCurvaACurva:** dirigindo com o bipe do alvo ligado, fala as curvas da rota do GPS do jogo ("Vire à esquerda em 120 metros", depois "Vire à esquerda agora"). Com `false`, fica só o bipe.
 - **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L` (no teclado numérico, `Add` é o Mais, `Subtract` é o Menos e `Decimal` é o ponto). Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
 
 Depois de mudar o arquivo, aperte Ctrl+Shift+NumPad 0 no jogo.
@@ -190,6 +192,7 @@ GTA/                      o projeto do mod
   Localizacao.cs          recurso: onde estou, data e hora
   Proximidades.cs         recurso: listas de veículos, portas, pessoas e objetos por perto
   Marcadores.cs           recurso: marcadores do mapa, waypoint e bipe até o alvo
+  CurvaACurva.cs          recurso: curvas da rota do GPS faladas ao dirigir
   ProtecaoOnline.cs       recurso: aviso ao entrar no GTA Online
   PilotoAutomatico.cs     recurso: piloto automático de carro até o waypoint
   AssistenteDeDirecao.cs  recurso: assistente de direção (avisa e freia antes de bater)
