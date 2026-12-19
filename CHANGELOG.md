@@ -39,6 +39,7 @@
 - Correção: o radar confere as sondas de parede a cada frame. Antes o jogo podia descartar a resposta e o radar não achar parede nenhuma.
 - Correção: o radar funciona mesmo com o Windows ligado há mais de 25 dias sem reiniciar.
 - Correção: o radar volta a avisar de longe quando o assistente de direção está ligado mas não está agindo (de passageiro, em barco, de ré) ou está com os tons desligados.
+- Correção: a mira presa não segura mais em inimigo escondido atrás de um carro. Se só a cabeça aparece, mira nela.
 
 ## 0.1.0 (não testada no jogo)
 

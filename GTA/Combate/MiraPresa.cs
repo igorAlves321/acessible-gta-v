@@ -18,7 +18,7 @@ namespace GtaAcessivel
 
     /// <summary>
     /// Segura a mira num inimigo enquanto o jogador quiser. Só escolhe quem o
-    /// jogador enxerga, e solta quando o alvo morre, some, fica atrás de algo ou
+    /// jogador enxerga, mira na cabeça se só ela aparece atrás de um carro, e solta quando o alvo morre, some, fica atrás de algo ou
     /// deixa de ser inimigo.
     /// </summary>
     public sealed class MiraPresa
@@ -27,11 +27,15 @@ namespace GtaAcessivel
         private const float AnguloMaximo = 90f; // graus
         private const int CandidatosPorBusca = 5;
 
+        /// <summary>Onde mirar, na ordem de preferência: o peito é mais fácil de acertar.</summary>
+        private static readonly Bone[] PartesDoCorpo = { Bone.SkelSpine3, Bone.SkelHead };
+
         private const int IntervaloDaVisaoMs = 100;
         private const int ToleranciaSemVisaoMs = 500;
         private const int PausaDepoisDaMorteMs = 400;
 
         private readonly Intervalo _checagemDaVisao = new Intervalo(IntervaloDaVisaoMs);
+        private Bone _parte = Bone.SkelSpine3;
         private int _vistoEm;
         private int _podeProcurarEm;
 
@@ -54,7 +58,7 @@ namespace GtaAcessivel
                 mudanca = Alvo == null ? Procurar(jogador, inimigos, agora) : ConferirAlvo(jogador, inimigos, agora);
 
             if (Alvo != null)
-                ApontarCamera(jogador, Peito(Alvo));
+                ApontarCamera(jogador, Alvo.Bones[_parte].Position);
             return mudanca;
         }
 
@@ -70,7 +74,7 @@ namespace GtaAcessivel
                 .OrderBy(candidato => candidato.Angulo)
                 .Take(CandidatosPorBusca)
                 .Select(candidato => candidato.Pessoa)
-                .FirstOrDefault(pessoa => Pessoas.TemLinhaDeVisao(jogador, pessoa));
+                .FirstOrDefault(pessoa => AcharParteVisivel(jogador, pessoa));
 
             if (Alvo == null)
                 return MudancaDaMira.Nenhuma;
@@ -87,7 +91,7 @@ namespace GtaAcessivel
                 return MudancaDaMira.NaoEhMaisInimigo;
             }
 
-            if (Pessoas.TemLinhaDeVisao(jogador, Alvo))
+            if (AcharParteVisivel(jogador, Alvo))
                 _vistoEm = agora;
 
             if (agora - _vistoEm <= ToleranciaSemVisaoMs)
@@ -95,6 +99,24 @@ namespace GtaAcessivel
 
             Soltar();
             return MudancaDaMira.PerdeuDeVista;
+        }
+
+        /// <summary>Escolhe onde mirar: o peito ou, com um carro na frente dele, a cabeça. False se nada aparece.</summary>
+        private bool AcharParteVisivel(Ped jogador, Ped pessoa)
+        {
+            if (!Pessoas.TemLinhaDeVisao(jogador, pessoa))
+                return false;
+
+            foreach (Bone parte in PartesDoCorpo)
+            {
+                if (Pessoas.TemVeiculoNoMeio(jogador, pessoa.Bones[parte].Position, pessoa))
+                    continue;
+
+                _parte = parte;
+                return true;
+            }
+
+            return false;
         }
 
         private static Vector3 Peito(Ped pessoa) => pessoa.Bones[Bone.SkelSpine3].Position;

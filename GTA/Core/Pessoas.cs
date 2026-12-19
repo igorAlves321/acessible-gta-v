@@ -1,4 +1,5 @@
 using GTA;
+using GTA.Math;
 using GTA.Native;
 
 namespace GtaAcessivel
@@ -27,6 +28,13 @@ namespace GtaAcessivel
             return pessoa.IsDead
                 ? Texto.De("morto")
                 : Numeros.Porcentagem(pessoa.Health - VidaDeQuemMorreu, pessoa.MaxHealth - VidaDeQuemMorreu);
+        }
+
+        /// <summary>Se há um veículo entre o ponto e uma parte do corpo da pessoa. O veículo em que ela está não conta.</summary>
+        public static bool TemVeiculoNoMeio(Ped de, Vector3 parte, Ped ate)
+        {
+            RaycastResult raio = World.Raycast(de.Bones[Bone.SkelHead].Position, parte, IntersectFlags.Vehicles, de);
+            return raio.DidHit && raio.HitEntity != null && raio.HitEntity != Veiculos.AtualDe(ate);
         }
 
         /// <summary>Uma pessoa enxerga a outra, sem parede nem objeto no meio.</summary>
