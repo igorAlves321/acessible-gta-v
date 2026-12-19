@@ -1,0 +1,31 @@
+using System;
+
+namespace GtaAcessivel
+{
+    /// <summary>Liga e desliga cada aviso dos arredores. A escolha fica salva.</summary>
+    public static class MenuDosArredores
+    {
+        private static ConfiguracaoDosArredores Opcoes => Configuracao.Atual.Arredores;
+
+        public static MenuFalado Criar() => new MenuFalado("Avisos a pé",
+            Opcao("Queda", () => Opcoes.AvisarQueda, valor => Opcoes.AvisarQueda = valor),
+            Opcao("Água", () => Opcoes.AvisarAgua, valor => Opcoes.AvisarAgua = valor),
+            Opcao("Veículo vindo", () => Opcoes.AvisarVeiculoVindo, valor => Opcoes.AvisarVeiculoVindo = valor),
+            Opcao("Lugar fechado", () => Opcoes.AvisarLugarFechado, valor => Opcoes.AvisarLugarFechado = valor),
+            Opcao("Escada de mão", () => Opcoes.AvisarEscadaDeMao, valor => Opcoes.AvisarEscadaDeMao = valor),
+            Opcao("Portas", () => Opcoes.AvisarPortas, valor => Opcoes.AvisarPortas = valor),
+            Opcao("Itens", () => Opcoes.AvisarItens, valor => Opcoes.AvisarItens = valor));
+
+        private static ItemDeMenu Opcao(string nome, Func<bool> ler, Action<bool> mudar)
+        {
+            string Estado() => ler() ? "sim" : "não";
+
+            return ItemDeMenu.Comando(nome, () =>
+            {
+                mudar(!ler());
+                Configuracao.Atual.Salvar();
+                Fala.Pedir(nome + ": " + Estado() + ".");
+            }, Estado);
+        }
+    }
+}

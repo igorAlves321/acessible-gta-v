@@ -32,6 +32,12 @@ namespace GtaAcessivel
         /// <summary>Distância até a batida, ou -1 se não bateu em nada (ou ainda não leu).</summary>
         public float Distancia { get; private set; } = -1f;
 
+        /// <summary>
+        /// O jogo respondeu que não há nada no caminho. Diferente de Distancia
+        /// negativa, que também pode ser falta de resposta.
+        /// </summary>
+        public bool NaoBateu { get; private set; }
+
         public Vector3 PontoDaBatida { get; private set; }
 
         public Vector3 NormalDaBatida { get; private set; }
@@ -74,6 +80,7 @@ namespace GtaAcessivel
         {
             _aguardando = false;
             Distancia = -1f;
+            NaoBateu = false;
             LidaEm = 0;
         }
 
@@ -96,7 +103,8 @@ namespace GtaAcessivel
                 return;
 
             LidaEm = Game.GameTime;
-            if (!resultado.DidHit)
+            NaoBateu = !resultado.DidHit;
+            if (NaoBateu)
             {
                 Distancia = -1f;
                 return;

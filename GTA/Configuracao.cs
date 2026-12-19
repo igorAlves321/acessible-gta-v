@@ -12,6 +12,9 @@ namespace GtaAcessivel
     /// </summary>
     public class Configuracao
     {
+        /// <summary>A configuração em uso, pros menus, que são criados antes de ela ser lida.</summary>
+        public static Configuracao Atual { get; set; }
+
         /// <summary>Usa a voz do Windows (SAPI) se nenhum leitor de tela estiver aberto.</summary>
         public bool UsarSapiSeNaoHouverLeitor { get; set; } = true;
 
@@ -51,6 +54,9 @@ namespace GtaAcessivel
 
         /// <summary>Radar de bipes (obstáculos em volta).</summary>
         public ConfiguracaoDoRadar Radar { get; set; } = new ConfiguracaoDoRadar();
+
+        /// <summary>Avisos de perigos e coisas úteis a pé.</summary>
+        public ConfiguracaoDosArredores Arredores { get; set; } = new ConfiguracaoDosArredores();
 
         /// <summary>
         /// Tecla de cada ação. O valor é o nome da tecla do Windows Forms
@@ -101,6 +107,8 @@ namespace GtaAcessivel
                 var lida = JsonConvert.DeserializeObject<Configuracao>(File.ReadAllText(arquivo)) ?? padrao;
                 if (lida.Radar == null)
                     lida.Radar = new ConfiguracaoDoRadar();
+                if (lida.Arredores == null)
+                    lida.Arredores = new ConfiguracaoDosArredores();
 
                 // Ações novas ganham a tecla padrão mesmo em arquivos antigos.
                 foreach (var par in padrao.Teclas)
