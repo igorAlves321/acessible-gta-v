@@ -77,6 +77,11 @@ namespace GtaAcessivel
             [Acoes.AbrirMenuDePausa] = "Escape",
             [Acoes.ConsultarRadar] = "Divide",
             [Acoes.LigarDesligarRadar] = "Ctrl+Divide",
+            [Acoes.MenuAnterior] = "NumPad7",
+            [Acoes.ProximoMenu] = "NumPad9",
+            [Acoes.ItemAnterior] = "NumPad1",
+            [Acoes.ProximoItem] = "NumPad3",
+            [Acoes.EscolherItem] = "NumPad2",
         };
 
         public static Configuracao Carregar()
@@ -149,5 +154,10 @@ namespace GtaAcessivel
         public const string AbrirMenuDePausa = "AbrirMenuDePausa";
         public const string ConsultarRadar = "ConsultarRadar";
         public const string LigarDesligarRadar = "LigarDesligarRadar";
+        public const string MenuAnterior = "MenuAnterior";
+        public const string ProximoMenu = "ProximoMenu";
+        public const string ItemAnterior = "ItemAnterior";
+        public const string ProximoItem = "ProximoItem";
+        public const string EscolherItem = "EscolherItem";
     }
 }

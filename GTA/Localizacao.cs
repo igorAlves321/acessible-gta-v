@@ -21,9 +21,12 @@ namespace GtaAcessivel
 
         private void FalarDataEHora()
         {
-            var data = World.CurrentDate;
-            Fala.Pedir(data.ToString("HH:mm", Idioma.PtBr) + ", " + data.ToString("dddd, d 'de' MMMM", Idioma.PtBr) + ".");
+            Fala.Pedir(HoraDoJogo() + ", " + DataDoJogo() + ".");
         }
+
+        public static string HoraDoJogo() => World.CurrentDate.ToString("HH:mm", Idioma.PtBr);
+
+        public static string DataDoJogo() => World.CurrentDate.ToString("dddd, d 'de' MMMM", Idioma.PtBr);
 
         public static string DescreverLugar(Vector3 posicao)
         {

@@ -1,0 +1,69 @@
+using GTA;
+
+namespace GtaAcessivel
+{
+    /// <summary>
+    /// Menu do mod: NumPad 7 e 9 trocam de menu, 1 e 3 andam nos itens, e 2
+    /// escolhe: executa um comando, ou acompanha um valor, que passa a ser falado
+    /// sozinho quando muda.
+    /// Menu novo é uma linha em _menus.
+    /// </summary>
+    public partial class ModPrincipal
+    {
+        // Tempo entre as falas dos itens acompanhados, pra velocidade não falar sem parar.
+        private const int IntervaloDoAcompanhamentoMs = 3000;
+
+        private readonly MenuFalado[] _menus =
+        {
+            MenuDoJogador.Criar(),
+            MenuDoVeiculo.Criar(),
+            MenuDoMundo.Criar(),
+        };
+
+        private readonly Acompanhamento _acompanhamento = new Acompanhamento();
+        private readonly Intervalo _checagemDoAcompanhamento = new Intervalo(IntervaloDoAcompanhamentoMs);
+        private int _indiceDoMenu;
+
+        private MenuFalado MenuAtual => _menus[_indiceDoMenu];
+
+        private void TrocarDeMenu(int passo)
+        {
+            _indiceDoMenu = Numeros.AndarEmCirculo(_indiceDoMenu, passo, _menus.Length);
+            Fala.Pedir("Menu " + MenuAtual.Titulo + ". " + MenuAtual.DescreverItemAtual());
+        }
+
+        private void AndarNoMenu(int passo)
+        {
+            MenuAtual.Andar(passo);
+            Fala.Pedir(MenuAtual.DescreverItemAtual());
+        }
+
+        /// <summary>Comando é executado; valor passa a ser acompanhado, ou deixa de ser.</summary>
+        private void EscolherItemDoMenu()
+        {
+            ItemDeMenu item = MenuAtual.ItemAtual;
+            if (item.EhComando)
+                item.Escolher();
+            else
+                AlternarAcompanhamento(item);
+        }
+
+        private void AlternarAcompanhamento(ItemDeMenu item)
+        {
+            bool comecou = _acompanhamento.Alternar(item);
+            Fala.Pedir(comecou
+                ? "Acompanhando " + item.Descrever() + "."
+                : "Parei de acompanhar " + item.Nome + ".");
+        }
+
+        private void TickAcompanhamento()
+        {
+            if (Game.IsPaused || Game.IsLoading || MenuDePausaAberto
+                || !_checagemDoAcompanhamento.Passou(Game.GameTime))
+                return;
+
+            foreach (string novidade in _acompanhamento.Novidades())
+                Fala.Pedir(novidade + ".");
+        }
+    }
+}

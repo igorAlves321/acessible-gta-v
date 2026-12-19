@@ -107,10 +107,23 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | Esc | Abre o menu de pausa sem pausar, pro mod conseguir ler |
 | NumPad Barra (/) | Um toque: o que tem em volta. Dois toques: o que tem à frente. Segurar: onde estou |
 | Ctrl+NumPad Barra | Liga e desliga o radar de bipes |
+| NumPad 7 / 9 | Menu do mod: menu anterior ou próximo (Jogador, Veículo, Mundo) |
+| NumPad 1 / 3 | Menu do mod: item anterior ou próximo |
+| NumPad 2 | Menu do mod: acompanha o item, ou para de acompanhar |
 
 As listas vão do mais perto pro mais longe. Cada item diz o que é, a distância em metros e a direção na bússola, e a altura quando está 2 metros ou mais acima ou abaixo de você. O nome do veículo vem do próprio jogo. Pessoas são ditas pelo tipo (Homem, Mulher, Policial, Michael...). Objetos ainda não têm nome, só o tamanho. Se tiver mais itens que o limite, a lista termina com "e mais 3".
 
 O bipe sai do lado em que o alvo está, fica mais rápido quanto mais perto e mais grave quando o alvo está atrás de você. Waypoint tem um bipe agudo e liso, marcador tem um bipe mais grave. A uns 10 metros ele fala que você chegou e desliga. Dirigindo, ele também fala as curvas da rota do GPS do jogo.
+
+### Menu do mod
+
+O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e funciona a qualquer hora. Cada item é lido na hora, e o menu lembra onde você parou.
+
+- **Jogador:** vida, colete, procurado (estrelas, e se a polícia perdeu você de vista), arma, munição, situação (a pé, nadando, caindo, em cobertura...) e dinheiro.
+- **Veículo:** velocidade, nome, motor, lataria, tanque, pneus furados, posição (no chão, no ar, de cabeça pra baixo), faróis, passageiros, altura do chão e trem de pouso. A pé, diz "sem veículo".
+- **Mundo:** lugar, pra onde você está virado, hora, data, clima e próximo clima.
+
+NumPad 2 **acompanha** o item: ele passa a ser falado sozinho quando muda, no máximo a cada 3 segundos. Dá pra acompanhar vários. Ex.: acompanhe Vida e ela é falada quando você se machuca; acompanhe Lugar e o mod fala cada rua nova. Aperte de novo no mesmo item pra parar. A lista de acompanhados zera quando o jogo fecha.
 
 ### Piloto automático
 
@@ -218,7 +231,12 @@ O `gtaAcessivel.json` fica assim:
     "AlternarAssistenteDeDirecao": "Ctrl+Multiply",
     "AbrirMenuDePausa": "Escape",
     "ConsultarRadar": "Divide",
-    "LigarDesligarRadar": "Ctrl+Divide"
+    "LigarDesligarRadar": "Ctrl+Divide",
+    "MenuAnterior": "NumPad7",
+    "ProximoMenu": "NumPad9",
+    "ItemAnterior": "NumPad1",
+    "ProximoItem": "NumPad3",
+    "EscolherItem": "NumPad2"
   },
   "Radar": {
     "Ligado": true,
@@ -271,6 +289,10 @@ GTA/                      o projeto do mod
     RadarBipes.cs         escolhe qual zona bipa, quando e com que som
     RadarConsulta.cs      a tecla de consulta (NumPad Barra)
     ConfiguracaoDoRadar.cs, ZonaDoRadar.cs, PosturaDoRadar.cs, LequeDeSondas.cs
+  Menu/                   recurso: menu do mod
+    MenuDoMod.cs          navegar e acompanhar itens
+    MenuDoJogador.cs, MenuDoVeiculo.cs, MenuDoMundo.cs   os itens de cada menu
+    Acompanhamento.cs     itens falados sozinhos quando mudam
   Configuracao.cs         gtaAcessivel.json e nomes das ações
   Tolk.cs                 ponte direta pro Tolk.dll
   Core/                   peças que todo recurso usa
@@ -287,7 +309,8 @@ GTA/                      o projeto do mod
     Intervalo.cs          roda algo só a cada N milissegundos
     Relogio.cs            tempo real desde que o mod carregou
     GestoDeTecla.cs       toque, toque duplo e segurar
-    Numeros.cs            limitar valor, dar a volta numa lista
+    Numeros.cs            limitar valor, porcentagem, dar a volta numa lista
+    MenuFalado.cs         menu que só existe na fala
     Idioma.cs             português do Brasil pra números e datas
     Teclas.cs             converte "Ctrl+NumPad0" em tecla e acha a ação
     Log.cs                gtaAcessivel.log

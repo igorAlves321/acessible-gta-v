@@ -41,7 +41,8 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Tempo real (nunca `Environment.TickCount`) | `Relogio.Agora` |
 | Toque, toque duplo, segurar | `GestoDeTecla` |
 | Achar parede | `Sonda` |
-| Limitar valor, andar em círculo numa lista | `Numeros` |
+| Limitar valor, porcentagem, andar em círculo numa lista | `Numeros` |
+| Menu só na fala, com valor lido na hora | `MenuFalado` (menu novo é uma linha em `_menus`) |
 
 ## Como o trabalho anda
 

@@ -17,6 +17,7 @@
 - Radar de bipes: esquerda, frente, direita e atrás (andando de ré), a pé e no carro. Ritmo pela distância, nota pelo tipo (pessoa, carro andando, carro parado, parede, obstáculo baixo), lado pelo fone, e a nota sobe ou desce quando a coisa se aproxima ou se afasta. Configurável em `Radar` no `gtaAcessivel.json`.
 - NumPad Barra: um toque fala o que tem em volta, dois toques varrem a frente atrás de passagem, segurar fala onde você está e pra onde está virado.
 - Ctrl+NumPad Barra: liga e desliga o radar.
+- Menu do mod, só na fala: NumPad 7 e 9 trocam de menu (Jogador, Veículo, Mundo), NumPad 1 e 3 andam nos itens (vida, colete, procurado, munição, velocidade, motor, clima...) e NumPad 2 acompanha um item, que passa a ser falado sozinho quando muda.
 - Código reorganizado em peças reutilizáveis (`GTA/Core/`) e radar dividido por assunto (`GTA/Radar/`). As teclas e a configuração continuam iguais. O que muda no que se ouve:
   - A 1 metro do waypoint ou do marcador, o mod diz "1 metro" ou "menos de 1 metro", em vez de "1 metros" ou "0 metros".
   - No radar, veículo sem nome no jogo é dito pela classe ("Sedã"), como já era na lista do NumPad 4.

@@ -58,6 +58,7 @@ namespace GtaAcessivel
                     TickLeitorDeMenu();
                     TickLeitorDeCelular();
                     TickRadar();
+                    TickAcompanhamento();
                 }
             }
             catch (Exception ex)
@@ -115,6 +116,11 @@ namespace GtaAcessivel
             [Acoes.AbrirMenuDePausa] = AbrirMenuDePausaSemPausar,
             [Acoes.ConsultarRadar] = ApertouConsultaDoRadar,
             [Acoes.LigarDesligarRadar] = LigarDesligarRadar,
+            [Acoes.MenuAnterior] = () => TrocarDeMenu(-1),
+            [Acoes.ProximoMenu] = () => TrocarDeMenu(1),
+            [Acoes.ItemAnterior] = () => AndarNoMenu(-1),
+            [Acoes.ProximoItem] = () => AndarNoMenu(1),
+            [Acoes.EscolherItem] = EscolherItemDoMenu,
             [Acoes.LigarDesligarTeclas] = LigarDesligarTeclas,
             [Acoes.RecarregarConfiguracao] = RecarregarConfiguracao,
         };
