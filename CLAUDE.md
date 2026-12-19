@@ -6,7 +6,7 @@ Guia para quem trabalha neste repositório, humano ou IA. O `AGENTS.md` aponta p
 
 GTA Acessível: mod para o modo história do GTA V de PC (versão Legacy) que deixa o jogo jogável por pessoas cegas. Fala pelo leitor de tela (NVDA, JAWS, ou a voz do Windows) e, mais pra frente, sons de orientação.
 
-Projeto privado, feito pelo Igor e um amigo. Os dois são cegos e usam NVDA. Escreva respostas, comentários de PR e mensagens de commit em português.
+Projeto privado, feito pelo Igor e um amigo. Os dois são cegos e usam NVDA. Escreva respostas e comentários de PR em português. Mensagens de commit seguem a regra de commits abaixo, em inglês.
 
 ## Regras que não se quebram
 
@@ -15,6 +15,13 @@ Projeto privado, feito pelo Igor e um amigo. Os dois são cegos e usam NVDA. Esc
 3. **Só modo história.** Nunca escreva nada que funcione no GTA Online ou ajude a burlar o anti-cheat.
 4. **Nada de dados pessoais** em log, config ou commit.
 5. **Commits sem coautoria do Claude.** Não adicione a linha `Co-Authored-By` nem "Generated with Claude Code" em commits e PRs deste repo. O Igor pediu assim.
+
+## Como o trabalho anda
+
+1. **Uma funcionalidade do Revo por vez.** A gente escolhe uma funcionalidade do gta11y-revo, entende o que ela faz pro jogador e reimplementa no nosso, do zero, na nossa estrutura. Depois que ela estiver no nosso, a gente ajusta ao nosso gosto.
+2. **Reimplementar não é copiar.** Leia o Revo pra entender o comportamento (o que fala, quando, com que tecla, quais natives). Escreva o código sem colar nada dele (regra 1 acima).
+3. **Um commit por funcionalidade**, já compilando. Ajuste posterior na mesma funcionalidade é outro commit.
+4. **Conventional Commits, curto, objetivo, em inglês**, no imperativo e sem ponto final. Exemplos: `feat: add nearby vehicles scan`, `fix: speak zone name instead of code`, `docs: document numpad keys`, `refactor: move speech queue to core`, `chore: bump shvdn to 3.6.0`. Corpo só se precisar explicar o porquê.
 
 ## Comandos
 
