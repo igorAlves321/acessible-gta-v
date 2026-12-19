@@ -34,6 +34,7 @@ namespace GtaAcessivel
             CriarVeiculo.Menu,
             MenuDeFuncoes.Criar(),
             MenuDosExtras.Criar(_tumulto, _bebida, _apagador),
+            MenuDosSegurancas.Criar(Segurancas),
         };
 
         private void TrocarDeMenu(int passo)

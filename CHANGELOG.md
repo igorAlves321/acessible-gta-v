@@ -23,6 +23,7 @@
 - Piloto automático também a pé, de helicóptero, de avião (já voando) e de barco, com altitude nas setas pra cima e pra baixo. Em qualquer jeito, ele desliga e avisa se você morrer, for preso ou o jogo assumir o controle.
 - Assistente de direção: avisos de saída da pista, contramão, cruzamento, curva forte e carro preso, cada um com sua opção. Modo Completo novo (Ctrl+NumPad asterisco): você acelera, e ele segura a faixa, reduz antes das curvas e mantém distância do carro da frente; mexer no volante devolve o controle. Menu "Direção" novo, com o comando de encostar o carro.
 - Menus Teleporte, Criar veículo e Funções (reparar, desvirar, vida e colete, nível de procurado, waypoint aqui). Segurar o NumPad 2 vale um toque só.
+- Menu "Seguranças": chamar seguranças que seguem e defendem você, e um mordomo que traz um veículo ou dirige até o waypoint.
 - Menu "Extras": tumulto na rua em quatro fases, aviso de fogo por perto e no seu veículo, comando de apagar fogo, refrigerante e cerveja.
 - Aviso crítico (queda, piloto, perigo) não é mais cortado por uma fala automática comum logo depois. A resposta a uma tecla continua saindo na hora.
 - O bipe que guia até o alvo agora são dois toques curtos, pra não ser confundido com uma pessoa no radar nem com o aviso do assistente de direção.

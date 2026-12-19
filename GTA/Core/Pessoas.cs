@@ -11,11 +11,22 @@ namespace GtaAcessivel
         private const int TipoSwat = 27;
         private const int TipoSoldado = 29;
 
+        // No GTA V a pessoa morre com a vida em 100, não em 0.
+        private const int VidaDeQuemMorreu = 100;
+
         /// <summary>Policial, SWAT ou soldado: quem vem atrás do jogador procurado.</summary>
         public static bool EhDaLei(Ped pessoa)
         {
             int tipo = Function.Call<int>(Hash.GET_PED_TYPE, pessoa);
             return tipo == TipoPolicial || tipo == TipoSwat || tipo == TipoSoldado;
+        }
+
+        /// <summary>Quanto de vida resta ("85%"), ou "morto".</summary>
+        public static string Vida(Ped pessoa)
+        {
+            return pessoa.IsDead
+                ? "morto"
+                : Numeros.Porcentagem(pessoa.Health - VidaDeQuemMorreu, pessoa.MaxHealth - VidaDeQuemMorreu);
         }
 
         /// <summary>Uma pessoa enxerga a outra, sem parede nem objeto no meio.</summary>

@@ -1,5 +1,3 @@
-using System;
-
 namespace GtaAcessivel
 {
     /// <summary>
@@ -29,21 +27,9 @@ namespace GtaAcessivel
 
         private void EncerrarExtras()
         {
-            DesfazerAoEncerrar("o tumulto", _tumulto.Desfazer);
-            DesfazerAoEncerrar("o efeito da bebida", _bebida.Desfazer);
-        }
-
-        /// <summary>O erro de um não pode deixar o outro sem desfazer.</summary>
-        private static void DesfazerAoEncerrar(string oQue, Action desfazer)
-        {
-            try
-            {
-                desfazer();
-            }
-            catch (Exception ex)
-            {
-                Log.Erro("Erro ao desfazer " + oQue + ".", ex);
-            }
+            // O erro de um não pode deixar o outro sem desfazer.
+            Limpeza.Tentar("o tumulto", _tumulto.Desfazer);
+            Limpeza.Tentar("o efeito da bebida", _bebida.Desfazer);
         }
     }
 }

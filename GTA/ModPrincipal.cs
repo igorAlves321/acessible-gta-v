@@ -87,6 +87,7 @@ namespace GtaAcessivel
             new ParteDoTick("nos avisos a pé", TickArredores),
             new ParteDoTick("no acompanhamento do menu", TickAcompanhamento),
             new ParteDoTick("no teleporte ou ao criar veículo", TickFuncoes),
+            new ParteDoTick("nos seguranças", TickSegurancas),
         };
 
         private void AoSoltarTecla(object sender, KeyEventArgs e)
@@ -192,6 +193,7 @@ namespace GtaAcessivel
             EncerrarPiloto();
             EncerrarFuncoes();
             EncerrarExtras();
+            EncerrarSegurancas();
             Sons.PararTodos();
             Tons.Encerrar();
             Fala.Encerrar();

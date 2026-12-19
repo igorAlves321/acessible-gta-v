@@ -11,18 +11,14 @@ namespace GtaAcessivel
     {
         private enum Etapa { Parado, Carregando, ProcurandoVaga }
 
-        private const int LimiteDoCarregamentoMs = 10000;
         private const int IntervaloDaVigiaMs = 1000;
-
-        // Mais alto que isso, em metros, o jogador está voando ou caindo.
-        private const float AlturaMaximaDoChao = 5f;
 
         private readonly VeiculosCriados _criados = new VeiculosCriados();
         private readonly Intervalo _vigia = new Intervalo(IntervaloDaVigiaMs);
         private Etapa _etapa = Etapa.Parado;
         private ModeloDeVeiculo _pedido;
+        private CargaDeModelo _carga;
         private VagaPraVeiculo _vaga;
-        private int _pedidoEm;
 
         /// <summary>Começa a criar, ou fala por que não dá.</summary>
         public void Criar(ModeloDeVeiculo pedido)
@@ -37,9 +33,8 @@ namespace GtaAcessivel
             }
 
             _pedido = pedido;
-            _pedidoEm = Game.GameTime;
             _etapa = Etapa.Carregando;
-            pedido.Modelo.Request();
+            _carga = new CargaDeModelo(pedido.Modelo);
             Fala.Pedir("Criando " + pedido.Nome + ".");
         }
 
@@ -53,10 +48,7 @@ namespace GtaAcessivel
             if (Corpo.EmInterior(eu))
                 return "Vá pra rua pra criar um veículo.";
 
-            // Na água a altura é até o fundo, então só vale em terra.
-            Entity corpo = Corpo.De(eu);
-            bool noAr = !corpo.IsInWater && corpo.HeightAboveGround > AlturaMaximaDoChao;
-            return noAr ? "Você está no ar. Desça pra criar um veículo." : null;
+            return Corpo.NoAr(eu) ? "Você está no ar. Desça pra criar um veículo." : null;
         }
 
         public void Tick()
@@ -81,7 +73,7 @@ namespace GtaAcessivel
 
             _etapa = Etapa.Parado;
             _vaga = null;
-            _pedido.Modelo.MarkAsNoLongerNeeded();
+            _carga.Soltar();
         }
 
         /// <summary>Cancela e deixa os veículos criados por conta do jogo. Pra erro e pro fim do mod.</summary>
@@ -93,14 +85,15 @@ namespace GtaAcessivel
 
         private void EsperarModelo()
         {
-            if (_pedido.Modelo.IsLoaded)
+            switch (_carga.Estado)
             {
-                _vaga = new VagaPraVeiculo(Game.Player.Character, _pedido.Modelo);
-                _etapa = Etapa.ProcurandoVaga;
-            }
-            else if (Game.GameTime - _pedidoEm > LimiteDoCarregamentoMs)
-            {
-                Falhar("O jogo não carregou " + _pedido.Nome + ".");
+                case EstadoDaCarga.Pronto:
+                    _vaga = new VagaPraVeiculo(Game.Player.Character, _pedido.Modelo);
+                    _etapa = Etapa.ProcurandoVaga;
+                    break;
+                case EstadoDaCarga.Falhou:
+                    Falhar("O jogo não carregou " + _pedido.Nome + ".");
+                    break;
             }
         }
 

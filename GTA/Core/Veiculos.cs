@@ -30,6 +30,18 @@ namespace GtaAcessivel
             return TextoDoJogo.Ler(() => Game.GetLocalizedString(Vehicle.GetModelDisplayName(modelo)));
         }
 
+        /// <summary>O primeiro banco livre sem ser o do motorista, ou None.</summary>
+        public static VehicleSeat BancoDePassageiroLivre(Vehicle veiculo)
+        {
+            for (int banco = 0; banco < veiculo.PassengerCapacity; banco++)
+            {
+                if (veiculo.IsSeatFree((VehicleSeat)banco))
+                    return (VehicleSeat)banco;
+            }
+
+            return VehicleSeat.None;
+        }
+
         /// <summary>Carro, moto, caminhão e afins: o que anda na rua.</summary>
         public static bool EhDeRua(Vehicle veiculo)
         {

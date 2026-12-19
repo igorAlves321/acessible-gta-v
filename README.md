@@ -126,6 +126,7 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Combate**, **Avisos a pé** e **Direção:** consulta e liga ou desliga cada aviso (veja as partes deles abaixo).
 - **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.
 - **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo.
+- **Seguranças:** chamar e comandar seguranças, e o mordomo, que traz um veículo ou dirige pra você (veja a parte deles abaixo).
 - **Extras:** começar e parar um tumulto, ver a situação dele, achar e apagar fogo, e tomar refrigerante ou cerveja (veja a parte deles abaixo).
 - **Funções:** reparar e desvirar o veículo, encher vida e colete, subir e baixar o nível de procurado, marcar waypoint onde você está.
 
@@ -152,6 +153,14 @@ Andando a pé, o mod avisa sozinho:
 - **Portas e itens de pegar por perto**, desligados de fábrica.
 
 Ligue ou desligue cada um no menu "Avisos a pé".
+
+### Seguranças e mordomo
+
+No menu "Seguranças" você chama até 3 seguranças (dá pra mudar, até 6). Eles seguem você, entram no carro e defendem você. O primeiro é o mordomo: ele traz seu último veículo ou um carro novo, avisa quando sai e quando chega, com a distância e o lado, e buzina. Com você num veículo parado, ele também pega o volante e leva você até o waypoint.
+
+O item "Equipe" diz onde cada um está e quanta vida tem. Os seguranças vão embora se você morre, é preso, troca de personagem ou começa uma missão. A opção "Ficar em missões" muda o caso das missões. O carro novo que o mordomo trouxe some junto com ele, a não ser que você esteja dentro.
+
+O radar bipa os seguranças como pessoas, porque eles ocupam espaço de verdade.
 
 ### Extras
 
@@ -331,6 +340,14 @@ O `gtaAcessivel.json` fica assim:
     "VolumeDosTons": 0.5,
     "AnotarFolegoNoLog": true
   },
+  "Segurancas": {
+    "Limite": 3,
+    "Defender": true,
+    "AvisarDistancia": true,
+    "VoltarSozinhos": false,
+    "FicarEmMissoes": false,
+    "VelocidadeDoMordomoKmh": 60
+  },
   "Extras": {
     "AvisarFogo": true,
     "RaioDoFogo": 20.0,
@@ -354,6 +371,7 @@ O `gtaAcessivel.json` fica assim:
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
 - **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. O resto liga e desliga cada aviso, e também está no menu.
 - **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `VolumeDosTons` vai de 0 a 1. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
+- **Segurancas:** `Limite` vai de 1 a 6. `Defender` desligado faz eles só acompanharem. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
 - **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1.
 - **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L` (no teclado numérico, `Add` é o Mais, `Subtract` é o Menos e `Decimal` é o ponto). Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
 
@@ -382,6 +400,7 @@ GTA/                      o projeto do mod
   Direcao/                recurso: assistente de direção (freio, avisos, faixa, encostar)
   Combate/                recurso: inimigos, mira, acertos e munição
   Arredores/              recurso: avisos a pé (queda, água, veículo vindo, portas)
+  Segurancas/             recurso: seguranças e mordomo
   Extras/                 recurso: tumulto, aviso de fogo e bebidas
   Funcoes/                recurso: teleporte e criação de veículos
   Menu/                   recurso: menu do mod
@@ -413,6 +432,8 @@ GTA/                      o projeto do mod
     Agua.cs               altura da água num ponto
     TarefaDoJogo.cs       diz se uma tarefa ainda está ativa
     TesteDeEspaco.cs      diz se um espaço está livre
+    CargaDeModelo.cs      carrega um modelo do jogo sem travar
+    Limpeza.cs            apaga várias coisas sem um erro parar o resto
     ParteDoTick.cs        parte do tick que não cala as outras se der erro
     Interrupcao.cs        diz quando desfazer o que o mod mudou no jogo
     TextoDePosicao.cs     "12 metros, à direita, acima"

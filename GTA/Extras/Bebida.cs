@@ -38,7 +38,7 @@ namespace GtaAcessivel
             }
 
             eu.Health = Math.Min(eu.MaxHealth, eu.Health + VidaDoRefrigerante);
-            Fala.Pedir("Refrigerante. Vida: " + MenuDoJogador.Vida() + ".");
+            Fala.Pedir("Refrigerante. Vida: " + Pessoas.Vida(eu) + ".");
         }
 
         public void TomarCerveja()

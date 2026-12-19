@@ -48,7 +48,10 @@ namespace GtaAcessivel
             _procurouInimigos = false;
 
             Ped jogador = Game.Player.Character;
-            Ped[] pessoas = World.GetNearbyPeds(jogador, RaioDosInimigos);
+
+            // Segurança do mod nunca é inimigo, nem alvo da mira presa.
+            Ped[] pessoas = Array.FindAll(
+                World.GetNearbyPeds(jogador, RaioDosInimigos), p => !Segurancas.EhSeguranca(p));
             _inimigos = DetectorDeInimigos.Filtrar(pessoas, jogador);
             _retornoDeTiro.Acompanhar(pessoas, jogador);
 

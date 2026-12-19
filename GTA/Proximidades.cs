@@ -237,6 +237,10 @@ namespace GtaAcessivel
 
         private static string QuemEPessoa(Ped pessoa)
         {
+            string seguranca = Segurancas.NomeDe(pessoa);
+            if (seguranca != null)
+                return seguranca;
+
             Model modelo = pessoa.Model;
 
             // Os três protagonistas têm modelo próprio.

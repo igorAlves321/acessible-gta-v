@@ -67,6 +67,9 @@ namespace GtaAcessivel
         /// <summary>Aviso de fogo.</summary>
         public ConfiguracaoDosExtras Extras { get; set; } = new ConfiguracaoDosExtras();
 
+        /// <summary>Seguranças e mordomo.</summary>
+        public ConfiguracaoDosSegurancas Segurancas { get; set; } = new ConfiguracaoDosSegurancas();
+
         /// <summary>
         /// Tecla de cada ação. O valor é o nome da tecla do Windows Forms
         /// (ex.: "NumPad0", "F9", "L"), com Ctrl, Shift ou Alt opcionais
@@ -128,6 +131,8 @@ namespace GtaAcessivel
                     lida.Extras = new ConfiguracaoDosExtras();
                 if (lida.Direcao == null)
                     lida.Direcao = new ConfiguracaoDaDirecao();
+                if (lida.Segurancas == null)
+                    lida.Segurancas = new ConfiguracaoDosSegurancas();
 
                 if (lida.Teclas == null)
                     lida.Teclas = new Dictionary<string, string>();
