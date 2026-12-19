@@ -97,8 +97,22 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | NumPad 5 | Lista as portas e portões por perto |
 | NumPad 6 | Lista as pessoas por perto |
 | NumPad 8 | Lista os objetos por perto |
+| NumPad asterisco | Liga e desliga o piloto automático (no banco do motorista) |
+| Seta direita / esquerda | Com o piloto ligado: mais rápido ou mais devagar, 10 km/h por toque |
 
 As listas vão do mais perto pro mais longe. Cada item diz o que é, a distância em metros e a direção na bússola, e a altura quando está 2 metros ou mais acima ou abaixo de você. O nome do veículo vem do próprio jogo. Pessoas são ditas pelo tipo (Homem, Mulher, Policial, Michael...). Objetos ainda não têm nome, só o tamanho. Se tiver mais itens que o limite, a lista termina com "e mais 3".
+
+### Piloto automático
+
+No banco do motorista de um carro, moto ou caminhão, o NumPad asterisco passa a direção pro jogo. Com waypoint marcado no mapa, ele leva você até lá, respeitando sinal e parando pra carros e pedestres, e avisa a distância ao sair. Sem waypoint, fica passeando pela cidade. Começa a 50 km/h.
+
+- Marcar um waypoint no meio do caminho troca o destino.
+- Na chegada ele diz "Chegou ao destino" e devolve o controle.
+- Se o carro ficar parado uns 8 segundos longe do destino, ele refaz a rota.
+- Sair do banco do motorista ou o carro quebrar desliga o piloto, falando o motivo.
+- As setas só mudam a velocidade com o piloto ligado. Fora dele, continuam sendo do jogo (celular).
+
+Avião, helicóptero, barco e a pé ainda não têm piloto.
 
 ## Configuração
 
@@ -119,7 +133,10 @@ O `gtaAcessivel.json` fica assim:
     "ListarVeiculos": "NumPad4",
     "ListarPortas": "NumPad5",
     "ListarPessoas": "NumPad6",
-    "ListarObjetos": "NumPad8"
+    "ListarObjetos": "NumPad8",
+    "AlternarPilotoAutomatico": "Multiply",
+    "AumentarVelocidadeDoPiloto": "Right",
+    "DiminuirVelocidadeDoPiloto": "Left"
   }
 }
 ```

@@ -41,6 +41,9 @@ namespace GtaAcessivel
             [Acoes.ListarPortas] = "NumPad5",
             [Acoes.ListarPessoas] = "NumPad6",
             [Acoes.ListarObjetos] = "NumPad8",
+            [Acoes.AlternarPilotoAutomatico] = "Multiply",
+            [Acoes.AumentarVelocidadeDoPiloto] = "Right",
+            [Acoes.DiminuirVelocidadeDoPiloto] = "Left",
         };
 
         public static Configuracao Carregar()
@@ -101,5 +104,8 @@ namespace GtaAcessivel
         public const string ListarPortas = "ListarPortas";
         public const string ListarPessoas = "ListarPessoas";
         public const string ListarObjetos = "ListarObjetos";
+        public const string AlternarPilotoAutomatico = "AlternarPilotoAutomatico";
+        public const string AumentarVelocidadeDoPiloto = "AumentarVelocidadeDoPiloto";
+        public const string DiminuirVelocidadeDoPiloto = "DiminuirVelocidadeDoPiloto";
     }
 }

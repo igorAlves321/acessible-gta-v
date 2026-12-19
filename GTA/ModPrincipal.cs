@@ -47,7 +47,10 @@ namespace GtaAcessivel
 
                 // Recursos que rodam todo frame entram aqui.
                 if (_anunciado)
+                {
                     TickProtecaoOnline();
+                    TickPilotoAutomatico();
+                }
             }
             catch (Exception ex)
             {
@@ -107,6 +110,18 @@ namespace GtaAcessivel
 
                 case Acoes.ListarObjetos:
                     ListarObjetosProximos();
+                    break;
+
+                case Acoes.AlternarPilotoAutomatico:
+                    AlternarPilotoAutomatico();
+                    break;
+
+                case Acoes.AumentarVelocidadeDoPiloto:
+                    AumentarVelocidadeDoPiloto();
+                    break;
+
+                case Acoes.DiminuirVelocidadeDoPiloto:
+                    DiminuirVelocidadeDoPiloto();
                     break;
 
                 case Acoes.LigarDesligarTeclas:
