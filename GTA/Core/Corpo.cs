@@ -1,5 +1,6 @@
 using GTA;
 using GTA.Math;
+using GTA.Native;
 
 namespace GtaAcessivel
 {
@@ -12,6 +13,9 @@ namespace GtaAcessivel
         private const float AlturaDoPeito = 1.0f;
 
         public static Entity De(Ped pessoa) => (Entity)Veiculos.AtualDe(pessoa) ?? pessoa;
+
+        /// <summary>Se a pessoa está num lugar que o jogo trata como interior.</summary>
+        public static bool EmInterior(Ped pessoa) => Function.Call<int>(Hash.GET_INTERIOR_FROM_ENTITY, pessoa) != 0;
 
         /// <summary>Altura (Z) do chão debaixo da pessoa.</summary>
         public static float AlturaDosPes(Ped pessoa)

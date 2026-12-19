@@ -45,7 +45,7 @@ namespace GtaAcessivel
     /// <summary>Menu que só existe na fala. Dá a volta no fim e lembra onde você parou.</summary>
     public sealed class MenuFalado
     {
-        private readonly IReadOnlyList<ItemDeMenu> _itens;
+        private IReadOnlyList<ItemDeMenu> _itens;
         private int _indice;
 
         public MenuFalado(string titulo, params ItemDeMenu[] itens)
@@ -57,6 +57,16 @@ namespace GtaAcessivel
         public string Titulo { get; }
 
         public ItemDeMenu ItemAtual => _itens[_indice];
+
+        /// <summary>Põe outra lista no lugar, pra menu de vários níveis. A lista não pode ser vazia.</summary>
+        public void TrocarItens(IReadOnlyList<ItemDeMenu> itens, int indice = 0)
+        {
+            if (itens.Count == 0)
+                throw new ArgumentException("Menu sem itens.", nameof(itens));
+
+            _itens = itens;
+            _indice = Numeros.Limitar(indice, 0, itens.Count - 1);
+        }
 
         public void Andar(int passo) => _indice = Numeros.AndarEmCirculo(_indice, passo, _itens.Count);
 

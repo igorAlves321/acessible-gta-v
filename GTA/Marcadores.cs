@@ -50,7 +50,7 @@ namespace GtaAcessivel
         private bool _temToqueDaDirecao;
 
         private TipoDeAlvo _alvo = TipoDeAlvo.Nenhum;
-        private Blip _marcadorSeguido;
+        private static Blip _marcadorSeguido;
         private string _nomeDoMarcadorSeguido;
         private int _proximoBipeDoAlvo;
 
@@ -199,7 +199,7 @@ namespace GtaAcessivel
         /// <summary>Roda todo frame: confere o alvo, avisa a chegada e toca o bipe.</summary>
         private void TickMarcadores()
         {
-            if (_alvo == TipoDeAlvo.Nenhum || Game.IsPaused)
+            if (_alvo == TipoDeAlvo.Nenhum || Game.IsPaused || TeleporteDoJogador.EmAndamento)
                 return;
 
             try
@@ -293,6 +293,25 @@ namespace GtaAcessivel
             _marcadoresLidosEm = Environment.TickCount;
             _temListaDeMarcadores = true;
 
+            _marcadores.AddRange(LerMarcadoresPorDistancia());
+
+            if (atual != null)
+                _indiceDoMarcador = _marcadores.FindIndex(m => m.Handle == atual.Handle);
+        }
+
+        /// <summary>O marcador que o bipe segue ou, sem ele, o mais perto. Null se o mapa não tem nenhum.</summary>
+        private static Blip MarcadorSeguidoOuMaisPerto()
+        {
+            if (_marcadorSeguido != null && _marcadorSeguido.Exists())
+                return _marcadorSeguido;
+
+            List<Blip> marcadores = LerMarcadoresPorDistancia();
+            return marcadores.Count == 0 ? null : marcadores[0];
+        }
+
+        private static List<Blip> LerMarcadoresPorDistancia()
+        {
+            var marcadores = new List<Blip>();
             Ped jogador = Game.Player.Character;
             Vector3 aqui = jogador.Position;
 
@@ -306,14 +325,13 @@ namespace GtaAcessivel
                 if (dono != null && dono.Handle == jogador.Handle)
                     continue;
 
-                _marcadores.Add(marcador);
+                marcadores.Add(marcador);
             }
 
-            _marcadores.Sort((a, b) => Geometria.Distancia2D(aqui, a.Position)
+            marcadores.Sort((a, b) => Geometria.Distancia2D(aqui, a.Position)
                 .CompareTo(Geometria.Distancia2D(aqui, b.Position)));
 
-            if (atual != null)
-                _indiceDoMarcador = _marcadores.FindIndex(m => m.Handle == atual.Handle);
+            return marcadores;
         }
 
         private bool MarcadorDaListaExiste(int indice)
@@ -322,7 +340,7 @@ namespace GtaAcessivel
         }
 
         /// <summary>Nome do marcador no idioma do jogo, com a cor quando o ícone é o círculo comum.</summary>
-        private static string NomeDoMarcador(Blip marcador)
+        internal static string NomeDoMarcador(Blip marcador)
         {
             string nome = null;
             try
@@ -381,7 +399,7 @@ namespace GtaAcessivel
         }
 
         /// <summary>"230 metros a nordeste, à direita". Distância e bússola iguais às das listas de perto.</summary>
-        private static string DescreverRumo(Vector3 destino)
+        internal static string DescreverRumo(Vector3 destino)
         {
             Ped jogador = Game.Player.Character;
             Vector3 aqui = jogador.Position;

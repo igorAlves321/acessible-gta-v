@@ -18,10 +18,14 @@ namespace GtaAcessivel
             MenuDoJogador.Criar(),
             MenuDoVeiculo.Criar(),
             MenuDoMundo.Criar(),
+            MenuDeTeleporte.Criar(TeleporteDoJogador, MarcadorSeguidoOuMaisPerto),
+            CriarVeiculo.Menu,
+            MenuDeFuncoes.Criar(),
         };
 
         private readonly Acompanhamento _acompanhamento = new Acompanhamento();
         private readonly Intervalo _checagemDoAcompanhamento = new Intervalo(IntervaloDoAcompanhamentoMs);
+        private readonly FiltroDeRepeticao _repeticaoDoEscolher = new FiltroDeRepeticao();
         private int _indiceDoMenu;
 
         private MenuFalado MenuAtual => _menus[_indiceDoMenu];
@@ -41,6 +45,10 @@ namespace GtaAcessivel
         /// <summary>Comando é executado; valor passa a ser acompanhado, ou deixa de ser.</summary>
         private void EscolherItemDoMenu()
         {
+            // Tecla segurada não pode criar dois veículos nem entrar e sair de um submenu.
+            if (_repeticaoDoEscolher.EhRepeticao(Relogio.Agora))
+                return;
+
             ItemDeMenu item = MenuAtual.ItemAtual;
             if (item.EhComando)
                 item.Escolher();
