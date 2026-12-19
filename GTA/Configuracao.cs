@@ -44,6 +44,12 @@ namespace GtaAcessivel
         public bool NavegacaoCurvaACurva { get; set; } = true;
 
         /// <summary>
+        /// Leitor do menu de pausa e do celular: o Esc abre o menu de pausa sem
+        /// pausar e o mod lê o menu e o celular. Desligado, o Esc volta a pausar.
+        /// </summary>
+        public bool LeitorDeMenuECelular { get; set; } = true;
+
+        /// <summary>
         /// Tecla de cada ação. O valor é o nome da tecla do Windows Forms
         /// (ex.: "NumPad0", "F9", "L"), com Ctrl, Shift ou Alt opcionais
         /// separados por "+" (ex.: "Ctrl+NumPad0").
@@ -65,6 +71,7 @@ namespace GtaAcessivel
             [Acoes.MarcadorAnterior] = "Subtract",
             [Acoes.DirecaoERastreamento] = "Decimal",
             [Acoes.AlternarAssistenteDeDirecao] = "Ctrl+Multiply",
+            [Acoes.AbrirMenuDePausa] = "Escape",
         };
 
         public static Configuracao Carregar()
@@ -132,5 +139,6 @@ namespace GtaAcessivel
         public const string MarcadorAnterior = "MarcadorAnterior";
         public const string DirecaoERastreamento = "DirecaoERastreamento";
         public const string AlternarAssistenteDeDirecao = "AlternarAssistenteDeDirecao";
+        public const string AbrirMenuDePausa = "AbrirMenuDePausa";
     }
 }

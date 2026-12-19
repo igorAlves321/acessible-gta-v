@@ -9,6 +9,9 @@
 - NumPad ponto: um toque fala pra onde você está virado; dois toques ligam e desligam o bipe que guia até o waypoint ou o marcador mais perto.
 - Ctrl+NumPad asterisco: assistente de direção no modo Assistivo. Calcula o tempo até bater no que está à frente, avisa com um tom que sobe, zumbe e freia sozinho antes da batida, e segura o acelerador quando você está parado colado num obstáculo (com um ronco grave). Tons e volume configuráveis.
 - Navegação curva a curva: dirigindo com o bipe do alvo ligado, fala "Vire à esquerda em 120 metros" e "Vire à esquerda agora", pela rota do GPS do jogo. Dá pra desligar com `NavegacaoCurvaACurva` na configuração.
+- Esc: abre o menu de pausa sem pausar, pro mod ler. Fala abrir e fechar, o nome da aba na barra de abas e "Item desconhecido" nas opções, que ainda não têm nome mapeado. O P continua com o pause normal.
+- Leitor do celular: abrir e fechar com a marca do aparelho, o app que abriu, a volta pra tela inicial e o número da opção focada.
+- Configuração nova: `LeitorDeMenuECelular` liga e desliga os dois leitores.
 
 ## 0.1.0 (não testada no jogo)
 

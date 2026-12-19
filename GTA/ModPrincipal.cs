@@ -53,6 +53,8 @@ namespace GtaAcessivel
                     TickMarcadores();
                     TickAssistenteDeDirecao();
                     TickCurvaACurva();
+                    TickLeitorDeMenu();
+                    TickLeitorDeCelular();
                 }
             }
             catch (Exception ex)
@@ -68,6 +70,10 @@ namespace GtaAcessivel
 
         private void AoApertarTecla(object sender, KeyEventArgs e)
         {
+            // Com o menu de pausa aberto, as teclas de navegação são do menu.
+            if (ObservarTeclaNoMenu(e))
+                return;
+
             string acao = _teclas.AcaoDe(e);
             if (acao == null)
                 return;
@@ -141,6 +147,10 @@ namespace GtaAcessivel
 
                 case Acoes.AlternarAssistenteDeDirecao:
                     AlternarAssistenteDeDirecao();
+                    break;
+
+                case Acoes.AbrirMenuDePausa:
+                    AbrirMenuDePausaSemPausar();
                     break;
 
                 case Acoes.LigarDesligarTeclas:
