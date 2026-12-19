@@ -20,6 +20,7 @@
 - Menu do mod, só na fala: NumPad 7 e 9 trocam de menu (Jogador, Veículo, Mundo), NumPad 1 e 3 andam nos itens (vida, colete, procurado, munição, velocidade, motor, clima...) e NumPad 2 acompanha um item, que passa a ser falado sozinho quando muda.
 - Combate: avisa quantos inimigos há por perto e onde está o mais próximo, com bipe do lado de cada um; diz quem está na mira; toca sons de acerto, tiro na cabeça e morte; fala a arma e a munição ao trocar e avisa pente baixo, pente vazio e fim da munição. Menu "Combate" novo, com a opção de prender a mira no inimigo (desligada).
 - Avisos a pé: queda, barranco, água funda e veículo vindo na sua direção, com fala e tom próprio; entrada e saída de lugar fechado e de escada de mão; e, se você ligar, portas e itens por perto. Tudo se liga e desliga no menu "Avisos a pé".
+- Piloto automático também a pé, de helicóptero, de avião (já voando) e de barco, com altitude nas setas pra cima e pra baixo. Em qualquer jeito, ele desliga e avisa se você morrer, for preso ou o jogo assumir o controle.
 - Menus Teleporte, Criar veículo e Funções (reparar, desvirar, vida e colete, nível de procurado, waypoint aqui). Segurar o NumPad 2 vale um toque só.
 - Código reorganizado em peças reutilizáveis (`GTA/Core/`) e radar dividido por assunto (`GTA/Radar/`). As teclas e a configuração continuam iguais. O que muda no que se ouve:
   - A 1 metro do waypoint ou do marcador, o mod diz "1 metro" ou "menos de 1 metro", em vez de "1 metros" ou "0 metros".

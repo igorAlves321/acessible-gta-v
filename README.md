@@ -97,8 +97,9 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | NumPad 5 | Lista as portas e portões por perto |
 | NumPad 6 | Lista as pessoas por perto |
 | NumPad 8 | Lista os objetos por perto |
-| NumPad asterisco | Liga e desliga o piloto automático (no banco do motorista) |
-| Seta direita / esquerda | Com o piloto ligado: mais rápido ou mais devagar, 10 km/h por toque |
+| NumPad asterisco | Liga e desliga o piloto automático: a pé, de carro, helicóptero, avião ou barco |
+| Seta direita / esquerda | Com o piloto ligado: mais rápido ou mais devagar (a pé, correr ou andar) |
+| Seta pra cima / pra baixo | Com o piloto de helicóptero ou avião ligado: mais alto ou mais baixo, 20 metros por toque |
 | NumPad Mais | Vai pro próximo marcador do mapa (do mais perto pro mais longe): fala nome, distância e direção, marca o waypoint nele e liga o bipe até ele |
 | NumPad Menos | Mesmo que o NumPad Mais, mas volta pro marcador anterior |
 | NumPad ponto, um toque | Fala pra onde você está virado (norte, nordeste...) |
@@ -161,7 +162,14 @@ No banco do motorista de um carro, moto ou caminhão, o NumPad asterisco passa a
 - Sair do banco do motorista ou o carro quebrar desliga o piloto, falando o motivo.
 - As setas só mudam a velocidade com o piloto ligado. Fora dele, continuam sendo do jogo (celular).
 
-Avião, helicóptero, barco e a pé ainda não têm piloto.
+O mesmo NumPad asterisco serve pros outros jeitos de ir:
+
+- **A pé:** anda pelo caminho do jogo até o waypoint. Ande ou pule pra retomar o controle. Cuidado: ele atravessa a rua sem esperar os carros.
+- **Helicóptero:** sobe, voa e pousa perto do destino, falando cada fase. No ar e sem waypoint, pousa ali perto.
+- **Avião:** ligue já voando, a mais de 40 metros do chão. Ele vai até o destino e fica circulando; não decola nem pousa.
+- **Barco:** vai até a água mais perto do destino e diz quanto falta por terra.
+
+No helicóptero e no avião, as setas pra cima e pra baixo mudam a altitude; nessa hora a seta pra cima não abre o celular. No ar, aperte a tecla do piloto duas vezes pra assumir o controle. Em qualquer jeito, o piloto desliga e avisa se você morrer, for preso ou o jogo assumir o controle.
 
 ### Assistente de direção
 
@@ -251,6 +259,8 @@ O `gtaAcessivel.json` fica assim:
     "AlternarPilotoAutomatico": "Multiply",
     "AumentarVelocidadeDoPiloto": "Right",
     "DiminuirVelocidadeDoPiloto": "Left",
+    "AumentarAltitudeDoPiloto": "Up",
+    "DiminuirAltitudeDoPiloto": "Down",
     "ProximoMarcador": "Add",
     "MarcadorAnterior": "Subtract",
     "DirecaoERastreamento": "Decimal",
@@ -331,7 +341,7 @@ GTA/                      o projeto do mod
   LeitorDeMenu.cs         recurso: Esc abre o menu de pausa sem pausar e o mod lê
   LeitorDeCelular.cs      recurso: lê o celular (abrir, fechar, app, opção)
   ProtecaoOnline.cs       recurso: aviso ao entrar no GTA Online
-  PilotoAutomatico.cs     recurso: piloto automático de carro até o waypoint
+  Piloto/                 recurso: piloto automático, com uma classe por jeito de ir (carro, a pé, helicóptero, avião, barco)
   AssistenteDeDirecao.cs  recurso: assistente de direção (avisa e freia antes de bater)
   Radar/                  recurso: radar de bipes
     Radar.cs              o ciclo: varrer, bipar, ligar e desligar
@@ -366,7 +376,10 @@ GTA/                      o projeto do mod
     MenuFalado.cs         menu que só existe na fala
     Armas.cs              nome e munição da arma
     Pessoas.cs            policial ou não, linha de visão
-    Terreno.cs            chão, água e rua mais perto
+    Terreno.cs            chão e rua mais perto
+    Relevo.cs             altura do terreno no mapa todo, pra voar
+    Agua.cs               altura da água num ponto
+    TarefaDoJogo.cs       diz se uma tarefa ainda está ativa
     TesteDeEspaco.cs      diz se um espaço está livre
     MomentoDoJogo.cs      diz se dá pra agir agora, ou o motivo
     FiltroDeRepeticao.cs  ignora tecla segurada

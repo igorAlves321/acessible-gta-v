@@ -195,10 +195,8 @@ namespace GtaAcessivel
         {
             // O native não conhece todo rio raso: nesse caso ele diz que não tem
             // água, ou dá uma altura muito negativa, que a conta abaixo descarta.
-            var saida = new OutputArgument();
-            bool temAgua = Function.Call<bool>(Hash.GET_WATER_HEIGHT,
-                ponto.X, ponto.Y, _aqui.Z + AlturaDaSondaDeChao, saida);
-            superficie = temAgua ? saida.GetResult<float>() : 0f;
+            bool temAgua = Agua.TentarSuperficie(
+                new Vector3(ponto.X, ponto.Y, _aqui.Z + AlturaDaSondaDeChao), out superficie);
             if (!temAgua || superficie > _alturaDosPes + AguaAcimaDosPes)
                 return false;
 

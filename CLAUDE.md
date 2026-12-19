@@ -44,7 +44,10 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Limitar valor, porcentagem, andar em círculo numa lista | `Numeros` |
 | Nome e munição de uma arma | `Armas` |
 | Policial ou não, linha de visão | `Pessoas` |
-| Chão, água, rua mais perto | `Terreno` |
+| Chão exato, rua mais perto | `Terreno` |
+| Altura do terreno longe do jogador | `Relevo` |
+| Altura da água | `Agua` |
+| Saber se uma tarefa do jogo ainda está ativa | `TarefaDoJogo` |
 | Saber se um espaço está livre | `TesteDeEspaco` |
 | Saber se dá pra agir agora, ou o motivo falado | `MomentoDoJogo` |
 | Ignorar tecla segurada | `FiltroDeRepeticao` |
@@ -81,6 +84,7 @@ dotnet build -c Release
 - `GTA/Core/Log.cs` e `Caminhos.cs`: log em `ModSettings\gtaAcessivel.log`, e as pastas.
 - O resto do `GTA/Core/` está na tabela de "Como o código é escrito".
 - `GTA/Radar/`: `Radar.cs` (ciclo), `RadarVarredura.cs`, `RadarBipes.cs` e `RadarConsulta.cs`, mais as classes que só o radar usa.
+- `GTA/Piloto/`: `PilotoAutomatico.cs` (ligar, desligar, destino, motivo) e uma classe por jeito de ir, filhas de `JeitoDeIr`. Jeito novo é uma classe e uma linha em `_jeitosDeIr`.
 - `GTA/Combate/`, `GTA/Arredores/` (avisos a pé), `GTA/Funcoes/` (teleporte e criar veículo) e `GTA/Menu/` (menu do mod): um recurso por pasta.
 - `GTA/ProtecaoOnline.cs`: percebe a troca pro GTA Online, fala o aviso e grava `ModSettings\gtaAcessivel-online.txt`.
 - `Iniciador/`: o `IniciadorGtaAcessivel.exe`, um programa separado do mod que fica na pasta do `GTA5.exe`. Fala ao abrir o jogo (o mod só roda depois que o modo história carrega) e, quando o jogo fecha, explica por voz se foi por causa do Online (lendo a marca acima). Usa os mesmos `GTA/Tolk.cs` e `GTA/Core/Caminhos.cs`.
