@@ -54,4 +54,6 @@ jobs:
             GTA/bin/Release/GtaAcessivel/
             Iniciador/bin/Release/IniciadorGtaAcessivel.exe
             Iniciador/bin/Release/IniciadorGtaAcessivel.exe.config
+            Extrator/bin/Release/ExtratorGtaAcessivel.exe
+            Extrator/bin/Release/ExtratorGtaAcessivel.exe.config
           retention-days: 7

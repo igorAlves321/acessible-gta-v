@@ -166,6 +166,21 @@ A tecla NumPad Barra pergunta em vez de ouvir:
 - **Dois toques:** a pé, varre a frente em leque e fala quanto está livre e onde tem passagem (porta, beco, vão entre carros). No carro, fala só a frente.
 - **Segurar:** rua, bairro e pra onde você está virado.
 
+## Extrator do menu de pausa
+
+O `ExtratorGtaAcessivel.exe` tira o `pausemenu.xml` de dentro dos arquivos `.rpf` da sua cópia do jogo. É dele que vão sair os nomes das opções do menu de pausa. Roda uma vez só, não vai junto do mod e não muda nada no jogo.
+
+1. Pegue o `ExtratorGtaAcessivel.exe` e o `ExtratorGtaAcessivel.exe.config` em `Extrator/bin/Release/`, ou no artefato do build no GitHub.
+2. Abra um prompt de comando e rode o extrator passando a pasta do jogo entre aspas:
+   ```
+   ExtratorGtaAcessivel.exe "C:\Program Files (x86)\Steam\steamapps\common\Grand Theft Auto V"
+   ```
+   Sem a pasta, ele procura na pasta atual e nos lugares padrão da Steam, Epic e Rockstar.
+3. Ele fala cada passo em linhas de texto simples: procurar as chaves dentro do `GTA5.exe`, abrir o `update.rpf` e achar o arquivo. A busca das chaves pode levar alguns minutos.
+4. No fim, o `pausemenu.xml` fica na pasta `extraidos`, ao lado do extrator, e o registro de tudo no `extrator-log.txt`.
+
+As chaves de criptografia do jogo ficam só na memória enquanto ele roda. Elas não são salvas, nem vêm no repositório: o repositório só tem as impressões digitais (SHA-1) delas, da crate `rage-rpf` (licença MIT). O `pausemenu.xml` é arquivo da Rockstar: não coloque no repositório.
+
 ## Configuração
 
 O `gtaAcessivel.json` fica assim:
@@ -261,6 +276,7 @@ GTA/                      o projeto do mod
     Caminhos.cs           pastas do mod
   scripts/                dados do mod (mapas, tabelas), vão pra scripts\GtaAcessivel\
 Iniciador/                IniciadorGtaAcessivel.exe, fala ao abrir e ao fechar o jogo
+Extrator/                 ExtratorGtaAcessivel.exe, tira o pausemenu.xml dos .rpf do jogo
 RecursosExternos/
   native/                 Tolk e clientes de leitor de tela (fora do Git)
   sons/                   sons .wav do mod

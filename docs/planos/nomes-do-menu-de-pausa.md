@@ -17,10 +17,7 @@ O que não dá pra usar:
 
 O caminho é tirar o arquivo da cópia do jogo do Igor, uma vez, e rodar um gerador nosso que lê o XML e escreve a tabela de chaves em `GTA/scripts/`.
 
-Pra tirar o arquivo do `.rpf`, as ferramentas conhecidas (OpenIV, CodeWalker) são visuais e ruins com NVDA. Opções:
-
-1. Alguém que enxerga tira o arquivo uma vez com o OpenIV.
-2. A gente escreve um extrator de linha de comando (por exemplo, em cima do código aberto do CodeWalker, conferindo a licença antes).
+Pra tirar o arquivo do `.rpf`, as ferramentas conhecidas (OpenIV, CodeWalker) são visuais e ruins com NVDA. Por isso existe o `ExtratorGtaAcessivel.exe` (pasta `Extrator/`, uso no README). O código é nosso. Do `rage-rpf` (MIT) vieram só os hashes SHA-1 das chaves. O CodeWalker não serve de base porque o código dele não tem licença aberta (só as partes de terceiros têm).
 
 ## O que falta mesmo com o XML
 
@@ -29,6 +26,6 @@ Pra tirar o arquivo do `.rpf`, as ferramentas conhecidas (OpenIV, CodeWalker) s�
 
 ## Próximos passos
 
-1. Conseguir o `pausemenu.xml` da cópia do jogo.
+1. Rodar o extrator na cópia do jogo e mandar o `pausemenu.xml`.
 2. Escrever o gerador da tabela de chaves.
 3. Uma sessão no jogo passando por cada aba e cada opção, pra ligar os números do log às chaves.

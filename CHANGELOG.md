@@ -13,6 +13,7 @@
 - Leitor do celular: abrir e fechar com a marca do aparelho, o app que abriu, a volta pra tela inicial e o número da opção focada.
 - Configuração nova: `LeitorDeMenuECelular` liga e desliga os dois leitores.
 - Os nomes das abas do menu de pausa agora vêm do texto do próprio jogo, no idioma dele.
+- ExtratorGtaAcessivel.exe: programa de linha de comando que tira o `pausemenu.xml` dos `.rpf` da cópia do jogo, achando as chaves no GTA5.exe. Fala tudo em texto simples pro leitor de tela.
 - Radar de bipes: esquerda, frente, direita e atrás (andando de ré), a pé e no carro. Ritmo pela distância, nota pelo tipo (pessoa, carro andando, carro parado, parede, obstáculo baixo), lado pelo fone, e a nota sobe ou desce quando a coisa se aproxima ou se afasta. Configurável em `Radar` no `gtaAcessivel.json`.
 - NumPad Barra: um toque fala o que tem em volta, dois toques varrem a frente atrás de passagem, segurar fala onde você está e pra onde está virado.
 - Ctrl+NumPad Barra: liga e desliga o radar.

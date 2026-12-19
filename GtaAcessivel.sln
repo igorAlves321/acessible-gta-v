@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GtaAcessivel", "GTA\GtaAces
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Iniciador", "Iniciador\Iniciador.csproj", "{C850D323-B9B1-4791-B06C-FE277028082E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Extrator", "Extrator\Extrator.csproj", "{84A94453-1300-47F8-BAD7-3223EC5B2162}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,5 +26,9 @@ Global
 		{C850D323-B9B1-4791-B06C-FE277028082E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C850D323-B9B1-4791-B06C-FE277028082E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C850D323-B9B1-4791-B06C-FE277028082E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{84A94453-1300-47F8-BAD7-3223EC5B2162}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{84A94453-1300-47F8-BAD7-3223EC5B2162}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{84A94453-1300-47F8-BAD7-3223EC5B2162}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{84A94453-1300-47F8-BAD7-3223EC5B2162}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
