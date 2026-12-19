@@ -52,6 +52,9 @@ namespace GtaAcessivel
         /// <summary>Radar de bipes (obstáculos em volta).</summary>
         public ConfiguracaoDoRadar Radar { get; set; } = new ConfiguracaoDoRadar();
 
+        /// <summary>Inimigos por perto, mira, sons de acerto e munição.</summary>
+        public ConfiguracaoDoCombate Combate { get; set; } = new ConfiguracaoDoCombate();
+
         /// <summary>
         /// Tecla de cada ação. O valor é o nome da tecla do Windows Forms
         /// (ex.: "NumPad0", "F9", "L"), com Ctrl, Shift ou Alt opcionais
@@ -101,6 +104,8 @@ namespace GtaAcessivel
                 var lida = JsonConvert.DeserializeObject<Configuracao>(File.ReadAllText(arquivo)) ?? padrao;
                 if (lida.Radar == null)
                     lida.Radar = new ConfiguracaoDoRadar();
+                if (lida.Combate == null)
+                    lida.Combate = new ConfiguracaoDoCombate();
 
                 // Ações novas ganham a tecla padrão mesmo em arquivos antigos.
                 foreach (var par in padrao.Teclas)

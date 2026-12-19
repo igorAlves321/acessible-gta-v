@@ -13,11 +13,15 @@ namespace GtaAcessivel
         // Tempo entre as falas dos itens acompanhados, pra velocidade não falar sem parar.
         private const int IntervaloDoAcompanhamentoMs = 3000;
 
-        private readonly MenuFalado[] _menus =
+        private MenuFalado[] _menusCriados;
+
+        // Criados no primeiro uso: há menu que lê o estado do mod, e ele só existe depois do construtor.
+        private MenuFalado[] _menus => _menusCriados ??= new[]
         {
             MenuDoJogador.Criar(),
             MenuDoVeiculo.Criar(),
             MenuDoMundo.Criar(),
+            CriarMenuDoCombate(),
         };
 
         private readonly Acompanhamento _acompanhamento = new Acompanhamento();

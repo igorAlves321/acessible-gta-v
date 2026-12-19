@@ -58,6 +58,7 @@ namespace GtaAcessivel
                     TickLeitorDeMenu();
                     TickLeitorDeCelular();
                     TickRadar();
+                    TickCombate();
                     TickAcompanhamento();
                 }
             }
