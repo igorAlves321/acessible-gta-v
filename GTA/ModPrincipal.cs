@@ -93,6 +93,22 @@ namespace GtaAcessivel
                     FalarDataEHora();
                     break;
 
+                case Acoes.ListarVeiculos:
+                    ListarVeiculosProximos();
+                    break;
+
+                case Acoes.ListarPortas:
+                    ListarPortasProximas();
+                    break;
+
+                case Acoes.ListarPessoas:
+                    ListarPessoasProximas();
+                    break;
+
+                case Acoes.ListarObjetos:
+                    ListarObjetosProximos();
+                    break;
+
                 case Acoes.LigarDesligarTeclas:
                     _teclasLigadas = !_teclasLigadas;
                     Fala.Pedir(_teclasLigadas ? "Teclas do mod ligadas." : "Teclas do mod desligadas.");

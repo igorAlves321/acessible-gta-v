@@ -1,5 +1,10 @@
 # Mudanças
 
+## Próxima versão (não testada no jogo)
+
+- NumPad 4, 5, 6 e 8: listas de veículos, portas e portões, pessoas e objetos por perto, do mais perto pro mais longe, com distância, direção e altura. Nome do veículo vindo do jogo; nada sai da lista por falta de nome.
+- Configuração nova: raio das listas, limite de itens lidos (o resto é contado) e a opção de dizer o que pessoas e veículos estão fazendo.
+
 ## 0.1.0 (não testada no jogo)
 
 - Base do mod em C# com Script Hook V .NET 3, Tolk e NAudio, organizada como o gta11y-revo: pasta `GTA/` com o projeto, `Core/` com fala, sons, log e teclas, um script principal em classe parcial e um arquivo por recurso.

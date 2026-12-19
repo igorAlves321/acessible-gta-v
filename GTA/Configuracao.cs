@@ -17,6 +17,15 @@ namespace GtaAcessivel
         /// <summary>Fala uma mensagem quando o mod termina de carregar.</summary>
         public bool AnunciarAoCarregar { get; set; } = true;
 
+        /// <summary>Raio, em metros, das listas do que tem por perto (NumPad 4, 5, 6 e 8).</summary>
+        public float RaioDasListasDeProximidade { get; set; } = 25f;
+
+        /// <summary>Quantos itens cada lista lê no máximo. O resto é contado ("e mais 3").</summary>
+        public int LimiteDeItensNasListas { get; set; } = 10;
+
+        /// <summary>Nas listas, diz o que pessoas e veículos estão fazendo e se a porta está aberta.</summary>
+        public bool DetalharListasDeProximidade { get; set; } = false;
+
         /// <summary>
         /// Tecla de cada ação. O valor é o nome da tecla do Windows Forms
         /// (ex.: "NumPad0", "F9", "L"), com Ctrl, Shift ou Alt opcionais
@@ -28,6 +37,10 @@ namespace GtaAcessivel
             [Acoes.FalarDataEHora] = "Ctrl+NumPad0",
             [Acoes.LigarDesligarTeclas] = "Ctrl+NumPad2",
             [Acoes.RecarregarConfiguracao] = "Ctrl+Shift+NumPad0",
+            [Acoes.ListarVeiculos] = "NumPad4",
+            [Acoes.ListarPortas] = "NumPad5",
+            [Acoes.ListarPessoas] = "NumPad6",
+            [Acoes.ListarObjetos] = "NumPad8",
         };
 
         public static Configuracao Carregar()
@@ -84,5 +97,9 @@ namespace GtaAcessivel
         public const string FalarDataEHora = "FalarDataEHora";
         public const string LigarDesligarTeclas = "LigarDesligarTeclas";
         public const string RecarregarConfiguracao = "RecarregarConfiguracao";
+        public const string ListarVeiculos = "ListarVeiculos";
+        public const string ListarPortas = "ListarPortas";
+        public const string ListarPessoas = "ListarPessoas";
+        public const string ListarObjetos = "ListarObjetos";
     }
 }

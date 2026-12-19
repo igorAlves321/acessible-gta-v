@@ -93,6 +93,12 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | Ctrl+NumPad 0 | Fala a hora e a data do jogo |
 | Ctrl+NumPad 2 | Liga e desliga todas as teclas do mod |
 | Ctrl+Shift+NumPad 0 | Recarrega a configuração sem fechar o jogo |
+| NumPad 4 | Lista os veículos por perto |
+| NumPad 5 | Lista as portas e portões por perto |
+| NumPad 6 | Lista as pessoas por perto |
+| NumPad 8 | Lista os objetos por perto |
+
+As listas vão do mais perto pro mais longe. Cada item diz o que é, a distância em metros e a direção na bússola, e a altura quando está 2 metros ou mais acima ou abaixo de você. O nome do veículo vem do próprio jogo. Pessoas são ditas pelo tipo (Homem, Mulher, Policial, Michael...). Objetos ainda não têm nome, só o tamanho. Se tiver mais itens que o limite, a lista termina com "e mais 3".
 
 ## Configuração
 
@@ -102,17 +108,27 @@ O `gtaAcessivel.json` fica assim:
 {
   "UsarSapiSeNaoHouverLeitor": true,
   "AnunciarAoCarregar": true,
+  "RaioDasListasDeProximidade": 25.0,
+  "LimiteDeItensNasListas": 10,
+  "DetalharListasDeProximidade": false,
   "Teclas": {
     "FalarLocalizacao": "NumPad0",
     "FalarDataEHora": "Ctrl+NumPad0",
     "LigarDesligarTeclas": "Ctrl+NumPad2",
-    "RecarregarConfiguracao": "Ctrl+Shift+NumPad0"
+    "RecarregarConfiguracao": "Ctrl+Shift+NumPad0",
+    "ListarVeiculos": "NumPad4",
+    "ListarPortas": "NumPad5",
+    "ListarPessoas": "NumPad6",
+    "ListarObjetos": "NumPad8"
   }
 }
 ```
 
 - **UsarSapiSeNaoHouverLeitor:** se nenhum leitor de tela estiver aberto, fala com a voz do Windows.
 - **AnunciarAoCarregar:** fala "GTA Acessível carregado" quando o jogo termina de carregar.
+- **RaioDasListasDeProximidade:** até quantos metros as listas procuram.
+- **LimiteDeItensNasListas:** quantos itens cada lista lê no máximo.
+- **DetalharListasDeProximidade:** com `true`, as listas dizem o que pessoas e veículos estão fazendo (andando, dirigindo, parado, velocidade, quantas pessoas dentro, sirene) e se a porta está aberta, fechada ou trancada.
 - **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L`. Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
 
 Depois de mudar o arquivo, aperte Ctrl+Shift+NumPad 0 no jogo.
@@ -124,6 +140,7 @@ GTA/                      o projeto do mod
   GtaAcessivel.csproj
   ModPrincipal.cs         o script: iniciar, tick, teclas, encerrar
   Localizacao.cs          recurso: onde estou, data e hora
+  Proximidades.cs         recurso: listas de veículos, portas, pessoas e objetos por perto
   ProtecaoOnline.cs       recurso: aviso ao entrar no GTA Online
   Configuracao.cs         gtaAcessivel.json e nomes das ações
   Tolk.cs                 ponte direta pro Tolk.dll
