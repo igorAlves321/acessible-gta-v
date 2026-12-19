@@ -18,6 +18,14 @@ namespace GtaAcessivel
     /// </summary>
     public class ConfiguracaoDaDirecao
     {
+        // Fora desses limites o assistente viraria pro lado errado ou bateria no carro da frente.
+        private const float ForcaMaxima = 2f;
+        private const float MenorDistancia = 0.5f; // segundos
+        private const float MaiorDistancia = 5f;
+
+        private float _forcaDoVolante = 1f;
+        private float _segundosAteOCarroDaFrente = 1.6f;
+
         public FormaDeAviso AvisoDeSaidaDaPista { get; set; } = FormaDeAviso.Fala;
 
         public FormaDeAviso AvisoDeContramao { get; set; } = FormaDeAviso.Fala;
@@ -29,10 +37,18 @@ namespace GtaAcessivel
         /// <summary>Acelerando sem sair do lugar, diz o que está na frente.</summary>
         public bool AvisarCarroPreso { get; set; } = true;
 
-        /// <summary>Modo Completo: multiplica a correção do volante. 1 = normal, 0,5 = metade.</summary>
-        public float ForcaDoVolante { get; set; } = 1f;
+        /// <summary>Modo Completo: multiplica a correção do volante. 1 = normal, 0,5 = metade. De 0 a 2.</summary>
+        public float ForcaDoVolante
+        {
+            get => _forcaDoVolante;
+            set => _forcaDoVolante = Numeros.Limitar(value, 0f, ForcaMaxima);
+        }
 
-        /// <summary>Modo Completo: distância até o carro da frente, em segundos de viagem.</summary>
-        public float SegundosAteOCarroDaFrente { get; set; } = 1.6f;
+        /// <summary>Modo Completo: distância até o carro da frente, em segundos de viagem. De 0,5 a 5.</summary>
+        public float SegundosAteOCarroDaFrente
+        {
+            get => _segundosAteOCarroDaFrente;
+            set => _segundosAteOCarroDaFrente = Numeros.Limitar(value, MenorDistancia, MaiorDistancia);
+        }
     }
 }

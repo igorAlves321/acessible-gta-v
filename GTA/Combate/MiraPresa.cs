@@ -11,11 +11,15 @@ namespace GtaAcessivel
         Nenhuma,
         Prendeu,
         PerdeuDeVista,
+
+        /// <summary>O alvo fugiu pra longe ou deixou de ser inimigo.</summary>
+        NaoEhMaisInimigo,
     }
 
     /// <summary>
     /// Segura a mira num inimigo enquanto o jogador quiser. Só escolhe quem o
-    /// jogador enxerga, e solta quando o alvo morre, some ou fica atrás de algo.
+    /// jogador enxerga, e solta quando o alvo morre, some, fica atrás de algo ou
+    /// deixa de ser inimigo.
     /// </summary>
     public sealed class MiraPresa
     {
@@ -47,7 +51,7 @@ namespace GtaAcessivel
 
             MudancaDaMira mudanca = MudancaDaMira.Nenhuma;
             if (_checagemDaVisao.Passou(agora))
-                mudanca = Alvo == null ? Procurar(jogador, inimigos, agora) : ConferirVisao(jogador, agora);
+                mudanca = Alvo == null ? Procurar(jogador, inimigos, agora) : ConferirAlvo(jogador, inimigos, agora);
 
             if (Alvo != null)
                 ApontarCamera(jogador, Peito(Alvo));
@@ -75,8 +79,14 @@ namespace GtaAcessivel
             return MudancaDaMira.Prendeu;
         }
 
-        private MudancaDaMira ConferirVisao(Ped jogador, int agora)
+        private MudancaDaMira ConferirAlvo(Ped jogador, IEnumerable<Ped> inimigos, int agora)
         {
+            if (!inimigos.Contains(Alvo))
+            {
+                Soltar();
+                return MudancaDaMira.NaoEhMaisInimigo;
+            }
+
             if (Pessoas.TemLinhaDeVisao(jogador, Alvo))
                 _vistoEm = agora;
 

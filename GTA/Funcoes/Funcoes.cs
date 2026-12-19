@@ -26,7 +26,10 @@ namespace GtaAcessivel
             if (TeleporteDoJogador.EmAndamento && _pilotoLigado)
                 DesligarPiloto(new FimDoPiloto("Piloto automático desligado.", PrioridadeDaFala.Informativa), false);
 
+            bool estavaIndo = TeleporteDoJogador.EmAndamento;
             TeleporteDoJogador.Tick();
+            if (estavaIndo && !TeleporteDoJogador.EmAndamento)
+                PararDeSeguirSeChegou();
         }
 
         /// <summary>Erro larga a tarefa, então é avisado uma vez só e o próximo pedido começa limpo.</summary>

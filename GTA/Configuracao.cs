@@ -98,8 +98,10 @@ namespace GtaAcessivel
             [Acoes.EscolherItem] = "NumPad2",
         };
 
-        public static Configuracao Carregar()
+        /// <param name="erro">O que falar se o arquivo existe mas não deu pra ler, ou null.</param>
+        public static Configuracao Carregar(out string erro)
         {
+            erro = null;
             var padrao = new Configuracao();
             string arquivo = Caminhos.ArquivoDeConfiguracao;
 
@@ -122,6 +124,9 @@ namespace GtaAcessivel
                 if (lida.Direcao == null)
                     lida.Direcao = new ConfiguracaoDaDirecao();
 
+                if (lida.Teclas == null)
+                    lida.Teclas = new Dictionary<string, string>();
+
                 // Ações novas ganham a tecla padrão mesmo em arquivos antigos.
                 foreach (var par in padrao.Teclas)
                 {
@@ -133,8 +138,25 @@ namespace GtaAcessivel
             }
             catch (Exception ex)
             {
-                Log.Erro("Não deu pra ler " + arquivo + ". Usando os valores padrão.", ex);
+                Log.Erro("Não deu pra ler " + arquivo + ".", ex);
+                erro = "Erro no arquivo de configuração." + (GuardarCopiaComErro(arquivo) ? " Guardei uma cópia dele." : "");
                 return padrao;
+            }
+        }
+
+        /// <summary>A próxima opção mudada no menu grava por cima do arquivo: sem a cópia, o jogador perderia os ajustes.</summary>
+        private static bool GuardarCopiaComErro(string arquivo)
+        {
+            try
+            {
+                File.Copy(arquivo, arquivo + ".erro", true);
+                Log.Info("Cópia do arquivo com erro em " + arquivo + ".erro");
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Log.Erro("Não deu pra copiar o arquivo com erro.", ex);
+                return false;
             }
         }
 
@@ -149,6 +171,7 @@ namespace GtaAcessivel
             catch (Exception ex)
             {
                 Log.Erro("Não deu pra salvar a configuração.", ex);
+                Fala.Pedir("Não deu pra salvar a configuração. Veja o log.", PrioridadeDaFala.Critica);
             }
         }
     }

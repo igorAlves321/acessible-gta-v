@@ -36,6 +36,7 @@ namespace GtaAcessivel
         private JeitoDeIr _jeitoDoPiloto;
         private Vector3? _pilotoDestino;
         private int _confirmarDesligarAte;
+        private readonly FiltroDeRepeticao _repeticaoDoPiloto = new FiltroDeRepeticao();
 
         /// <summary>O mod está levando o jogador. Outros recursos consultam pra não atrapalhar.</summary>
         private bool _pilotoLigado => _jeitoDoPiloto != null;
@@ -43,6 +44,10 @@ namespace GtaAcessivel
         /// <summary>NumPad asterisco: liga ou desliga o piloto automático.</summary>
         private void AlternarPilotoAutomatico()
         {
+            // Segurada, a tecla confirmaria sozinha o segundo aperto que solta o controle no ar.
+            if (_repeticaoDoPiloto.EhRepeticao(Relogio.Agora))
+                return;
+
             if (_pilotoLigado)
                 PedirPraDesligarPiloto();
             else
@@ -102,16 +107,22 @@ namespace GtaAcessivel
         // As setas também mexem no celular do jogo: fora do piloto, o mod fica quieto.
 
         /// <summary>Seta direita: mais rápido. Só faz algo com o piloto ligado.</summary>
-        private void AumentarVelocidadeDoPiloto() => _jeitoDoPiloto?.MudarVelocidade(1);
+        private void AumentarVelocidadeDoPiloto() => MudarVelocidadeDoPiloto(1);
 
         /// <summary>Seta esquerda: mais devagar. Só faz algo com o piloto ligado.</summary>
-        private void DiminuirVelocidadeDoPiloto() => _jeitoDoPiloto?.MudarVelocidade(-1);
+        private void DiminuirVelocidadeDoPiloto() => MudarVelocidadeDoPiloto(-1);
 
         /// <summary>Seta pra cima: mais alto. Só faz algo com o piloto de helicóptero ou avião.</summary>
         private void AumentarAltitudeDoPiloto() => MudarAltitudeDoPiloto(1);
 
         /// <summary>Seta pra baixo: mais baixo. Só faz algo com o piloto de helicóptero ou avião.</summary>
         private void DiminuirAltitudeDoPiloto() => MudarAltitudeDoPiloto(-1);
+
+        private void MudarVelocidadeDoPiloto(int sentido)
+        {
+            if (_pilotoLigado && !CelularNaMao())
+                _jeitoDoPiloto.MudarVelocidade(sentido);
+        }
 
         private void MudarAltitudeDoPiloto(int sentido)
         {
@@ -208,18 +219,35 @@ namespace GtaAcessivel
             _pilotoDestino = null;
 
             // Fala antes de mexer no jogo: se a limpeza falhar, o aviso já saiu.
-            bool forcadoNoAr = situacaoMudou && jeito.EstaNoAr;
+            Ped jogador = jeito.Jogador;
+            bool forcadoNoAr = situacaoMudou && jogador.Exists() && !jogador.IsDead && jeito.EstaNoAr;
             Fala.Pedir(forcadoNoAr ? fim.Aviso + " Você está no ar." : fim.Aviso,
                 forcadoNoAr ? PrioridadeDaFala.Critica : fim.Prioridade);
             Log.Info(fim.Aviso);
 
-            Ped jogador = jeito.Jogador;
             if (!jogador.Exists())
                 return;
 
             jeito.Encerrar();
             if (!situacaoMudou || jeito.TarefaAindaEhMinha())
                 jogador.Task.ClearAll();
+        }
+
+        /// <summary>Fim do mod: sem isso o personagem continuaria na tarefa do piloto, e ninguém pra soltar.</summary>
+        private void EncerrarPiloto()
+        {
+            if (!_pilotoLigado)
+                return;
+
+            try
+            {
+                DesligarPiloto(new FimDoPiloto(PilotoDesligado + "O mod está encerrando."), true);
+                Fala.Despachar();
+            }
+            catch (Exception ex)
+            {
+                Log.Erro("Erro ao encerrar o piloto.", ex);
+            }
         }
 
         /// <summary>

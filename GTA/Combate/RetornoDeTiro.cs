@@ -33,6 +33,7 @@ namespace GtaAcessivel
         }
 
         private readonly Dictionary<int, Alvo> _alvos = new Dictionary<int, Alvo>();
+        private int _jogador;
 
         public void Acompanhar(IEnumerable<Ped> pessoas, Ped jogador)
         {
@@ -43,6 +44,7 @@ namespace GtaAcessivel
         /// <summary>Passa a vigiar quem está vivo. Dano de antes disso não conta como acerto.</summary>
         public void Acompanhar(Ped pessoa, Ped jogador)
         {
+            EsquecerSeTrocou(jogador);
             if (_alvos.ContainsKey(pessoa.Handle) || pessoa.IsDead)
                 return;
 
@@ -57,6 +59,7 @@ namespace GtaAcessivel
         /// <summary>O que o jogador causou desde a última conferência, somando todos os vigiados.</summary>
         public ResultadoDoTiro Conferir(Ped jogador, int agora)
         {
+            EsquecerSeTrocou(jogador);
             ResultadoDoTiro total = ResultadoDoTiro.Nada;
             foreach (Alvo alvo in _alvos.Values.ToList())
             {
@@ -72,6 +75,16 @@ namespace GtaAcessivel
             }
 
             return total;
+        }
+
+        /// <summary>O dano que o personagem novo causou antes da troca, controlado pelo jogo, não é acerto do jogador.</summary>
+        private void EsquecerSeTrocou(Ped jogador)
+        {
+            if (jogador.Handle == _jogador)
+                return;
+
+            _jogador = jogador.Handle;
+            _alvos.Clear();
         }
 
         private static ResultadoDoTiro ConferirDano(Alvo alvo, Ped jogador)

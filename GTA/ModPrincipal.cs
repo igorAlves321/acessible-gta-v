@@ -16,6 +16,7 @@ namespace GtaAcessivel
     public partial class ModPrincipal : Script
     {
         private readonly Dictionary<string, Action> _recursoPorAcao;
+        private readonly ParteDoTick[] _partesDoTick;
         private Configuracao _config;
         private Teclas _teclas;
         private bool _teclasLigadas = true;
@@ -29,12 +30,13 @@ namespace GtaAcessivel
             CarregarConfiguracao();
             _sondasDeParede = SondasDeParede();
             _recursoPorAcao = LigarAcoes();
+            _partesDoTick = CriarPartesDoTick();
             _menus = CriarMenus();
             Fala.Iniciar(_config.UsarSapiSeNaoHouverLeitor);
 
             Tick += AoTick;
             KeyDown += AoApertarTecla;
-            KeyUp += (s, e) => _repeticaoDoEscolher.Soltou();
+            KeyUp += AoSoltarTecla;
             Aborted += AoEncerrar;
         }
 
@@ -50,21 +52,10 @@ namespace GtaAcessivel
                         Fala.Pedir("GTA Acessível carregado. Modo história.");
                 }
 
-                // Recursos que rodam todo frame entram aqui.
                 if (_anunciado)
                 {
-                    TickProtecaoOnline();
-                    TickPilotoAutomatico();
-                    TickMarcadores();
-                    TickAssistenteDeDirecao();
-                    TickCurvaACurva();
-                    TickLeitorDeMenu();
-                    TickLeitorDeCelular();
-                    TickRadar();
-                    TickCombate();
-                    TickArredores();
-                    TickAcompanhamento();
-                    TickFuncoes();
+                    foreach (ParteDoTick parte in _partesDoTick)
+                        parte.Rodar();
                 }
             }
             catch (Exception ex)
@@ -78,11 +69,37 @@ namespace GtaAcessivel
             }
         }
 
+        /// <summary>Recursos que rodam todo frame, na ordem. Recurso novo é uma linha aqui.</summary>
+        private ParteDoTick[] CriarPartesDoTick() => new[]
+        {
+            new ParteDoTick("no aviso do Online", TickProtecaoOnline),
+            new ParteDoTick("no piloto automático", TickPilotoAutomatico),
+            new ParteDoTick("no bipe do alvo", TickMarcadores),
+            new ParteDoTick("no assistente de direção", TickAssistenteDeDirecao),
+            new ParteDoTick("na navegação curva a curva", TickCurvaACurva),
+            new ParteDoTick("no leitor de menu", TickLeitorDeMenu),
+            new ParteDoTick("no leitor de celular", TickLeitorDeCelular),
+            new ParteDoTick("no radar", TickRadar),
+            new ParteDoTick("no combate", TickCombate),
+            new ParteDoTick("nos avisos a pé", TickArredores),
+            new ParteDoTick("no acompanhamento do menu", TickAcompanhamento),
+            new ParteDoTick("no teleporte ou ao criar veículo", TickFuncoes),
+        };
+
+        private void AoSoltarTecla(object sender, KeyEventArgs e)
+        {
+            _repeticaoDoEscolher.Soltou();
+            _repeticaoDoPiloto.Soltou();
+        }
+
         private void AoApertarTecla(object sender, KeyEventArgs e)
         {
             // Com o menu de pausa aberto, as teclas de navegação são do menu.
             if (ObservarTeclaNoMenu(e))
+            {
+                Fala.LiberarInterrupcao();
                 return;
+            }
 
             string acao = _teclas.AcaoDe(e);
             if (acao == null)
@@ -94,7 +111,7 @@ namespace GtaAcessivel
             try
             {
                 if (_recursoPorAcao.TryGetValue(acao, out Action executar))
-                    executar();
+                    Fala.ResponderTecla(executar);
             }
             catch (Exception ex)
             {
@@ -141,21 +158,35 @@ namespace GtaAcessivel
 
         private void RecarregarConfiguracao()
         {
-            CarregarConfiguracao();
+            if (!CarregarConfiguracao())
+                return;
+
             ReiniciarCurvaACurva();
             Fala.Pedir("Configuração recarregada.");
         }
 
-        private void CarregarConfiguracao()
+        /// <summary>False se o arquivo está com erro: fala, e fica com a configuração de antes ou com a padrão.</summary>
+        private bool CarregarConfiguracao()
         {
-            _config = Configuracao.Carregar();
-            Configuracao.Atual = _config;
-            _teclas = new Teclas(_config);
+            Configuracao lida = Configuracao.Carregar(out string erro);
+            bool primeiraVez = _config == null;
+            if (erro == null || primeiraVez)
+            {
+                _config = lida;
+                Configuracao.Atual = _config;
+                _teclas = new Teclas(_config);
+            }
+
+            if (erro != null)
+                Fala.Pedir(erro + (primeiraVez ? " Usando os valores padrão." : " Continuo com a configuração de antes."),
+                    PrioridadeDaFala.Critica);
+            return erro == null;
         }
 
         private void AoEncerrar(object sender, EventArgs e)
         {
             Log.Info("Encerrando o GTA Acessível.");
+            EncerrarPiloto();
             EncerrarFuncoes();
             Sons.PararTodos();
             Tons.Encerrar();

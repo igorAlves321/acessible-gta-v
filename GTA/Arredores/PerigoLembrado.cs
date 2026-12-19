@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using GTA.Math;
 
 namespace GtaAcessivel
@@ -17,6 +18,7 @@ namespace GtaAcessivel
         /// <summary>A mesma beirada que ficou bem mais alta merece outra fala.</summary>
         private const float AumentoQueVale = 3f;
 
+        private readonly HashSet<TipoDePerigo> _tiposAvisados = new HashSet<TipoDePerigo>();
         private bool _tem;
         private Vector3 _ponto;
         private float _alturaAvisada;
@@ -24,15 +26,28 @@ namespace GtaAcessivel
         /// <summary>Guarda o perigo e diz se ele ainda não foi falado.</summary>
         public bool EhNovo(PerigoNoChao perigo)
         {
-            bool mesmo = _tem
-                && _ponto.DistanceTo(perigo.Ponto) <= RaioDoMesmoPerigo
-                && perigo.Altura < _alturaAvisada + AumentoQueVale;
+            bool perto = _tem && _ponto.DistanceTo(perigo.Ponto) <= RaioDoMesmoPerigo;
+            if (!perto)
+                _tiposAvisados.Clear();
+
+            bool mesmo = perto && JaAvisou(perigo.Tipo) && perigo.Altura < _alturaAvisada + AumentoQueVale;
 
             _tem = true;
             _ponto = perigo.Ponto;
             if (!mesmo)
+            {
                 _alturaAvisada = perigo.Altura;
+                _tiposAvisados.Add(perigo.Tipo);
+            }
+
             return !mesmo;
+        }
+
+        /// <summary>Barranco não tem altura: quem já ouviu a queda não precisa ouvir o barranco dela, mas o contrário sim.</summary>
+        private bool JaAvisou(TipoDePerigo tipo)
+        {
+            return _tiposAvisados.Contains(tipo)
+                || (tipo == TipoDePerigo.Barranco && _tiposAvisados.Contains(TipoDePerigo.Queda));
         }
 
         public void EsquecerSeLonge(Vector3 jogador)

@@ -7,9 +7,14 @@ namespace GtaAcessivel
     {
         private const int IntervaloDaMiraMs = 50;
 
+        /// <summary>O mesmo inimigo preso de novo antes disso não precisa ser descrito outra vez.</summary>
+        private const int LembrancaDoAlvoPresoMs = 5000;
+
         private readonly Intervalo _leituraDaMira = new Intervalo(IntervaloDaMiraMs);
         private readonly VigiaDaMira _vigiaDaMira = new VigiaDaMira();
         private readonly MiraPresa _miraPresa = new MiraPresa();
+        private Ped _alvoDescrito;
+        private int _alvoDescritoEm;
 
         private void TickMira()
         {
@@ -40,12 +45,23 @@ namespace GtaAcessivel
             {
                 case MudancaDaMira.Prendeu:
                     _vigiaDaMira.JaFalou(_miraPresa.Alvo, Game.GameTime);
-                    Fala.Pedir("Mira presa. " + DescreverAlvo(_miraPresa.Alvo) + ".");
+                    FalarAlvoPreso(_miraPresa.Alvo, Game.GameTime);
                     break;
                 case MudancaDaMira.PerdeuDeVista:
                     Fala.Pedir("Perdi o alvo de vista.");
                     break;
+                case MudancaDaMira.NaoEhMaisInimigo:
+                    Fala.Pedir("Mira solta.");
+                    break;
             }
+        }
+
+        private void FalarAlvoPreso(Ped alvo, int agora)
+        {
+            bool descritoHaPouco = alvo == _alvoDescrito && agora - _alvoDescritoEm < LembrancaDoAlvoPresoMs;
+            _alvoDescrito = alvo;
+            _alvoDescritoEm = agora;
+            Fala.Pedir(descritoHaPouco ? "Presa de novo." : "Mira presa. " + DescreverAlvo(alvo) + ".");
         }
 
         private bool PodePrenderMira()

@@ -6,6 +6,12 @@ namespace GtaAcessivel
     /// <summary>Diz se dá pra mexer no jogo agora, ou por que não dá.</summary>
     public static class MomentoDoJogo
     {
+        /// <summary>Cena, troca de personagem ou missão mandando no jogador.</summary>
+        public static bool JogoNoControle =>
+            Function.Call<bool>(Hash.IS_CUTSCENE_PLAYING)
+            || Function.Call<bool>(Hash.IS_PLAYER_SWITCH_IN_PROGRESS)
+            || !Game.Player.CanControlCharacter;
+
         /// <summary>O motivo pra não agir agora, pronto pra ser falado, ou null se pode.</summary>
         public static string MotivoPraNaoAgir()
         {

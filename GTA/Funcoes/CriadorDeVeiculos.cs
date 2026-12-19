@@ -116,7 +116,6 @@ namespace GtaAcessivel
 
         private void Colocar(Vector3 posicao)
         {
-            string apagado = _criados.AbrirEspaco();
             Ped eu = Game.Player.Character;
             Vehicle veiculo = World.CreateVehicle(_pedido.Modelo, posicao, Corpo.De(eu).Heading);
             if (veiculo == null || !veiculo.Exists())
@@ -125,6 +124,7 @@ namespace GtaAcessivel
                 return;
             }
 
+            string apagado = _criados.AbrirEspaco();
             _criados.Guardar(veiculo, _pedido.Nome);
             if (!BuscaDePouso.AndaNaAgua(_pedido.Modelo))
                 veiculo.PlaceOnGround();

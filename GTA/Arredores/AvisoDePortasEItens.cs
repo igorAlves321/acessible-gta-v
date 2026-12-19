@@ -65,8 +65,7 @@ namespace GtaAcessivel
             string distancia = TextoDeDistancia.Metros(Geometria.Distancia2D(eu.Position, posicao));
 
             Fala.Pedir(descricao + ", " + distancia + " " + Bussola.LadoRelativo(frente, direita) + ".",
-                PrioridadeDaFala.Ambiente);
-            avisadas.MarcarAvisada(coisa);
+                PrioridadeDaFala.Ambiente, () => avisadas.MarcarAvisada(coisa));
         }
     }
 }

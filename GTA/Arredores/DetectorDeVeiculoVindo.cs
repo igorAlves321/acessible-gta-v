@@ -35,14 +35,20 @@ namespace GtaAcessivel
                 if (veiculo == null || !veiculo.Exists() || !VaiAtropelar(veiculo, eu, out float segundos))
                     continue;
 
-                bool jaAvisado = _ultimaAmeacaPorVeiculo.ContainsKey(veiculo.Handle);
-                _ultimaAmeacaPorVeiculo[veiculo.Handle] = agora;
-                if (jaAvisado || segundos >= menorTempo)
-                    continue;
-
-                menorTempo = segundos;
-                maisUrgente = veiculo;
+                if (_ultimaAmeacaPorVeiculo.ContainsKey(veiculo.Handle))
+                {
+                    _ultimaAmeacaPorVeiculo[veiculo.Handle] = agora;
+                }
+                else if (segundos < menorTempo)
+                {
+                    menorTempo = segundos;
+                    maisUrgente = veiculo;
+                }
             }
+
+            // Só o devolvido conta como avisado: o segundo carro é falado na próxima varredura.
+            if (maisUrgente != null)
+                _ultimaAmeacaPorVeiculo[maisUrgente.Handle] = agora;
 
             return maisUrgente;
         }

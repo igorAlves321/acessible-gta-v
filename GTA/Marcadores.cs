@@ -37,7 +37,10 @@ namespace GtaAcessivel
         private const int ValidadeDaListaDeMarcadoresMs = 2000;
         private const int JanelaDoToqueDuploMs = 350;
         private const float DistanciaDeChegada = 10f;
-        private const float DuracaoDoBipeDoAlvo = 0.09f; // segundos
+
+        // Dois toques iguais: no radar e no assistente de direção um aviso é um toque só.
+        private const float DuracaoDoBipeDoAlvo = 0.045f; // segundos
+        private const float AtrasoDoSegundoToque = 0.08f;
         private const float VolumeDoBipeDoAlvo = 0.25f;
 
         private enum TipoDeAlvo { Nenhum, Waypoint, Marcador }
@@ -196,6 +199,14 @@ namespace GtaAcessivel
             _nomeDoMarcadorSeguido = null;
         }
 
+        /// <summary>Depois do teleporte, que já falou a chegada: larga o alvo sem falar de novo.</summary>
+        private void PararDeSeguirSeChegou()
+        {
+            if (EstaSeguindoAlvo && TentarObterDestino(out Vector3 destino)
+                && Geometria.Distancia2D(Game.Player.Character.Position, destino) <= DistanciaDeChegada)
+                PararDeSeguir();
+        }
+
         /// <summary>Roda todo frame: confere o alvo, avisa a chegada e toca o bipe.</summary>
         private void TickMarcadores()
         {
@@ -262,7 +273,7 @@ namespace GtaAcessivel
         private void BiparAlvo(Ped jogador, Vector3 destino, float distancia)
         {
             int agora = Game.GameTime;
-            if (agora < _proximoBipeDoAlvo)
+            if (agora < _proximoBipeDoAlvo || agora - _ultimoBipe < IntervaloMinimoEntreBipes)
                 return;
 
             // Perto bipa a cada 200 ms, a partir de 500 metros a cada 1 segundo.
@@ -273,14 +284,20 @@ namespace GtaAcessivel
             bool ehWaypoint = _alvo == TipoDeAlvo.Waypoint;
             float nota = ehWaypoint ? 660f : 440f;
 
-            Tons.Tocar(new Tom
+            var tom = new Tom
             {
                 Frequencia = frente < 0f ? nota * 0.75f : nota,
                 Duracao = DuracaoDoBipeDoAlvo,
                 Volume = VolumeDoBipeDoAlvo,
                 Lado = direita,
                 Onda = ehWaypoint ? FormaDeOnda.Seno : FormaDeOnda.Triangulo,
-            });
+            };
+            Tons.Tocar(tom);
+            tom.Atraso = AtrasoDoSegundoToque;
+            Tons.Tocar(tom);
+
+            // O radar e os inimigos esperam o fim dos dois toques.
+            _ultimoBipe = agora + (int)((AtrasoDoSegundoToque + DuracaoDoBipeDoAlvo) * 1000f);
         }
 
         private void AtualizarListaDeMarcadores()

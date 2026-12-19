@@ -20,6 +20,8 @@ namespace GtaAcessivel
     /// com Pedir(), e o ModPrincipal chama Despachar() uma vez no fim do tick.
     /// Assim dois recursos falando no mesmo frame não se cortam: o mais
     /// importante sai primeiro e os outros entram na fila do leitor.
+    /// Nos ticks seguintes, um aviso crítico ainda sendo lido só é cortado por
+    /// outro crítico ou pela resposta a uma tecla.
     /// Só é usada pela thread do script, então não precisa de trava.
     /// </summary>
     public static class Fala
@@ -28,9 +30,17 @@ namespace GtaAcessivel
         {
             public string Texto;
             public PrioridadeDaFala Prioridade;
+            public bool EhResposta;
+            public Action AoSair;
         }
 
+        // Nem todo leitor diz se terminou, então o tempo de leitura é estimado pelo texto.
+        private const int LeituraPorLetraMs = 60;
+        private const int LeituraMaximaMs = 4000;
+
         private static readonly List<Pedido> Pendentes = new List<Pedido>();
+        private static int _criticaAte;
+        private static bool _respondendoTecla;
 
         public static bool Ativa { get; private set; }
 
@@ -62,13 +72,37 @@ namespace GtaAcessivel
             }
         }
 
+        /// <summary>Roda a ação de uma tecla. O que ela falar interrompe qualquer fala: quem apertou quer ouvir.</summary>
+        public static void ResponderTecla(Action acao)
+        {
+            _respondendoTecla = true;
+            try
+            {
+                acao();
+            }
+            finally
+            {
+                _respondendoTecla = false;
+            }
+        }
+
+        /// <summary>O jogador já seguiu em frente (navega num menu): a próxima fala pode cortar o aviso crítico.</summary>
+        public static void LiberarInterrupcao() => _criticaAte = 0;
+
         /// <summary>Pede uma fala. Ela sai no fim do tick atual.</summary>
-        public static void Pedir(string texto, PrioridadeDaFala prioridade = PrioridadeDaFala.Informativa)
+        /// <param name="aoSair">Chamado se a fala sair mesmo. Uma fala de ambiente pode ser descartada.</param>
+        public static void Pedir(string texto, PrioridadeDaFala prioridade = PrioridadeDaFala.Informativa, Action aoSair = null)
         {
             if (string.IsNullOrWhiteSpace(texto))
                 return;
 
-            Pendentes.Add(new Pedido { Texto = texto, Prioridade = prioridade });
+            Pendentes.Add(new Pedido
+            {
+                Texto = texto,
+                Prioridade = prioridade,
+                EhResposta = _respondendoTecla,
+                AoSair = aoSair,
+            });
         }
 
         /// <summary>Chamado uma vez por tick pelo ModPrincipal.</summary>
@@ -78,26 +112,34 @@ namespace GtaAcessivel
                 return;
 
             PrioridadeDaFala maior = PrioridadeDaFala.Ambiente;
+            bool temResposta = false;
             foreach (var pedido in Pendentes)
             {
+                temResposta |= pedido.EhResposta;
                 if (pedido.Prioridade > maior)
                     maior = pedido.Prioridade;
             }
 
+            bool criticaNoAr = Relogio.Agora < _criticaAte;
+
             if (maior == PrioridadeDaFala.Ambiente)
             {
                 // Só ambiente: fala se ninguém estiver falando, sem interromper.
-                if (!LeitorOcupado())
+                if (!criticaNoAr && !LeitorOcupado())
                 {
                     foreach (var pedido in Pendentes)
-                        Emitir(pedido.Texto, false);
+                        Emitir(pedido, false);
                 }
             }
             else
             {
                 // A primeira fala da maior prioridade interrompe, o resto entra na fila.
+                // Com um aviso crítico ainda sendo lido, fala automática comum também espera.
                 // Falas de ambiente são descartadas neste tick.
-                bool primeira = true;
+                bool primeira = maior == PrioridadeDaFala.Critica || temResposta || !criticaNoAr;
+                if (primeira)
+                    _criticaAte = 0;
+
                 for (var nivel = PrioridadeDaFala.Critica; nivel > PrioridadeDaFala.Ambiente; nivel--)
                 {
                     foreach (var pedido in Pendentes)
@@ -105,8 +147,10 @@ namespace GtaAcessivel
                         if (pedido.Prioridade != nivel)
                             continue;
 
-                        Emitir(pedido.Texto, primeira);
+                        Emitir(pedido, primeira);
                         primeira = false;
+                        if (nivel == PrioridadeDaFala.Critica)
+                            _criticaAte = Relogio.Agora + Math.Min(LeituraMaximaMs, pedido.Texto.Length * LeituraPorLetraMs);
                     }
                 }
             }
@@ -170,6 +214,12 @@ namespace GtaAcessivel
                 // Nem todo leitor informa isso; na dúvida, considera livre.
                 return false;
             }
+        }
+
+        private static void Emitir(Pedido pedido, bool interromper)
+        {
+            Emitir(pedido.Texto, interromper);
+            pedido.AoSair?.Invoke();
         }
 
         private static void Emitir(string texto, bool interromper)

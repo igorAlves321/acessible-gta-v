@@ -97,6 +97,12 @@ namespace GtaAcessivel
                 return;
             }
 
+            if (MomentoDoJogo.JogoNoControle)
+            {
+                LargarPraCena();
+                return;
+            }
+
             // Sem isso dava pra sair do veículo enquanto ele espera no alto.
             Game.DisableAllControlsThisFrame();
 
@@ -116,6 +122,19 @@ namespace GtaAcessivel
             if (EmAndamento && _etapa != Etapa.Conferindo && _corpo.Exists())
                 _corpo.PositionNoOffset = _origem;
             Cancelar();
+        }
+
+        /// <summary>
+        /// O lugar começou uma missão ou uma cena, e agora quem põe o jogador no
+        /// lugar é o jogo. Só volta pra origem se ele ainda espera no alto.
+        /// </summary>
+        private void LargarPraCena()
+        {
+            if (_etapa == Etapa.Carregando && !_destino.AlturaConhecida)
+                _corpo.PositionNoOffset = _origem;
+
+            Cancelar();
+            Fala.Pedir("Teleporte interrompido, o jogo assumiu o controle.", PrioridadeDaFala.Critica);
         }
 
         /// <summary>Para onde estiver e solta o jogador.</summary>

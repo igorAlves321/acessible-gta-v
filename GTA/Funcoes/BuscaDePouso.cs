@@ -32,6 +32,9 @@ namespace GtaAcessivel
         // Água mais funda que isso acima do chão: a pessoa nada e o carro afunda.
         private const float ProfundidadeQueConta = 1f;
 
+        // Erro do mapa de alturas, que é grosseiro.
+        private const float MargemDoMapaDeAlturas = 4f;
+
         // Opções do native de lugar seguro: não isolado (2), fora de interior (4) e fora da água (8).
         private const int OpcoesDoLugarLivre = 2 | 4 | 8;
 
@@ -43,11 +46,11 @@ namespace GtaAcessivel
         public static bool Tentar(DestinoDeTeleporte destino, Vehicle veiculo, bool aceitarSegundaOpcao, out Pouso pouso)
         {
             if (veiculo != null && AndaNaAgua(veiculo.Model))
-                return TentarAgua(destino, out pouso);
+                return TentarAgua(destino, aceitarSegundaOpcao, out pouso);
 
             pouso = default(Pouso);
             if (!TentarChaoDoDestino(destino, aceitarSegundaOpcao, out Vector3 chao))
-                return veiculo == null && aceitarSegundaOpcao && TentarAgua(destino, out pouso);
+                return veiculo == null && aceitarSegundaOpcao && TentarAgua(destino, true, out pouso);
 
             if (veiculo != null ? TentarRua(chao, out pouso) : TentarAPe(destino, chao, out pouso))
                 return true;
@@ -144,15 +147,22 @@ namespace GtaAcessivel
             return veiculo == null;
         }
 
-        private static bool TentarAgua(DestinoDeTeleporte destino, out Pouso pouso)
+        /// <summary>
+        /// O mar também existe debaixo da terra perto da costa, então não basta ter
+        /// água. Sem chão carregado, espera; se não carregar, vale o mapa de alturas.
+        /// </summary>
+        private static bool TentarAgua(DestinoDeTeleporte destino, bool aceitarSemChao, out Pouso pouso)
         {
             Vector3 ponto = destino.Posicao;
             bool temAgua = Agua.TentarNivelSemOndas(ponto, out float superficie);
-            bool temChaoAcima = temAgua && Terreno.Superficies(ponto).Exists(z => z > superficie);
+            List<float> chaos = temAgua ? Terreno.Superficies(ponto) : new List<float>();
+            bool aguaLivre = chaos.Count > 0
+                ? !chaos.Exists(z => z > superficie)
+                : aceitarSemChao && Relevo.MaisAltoEm(ponto) <= superficie + MargemDoMapaDeAlturas;
 
             ponto.Z = superficie;
             pouso = new Pouso { Posicao = ponto, NaAgua = true };
-            return temAgua && !temChaoAcima;
+            return temAgua && aguaLivre;
         }
 
         private static bool EhFundoDeAgua(Vector3 chao, out float superficie)
