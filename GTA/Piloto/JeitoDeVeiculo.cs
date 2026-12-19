@@ -27,7 +27,7 @@ namespace GtaAcessivel
         protected float VelocidadeMs => VelocidadeKmh / KmhPorMetroPorSegundo;
 
         /// <summary>Com artigo, pra começar frase ("O carro").</summary>
-        protected abstract string NomeDoVeiculo { get; }
+        protected abstract string AvisoDeQuebra { get; }
 
         /// <summary>A última missão dada ao veículo. O carro usa outro tipo de tarefa.</summary>
         protected VehicleMissionType Missao { get; set; }
@@ -42,11 +42,11 @@ namespace GtaAcessivel
         public override string MotivoPraParar()
         {
             if (Veiculo == null || !Veiculo.Exists() || Veiculo.IsDead)
-                return NomeDoVeiculo + " quebrou.";
+                return AvisoDeQuebra;
 
             // Morto, ele também sai do banco, mas o motivo certo é a morte.
             bool noBanco = Jogador.IsInVehicle(Veiculo) && Veiculo.Driver == Jogador;
-            return noBanco || Jogador.IsDead ? null : "Você saiu do banco do motorista.";
+            return noBanco || Jogador.IsDead ? null : Texto.De("Você saiu do banco do motorista.");
         }
 
         public override void MudarVelocidade(int sentido)
@@ -54,13 +54,13 @@ namespace GtaAcessivel
             int nova = Numeros.Limitar(VelocidadeKmh + sentido * PassoDeVelocidadeKmh, _minimaKmh, _maximaKmh);
             if (nova == VelocidadeKmh)
             {
-                Fala.Pedir(sentido > 0 ? "Velocidade máxima." : "Velocidade mínima.");
+                Fala.Pedir(sentido > 0 ? Texto.De("Velocidade máxima.") : Texto.De("Velocidade mínima."));
                 return;
             }
 
             VelocidadeKmh = nova;
             AplicarVelocidade();
-            Fala.Pedir(nova + " quilômetros por hora.");
+            Fala.Pedir(Texto.De("{0} quilômetros por hora", nova) + ".");
         }
 
         public override bool TarefaAindaEhMinha()

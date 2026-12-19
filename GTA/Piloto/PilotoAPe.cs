@@ -66,20 +66,20 @@ namespace GtaAcessivel
         public override string RecusaParaLigar()
         {
             if (Jogador.IsSwimming || Jogador.IsInWater)
-                return "Você está na água. Saia dela pra usar o piloto a pé.";
+                return Texto.De("Você está na água. Saia dela pra usar o piloto a pé.");
 
             bool firme = !Jogador.IsInAir && !Jogador.IsFalling && !Jogador.IsRagdoll
                 && !Jogador.IsClimbing && !Jogador.IsGettingIntoVehicle;
-            return firme ? null : "Fique em pé no chão pra usar o piloto a pé.";
+            return firme ? null : Texto.De("Fique em pé no chão pra usar o piloto a pé.");
         }
 
         public override string RecusaDoDestino(Vector3? destino)
         {
             if (destino == null)
-                return "Marque um waypoint pra ir a pé até ele.";
+                return Texto.De("Marque um waypoint pra ir a pé até ele.");
 
             return Geometria.Distancia2D(Jogador.Position, destino.Value) <= RaioDeChegada
-                ? "Você já está no waypoint."
+                ? Texto.De("Você já está no waypoint.")
                 : null;
         }
 
@@ -89,8 +89,10 @@ namespace GtaAcessivel
             Function.Call(Hash.SET_PED_PATH_MAY_ENTER_WATER, Jogador, false);
 
             IrPara(destino.Value);
-            Fala.Pedir((_correndo ? "Correndo" : "Andando") + " até o waypoint. " + AteLa(destino.Value)
-                + ". Pra assumir o controle, ande.");
+            string ateLa = AteLa(destino.Value);
+            Fala.Pedir(_correndo
+                ? Texto.De("Correndo até o waypoint. {0}. Pra assumir o controle, ande.", ateLa)
+                : Texto.De("Andando até o waypoint. {0}. Pra assumir o controle, ande.", ateLa));
         }
 
         public override void IrPara(Vector3 destino)
@@ -115,8 +117,8 @@ namespace GtaAcessivel
             if (Jogador.IsDead)
                 return null;
             if (Jogador.IsInVehicle())
-                return "Você entrou num veículo.";
-            return Jogador.IsSwimming ? "Você caiu na água." : null;
+                return Texto.De("Você entrou num veículo.");
+            return Jogador.IsSwimming ? Texto.De("Você caiu na água.") : null;
         }
 
         public override FimDoPiloto ConferirTodoFrame()
@@ -131,7 +133,7 @@ namespace GtaAcessivel
                 _soltouOMovimento = true;
 
             return mexendo && _soltouOMovimento
-                ? new FimDoPiloto("Piloto desligado. Você está no controle.", PrioridadeDaFala.Informativa)
+                ? new FimDoPiloto(Texto.De("Piloto desligado. Você está no controle."), PrioridadeDaFala.Informativa)
                 : null;
         }
 
@@ -160,13 +162,13 @@ namespace GtaAcessivel
             bool correr = sentido > 0;
             if (correr == _correndo)
             {
-                Fala.Pedir(correr ? "Já está correndo." : "Já está andando.");
+                Fala.Pedir(correr ? Texto.De("Já está correndo.") : Texto.De("Já está andando."));
                 return;
             }
 
             _correndo = correr;
             MandarAndar();
-            Fala.Pedir(correr ? "Correndo." : "Andando.");
+            Fala.Pedir(correr ? Texto.De("Correndo.") : Texto.De("Andando."));
         }
 
         public override bool TarefaAindaEhMinha() => TarefaDoJogo.EstaAtiva(Jogador, NomeDaTarefa);
@@ -194,7 +196,11 @@ namespace GtaAcessivel
             _alvo = new Vector3(_waypoint.X, _waypoint.Y, chao);
 
             Vector3 seguro = World.GetSafeCoordForPed(_alvo, false, FiltroDoLugarSeguro);
-            if (seguro != Vector3.Zero && Geometria.Distancia2D(seguro, _waypoint) <= DesvioMaximoDoDestino)
+            float desvio = Geometria.Distancia2D(seguro, _waypoint);
+
+            // Quase sempre é a calçada. Se ela fica mais longe do destino do que o jogador já está, só atrapalha.
+            bool aproxima = desvio < Geometria.Distancia2D(Jogador.Position, _waypoint);
+            if (seguro != Vector3.Zero && aproxima && desvio <= DesvioMaximoDoDestino)
                 _alvo = seguro;
 
             MandarAndar();
@@ -207,7 +213,7 @@ namespace GtaAcessivel
 
             // Um trecho novo é normal e não vira fala; repetir no mesmo lugar é.
             if (_tentativas.Repetindo)
-                Fala.Pedir("Refazendo o caminho.");
+                Fala.Pedir(Texto.De("Refazendo o caminho."));
 
             Log.Info("Piloto a pé: tarefa refeita a "
                 + Geometria.Distancia2D(Jogador.Position, _alvo).ToString("F0") + " m do destino.");
@@ -220,15 +226,15 @@ namespace GtaAcessivel
         {
             bool noWaypoint = Geometria.Distancia2D(Jogador.Position, _waypoint) <= RaioDeChegada * 2f;
             return new FimDoPiloto(noWaypoint
-                ? "Chegou ao destino. Você está no controle."
-                : "Cheguei ao ponto mais perto que dá a pé. Waypoint a " + AteLa(_waypoint)
-                    + ". Você está no controle.");
+                ? Texto.De("Chegou ao destino. Você está no controle.")
+                : Texto.De("Cheguei ao ponto mais perto que dá a pé. Waypoint a {0}. Você está no controle.",
+                    AteLa(_waypoint)));
         }
 
         private FimDoPiloto SemCaminho()
         {
-            return new FimDoPiloto("Não achei caminho a pé. Parei. Waypoint a " + AteLa(_waypoint)
-                + ". Você está no controle.");
+            return new FimDoPiloto(Texto.De("Não achei caminho a pé. Parei. Waypoint a {0}. Você está no controle.",
+                AteLa(_waypoint)));
         }
 
         private static bool JogadorQuerAndar()

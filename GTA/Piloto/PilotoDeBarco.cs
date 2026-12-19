@@ -33,27 +33,27 @@ namespace GtaAcessivel
         {
         }
 
-        protected override string NomeDoVeiculo => "O barco";
+        protected override string AvisoDeQuebra => Texto.De("O barco quebrou.");
 
         public override bool Serve(Vehicle veiculo) => veiculo != null && veiculo.Type == VehicleType.Boat;
 
-        public override string RecusaParaLigar() => Veiculo.IsInWater ? null : "O barco não está na água.";
+        public override string RecusaParaLigar() => Veiculo.IsInWater ? null : Texto.De("O barco não está na água.");
 
         public override string RecusaDoDestino(Vector3? destino)
         {
             if (destino == null)
-                return "Marque um waypoint pra ir de barco até perto dele.";
+                return Texto.De("Marque um waypoint pra ir de barco até perto dele.");
 
             return AguaPertoDoDestino.EstimarDeLonge(destino.Value, NivelDaAgua(), out _)
                 ? null
-                : "Não achei água perto do destino que este barco alcance.";
+                : Texto.De("Não achei água perto do destino que este barco alcance.");
         }
 
         public override void Partir(Vector3? destino)
         {
             IrPara(destino.Value);
-            Fala.Pedir("Piloto de barco a " + VelocidadeKmh + " quilômetros por hora. "
-                + AteLa(_pontoNaAgua) + ". " + FaltaPorTerra());
+            Fala.Pedir(Texto.De("Piloto de barco a {0} quilômetros por hora. {1}.", VelocidadeKmh, AteLa(_pontoNaAgua))
+                + " " + FaltaPorTerra());
         }
 
         public override void IrPara(Vector3 destino)
@@ -106,11 +106,11 @@ namespace GtaAcessivel
         private FimDoPiloto TentarDeNovo()
         {
             if (!_tentativas.PodeTentar(Veiculo.Position))
-                return new FimDoPiloto("O barco não consegue avançar mais. Waypoint a " + AteLa(_waypoint)
-                    + ". Você está no controle.");
+                return new FimDoPiloto(Texto.De("O barco não consegue avançar mais. Waypoint a {0}. Você está no controle.",
+                    AteLa(_waypoint)));
 
             MandarNavegar();
-            Fala.Pedir("Recalculando a rota.");
+            Fala.Pedir(Texto.De("Recalculando a rota."));
             return null;
         }
 
@@ -118,17 +118,17 @@ namespace GtaAcessivel
         {
             bool naAgua = Geometria.Distancia2D(Veiculo.Position, _waypoint) <= DistanciaQueNaoContaComoTerra;
             return new FimDoPiloto(naAgua
-                ? "Chegou ao destino. Você está no controle."
-                : "Chegou ao ponto de água mais perto. Waypoint a " + AteLa(_waypoint)
-                    + ", por terra. Você está no controle.");
+                ? Texto.De("Chegou ao destino. Você está no controle.")
+                : Texto.De("Chegou ao ponto de água mais perto. Waypoint a {0}, por terra. Você está no controle.",
+                    AteLa(_waypoint)));
         }
 
         private string FaltaPorTerra()
         {
             float falta = Geometria.Distancia2D(_pontoNaAgua, _waypoint);
             return falta <= DistanciaQueNaoContaComoTerra
-                ? "O destino fica na água."
-                : "De lá faltam uns " + TextoDeDistancia.MetrosOuQuilometros(falta) + " por terra.";
+                ? Texto.De("O destino fica na água.")
+                : Texto.De("De lá faltam uns {0} por terra.", TextoDeDistancia.MetrosOuQuilometros(falta));
         }
 
         private float NivelDaAgua()

@@ -42,6 +42,14 @@ namespace GtaAcessivel
             return VehicleSeat.None;
         }
 
+        /// <summary>Se alguém vivo, que não é o jogador, está dirigindo.</summary>
+        public static bool TemOutroMotorista(Vehicle veiculo)
+        {
+            Ped motorista = veiculo.Driver;
+            return motorista != null && motorista.Exists() && !motorista.IsDead
+                && motorista != Game.Player.Character;
+        }
+
         /// <summary>Carro, moto, caminhão e afins: o que anda na rua.</summary>
         public static bool EhDeRua(Vehicle veiculo)
         {

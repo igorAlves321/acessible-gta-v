@@ -70,7 +70,7 @@ namespace GtaAcessivel
         {
         }
 
-        protected override string NomeDoVeiculo => "O helicóptero";
+        protected override string AvisoDeQuebra => Texto.De("O helicóptero quebrou.");
 
         protected override bool PodeMudarAltitude => _fase == Fase.Subindo || _fase == Fase.Voando;
 
@@ -81,7 +81,7 @@ namespace GtaAcessivel
         public override string RecusaDoDestino(Vector3? destino)
         {
             // No ar e sem waypoint, pousar aqui mesmo é a ajuda que faz falta.
-            return destino == null && !EstaNoAr ? "Marque um waypoint pra ir de helicóptero até ele." : null;
+            return destino == null && !EstaNoAr ? Texto.De("Marque um waypoint pra ir de helicóptero até ele.") : null;
         }
 
         public override void Partir(Vector3? destino)
@@ -91,13 +91,14 @@ namespace GtaAcessivel
                 _temWaypoint = false;
                 _destino = Veiculo.Position;
                 ProcurarPouso();
-                Fala.Pedir("Piloto de helicóptero sem waypoint. Procurando onde pousar aqui perto.");
+                Fala.Pedir(Texto.De("Piloto de helicóptero sem waypoint. Procurando onde pousar aqui perto."));
                 return;
             }
 
             IrPara(destino.Value);
-            Fala.Pedir("Piloto de helicóptero. " + AteLa(destino.Value) + ". "
-                + (_fase == Fase.Subindo ? "Subindo até " : "Voando a ") + TextoDaAltitude() + ".");
+            Fala.Pedir(_fase == Fase.Subindo
+                ? Texto.De("Piloto de helicóptero. {0}. Subindo até {1}.", AteLa(destino.Value), TextoDaAltitude())
+                : Texto.De("Piloto de helicóptero. {0}. Voando a {1}.", AteLa(destino.Value), TextoDaAltitude()));
         }
 
         public override void IrPara(Vector3 destino)
@@ -172,7 +173,7 @@ namespace GtaAcessivel
             if (!PrecisaSubir)
             {
                 Voar();
-                Fala.Pedir("Voando até o destino a " + VelocidadeKmh + " quilômetros por hora.");
+                Fala.Pedir(Texto.De("Voando até o destino a {0} quilômetros por hora.", VelocidadeKmh));
                 return null;
             }
 
@@ -180,10 +181,10 @@ namespace GtaAcessivel
                 return null;
 
             if (!EstaNoAr)
-                return new FimDoPiloto("O helicóptero não consegue subir daqui. Você está no controle.");
+                return new FimDoPiloto(Texto.De("O helicóptero não consegue subir daqui. Você está no controle."));
 
             // Seguir baixo demais pra rota podia acabar num morro.
-            FicarParadoNoAr("Não consigo subir até a altitude da rota.");
+            FicarParadoNoAr(Texto.De("Não consigo subir até a altitude da rota."));
             return null;
         }
 
@@ -204,7 +205,7 @@ namespace GtaAcessivel
             if (Geometria.Distancia2D(Veiculo.Position, _destino) <= ChegouAoDestino)
             {
                 ProcurarPouso();
-                Fala.Pedir("Perto do destino. Procurando onde pousar.");
+                Fala.Pedir(Texto.De("Perto do destino. Procurando onde pousar."));
                 return;
             }
 
@@ -213,12 +214,12 @@ namespace GtaAcessivel
 
             if (!_tentativasDeVoo.PodeTentar(Veiculo.Position))
             {
-                FicarParadoNoAr("O helicóptero não consegue avançar.");
+                FicarParadoNoAr(Texto.De("O helicóptero não consegue avançar."));
                 return;
             }
 
             MandarVoar();
-            Fala.Pedir("Retomando o voo.");
+            Fala.Pedir(Texto.De("Retomando o voo."));
         }
 
         // Procura do pouso
@@ -250,7 +251,7 @@ namespace GtaAcessivel
             }
             else if (_busca.Acabou)
             {
-                FicarParadoNoAr("Não achei lugar seguro pra pousar.");
+                FicarParadoNoAr(Texto.De("Não achei lugar seguro pra pousar."));
             }
         }
 
@@ -258,8 +259,8 @@ namespace GtaAcessivel
         {
             float desvio = Geometria.Distancia2D(_pouso, _destino);
             Fala.Pedir(_temWaypoint && desvio > 1f
-                ? "Pousando a " + TextoDeDistancia.Metros(desvio) + " do waypoint."
-                : "Pousando.");
+                ? Texto.De("Pousando a {0} do waypoint.", TextoDeDistancia.Metros(desvio))
+                : Texto.De("Pousando."));
         }
 
         // Pouso: primeiro fica em cima do lugar, depois desce reto, pra não
@@ -315,8 +316,9 @@ namespace GtaAcessivel
 
         private FimDoPiloto Pousou()
         {
-            string falta = _temWaypoint ? " Waypoint a " + AteLa(_destino) + "." : "";
-            return new FimDoPiloto("Pousou." + falta + " Você está no controle.");
+            return new FimDoPiloto(_temWaypoint
+                ? Texto.De("Pousou. Waypoint a {0}. Você está no controle.", AteLa(_destino))
+                : Texto.De("Pousou. Você está no controle."));
         }
 
         /// <summary>Volta pra altura segura e continua a busca do lugar seguinte.</summary>
@@ -325,13 +327,13 @@ namespace GtaAcessivel
             _pousosTentados++;
             if (_pousosTentados >= TentativasDePouso)
             {
-                FicarParadoNoAr("Não consegui pousar.");
+                FicarParadoNoAr(Texto.De("Não consegui pousar."));
                 return;
             }
 
             MudarDeFase(Fase.ProcurandoPouso);
             MandarIr(Veiculo.Position, _alturaDeManobra, VelocidadeDeManobraMs, RaioDaManobra);
-            Fala.Pedir("O pouso falhou. Tentando outro lugar.");
+            Fala.Pedir(Texto.De("O pouso falhou. Tentando outro lugar."));
         }
 
         private void FicarParadoNoAr(string motivo)
@@ -339,8 +341,8 @@ namespace GtaAcessivel
             MudarDeFase(Fase.ParadoNoAr);
             int altura = Math.Max((int)Veiculo.Position.Z, _alturaDeManobra);
             MandarIr(Veiculo.Position, altura, VelocidadeDeManobraMs, RaioDaManobra);
-            Fala.Pedir(motivo + " Parado no ar, ainda no piloto. Marque outro waypoint, "
-                + "ou aperte a tecla do piloto duas vezes pra assumir.", PrioridadeDaFala.Critica);
+            Fala.Pedir(motivo + " " + Texto.De("Parado no ar, ainda no piloto. Marque outro waypoint, "
+                + "ou aperte a tecla do piloto duas vezes pra assumir."), PrioridadeDaFala.Critica);
         }
 
         private bool EstaSobre(Vector3 ponto, float raio)

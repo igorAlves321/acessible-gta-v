@@ -29,7 +29,7 @@ namespace GtaAcessivel
             MenuDoMundo.Criar(),
             CriarMenuDoCombate(),
             MenuDosArredores.Criar(),
-            MenuDaDirecao.Criar(() => _config, AlternarAssistenteDeDirecao, AlternarEncostar),
+            MenuDaDirecao.Criar(() => _config, AlternarAssistenteDeDirecao, AlternarEncostar, TrocarEstiloDoPiloto),
             MenuDeTeleporte.Criar(TeleporteDoJogador, MarcadorSeguidoOuMaisPerto),
             CriarVeiculo.Menu,
             MenuDeFuncoes.Criar(),

@@ -39,6 +39,12 @@
 - Correção: o radar confere as sondas de parede a cada frame. Antes o jogo podia descartar a resposta e o radar não achar parede nenhuma.
 - Correção: o radar funciona mesmo com o Windows ligado há mais de 25 dias sem reiniciar.
 - Correção: o radar volta a avisar de longe quando o assistente de direção está ligado mas não está agindo (de passageiro, em barco, de ré) ou está com os tons desligados.
+- Piloto automático de perseguição: com o marcador de alguém dirigindo (como o Lamar na primeira missão), o NumPad asterisco segue o carro dessa pessoa, acerta a velocidade pela dela e diz quem está na frente, se ela está escapando e quando alcança. Preso numa parede, dá ré sozinho. Escolher outro marcador no caminho larga o alvo e vai até ele.
+- Estilo do piloto de carro, no menu "Direção": calmo (como antes) ou corrida (130 km/h, não espera sinal e, seguindo alguém, tenta passar na frente).
+- Com um marcador escolhido, o piloto de carro entra devagar no marcador em vez de parar a 30 metros. Se não conseguir, diz a que distância e de que lado ele ficou.
+- O mod só diz que você chegou num marcador a 4 metros dele, e não mais a 10. Alvo que está dirigindo não conta como chegada.
+- Correção: sem waypoint, o piloto usa o marcador que você está seguindo. Antes, perto do destino, ele pedia pra marcar um waypoint.
+- Correção: o piloto a pé não para mais longe de um destino que já estava perto.
 - Correção: a mira presa não segura mais em inimigo escondido atrás de um carro. Se só a cabeça aparece, mira nela.
 
 ## 0.1.0 (não testada no jogo)

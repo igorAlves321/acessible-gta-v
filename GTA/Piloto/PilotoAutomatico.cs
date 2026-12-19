@@ -14,9 +14,6 @@ namespace GtaAcessivel
     /// </summary>
     public partial class ModPrincipal
     {
-        private const string NoControle = "Você está no controle.";
-        private const string PilotoDesligado = "Piloto automático desligado. ";
-
         /// <summary>Se o waypoint mudar mais que isso, o piloto troca de destino.</summary>
         private const float MudancaDeWaypoint = 30f;
 
@@ -25,7 +22,10 @@ namespace GtaAcessivel
 
         private readonly JeitoDeIr[] _jeitosDeIr =
         {
-            new PilotoDeCarro(),
+            // Vem antes do carro comum: com um alvo andando, ir pro waypoint é ir pra onde ele já não está.
+            new PilotoDePerseguicao(CarroDoMarcadorSeguido),
+            new PilotoDeCarro(EstiloDoPiloto.Calmo, SeguindoMarcador),
+            new PilotoDeCarro(EstiloDoPiloto.Corrida, SeguindoMarcador),
             new PilotoAPe(),
             new PilotoDeHelicoptero(),
             new PilotoDeAviao(),
@@ -35,6 +35,7 @@ namespace GtaAcessivel
         private readonly Intervalo _checagemDoPiloto = new Intervalo(500);
         private JeitoDeIr _jeitoDoPiloto;
         private Vector3? _pilotoDestino;
+        private Blip _marcadorAoLigar;
         private int _confirmarDesligarAte;
         private readonly FiltroDeRepeticao _repeticaoDoPiloto = new FiltroDeRepeticao();
 
@@ -60,21 +61,21 @@ namespace GtaAcessivel
             Vehicle veiculo = jogador.IsInVehicle() ? jogador.CurrentVehicle : null;
             if (veiculo != null && veiculo.Driver != jogador)
             {
-                Fala.Pedir("Sente no banco do motorista pra usar o piloto automático.");
+                Fala.Pedir(Texto.De("Sente no banco do motorista pra usar o piloto automático."));
                 return;
             }
 
             JeitoDeIr jeito = Array.Find(_jeitosDeIr, j => j.Serve(veiculo));
             if (jeito == null)
             {
-                Fala.Pedir("O piloto automático não funciona neste veículo.");
+                Fala.Pedir(Texto.De("O piloto automático não funciona neste veículo."));
                 return;
             }
 
-            Vector3? destino = LerWaypoint();
+            Vector3? destino = LerDestino();
             jeito.Preparar(jogador, veiculo);
             string recusa = MotivoDoJogo(jogador) != null
-                ? "Agora não dá pra ligar o piloto automático."
+                ? Texto.De("Agora não dá pra ligar o piloto automático.")
                 : jeito.RecusaParaLigar() ?? jeito.RecusaDoDestino(destino);
             if (recusa != null)
             {
@@ -84,6 +85,7 @@ namespace GtaAcessivel
 
             _jeitoDoPiloto = jeito;
             _pilotoDestino = destino;
+            _marcadorAoLigar = _marcadorSeguido;
             _confirmarDesligarAte = 0;
             _checagemDoPiloto.Reiniciar(Game.GameTime);
             jeito.Partir(destino);
@@ -97,11 +99,26 @@ namespace GtaAcessivel
             if (_jeitoDoPiloto.EstaNoAr && Game.GameTime > _confirmarDesligarAte)
             {
                 _confirmarDesligarAte = Game.GameTime + TempoPraConfirmarMs;
-                Fala.Pedir("Você está no ar. Aperte de novo pra assumir o controle.", PrioridadeDaFala.Critica);
+                Fala.Pedir(Texto.De("Você está no ar. Aperte de novo pra assumir o controle."), PrioridadeDaFala.Critica);
                 return;
             }
 
-            DesligarPiloto(new FimDoPiloto(PilotoDesligado + NoControle, PrioridadeDaFala.Informativa), false);
+            DesligarPiloto(new FimDoPiloto(Texto.De("Piloto automático desligado. Você está no controle."),
+                PrioridadeDaFala.Informativa), false);
+        }
+
+        /// <summary>Menu Direção: troca entre calmo e corrida.</summary>
+        private void TrocarEstiloDoPiloto()
+        {
+            bool corrida = _config.Direcao.EstiloDoPiloto == EstiloDoPiloto.Calmo;
+            _config.Direcao.EstiloDoPiloto = corrida ? EstiloDoPiloto.Corrida : EstiloDoPiloto.Calmo;
+            _config.Salvar();
+
+            // A perseguição lê o estilo o tempo todo. O resto só ao ligar.
+            bool valeSoDepois = _jeitoDoPiloto is PilotoDeCarro;
+            Fala.Pedir(Texto.De("Estilo do piloto de carro") + ": "
+                + (corrida ? Texto.De("corrida") : Texto.De("calmo")) + "."
+                + (valeSoDepois ? " " + Texto.De("Vale quando você ligar o piloto de novo.") : ""));
         }
 
         // As setas também mexem no celular do jogo: fora do piloto, o mod fica quieto.
@@ -150,7 +167,7 @@ namespace GtaAcessivel
             {
                 Log.Erro("Erro no piloto automático.", ex);
                 if (_pilotoLigado)
-                    DesligarPiloto(new FimDoPiloto("Erro no piloto automático. " + NoControle), false);
+                    DesligarPiloto(new FimDoPiloto(Texto.De("Erro no piloto automático. Você está no controle.")), false);
             }
         }
 
@@ -159,11 +176,11 @@ namespace GtaAcessivel
             string motivo = _jeitoDoPiloto.MotivoPraParar() ?? MotivoDoJogo(_jeitoDoPiloto.Jogador);
             if (motivo != null)
             {
-                DesligarPiloto(new FimDoPiloto(PilotoDesligado + motivo, PrioridadeDaFala.Informativa), true);
+                DesligarPiloto(new FimDoPiloto(Texto.De("Piloto automático desligado.") + " " + motivo, PrioridadeDaFala.Informativa), true);
                 return;
             }
 
-            if (TrocouDeDestino())
+            if (_jeitoDoPiloto.SegueWaypoint ? TrocouDeDestino() : LargouOAlvo())
                 return;
 
             FimDoPiloto fim = _jeitoDoPiloto.Conferir();
@@ -174,7 +191,7 @@ namespace GtaAcessivel
         /// <summary>Waypoint novo no meio do caminho: troca de destino.</summary>
         private bool TrocouDeDestino()
         {
-            Vector3? waypoint = LerWaypoint();
+            Vector3? waypoint = LerDestino();
             if (waypoint == null || (_pilotoDestino != null
                 && Geometria.Distancia2D(waypoint.Value, _pilotoDestino.Value) <= MudancaDeWaypoint))
                 return false;
@@ -183,13 +200,28 @@ namespace GtaAcessivel
             string recusa = _jeitoDoPiloto.RecusaDoDestino(waypoint);
             if (recusa != null)
             {
-                Fala.Pedir(recusa + " Continuo pro destino anterior.");
+                Fala.Pedir(recusa + " " + Texto.De("Continuo pro destino anterior."));
                 return true;
             }
 
             _jeitoDoPiloto.IrPara(waypoint.Value);
             float distancia = Geometria.Distancia2D(_jeitoDoPiloto.Jogador.Position, waypoint.Value);
-            Fala.Pedir("Novo destino. " + TextoDeDistancia.MetrosOuQuilometros(distancia) + ".");
+            Fala.Pedir(Texto.De("Novo destino. {0}.", TextoDeDistancia.MetrosOuQuilometros(distancia)));
+            return true;
+        }
+
+        /// <summary>Seguindo alguém, o jogador escolheu um marcador que não anda: troca pro jeito de ir até lá.</summary>
+        private bool LargouOAlvo()
+        {
+            bool escolheuLugar = SeguindoMarcador() && _marcadorSeguido != _marcadorAoLigar && CarroDoMarcadorSeguido() == null;
+            if (!escolheuLugar)
+                return false;
+
+            JeitoDeIr anterior = _jeitoDoPiloto;
+            _jeitoDoPiloto = null;
+            anterior.Encerrar();
+            anterior.Jogador.Task.ClearAll();
+            LigarPiloto();
             return true;
         }
 
@@ -197,15 +229,15 @@ namespace GtaAcessivel
         private static string MotivoDoJogo(Ped jogador)
         {
             if (!jogador.Exists() || jogador.IsDead)
-                return "Você morreu.";
+                return Texto.De("Você morreu.");
             if (Function.Call<bool>(Hash.IS_PLAYER_BEING_ARRESTED, Game.Player, true))
-                return "Você foi preso.";
+                return Texto.De("Você foi preso.");
 
             bool jogoNoControle = Game.Player.Character != jogador
                 || !Game.Player.CanControlCharacter
                 || Function.Call<bool>(Hash.IS_CUTSCENE_PLAYING)
                 || Function.Call<bool>(Hash.IS_PLAYER_SWITCH_IN_PROGRESS);
-            return jogoNoControle ? "O jogo assumiu o controle." : null;
+            return jogoNoControle ? Texto.De("O jogo assumiu o controle.") : null;
         }
 
         /// <param name="fim">O que falar.</param>
@@ -221,7 +253,7 @@ namespace GtaAcessivel
             // Fala antes de mexer no jogo: se a limpeza falhar, o aviso já saiu.
             Ped jogador = jeito.Jogador;
             bool forcadoNoAr = situacaoMudou && jogador.Exists() && !jogador.IsDead && jeito.EstaNoAr;
-            Fala.Pedir(forcadoNoAr ? fim.Aviso + " Você está no ar." : fim.Aviso,
+            Fala.Pedir(forcadoNoAr ? fim.Aviso + " " + Texto.De("Você está no ar.") : fim.Aviso,
                 forcadoNoAr ? PrioridadeDaFala.Critica : fim.Prioridade);
             Log.Info(fim.Aviso);
 
@@ -241,7 +273,7 @@ namespace GtaAcessivel
 
             try
             {
-                DesligarPiloto(new FimDoPiloto(PilotoDesligado + "O mod está encerrando."), true);
+                DesligarPiloto(new FimDoPiloto(Texto.De("Piloto automático desligado. O mod está encerrando.")), true);
                 Fala.Despachar();
             }
             catch (Exception ex)
@@ -262,6 +294,18 @@ namespace GtaAcessivel
         }
 
         private static bool CelularNaMao() => ScriptRodando(Game.GenerateHash(ScriptDoCelularNaMao));
+
+        /// <summary>
+        /// O waypoint ou, sem ele, o marcador seguido: perto do waypoint o jogo apaga ele
+        /// sozinho, e o piloto diria que falta marcar um. Null se não há nenhum.
+        /// </summary>
+        private static Vector3? LerDestino()
+        {
+            Vector3? waypoint = LerWaypoint();
+            return waypoint ?? (SeguindoMarcador() ? _marcadorSeguido.Position : (Vector3?)null);
+        }
+
+        private static bool SeguindoMarcador() => _marcadorSeguido != null && _marcadorSeguido.Exists();
 
         /// <summary>Posição do waypoint do mapa, com a altura do chão, ou null se não há waypoint.</summary>
         private static Vector3? LerWaypoint()

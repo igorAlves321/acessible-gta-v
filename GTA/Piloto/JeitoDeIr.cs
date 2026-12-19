@@ -17,6 +17,9 @@ namespace GtaAcessivel
         /// <summary>Se este jeito serve pro veículo. Null quer dizer a pé.</summary>
         public abstract bool Serve(Vehicle veiculo);
 
+        /// <summary>False se este jeito não vai pro waypoint: marcar outro não troca o destino.</summary>
+        public virtual bool SegueWaypoint => true;
+
         /// <summary>Guarda quem vai. É chamado antes das recusas e não dá tarefa nenhuma.</summary>
         public virtual void Preparar(Ped jogador, Vehicle veiculo) => Jogador = jogador;
 

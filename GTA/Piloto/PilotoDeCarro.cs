@@ -1,3 +1,4 @@
+using System;
 using GTA;
 using GTA.Math;
 
@@ -17,42 +18,80 @@ namespace GtaAcessivel
 
         private const int TempoParadoAteReplanejarMs = 8000;
 
+        // Marcador de missão tem que ser pisado: perto em linha reta pode ser do outro lado de um muro.
+        private const float ParadaNoMarcador = 2f;
+        private const float RaioNoMarcador = 4f;
+        private const int ParadoNoMarcadorMs = 4000;
+        private const float VelocidadeNoMarcadorMs = 7f;
+        private const int TentativasNoMarcador = 3;
+
+        /// <summary>Devagar, esperando os outros, e por fora da rua se for preciso (garagem, estacionamento).</summary>
+        private const VehicleDrivingFlags Encostando = VehicleDrivingFlags.DrivingModeStopForVehicles
+            | VehicleDrivingFlags.UseSwitchedOffNodes
+            | VehicleDrivingFlags.PreferNavmeshRoute;
+
+        private const int InicialCalmoKmh = 50;
+        private const int InicialNaCorridaKmh = 130;
+
         /// <summary>Respeita sinal, para pra carros e pedestres e contorna obstáculos.</summary>
-        private const VehicleDrivingFlags Estilo = VehicleDrivingFlags.DrivingModeStopForVehicles;
+        private const VehicleDrivingFlags Calmo = VehicleDrivingFlags.DrivingModeStopForVehicles;
 
-        private readonly RotaDeCarro _rota = new RotaDeCarro(
-            DistanciaDeParadaDaTarefa, RaioDeChegada, TempoParadoAteReplanejarMs, Estilo);
+        /// <summary>Passa sinal fechado e ultrapassa, mas ainda desvia de carro e de gente.</summary>
+        private const VehicleDrivingFlags Corrida = VehicleDrivingFlags.DrivingModeAvoidVehicles
+            | VehicleDrivingFlags.SteerAroundStationaryVehicles
+            | VehicleDrivingFlags.SteerAroundPeds;
+
+        private readonly EstiloDoPiloto _estilo;
+        private readonly Func<bool> _destinoEhMarcador;
+        private readonly RotaDeCarro _rota;
+        private readonly RotaDeCarro _rotaFinal = new RotaDeCarro(
+            ParadaNoMarcador, RaioNoMarcador, ParadoNoMarcadorMs, Encostando);
+        private readonly Tentativas _tentativas = new Tentativas(TentativasNoMarcador);
         private Vector3? _destino;
+        private bool _ateOMarcador;
+        private bool _encostando;
 
-        public PilotoDeCarro() : base(minimaKmh: 10, inicialKmh: 50, maximaKmh: 200)
+        /// <param name="destinoEhMarcador">Se o destino de agora é um marcador do mapa, e não um waypoint solto.</param>
+        public PilotoDeCarro(EstiloDoPiloto estilo, Func<bool> destinoEhMarcador)
+            : base(minimaKmh: 10, inicialKmh: estilo == EstiloDoPiloto.Corrida ? InicialNaCorridaKmh : InicialCalmoKmh, maximaKmh: 200)
         {
+            _estilo = estilo;
+            _destinoEhMarcador = destinoEhMarcador;
+            _rota = new RotaDeCarro(DistanciaDeParadaDaTarefa, RaioDeChegada, TempoParadoAteReplanejarMs,
+                estilo == EstiloDoPiloto.Corrida ? Corrida : Calmo);
         }
 
-        protected override string NomeDoVeiculo => "O carro";
+        protected override string AvisoDeQuebra => Texto.De("O carro quebrou.");
 
-        public override bool Serve(Vehicle veiculo) => veiculo != null && Veiculos.EhDeRua(veiculo);
+        public override bool Serve(Vehicle veiculo) => veiculo != null && Veiculos.EhDeRua(veiculo)
+            && Configuracao.Atual.Direcao.EstiloDoPiloto == _estilo;
 
         public override void Partir(Vector3? destino)
         {
+            _rotaFinal.Preparar(Jogador, Veiculo);
             _rota.Preparar(Jogador, Veiculo);
 
             if (destino == null)
             {
                 Passear();
-                Fala.Pedir("Piloto automático passeando a " + VelocidadeKmh
-                    + " quilômetros por hora. Marque um waypoint pra ir a um lugar.");
+                Fala.Pedir(Texto.De("Piloto automático passeando a {0} quilômetros por hora. Marque um waypoint pra ir a um lugar.",
+                    VelocidadeKmh));
                 return;
             }
 
             IrPara(destino.Value);
-            float distancia = Geometria.Distancia2D(Jogador.Position, destino.Value);
-            Fala.Pedir("Piloto automático indo pro waypoint a " + VelocidadeKmh
-                + " quilômetros por hora. " + TextoDeDistancia.MetrosOuQuilometros(distancia) + ".");
+            string distancia = TextoDeDistancia.MetrosOuQuilometros(
+                Geometria.Distancia2D(Jogador.Position, destino.Value));
+            Fala.Pedir(_estilo == EstiloDoPiloto.Corrida
+                ? Texto.De("Piloto em corrida pro waypoint a {0} quilômetros por hora. {1}.", VelocidadeKmh, distancia)
+                : Texto.De("Piloto automático indo pro waypoint a {0} quilômetros por hora. {1}.", VelocidadeKmh, distancia));
         }
 
         public override void IrPara(Vector3 destino)
         {
             _destino = destino;
+            _ateOMarcador = _destinoEhMarcador();
+            _encostando = false;
             _rota.IrPara(destino, VelocidadeMs);
         }
 
@@ -60,16 +99,47 @@ namespace GtaAcessivel
         {
             if (_destino == null)
                 return null;
+            if (_encostando)
+                return ConferirMarcador();
+            if (_ateOMarcador && _rota.DistanciaQueFalta <= RaioDeChegada)
+            {
+                EncostarNoMarcador();
+                return null;
+            }
 
             switch (_rota.Conferir())
             {
                 case AndamentoDaRota.Chegou:
-                    return new FimDoPiloto("Chegou ao destino. Você está no controle.");
+                    return new FimDoPiloto(Texto.De("Chegou ao destino. Você está no controle."));
                 case AndamentoDaRota.Refeita:
-                    Fala.Pedir("Recalculando a rota.");
+                    Fala.Pedir(Texto.De("Recalculando a rota."));
                     Log.Info("Piloto parado há muito tempo. Tarefa refeita a "
                         + _rota.DistanciaQueFalta.ToString("F0") + " m do destino.");
                     return null;
+                default:
+                    return null;
+            }
+        }
+
+        private void EncostarNoMarcador()
+        {
+            _encostando = true;
+            _tentativas.Reiniciar(Veiculo.Position);
+            _rotaFinal.IrPara(_destino.Value, Math.Min(VelocidadeMs, VelocidadeNoMarcadorMs));
+            Log.Info("Piloto: entrando no marcador, a " + _rota.DistanciaQueFalta.ToString("F0") + " m.");
+        }
+
+        private FimDoPiloto ConferirMarcador()
+        {
+            switch (_rotaFinal.Conferir())
+            {
+                case AndamentoDaRota.Chegou:
+                    return new FimDoPiloto(Texto.De("Chegou ao marcador. Você está no controle."));
+                case AndamentoDaRota.Refeita:
+                    return _tentativas.PodeTentar(Veiculo.Position)
+                        ? null
+                        : new FimDoPiloto(Texto.De("Parei perto. O marcador está a {0}. Você está no controle.",
+                            AteLa(_destino.Value)));
                 default:
                     return null;
             }
@@ -81,11 +151,16 @@ namespace GtaAcessivel
                 || TarefaDoJogo.EstaAtiva(Jogador, "SCRIPT_TASK_VEHICLE_DRIVE_WANDER");
         }
 
-        protected override void AplicarVelocidade() => _rota.MudarVelocidade(VelocidadeMs);
+        protected override void AplicarVelocidade()
+        {
+            if (!_encostando)
+                _rota.MudarVelocidade(VelocidadeMs);
+        }
 
         private void Passear()
         {
             _destino = null;
+            _encostando = false;
             _rota.Passear(VelocidadeMs);
         }
     }

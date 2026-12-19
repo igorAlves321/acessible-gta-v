@@ -53,20 +53,20 @@ namespace GtaAcessivel
 
         protected void CalcularAltitude(Vector3 destino) => _relevoDaRota = MedirRelevo(destino);
 
-        protected string TextoDaAltitude() => TextoDeDistancia.Metros(AltitudeDeVoo) + " de altitude";
+        protected string TextoDaAltitude() => Texto.De("{0} de altitude", TextoDeDistancia.Metros(AltitudeDeVoo));
 
         public override void MudarAltitude(int sentido)
         {
             if (!PodeMudarAltitude)
             {
-                Fala.Pedir("Agora não dá pra mudar a altitude.");
+                Fala.Pedir(Texto.De("Agora não dá pra mudar a altitude."));
                 return;
             }
 
             int nova = Numeros.Limitar(_folga + sentido * PassoDeFolga, _folgaMinima, _folgaMaxima);
             if (nova == _folga)
             {
-                Fala.Pedir(sentido > 0 ? "Altitude máxima." : "Altitude mínima segura.");
+                Fala.Pedir(sentido > 0 ? Texto.De("Altitude máxima.") : Texto.De("Altitude mínima segura."));
                 return;
             }
 
@@ -82,7 +82,7 @@ namespace GtaAcessivel
                 return;
 
             _avisouMotorParado = true;
-            Fala.Pedir("Atenção: o motor parou no ar.", PrioridadeDaFala.Critica);
+            Fala.Pedir(Texto.De("Atenção: o motor parou no ar."), PrioridadeDaFala.Critica);
             Log.Info("Piloto: motor parado no ar.");
         }
     }

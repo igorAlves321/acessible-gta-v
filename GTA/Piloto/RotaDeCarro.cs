@@ -21,11 +21,12 @@ namespace GtaAcessivel
     internal sealed class RotaDeCarro
     {
         private const float VelocidadeDeChegada = 1.5f; // m/s
+        private const float RaioDeEmpacado = 2f;
 
         private readonly float _distanciaDeParada;
         private readonly float _raioDeChegada;
         private readonly int _estilo;
-        private readonly DetectorDeParado _parado;
+        private readonly DetectorDeEmpacado _empacado;
         private Ped _motorista;
         private Vehicle _veiculo;
         private Vector3 _destino;
@@ -39,7 +40,7 @@ namespace GtaAcessivel
             _distanciaDeParada = distanciaDeParada;
             _raioDeChegada = raioDeChegada;
             _estilo = (int)estilo;
-            _parado = new DetectorDeParado(paradoAteRefazerMs);
+            _empacado = new DetectorDeEmpacado(paradoAteRefazerMs, RaioDeEmpacado);
         }
 
         public float DistanciaQueFalta => Geometria.Distancia2D(_veiculo.Position, _destino);
@@ -49,15 +50,30 @@ namespace GtaAcessivel
         {
             _motorista = motorista;
             _veiculo = veiculo;
+            PrepararMotorista(motorista);
+        }
+
+        /// <summary>Dirige o melhor que o jogo sabe, sem afobação.</summary>
+        public static void PrepararMotorista(Ped motorista)
+        {
             Function.Call(Hash.SET_DRIVER_ABILITY, motorista, 1f);
             Function.Call(Hash.SET_DRIVER_AGGRESSIVENESS, motorista, 0.5f);
+            Function.Call(Hash.SET_DRIVER_RACING_MODIFIER, motorista, 0f);
+        }
+
+        /// <summary>Dirige como numa corrida: agressivo e sem frear tanto nas curvas.</summary>
+        public static void PrepararPiloto(Ped motorista)
+        {
+            Function.Call(Hash.SET_DRIVER_ABILITY, motorista, 1f);
+            Function.Call(Hash.SET_DRIVER_AGGRESSIVENESS, motorista, 1f);
+            Function.Call(Hash.SET_DRIVER_RACING_MODIFIER, motorista, 1f);
         }
 
         public void IrPara(Vector3 destino, float velocidadeMs)
         {
             _destino = destino;
             _velocidadeMs = velocidadeMs;
-            _parado.Reiniciar();
+            _empacado.Reiniciar(_veiculo.Position, Game.GameTime);
 
             Function.Call(Hash.TASK_VEHICLE_DRIVE_TO_COORD_LONGRANGE,
                 _motorista, _veiculo, destino.X, destino.Y, destino.Z,
@@ -74,7 +90,13 @@ namespace GtaAcessivel
         public void MudarVelocidade(float velocidadeMs)
         {
             _velocidadeMs = velocidadeMs;
-            Function.Call(Hash.SET_DRIVE_TASK_CRUISE_SPEED, _motorista, velocidadeMs);
+            MudarVelocidadeDe(_motorista, velocidadeMs);
+        }
+
+        /// <summary>O mesmo, pra qualquer tarefa de dirigir que a pessoa já esteja fazendo.</summary>
+        public static void MudarVelocidadeDe(Ped motorista, float velocidadeMs)
+        {
+            Function.Call(Hash.SET_DRIVE_TASK_CRUISE_SPEED, motorista, velocidadeMs);
         }
 
         /// <summary>Chame a cada meio segundo, mais ou menos, depois de IrPara.</summary>
@@ -83,7 +105,7 @@ namespace GtaAcessivel
             if (DistanciaQueFalta <= _raioDeChegada && _veiculo.Speed < VelocidadeDeChegada)
                 return AndamentoDaRota.Chegou;
 
-            if (!_parado.Travou(_veiculo.Speed, Game.GameTime))
+            if (!_empacado.Empacou(_veiculo.Position, Game.GameTime))
                 return AndamentoDaRota.Indo;
 
             _motorista.Task.ClearAll();

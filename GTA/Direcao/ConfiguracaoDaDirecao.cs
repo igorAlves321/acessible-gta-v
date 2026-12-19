@@ -12,6 +12,17 @@ namespace GtaAcessivel
         Tom,
     }
 
+    /// <summary>Como o piloto automático dirige carro.</summary>
+    [JsonConverter(typeof(StringEnumConverter))]
+    public enum EstiloDoPiloto
+    {
+        /// <summary>Respeita sinal. Seguindo alguém, fica atrás.</summary>
+        Calmo,
+
+        /// <summary>Passa sinal fechado. Seguindo alguém, tenta passar na frente.</summary>
+        Corrida,
+    }
+
     /// <summary>
     /// Ajustes do assistente de direção que usam os dados de rua do jogo, dentro
     /// do gtaAcessivel.json. Os avisos valem nos modos Assistivo e Completo.
@@ -25,6 +36,9 @@ namespace GtaAcessivel
 
         private float _forcaDoVolante = 1f;
         private float _segundosAteOCarroDaFrente = 1.6f;
+
+        /// <summary>Piloto automático de carro: "Calmo" ou "Corrida".</summary>
+        public EstiloDoPiloto EstiloDoPiloto { get; set; } = EstiloDoPiloto.Calmo;
 
         public FormaDeAviso AvisoDeSaidaDaPista { get; set; } = FormaDeAviso.Fala;
 

@@ -32,7 +32,7 @@ namespace GtaAcessivel
         {
         }
 
-        protected override string NomeDoVeiculo => "O avião";
+        protected override string AvisoDeQuebra => Texto.De("O avião quebrou.");
 
         protected override bool PodeMudarAltitude => true;
 
@@ -41,10 +41,10 @@ namespace GtaAcessivel
         public override string RecusaParaLigar()
         {
             if (!EstaNoAr || Veiculo.HeightAboveGround < AlturaMinimaPraLigar)
-                return "O piloto não decola nem pousa avião. Suba a mais de "
-                    + TextoDeDistancia.Metros(AlturaMinimaPraLigar) + " do chão e ligue de novo.";
+                return Texto.De("O piloto não decola nem pousa avião. Suba a mais de {0} do chão e ligue de novo.",
+                    TextoDeDistancia.Metros(AlturaMinimaPraLigar));
 
-            return Veiculo.IsEngineRunning ? null : "O motor está parado. O piloto não consegue voar assim.";
+            return Veiculo.IsEngineRunning ? null : Texto.De("O motor está parado. O piloto não consegue voar assim.");
         }
 
         public override void Partir(Vector3? destino)
@@ -55,12 +55,12 @@ namespace GtaAcessivel
                 _avisouChegada = true;
                 CalcularAltitude(_destino);
                 Circular();
-                Fala.Pedir("Piloto de avião sem waypoint. Circulando aqui a " + TextoDaAltitude() + ".");
+                Fala.Pedir(Texto.De("Piloto de avião sem waypoint. Circulando aqui a {0}.", TextoDaAltitude()));
                 return;
             }
 
             IrPara(destino.Value);
-            Fala.Pedir("Piloto de avião. " + AteLa(destino.Value) + ". Voando a " + TextoDaAltitude() + ".");
+            Fala.Pedir(Texto.De("Piloto de avião. {0}. Voando a {1}.", AteLa(destino.Value), TextoDaAltitude()));
         }
 
         public override void IrPara(Vector3 destino)
@@ -108,9 +108,8 @@ namespace GtaAcessivel
                 return;
 
             _avisouChegada = true;
-            Fala.Pedir("Chegou. Circulando sobre o destino a " + TextoDaAltitude()
-                + ". O piloto não pousa avião: marque outro waypoint, "
-                + "ou aperte a tecla do piloto duas vezes pra assumir.", PrioridadeDaFala.Critica);
+            Fala.Pedir(Texto.De("Chegou. Circulando sobre o destino a {0}. O piloto não pousa avião: "
+                + "marque outro waypoint, ou aperte a tecla do piloto duas vezes pra assumir.", TextoDaAltitude()), PrioridadeDaFala.Critica);
         }
 
         private void Voar()

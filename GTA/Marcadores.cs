@@ -36,7 +36,13 @@ namespace GtaAcessivel
 
         private const int ValidadeDaListaDeMarcadoresMs = 2000;
         private const int JanelaDoToqueDuploMs = 350;
-        private const float DistanciaDeChegada = 10f;
+        private const float DistanciaDeChegadaNoWaypoint = 10f;
+
+        /// <summary>
+        /// Marcador tem que ser alcançado: a missão só continua dentro dele, e a 10 metros
+        /// pode ter um muro no meio ou o carro pra entrar estar longe demais.
+        /// </summary>
+        private const float DistanciaDeChegadaNoMarcador = 4f;
 
         // Dois toques iguais: no radar e no assistente de direção um aviso é um toque só.
         private const float DuracaoDoBipeDoAlvo = 0.045f; // segundos
@@ -78,6 +84,20 @@ namespace GtaAcessivel
 
             destino = Vector3.Zero;
             return false;
+        }
+
+        /// <summary>
+        /// O carro em que está o alvo do marcador seguido, com outra pessoa dirigindo,
+        /// ou null. Encostar num alvo desses não é chegar: ele continua andando.
+        /// </summary>
+        private static Vehicle CarroDoMarcadorSeguido()
+        {
+            if (_marcadorSeguido == null || !_marcadorSeguido.Exists())
+                return null;
+
+            Entity dono = _marcadorSeguido.Entity;
+            Vehicle carro = dono is Ped pessoa && pessoa.Exists() ? Veiculos.AtualDe(pessoa) : dono as Vehicle;
+            return carro != null && carro.Exists() && Veiculos.TemOutroMotorista(carro) ? carro : null;
         }
 
         /// <summary>Se o bipe está guiando até algum alvo agora.</summary>
@@ -207,7 +227,7 @@ namespace GtaAcessivel
         private void PararDeSeguirSeChegou()
         {
             if (EstaSeguindoAlvo && TentarObterDestino(out Vector3 destino)
-                && Geometria.Distancia2D(Game.Player.Character.Position, destino) <= DistanciaDeChegada)
+                && Geometria.Distancia2D(Game.Player.Character.Position, destino) <= DistanciaDeChegada())
                 PararDeSeguir();
         }
 
@@ -224,7 +244,7 @@ namespace GtaAcessivel
                     return;
 
                 float distancia = Geometria.Distancia2D(jogador.Position, destino);
-                if (distancia <= DistanciaDeChegada)
+                if (distancia <= DistanciaDeChegada() && CarroDoMarcadorSeguido() == null)
                     AvisarChegada();
                 else
                     BiparAlvo(jogador, destino, distancia);
@@ -265,6 +285,9 @@ namespace GtaAcessivel
             Fala.Pedir(Texto.De("O marcador sumiu do mapa. Bipe desligado."));
             return false;
         }
+
+        private float DistanciaDeChegada() =>
+            _alvo == TipoDeAlvo.Marcador ? DistanciaDeChegadaNoMarcador : DistanciaDeChegadaNoWaypoint;
 
         private void AvisarChegada()
         {
