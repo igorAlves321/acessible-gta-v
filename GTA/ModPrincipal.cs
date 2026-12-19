@@ -28,6 +28,7 @@ namespace GtaAcessivel
 
             CarregarConfiguracao();
             _recursoPorAcao = LigarAcoes();
+            _menus = CriarMenus();
             Fala.Iniciar(_config.UsarSapiSeNaoHouverLeitor);
 
             Tick += AoTick;

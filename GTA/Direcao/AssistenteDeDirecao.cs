@@ -1,0 +1,139 @@
+using GTA;
+using GTA.Math;
+
+namespace GtaAcessivel
+{
+    public enum ModoDoAssistente
+    {
+        /// <summary>O jogador dirige sozinho.</summary>
+        Desligado,
+
+        /// <summary>O jogador dirige, e o mod avisa e freia antes de bater.</summary>
+        Assistivo,
+
+        /// <summary>O jogador acelera, e o mod também segura a faixa, a velocidade e a distância.</summary>
+        Completo,
+    }
+
+    /// <summary>
+    /// Assistente de direção. Nos modos Assistivo e Completo, olha à frente do
+    /// carro, calcula em quanto tempo ele bate no que está lá e, conforme esse
+    /// tempo, avisa com tons e freia sozinho. Parado colado num obstáculo, segura
+    /// o acelerador.
+    ///
+    /// Este arquivo tem o modo e o ciclo. O resto está separado por assunto:
+    /// - DirecaoFrente.cs: o que tem à frente do carro.
+    /// - DirecaoFreio.cs: freio automático, acelerador preso e os tons.
+    /// - DirecaoVia.cs: o ciclo do que depende dos dados de rua do jogo.
+    /// - DirecaoAvisos.cs: fora da pista, contramão, cruzamento e curva forte.
+    /// - DirecaoCompleta.cs: modo Completo (faixa, velocidade e distância).
+    /// - DirecaoEncostar.cs: para o carro no acostamento.
+    /// - DirecaoPreso.cs: acelerando sem sair do lugar.
+    /// </summary>
+    public partial class ModPrincipal
+    {
+        /// <summary>
+        /// O assistente está mesmo olhando à frente agora. Ligado na configuração
+        /// não basta: ele não age de passageiro, em barco, de ré ou sem leitura.
+        /// </summary>
+        private bool _assistenteAgindo;
+
+        /// <summary>Ctrl+NumPad asterisco: passa pro próximo modo do assistente e salva.</summary>
+        private void AlternarAssistenteDeDirecao()
+        {
+            _config.ModoDoAssistenteDeDirecao = ModoSeguinte(_config.ModoDoAssistenteDeDirecao);
+            _config.Salvar();
+            ZerarAssistente();
+            DarOutraChanceAVia();
+
+            Fala.Pedir(ExplicarModo(_config.ModoDoAssistenteDeDirecao));
+        }
+
+        private static ModoDoAssistente ModoSeguinte(ModoDoAssistente modo)
+        {
+            switch (modo)
+            {
+                case ModoDoAssistente.Desligado: return ModoDoAssistente.Assistivo;
+                case ModoDoAssistente.Assistivo: return ModoDoAssistente.Completo;
+                default: return ModoDoAssistente.Desligado;
+            }
+        }
+
+        private static string ExplicarModo(ModoDoAssistente modo)
+        {
+            switch (modo)
+            {
+                case ModoDoAssistente.Assistivo:
+                    return "Assistente de direção assistivo. Ele avisa e freia antes de bater.";
+                case ModoDoAssistente.Completo:
+                    return "Assistente de direção completo. Você acelera, e ele segura o carro na faixa, "
+                        + "reduz antes das curvas e mantém distância do carro da frente. "
+                        + "Mexeu no volante, o controle é seu.";
+                default:
+                    return "Assistente de direção desligado.";
+            }
+        }
+
+        /// <summary>Roda todo frame: o teste de colisão precisa ser lido a cada frame.</summary>
+        private void TickAssistenteDeDirecao()
+        {
+            bool ligado = _config.ModoDoAssistenteDeDirecao != ModoDoAssistente.Desligado || _encostando;
+            Vehicle veiculo = ligado && !_pilotoLigado ? CarroQueOJogadorDirige() : null;
+            if (veiculo == null)
+            {
+                ZerarAssistente();
+                return;
+            }
+
+            Vector3 frente = veiculo.ForwardVector;
+            float velocidadeFrente = Vector3.Dot(veiculo.Velocity, frente);
+
+            LerTesteDaFrente(velocidadeFrente);
+            if (!_testePendente && Game.GameTime >= _proximoTeste)
+                IniciarTesteDaFrente(veiculo, frente, velocidadeFrente);
+
+            bool resultadoValido = Game.GameTime <= _resultadoValidoAte;
+            float tempo = resultadoValido ? _tempoAteBater : float.PositiveInfinity;
+            float distancia = resultadoValido ? _distanciaAoObstaculo : float.PositiveInfinity;
+
+            // Dando ré: o assistente não olha pra trás ainda.
+            if (velocidadeFrente < -VelocidadeParadoAssistente)
+            {
+                _assistenteAgindo = false;
+                _freioArmado = false;
+                _segurando = false;
+                LargarDirecao("O carro está indo pra trás.");
+                return;
+            }
+
+            _assistenteAgindo = resultadoValido;
+            DecidirFreio(tempo, velocidadeFrente);
+            DecidirSegurar(distancia, velocidadeFrente);
+            AplicarFreioOuSegurar(velocidadeFrente);
+            TocarTonsDoAssistente(tempo, velocidadeFrente);
+
+            TickVia(veiculo, velocidadeFrente);
+        }
+
+        /// <summary>O veículo de rua com o jogador no volante, ou null.</summary>
+        private static Vehicle CarroQueOJogadorDirige()
+        {
+            Ped jogador = Game.Player.Character;
+            Vehicle veiculo = Veiculos.AtualDe(jogador);
+            bool dirigindo = veiculo != null && !veiculo.IsDead
+                && veiculo.Driver == jogador && Veiculos.EhDeRua(veiculo);
+            return dirigindo ? veiculo : null;
+        }
+
+        private void ZerarAssistente()
+        {
+            _assistenteAgindo = false;
+            _freioArmado = false;
+            _segurando = false;
+            _avisouBloqueio = false;
+            _testePendente = false;
+            EsquecerObstaculo();
+            ZerarVia();
+        }
+    }
+}

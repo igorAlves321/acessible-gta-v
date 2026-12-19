@@ -6,25 +6,28 @@ namespace GtaAcessivel
     /// Menu do mod: NumPad 7 e 9 trocam de menu, 1 e 3 andam nos itens, e 2
     /// escolhe: executa um comando, ou acompanha um valor, que passa a ser falado
     /// sozinho quando muda.
-    /// Menu novo é uma linha em _menus.
+    /// Menu novo é uma linha em CriarMenus.
     /// </summary>
     public partial class ModPrincipal
     {
         // Tempo entre as falas dos itens acompanhados, pra velocidade não falar sem parar.
         private const int IntervaloDoAcompanhamentoMs = 3000;
 
-        private readonly MenuFalado[] _menus =
-        {
-            MenuDoJogador.Criar(),
-            MenuDoVeiculo.Criar(),
-            MenuDoMundo.Criar(),
-        };
+        private readonly MenuFalado[] _menus;
 
         private readonly Acompanhamento _acompanhamento = new Acompanhamento();
         private readonly Intervalo _checagemDoAcompanhamento = new Intervalo(IntervaloDoAcompanhamentoMs);
         private int _indiceDoMenu;
 
         private MenuFalado MenuAtual => _menus[_indiceDoMenu];
+
+        private MenuFalado[] CriarMenus() => new[]
+        {
+            MenuDoJogador.Criar(),
+            MenuDoVeiculo.Criar(),
+            MenuDoMundo.Criar(),
+            MenuDaDirecao.Criar(() => _config, AlternarAssistenteDeDirecao, AlternarEncostar),
+        };
 
         private void TrocarDeMenu(int passo)
         {
