@@ -27,6 +27,7 @@ namespace GtaAcessivel
             Log.Info("Iniciando o GTA Acessível.");
 
             CarregarConfiguracao();
+            _sondasDeParede = SondasDeParede();
             _recursoPorAcao = LigarAcoes();
             Fala.Iniciar(_config.UsarSapiSeNaoHouverLeitor);
 

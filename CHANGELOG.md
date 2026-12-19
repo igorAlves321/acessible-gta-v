@@ -23,6 +23,7 @@
   - No radar, veículo sem nome no jogo é dito pela classe ("Sedã"), como já era na lista do NumPad 4.
   - O bipe do alvo usa a mesma saída de som dos outros tons, com a mesma nota, duração, volume e lado.
 - Correção: o NumPad Barra não diz mais "livre" quando o radar não olhou (sem saída de som ou sem varredura recente). Nesse caso ele avisa.
+- Correção: o radar confere as sondas de parede a cada frame. Antes o jogo podia descartar a resposta e o radar não achar parede nenhuma.
 - Correção: o radar funciona mesmo com o Windows ligado há mais de 25 dias sem reiniciar.
 - Correção: o radar volta a avisar de longe quando o assistente de direção está ligado mas não está agindo (de passageiro, em barco, de ré) ou está com os tons desligados.
 

@@ -20,6 +20,9 @@ namespace GtaAcessivel
         private readonly Sonda _sondaBaixa = new Sonda();
         private readonly Sonda _sondaTras = new Sonda();
 
+        /// <summary>Todas as sondas acima, pra zerar e recolher de uma vez.</summary>
+        private readonly Sonda[] _sondasDeParede;
+
         private bool _andandoDeRe;
         private float _velocidadeDoRadar;
         private float _alcanceDoRadar = 8f;
@@ -56,15 +59,27 @@ namespace GtaAcessivel
                 AtualizarZona(_zonas[i], achados[i], segundosDesdeAUltima);
         }
 
+        private Sonda[] SondasDeParede() => new[]
+        {
+            _sondaFrente, _sondaDiagonalEsquerda, _sondaDiagonalDireita,
+            _sondaLadoEsquerdo, _sondaLadoDireito, _sondaBaixa, _sondaTras,
+        };
+
         private void ZerarSondas()
         {
-            _sondaFrente.Zerar();
-            _sondaDiagonalEsquerda.Zerar();
-            _sondaDiagonalDireita.Zerar();
-            _sondaLadoEsquerdo.Zerar();
-            _sondaLadoDireito.Zerar();
-            _sondaBaixa.Zerar();
-            _sondaTras.Zerar();
+            foreach (Sonda sonda in _sondasDeParede)
+                sonda.Zerar();
+        }
+
+        /// <summary>
+        /// Lê as respostas que chegaram. Tem que rodar todo frame, mesmo sem
+        /// varrer: o jogo joga fora a sonda que passa um frame sem ser conferida,
+        /// e aí o radar não acharia parede nenhuma.
+        /// </summary>
+        private void RecolherSondas()
+        {
+            foreach (Sonda sonda in _sondasDeParede)
+                sonda.Recolher();
         }
 
         /// <summary>No carro, olha mais longe quanto mais rápido. A pé, o valor da configuração.</summary>

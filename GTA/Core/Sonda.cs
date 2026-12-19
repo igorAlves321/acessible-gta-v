@@ -9,9 +9,9 @@ namespace GtaAcessivel
     /// cerca... O resultado do jogo pode chegar só no frame seguinte, então a
     /// sonda guarda o pedido e confere a cada chamada, sem travar o tick.
     ///
-    /// Uso: chame Atualizar() a cada varredura. Ele recolhe o resultado do
-    /// pedido anterior (se já chegou) e lança um novo. Distancia sempre tem a
-    /// última leitura que chegou.
+    /// Uso: chame Atualizar() a cada varredura, que lança um pedido novo, e
+    /// Recolher() TODO frame: o jogo descarta o pedido que passa um frame sem
+    /// ser conferido. Distancia sempre tem a última leitura que chegou.
     /// </summary>
     public sealed class Sonda
     {

@@ -93,6 +93,7 @@ dotnet build -c Release
 ## Armadilhas
 
 - **Thread:** natives e a `Fala` só na thread do script (tick e eventos de tecla). Callback do NAudio roda em outra thread: lá, nada de native nem `Fala.Pedir`.
+- **Sonda (shape test) se perde** se passar um frame sem `Recolher()`. Lance com intervalo, mas recolha todo frame.
 - **Tick pesado trava o jogo.** Nada de loop grande, leitura de arquivo ou alocação por frame. Use intervalo (só a cada N ms) pra varreduras.
 - **Tolk** é 64 bits e fica na pasta do `GTA5.exe`, não em `scripts`. Sem ele, o mod roda mudo (o log diz).
 - **SHVDN 3.6.0** é o do NuGet e é o alvo. O `ScriptHookVDotNet3.dll` nunca vai junto do mod.

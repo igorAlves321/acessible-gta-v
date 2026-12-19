@@ -45,6 +45,8 @@ namespace GtaAcessivel
                 if (!_config.Radar.Ligado || !PodeUsarRadarAgora())
                     return;
 
+                RecolherSondas();
+
                 // Varre mesmo sem som: a consulta do NumPad Barra fala o que a
                 // varredura achou, e sem varrer ela diria "livre" sem ter olhado.
                 VarrerSeDeuOTempo(agora);
