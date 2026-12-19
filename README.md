@@ -6,7 +6,11 @@ O objetivo é deixar o modo história do GTA V de PC jogável por pessoas cegas,
 
 ## Aviso importante: só modo história
 
-Não entre no GTA Online com este mod (nem com o Script Hook V) instalado. O Script Hook V se desliga sozinho no online, mas mods no online podem dar banimento. Antes de entrar no online, tire os arquivos do mod da pasta do jogo.
+Não entre no GTA Online com este mod (nem com o Script Hook V) instalado. Mods no online podem dar banimento.
+
+Se alguém entrar no Online por engano, o Script Hook V fecha o jogo sozinho. O mod não consegue impedir isso. O que ele faz é perceber o começo da troca e falar "Atenção: não é possível jogar online com o mod ligado". Se você abriu o jogo pelo iniciador, ele também explica por voz, depois que o jogo fecha, que foi por causa do Online.
+
+Pra não cair na tela de escolha de modo, deixe o jogo abrindo direto no modo história. Na Steam: botão direito no GTA V na biblioteca, Propriedades, e em Opções de inicialização escolha o modo história.
 
 ## Sobre o código
 
@@ -56,12 +60,28 @@ Na pasta `scripts`, dentro da pasta do GTA V (o build faz isso sozinho se achar 
 - `Microsoft.Win32.Registry.dll`, `System.Security.AccessControl.dll` e `System.Security.Principal.Windows.dll`
 - a pasta `GtaAcessivel`, quando tiver sons ou dados
 
+Também na pasta do GTA V, se quiser o iniciador falando:
+
+- `IniciadorGtaAcessivel.exe` e `IniciadorGtaAcessivel.exe.config`, de `Iniciador/bin/Release/`
+
 Não copie o `ScriptHookVDotNet3.dll` do build: ele já vem com o SHVDN instalado no jogo.
 
 A configuração e o log ficam em `Documentos\Rockstar Games\GTA V\ModSettings`:
 
 - `gtaAcessivel.json`: a configuração e as teclas. É criado na primeira vez que o mod carrega.
 - `gtaAcessivel.log`: o registro do que o mod fez, útil pra achar erros. Recomeça a cada vez que o jogo abre.
+
+## Abrir o jogo pelo iniciador
+
+O mod só começa a rodar quando o modo história termina de carregar. Antes disso, na tela inicial e no carregamento, ele fica mudo, porque o Script Hook V ainda não está rodando scripts.
+
+Pra cobrir essa parte existe o `IniciadorGtaAcessivel.exe`. Abra o jogo por ele, em vez do atalho normal:
+
+1. Ele fala "Abrindo o GTA V" e abre o jogo (pela Steam, ou pelo `PlayGTAV.exe` na Epic e na Rockstar).
+2. Ele espera o jogo fechar, sem janela.
+3. Quando o jogo fecha, ele fala "O GTA V fechou". Se o mod tiver percebido a troca pro Online, ele explica que foi por isso.
+
+Ele não lê a tela inicial do jogo: isso ninguém de fora do jogo consegue ler.
 
 ## Teclas
 
@@ -104,6 +124,7 @@ GTA/                      o projeto do mod
   GtaAcessivel.csproj
   ModPrincipal.cs         o script: iniciar, tick, teclas, encerrar
   Localizacao.cs          recurso: onde estou, data e hora
+  ProtecaoOnline.cs       recurso: aviso ao entrar no GTA Online
   Configuracao.cs         gtaAcessivel.json e nomes das ações
   Tolk.cs                 ponte direta pro Tolk.dll
   Core/                   peças que todo recurso usa
@@ -113,6 +134,7 @@ GTA/                      o projeto do mod
     Log.cs                gtaAcessivel.log
     Caminhos.cs           pastas do mod
   scripts/                dados do mod (mapas, tabelas), vão pra scripts\GtaAcessivel\
+Iniciador/                IniciadorGtaAcessivel.exe, fala ao abrir e ao fechar o jogo
 RecursosExternos/
   native/                 Tolk e clientes de leitor de tela (fora do Git)
   sons/                   sons .wav do mod

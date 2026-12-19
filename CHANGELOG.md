@@ -8,6 +8,8 @@
 - Ctrl+NumPad 0: data e hora do jogo.
 - Ctrl+NumPad 2: liga e desliga as teclas do mod.
 - Ctrl+Shift+NumPad 0: recarrega a configuração.
+- Aviso por voz quando o jogo começa a entrar no GTA Online: "não é possível jogar online com o mod ligado".
+- IniciadorGtaAcessivel.exe: abre o GTA V falando, e quando o jogo fecha diz se foi porque entrou no Online.
 - Integração com Claude Code: CLAUDE.md, agentes, skills e regras em `.claude/`.
 - Workflows do GitHub: build a cada push e PR, e Claude Code ao escrever @claude.
 - Modelos de issue em português.

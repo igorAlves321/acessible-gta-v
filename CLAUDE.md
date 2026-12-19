@@ -14,6 +14,7 @@ Projeto privado, feito pelo Igor e um amigo. Os dois são cegos e usam NVDA. Esc
 2. **Tudo o que o mod faz é ouvido, não visto.** Um recurso que falha calado é igual a um que nunca existiu. Erro tem que virar fala (`Fala.Pedir(..., PrioridadeDaFala.Critica)`) e linha no log. Um texto errado é pior que nenhum texto.
 3. **Só modo história.** Nunca escreva nada que funcione no GTA Online ou ajude a burlar o anti-cheat.
 4. **Nada de dados pessoais** em log, config ou commit.
+5. **Commits sem coautoria do Claude.** Não adicione a linha `Co-Authored-By` nem "Generated with Claude Code" em commits e PRs deste repo. O Igor pediu assim.
 
 ## Comandos
 
@@ -36,6 +37,8 @@ dotnet build -c Release
 - `GTA/Core/Sons.cs`: toca `.wav` de `scripts\GtaAcessivel\sons\` com NAudio.
 - `GTA/Core/Teclas.cs`: lê "Ctrl+NumPad0" e acha a ação de uma tecla.
 - `GTA/Core/Log.cs` e `Caminhos.cs`: log em `ModSettings\gtaAcessivel.log`, e as pastas.
+- `GTA/ProtecaoOnline.cs`: percebe a troca pro GTA Online, fala o aviso e grava `ModSettings\gtaAcessivel-online.txt`.
+- `Iniciador/`: o `IniciadorGtaAcessivel.exe`, um programa separado do mod que fica na pasta do `GTA5.exe`. Fala ao abrir o jogo (o mod só roda depois que o modo história carrega) e, quando o jogo fecha, explica por voz se foi por causa do Online (lendo a marca acima). Usa o mesmo `GTA/Tolk.cs`.
 - `GTA/scripts/`: dados do mod, copiados pra `scripts\GtaAcessivel\`.
 - `RecursosExternos/native/`: Tolk e clientes de leitor (fora do Git). `RecursosExternos/sons/`: os `.wav`.
 - `docs/planos/`: um arquivo por plano ou etapa. `CHANGELOG.md`: toda mudança visível entra lá.
@@ -58,6 +61,8 @@ dotnet build -c Release
 - **GTA V Enhanced** não roda Script Hook V. Só Legacy.
 - **Script Hook V** quebra a cada atualização do jogo até sair versão nova. "Parou de falar depois de atualizar o jogo" quase sempre é isso.
 - **NumLock** desligado transforma NumPad0 em Insert: a tecla do mod não dispara.
+- **Antes do modo história carregar, o mod não roda.** O Script Hook V só executa scripts dentro da partida. Tela inicial, escolha de modo e carregamento ficam com o iniciador.
+- **No GTA Online o Script Hook V fecha o jogo.** O mod não impede isso e não deve tentar. Ele só avisa.
 - `GET_NAME_OF_ZONE` devolve código ("DOWNT"); o nome vem de `Game.GetLocalizedString`.
 
 ## Agentes e skills

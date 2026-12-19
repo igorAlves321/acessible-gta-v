@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GtaAcessivel", "GTA\GtaAcessivel.csproj", "{70D7045E-0496-4EC2-B6AA-4B580A3CACC5}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Iniciador", "Iniciador\Iniciador.csproj", "{C850D323-B9B1-4791-B06C-FE277028082E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +20,9 @@ Global
 		{70D7045E-0496-4EC2-B6AA-4B580A3CACC5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{70D7045E-0496-4EC2-B6AA-4B580A3CACC5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{70D7045E-0496-4EC2-B6AA-4B580A3CACC5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C850D323-B9B1-4791-B06C-FE277028082E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C850D323-B9B1-4791-B06C-FE277028082E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C850D323-B9B1-4791-B06C-FE277028082E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C850D323-B9B1-4791-B06C-FE277028082E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

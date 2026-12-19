@@ -42,10 +42,12 @@ namespace GtaAcessivel
                 {
                     _anunciado = true;
                     if (_config.AnunciarAoCarregar)
-                        Fala.Pedir("GTA Acessível carregado.");
+                        Fala.Pedir("GTA Acessível carregado. Modo história.");
                 }
 
-                // Recursos que rodam todo frame entram aqui, ex.: TickNavegacao();
+                // Recursos que rodam todo frame entram aqui.
+                if (_anunciado)
+                    TickProtecaoOnline();
             }
             catch (Exception ex)
             {

@@ -9,5 +9,6 @@
       "Bash(git show:*)",
       "Bash(git branch:*)"
     ]
-  }
+  },
+  "includeCoAuthoredBy": false
 }

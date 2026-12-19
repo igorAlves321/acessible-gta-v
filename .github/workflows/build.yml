@@ -52,4 +52,6 @@ jobs:
           path: |
             GTA/bin/Release/*.dll
             GTA/bin/Release/GtaAcessivel/
+            Iniciador/bin/Release/IniciadorGtaAcessivel.exe
+            Iniciador/bin/Release/IniciadorGtaAcessivel.exe.config
           retention-days: 7
