@@ -7,6 +7,7 @@
 - NumPad asterisco: piloto automático de carro. Vai até o waypoint ou passeia se não tiver um, troca de destino se o waypoint mudar, refaz a rota se travar e avisa na chegada. Setas esquerda e direita mudam a velocidade de 10 em 10 km/h.
 - NumPad Mais e NumPad Menos: andam pelos marcadores do mapa, falam nome, distância e direção, marcam o waypoint e ligam o bipe até o marcador.
 - NumPad ponto: um toque fala pra onde você está virado; dois toques ligam e desligam o bipe que guia até o waypoint ou o marcador mais perto.
+- Ctrl+NumPad asterisco: assistente de direção no modo Assistivo. Calcula o tempo até bater no que está à frente, avisa com um tom que sobe, zumbe e freia sozinho antes da batida, e segura o acelerador quando você está parado colado num obstáculo (com um ronco grave). Tons e volume configuráveis.
 
 ## 0.1.0 (não testada no jogo)
 

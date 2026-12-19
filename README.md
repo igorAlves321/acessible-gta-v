@@ -103,6 +103,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | NumPad Menos | Mesmo que o NumPad Mais, mas volta pro marcador anterior |
 | NumPad ponto, um toque | Fala pra onde você está virado (norte, nordeste...) |
 | NumPad ponto, dois toques | Liga ou desliga o bipe que guia até o waypoint. Sem waypoint, guia até o marcador mais perto |
+| Ctrl+NumPad asterisco | Liga e desliga o assistente de direção (modo Assistivo) |
 
 As listas vão do mais perto pro mais longe. Cada item diz o que é, a distância em metros e a direção na bússola, e a altura quando está 2 metros ou mais acima ou abaixo de você. O nome do veículo vem do próprio jogo. Pessoas são ditas pelo tipo (Homem, Mulher, Policial, Michael...). Objetos ainda não têm nome, só o tamanho. Se tiver mais itens que o limite, a lista termina com "e mais 3".
 
@@ -120,6 +121,18 @@ No banco do motorista de um carro, moto ou caminhão, o NumPad asterisco passa a
 
 Avião, helicóptero, barco e a pé ainda não têm piloto.
 
+### Assistente de direção
+
+Vem desligado. Ctrl+NumPad asterisco liga o modo Assistivo e guarda a escolha na configuração. Nele, você dirige e o mod olha à frente do carro: calcula em quanto tempo você bate no que está lá (carro, pessoa, parede, objeto) e avisa ou freia conforme esse tempo. Quanto mais rápido você vai, mais cedo ele age. Com o piloto automático ligado, o assistente fica quieto.
+
+Os três tons:
+
+- **Tom limpo que sobe:** tem algo à frente, a uns 3 segundos ou menos. Quanto mais agudo e rápido, mais perto.
+- **Zumbido fixo:** freia agora. Começa uns 1,8 segundo antes da batida e fica mais rápido e mais alto.
+- **Ronco grave:** você está parado, colado num obstáculo, e tentando acelerar. O mod segura o acelerador até o caminho abrir. Dá pra dar ré normalmente.
+
+Quando ele freia sozinho, fala "Freio automático". Ele ainda não vira o volante, não olha pra trás na ré e não avisa curva, contramão nem cruzamento.
+
 ## Configuração
 
 O `gtaAcessivel.json` fica assim:
@@ -131,6 +144,10 @@ O `gtaAcessivel.json` fica assim:
   "RaioDasListasDeProximidade": 25.0,
   "LimiteDeItensNasListas": 10,
   "DetalharListasDeProximidade": false,
+  "ModoDoAssistenteDeDirecao": "Desligado",
+  "TonsDoAssistenteDeDirecao": true,
+  "VolumeDosTonsDoAssistente": 0.5,
+  "SegurarAceleradorColadoEmObstaculo": true,
   "Teclas": {
     "FalarLocalizacao": "NumPad0",
     "FalarDataEHora": "Ctrl+NumPad0",
@@ -145,7 +162,8 @@ O `gtaAcessivel.json` fica assim:
     "DiminuirVelocidadeDoPiloto": "Left",
     "ProximoMarcador": "Add",
     "MarcadorAnterior": "Subtract",
-    "DirecaoERastreamento": "Decimal"
+    "DirecaoERastreamento": "Decimal",
+    "AlternarAssistenteDeDirecao": "Ctrl+Multiply"
   }
 }
 ```
@@ -155,6 +173,10 @@ O `gtaAcessivel.json` fica assim:
 - **RaioDasListasDeProximidade:** até quantos metros as listas procuram.
 - **LimiteDeItensNasListas:** quantos itens cada lista lê no máximo.
 - **DetalharListasDeProximidade:** com `true`, as listas dizem o que pessoas e veículos estão fazendo (andando, dirigindo, parado, velocidade, quantas pessoas dentro, sirene) e se a porta está aberta, fechada ou trancada.
+- **ModoDoAssistenteDeDirecao:** `Desligado` ou `Assistivo`.
+- **TonsDoAssistenteDeDirecao:** com `false`, os três tons do assistente param. A fala continua.
+- **VolumeDosTonsDoAssistente:** de 0 a 1.
+- **SegurarAceleradorColadoEmObstaculo:** com `false`, o assistente não segura o carro parado perto de um obstáculo.
 - **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L` (no teclado numérico, `Add` é o Mais, `Subtract` é o Menos e `Decimal` é o ponto). Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
 
 Depois de mudar o arquivo, aperte Ctrl+Shift+NumPad 0 no jogo.
@@ -169,11 +191,14 @@ GTA/                      o projeto do mod
   Proximidades.cs         recurso: listas de veículos, portas, pessoas e objetos por perto
   Marcadores.cs           recurso: marcadores do mapa, waypoint e bipe até o alvo
   ProtecaoOnline.cs       recurso: aviso ao entrar no GTA Online
+  PilotoAutomatico.cs     recurso: piloto automático de carro até o waypoint
+  AssistenteDeDirecao.cs  recurso: assistente de direção (avisa e freia antes de bater)
   Configuracao.cs         gtaAcessivel.json e nomes das ações
   Tolk.cs                 ponte direta pro Tolk.dll
   Core/                   peças que todo recurso usa
     Fala.cs               fala com prioridade (Ambiente, Informativa, Crítica)
     Sons.cs               toca os .wav com o NAudio
+    Tons.cs               gera tons na hora (avisos que mudam de altura)
     Teclas.cs             converte "Ctrl+NumPad0" em tecla e acha a ação
     Log.cs                gtaAcessivel.log
     Caminhos.cs           pastas do mod

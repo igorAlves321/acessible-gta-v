@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
 
 namespace GtaAcessivel
 {
@@ -26,6 +27,19 @@ namespace GtaAcessivel
         /// <summary>Nas listas, diz o que pessoas e veículos estão fazendo e se a porta está aberta.</summary>
         public bool DetalharListasDeProximidade { get; set; } = false;
 
+        /// <summary>Assistente de direção: "Desligado" ou "Assistivo" (avisa e freia antes de bater).</summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public ModoDoAssistente ModoDoAssistenteDeDirecao { get; set; } = ModoDoAssistente.Desligado;
+
+        /// <summary>Toca os tons de aviso do assistente de direção. Não mexe na fala.</summary>
+        public bool TonsDoAssistenteDeDirecao { get; set; } = true;
+
+        /// <summary>Volume dos tons do assistente, de 0 a 1.</summary>
+        public float VolumeDosTonsDoAssistente { get; set; } = 0.5f;
+
+        /// <summary>Parado e colado num obstáculo à frente, o assistente não deixa acelerar.</summary>
+        public bool SegurarAceleradorColadoEmObstaculo { get; set; } = true;
+
         /// <summary>
         /// Tecla de cada ação. O valor é o nome da tecla do Windows Forms
         /// (ex.: "NumPad0", "F9", "L"), com Ctrl, Shift ou Alt opcionais
@@ -47,6 +61,7 @@ namespace GtaAcessivel
             [Acoes.ProximoMarcador] = "Add",
             [Acoes.MarcadorAnterior] = "Subtract",
             [Acoes.DirecaoERastreamento] = "Decimal",
+            [Acoes.AlternarAssistenteDeDirecao] = "Ctrl+Multiply",
         };
 
         public static Configuracao Carregar()
@@ -113,5 +128,6 @@ namespace GtaAcessivel
         public const string ProximoMarcador = "ProximoMarcador";
         public const string MarcadorAnterior = "MarcadorAnterior";
         public const string DirecaoERastreamento = "DirecaoERastreamento";
+        public const string AlternarAssistenteDeDirecao = "AlternarAssistenteDeDirecao";
     }
 }
