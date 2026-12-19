@@ -35,13 +35,17 @@ namespace GtaAcessivel
             MenuDeFuncoes.Criar(),
             MenuDosExtras.Criar(_tumulto, _bebida, _apagador),
             MenuDosSegurancas.Criar(Segurancas),
+            CriarMenuDoIdioma(),
         };
 
         private void TrocarDeMenu(int passo)
         {
             _indiceDoMenu = Numeros.AndarEmCirculo(_indiceDoMenu, passo, _menus.Length);
-            Fala.Pedir("Menu " + MenuAtual.Titulo + ". " + MenuAtual.DescreverItemAtual());
+            Fala.Pedir(DescreverMenuAtual());
         }
+
+        private string DescreverMenuAtual() =>
+            Texto.De("Menu {0}.", MenuAtual.Titulo) + " " + MenuAtual.DescreverItemAtual();
 
         private void AndarNoMenu(int passo)
         {
@@ -67,8 +71,8 @@ namespace GtaAcessivel
         {
             bool comecou = _acompanhamento.Alternar(item);
             Fala.Pedir(comecou
-                ? "Acompanhando " + item.Descrever() + "."
-                : "Parei de acompanhar " + item.Nome + ".");
+                ? Texto.De("Acompanhando {0}.", item.Descrever())
+                : Texto.De("Parei de acompanhar {0}.", item.Nome));
         }
 
         private void TickAcompanhamento()

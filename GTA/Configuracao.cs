@@ -15,6 +15,9 @@ namespace GtaAcessivel
         /// <summary>A configuração em uso, pros menus, que são criados antes de ela ser lida.</summary>
         public static Configuracao Atual { get; set; }
 
+        /// <summary>Idioma da fala: "Automatico" (o do Windows) ou o nome de um arquivo da pasta idiomas ("pt", "en", "es").</summary>
+        public string Idioma { get; set; } = GtaAcessivel.Idioma.Automatico;
+
         /// <summary>Usa a voz do Windows (SAPI) se nenhum leitor de tela estiver aberto.</summary>
         public bool UsarSapiSeNaoHouverLeitor { get; set; } = true;
 
@@ -104,7 +107,10 @@ namespace GtaAcessivel
             [Acoes.EscolherItem] = "NumPad2",
         };
 
-        /// <param name="erro">O que falar se o arquivo existe mas não deu pra ler, ou null.</param>
+        /// <param name="erro">
+        /// O que falar se o arquivo existe mas não deu pra ler, ou null. Vem em português,
+        /// porque o idioma só é conhecido depois de ler a configuração.
+        /// </param>
         public static Configuracao Carregar(out string erro)
         {
             erro = null;
@@ -149,7 +155,9 @@ namespace GtaAcessivel
             catch (Exception ex)
             {
                 Log.Erro("Não deu pra ler " + arquivo + ".", ex);
-                erro = "Erro no arquivo de configuração." + (GuardarCopiaComErro(arquivo) ? " Guardei uma cópia dele." : "");
+                erro = GuardarCopiaComErro(arquivo)
+                    ? "Erro no arquivo de configuração. Guardei uma cópia dele."
+                    : "Erro no arquivo de configuração.";
                 return padrao;
             }
         }
@@ -181,7 +189,7 @@ namespace GtaAcessivel
             catch (Exception ex)
             {
                 Log.Erro("Não deu pra salvar a configuração.", ex);
-                Fala.Pedir("Não deu pra salvar a configuração. Veja o log.", PrioridadeDaFala.Critica);
+                Fala.Pedir(Texto.De("Não deu pra salvar a configuração. Veja o log."), PrioridadeDaFala.Critica);
             }
         }
     }

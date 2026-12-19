@@ -42,9 +42,9 @@ namespace GtaAcessivel
             {
                 Vehicle veiculo = Veiculos.AtualDe(Game.Player.Character);
                 if (veiculo == null)
-                    Fala.Pedir("Você está a pé. Entre num veículo primeiro.");
+                    Fala.Pedir(Texto.De("Você está a pé. Entre num veículo primeiro."));
                 else if (veiculo.IsDead)
-                    Fala.Pedir("O veículo está destruído, não tem conserto.");
+                    Fala.Pedir(Texto.De("O veículo está destruído, não tem conserto."));
                 else
                     acao(veiculo);
             });
@@ -57,20 +57,20 @@ namespace GtaAcessivel
             // Garante motor e tanque cheios, que são o que faz o veículo pegar fogo.
             veiculo.EngineHealth = SaudeCheia;
             veiculo.PetrolTankHealth = SaudeCheia;
-            Fala.Pedir(Veiculos.Nome(veiculo) + " reparado.");
+            Fala.Pedir(Texto.De("{0} reparado.", Veiculos.Nome(veiculo)));
         }
 
         private static void Desvirar(Vehicle veiculo)
         {
             if (EstaDePe(veiculo))
             {
-                Fala.Pedir("O veículo não está virado.");
+                Fala.Pedir(Texto.De("O veículo não está virado."));
                 return;
             }
 
             if (veiculo.HeightAboveGround > AlturaMaximaParaDesvirar)
             {
-                Fala.Pedir("O veículo está longe do chão. Não dá pra desvirar agora.");
+                Fala.Pedir(Texto.De("O veículo está longe do chão. Não dá pra desvirar agora."));
                 return;
             }
 
@@ -78,7 +78,7 @@ namespace GtaAcessivel
             veiculo.Velocity = Vector3.Zero;
             veiculo.PositionNoOffset = veiculo.Position + new Vector3(0f, 0f, FolgaAoDesvirar);
             veiculo.PlaceOnGround();
-            Fala.Pedir(EstaDePe(veiculo) ? "Veículo desvirado." : "Não deu pra desvirar o veículo aqui.");
+            Fala.Pedir(EstaDePe(veiculo) ? Texto.De("Veículo desvirado.") : Texto.De("Não deu pra desvirar o veículo aqui."));
         }
 
         private static bool EstaDePe(Vehicle veiculo) => veiculo.UpVector.Z > InclinacaoDePe;
@@ -88,7 +88,7 @@ namespace GtaAcessivel
             Ped eu = Game.Player.Character;
             eu.Health = eu.MaxHealth;
             eu.Armor = Game.Player.MaxArmor;
-            Fala.Pedir("Vida e colete cheios.");
+            Fala.Pedir(Texto.De("Vida e colete cheios."));
         }
 
         private static string LerProcurado() => MenuDoJogador.Estrelas(Game.Player.WantedLevel);
@@ -99,26 +99,26 @@ namespace GtaAcessivel
             int novo = atual + passo;
             if (novo < 0)
             {
-                Fala.Pedir("Você já está sem estrelas.");
+                Fala.Pedir(Texto.De("Você já está sem estrelas."));
                 return;
             }
 
             // Em algumas missões o jogo limita ou desliga a polícia.
             if (novo > Game.MaxWantedLevel)
             {
-                Fala.Pedir("O jogo não deixa passar de " + MenuDoJogador.Estrelas(atual) + " agora.");
+                Fala.Pedir(Texto.De("O jogo não deixa passar de {0} agora.", MenuDoJogador.Estrelas(atual)));
                 return;
             }
 
             Game.Player.WantedLevel = novo;
-            Fala.Pedir("Procurado: " + MenuDoJogador.Estrelas(novo) + ".");
+            Fala.Pedir(Texto.De("Procurado: {0}.", MenuDoJogador.Estrelas(novo)));
         }
 
         private static void MarcarWaypointAqui()
         {
             Vector3 aqui = Game.Player.Character.Position;
             World.WaypointPosition = aqui;
-            Fala.Pedir("Waypoint marcado aqui. " + ModPrincipal.DescreverLugar(aqui) + ".");
+            Fala.Pedir(Texto.De("Waypoint marcado aqui. {0}.", ModPrincipal.DescreverLugar(aqui)));
         }
     }
 }

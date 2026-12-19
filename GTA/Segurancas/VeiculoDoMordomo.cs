@@ -56,7 +56,7 @@ namespace GtaAcessivel
         public string Descrever()
         {
             return Atual == null
-                ? "nenhum"
+                ? Texto.De("nenhum")
                 : Veiculos.Nome(Atual) + ", " + TextoDePosicao.NoChaoAte(Atual.Position);
         }
 
@@ -65,7 +65,7 @@ namespace GtaAcessivel
         {
             if (Atual == null)
             {
-                Fala.Pedir("O mordomo não trouxe nenhum veículo.");
+                Fala.Pedir(Texto.De("O mordomo não trouxe nenhum veículo."));
                 return;
             }
 

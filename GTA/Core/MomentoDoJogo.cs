@@ -16,17 +16,17 @@ namespace GtaAcessivel
         public static string MotivoPraNaoAgir()
         {
             if (Game.IsLoading || Game.IsPaused)
-                return "Espere o jogo voltar.";
+                return Texto.De("Espere o jogo voltar.");
 
             Ped eu = Game.Player.Character;
             if (!eu.Exists() || eu.IsDead)
-                return "Você está morto. Espere voltar.";
+                return Texto.De("Você está morto. Espere voltar.");
             if (Function.Call<bool>(Hash.IS_CUTSCENE_PLAYING))
-                return "Agora não dá, está passando uma cena.";
+                return Texto.De("Agora não dá, está passando uma cena.");
             if (Function.Call<bool>(Hash.IS_PLAYER_SWITCH_IN_PROGRESS))
-                return "Agora não dá, está trocando de personagem.";
+                return Texto.De("Agora não dá, está trocando de personagem.");
 
-            return Game.Player.CanControlCharacter ? null : "Agora não dá, o jogo está no controle do personagem.";
+            return Game.Player.CanControlCharacter ? null : Texto.De("Agora não dá, o jogo está no controle do personagem.");
         }
     }
 }

@@ -65,13 +65,13 @@ namespace GtaAcessivel
             switch (modo)
             {
                 case ModoDoAssistente.Assistivo:
-                    return "Assistente de direção assistivo. Ele avisa e freia antes de bater.";
+                    return Texto.De("Assistente de direção assistivo. Ele avisa e freia antes de bater.");
                 case ModoDoAssistente.Completo:
-                    return "Assistente de direção completo. Você acelera, e ele segura o carro na faixa, "
+                    return Texto.De("Assistente de direção completo. Você acelera, e ele segura o carro na faixa, "
                         + "reduz antes das curvas e mantém distância do carro da frente. "
-                        + "Mexeu no volante, o controle é seu.";
+                        + "Mexeu no volante, o controle é seu.");
                 default:
-                    return "Assistente de direção desligado.";
+                    return Texto.De("Assistente de direção desligado.");
             }
         }
 

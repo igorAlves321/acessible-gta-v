@@ -46,8 +46,8 @@ namespace GtaAcessivel
         }
 
         protected override string SituacaoDoTrabalho => _carga != null
-            ? "buscando um carro"
-            : "trazendo " + _guardado.Descrever();
+            ? Texto.De("buscando um carro")
+            : Texto.De("trazendo {0}", _guardado.Descrever());
 
         public void TrazerNovo(Seguranca mordomo)
         {
@@ -60,7 +60,7 @@ namespace GtaAcessivel
 
             Comecar(mordomo, null);
             _carga = new CargaDeModelo(ModeloNovo);
-            Fala.Pedir("O mordomo foi buscar um carro.");
+            Fala.Pedir(Texto.De("O mordomo foi buscar um carro."));
         }
 
         public void TrazerUltimo(Seguranca mordomo)
@@ -79,7 +79,7 @@ namespace GtaAcessivel
             bool longe = Geometria.Distancia2D(aqui, partida) > LongeDemaisPraDirigir;
             if (longe && !PontoDePartida.Tentar(aqui, out partida, out rumo))
             {
-                Fala.Pedir("Não achei rua livre pro mordomo chegar aqui.");
+                Fala.Pedir(Texto.De("Não achei rua livre pro mordomo chegar aqui."));
                 return;
             }
 
@@ -100,11 +100,11 @@ namespace GtaAcessivel
             if (_carga != null)
                 EsperarModelo();
             else if (!Veiculo.Exists() || Veiculo.IsDead)
-                Terminar("O veículo do mordomo quebrou.", PrioridadeDaFala.Critica);
+                Terminar(Texto.De("O veículo do mordomo quebrou."), PrioridadeDaFala.Critica);
             else if (Game.Player.Character.IsInVehicle(Veiculo))
-                Terminar("Você entrou no veículo. O mordomo vai descer.");
+                Terminar(Texto.De("Você entrou no veículo. O mordomo vai descer."));
             else if (!AoVolante)
-                Terminar("O mordomo perdeu o volante. " + _guardado.Descrever() + ".", PrioridadeDaFala.Critica);
+                Terminar(Texto.De("O mordomo perdeu o volante.") + " " + _guardado.Descrever() + ".", PrioridadeDaFala.Critica);
             else
                 Dirigir();
         }
@@ -120,27 +120,27 @@ namespace GtaAcessivel
         {
             Ped eu = Game.Player.Character;
             if (eu.IsInVehicle())
-                return "Você já está num veículo. Desça primeiro.";
+                return Texto.De("Você já está num veículo. Desça primeiro.");
             if (Corpo.EmInterior(eu))
-                return "Vá pra rua pro mordomo trazer o veículo.";
+                return Texto.De("Vá pra rua pro mordomo trazer o veículo.");
 
-            return AtualizarRua() ? null : "Não tem rua perto de você. Vá pra perto de uma.";
+            return AtualizarRua() ? null : Texto.De("Não tem rua perto de você. Vá pra perto de uma.");
         }
 
         private static string MotivoDoVeiculo(Vehicle veiculo)
         {
             if (veiculo == null || !veiculo.Exists())
-                return "Seu último veículo não existe mais. Peça um carro novo.";
+                return Texto.De("Seu último veículo não existe mais. Peça um carro novo.");
             if (veiculo.IsDead)
-                return "Seu último veículo está destruído. Peça um carro novo.";
+                return Texto.De("Seu último veículo está destruído. Peça um carro novo.");
             if (!Veiculos.EhDeRua(veiculo) || veiculo.ClassType == VehicleClass.Cycles)
-                return "O mordomo só traz carro, moto ou caminhão.";
+                return Texto.De("O mordomo só traz carro, moto ou caminhão.");
             if (!veiculo.IsSeatFree(VehicleSeat.Driver) || veiculo.PassengerCount > 0)
-                return "Tem gente no seu último veículo.";
+                return Texto.De("Tem gente no seu último veículo.");
 
             Ped eu = Game.Player.Character;
             return Geometria.Distancia2D(eu.Position, veiculo.Position) <= JaEstaPerto
-                ? "Seu último veículo já está perto: " + TextoDePosicao.NoChaoAte(veiculo.Position) + "."
+                ? Texto.De("Seu último veículo já está perto: {0}.", TextoDePosicao.NoChaoAte(veiculo.Position))
                 : null;
         }
 
@@ -163,9 +163,9 @@ namespace GtaAcessivel
                 return;
 
             if (_carga.Estado == EstadoDaCarga.Falhou)
-                Terminar("O jogo não carregou o carro do mordomo.", PrioridadeDaFala.Critica);
+                Terminar(Texto.De("O jogo não carregou o carro do mordomo."), PrioridadeDaFala.Critica);
             else if (!PontoDePartida.Tentar(Game.Player.Character.Position, out Vector3 partida, out float rumo))
-                Terminar("Não achei rua livre pro mordomo chegar aqui.", PrioridadeDaFala.Critica);
+                Terminar(Texto.De("Não achei rua livre pro mordomo chegar aqui."), PrioridadeDaFala.Critica);
             else
                 CriarCarro(partida, rumo);
         }
@@ -175,7 +175,7 @@ namespace GtaAcessivel
             Vehicle novo = World.CreateVehicle(_carga.Modelo, partida, rumo);
             if (novo == null || !novo.Exists())
             {
-                Terminar("O jogo não deixou criar o carro do mordomo.", PrioridadeDaFala.Critica);
+                Terminar(Texto.De("O jogo não deixou criar o carro do mordomo."), PrioridadeDaFala.Critica);
                 return;
             }
 
@@ -199,7 +199,7 @@ namespace GtaAcessivel
             _rota.Preparar(Mordomo.Pessoa, Veiculo);
             AtualizarRua();
             _rota.IrPara(_rua, VelocidadeNoCaminho);
-            Fala.Pedir("Mordomo a caminho com " + _guardado.Descrever() + ".");
+            Fala.Pedir(Texto.De("Mordomo a caminho com {0}.", _guardado.Descrever()));
         }
 
         private void Dirigir()
@@ -212,11 +212,11 @@ namespace GtaAcessivel
 
             AndamentoDaRota andamento = _rota.Conferir();
             if (andamento == AndamentoDaRota.Chegou)
-                Entregar("Mordomo chegou. ");
+                Entregar(Texto.De("Mordomo chegou."));
             else if (andamento == AndamentoDaRota.Refeita && !_tentativas.PodeTentar(Veiculo.Position))
-                Entregar("O mordomo não consegue chegar mais perto. ");
+                Entregar(Texto.De("O mordomo não consegue chegar mais perto."));
             else if (Game.GameTime - _saiuEm > LimiteDaEntregaMs)
-                Entregar("O mordomo demorou demais e parou. ");
+                Entregar(Texto.De("O mordomo demorou demais e parou."));
         }
 
         private void AvisarSeEstaChegando(Ped eu)
@@ -226,12 +226,12 @@ namespace GtaAcessivel
 
             _avisouChegando = true;
             _rota.MudarVelocidade(VelocidadePerto);
-            Fala.Pedir("Mordomo chegando, " + TextoDePosicao.NoChaoAte(Veiculo.Position) + ".");
+            Fala.Pedir(Texto.De("Mordomo chegando, {0}.", TextoDePosicao.NoChaoAte(Veiculo.Position)));
         }
 
         private void Entregar(string comeco)
         {
-            Terminar(comeco + _guardado.Descrever() + ".", PrioridadeDaFala.Critica);
+            Terminar(comeco + " " + _guardado.Descrever() + ".", PrioridadeDaFala.Critica);
             Veiculo.SoundHorn(BuzinadaDeChegadaMs);
         }
     }

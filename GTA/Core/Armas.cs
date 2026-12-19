@@ -10,8 +10,8 @@ namespace GtaAcessivel
         public static string Nome(Weapon arma)
         {
             return arma.Group == WeaponGroup.Unarmed
-                ? "desarmado"
-                : TextoDoJogo.Ler(() => arma.LocalizedName) ?? "sem nome no jogo";
+                ? Texto.De("desarmado")
+                : TextoDoJogo.Ler(() => arma.LocalizedName) ?? Texto.De("sem nome no jogo");
         }
 
         /// <summary>"12 no pente, 48 de reserva", ou só a quantidade no que é de arremessar.</summary>
@@ -21,13 +21,13 @@ namespace GtaAcessivel
             {
                 case WeaponGroup.Unarmed:
                 case WeaponGroup.Melee:
-                    return "esta arma não usa";
+                    return Texto.De("esta arma não usa");
                 case WeaponGroup.Thrown:
                     return arma.Ammo.ToString();
                 default:
                     // Ammo é o total, contando o que já está no pente.
                     int noPente = arma.AmmoInClip;
-                    return noPente + " no pente, " + Math.Max(0, arma.Ammo - noPente) + " de reserva";
+                    return Texto.De("{0} no pente, {1} de reserva", noPente, Math.Max(0, arma.Ammo - noPente));
             }
         }
 

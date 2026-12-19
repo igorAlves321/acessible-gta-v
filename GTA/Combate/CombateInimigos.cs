@@ -86,10 +86,10 @@ namespace GtaAcessivel
                     Fala.Pedir(Resumir(inimigos));
                     break;
                 case AvisoDeInimigos.SumiramMasProcurado:
-                    Fala.Pedir("Nenhum inimigo por perto, mas a polícia ainda procura você.");
+                    Fala.Pedir(Texto.De("Nenhum inimigo por perto, mas a polícia ainda procura você."));
                     break;
                 case AvisoDeInimigos.PerigoAcabou:
-                    Fala.Pedir("O perigo acabou.");
+                    Fala.Pedir(Texto.De("O perigo acabou."));
                     break;
             }
         }
@@ -97,8 +97,8 @@ namespace GtaAcessivel
         /// <summary>"3 inimigos. Policial, 20 metros, à direita."</summary>
         private static string Resumir(List<Ped> inimigos)
         {
-            string quantos = inimigos.Count == 1 ? "1 inimigo. " : inimigos.Count + " inimigos. ";
-            return quantos + DescreverPosicao(inimigos[0]) + ".";
+            string quantos = inimigos.Count == 1 ? Texto.De("1 inimigo.") : Texto.De("{0} inimigos.", inimigos.Count);
+            return quantos + " " + DescreverPosicao(inimigos[0]) + ".";
         }
 
         private static string DescreverPosicao(Ped pessoa)

@@ -58,7 +58,7 @@ namespace GtaAcessivel
                 if (Game.GameTime - _ultimaFalaDoFreio > IntervaloEntreFalasDoFreioMs)
                 {
                     _ultimaFalaDoFreio = Game.GameTime;
-                    Fala.Pedir("Freio automático.");
+                    Fala.Pedir(Texto.De("Freio automático."));
                 }
             }
             else if (tempo >= TempoParaSoltarOFreio || velocidadeFrente < VelocidadeParadoAssistente)
@@ -98,7 +98,7 @@ namespace GtaAcessivel
             if (_segurando && !_avisouBloqueio && JogadorAcelerando())
             {
                 _avisouBloqueio = true;
-                Fala.Pedir("Caminho bloqueado à frente. Dê ré ou espere.");
+                Fala.Pedir(Texto.De("Caminho bloqueado à frente. Dê ré ou espere."));
             }
         }
 

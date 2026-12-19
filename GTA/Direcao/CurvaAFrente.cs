@@ -44,7 +44,7 @@ namespace GtaAcessivel
 
         public Vector3 UltimoNo => _nos[_nos.Count - 1];
 
-        public string Lado => Graus > 0f ? "direita" : "esquerda";
+        public bool PraDireita => Graus > 0f;
 
         /// <summary>O quanto é preciso frear, em m/s², pra chegar na curva na velocidade segura.</summary>
         public float FreadaNecessaria(float velocidade)

@@ -24,7 +24,7 @@ namespace GtaAcessivel
         {
             // O piloto dirigiria pro destino antigo a partir do lugar novo.
             if (TeleporteDoJogador.EmAndamento && _pilotoLigado)
-                DesligarPiloto(new FimDoPiloto("Piloto automático desligado.", PrioridadeDaFala.Informativa), false);
+                DesligarPiloto(new FimDoPiloto(Texto.De("Piloto automático desligado."), PrioridadeDaFala.Informativa), false);
 
             bool estavaIndo = TeleporteDoJogador.EmAndamento;
             TeleporteDoJogador.Tick();
@@ -42,7 +42,7 @@ namespace GtaAcessivel
             catch (Exception ex)
             {
                 Log.Erro("Erro " + onde + ".", ex);
-                Fala.Pedir("Erro " + onde + ".", PrioridadeDaFala.Critica);
+                Fala.Pedir(Texto.De("Erro {0}.", Texto.De(onde)), PrioridadeDaFala.Critica);
                 largar();
             }
         }

@@ -32,7 +32,7 @@ namespace GtaAcessivel
 
                 _avisouErro = true;
                 Log.Erro("Erro " + _onde + ".", ex);
-                Fala.Pedir("Erro " + _onde + ". Veja o log.", PrioridadeDaFala.Critica);
+                Fala.Pedir(Texto.De("Erro {0}. Veja o log.", Texto.De(_onde)), PrioridadeDaFala.Critica);
             }
         }
     }

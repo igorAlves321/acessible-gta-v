@@ -59,28 +59,28 @@ namespace GtaAcessivel
 
             Log.Info("Encostando a " + veiculo.Speed.ToString("F1") + " m/s: faltam "
                 + FaltaDeLado(veiculo).ToString("F1") + " m de lado, trecho de " + _caminho.Atual);
-            Fala.Pedir("Encostando à direita. Freio ou volante cancela.");
+            Fala.Pedir(Texto.De("Encostando à direita. Freio ou volante cancela."));
         }
 
         /// <summary>Null se dá pra encostar; senão, a frase que explica por que não.</summary>
         private string PorQueNaoEncostar(Vehicle veiculo)
         {
             if (_pilotoLigado)
-                return "Desligue o piloto automático antes de encostar.";
+                return Texto.De("Desligue o piloto automático antes de encostar.");
             if (veiculo == null)
-                return "Sente no banco do motorista de um carro pra encostar.";
+                return Texto.De("Sente no banco do motorista de um carro pra encostar.");
             if (_viaFalhou || _volantePerdido)
-                return "O assistente de direção teve um erro. Troque o modo dele pra tentar de novo.";
+                return Texto.De("O assistente de direção teve um erro. Troque o modo dele pra tentar de novo.");
             if (!_caminho.Confiavel)
-                return "Não sei onde está a pista aqui. Não dá pra encostar.";
+                return Texto.De("Não sei onde está a pista aqui. Não dá pra encostar.");
             if (_caminho.Atual.Sentido == SentidoDaVia.Desconhecido)
-                return "Não sei pra que lado esta rua anda. Não dá pra encostar.";
+                return Texto.De("Não sei pra que lado esta rua anda. Não dá pra encostar.");
             if (_caminho.Atual.Sentido == SentidoDaVia.Contra || EstaNaContramao(_caminho.Atual, veiculo.Position))
-                return "Você está na contramão. Volte pra sua faixa antes de encostar.";
+                return Texto.De("Você está na contramão. Volte pra sua faixa antes de encostar.");
 
             bool jaEncostado = veiculo.Speed < VelocidadeParadoAssistente
                 && Math.Abs(FaltaDeLado(veiculo)) <= ParadaNaBeira.Encostado;
-            return jaEncostado ? "Você já está encostado." : null;
+            return jaEncostado ? Texto.De("Você já está encostado.") : null;
         }
 
         private void Encostar(Vehicle veiculo, float velocidade)
@@ -97,7 +97,7 @@ namespace GtaAcessivel
             if (_semPistaEncostando.Durou(semPista != null, Game.GameTime, TempoSemPistaPraDesistirMs))
             {
                 Log.Info("Sem pista pra encostar. " + semPista);
-                CancelarEncostar("Perdi a pista.");
+                CancelarEncostar(Texto.De("Perdi a pista."));
                 return;
             }
 
@@ -117,10 +117,10 @@ namespace GtaAcessivel
         private string PorQueCancelarEncostar()
         {
             if (_volante.JogadorComAMao)
-                return "Você pegou o volante.";
+                return Texto.De("Você pegou o volante.");
             if (_freio.JogadorFreando)
-                return "Você freou.";
-            return _parada.Demorou ? "Demorou demais." : null;
+                return Texto.De("Você freou.");
+            return _parada.Demorou ? Texto.De("Demorou demais.") : null;
         }
 
         /// <summary>Rápido, continua na faixa; só vai pro lado depois de reduzir.</summary>
@@ -176,12 +176,12 @@ namespace GtaAcessivel
             float falta = _caminho.Confiavel ? FaltaDeLado(veiculo) : float.NaN;
             Log.Info("Terminei de encostar. Falta de lado: " + falta.ToString("F1") + " m.");
 
-            string texto = "Carro parado.";
+            string texto = Texto.De("Carro parado.");
             if (Math.Abs(falta) <= ParadaNaBeira.Encostado)
-                texto = "Carro encostado.";
+                texto = Texto.De("Carro encostado.");
             else if (falta > 0f)
-                texto = "Carro parado, mas a " + TextoDeDistancia.Metros(falta) + " da beira da pista.";
-            Fala.Pedir(texto + " O volante é seu.", PrioridadeDaFala.Critica);
+                texto = Texto.De("Carro parado, mas a {0} da beira da pista.", TextoDeDistancia.Metros(falta));
+            Fala.Pedir(texto + " " + Texto.De("O volante é seu."), PrioridadeDaFala.Critica);
         }
 
         /// <summary>Para de encostar com o jogador dirigindo: o volante volta pra ele.</summary>
@@ -192,7 +192,7 @@ namespace GtaAcessivel
 
             _encostando = false;
             string explicacao = motivo.Length > 0 ? motivo + " " : "";
-            Fala.Pedir("Encostar cancelado. " + explicacao + "O volante é seu.", PrioridadeDaFala.Critica);
+            Fala.Pedir(Texto.De("Encostar cancelado.") + " " + explicacao + Texto.De("O volante é seu."), PrioridadeDaFala.Critica);
         }
 
         /// <summary>
@@ -208,7 +208,7 @@ namespace GtaAcessivel
             _encostando = false;
             Log.Info("Encostar cancelado: o jogador não está mais dirigindo.");
             if (!_pilotoLigado)
-                Fala.Pedir("Encostar cancelado.");
+                Fala.Pedir(Texto.De("Encostar cancelado."));
         }
     }
 }

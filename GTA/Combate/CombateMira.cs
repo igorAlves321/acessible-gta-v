@@ -48,10 +48,10 @@ namespace GtaAcessivel
                     FalarAlvoPreso(_miraPresa.Alvo, Game.GameTime);
                     break;
                 case MudancaDaMira.PerdeuDeVista:
-                    Fala.Pedir("Perdi o alvo de vista.");
+                    Fala.Pedir(Texto.De("Perdi o alvo de vista."));
                     break;
                 case MudancaDaMira.NaoEhMaisInimigo:
-                    Fala.Pedir("Mira solta.");
+                    Fala.Pedir(Texto.De("Mira solta."));
                     break;
             }
         }
@@ -61,7 +61,7 @@ namespace GtaAcessivel
             bool descritoHaPouco = alvo == _alvoDescrito && agora - _alvoDescritoEm < LembrancaDoAlvoPresoMs;
             _alvoDescrito = alvo;
             _alvoDescritoEm = agora;
-            Fala.Pedir(descritoHaPouco ? "Presa de novo." : "Mira presa. " + DescreverAlvo(alvo) + ".");
+            Fala.Pedir(descritoHaPouco ? Texto.De("Presa de novo.") : Texto.De("Mira presa. {0}.", DescreverAlvo(alvo)));
         }
 
         private bool PodePrenderMira()
@@ -93,11 +93,11 @@ namespace GtaAcessivel
             switch (_vigiaDaMira.Atualizar(naMira, Game.GameTime))
             {
                 case AvisoDaMira.AlvoNovo:
-                    string inimigo = InimigosVivos().Contains(naMira) ? "Inimigo. " : "";
+                    string inimigo = InimigosVivos().Contains(naMira) ? Texto.De("Inimigo.") + " " : "";
                     Fala.Pedir(inimigo + DescreverAlvo(naMira) + ".");
                     break;
                 case AvisoDaMira.AlvoMorreu:
-                    Fala.Pedir("Alvo morto.");
+                    Fala.Pedir(Texto.De("Alvo morto."));
                     break;
             }
         }
@@ -105,9 +105,11 @@ namespace GtaAcessivel
         private static string DescreverAlvo(Ped pessoa)
         {
             float distancia = Game.Player.Character.Position.DistanceTo(pessoa.Position);
-            string veiculo = pessoa.IsInVehicle() ? " no veículo" : "";
-            string morte = pessoa.IsDead ? ", sem vida" : "";
-            return QuemEPessoa(pessoa) + veiculo + morte + ", " + TextoDeDistancia.Metros(distancia);
+            string quem = QuemEPessoa(pessoa);
+            if (pessoa.IsInVehicle())
+                quem = Texto.De("{0} no veículo", quem);
+            string morte = pessoa.IsDead ? ", " + Texto.De("sem vida") : "";
+            return quem + morte + ", " + TextoDeDistancia.Metros(distancia);
         }
     }
 }

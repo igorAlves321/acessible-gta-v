@@ -22,6 +22,10 @@
     <Compile Include="..\GTA\Tolk.cs" Link="Tolk.cs" />
     <!-- E as mesmas pastas, pra marca do Online ser lida onde o mod grava. -->
     <Compile Include="..\GTA\Core\Caminhos.cs" Link="Caminhos.cs" />
+    <!-- O idioma e as traduções também são os do mod. O Idioma anota no log. -->
+    <Compile Include="..\GTA\Idiomas\Idioma.cs" Link="Idioma.cs" />
+    <Compile Include="..\GTA\Idiomas\Texto.cs" Link="Texto.cs" />
+    <Compile Include="..\GTA\Core\Log.cs" Link="Log.cs" />
   </ItemGroup>
 
 </Project>

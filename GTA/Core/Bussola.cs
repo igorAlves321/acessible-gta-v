@@ -18,16 +18,16 @@ namespace GtaAcessivel
         };
 
         /// <summary>Pra onde uma direção aponta, sem preposição ("nordeste").</summary>
-        public static string PontoCardeal(Vector3 direcao) => Pontos[Setor(Graus(direcao.X, direcao.Y))];
+        public static string PontoCardeal(Vector3 direcao) => Texto.De(Pontos[Setor(Graus(direcao.X, direcao.Y))]);
 
         /// <summary>
         /// Ponto cardeal do Heading do GTA, que começa no norte e cresce no
         /// sentido contrário ao do relógio (90 = oeste).
         /// </summary>
-        public static string PontoCardealDoHeading(float heading) => Pontos[Setor(-heading)];
+        public static string PontoCardealDoHeading(float heading) => Texto.De(Pontos[Setor(-heading)]);
 
         /// <summary>Direção de um deslocamento no mapa, pronta pra frase ("a nordeste", "ao sul").</summary>
-        public static string Direcao(float dx, float dy) => PontosComPreposicao[Setor(Graus(dx, dy))];
+        public static string Direcao(float dx, float dy) => Texto.De(PontosComPreposicao[Setor(Graus(dx, dy))]);
 
         /// <summary>Direção de um vetor no mapa, pronta pra frase ("a nordeste", "ao sul").</summary>
         public static string Direcao(Vector3 vetor) => Direcao(vetor.X, vetor.Y);
@@ -38,16 +38,16 @@ namespace GtaAcessivel
             // Graus no sentido do relógio a partir da frente do jogador.
             double graus = Math.Atan2(direita, frente) * 180.0 / Math.PI;
             double absoluto = Math.Abs(graus);
-            string lado = graus > 0 ? "direita" : "esquerda";
+            bool praDireita = graus > 0;
 
             if (absoluto <= 22.5)
                 return "à frente";
             if (absoluto <= 67.5)
-                return "à frente pela " + lado;
+                return praDireita ? Texto.De("à frente pela direita") : Texto.De("à frente pela esquerda");
             if (absoluto <= 112.5)
-                return "à " + lado;
+                return praDireita ? Texto.De("à direita") : Texto.De("à esquerda");
             if (absoluto <= 157.5)
-                return "atrás pela " + lado;
+                return praDireita ? Texto.De("atrás pela direita") : Texto.De("atrás pela esquerda");
             return "atrás";
         }
 

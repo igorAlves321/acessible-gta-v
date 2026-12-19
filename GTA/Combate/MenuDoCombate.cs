@@ -11,13 +11,13 @@ namespace GtaAcessivel
         {
             ItemDeMenu Opcao(string nome, Func<ConfiguracaoDoCombate, bool> ler, Action<ConfiguracaoDoCombate, bool> mudar)
             {
-                string Estado() => ler(opcoes()) ? "ligado" : "desligado";
+                string Estado() => ler(opcoes()) ? Texto.De("ligado") : Texto.De("desligado");
 
                 return ItemDeMenu.Comando(nome, () =>
                 {
                     mudar(opcoes(), !ler(opcoes()));
                     salvar();
-                    Fala.Pedir(nome + ": " + Estado() + ".");
+                    Fala.Pedir(Texto.De(nome) + ": " + Estado() + ".");
                 }, Estado);
             }
 
@@ -36,7 +36,7 @@ namespace GtaAcessivel
     public partial class ModPrincipal
     {
         // Sem varredura recente, "nenhum" seria um chute perigoso.
-        private const string SemLeituraDeInimigos = "sem leitura agora";
+        private static string SemLeituraDeInimigos => Texto.De("sem leitura agora");
 
         private MenuFalado CriarMenuDoCombate() => MenuDoCombate.Criar(
             QuantosInimigos, InimigoMaisProximo, () => _config.Combate, () => _config.Salvar());
@@ -47,7 +47,7 @@ namespace GtaAcessivel
                 return SemLeituraDeInimigos;
 
             int quantos = InimigosVivos().Count;
-            return quantos == 0 ? "nenhum" : quantos.ToString();
+            return quantos == 0 ? Texto.De("nenhum") : quantos.ToString();
         }
 
         private string InimigoMaisProximo()
@@ -55,7 +55,7 @@ namespace GtaAcessivel
             if (!InimigosEmDia)
                 return SemLeituraDeInimigos;
 
-            return InimigosVivos().Count == 0 ? "nenhum" : DescreverPosicao(_inimigos[0]);
+            return InimigosVivos().Count == 0 ? Texto.De("nenhum") : DescreverPosicao(_inimigos[0]);
         }
     }
 }

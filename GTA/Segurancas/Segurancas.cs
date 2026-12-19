@@ -26,7 +26,7 @@ namespace GtaAcessivel
         private static void LargarSegurancasPorErro()
         {
             Segurancas.DispensarTudo();
-            Fala.Pedir("Os seguranças foram embora.", PrioridadeDaFala.Critica);
+            Fala.Pedir(Texto.De("Os seguranças foram embora."), PrioridadeDaFala.Critica);
         }
 
         private IReadOnlyList<Ped> InimigosDeAgora()

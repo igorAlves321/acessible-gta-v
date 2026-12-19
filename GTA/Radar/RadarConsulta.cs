@@ -49,10 +49,9 @@ namespace GtaAcessivel
             if (AvisouRadarDesligado() || AvisouSemLeitura(agora))
                 return;
 
-            Fala.Pedir("Frente: " + _zonas[ZonaFrente].Descrever()
-                + ". Direita: " + _zonas[ZonaDireita].Descrever()
-                + ". Atrás: " + _zonas[ZonaAtras].Descrever()
-                + ". Esquerda: " + _zonas[ZonaEsquerda].Descrever() + ".");
+            Fala.Pedir(Texto.De("Frente: {0}. Direita: {1}. Atrás: {2}. Esquerda: {3}.",
+                _zonas[ZonaFrente].Descrever(), _zonas[ZonaDireita].Descrever(),
+                _zonas[ZonaAtras].Descrever(), _zonas[ZonaEsquerda].Descrever()));
         }
 
         /// <summary>
@@ -68,7 +67,7 @@ namespace GtaAcessivel
             if (Veiculos.AtualDe(eu) != null)
             {
                 if (!AvisouSemLeitura(agora))
-                    Fala.Pedir("Frente: " + _zonas[ZonaFrente].Descrever() + ".");
+                    Fala.Pedir(Texto.De("Frente: {0}.", _zonas[ZonaFrente].Descrever()));
                 return;
             }
 
@@ -87,15 +86,15 @@ namespace GtaAcessivel
             }
 
             Log.Erro("O leque de \"o que tem à frente\" não recebeu resposta do jogo.");
-            Fala.Pedir("Não deu pra olhar à frente agora. Tente de novo.", PrioridadeDaFala.Critica);
+            Fala.Pedir(Texto.De("Não deu pra olhar à frente agora. Tente de novo."), PrioridadeDaFala.Critica);
         }
 
         /// <summary>Segurar: rua, bairro e pra onde você está virado.</summary>
         private void FalarOndeEstou()
         {
             Entity corpo = Corpo.De(Game.Player.Character);
-            Fala.Pedir(DescreverLugar(corpo.Position) + ". Virado para o "
-                + Bussola.PontoCardealDoHeading(corpo.Heading) + ".");
+            Fala.Pedir(DescreverLugar(corpo.Position) + ". "
+                + Texto.De("Virado para o {0}.", Bussola.PontoCardealDoHeading(corpo.Heading)));
         }
 
         /// <summary>Sem varredura recente, avisa em vez de dizer "livre" sem ter olhado.</summary>
@@ -105,7 +104,7 @@ namespace GtaAcessivel
                 return false;
 
             Log.Info("Consulta do radar sem varredura recente.");
-            Fala.Pedir("O radar não conseguiu olhar agora. Tente de novo.", PrioridadeDaFala.Critica);
+            Fala.Pedir(Texto.De("O radar não conseguiu olhar agora. Tente de novo."), PrioridadeDaFala.Critica);
             return true;
         }
 
@@ -114,7 +113,7 @@ namespace GtaAcessivel
             if (_config.Radar.Ligado)
                 return false;
 
-            Fala.Pedir("Radar desligado.");
+            Fala.Pedir(Texto.De("Radar desligado."));
             return true;
         }
     }

@@ -18,13 +18,13 @@ namespace GtaAcessivel
             new ItemDeMenu("Embriaguez", bebida.Embriaguez),
             ItemDeMenu.Comando("Cortar efeito da bebida", bebida.CortarEfeito));
 
-        private static string EstadoDoAvisoDeFogo() => Opcoes.AvisarFogo ? "ligado" : "desligado";
+        private static string EstadoDoAvisoDeFogo() => Opcoes.AvisarFogo ? Texto.De("ligado") : Texto.De("desligado");
 
         private static void AlternarAvisoDeFogo()
         {
             Opcoes.AvisarFogo = !Opcoes.AvisarFogo;
             Configuracao.Atual.Salvar();
-            Fala.Pedir("Aviso de fogo: " + EstadoDoAvisoDeFogo() + ".");
+            Fala.Pedir(Texto.De("Aviso de fogo") + ": " + EstadoDoAvisoDeFogo() + ".");
         }
     }
 }

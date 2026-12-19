@@ -25,10 +25,10 @@ namespace GtaAcessivel
 
         private static ItemDeMenu ItemDeLugar(Teleporte teleporte, TipoDeLugar tipo)
         {
-            return ItemDeMenu.Comando(tipo.Nome, () => IrProLugar(teleporte, tipo), () =>
+            return ItemDeMenu.Comando(() => tipo.Nome, () => IrProLugar(teleporte, tipo), () =>
             {
                 Blip lugar = LugaresUteis.MaisPerto(tipo);
-                return lugar == null ? "nenhum no mapa agora" : ModPrincipal.DescreverRumo(lugar.Position);
+                return lugar == null ? Texto.De("nenhum no mapa agora") : ModPrincipal.DescreverRumo(lugar.Position);
             });
         }
 
@@ -36,7 +36,7 @@ namespace GtaAcessivel
         {
             Blip lugar = LugaresUteis.MaisPerto(tipo);
             if (lugar == null)
-                Fala.Pedir(tipo.Nome + ": nenhum no mapa agora.");
+                Fala.Pedir(Texto.De("{0}: nenhum no mapa agora.", tipo.Nome));
             else
                 teleporte.Iniciar(new DestinoDeTeleporte(tipo.Nome, lugar.Position, true, false));
         }
@@ -44,15 +44,15 @@ namespace GtaAcessivel
         private static void IrProWaypoint(Teleporte teleporte)
         {
             if (Game.IsWaypointActive)
-                teleporte.Iniciar(new DestinoDeTeleporte("waypoint", World.WaypointPosition, false, false));
+                teleporte.Iniciar(new DestinoDeTeleporte(Texto.De("waypoint"), World.WaypointPosition, false, false));
             else
-                Fala.Pedir("Nenhum waypoint marcado.");
+                Fala.Pedir(Texto.De("Nenhum waypoint marcado."));
         }
 
         private static void IrProMarcador(Teleporte teleporte, Blip marcador)
         {
             if (marcador == null)
-                Fala.Pedir("Nenhum marcador no mapa.");
+                Fala.Pedir(Texto.De("Nenhum marcador no mapa."));
             else
                 teleporte.Iniciar(new DestinoDeTeleporte(
                     ModPrincipal.NomeDoMarcador(marcador), marcador.Position, true, true));
@@ -60,13 +60,13 @@ namespace GtaAcessivel
 
         private static string DescreverWaypoint()
         {
-            return Game.IsWaypointActive ? ModPrincipal.DescreverRumo(World.WaypointPosition) : "nenhum marcado";
+            return Game.IsWaypointActive ? ModPrincipal.DescreverRumo(World.WaypointPosition) : Texto.De("nenhum marcado");
         }
 
         private static string DescreverMarcador(Blip marcador)
         {
             return marcador == null
-                ? "nenhum no mapa"
+                ? Texto.De("nenhum no mapa")
                 : ModPrincipal.NomeDoMarcador(marcador) + ", " + ModPrincipal.DescreverRumo(marcador.Position);
         }
     }

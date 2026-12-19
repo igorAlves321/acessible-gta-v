@@ -33,18 +33,18 @@ namespace GtaAcessivel
             Ped eu = Game.Player.Character;
             if (eu.Health >= eu.MaxHealth)
             {
-                Fala.Pedir("Sua vida já está cheia.");
+                Fala.Pedir(Texto.De("Sua vida já está cheia."));
                 return;
             }
 
             eu.Health = Math.Min(eu.MaxHealth, eu.Health + VidaDoRefrigerante);
-            Fala.Pedir("Refrigerante. Vida: " + Pessoas.Vida(eu) + ".");
+            Fala.Pedir(Texto.De("Refrigerante. Vida: {0}.", Pessoas.Vida(eu)));
         }
 
         public void TomarCerveja()
         {
             string motivo = Game.IsMissionActive
-                ? "Agora não dá, você está numa missão."
+                ? Texto.De("Agora não dá, você está numa missão.")
                 : MomentoDoJogo.MotivoPraNaoAgir();
             if (motivo != null)
             {
@@ -62,24 +62,24 @@ namespace GtaAcessivel
             int maximo = agora + AndarDeBebado.NivelMaximo * EfeitoPorCervejaMs;
             _acabaEm = Math.Min(_acabaEm + EfeitoPorCervejaMs, maximo);
             MudarNivel(NivelEm(agora));
-            Fala.Pedir("Cerveja. Você está " + Embriaguez() + ".");
+            Fala.Pedir(Texto.De("Cerveja. Você está {0}.", Embriaguez()));
         }
 
         public void CortarEfeito()
         {
             bool tinha = _nivel > 0;
             Desfazer();
-            Fala.Pedir(tinha ? "Efeito da bebida cortado." : "Você já está sóbrio.");
+            Fala.Pedir(tinha ? Texto.De("Efeito da bebida cortado.") : Texto.De("Você já está sóbrio."));
         }
 
         /// <summary>"sóbrio", ou o nível e quanto falta pra passar.</summary>
         public string Embriaguez()
         {
             if (_nivel == 0)
-                return "sóbrio";
+                return Texto.De("sóbrio");
 
             int segundos = Math.Max(0, (_acabaEm - Game.GameTime) / 1000);
-            return NomeDoNivel() + ", passa em " + segundos + " segundos";
+            return Texto.De("{0}, passa em {1} segundos", NomeDoNivel(), segundos);
         }
 
         /// <summary>Chamado a cada tick.</summary>
@@ -92,14 +92,14 @@ namespace GtaAcessivel
             if (nivel == 0)
             {
                 Desfazer();
-                Fala.Pedir("O efeito da bebida passou.");
+                Fala.Pedir(Texto.De("O efeito da bebida passou."));
                 return;
             }
 
             if (nivel != _nivel)
             {
                 MudarNivel(nivel);
-                Fala.Pedir("A bebida está passando. Você está " + NomeDoNivel() + ".");
+                Fala.Pedir(Texto.De("A bebida está passando. Você está {0}.", NomeDoNivel()));
             }
 
             if (!_andar.Continuar())
@@ -117,7 +117,7 @@ namespace GtaAcessivel
         {
             Desfazer();
             Log.Erro("O jogo não carregou o andar de bêbado.");
-            Fala.Pedir("O jogo não carregou o efeito da bebida.", PrioridadeDaFala.Critica);
+            Fala.Pedir(Texto.De("O jogo não carregou o efeito da bebida."), PrioridadeDaFala.Critica);
         }
 
         private void MudarNivel(int nivel)
@@ -137,9 +137,9 @@ namespace GtaAcessivel
         {
             switch (_nivel)
             {
-                case 1: return "alegre";
-                case 2: return "bêbado";
-                default: return "muito bêbado";
+                case 1: return Texto.De("alegre");
+                case 2: return Texto.De("bêbado");
+                default: return Texto.De("muito bêbado");
             }
         }
     }

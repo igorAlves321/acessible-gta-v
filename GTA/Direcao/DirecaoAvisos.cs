@@ -110,19 +110,19 @@ namespace GtaAcessivel
 
             _estavaNaPista = true;
             if (_avisouFora && _config.Direcao.AvisoDeSaidaDaPista == FormaDeAviso.Fala)
-                Fala.Pedir("De volta à pista.");
+                Fala.Pedir(Texto.De("De volta à pista."));
             _avisouFora = false;
         }
 
         private void FalarSaidaDaPista(Vehicle veiculo, TrechoDePista pista)
         {
-            string texto = "Fora da pista.";
+            string texto = Texto.De("Fora da pista.");
             float lado = 0f;
             if (pista != null && pista.DistanciaAteAPista(veiculo.Position) < DistanciaMaximaPraApontarAPista)
             {
                 float avanco = Numeros.Limitar(pista.Avanco(veiculo.Position), 0f, pista.Comprimento);
                 Geometria.LadoDoAlvo(veiculo, pista.Ponto(avanco, 0f), out float frente, out float direita);
-                texto += " A pista está " + Bussola.LadoRelativo(frente, direita) + ".";
+                texto += " " + Texto.De("A pista está {0}.", Bussola.LadoRelativo(frente, direita));
                 lado = direita;
             }
 
@@ -150,8 +150,8 @@ namespace GtaAcessivel
             _proximoAvisoDeContramao = agora + IntervaloDaContramaoMs;
             Log.Info("Contramão. Lateral " + pista.Lateral(posicao).ToString("F1") + " m, trecho de " + pista);
             string texto = pista.MaoDupla
-                ? "Contramão. Sua faixa está à direita."
-                : "Contramão. Esta rua é de mão única pro outro lado.";
+                ? Texto.De("Contramão. Sua faixa está à direita.")
+                : Texto.De("Contramão. Esta rua é de mão única pro outro lado.");
 
             // Desce duas vezes, oco: errado, errado.
             var tom = new Tom
@@ -201,7 +201,7 @@ namespace GtaAcessivel
                 return;
 
             Avisar(_config.Direcao.AvisoDeCruzamento,
-                "Cruzamento em " + TextoDeDistancia.MetrosRedondos(distancia) + ".",
+                Texto.De("Cruzamento em {0}.", TextoDeDistancia.MetrosRedondos(distancia)),
                 new Tom { Frequencia = 880f, Duracao = 0.06f, Onda = FormaDeOnda.Triangulo },
                 toques: 2, prioridade: PrioridadeDaFala.Informativa);
         }
@@ -226,12 +226,9 @@ namespace GtaAcessivel
                 return;
 
             LogarCurva("Curva forte", curva, velocidade);
-            string reduza = curva.Distancia < DistanciaDeCurvaJa
-                ? ", reduza já."
-                : " em " + TextoDeDistancia.MetrosRedondos(curva.Distancia) + ", reduza.";
 
             // Desliza pra cima, do lado pra onde a curva vira.
-            Avisar(_config.Direcao.AvisoDeCurvaForte, "Curva forte à " + curva.Lado + reduza, new Tom
+            Avisar(_config.Direcao.AvisoDeCurvaForte, TextoDaCurvaForte(curva), new Tom
             {
                 Frequencia = 400f,
                 FrequenciaFinal = 1000f,
@@ -239,6 +236,21 @@ namespace GtaAcessivel
                 Lado = Math.Sign(curva.Graus),
                 Onda = FormaDeOnda.Triangulo,
             });
+        }
+
+        private static string TextoDaCurvaForte(CurvaAFrente curva)
+        {
+            if (curva.Distancia < DistanciaDeCurvaJa)
+            {
+                return curva.PraDireita
+                    ? Texto.De("Curva forte à direita, reduza já.")
+                    : Texto.De("Curva forte à esquerda, reduza já.");
+            }
+
+            string distancia = TextoDeDistancia.MetrosRedondos(curva.Distancia);
+            return curva.PraDireita
+                ? Texto.De("Curva forte à direita em {0}, reduza.", distancia)
+                : Texto.De("Curva forte à esquerda em {0}, reduza.", distancia);
         }
 
         private static void LogarCurva(string oQue, CurvaAFrente curva, float velocidade)

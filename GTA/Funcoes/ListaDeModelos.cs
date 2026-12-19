@@ -61,12 +61,12 @@ namespace GtaAcessivel
 
             // Trem criado como veículo comum derruba o jogo.
             if (modelo.IsInCdImage && modelo.IsVehicle && !modelo.IsTrain)
-                _lidos.Add(new ModeloDeVeiculo(modelo, Veiculos.NomeDoModelo(modelo) ?? "Sem nome, " + qual));
+                _lidos.Add(new ModeloDeVeiculo(modelo, Veiculos.NomeDoModelo(modelo) ?? Texto.De("Sem nome, {0}", qual)));
         }
 
         private List<ModeloDeVeiculo> EmOrdem()
         {
-            StringComparer ordem = StringComparer.Create(Idioma.PtBr, true);
+            StringComparer ordem = StringComparer.Create(Idioma.Cultura, true);
             _lidos.Sort((a, b) => ordem.Compare(a.Nome, b.Nome));
 
             // O jogo dá o mesmo nome a versões diferentes do mesmo veículo.
@@ -77,7 +77,7 @@ namespace GtaAcessivel
                 bool repetido = i > 0 && ordem.Compare(_lidos[i - 1].Nome, _lidos[i].Nome) == 0;
                 versao = repetido ? versao + 1 : 1;
                 prontos.Add(repetido
-                    ? new ModeloDeVeiculo(_lidos[i].Modelo, _lidos[i].Nome + ", versão " + versao)
+                    ? new ModeloDeVeiculo(_lidos[i].Modelo, Texto.De("{0}, versão {1}", _lidos[i].Nome, versao))
                     : _lidos[i]);
             }
 

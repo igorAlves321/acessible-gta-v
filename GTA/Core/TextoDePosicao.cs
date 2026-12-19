@@ -26,7 +26,9 @@ namespace GtaAcessivel
             Geometria.LadoDoAlvo(eu, alvo, out float frente, out float direita);
 
             float desnivel = alvo.Z - eu.Position.Z;
-            string altura = Math.Abs(desnivel) < DesnivelQueImporta ? "" : desnivel > 0f ? ", acima" : ", abaixo";
+            string altura = Math.Abs(desnivel) < DesnivelQueImporta
+                ? ""
+                : ", " + (desnivel > 0f ? Texto.De("acima") : Texto.De("abaixo"));
             return TextoDeDistancia.Metros(eu.Position.DistanceTo(alvo))
                 + ", " + Bussola.LadoRelativo(frente, direita) + altura;
         }

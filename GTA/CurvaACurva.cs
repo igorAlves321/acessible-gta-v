@@ -67,7 +67,7 @@ namespace GtaAcessivel
                 _curvaACurvaFalhou = true;
                 EsquecerCurva();
                 Log.Erro("Erro na navegação curva a curva. Ela fica desligada até recarregar a configuração.", ex);
-                Fala.Pedir("Erro na navegação curva a curva. Ela foi desligada.", PrioridadeDaFala.Critica);
+                Fala.Pedir(Texto.De("Erro na navegação curva a curva. Ela foi desligada."), PrioridadeDaFala.Critica);
             }
         }
 
@@ -91,8 +91,7 @@ namespace GtaAcessivel
         /// <summary>Fala cada curva no máximo duas vezes: de longe, com a distância, e na hora de virar.</summary>
         private void AnunciarCurva(int codigo, float distancia)
         {
-            string lado = LadoDaCurva(codigo);
-            if (lado == null)
+            if (codigo != CodigoVireAEsquerda && codigo != CodigoVireADireita)
             {
                 EsquecerCurva();
                 return;
@@ -106,27 +105,20 @@ namespace GtaAcessivel
             }
             _distanciaDaCurva = distancia;
 
+            bool praEsquerda = codigo == CodigoVireAEsquerda;
             if (distancia <= DistanciaDoAgoraDaCurva && _avisosDaCurva < 2)
             {
                 _avisosDaCurva = 2;
-                Fala.Pedir("Vire à " + lado + " agora.", PrioridadeDaFala.Critica);
+                Fala.Pedir(praEsquerda ? Texto.De("Vire à esquerda agora.") : Texto.De("Vire à direita agora."),
+                    PrioridadeDaFala.Critica);
             }
             else if (distancia <= DistanciaDoAvisoDeCurva && _avisosDaCurva < 1)
             {
                 _avisosDaCurva = 1;
                 int metros = (int)(Math.Round(distancia / 10f) * 10);
-                Fala.Pedir("Vire à " + lado + " em " + metros + " metros.");
-            }
-        }
-
-        /// <summary>"esquerda", "direita", ou null quando não é curva que o mod fala.</summary>
-        private static string LadoDaCurva(int codigo)
-        {
-            switch (codigo)
-            {
-                case CodigoVireAEsquerda: return "esquerda";
-                case CodigoVireADireita: return "direita";
-                default: return null;
+                Fala.Pedir(praEsquerda
+                    ? Texto.De("Vire à esquerda em {0} metros.", metros)
+                    : Texto.De("Vire à direita em {0} metros.", metros));
             }
         }
 

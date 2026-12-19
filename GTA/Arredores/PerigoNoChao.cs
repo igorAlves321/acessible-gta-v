@@ -34,12 +34,14 @@ namespace GtaAcessivel
             {
                 case TipoDePerigo.Agua:
                     return Altura < DesnivelQueValeFalar
-                        ? "Água à frente."
-                        : "Água à frente, " + TextoDeDistancia.Metros(Altura) + " abaixo.";
+                        ? Texto.De("Água à frente.")
+                        : Texto.De("Água à frente, {0} abaixo.", TextoDeDistancia.Metros(Altura));
                 case TipoDePerigo.Barranco:
-                    return "Barranco à frente.";
+                    return Texto.De("Barranco à frente.");
                 default:
-                    return "Queda de " + (SemFundo ? "mais de " : "") + TextoDeDistancia.Metros(Altura) + " à frente.";
+                    return SemFundo
+                        ? Texto.De("Queda de mais de {0} à frente.", TextoDeDistancia.Metros(Altura))
+                        : Texto.De("Queda de {0} à frente.", TextoDeDistancia.Metros(Altura));
             }
         }
     }

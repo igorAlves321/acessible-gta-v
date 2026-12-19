@@ -9,17 +9,19 @@ namespace GtaAcessivel
     /// </summary>
     public sealed class ItemDeMenu
     {
+        private readonly Func<string> _lerNome;
         private readonly Func<string> _lerValor;
         private readonly Action _aoEscolher;
 
         /// <summary>Item que só informa um valor.</summary>
-        public ItemDeMenu(string nome, Func<string> lerValor) : this(nome, lerValor, null)
+        /// <param name="nome">Em português. É traduzido na hora de falar.</param>
+        public ItemDeMenu(string nome, Func<string> lerValor) : this(() => Texto.De(nome), lerValor, null)
         {
         }
 
-        private ItemDeMenu(string nome, Func<string> lerValor, Action aoEscolher)
+        private ItemDeMenu(Func<string> lerNome, Func<string> lerValor, Action aoEscolher)
         {
-            Nome = nome;
+            _lerNome = lerNome;
             _lerValor = lerValor;
             _aoEscolher = aoEscolher;
         }
@@ -28,12 +30,19 @@ namespace GtaAcessivel
         /// Item que faz algo. Quem fala o resultado é a própria ação. O valor é
         /// opcional, pra mostrar o estado atual ("Seguranças: 2").
         /// </summary>
+        /// <param name="nome">Em português. É traduzido na hora de falar.</param>
         public static ItemDeMenu Comando(string nome, Action aoEscolher, Func<string> lerValor = null)
         {
-            return new ItemDeMenu(nome, lerValor, aoEscolher);
+            return new ItemDeMenu(() => Texto.De(nome), lerValor, aoEscolher);
         }
 
-        public string Nome { get; }
+        /// <summary>Comando com um nome que já vem pronto pra falar, como o de um veículo do jogo.</summary>
+        public static ItemDeMenu Comando(Func<string> lerNome, Action aoEscolher, Func<string> lerValor = null)
+        {
+            return new ItemDeMenu(lerNome, lerValor, aoEscolher);
+        }
+
+        public string Nome => _lerNome();
 
         public bool EhComando => _aoEscolher != null;
 
@@ -45,16 +54,18 @@ namespace GtaAcessivel
     /// <summary>Menu que só existe na fala. Dá a volta no fim e lembra onde você parou.</summary>
     public sealed class MenuFalado
     {
+        private readonly string _titulo;
         private IReadOnlyList<ItemDeMenu> _itens;
         private int _indice;
 
+        /// <param name="titulo">Em português. É traduzido na hora de falar.</param>
         public MenuFalado(string titulo, params ItemDeMenu[] itens)
         {
-            Titulo = titulo;
+            _titulo = titulo;
             _itens = itens;
         }
 
-        public string Titulo { get; }
+        public string Titulo => Texto.De(_titulo);
 
         public ItemDeMenu ItemAtual => _itens[_indice];
 
@@ -73,7 +84,7 @@ namespace GtaAcessivel
         /// <summary>O item e, no fim, a posição dele, que dá pra cortar apertando outra tecla.</summary>
         public string DescreverItemAtual()
         {
-            return ItemAtual.Descrever() + ". " + (_indice + 1) + " de " + _itens.Count + ".";
+            return ItemAtual.Descrever() + ". " + Texto.De("{0} de {1}", _indice + 1, _itens.Count) + ".";
         }
     }
 }

@@ -15,7 +15,8 @@ namespace GtaAcessivel
 
         public string Descrever()
         {
-            return (EhVeiculo ? "Veículo pegando fogo, " : "Fogo, ") + TextoDePosicao.DoJogadorAte(Posicao);
+            return (EhVeiculo ? Texto.De("Veículo pegando fogo") : Texto.De("Fogo")) + ", "
+                + TextoDePosicao.DoJogadorAte(Posicao);
         }
     }
 

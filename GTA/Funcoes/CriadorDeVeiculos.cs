@@ -24,7 +24,7 @@ namespace GtaAcessivel
         public void Criar(ModeloDeVeiculo pedido)
         {
             string motivo = _etapa != Etapa.Parado
-                ? "Espere, ainda estou criando " + _pedido.Nome + "."
+                ? Texto.De("Espere, ainda estou criando {0}.", _pedido.Nome)
                 : MotivoPraNaoCriar();
             if (motivo != null)
             {
@@ -35,7 +35,7 @@ namespace GtaAcessivel
             _pedido = pedido;
             _etapa = Etapa.Carregando;
             _carga = new CargaDeModelo(pedido.Modelo);
-            Fala.Pedir("Criando " + pedido.Nome + ".");
+            Fala.Pedir(Texto.De("Criando {0}.", pedido.Nome));
         }
 
         private static string MotivoPraNaoCriar()
@@ -46,9 +46,9 @@ namespace GtaAcessivel
 
             Ped eu = Game.Player.Character;
             if (Corpo.EmInterior(eu))
-                return "Vá pra rua pra criar um veículo.";
+                return Texto.De("Vá pra rua pra criar um veículo.");
 
-            return Corpo.NoAr(eu) ? "Você está no ar. Desça pra criar um veículo." : null;
+            return Corpo.NoAr(eu) ? Texto.De("Você está no ar. Desça pra criar um veículo.") : null;
         }
 
         public void Tick()
@@ -92,7 +92,7 @@ namespace GtaAcessivel
                     _etapa = Etapa.ProcurandoVaga;
                     break;
                 case EstadoDaCarga.Falhou:
-                    Falhar("O jogo não carregou " + _pedido.Nome + ".");
+                    Falhar(Texto.De("O jogo não carregou {0}.", _pedido.Nome));
                     break;
             }
         }
@@ -103,8 +103,8 @@ namespace GtaAcessivel
                 Colocar(posicao);
             else if (_vaga.Acabou)
                 Falhar(BuscaDePouso.AndaNaAgua(_pedido.Modelo)
-                    ? _pedido.Nome + " precisa de água livre por perto."
-                    : "Sem espaço livre pra " + _pedido.Nome + " aqui. Vá pra um lugar mais aberto.");
+                    ? Texto.De("{0} precisa de água livre por perto.", _pedido.Nome)
+                    : Texto.De("Sem espaço livre pra {0} aqui. Vá pra um lugar mais aberto.", _pedido.Nome));
         }
 
         private void Colocar(Vector3 posicao)
@@ -113,7 +113,7 @@ namespace GtaAcessivel
             Vehicle veiculo = World.CreateVehicle(_pedido.Modelo, posicao, Corpo.De(eu).Heading);
             if (veiculo == null || !veiculo.Exists())
             {
-                Falhar("O jogo não deixou criar " + _pedido.Nome + ".");
+                Falhar(Texto.De("O jogo não deixou criar {0}.", _pedido.Nome));
                 return;
             }
 
@@ -122,18 +122,18 @@ namespace GtaAcessivel
             if (!BuscaDePouso.AndaNaAgua(_pedido.Modelo))
                 veiculo.PlaceOnGround();
 
-            string texto = _pedido.Nome + " criado " + OndeFicou(eu, veiculo) + ".";
+            string texto = DescreverCriado(eu, veiculo);
             if (apagado != null)
-                texto += " Apaguei o mais antigo que você criou, " + apagado + ".";
+                texto += " " + Texto.De("Apaguei o mais antigo que você criou, {0}.", apagado);
             Cancelar();
             Fala.Pedir(texto);
         }
 
-        private static string OndeFicou(Ped eu, Vehicle veiculo)
+        private string DescreverCriado(Ped eu, Vehicle veiculo)
         {
             Geometria.LadoDoAlvo(Corpo.De(eu), veiculo.Position, out float frente, out float direita);
-            return Bussola.LadoRelativo(frente, direita) + ", a "
-                + TextoDeDistancia.Metros(Geometria.Distancia2D(eu.Position, veiculo.Position));
+            return Texto.De("{0} criado {1}, a {2}.", _pedido.Nome, Bussola.LadoRelativo(frente, direita),
+                TextoDeDistancia.Metros(Geometria.Distancia2D(eu.Position, veiculo.Position)));
         }
 
         private void Falhar(string motivo)
@@ -145,7 +145,7 @@ namespace GtaAcessivel
         private void AvisarSumidos()
         {
             foreach (string nome in _criados.Sumidos())
-                Fala.Pedir("O jogo apagou " + nome + ".", PrioridadeDaFala.Critica);
+                Fala.Pedir(Texto.De("O jogo apagou {0}.", nome), PrioridadeDaFala.Critica);
         }
     }
 }

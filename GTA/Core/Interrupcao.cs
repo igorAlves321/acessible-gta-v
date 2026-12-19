@@ -19,18 +19,18 @@ namespace GtaAcessivel
         public string Motivo()
         {
             if (Game.IsLoading)
-                return "o jogo está carregando";
+                return Texto.De("o jogo está carregando");
             if (Function.Call<bool>(Hash.IS_PLAYER_SWITCH_IN_PROGRESS))
-                return "o personagem está sendo trocado";
+                return Texto.De("o personagem está sendo trocado");
             if (Game.Player.IsDead)
-                return "você morreu";
+                return Texto.De("você morreu");
             if (Function.Call<bool>(Hash.IS_PLAYER_BEING_ARRESTED, Game.Player, true))
-                return "você foi preso";
+                return Texto.De("você foi preso");
             if (Game.Player.Character.Handle != _personagem)
-                return "o personagem mudou";
+                return Texto.De("o personagem mudou");
             if (Function.Call<bool>(Hash.IS_CUTSCENE_PLAYING))
-                return "começou uma cena";
-            return Game.IsMissionActive ? "começou uma missão" : null;
+                return Texto.De("começou uma cena");
+            return Game.IsMissionActive ? Texto.De("começou uma missão") : null;
         }
     }
 }

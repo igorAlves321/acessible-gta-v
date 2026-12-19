@@ -37,7 +37,7 @@ namespace GtaAcessivel
                 World.GetNearbyProps(aqui, _portasAvisadas.RaioDaBusca).Where(EhPortaDoJogo), aqui);
 
             if (porta != null && PortaNoSistemaDoJogo(porta, out int idDaPorta))
-                FalarCoisaPerto(_portasAvisadas, porta, "Porta " + EstadoDaPorta(idDaPorta));
+                FalarCoisaPerto(_portasAvisadas, porta, Texto.De("Porta {0}", EstadoDaPorta(idDaPorta)));
         }
 
         private static bool EhPortaDoJogo(Prop objeto)
@@ -54,7 +54,7 @@ namespace GtaAcessivel
 
             // O jogo diz que é um item de pegar, mas não diz qual.
             if (item != null)
-                FalarCoisaPerto(_itensAvisados, item, "Item pra pegar");
+                FalarCoisaPerto(_itensAvisados, item, Texto.De("Item pra pegar"));
         }
 
         private static void FalarCoisaPerto(CoisasAvisadas avisadas, Prop coisa, string descricao)

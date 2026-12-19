@@ -63,7 +63,7 @@ namespace GtaAcessivel
                 _encostando = false; // a fala de erro abaixo já devolve o volante
                 ZerarVia();
                 Log.Erro("Erro no assistente de direção (dados de rua).", ex);
-                Fala.Pedir("Erro no assistente de direção. O volante é seu. Só o freio automático continua.",
+                Fala.Pedir(Texto.De("Erro no assistente de direção. O volante é seu. Só o freio automático continua."),
                     PrioridadeDaFala.Critica);
             }
         }
@@ -86,7 +86,7 @@ namespace GtaAcessivel
         /// <summary>O carro está indo pra trás: solta tudo e, se estava encostando, avisa.</summary>
         private void LargarDirecaoDeRe()
         {
-            CancelarEncostar("O carro está indo pra trás.");
+            CancelarEncostar(Texto.De("O carro está indo pra trás."));
             SoltarFaixa("O carro está indo pra trás.");
             ZerarContagens();
         }

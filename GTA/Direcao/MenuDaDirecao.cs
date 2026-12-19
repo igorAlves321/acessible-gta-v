@@ -25,7 +25,7 @@ namespace GtaAcessivel
                 FormaDeAviso nova = Seguinte(ler(config().Direcao));
                 gravar(config().Direcao, nova);
                 config().Salvar();
-                Fala.Pedir(nome + ": " + Nome(nova) + ".");
+                Fala.Pedir(Texto.De(nome) + ": " + Nome(nova) + ".");
             }, () => Nome(ler(config().Direcao)));
         }
 
@@ -33,7 +33,8 @@ namespace GtaAcessivel
         {
             config.Direcao.AvisarCarroPreso = !config.Direcao.AvisarCarroPreso;
             config.Salvar();
-            Fala.Pedir("Aviso de carro preso: " + LigadoOuDesligado(config.Direcao.AvisarCarroPreso) + ".");
+            Fala.Pedir(Texto.De("Aviso de carro preso") + ": "
+                + LigadoOuDesligado(config.Direcao.AvisarCarroPreso) + ".");
         }
 
         private static FormaDeAviso Seguinte(FormaDeAviso forma)
@@ -50,9 +51,9 @@ namespace GtaAcessivel
         {
             switch (forma)
             {
-                case FormaDeAviso.Fala: return "fala";
-                case FormaDeAviso.Tom: return "tom";
-                default: return "desligado";
+                case FormaDeAviso.Fala: return Texto.De("fala");
+                case FormaDeAviso.Tom: return Texto.De("tom");
+                default: return Texto.De("desligado");
             }
         }
 
@@ -60,12 +61,12 @@ namespace GtaAcessivel
         {
             switch (modo)
             {
-                case ModoDoAssistente.Assistivo: return "assistivo";
-                case ModoDoAssistente.Completo: return "completo";
-                default: return "desligado";
+                case ModoDoAssistente.Assistivo: return Texto.De("assistivo");
+                case ModoDoAssistente.Completo: return Texto.De("completo");
+                default: return Texto.De("desligado");
             }
         }
 
-        private static string LigadoOuDesligado(bool ligado) => ligado ? "ligado" : "desligado";
+        private static string LigadoOuDesligado(bool ligado) => ligado ? Texto.De("ligado") : Texto.De("desligado");
     }
 }

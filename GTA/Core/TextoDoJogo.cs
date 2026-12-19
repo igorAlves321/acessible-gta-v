@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using GTA;
 
 namespace GtaAcessivel
@@ -9,6 +11,26 @@ namespace GtaAcessivel
     /// </summary>
     public static class TextoDoJogo
     {
+        private static readonly Regex CodigoDeFormatacao = new Regex("~[^~]*~", RegexOptions.Compiled);
+        private static readonly Regex Lacuna = new Regex("~(a|1)~", RegexOptions.Compiled);
+        private static readonly Regex Marcacao = new Regex("<[^>]*>", RegexOptions.Compiled);
+        private static readonly Regex Espacos = new Regex("\\s+", RegexOptions.Compiled);
+
+        private static bool JogoNoIdiomaDoMod
+        {
+            get
+            {
+                switch (Game.Language)
+                {
+                    case Language.Portuguese: return Idioma.Atual == Idioma.Portugues;
+                    case Language.American: return Idioma.Atual == "en";
+                    case Language.Spanish:
+                    case Language.Mexican: return Idioma.Atual == "es";
+                    default: return false;
+                }
+            }
+        }
+
         /// <summary>Texto de uma chave do jogo (ex.: "PM_SCR_MAP"), ou null se o jogo não tiver.</summary>
         public static string DaChave(string chave)
         {
@@ -16,7 +38,43 @@ namespace GtaAcessivel
             if (string.IsNullOrWhiteSpace(texto) || texto == chave || texto == "NULL")
                 return null;
 
-            return SemGritar(texto.Trim());
+            return (JogoNoIdiomaDoMod ? null : Idioma.DoJogo(chave)) ?? SemGritar(texto.Trim());
+        }
+
+        /// <summary>Texto pelo hash da chave, sem os códigos de cor e de botão, ou null se o jogo não tiver.</summary>
+        public static string DoHash(int hash)
+        {
+            string texto = Game.GetLocalizedString(hash);
+            if (string.IsNullOrWhiteSpace(texto) || texto == "NULL")
+                return null;
+
+            return CodigoDeFormatacao.Replace(texto, " ").Trim();
+        }
+
+        /// <summary>
+        /// Texto de uma chave com as lacunas preenchidas na ordem, como o jogo faz
+        /// (ex.: "Você ganhou ~1~"). Null se não existe ou se faltou uma parte.
+        /// </summary>
+        public static string ComPartes(string chave, IReadOnlyList<string> partes)
+        {
+            string texto = Game.GetLocalizedString(chave);
+            if (string.IsNullOrWhiteSpace(texto) || texto == chave || texto == "NULL")
+                return null;
+
+            int usadas = 0;
+            bool faltou = false;
+            texto = Lacuna.Replace(texto, _ =>
+            {
+                string parte = usadas < partes.Count ? partes[usadas] : null;
+                usadas++;
+                faltou |= parte == null;
+                return parte ?? "";
+            });
+            if (faltou)
+                return null;
+
+            texto = CodigoDeFormatacao.Replace(Marcacao.Replace(texto, " "), " ");
+            return Espacos.Replace(texto, " ").Trim();
         }
 
         /// <summary>
@@ -50,8 +108,8 @@ namespace GtaAcessivel
         /// </summary>
         private static string SemGritar(string texto)
         {
-            return texto == texto.ToUpper(Idioma.PtBr)
-                ? texto.Substring(0, 1) + texto.Substring(1).ToLower(Idioma.PtBr)
+            return texto == texto.ToUpper(Idioma.Cultura)
+                ? texto.Substring(0, 1) + texto.Substring(1).ToLower(Idioma.Cultura)
                 : texto;
         }
     }

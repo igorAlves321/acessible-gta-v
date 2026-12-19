@@ -49,7 +49,7 @@ namespace GtaAcessivel
                 {
                     _anunciado = true;
                     if (_config.AnunciarAoCarregar)
-                        Fala.Pedir("GTA Acessível carregado. Modo história.");
+                        Fala.Pedir(Texto.De("GTA Acessível carregado. Modo história."));
                 }
 
                 if (_anunciado)
@@ -92,6 +92,11 @@ namespace GtaAcessivel
 
         private void AoSoltarTecla(object sender, KeyEventArgs e)
         {
+            SoltarTeclas();
+        }
+
+        private void SoltarTeclas()
+        {
             _repeticaoDoEscolher.Soltou();
             _repeticaoDoPiloto.Soltou();
         }
@@ -112,15 +117,21 @@ namespace GtaAcessivel
             if (!_teclasLigadas && acao != Acoes.LigarDesligarTeclas)
                 return;
 
+            if (_recursoPorAcao.TryGetValue(acao, out Action executar))
+                Responder(acao, executar);
+        }
+
+        /// <summary>Roda o que o jogador pediu, por tecla ou pelo controle. Erro vira fala e log, toda vez.</summary>
+        private static void Responder(string acao, Action executar)
+        {
             try
             {
-                if (_recursoPorAcao.TryGetValue(acao, out Action executar))
-                    Fala.ResponderTecla(executar);
+                Fala.ResponderTecla(executar);
             }
             catch (Exception ex)
             {
                 Log.Erro("Erro na ação " + acao + ".", ex);
-                Fala.Pedir("Erro ao executar " + acao + ".", PrioridadeDaFala.Critica);
+                Fala.Pedir(Texto.De("Erro ao executar {0}.", acao), PrioridadeDaFala.Critica);
             }
         }
 
@@ -157,7 +168,7 @@ namespace GtaAcessivel
         private void LigarDesligarTeclas()
         {
             _teclasLigadas = !_teclasLigadas;
-            Fala.Pedir(_teclasLigadas ? "Teclas do mod ligadas." : "Teclas do mod desligadas.");
+            Fala.Pedir(_teclasLigadas ? Texto.De("Teclas do mod ligadas.") : Texto.De("Teclas do mod desligadas."));
         }
 
         private void RecarregarConfiguracao()
@@ -166,7 +177,7 @@ namespace GtaAcessivel
                 return;
 
             ReiniciarCurvaACurva();
-            Fala.Pedir("Configuração recarregada.");
+            Fala.Pedir(Texto.De("Configuração recarregada."));
         }
 
         /// <summary>False se o arquivo está com erro: fala, e fica com a configuração de antes ou com a padrão.</summary>
@@ -178,12 +189,15 @@ namespace GtaAcessivel
             {
                 _config = lida;
                 Configuracao.Atual = _config;
+                if (!AplicarIdioma(_config.Idioma))
+                    Fala.Pedir(Texto.De("Idioma {0} não encontrado.", _config.Idioma), PrioridadeDaFala.Critica);
                 _teclas = new Teclas(_config);
             }
 
             if (erro != null)
-                Fala.Pedir(erro + (primeiraVez ? " Usando os valores padrão." : " Continuo com a configuração de antes."),
-                    PrioridadeDaFala.Critica);
+                Fala.Pedir(Texto.De(erro) + " " + (primeiraVez
+                    ? Texto.De("Usando os valores padrão.")
+                    : Texto.De("Continuo com a configuração de antes.")), PrioridadeDaFala.Critica);
             return erro == null;
         }
 

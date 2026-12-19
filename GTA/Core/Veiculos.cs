@@ -21,7 +21,7 @@ namespace GtaAcessivel
         {
             return TextoDoJogo.Ler(() => veiculo.LocalizedName)
                 ?? TextoDoJogo.Ler(() => veiculo.ClassLocalizedName)
-                ?? "Veículo";
+                ?? Texto.De("Veículo");
         }
 
         /// <summary>Nome de um modelo, no idioma do jogo, sem precisar criar o veículo. Null se o jogo não tiver.</summary>

@@ -15,35 +15,39 @@ namespace GtaAcessivel
             new ItemDeMenu("Arma", () => Armas.Nome(Eu.Weapons.Current)),
             new ItemDeMenu("Munição", () => Armas.Municao(Eu.Weapons.Current)),
             new ItemDeMenu("Situação", Situacao),
-            new ItemDeMenu("Dinheiro", () => Game.Player.Money.ToString("N0", Idioma.PtBr) + " dólares"));
+            new ItemDeMenu("Dinheiro", Dinheiro));
+
+        /// <summary>"12.500 dólares".</summary>
+        public static string Dinheiro() =>
+            Texto.De("{0} dólares", Game.Player.Money.ToString("N0", Idioma.Cultura));
 
         private static string Colete()
         {
-            return Eu.Armor <= 0 ? "sem colete" : Numeros.Porcentagem(Eu.Armor, Game.Player.MaxArmor);
+            return Eu.Armor <= 0 ? Texto.De("sem colete") : Numeros.Porcentagem(Eu.Armor, Game.Player.MaxArmor);
         }
 
         private static string Procurado()
         {
             int estrelas = Game.Player.WantedLevel;
             if (estrelas <= 0)
-                return "não";
+                return Texto.De("não");
 
             string texto = Estrelas(estrelas);
             bool despistou = Function.Call<bool>(Hash.ARE_PLAYER_STARS_GREYED_OUT, Game.Player);
-            return despistou ? texto + ", a polícia perdeu você de vista" : texto;
+            return despistou ? texto + ", " + Texto.De("a polícia perdeu você de vista") : texto;
         }
 
         /// <summary>"nenhuma estrela", "1 estrela", "3 estrelas".</summary>
         public static string Estrelas(int quantas)
         {
             if (quantas <= 0)
-                return "nenhuma estrela";
-            return quantas == 1 ? "1 estrela" : quantas + " estrelas";
+                return Texto.De("nenhuma estrela");
+            return quantas == 1 ? Texto.De("1 estrela") : Texto.De("{0} estrelas", quantas);
         }
 
         private static string Situacao()
         {
-            string fogo = Eu.IsOnFire ? "pegando fogo, " : "";
+            string fogo = Eu.IsOnFire ? Texto.De("pegando fogo") + ", " : "";
             return fogo + OndeOuComoEsta();
         }
 
@@ -51,23 +55,23 @@ namespace GtaAcessivel
         {
             Ped eu = Eu;
             if (eu.IsDead)
-                return "morto";
+                return Texto.De("morto");
             if (eu.IsInVehicle())
-                return "no veículo";
+                return Texto.De("no veículo");
             if (eu.ParachuteState == ParachuteState.Deploying || eu.ParachuteState == ParachuteState.Gliding)
-                return "de paraquedas aberto";
+                return Texto.De("de paraquedas aberto");
             if (eu.IsInParachuteFreeFall || eu.IsFalling)
-                return "caindo";
+                return Texto.De("caindo");
             if (eu.IsSwimmingUnderWater)
-                return "debaixo d'água";
+                return Texto.De("debaixo d'água");
             if (eu.IsSwimming)
-                return "nadando";
+                return Texto.De("nadando");
             if (eu.IsClimbing)
-                return "escalando";
+                return Texto.De("escalando");
             if (eu.IsInCover)
-                return "em cobertura";
+                return Texto.De("em cobertura");
 
-            return Corpo.EmInterior(eu) ? "a pé, em lugar fechado" : "a pé, na rua";
+            return Corpo.EmInterior(eu) ? Texto.De("a pé, em lugar fechado") : Texto.De("a pé, na rua");
         }
     }
 }

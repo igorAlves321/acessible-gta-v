@@ -28,6 +28,7 @@ namespace GtaAcessivel
         public const int FaixaEncostando = 4;
 
         public TipoDeObstaculo Tipo;
+        /// <summary>O nome do jogo, se é veículo; senão, o nosso em português, traduzido ao descrever.</summary>
         public string NomeDaCoisa;
         public float Distancia;
         public float DistanciaRelativa; // 0 = encostado, 1 = no limite do alcance
@@ -58,14 +59,15 @@ namespace GtaAcessivel
         public string Descrever()
         {
             if (Livre)
-                return "livre";
+                return Texto.De("livre");
 
-            string texto = (NomeDaCoisa ?? "obstáculo") + ", " + TextoDeDistancia.Metros(Distancia);
+            string nome = NomeDaCoisa ?? "obstáculo";
+            string texto = (Tipo == TipoDeObstaculo.Veiculo ? nome : Texto.De(nome)) + ", " + TextoDeDistancia.Metros(Distancia);
             if (Tipo == TipoDeObstaculo.Veiculo && !VeiculoAndando)
-                return texto + ", parado";
+                return texto + ", " + Texto.De("parado");
 
             bool podeVirAteVoce = Tipo == TipoDeObstaculo.Veiculo || Tipo == TipoDeObstaculo.Pessoa;
-            return podeVirAteVoce && Aproximacao > 1f ? texto + ", se aproximando" : texto;
+            return podeVirAteVoce && Aproximacao > 1f ? texto + ", " + Texto.De("se aproximando") : texto;
         }
     }
 }

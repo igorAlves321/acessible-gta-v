@@ -20,7 +20,7 @@ namespace GtaAcessivel
         /// <summary>Parte de um total em porcentagem ("85%"). Um resto pequeno dá 1%, nunca 0%.</summary>
         public static string Porcentagem(float parte, float total)
         {
-            return total <= 0f ? "desconhecido" : (int)Math.Ceiling(Limitar01(parte / total) * 100f) + "%";
+            return total <= 0f ? Texto.De("desconhecido") : (int)Math.Ceiling(Limitar01(parte / total) * 100f) + "%";
         }
 
         /// <summary>Anda numa lista que dá a volta: depois do último vem o primeiro, e vice-versa.</summary>

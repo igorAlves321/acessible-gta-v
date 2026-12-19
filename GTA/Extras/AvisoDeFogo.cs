@@ -47,7 +47,7 @@ namespace GtaAcessivel
             if (queimando == null)
             {
                 if (mudou)
-                    Fala.Pedir("Você não está mais no fogo.");
+                    Fala.Pedir(Texto.De("Você não está mais no fogo."));
                 return false;
             }
 
@@ -63,11 +63,11 @@ namespace GtaAcessivel
         private static string OQueEstaQueimando(Ped eu)
         {
             if (eu.IsOnFire)
-                return "Você está pegando fogo!";
+                return Texto.De("Você está pegando fogo!");
 
             Vehicle veiculo = Veiculos.AtualDe(eu);
             return veiculo != null && LeitorDeFogo.EstaEmChamas(veiculo)
-                ? "Seu veículo está pegando fogo e pode explodir!"
+                ? Texto.De("Seu veículo está pegando fogo e pode explodir!")
                 : null;
         }
 

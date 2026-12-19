@@ -90,10 +90,10 @@ namespace GtaAcessivel
             // Frente = o melhor dos dois raios do meio.
             float livre = Math.Max(distancias[3], distancias[4]);
             if (livre >= Alcance - 0.5f)
-                return "Livre à frente por mais de " + (int)Alcance + " metros";
+                return Texto.De("Livre à frente por mais de {0} metros", (int)Alcance);
             if (livre > 4f)
-                return "Livre à frente por " + TextoDeDistancia.Metros(livre);
-            return "Bloqueado à frente, " + TextoDeDistancia.Metros(livre);
+                return Texto.De("Livre à frente por {0}", TextoDeDistancia.Metros(livre));
+            return Texto.De("Bloqueado à frente, {0}", TextoDeDistancia.Metros(livre));
         }
 
         /// <summary>
@@ -118,7 +118,7 @@ namespace GtaAcessivel
 
                 if (vizinhoMaisPerto <= 4f && distancias[i] - vizinhoMaisPerto >= 3f)
                 {
-                    texto += ". Passagem " + Direcao(i) + ", " + TextoDeDistancia.Metros(vizinhoMaisPerto);
+                    texto += ". " + Texto.De("Passagem {0}, {1}", Direcao(i), TextoDeDistancia.Metros(vizinhoMaisPerto));
                     contadas++;
                 }
             }
@@ -132,11 +132,11 @@ namespace GtaAcessivel
         private static string Direcao(int i)
         {
             double angulo = Angulo(i);
-            if (angulo <= -60) return "à esquerda";
-            if (angulo < -20) return "na diagonal esquerda";
-            if (angulo >= 60) return "à direita";
-            if (angulo > 20) return "na diagonal direita";
-            return "à frente";
+            if (angulo <= -60) return Texto.De("à esquerda");
+            if (angulo < -20) return Texto.De("na diagonal esquerda");
+            if (angulo >= 60) return Texto.De("à direita");
+            if (angulo > 20) return Texto.De("na diagonal direita");
+            return Texto.De("à frente");
         }
     }
 }

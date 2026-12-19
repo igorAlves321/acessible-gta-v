@@ -59,13 +59,13 @@ namespace GtaAcessivel
                     FalarTrocaDeArma(arma);
                     break;
                 case AvisoDeMunicao.PenteBaixo:
-                    Fala.Pedir("Pente baixo, " + arma.AmmoInClip + ".");
+                    Fala.Pedir(Texto.De("Pente baixo, {0}.", arma.AmmoInClip));
                     break;
                 case AvisoDeMunicao.PenteVazio:
-                    Fala.Pedir("Pente vazio.");
+                    Fala.Pedir(Texto.De("Pente vazio."));
                     break;
                 case AvisoDeMunicao.MunicaoAcabou:
-                    Fala.Pedir("Acabou a munição.", PrioridadeDaFala.Critica);
+                    Fala.Pedir(Texto.De("Acabou a munição."), PrioridadeDaFala.Critica);
                     break;
             }
         }

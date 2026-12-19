@@ -33,7 +33,7 @@ namespace GtaAcessivel
         {
             Vehicle veiculoDoJogador = Veiculos.AtualDe(Game.Player.Character);
 
-            ListarProximos(Acoes.ListarVeiculos, "Veículos", "Nenhum veículo por perto.",
+            ListarProximos(Acoes.ListarVeiculos, Texto.De("Veículos"), Texto.De("Nenhum veículo por perto."),
                 (jogador, raio) => World.GetNearbyVehicles(jogador.Position, raio),
                 veiculo =>
                 {
@@ -47,21 +47,21 @@ namespace GtaAcessivel
 
         private void ListarPortasProximas()
         {
-            ListarProximos(Acoes.ListarPortas, "Portas", "Nenhuma porta por perto.",
+            ListarProximos(Acoes.ListarPortas, Texto.De("Portas"), Texto.De("Nenhuma porta por perto."),
                 (jogador, raio) => World.GetNearbyProps(jogador.Position, raio),
                 objeto =>
                 {
                     if (NaMaoDoJogador(objeto) || !PortaNoSistemaDoJogo(objeto, out int idDaPorta))
                         return null;
 
-                    const string nome = "Porta ou portão";
+                    string nome = Texto.De("Porta ou portão");
                     return _config.DetalharListasDeProximidade ? nome + ", " + EstadoDaPorta(idDaPorta) : nome;
                 });
         }
 
         private void ListarPessoasProximas()
         {
-            ListarProximos(Acoes.ListarPessoas, "Pessoas", "Ninguém por perto.",
+            ListarProximos(Acoes.ListarPessoas, Texto.De("Pessoas"), Texto.De("Ninguém por perto."),
                 (jogador, raio) => World.GetNearbyPeds(jogador, raio),
                 pessoa =>
                 {
@@ -75,7 +75,7 @@ namespace GtaAcessivel
 
         private void ListarObjetosProximos()
         {
-            ListarProximos(Acoes.ListarObjetos, "Objetos", "Nenhum objeto por perto.",
+            ListarProximos(Acoes.ListarObjetos, Texto.De("Objetos"), Texto.De("Nenhum objeto por perto."),
                 (jogador, raio) => World.GetNearbyProps(jogador.Position, raio),
                 objeto =>
                 {
@@ -181,9 +181,9 @@ namespace GtaAcessivel
                 // Menos de 2 metros de diferença é o mesmo andar; não vale a fala.
                 if (Math.Abs(item.DiferencaDeAltura) >= 2f)
                 {
+                    string altura = TextoDeDistancia.Metros(Math.Abs(item.DiferencaDeAltura));
                     texto.Append(", ")
-                         .Append(TextoDeDistancia.Metros(Math.Abs(item.DiferencaDeAltura)))
-                         .Append(item.DiferencaDeAltura > 0 ? " acima" : " abaixo");
+                         .Append(item.DiferencaDeAltura > 0 ? Texto.De("{0} acima", altura) : Texto.De("{0} abaixo", altura));
                 }
 
                 texto.Append(". ");
@@ -192,7 +192,7 @@ namespace GtaAcessivel
             // O que não foi lido é contado em voz alta, nunca some calado.
             int restantes = itens.Count - lidos;
             if (restantes > 0)
-                texto.Append("E mais ").Append(restantes).Append('.');
+                texto.Append(Texto.De("E mais {0}.", restantes));
 
             Fala.Pedir(texto.ToString().TrimEnd());
         }
@@ -208,25 +208,24 @@ namespace GtaAcessivel
             int kmPorHora = (int)Math.Round(veiculo.Speed * 3.6f);
             if (kmPorHora < 2)
             {
-                texto.Append(", parado");
+                texto.Append(", ").Append(Texto.De("parado"));
             }
             else
             {
                 Vector3 frente = veiculo.ForwardVector;
-                texto.Append(", a ").Append(kmPorHora).Append(" quilômetros por hora indo ")
-                     .Append(Bussola.Direcao(frente));
+                texto.Append(", ").Append(Texto.De("a {0} quilômetros por hora indo {1}", kmPorHora, Bussola.Direcao(frente)));
             }
 
             Ped motorista = veiculo.Driver;
             bool temMotorista = motorista != null && motorista.Exists() && motorista.IsAlive;
             int ocupantes = (temMotorista ? 1 : 0) + veiculo.PassengerCount;
             if (ocupantes == 0)
-                texto.Append(", vazio");
+                texto.Append(", ").Append(Texto.De("vazio"));
             else
-                texto.Append(", com ").Append(ocupantes).Append(ocupantes == 1 ? " pessoa" : " pessoas");
+                texto.Append(", ").Append(ocupantes == 1 ? Texto.De("com 1 pessoa") : Texto.De("com {0} pessoas", ocupantes));
 
             if (veiculo.IsSirenActive)
-                texto.Append(", sirene ligada");
+                texto.Append(", ").Append(Texto.De("sirene ligada"));
 
             return texto.ToString();
         }
@@ -252,72 +251,72 @@ namespace GtaAcessivel
                 return "Trevor";
 
             if (modelo.IsAnimalPed)
-                return "Animal";
+                return Texto.De("Animal");
 
             // GET_PED_TYPE: 6 polícia, 20 paramédico, 21 bombeiro, 27 SWAT, 29 soldado.
             int tipo = Function.Call<int>(Hash.GET_PED_TYPE, pessoa);
             switch (tipo)
             {
                 case 6:
-                case 27: return "Policial";
-                case 20: return "Paramédico";
-                case 21: return "Bombeiro";
-                case 29: return "Soldado";
+                case 27: return Texto.De("Policial");
+                case 20: return Texto.De("Paramédico");
+                case 21: return Texto.De("Bombeiro");
+                case 29: return Texto.De("Soldado");
             }
 
             if (modelo.IsFemalePed)
-                return "Mulher";
+                return Texto.De("Mulher");
             if (modelo.IsMalePed)
-                return "Homem";
-            return "Pessoa";
+                return Texto.De("Homem");
+            return Texto.De("Pessoa");
         }
 
         /// <summary>O que a pessoa está fazendo, da situação mais urgente pra mais calma.</summary>
         private static string OQueAPessoaFaz(Ped pessoa)
         {
             if (pessoa.IsInjured)
-                return "ferida";
+                return Texto.De("ferida");
 
             if (pessoa.IsInVehicle())
             {
                 Vehicle veiculo = pessoa.CurrentVehicle;
-                string nome = veiculo != null ? Veiculos.Nome(veiculo) : "veículo";
+                string nome = veiculo != null ? Veiculos.Nome(veiculo) : Texto.De("veículo");
                 bool dirige = veiculo != null && veiculo.Driver == pessoa;
-                return (dirige ? "dirigindo " : "dentro de ") + nome;
+                return dirige ? Texto.De("dirigindo {0}", nome) : Texto.De("dentro de {0}", nome);
             }
 
             if (pessoa.IsShooting)
-                return "atirando";
+                return Texto.De("atirando");
             if (pessoa.IsInMeleeCombat)
-                return "brigando";
+                return Texto.De("brigando");
             if (pessoa.IsInCombat)
-                return "em combate";
+                return Texto.De("em combate");
             if (pessoa.IsAiming)
-                return "mirando";
+                return Texto.De("mirando");
             if (pessoa.IsFleeing)
-                return "fugindo";
+                return Texto.De("fugindo");
             if (pessoa.IsOnFire)
-                return "pegando fogo";
+                return Texto.De("pegando fogo");
             if (pessoa.IsRagdoll)
-                return "caída no chão";
+                return Texto.De("caída no chão");
             if (pessoa.IsSwimming)
-                return "nadando";
+                return Texto.De("nadando");
             if (pessoa.IsFalling)
-                return "caindo";
+                return Texto.De("caindo");
             if (pessoa.IsClimbing)
-                return "subindo";
+                return Texto.De("subindo");
             if (pessoa.IsInCover)
-                return "protegida";
+                return Texto.De("protegida");
 
             Vector3 frente = pessoa.ForwardVector;
             if (pessoa.IsSprinting)
-                return "correndo rápido " + Bussola.Direcao(frente);
+                return Texto.De("correndo rápido {0}", Bussola.Direcao(frente));
             if (pessoa.IsRunning)
-                return "correndo " + Bussola.Direcao(frente);
+                return Texto.De("correndo {0}", Bussola.Direcao(frente));
             if (pessoa.IsWalking)
-                return "andando " + Bussola.Direcao(frente);
+                return Texto.De("andando {0}", Bussola.Direcao(frente));
 
-            return "parada";
+            return Texto.De("parada");
         }
 
         // ------------------------------------------------------------------
@@ -351,10 +350,10 @@ namespace GtaAcessivel
             // nos dois casos o jogador não passa.
             int estado = Function.Call<int>(Hash.DOOR_SYSTEM_GET_DOOR_STATE, idDaPorta);
             if (estado != 0)
-                return "trancada";
+                return Texto.De("trancada");
 
             float abertura = Function.Call<float>(Hash.DOOR_SYSTEM_GET_OPEN_RATIO, idDaPorta);
-            return Math.Abs(abertura) > 0.05f ? "aberta" : "fechada";
+            return Math.Abs(abertura) > 0.05f ? Texto.De("aberta") : Texto.De("fechada");
         }
 
         /// <summary>
@@ -367,9 +366,9 @@ namespace GtaAcessivel
             float largura = Math.Max(Math.Abs(maximo.X - minimo.X), Math.Abs(maximo.Y - minimo.Y));
 
             if (largura < 0.75f)
-                return "Objeto pequeno";
+                return Texto.De("Objeto pequeno");
             int metros = (int)Math.Round(largura);
-            return metros <= 1 ? "Objeto de 1 metro" : "Objeto de " + metros + " metros";
+            return metros <= 1 ? Texto.De("Objeto de 1 metro") : Texto.De("Objeto de {0} metros", metros);
         }
     }
 }

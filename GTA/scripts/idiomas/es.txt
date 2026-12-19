@@ -1,0 +1,1633 @@
+# Español. "texto em português=tradução", uma por linha. Mantenha as lacunas {0}, {1}.
+
+# Configuracao
+Erro no arquivo de configuração. Guardei uma cópia dele.=Error en el archivo de configuración. Guardé una copia.
+Erro no arquivo de configuração.=Error en el archivo de configuración.
+Não deu pra salvar a configuração. Veja o log.=No se pudo guardar la configuración. Mira el registro.
+
+# CurvaACurva
+Erro na navegação curva a curva. Ela foi desligada.=Error en la navegación giro a giro. Se desactivó.
+Vire à esquerda agora.=Gira a la izquierda ahora.
+Vire à direita agora.=Gira a la derecha ahora.
+Vire à esquerda em {0} metros.=Gira a la izquierda en {0} metros.
+Vire à direita em {0} metros.=Gira a la derecha en {0} metros.
+
+# Localizacao
+dddd, d 'de' MMMM=dddd, d 'de' MMMM
+Rua desconhecida=Calle desconocida
+{0}, esquina com {1}={0}, esquina con {1}
+
+# Marcadores
+Nenhum marcador no mapa.=No hay marcadores en el mapa.
+{0} de {1}, waypoint marcado.={0} de {1}, punto de ruta marcado.
+Virado para {0}.=Mirando al {0}.
+Bipe desligado.=Pitido desactivado.
+Seguindo o waypoint. {0}.=Siguiendo el punto de ruta. {0}.
+Nenhum waypoint nem marcador no mapa.=No hay punto de ruta ni marcadores en el mapa.
+Seguindo {0}. {1}.=Siguiendo {0}. {1}.
+{0} marcadores no mapa.={0} marcadores en el mapa.
+Erro no bipe do alvo. Bipe desligado.=Error en el pitido del objetivo. Pitido desactivado.
+Waypoint removido. Bipe desligado.=Punto de ruta eliminado. Pitido desactivado.
+O marcador sumiu do mapa. Bipe desligado.=El marcador desapareció del mapa. Pitido desactivado.
+Você chegou ao waypoint.=Llegaste al punto de ruta.
+Você chegou em {0}.=Llegaste a {0}.
+Objetivo=Objetivo
+Estranhos e Malucos=Extraños y locos
+Missão do Michael=Misión de Michael
+Missão do Franklin=Misión de Franklin
+Missão do Trevor=Misión de Trevor
+Missão do Lester=Misión de Lester
+Seu carro=Tu coche
+Marcador=Marcador
+{0} amarelo={0} amarillo
+{0} azul={0} azul
+{0} verde={0} verde
+{0} vermelho={0} rojo
+
+# ModPrincipal
+GTA Acessível carregado. Modo história.=GTA Accesible cargado. Modo historia.
+no aviso do Online=en el aviso de Online
+no piloto automático=en el piloto automático
+no bipe do alvo=en el pitido del objetivo
+no assistente de direção=en el asistente de conducción
+na navegação curva a curva=en la navegación giro a giro
+no leitor de menu=en el lector de menús
+ao guardar os textos do Resumo=al guardar los textos del Resumen
+na roda de personagens=en la rueda de personajes
+no leitor de celular=en el lector del teléfono
+no radar=en el radar
+nos extras=en los extras
+no combate=en el combate
+nos avisos a pé=en los avisos a pie
+no acompanhamento do menu=en el seguimiento del menú
+no teleporte ou ao criar veículo=en el teletransporte o al crear un vehículo
+nos seguranças=en los guardaespaldas
+Erro ao executar {0}.=Error al ejecutar {0}.
+Teclas do mod ligadas.=Teclas del mod activadas.
+Teclas do mod desligadas.=Teclas del mod desactivadas.
+Configuração recarregada.=Configuración recargada.
+Idioma {0} não encontrado.=Idioma {0} no encontrado.
+Usando os valores padrão.=Uso los valores predeterminados.
+Continuo com a configuração de antes.=Sigo con la configuración anterior.
+
+# ProtecaoOnline
+Atenção: não é possível jogar online com o mod ligado. O Script Hook V vai fechar o jogo.=Atención: no se puede jugar online con el mod activado. Script Hook V va a cerrar el juego.
+
+# Proximidades
+Veículos=Vehículos
+Nenhum veículo por perto.=Ningún vehículo cerca.
+Portas=Puertas
+Nenhuma porta por perto.=Ninguna puerta cerca.
+Porta ou portão=Puerta o portón
+Pessoas=Personas
+Ninguém por perto.=Nadie cerca.
+Objetos=Objetos
+Nenhum objeto por perto.=Ningún objeto cerca.
+{0} acima={0} arriba
+{0} abaixo={0} abajo
+E mais {0}.=Y {0} más.
+parado=parado
+a {0} quilômetros por hora indo {1}=a {0} kilómetros por hora {1}
+vazio=vacío
+com 1 pessoa=con 1 persona
+com {0} pessoas=con {0} personas
+sirene ligada=sirena encendida
+Animal=Animal
+Policial=Policía
+Paramédico=Paramédico
+Bombeiro=Bombero
+Soldado=Soldado
+Mulher=Mujer
+Homem=Hombre
+Pessoa=Persona
+ferida=con heridas
+veículo=vehículo
+dirigindo {0}=conduciendo {0}
+dentro de {0}=dentro de {0}
+atirando=disparando
+brigando=peleando
+em combate=en combate
+mirando=apuntando
+fugindo=huyendo
+pegando fogo=en llamas
+caída no chão=en el suelo
+nadando=nadando
+caindo=cayendo
+subindo=trepando
+protegida=a cubierto
+correndo rápido {0}=corriendo rápido {0}
+correndo {0}=corriendo {0}
+andando {0}=andando {0}
+parada=sin moverse
+trancada=cerrada con llave
+aberta=abierta
+fechada=cerrada
+Objeto pequeno=Objeto pequeño
+Objeto de 1 metro=Objeto de 1 metro
+Objeto de {0} metros=Objeto de {0} metros
+
+# Arredores/Arredores
+no aviso de queda e água=en el aviso de caída y agua
+no aviso de veículo vindo=en el aviso de vehículo que viene
+no aviso de lugar fechado e escada de mão=en el aviso de interiores y escalera de mano
+no aviso de portas e itens=en el aviso de puertas y objetos
+no aviso de fôlego=en el aviso de aliento
+
+# Arredores/AvisoDeChao
+O aviso de queda e água está sem resposta do jogo.=El aviso de caída y agua no recibe respuesta del juego.
+
+# Arredores/AvisoDeLugar
+Entrou em lugar fechado.=Entraste en un interior.
+Saiu do lugar fechado.=Saliste al exterior.
+Na escada de mão.=En la escalera de mano.
+Saiu da escada de mão.=Fuera de la escalera de mano.
+
+# Arredores/AvisoDePortasEItens
+Porta {0}=Puerta {0}
+Item pra pegar=Objeto para recoger
+
+# Arredores/AvisoDeVeiculoVindo
+{0} vindo, {1}.=Viene {0}, {1}.
+Moto=Moto
+Bicicleta=Bicicleta
+Trem=Tren
+Veículo=Vehículo
+
+# Arredores/MenuDosArredores
+Avisos a pé=Avisos a pie
+Queda=Caída
+Água=Agua
+Veículo vindo=Vehículo que viene
+Lugar fechado=Interiores
+Escada de mão=Escalera de mano
+Itens=Objetos para recoger
+sim=sí
+não=no
+
+# Arredores/PerigoNoChao
+Água à frente.=Agua delante.
+Água à frente, {0} abaixo.=Agua delante, {0} más abajo.
+Barranco à frente.=Barranco delante.
+Queda de mais de {0} à frente.=Caída de más de {0} delante.
+Queda de {0} à frente.=Caída de {0} delante.
+
+# Combate/Combate
+no combate: inimigos=en el combate: enemigos
+no combate: mira=en el combate: puntería
+no combate: som de acerto=en el combate: sonido de impacto
+no combate: munição=en el combate: munición
+
+# Combate/CombateInimigos
+Nenhum inimigo por perto, mas a polícia ainda procura você.=Ningún enemigo cerca, pero la policía todavía te busca.
+O perigo acabou.=Pasó el peligro.
+1 inimigo.=1 enemigo.
+{0} inimigos.={0} enemigos.
+
+# Combate/CombateMira
+Perdi o alvo de vista.=Perdí de vista el objetivo.
+Mira solta.=Mira suelta.
+Presa de novo.=Fijada de nuevo.
+Mira presa. {0}.=Mira fijada. {0}.
+Inimigo.=Enemigo.
+Alvo morto.=Objetivo muerto.
+{0} no veículo={0} en un vehículo
+sem vida=sin vida
+
+# Combate/CombateTiros
+Pente baixo, {0}.=Cargador bajo, {0}.
+Pente vazio.=Cargador vacío.
+Acabou a munição.=Se acabó la munición.
+
+# Combate/MenuDoCombate
+ligado=encendido
+desligado=apagado
+Combate=Combate
+Inimigos=Enemigos
+Inimigo mais próximo=Enemigo más cercano
+Aviso de inimigos=Aviso de enemigos
+Bipe dos inimigos=Pitido de los enemigos
+Falar quem está na mira=Decir quién está en la mira
+Prender a mira no inimigo=Fijar la mira en el enemigo
+Som de acerto=Sonido de impacto
+Aviso de munição=Aviso de munición
+sem leitura agora=sin lectura ahora
+nenhum=ninguno
+
+# Core/Armas
+desarmado=sin arma
+sem nome no jogo=sin nombre en el juego
+esta arma não usa=esta arma no usa
+{0} no pente, {1} de reserva={0} en el cargador, {1} de reserva
+
+# Core/Bussola
+norte=norte
+nordeste=noreste
+leste=este
+sudeste=sureste
+sul=sur
+sudoeste=suroeste
+oeste=oeste
+noroeste=noroeste
+ao norte=al norte
+a nordeste=al noreste
+a leste=al este
+a sudeste=al sureste
+ao sul=al sur
+a sudoeste=al suroeste
+a oeste=al oeste
+a noroeste=al noroeste
+à frente=delante
+à frente pela direita=delante a la derecha
+à frente pela esquerda=delante a la izquierda
+à direita=a la derecha
+à esquerda=a la izquierda
+atrás pela direita=detrás a la derecha
+atrás pela esquerda=detrás a la izquierda
+atrás=detrás
+
+# Core/Interrupcao
+o jogo está carregando=el juego está cargando
+o personagem está sendo trocado=se está cambiando de personaje
+você morreu=moriste
+você foi preso=te arrestaron
+o personagem mudou=cambió el personaje
+começou uma cena=empezó una escena
+começou uma missão=empezó una misión
+
+# Core/MenuFalado
+{0} de {1}={0} de {1}
+
+# Core/MomentoDoJogo
+Espere o jogo voltar.=Espera a que vuelva el juego.
+Você está morto. Espere voltar.=Estás muerto. Espera a reaparecer.
+Agora não dá, está passando uma cena.=Ahora no se puede, hay una escena.
+Agora não dá, está trocando de personagem.=Ahora no se puede, se está cambiando de personaje.
+Agora não dá, o jogo está no controle do personagem.=Ahora no se puede, el juego controla al personaje.
+
+# Core/Numeros
+desconhecido=desconocido
+
+# Core/ParteDoTick
+Erro {0}. Veja o log.=Error {0}. Mira el registro.
+
+# Core/Pessoas
+morto=muerto
+
+# Core/TextoDeDistancia
+menos de 1 metro=menos de 1 metro
+1 metro=1 metro
+{0} metros={0} metros
+1 quilômetro=1 kilómetro
+{0} quilômetros={0} kilómetros
+
+# Core/TextoDePosicao
+acima=arriba
+abaixo=abajo
+
+# Core/Tons
+Os tons do mod não vão tocar. Veja o log.=Los tonos del mod no van a sonar. Mira el registro.
+
+# Direcao/AssistenteDeDirecao
+Assistente de direção assistivo. Ele avisa e freia antes de bater.=Asistente de conducción asistido. Avisa y frena antes de chocar.
+Assistente de direção completo. Você acelera, e ele segura o carro na faixa, reduz antes das curvas e mantém distância do carro da frente. Mexeu no volante, o controle é seu.=Asistente de conducción completo. Tú aceleras, y él mantiene el coche en el carril, reduce antes de las curvas y guarda distancia con el coche de delante. Si mueves el volante, el control es tuyo.
+Assistente de direção desligado.=Asistente de conducción desactivado.
+
+# Direcao/DirecaoAvisos
+De volta à pista.=De vuelta en la carretera.
+Fora da pista.=Fuera de la carretera.
+A pista está {0}.=La carretera está {0}.
+Contramão. Sua faixa está à direita.=Sentido contrario. Tu carril está a la derecha.
+Contramão. Esta rua é de mão única pro outro lado.=Sentido contrario. Esta calle es de sentido único hacia el otro lado.
+Cruzamento em {0}.=Cruce en {0}.
+Curva forte à direita, reduza já.=Curva cerrada a la derecha, reduce ya.
+Curva forte à esquerda, reduza já.=Curva cerrada a la izquierda, reduce ya.
+Curva forte à direita em {0}, reduza.=Curva cerrada a la derecha en {0}, reduce.
+Curva forte à esquerda em {0}, reduza.=Curva cerrada a la izquierda en {0}, reduce.
+
+# Direcao/DirecaoCompleta
+Não sei onde está a faixa. O volante é seu.=No sé dónde está el carril. El volante es tuyo.
+Segurando a faixa de novo.=Mantengo el carril de nuevo.
+O assistente perdeu o volante. Dirija você.=El asistente perdió el volante. Conduce tú.
+Reduzindo. Curva à direita.=Reduciendo. Curva a la derecha.
+Reduzindo. Curva à esquerda.=Reduciendo. Curva a la izquierda.
+Carro à frente, a {0}. Mantendo distância.=Coche delante, a {0}. Guardo distancia.
+Não achei caminho reto. Escolha o lado em {0}.=No encontré camino recto. Elige el lado en {0}.
+
+# Direcao/DirecaoEncostar
+Encostando à direita. Freio ou volante cancela.=Me detengo a la derecha. El freno o el volante cancela.
+Desligue o piloto automático antes de encostar.=Desactiva el piloto automático antes de detenerte al lado.
+Sente no banco do motorista de um carro pra encostar.=Siéntate al volante de un coche para detenerte al lado.
+O assistente de direção teve um erro. Troque o modo dele pra tentar de novo.=El asistente de conducción tuvo un error. Cambia su modo para intentarlo de nuevo.
+Não sei onde está a pista aqui. Não dá pra encostar.=No sé dónde está la carretera aquí. No es posible detenerse al lado.
+Não sei pra que lado esta rua anda. Não dá pra encostar.=No sé en qué sentido va esta calle. No es posible detenerse al lado.
+Você está na contramão. Volte pra sua faixa antes de encostar.=Vas en sentido contrario. Vuelve a tu carril antes de detenerte al lado.
+Você já está encostado.=Ya estás detenido al lado.
+Perdi a pista.=Perdí la carretera.
+Você pegou o volante.=Tomaste el volante.
+Você freou.=Frenaste.
+Demorou demais.=Tardó demasiado.
+Carro parado.=Coche parado.
+Carro encostado.=Coche detenido al lado.
+Carro parado, mas a {0} da beira da pista.=Coche parado, pero a {0} del borde de la carretera.
+O volante é seu.=El volante es tuyo.
+Encostar cancelado.=Parada al lado cancelada.
+
+# Direcao/DirecaoFreio
+Freio automático.=Freno automático.
+Caminho bloqueado à frente. Dê ré ou espere.=Camino bloqueado delante. Da marcha atrás o espera.
+
+# Direcao/DirecaoPreso
+O carro não sai do lugar.=El coche no se mueve.
+Tem roda fora do chão. Tente dar ré.=Hay una rueda en el aire. Prueba a dar marcha atrás.
+Não achei nada na frente. Pode ser algo baixo, como um meio-fio. Tente dar ré.=No encontré nada delante. Puede ser algo bajo, como un bordillo. Prueba a dar marcha atrás.
+Na frente: veículo, a {0}. Espere, ou dê ré e desvie.=Delante: vehículo, a {0}. Espera, o da marcha atrás y esquiva.
+Na frente: pessoa, a {0}. Espere, ou dê ré e desvie.=Delante: persona, a {0}. Espera, o da marcha atrás y esquiva.
+Na frente: objeto, a {0}. Dê ré e desvie.=Delante: objeto, a {0}. Da marcha atrás y esquiva.
+Na frente: parede ou barreira, a {0}. Dê ré e desvie.=Delante: pared o barrera, a {0}. Da marcha atrás y esquiva.
+
+# Direcao/DirecaoVia
+Erro no assistente de direção. O volante é seu. Só o freio automático continua.=Error en el asistente de conducción. El volante es tuyo. Solo sigue el freno automático.
+O carro está indo pra trás.=El coche va hacia atrás.
+
+# Direcao/MenuDaDirecao
+Direção=Conducción
+Modo do assistente=Modo del asistente
+Encostar o carro=Detener el coche al lado
+Estilo do piloto de carro=Estilo del piloto de coche
+corrida=carrera
+calmo=tranquilo
+Aviso de saída da pista=Aviso de salida de la carretera
+Aviso de contramão=Aviso de sentido contrario
+Aviso de cruzamento=Aviso de cruce
+Aviso de curva forte=Aviso de curva cerrada
+Aviso de carro preso=Aviso de coche atascado
+fala=voz
+tom=tono
+assistivo=asistido
+completo=completo
+
+# Extras/ApagadorDeFogo
+Nenhum fogo em volta.=No hay fuego alrededor.
+Ainda tem fogo: {0}.=Todavía hay fuego: {0}.
+Fogo apagado.=Fuego apagado.
+nenhum até {0}=ninguno hasta {0}
+em você=sobre ti
+no seu veículo=en tu vehículo
+
+# Extras/AvisoDeFogo
+Você não está mais no fogo.=Ya no estás en el fuego.
+Você está pegando fogo!=¡Estás en llamas!
+Seu veículo está pegando fogo e pode explodir!=¡Tu vehículo está en llamas y puede explotar!
+
+# Extras/Bebida
+Sua vida já está cheia.=Tu vida ya está llena.
+Refrigerante. Vida: {0}.=Refresco. Vida: {0}.
+Agora não dá, você está numa missão.=Ahora no se puede, estás en una misión.
+Cerveja. Você está {0}.=Cerveza. Estás {0}.
+Efeito da bebida cortado.=Efecto de la bebida quitado.
+Você já está sóbrio.=Ya estás sobrio.
+sóbrio=sobrio
+{0}, passa em {1} segundos={0}, pasa en {1} segundos
+O efeito da bebida passou.=Pasó el efecto de la bebida.
+A bebida está passando. Você está {0}.=La bebida está pasando. Estás {0}.
+O jogo não carregou o efeito da bebida.=El juego no cargó el efecto de la bebida.
+alegre=alegre
+bêbado=borracho
+muito bêbado=muy borracho
+
+# Extras/Extras
+no aviso de fogo=en el aviso de fuego
+no tumulto=en el disturbio
+no efeito da bebida=en el efecto de la bebida
+ao apagar o fogo=al apagar el fuego
+
+# Extras/FaseDoTumulto
+bate-boca=discusiones
+primeiras brigas=primeras peleas
+pancadaria=pelea general
+tumulto geral=disturbio general
+
+# Extras/LeitorDeFogo
+Veículo pegando fogo=Vehículo en llamas
+Fogo=Fuego
+
+# Extras/Tumulto
+Ninguém por perto ainda.=Nadie cerca todavía.
+Tumulto começou, {0}.=Empezó el disturbio, {0}.
+Não tem tumulto agora.=No hay disturbio ahora.
+Tumulto parado.=Disturbio detenido.
+ninguém brigando=nadie peleando
+{0} pessoas brigando={0} personas peleando
+nenhuma=ninguna
+fase {0} de {1}, {2}=fase {0} de {1}, {2}
+O tumulto já está acontecendo: {0}.=El disturbio ya está en marcha: {0}.
+O tumulto parou: {0}.=El disturbio se detuvo: {0}.
+Alguém do tumulto virou contra você: {0}. Tirei da briga.=Alguien del disturbio se volvió contra ti: {0}. Lo saqué de la pelea.
+Tumulto, {0}.=Disturbio, {0}.
+Briga: {0}.=Pelea: {0}.
+Tumulto sem brigas: pouca gente na rua aqui.=Disturbio sin peleas: hay poca gente en la calle aquí.
+Tumulto sem brigas: as pessoas por perto não estão brigando.=Disturbio sin peleas: la gente cercana no está peleando.
+
+# Funcoes/CriadorDeVeiculos
+Espere, ainda estou criando {0}.=Espera, todavía estoy creando {0}.
+Criando {0}.=Creando {0}.
+Vá pra rua pra criar um veículo.=Sal a la calle para crear un vehículo.
+Você está no ar. Desça pra criar um veículo.=Estás en el aire. Baja para crear un vehículo.
+O jogo não carregou {0}.=El juego no cargó {0}.
+{0} precisa de água livre por perto.={0} necesita agua libre cerca.
+Sem espaço livre pra {0} aqui. Vá pra um lugar mais aberto.=No hay espacio libre para {0} aquí. Ve a un lugar más abierto.
+O jogo não deixou criar {0}.=El juego no dejó crear {0}.
+Apaguei o mais antigo que você criou, {0}.=Borré el más antiguo que creaste, {0}.
+{0} criado {1}, a {2}.={0} creado {1}, a {2}.
+O jogo apagou {0}.=El juego borró {0}.
+
+# Funcoes/Funcoes
+no teleporte=en el teletransporte
+ao listar os modelos=al listar los modelos
+ao criar o veículo=al crear el vehículo
+Piloto automático desligado.=Piloto automático desactivado.
+Erro {0}.=Error {0}.
+
+# Funcoes/ListaDeModelos
+Sem nome, {0}=Sin nombre, {0}
+{0}, versão {1}={0}, versión {1}
+
+# Funcoes/LugaresUteis
+Casa=Casa
+Loja de armas=Tienda de armas
+Oficina=Taller
+Hospital=Hospital
+Delegacia=Comisaría
+Loja de conveniência=Tienda 24 horas
+Loja de roupas=Tienda de ropa
+Barbearia=Barbería
+Tatuador=Tatuador
+Lava-rápido=Lavadero de coches
+Garagem=Garaje
+Hangar=Hangar
+Heliponto=Helipuerto
+Marina=Puerto deportivo
+
+# Funcoes/Teleporte
+Espere, o teleporte ainda não terminou.=Espera, el teletransporte todavía no terminó.
+Indo: {0}.=Yendo a: {0}.
+Não dá pra teleportar de dentro do trem.=No es posible teletransportarse desde dentro del tren.
+Você está de passageiro. Saia do veículo ou dirija pra teleportar.=Vas de pasajero. Sal del vehículo o conduce para teletransportarte.
+Teleporte cancelado.=Teletransporte cancelado.
+Teleporte interrompido, o jogo assumiu o controle.=Teletransporte interrumpido, el juego tomó el control.
+Não achei lugar seguro em {0}. Você voltou pra onde estava.=No encontré un lugar seguro en {0}. Volviste a donde estabas.
+Chegou: {0}. {1}.=Llegaste: {0}. {1}.
+Você está na água.=Estás en el agua.
+O ponto fica a {0}.=El punto está a {0}.
+
+# Idiomas/TrocaDeIdioma
+Idioma=Idioma
+Idioma da fala=Idioma de la voz
+automático, {0}=automático, {0}
+
+# Menu/Acompanhamento
+Erro ao ler {0}. Parei de acompanhar=Error al leer {0}. Dejé de seguirlo
+
+# Menu/MenuDeCriarVeiculo
+Compactos=Compactos
+Sedãs=Sedanes
+Utilitários esportivos=Todocaminos
+Cupês=Cupés
+Carros potentes=Coches potentes
+Esportivos clássicos=Deportivos clásicos
+Esportivos=Deportivos
+Superesportivos=Superdeportivos
+Carros de corrida=Coches de carreras
+Fora de estrada=Todoterrenos
+Motos=Motos
+Bicicletas=Bicicletas
+Vans=Furgonetas
+Caminhões=Camiones
+Industriais=Industriales
+Utilitários e reboques=Utilitarios y remolques
+Serviço, como táxi e ônibus=Servicio, como taxi y autobús
+Emergência=Emergencia
+Militares=Militares
+Barcos=Barcos
+Helicópteros=Helicópteros
+Aviões=Aviones
+Criar veículo=Crear vehículo
+{0}: nenhum modelo neste jogo.={0}: ningún modelo en este juego.
+Voltar às categorias=Volver a las categorías
+1 modelo=1 modelo
+{0} modelos={0} modelos
+Categorias.=Categorías.
+
+# Menu/MenuDeFuncoes
+Funções=Funciones
+Reparar veículo=Reparar vehículo
+Desvirar veículo=Enderezar vehículo
+Encher vida e colete=Llenar vida y chaleco
+Subir nível de procurado=Subir nivel de búsqueda
+Baixar nível de procurado=Bajar nivel de búsqueda
+Marcar waypoint aqui=Marcar punto de ruta aquí
+Você está a pé. Entre num veículo primeiro.=Estás a pie. Entra en un vehículo primero.
+O veículo está destruído, não tem conserto.=El vehículo está destruido, no tiene arreglo.
+{0} reparado.={0} reparado.
+O veículo não está virado.=El vehículo no está volcado.
+O veículo está longe do chão. Não dá pra desvirar agora.=El vehículo está lejos del suelo. No es posible enderezarlo ahora.
+Veículo desvirado.=Vehículo enderezado.
+Não deu pra desvirar o veículo aqui.=No se pudo enderezar el vehículo aquí.
+Vida e colete cheios.=Vida y chaleco llenos.
+Você já está sem estrelas.=Ya estás sin estrellas.
+O jogo não deixa passar de {0} agora.=El juego no deja pasar de {0} ahora.
+Procurado: {0}.=Búsqueda: {0}.
+Waypoint marcado aqui. {0}.=Punto de ruta marcado aquí. {0}.
+
+# Menu/MenuDeTeleporte
+Ir pro waypoint=Ir al punto de ruta
+Ir pro marcador=Ir al marcador
+Teleporte=Teletransporte
+nenhum no mapa agora=ninguno en el mapa ahora
+{0}: nenhum no mapa agora.={0}: ninguno en el mapa ahora.
+waypoint=punto de ruta
+Nenhum waypoint marcado.=Ningún punto de ruta marcado.
+nenhum marcado=ninguno marcado
+nenhum no mapa=ninguno en el mapa
+
+# Menu/MenuDoJogador
+Jogador=Jugador
+Vida=Vida
+Colete=Chaleco
+Procurado=Búsqueda policial
+Arma=Arma
+Munição=Munición
+Situação=Situación
+Dinheiro=Dinero
+{0} dólares={0} dólares
+sem colete=sin chaleco
+a polícia perdeu você de vista=la policía te perdió de vista
+nenhuma estrela=ninguna estrella
+1 estrela=1 estrella
+{0} estrelas={0} estrellas
+no veículo=en el vehículo
+de paraquedas aberto=con el paracaídas abierto
+debaixo d'água=bajo el agua
+escalando=escalando
+em cobertura=a cubierto
+a pé, em lugar fechado=a pie, en un interior
+a pé, na rua=a pie, en la calle
+
+# Menu/MenuDoMod
+Menu {0}.=Menú {0}.
+Acompanhando {0}.=Siguiendo {0}.
+Parei de acompanhar {0}.=Dejé de seguir {0}.
+
+# Menu/MenuDoMundo
+Mundo=Mundo
+Lugar=Lugar
+Virado para=Mirando al
+Hora=Hora
+Data=Fecha
+Clima=Clima
+Próximo clima=Próximo clima
+sol forte=sol fuerte
+céu limpo=cielo despejado
+algumas nuvens=algunas nubes
+poluição no ar=contaminación en el aire
+neblina=niebla
+nublado=nublado
+chuva=lluvia
+tempestade com raios=tormenta con rayos
+chuva passando=lluvia que se va
+neve=nieve
+nevasca=ventisca
+neve fraca=nieve ligera
+neve de Natal=nieve de Navidad
+clima de Halloween=clima de Halloween
+
+# Menu/MenuDoVeiculo
+Velocidade=Velocidad
+{0} quilômetros por hora={0} kilómetros por hora
+Motor=Motor
+Lataria=Carrocería
+Tanque=Depósito
+Pneus=Ruedas
+Posição=Posición
+Faróis=Faros
+ligados=encendidos
+desligados=apagados
+Passageiros=Pasajeros
+Altura do chão=Altura sobre el suelo
+Trem de pouso=Tren de aterrizaje
+sem veículo=sin vehículo
+destruído=destruido
+nenhum furado=ninguna pinchada
+1 furado=1 pinchada
+{0} furados={0} pinchadas
+de cabeça pra baixo=boca abajo
+na água=en el agua
+no ar=en el aire
+com todas as rodas no chão=con todas las ruedas en el suelo
+inclinado, com roda fora do chão=inclinado, con una rueda en el aire
+só avião tem=solo los aviones tienen
+abaixado=bajado
+abaixando=bajando
+recolhendo=subiendo
+recolhido=subido
+quebrado=roto
+
+# Menu/MenuDosExtras
+Extras=Extras
+Começar tumulto=Empezar disturbio
+Parar tumulto=Parar disturbio
+Situação do tumulto=Situación del disturbio
+Briga mais perto=Pelea más cercana
+Fogo mais perto=Fuego más cercano
+Apagar fogo em volta=Apagar el fuego alrededor
+Aviso de fogo=Aviso de fuego
+Tomar refrigerante=Tomar refresco
+Tomar cerveja=Tomar cerveza
+Embriaguez=Embriaguez
+Cortar efeito da bebida=Quitar el efecto de la bebida
+
+# Personagens/TrocaDePersonagem
+GTA Online. Não solte aqui, volte pra um personagem.=GTA Online. No sueltes aquí, vuelve a un personaje.
+{0}, atual.={0}, actual.
+{0}, não liberado agora.={0}, no disponible ahora.
+Nenhum outro liberado.=Ningún otro disponible.
+Também: {0}.=También: {0}.
+{0} e {1}={0} y {1}
+Nesta versão do jogo não consigo ler a roda de personagens. F5 é Michael, F6 é Franklin, F7 é Trevor.=En esta versión del juego no puedo leer la rueda de personajes. F5 es Michael, F6 es Franklin, F7 es Trevor.
+
+# Piloto/JeitoDeVeiculo
+Você saiu do banco do motorista.=Dejaste el asiento del conductor.
+Velocidade máxima.=Velocidad máxima.
+Velocidade mínima.=Velocidad mínima.
+
+# Piloto/JeitoDeVoar
+{0} de altitude={0} de altitud
+Agora não dá pra mudar a altitude.=Ahora no se puede cambiar la altitud.
+Altitude máxima.=Altitud máxima.
+Altitude mínima segura.=Altitud mínima segura.
+Atenção: o motor parou no ar.=Atención: el motor se paró en el aire.
+
+# Piloto/PilotoAPe
+Você está na água. Saia dela pra usar o piloto a pé.=Estás en el agua. Sal de ella para usar el piloto a pie.
+Fique em pé no chão pra usar o piloto a pé.=Ponte de pie en el suelo para usar el piloto a pie.
+Marque um waypoint pra ir a pé até ele.=Marca un punto de ruta para ir a pie hasta él.
+Você já está no waypoint.=Ya estás en el punto de ruta.
+Correndo até o waypoint. {0}. Pra assumir o controle, ande.=Corriendo hasta el punto de ruta. {0}. Para tomar el control, anda.
+Andando até o waypoint. {0}. Pra assumir o controle, ande.=Andando hasta el punto de ruta. {0}. Para tomar el control, anda.
+Você entrou num veículo.=Entraste en un vehículo.
+Você caiu na água.=Caíste al agua.
+Piloto desligado. Você está no controle.=Piloto desactivado. Tienes el control.
+Já está correndo.=Ya está corriendo.
+Já está andando.=Ya está andando.
+Correndo.=Corriendo.
+Andando.=Andando.
+Refazendo o caminho.=Rehaciendo el camino.
+Chegou ao destino. Você está no controle.=Llegaste al destino. Tienes el control.
+Cheguei ao ponto mais perto que dá a pé. Waypoint a {0}. Você está no controle.=Llegué al punto más cercano a pie. Punto de ruta a {0}. Tienes el control.
+Não achei caminho a pé. Parei. Waypoint a {0}. Você está no controle.=No encontré camino a pie. Me detuve. Punto de ruta a {0}. Tienes el control.
+
+# Piloto/PilotoAutomatico
+Sente no banco do motorista pra usar o piloto automático.=Siéntate en el asiento del conductor para usar el piloto automático.
+O piloto automático não funciona neste veículo.=El piloto automático no funciona en este vehículo.
+Agora não dá pra ligar o piloto automático.=Ahora no se puede activar el piloto automático.
+Você está no ar. Aperte de novo pra assumir o controle.=Estás en el aire. Pulsa de nuevo para tomar el control.
+Piloto automático desligado. Você está no controle.=Piloto automático desactivado. Tienes el control.
+Vale quando você ligar o piloto de novo.=Vale cuando actives el piloto de nuevo.
+Erro no piloto automático. Você está no controle.=Error en el piloto automático. Tienes el control.
+Continuo pro destino anterior.=Sigo hacia el destino anterior.
+Novo destino. {0}.=Nuevo destino. {0}.
+Você morreu.=Moriste.
+Você foi preso.=Te arrestaron.
+O jogo assumiu o controle.=El juego tomó el control.
+Você está no ar.=Estás en el aire.
+Piloto automático desligado. O mod está encerrando.=Piloto automático desactivado. El mod se está cerrando.
+
+# Piloto/PilotoDeAviao
+O avião quebrou.=El avión se rompió.
+O piloto não decola nem pousa avião. Suba a mais de {0} do chão e ligue de novo.=El piloto no despega ni aterriza aviones. Sube a más de {0} del suelo y actívalo de nuevo.
+O motor está parado. O piloto não consegue voar assim.=El motor está parado. El piloto no puede volar así.
+Piloto de avião sem waypoint. Circulando aqui a {0}.=Piloto de avión sin punto de ruta. Volando en círculos aquí a {0}.
+Piloto de avião. {0}. Voando a {1}.=Piloto de avión. {0}. Volando a {1}.
+Chegou. Circulando sobre o destino a {0}. O piloto não pousa avião: marque outro waypoint, ou aperte a tecla do piloto duas vezes pra assumir.=Llegaste. Volando en círculos sobre el destino a {0}. El piloto no aterriza aviones: marca otro punto de ruta, o pulsa la tecla del piloto dos veces para tomar el control.
+
+# Piloto/PilotoDeBarco
+O barco quebrou.=El barco se rompió.
+O barco não está na água.=El barco no está en el agua.
+Marque um waypoint pra ir de barco até perto dele.=Marca un punto de ruta para ir en barco hasta cerca de él.
+Não achei água perto do destino que este barco alcance.=No encontré agua cerca del destino que este barco alcance.
+Piloto de barco a {0} quilômetros por hora. {1}.=Piloto de barco a {0} kilómetros por hora. {1}.
+O barco não consegue avançar mais. Waypoint a {0}. Você está no controle.=El barco no puede avanzar más. Punto de ruta a {0}. Tienes el control.
+Recalculando a rota.=Recalculando la ruta.
+Chegou ao ponto de água mais perto. Waypoint a {0}, por terra. Você está no controle.=Llegaste al punto de agua más cercano. Punto de ruta a {0}, por tierra. Tienes el control.
+O destino fica na água.=El destino está en el agua.
+De lá faltam uns {0} por terra.=Desde allí faltan unos {0} por tierra.
+
+# Piloto/PilotoDeCarro
+O carro quebrou.=El coche se rompió.
+Piloto automático passeando a {0} quilômetros por hora. Marque um waypoint pra ir a um lugar.=Piloto automático paseando a {0} kilómetros por hora. Marca un punto de ruta para ir a un lugar.
+Piloto em corrida pro waypoint a {0} quilômetros por hora. {1}.=Piloto en carrera hacia el punto de ruta a {0} kilómetros por hora. {1}.
+Piloto automático indo pro waypoint a {0} quilômetros por hora. {1}.=Piloto automático hacia el punto de ruta a {0} kilómetros por hora. {1}.
+Chegou ao marcador. Você está no controle.=Llegaste al marcador. Tienes el control.
+Parei perto. O marcador está a {0}. Você está no controle.=Paré cerca. El marcador está a {0}. Tienes el control.
+
+# Piloto/PilotoDeHelicoptero
+O helicóptero quebrou.=El helicóptero se rompió.
+Marque um waypoint pra ir de helicóptero até ele.=Marca un punto de ruta para ir en helicóptero hasta él.
+Piloto de helicóptero sem waypoint. Procurando onde pousar aqui perto.=Piloto de helicóptero sin punto de ruta. Buscando dónde aterrizar cerca.
+Piloto de helicóptero. {0}. Subindo até {1}.=Piloto de helicóptero. {0}. Subiendo hasta {1}.
+Piloto de helicóptero. {0}. Voando a {1}.=Piloto de helicóptero. {0}. Volando a {1}.
+Voando até o destino a {0} quilômetros por hora.=Volando hacia el destino a {0} kilómetros por hora.
+O helicóptero não consegue subir daqui. Você está no controle.=El helicóptero no puede subir desde aquí. Tienes el control.
+Não consigo subir até a altitude da rota.=No puedo subir hasta la altitud de la ruta.
+Perto do destino. Procurando onde pousar.=Cerca del destino. Buscando dónde aterrizar.
+O helicóptero não consegue avançar.=El helicóptero no puede avanzar.
+Retomando o voo.=Retomando el vuelo.
+Não achei lugar seguro pra pousar.=No encontré un lugar seguro para aterrizar.
+Pousando a {0} do waypoint.=Aterrizando a {0} del punto de ruta.
+Pousando.=Aterrizando.
+Pousou. Waypoint a {0}. Você está no controle.=Aterrizó. Punto de ruta a {0}. Tienes el control.
+Pousou. Você está no controle.=Aterrizó. Tienes el control.
+Não consegui pousar.=No pude aterrizar.
+O pouso falhou. Tentando outro lugar.=Falló el aterrizaje. Probando otro lugar.
+Parado no ar, ainda no piloto. Marque outro waypoint, ou aperte a tecla do piloto duas vezes pra assumir.=Quieto en el aire, todavía con el piloto. Marca otro punto de ruta, o pulsa la tecla del piloto dos veces para tomar el control.
+
+# Piloto/PilotoDePerseguicao
+Correndo contra {0}, {1}.=Corriendo contra {0}, {1}.
+Seguindo {0}, {1}.=Siguiendo {0}, {1}.
+Agora {0}, {1}.=Ahora {0}, {1}.
+O carro que eu seguia sumiu. Você está no controle.=El coche que seguía desapareció. Tienes el control.
+O motorista que eu seguia desceu do carro, a {0}. Você está no controle.=El conductor que seguía bajó del coche, a {0}. Tienes el control.
+Preso. Dando ré.=Atascado. Dando marcha atrás.
+
+# Piloto/PosicaoNaPerseguicao
+Ele está escapando. {0}.=Se está escapando. {0}.
+Alcançando. {0}.=Alcanzando. {0}.
+Você passou na frente.=Pasaste delante.
+Ele passou na frente.=Él pasó delante.
+
+# Radar/LequeDeSondas
+Livre à frente por mais de {0} metros=Libre delante por más de {0} metros
+Livre à frente por {0}=Libre delante por {0}
+Bloqueado à frente, {0}=Bloqueado delante, {0}
+Passagem {0}, {1}=Paso {0}, {1}
+na diagonal esquerda=en diagonal a la izquierda
+na diagonal direita=en diagonal a la derecha
+
+# Radar/Radar
+Erro no radar. Veja o log.=Error en el radar. Mira el registro.
+Radar ligado.=Radar activado.
+Radar desligado.=Radar desactivado.
+
+# Radar/RadarConsulta
+Frente: {0}. Direita: {1}. Atrás: {2}. Esquerda: {3}.=Delante: {0}. Derecha: {1}. Detrás: {2}. Izquierda: {3}.
+Frente: {0}.=Delante: {0}.
+Não deu pra olhar à frente agora. Tente de novo.=No se pudo mirar delante ahora. Inténtalo de nuevo.
+Virado para o {0}.=Mirando hacia el {0}.
+O radar não conseguiu olhar agora. Tente de novo.=El radar no pudo mirar ahora. Inténtalo de nuevo.
+
+# Radar/RadarVarredura
+pessoa=persona
+obstáculo=obstáculo
+parede=pared
+obstáculo baixo=obstáculo bajo
+
+# Radar/ZonaDoRadar
+livre=libre
+se aproximando=acercándose
+
+# Segurancas/CentralDeSegurancas
+Você não tem seguranças.=No tienes guardaespaldas.
+Os seguranças e o carro do mordomo foram embora.=Los guardaespaldas y el coche del mayordomo se fueron.
+Os seguranças foram embora.=Los guardaespaldas se fueron.
+O carro do mordomo foi embora.=El coche del mayordomo se fue.
+Você trocou de personagem.=Cambiaste de personaje.
+Começou uma missão.=Empezó una misión.
+{0} morreu.={0} murió.
+{0} sumiu do jogo.={0} desapareció del juego.
+{0} alcançou você.={0} te alcanzó.
+{0} ficou pra trás, {1}.={0} se quedó atrás, {1}.
+nenhum segurança=ningún guardaespaldas
+Espere, já vem um segurança.=Espera, ya viene un guardaespaldas.
+Chamando {0}.=Llamando a {0}.
+Os seguranças seguem você.=Los guardaespaldas te siguen.
+Os seguranças ficam aqui.=Los guardaespaldas se quedan aquí.
+Você está no ar. Desça primeiro.=Estás en el aire. Baja primero.
+Vida e colete dos seguranças cheios.=Vida y chaleco de los guardaespaldas llenos.
+{0} foi embora.={0} se fue.
+O mordomo não está em serviço.=El mayordomo no está en servicio.
+Você não tem mordomo. Chame um segurança primeiro.=No tienes mayordomo. Llama a un guardaespaldas primero.
+O mordomo está ocupado: {0}.=El mayordomo está ocupado: {0}.
+O mordomo está em serviço e não há outro segurança.=El mayordomo está en servicio y no hay otro guardaespaldas.
+Pare o veículo primeiro.=Para el vehículo primero.
+Você já está no limite, {0}.=Ya estás en el límite, {0}.
+Em missão os seguranças não vêm. Dá pra mudar na opção Ficar em missões.=En misión los guardaespaldas no vienen. Se cambia en la opción Quedarse en misiones.
+Saia da água pra chamar um segurança.=Sal del agua para llamar a un guardaespaldas.
+Você está no ar. Desça pra chamar um segurança.=Estás en el aire. Baja para llamar a un guardaespaldas.
+Pare o veículo pra chamar um segurança.=Para el vehículo para llamar a un guardaespaldas.
+
+# Segurancas/CriadorDeSegurancas
+O jogo não carregou o segurança.=El juego no cargó al guardaespaldas.
+Sem espaço livre pro segurança aqui. Vá pra um lugar mais aberto.=No hay espacio libre para el guardaespaldas aquí. Ve a un lugar más abierto.
+O jogo não deixou criar o segurança.=El juego no dejó crear al guardaespaldas.
+{0} com você, {1}.={0} contigo, {1}.
+
+# Segurancas/EntregaDeVeiculo
+buscando um carro=buscando un coche
+trazendo {0}=trayendo {0}
+O mordomo foi buscar um carro.=El mayordomo fue a buscar un coche.
+Não achei rua livre pro mordomo chegar aqui.=No encontré calle libre para que el mayordomo llegue aquí.
+O veículo do mordomo quebrou.=El vehículo del mayordomo se rompió.
+Você entrou no veículo. O mordomo vai descer.=Entraste en el vehículo. El mayordomo va a bajar.
+O mordomo perdeu o volante.=El mayordomo perdió el volante.
+Você já está num veículo. Desça primeiro.=Ya estás en un vehículo. Baja primero.
+Vá pra rua pro mordomo trazer o veículo.=Sal a la calle para que el mayordomo traiga el vehículo.
+Não tem rua perto de você. Vá pra perto de uma.=No hay calle cerca de ti. Acércate a una.
+Seu último veículo não existe mais. Peça um carro novo.=Tu último vehículo ya no existe. Pide un coche nuevo.
+Seu último veículo está destruído. Peça um carro novo.=Tu último vehículo está destruido. Pide un coche nuevo.
+O mordomo só traz carro, moto ou caminhão.=El mayordomo solo trae coches, motos o camiones.
+Tem gente no seu último veículo.=Hay gente en tu último vehículo.
+Seu último veículo já está perto: {0}.=Tu último vehículo ya está cerca: {0}.
+O jogo não carregou o carro do mordomo.=El juego no cargó el coche del mayordomo.
+O jogo não deixou criar o carro do mordomo.=El juego no dejó crear el coche del mayordomo.
+Mordomo a caminho com {0}.=Mayordomo en camino con {0}.
+Mordomo chegou.=Llegó el mayordomo.
+O mordomo não consegue chegar mais perto.=El mayordomo no puede acercarse más.
+O mordomo demorou demais e parou.=El mayordomo tardó demasiado y paró.
+Mordomo chegando, {0}.=Llega el mayordomo, {0}.
+
+# Segurancas/MenuDosSegurancas
+Seguranças=Guardaespaldas
+Chamar segurança=Llamar guardaespaldas
+Equipe=Equipo
+Me sigam=Síganme
+Fiquem aqui=Quédense aquí
+Trazer todos pra perto=Traer a todos cerca
+Curar todos=Curar a todos
+Defender=Defender
+Mordomo=Mayordomo
+Mordomo, traga meu último veículo=Mayordomo, trae mi último vehículo
+Mordomo, traga um carro novo=Mayordomo, trae un coche nuevo
+Buzinar o veículo do mordomo=Tocar el claxon del vehículo del mayordomo
+Mordomo, dirija até o waypoint=Mayordomo, conduce hasta el punto de ruta
+Velocidade do mordomo=Velocidad del mayordomo
+Parar o serviço do mordomo=Parar el servicio del mayordomo
+Mandar um embora=Despedir a uno
+Mandar todos embora=Despedir a todos
+Avisar quem fica pra trás=Avisar quién se queda atrás
+Voltar sozinhos=Volver solos
+Ficar em missões=Quedarse en misiones
+
+# Segurancas/ReuniaoDaEquipe
+Sem espaço pra trazer {0} aqui.=No hay espacio para traer a {0} aquí.
+1 segurança perto de você.=1 guardaespaldas cerca de ti.
+{0} seguranças perto de você.={0} guardaespaldas cerca de ti.
+
+# Segurancas/Seguranca
+Segurança {0}=Guardaespaldas {0}
+parado no posto=quieto en su puesto
+{0}, vida {1}, {2}={0}, vida {1}, {2}
+
+# Segurancas/ServicoDoMordomo
+descendo do veículo=bajando del vehículo
+O mordomo parou o serviço.=El mayordomo paró el servicio.
+
+# Segurancas/VeiculoDoMordomo
+O mordomo não trouxe nenhum veículo.=El mayordomo no trajo ningún vehículo.
+
+# Segurancas/ViagemComMordomo
+dirigindo, faltam {0}=conduciendo, faltan {0}
+pegando o volante=tomando el volante
+O mordomo vai pegar o volante.=El mayordomo va a tomar el volante.
+O veículo quebrou.=El vehículo se rompió.
+Você saiu do veículo. Viagem encerrada.=Saliste del vehículo. Viaje terminado.
+O veículo está parando, sem motorista.=El vehículo se está parando, sin conductor.
+Marque um waypoint no mapa primeiro.=Marca un punto de ruta en el mapa primero.
+Entre num veículo primeiro.=Entra en un vehículo primero.
+O mordomo não dirige este veículo.=El mayordomo no conduce este vehículo.
+Já tem outra pessoa no volante.=Ya hay otra persona al volante.
+Pare o veículo pra trocar de lugar.=Para el vehículo para cambiar de asiento.
+Não deu pra trocar de lugar com o mordomo.=No se pudo cambiar de asiento con el mayordomo.
+Não tem banco livre pra você. Mande um segurança embora.=No hay asiento libre para ti. Despide a un guardaespaldas.
+Mordomo dirigindo pro waypoint. {0}.=Mayordomo conduciendo hacia el punto de ruta. {0}.
+Chegamos ao destino.=Llegamos al destino.
+O mordomo não consegue passar daqui. Faltam {0}.=El mayordomo no puede pasar de aquí. Faltan {0}.
+
+# Iniciador/Programa
+O GTA V já está aberto.=GTA V ya está abierto.
+Abrindo o GTA V. A fala do mod começa quando o modo história terminar de carregar. Escolha sempre o modo história.=Abriendo GTA V. El mod empieza a hablar cuando el modo historia termina de cargar. Elige siempre el modo historia.
+Não consegui abrir o GTA V. Coloque o iniciador na pasta do jogo, junto do GTA5.exe.=No pude abrir GTA V. Pon el iniciador en la carpeta del juego, junto a GTA5.exe.
+O GTA V não abriu depois de cinco minutos. O iniciador vai fechar.=GTA V no se abrió después de cinco minutos. El iniciador se va a cerrar.
+O GTA V fechou porque entrou no GTA Online. Não é possível jogar online com o mod ligado. Abra de novo e escolha o modo história.=GTA V se cerró porque entró en GTA Online. No se puede jugar online con el mod activado. Ábrelo de nuevo y elige el modo historia.
+O GTA V fechou.=GTA V se cerró.
+
+# Celular
+Contatos=Contactos
+Mensagens=Mensajes
+E-mail=Correo
+Internet=Internet
+Câmera=Cámara
+Configurações do celular=Ajustes del móvil
+Checklist=Lista de tareas
+Trackify=Trackify
+ZiT=ZiT
+Salvar o jogo=Guardar la partida
+Vazio=Vacío
+{0} nova={0} nuevo
+{0} novas={0} nuevos
+{0} novo={0} nuevo
+{0} novos={0} nuevos
+Celular=Móvil
+Celular guardado=Móvil guardado
+Tela inicial=Pantalla de inicio
+Item {0}=Elemento {0}
+Nesta versão do jogo, só consigo dizer o número dos itens do celular.=En esta versión del juego, solo puedo decir el número de los elementos del móvil.
+Não consigo ler as opções do celular.=No puedo leer las opciones del móvil.
+{0}, atual={0}, actual
+Nenhuma missão aberta=Ninguna misión abierta
+Os números deste assunto eu não consigo ler. Esc volta.=No puedo leer los números de este tema. Esc vuelve atrás.
+Nenhum e-mail=Ningún correo
+{0}, novo={0}, nuevo
+Nenhuma mensagem=Ningún mensaje
+{0}, nova={0}, nuevo
+O texto desta mensagem eu não consigo ler.=No puedo leer el texto de este mensaje.
+Asterisco=Asterisco
+Jogo da velha=Almohadilla
+Tem certeza?=¿Seguro?
+Qual serviço?=¿Qué servicio?
+Chamada recebida=Llamada entrante
+{0} está ligando=Llama {0}
+Enter atende.=Enter contesta.
+Enter atende, Esc recusa.=Enter contesta, Esc rechaza.
+Em chamada=En llamada
+Em chamada com {0}=En llamada con {0}
+O contato espera uma resposta.=El contacto espera una respuesta.
+{0} Enter: {1}. Esc: {2}.={0} Enter: {1}. Esc: {2}.
+
+# Menu de pausa
+Mapa=Mapa
+Resumo=Resumen
+Estatísticas=Estadísticas
+Configurações=Ajustes
+Jogo=Juego
+Online=Online
+Amigos=Amigos
+Galeria=Galería
+Loja=Tienda
+Rockstar Editor=Rockstar Editor
+{0}, aba={0}, pestaña
+Enter aceita, Esc volta. Se houver a opção não, é Espaço.=Enter acepta, Esc vuelve. Si hay una opción no, es Espacio.
+não consegui ler o texto.=no pude leer el texto.
+Aviso do jogo: {0}=Aviso del juego: {0}
+Isto só troca o desenho do controle na tela: a pé, de carro e outros. Não muda nada no jogo.=Esto solo cambia el dibujo del mando en la pantalla: a pie, en coche y otros. No cambia nada en el juego.
+padrão=estándar
+alternativo=alternativo
+canhoto=zurdo
+alternativo canhoto=alternativo zurdo
+padrão de tiro=estándar de disparos
+alternativo de tiro=alternativo de disparos
+canhoto de tiro=zurdo de disparos
+alternativo canhoto de tiro=alternativo zurdo de disparos
+padrão de tiro 2=estándar de disparos 2
+alternativo de tiro 2=alternativo de disparos 2
+canhoto de tiro 2=zurdo de disparos 2
+alternativo canhoto de tiro 2=alternativo zurdo de disparos 2
+câmera=cámara
+Mostrar comandos de=Mostrar controles de
+Modo de mira=Modo de apuntado
+mira assistida total=apuntado asistido total
+mira assistida parcial=apuntado asistido parcial
+mira livre assistida=apuntado libre asistido
+mira livre=apuntado libre
+Vibração=Vibración
+Inverter visão=Invertir vista
+Tipo de controle em terceira pessoa=Tipo de control en tercera persona
+Tipo de controle em primeira pessoa=Tipo de control en primera persona
+Sensibilidade ao mirar em terceira pessoa=Sensibilidad al apuntar en tercera persona
+Sensibilidade ao olhar em primeira pessoa=Sensibilidad al mirar en primera persona
+Sensibilidade ao mirar em primeira pessoa=Sensibilidad al apuntar en primera persona
+Sensibilidade ao olhar em terceira pessoa=Sensibilidad al mirar en tercera persona
+Zona morta em terceira pessoa=Zona muerta en tercera persona
+Zona morta em primeira pessoa=Zona muerta en primera persona
+Aceleração da visão em terceira pessoa=Aceleración de la vista en tercera persona
+Aceleração da visão em primeira pessoa=Aceleración de la vista en primera persona
+Andar com a mira aproximada=Moverse con la mira acercada
+Trocar freio de mão com abaixar=Intercambiar freno de mano con agacharse
+Atirar do carro=Disparar desde el coche
+só atirar=solo disparar
+mirar e atirar=apuntar y disparar
+Entrada do mouse=Entrada del ratón
+Raw Input=Raw Input
+DirectInput=DirectInput
+Windows=Windows
+Sensibilidade do mouse=Sensibilidad del ratón
+Suavização do mouse=Suavizado del ratón
+Mira de precisão=Apuntado de precisión
+Inverter mouse=Invertir ratón
+Mirar sem segurar o botão=Apuntar sin mantener el botón
+Mira em primeira pessoa=Mira en primera persona
+normal=normal
+mira de ferro=mira de hierro
+Mouse ao dirigir mexe em=El ratón al conducir mueve
+Mouse ao voar mexe em=El ratón al volar mueve
+Mouse no submarino mexe em=El ratón en el submarino mueve
+Sensibilidade do mouse ao dirigir=Sensibilidad del ratón al conducir
+Sensibilidade do mouse no avião=Sensibilidad del ratón en avión
+Sensibilidade do mouse no helicóptero=Sensibilidad del ratón en helicóptero
+Sensibilidade do mouse no submarino=Sensibilidad del ratón en submarino
+Inverter mouse ao voar=Invertir ratón al volar
+Inverter mouse no submarino=Invertir ratón en el submarino
+Mouse ao voar controla=Ejes del ratón al volar
+rolagem e inclinação=alabeo y cabeceo
+direção e inclinação=guiñada y cabeceo
+Centralizar mouse na moto=Centrar ratón en moto
+Centralizar mouse no carro=Centrar ratón en coche
+Centralizar mouse na aeronave=Centrar ratón en aeronave
+Volume dos efeitos=Volumen de los efectos
+Volume da música=Volumen de la música
+Reforço dos diálogos=Refuerzo de los diálogos
+Estação de rádio=Emisora de radio
+Modo da rádio própria=Modo de la radio propia
+rádio=radio
+em sequência=en secuencia
+aleatório=aleatorio
+Procurar músicas sozinho=Buscar música automáticamente
+Saída de som=Salida de sonido
+som surround=sonido envolvente
+TV=TV
+fone de ouvido=auriculares
+caixas estéreo=altavoces estéreo
+Mudo quando o jogo sai da frente=Silenciar al perder el foco
+Câmeras independentes=Cámaras independientes
+Altura da câmera no veículo=Altura de la cámara en el vehículo
+baixa=baja
+alta=alta
+Primeira pessoa, nivelar a câmera sozinha=Primera persona, nivelar la cámara sola
+Primeira pessoa, campo de visão=Primera persona, campo de visión
+Primeira pessoa, câmera ao cair=Primera persona, cámara al caer
+Primeira pessoa, rolamento em combate=Primera persona, voltereta en combate
+Primeira pessoa, balanço da cabeça=Primera persona, balanceo de la cabeza
+Primeira pessoa, cobertura em terceira pessoa=Primera persona, cobertura en tercera persona
+Primeira pessoa, centralizar no veículo=Primera persona, centrar en el vehículo
+Primeira pessoa, câmera no capô=Primera persona, cámara en el capó
+Primeira pessoa, câmera segue o veículo ao atirar=Primera persona, la cámara sigue al vehículo al disparar
+Radar do jogo=Radar del juego
+só marcadores=solo marcadores
+Informações na tela=Información en pantalla
+Alvo da arma=Punto de mira
+simples=simple
+complexo=complejo
+Tamanho da mira simples=Tamaño del punto de mira simple
+Rota do GPS=Ruta del GPS
+Tamanho da área segura=Tamaño de la zona segura
+Efeitos de morte na tela=Efectos de muerte en pantalla
+Legendas=Subtítulos
+Sistema de medidas=Sistema de medidas
+imperial=imperial
+métrico=métrico
+Ignorar limites sugeridos=Ignorar límites sugeridos
+Chat de voz=Chat de voz
+Avisos do celular=Avisos del teléfono
+Avisos de estatísticas=Avisos de estadísticas
+Novidades da equipe=Novedades del crew
+Novidades dos amigos=Novedades de los amigos
+Serviços da Rockstar=Servicios de Rockstar Games
+Avisos da loja=Avisos de la tienda
+Dicas=Consejos
+Frequência das mensagens=Frecuencia de los mensajes
+Espaço reservado em disco=Espacio reservado en disco
+Gravar replay ao morrer=Guardar repetición al morir
+Privacidade no YouTube=Privacidad en YouTube
+Dicas do editor=Consejos del editor
+Melhorar gráficos ao exportar vídeo=Mejorar gráficos al exportar vídeo
+Tela inicial ao abrir o jogo=Página de inicio al abrir el juego
+Salvar sozinho=Autoguardado
+Enter pede confirmação. O que não foi salvo se perde.=Enter pide confirmación. Lo que no se guardó se pierde.
+Nenhuma ajuda guardada ainda.=Todavía no hay ayudas guardadas.
+Nenhum diálogo guardado ainda.=Todavía no hay diálogos guardados.
+O texto das notificações eu não consigo ler: o jogo não passa pro mod.=No puedo leer el texto de las notificaciones: el juego no se lo pasa al mod.
+{0} min={0} min
+{0} h e {1} min={0} h y {1} min
+Habilidades=Habilidades
+Especial=Especial
+Vigor=Resistencia
+Tiro=Disparo
+Força=Fuerza
+Furtividade=Sigilo
+Voo=Vuelo
+Fôlego=Capacidad pulmonar
+Geral=General
+Tempo jogado=Tiempo jugado
+Missões concluídas=Misiones superadas
+Mortes=Muertes
+Mortes por explosão=Muertes por explosión
+Mortes por queda=Muertes por caída
+Distância andando=Distancia caminando
+Distância correndo=Distancia corriendo
+Crimes=Delitos
+Prisões=Arrestos
+Vezes procurado=Veces buscado
+Estrelas ganhas=Estrellas obtenidas
+Estrelas despistadas=Estrellas evadidas
+Policiais mortos=Policías muertos
+Inocentes mortos=Inocentes muertos
+Distância de carro=Distancia en coche
+Tempo de carro=Tiempo en coche
+Batidas de carro=Choques en coche
+Carros roubados=Coches robados
+Motos roubadas=Motos robadas
+Carros explodidos=Coches explotados
+Gasto no total=Gasto total
+Gasto em oficinas=Gasto en talleres
+Gasto em armas=Gasto en armas
+Gasto em roupas=Gasto en ropa
+Tiros dados=Disparos hechos
+Tiros que acertaram=Disparos acertados
+Pessoas mortas=Personas muertas
+Mortes com tiro na cabeça=Muertes con tiro en la cabeza
+Mortes em silêncio=Muertes en sigilo
+Armas=Armas
+Lista dos 100%=Lista del 100%
+Jogo completo=Juego completado
+Socos=Puños
+Faca=Cuchillo
+Cassetete=Porra
+Pé de cabra=Palanca
+Martelo=Martillo
+Taco de beisebol=Bate de béisbol
+Taco de golfe=Palo de golf
+Pistola=Pistola
+Pistola de combate=Pistola de combate
+Pistola .50=Pistola .50
+Pistola AP=Pistola AP
+Microsubmetralhadora=Microsubfusil
+Submetralhadora=Subfusil
+Submetralhadora de assalto=Subfusil de asalto
+Fuzil de assalto=Fusil de asalto
+Carabina=Carabina
+Fuzil avançado=Fusil avanzado
+Metralhadora=Ametralladora
+Metralhadora de combate=Ametralladora de combate
+Escopeta=Escopeta
+Escopeta de cano serrado=Escopeta recortada
+Escopeta bullpup=Escopeta bullpup
+Escopeta de assalto=Escopeta de asalto
+Rifle de precisão=Rifle de francotirador
+nenhuma morte contada=ninguna muerte contada
+não consegui ler os números=no pude leer los números
+{0}, mortes com cada arma={0}, muertes con cada arma
+(uma tecla)=(una tecla)
+O Resumo do menu vai ficar sem diálogos e ajudas: o Script Hook V .NET é antigo.=El Resumen del menú quedará sin diálogos ni ayudas: el Script Hook V .NET es antiguo.
+Não consegui ler os jogos salvos.=No pude leer las partidas guardadas.
+Nenhum jogo salvo.=Ninguna partida guardada.
+1 jogo salvo.=1 partida guardada.
+{0} jogos salvos.={0} partidas guardadas.
+O mais novo: {0}.=La más reciente: {0}.
+Jogo salvo. Qual é, eu não consigo ler.=Partida guardada. No puedo leer cuál es.
+Jogo salvo {0}. O nome eu não consigo ler.=Partida guardada {0}. No puedo leer su nombre.
+sem nome=sin nombre
+{0}, salvo sozinho em {1}={0}, autoguardado el {1}
+{0}, salvo em {1}={0}, guardado el {1}
+Menu fechado=Menú cerrado
+Menu de pausa. {0}=Menú de pausa. {0}
+Atenção, o jogo gravou {0}.=Atención, el juego guardó {0}.
+Erro no leitor de menu.=Error en el lector de menú.
+Leitor de menu e celular desligado por erro. Veja o log.=Lector de menú y teléfono desactivado por errores. Mira el registro.
+Item desconhecido=Elemento desconocido
+Depois de restaurar os padrões, só leio o valor quando o menu fechar.=Después de restaurar los valores predeterminados, solo leo el valor cuando se cierre el menú.
+Aperte a tecla nova. Esc cancela.=Pulsa la tecla nueva. Esc cancela.
+Você está em {0}=Estás en {0}
+Destino tirado.=Destino quitado.
+Destino marcado: {0}.=Destino marcado: {0}.
+Mapa aberto, mas não consigo ler onde está o cursor.=Mapa abierto, pero no puedo leer dónde está el cursor.
+onde você está=donde estás
+{0} {1} de você=a {0} {1} de ti
+Mapa da cidade. As setas pulam pelos marcadores, e Enter marca o destino.=Mapa de la ciudad. Las flechas saltan entre marcadores y Enter marca el destino.
+Planta da casa. As setas pulam pelos marcadores. Caps Lock abre o mapa da cidade, onde dá pra marcar destino.=Plano de la casa. Las flechas saltan entre marcadores. Bloq Mayús abre el mapa de la ciudad, donde se puede marcar un destino.
+Marcador perto: {0}, {1} {2} do cursor.=Marcador cerca: {0}, a {1} {2} del cursor.
+Você não está em uma missão agora.=No estás en una misión ahora.
+Objetivo: {0}=Objetivo: {0}
+A missão tem um objetivo, mas ele apareceu antes do mod começar a guardar.=La misión tiene un objetivo, pero apareció antes de que el mod empezara a guardarlos.
+Você está em uma missão, ainda sem objetivo na tela.=Estás en una misión, todavía sin objetivo en pantalla.
+Nesta versão do jogo eu não leio o nome das missões.=En esta versión del juego no leo el nombre de las misiones.
+Durante uma missão não dá pra repetir outra.=Durante una misión no se puede repetir otra.
+Ainda não há nenhuma pra repetir.=Todavía no hay ninguna para repetir.
+Não consegui ler qual missão está focada.=No pude leer qué misión está seleccionada.
+Missão {0}, não consegui ler o nome=Misión {0}, no pude leer el nombre
+Cuidado: Enter começa a missão na hora.=Cuidado: Enter empieza la misión al instante.
+O valor desta opção eu não consigo ler.=No puedo leer el valor de esta opción.
+O valor novo eu só leio depois que o jogo gravar. Gravado agora: {0}.=El valor nuevo solo lo leo después de que el juego lo guarde. Guardado ahora: {0}.
+muito alta=muy alta
+ultra=ultra
+nítidas=nítidas
+suaves=suaves
+mais suaves=más suaves
+as mais suaves=las más suaves
+desligada=desactivada
+DirectX 10=DirectX 10
+DirectX 10.1=DirectX 10.1
+DirectX 11=DirectX 11
+automática=automática
+Versão do DirectX=Versión de DirectX
+Tipo de tela=Tipo de pantalla
+Resolução=Resolución
+Proporção da tela=Relación de aspecto
+Monitor=Monitor
+FXAA=FXAA
+MSAA=MSAA
+Sincronização vertical=Sincronización vertical
+Pausar quando o jogo sai da frente=Pausar al perder el foco
+Densidade da população=Densidad de población
+Variedade da população=Variedad de población
+Escala de distância=Escala de distancia
+Qualidade das texturas=Calidad de las texturas
+Qualidade dos shaders=Calidad de los sombreadores
+Qualidade das sombras=Calidad de las sombras
+Qualidade dos reflexos=Calidad de los reflejos
+MSAA dos reflexos=MSAA de los reflejos
+Qualidade da água=Calidad del agua
+Qualidade das partículas=Calidad de las partículas
+Qualidade da grama=Calidad de la hierba
+Sombras suaves=Sombras suaves
+Efeitos de pós-processamento=Efectos de posprocesado
+Desfoque de movimento=Desenfoque de movimiento
+Profundidade de campo=Profundidad de campo
+Filtro anisotrópico=Filtrado anisotrópico
+Oclusão de ambiente=Oclusión ambiental
+Tesselação=Teselado
+Sombras longas=Sombras largas
+Sombras em alta resolução=Sombras en alta resolución
+Mais detalhes ao voar=Más detalles al volar
+Escala de distância estendida=Escala de distancia ampliada
+Escala da imagem=Escala de la imagen
+{0} vezes={0} veces
+Pausar=Pausar
+Trocar câmera=Cambiar cámara
+Zoom do radar=Zoom del radar
+Habilidade especial=Habilidad especial
+Roda de personagens=Rueda de personajes
+Trocar pra Michael=Cambiar a Michael
+Trocar pra Franklin=Cambiar a Franklin
+Trocar pra Trevor=Cambiar a Trevor
+Trocar pro GTA Online=Cambiar a GTA Online
+Menu de interação=Menú de interacción
+Começar ou parar gravação=Empezar o parar grabación
+Começar ou parar replay=Empezar o parar repetición
+Cancelar gravação=Cancelar grabación
+Painel da Rockstar=Panel de Rockstar Games
+Interagir=Interactuar
+Movimento=Movimiento
+Andar pra frente=Avanzar
+Andar pra trás=Retroceder
+Andar pra esquerda=Ir a la izquierda
+Andar pra direita=Ir a la derecha
+Correr=Correr
+Pular=Saltar
+Entrar no veículo=Entrar en el vehículo
+Andar escondido=Modo sigilo
+Olhar pra trás=Mirar atrás
+Mirar=Apuntar
+Cobertura=Cubrirse
+Jogar granada=Lanzar granada
+Golpe leve=Golpe ligero
+Golpe forte=Golpe fuerte
+Esquivar=Esquivar
+Atirar=Disparar
+Recarregar=Recargar
+Acessório da arma=Accesorio del arma
+Aproximar a mira=Acercar la mira
+Afastar a mira=Alejar la mira
+Escolha de armas=Selección de armas
+Roda de armas=Rueda de armas
+Próxima arma=Arma siguiente
+Arma anterior=Arma anterior
+Próxima arma do tipo=Arma siguiente del tipo
+Arma anterior do tipo=Arma anterior del tipo
+Desarmado=Desarmado
+Arma branca=Arma cuerpo a cuerpo
+Arma pesada=Arma pesada
+Arma especial=Arma especial
+Fuzil=Fusil
+Veículos em geral=Vehículos en general
+Sair do veículo=Salir del vehículo
+Próxima arma do veículo=Arma siguiente del vehículo
+Arma anterior do veículo=Arma anterior del vehículo
+Próxima rádio=Emisora siguiente
+Rádio anterior=Emisora anterior
+Próxima música da rádio própria=Canción siguiente de la radio propia
+Música anterior da rádio própria=Canción anterior de la radio propia
+Câmera de cinema=Cámara de cine
+Roda de rádios=Rueda de radios
+Câmera lenta de cinema=Cámara lenta de cine
+Abaixar=Agacharse
+Acelerar câmera lenta do salto=Acelerar cámara lenta del salto
+Desacelerar câmera lenta do salto=Frenar cámara lenta del salto
+Carros, motos e barcos=Coches, motos y barcos
+Acelerar=Acelerar
+Frear=Frenar
+Virar à esquerda=Girar a la izquierda
+Virar à direita=Girar a la derecha
+Inclinar pra frente=Inclinar hacia delante
+Inclinar pra trás=Inclinar hacia atrás
+Mirar do carro=Apuntar desde el coche
+Freio de mão=Freno de mano
+Buzina=Claxon
+Correr de bicicleta=Correr en bicicleta
+Freio dianteiro da bicicleta=Freno delantero de la bicicleta
+Segurar pra dirigir com o mouse=Mantener para conducir con el ratón
+Aeronaves=Aeronaves
+Mais potência=Más potencia
+Menos potência=Menos potencia
+Rolar à esquerda=Alabeo a la izquierda
+Rolar à direita=Alabeo a la derecha
+Alvo à esquerda=Objetivo a la izquierda
+Alvo à direita=Objetivo a la derecha
+Gancho=Gancho
+Câmera da arma=Cámara del arma
+Segurar pra voar com o mouse=Mantener para volar con el ratón
+Submarinos=Submarinos
+Curva fechada à esquerda=Giro cerrado a la izquierda
+Curva fechada à direita=Giro cerrado a la derecha
+Subir=Subir
+Descer=Bajar
+Paraquedas=Paracaídas
+Abrir=Abrir
+Soltar=Soltar
+Freio esquerdo=Freno izquierdo
+Freio direito=Freno derecho
+Pouso de precisão=Aterrizaje de precisión
+Fumaça=Humo
+Pegar o celular=Sacar el teléfono
+Pra cima=Arriba
+Pra baixo=Abajo
+Pra esquerda=Izquierda
+Pra direita=Derecha
+Escolher=Elegir
+Cancelar=Cancelar
+Opção=Opción
+Opção especial=Opción especial
+Rolar pra frente=Desplazar hacia delante
+Rolar pra trás=Desplazar hacia atrás
+Modo da câmera=Modo de la cámara
+Expressão na câmera=Expresión en la cámara
+Grade da câmera=Cuadrícula de la cámara
+Foco da câmera=Enfoque de la cámara
+Travar foco da câmera=Bloquear enfoque de la cámara
+GTA Online=GTA Online
+Veículos do GTA Online=Vehículos de GTA Online
+Criador de missões do GTA Online=Creador de misiones de GTA Online
+Restaurar todas as teclas=Restaurar todas las teclas
+botão esquerdo do mouse=botón izquierdo del ratón
+botão direito do mouse=botón derecho del ratón
+botão do meio do mouse=botón central del ratón
+roda do mouse pra cima=rueda del ratón arriba
+roda do mouse pra baixo=rueda del ratón abajo
+roda do mouse=rueda del ratón
+menos do numérico=menos del numérico
+mais do numérico=más del numérico
+seta pra cima=flecha arriba
+seta pra baixo=flecha abajo
+seta pra esquerda=flecha izquierda
+seta pra direita=flecha derecha
+Delete=Suprimir
+Esc=Esc
+Insert=Insertar
+sem tecla=sin tecla
+Shift esquerdo=Shift izquierdo
+Tab=Tab
+Enter=Enter
+Backspace=Retroceso
+Home=Inicio
+Page Up=Re Pág
+Page Down=Av Pág
+Caps Lock=Bloq Mayús
+Ctrl esquerdo=Ctrl izquierdo
+Ctrl direito=Ctrl derecho
+Alt esquerdo=Alt izquierdo
+Espaço=Espacio
+ponto=punto
+vírgula=coma
+ponto e vírgula=punto y coma
+barra=barra
+barra invertida=barra invertida
+igual=igual
+menos=menos
+aspas simples=comilla simple
+acento agudo=acento agudo
+crase=acento grave
+til=virgulilla
+abre colchete=abre corchete
+fecha colchete=cierra corchete
+tecla desconhecida=tecla desconocida
+{0} do numérico={0} del numérico
+janela=ventana
+tela cheia=pantalla completa
+janela sem borda=ventana sin bordes
+{0} por {1}={0} por {1}
+Restaurar padrões=Restaurar valores predeterminados
+Controle=Mando
+Teclado e mouse=Teclado y ratón
+Configurar teclas=Configurar teclas
+Áudio=Audio
+Tela=Pantalla
+Gráficos=Gráficos
+Gráficos avançados=Gráficos avanzados
+Notificações=Notificaciones
+Salvamento e início=Guardado e inicio
+Missão=Misión
+Ajuda=Ayuda
+Diálogos=Diálogos
+Repetir missão=Repetir misión
+Repetir estranhos e doidos=Repetir extraños y locos
+Carregar jogo=Cargar partida
+Novo jogo=Nueva partida
+Enviar jogo salvo=Subir partida guardada
+Créditos e avisos legais=Créditos y avisos legales
+Sair do jogo=Salir del juego
+Calibrar controle=Calibrar mando
+Busca rápida de músicas=Búsqueda rápida de música
+Busca completa de músicas=Búsqueda completa de música
+Brilho=Brillo
+Do mais novo pro mais velho: {0}=Del más nuevo al más viejo: {0}
+Os {0} mais novos, de {1}: {2}=Los {0} más nuevos, de {1}: {2}
+{0}, antes de você mexer={0}, antes de tu cambio
+Enter aceita.=Enter acepta.
+Enter faz uma ligação.=Enter hace una llamada.
+O jogo não deixa repetir missões agora.=El juego no permite repetir misiones ahora.
+
+# Menu Comandos e menu pelo controle
+no menu pelo controle=en el menú con el mando
+Atalho do controle inválido. Usando {0}.=Atajo del mando no válido. Uso {0}.
+Guarde o celular primeiro.=Guarda el móvil primero.
+Direcional anda, A escolhe, B fecha.=La cruceta mueve, A elige, B cierra.
+Menu do mod fechado.=Menú del mod cerrado.
+Comandos=Comandos
+Onde estou=Dónde estoy
+O que tem em volta=Qué hay alrededor
+O que tem à frente=Qué hay delante
+Pra onde estou virado=Hacia dónde miro
+Próximo marcador do mapa=Siguiente marcador del mapa
+Marcador anterior do mapa=Marcador anterior del mapa
+Bipe até o destino=Pitido hasta el destino
+Piloto automático=Piloto automático
+Piloto mais rápido=Piloto más rápido
+Piloto mais devagar=Piloto más lento
+Piloto mais alto=Piloto más alto
+Piloto mais baixo=Piloto más bajo
+Veículos por perto=Vehículos cercanos
+Pessoas por perto=Personas cercanas
+Portas por perto=Puertas cercanas
+Objetos por perto=Objetos cercanos
+Radar de bipes=Radar de pitidos
+Hora e data=Hora y fecha
+O piloto automático está desligado.=El piloto automático está apagado.
+Só muda a altura voando.=La altura solo cambia volando.
+Você foi preso. Espere voltar.=Te han detenido. Espera a volver.
+Recarregar configuração=Recargar configuración
+
+# Textos do próprio jogo, pra quem joga com ele em outro idioma. Nomes próprios ficam de fora.
+jogo:CELL_131=Servicio de emergencias
+jogo:CELL_180=Mecánico
+jogo:CELL_139=Agente inmobiliario
+jogo:CELL_136=Profesor de tenis
+jogo:CELL_130=Detonar
+jogo:CELL_601=¿Qué servicio?
+jogo:CELL_602=Ambulancia
+jogo:CELL_603=Bomberos
+jogo:CELL_604=Policía
+jogo:CELL_208=Llamar
+jogo:CELL_209=Quedar
+jogo:CELL_222=Cancelar la quedada
+jogo:CELL_269=¿Cancelar?
+jogo:CELL_270=Sí
+jogo:CELL_271=No
+jogo:PRC_MARK=Marcar el lugar de huida
+jogo:PRC_MARKVEH=Vehículo de huida listo
+jogo:CELL_212=Sí
+jogo:CELL_213=No
+jogo:CELL_226=¿Aceptar?
+jogo:CELL_228=¿Repetir la misión?
+jogo:CELL_249=¿Seguro?
+jogo:CELL_7001=A: matar a Trevor
+jogo:CELL_7002=B: matar a Michael
+jogo:CELL_7003=C: deseo de muerte
+jogo:CELL_229=En misión
+jogo:CELL_3301=Misiones abiertas
+jogo:CELL_3302=Progreso
+jogo:CELL_3001=Misiones
+jogo:CELL_3004=Extraños y locos
+jogo:CELL_3005=Eventos aleatorios
+jogo:CELL_3007=Varios
+jogo:CELL_3008=Aficiones y pasatiempos
+jogo:CELL_700=Perfil
+jogo:CELL_710=Tono
+jogo:CELL_720=Tema
+jogo:CELL_730=Vibración
+jogo:CELL_740=Fondo de pantalla
+jogo:CELL_800=Modo normal
+jogo:CELL_801=Modo reposo
+jogo:CELL_802=Modo silencioso
+jogo:CELL_810=Tono 1
+jogo:CELL_811=Tono 2
+jogo:CELL_812=Tono 3
+jogo:CELL_813=Sin sonido
+jogo:CELL_820=Azul
+jogo:CELL_821=Verde
+jogo:CELL_822=Rojo
+jogo:CELL_823=Naranja
+jogo:CELL_824=Gris
+jogo:CELL_825=Morado
+jogo:CELL_826=Rosa
+jogo:CELL_830=Activado
+jogo:CELL_831=Desactivado
+jogo:CELL_840=Predeterminado
+jogo:CELL_844=Brillo morado
+jogo:CELL_845=Cuadrados verdes
+jogo:CELL_846=Espiga naranja
+jogo:CELL_847=Semitono naranja
+jogo:CELL_848=Triángulos verdes
+jogo:CELL_849=Fragmentos verdes
+jogo:CELL_850=Ángulos azules
+jogo:CELL_851=Fragmentos azules
+jogo:CELL_852=Círculos azules
+jogo:CELL_853=Rombos
+jogo:CELL_854=Brillo verde
+jogo:CELL_855=Naranja de 8 bits
+jogo:CELL_856=Triángulos naranjas
+jogo:CELL_857=Tartán morado
+
+# Marcadores do mapa: nomes comuns
+marcador:Personal Vehicle=Vehículo personal
+marcador:Wardrobe=Armario
+marcador:Destination=Destino
+marcador:Objective=Objetivo
+marcador:Police=Policía
+marcador:Player=Jugador
+marcador:Safehouse=Piso franco
+marcador:Police Station=Comisaría
+marcador:Elevator=Ascensor
+marcador:Helicopter=Helicóptero
+marcador:Strangers and Freaks=Extraños y locos
+marcador:Armored Van=Furgón blindado
+marcador:Tow Truck=Grúa
+marcador:Barber=Barbería
+marcador:Barber Shop=Barbería
+marcador:Clothes Store=Tienda de ropa
+marcador:Clothes Shop=Tienda de ropa
+marcador:Tattoo Parlor=Estudio de tatuajes
+marcador:Drag Race=Carrera de aceleración
+marcador:Rampage=Desmadre
+marcador:Airport=Aeropuerto
+marcador:BASE Jump=Salto base
+marcador:Car Wash=Lavadero
+marcador:Comedy Club=Club de la comedia
+marcador:Darts=Dardos
+marcador:Restaurant=Restaurante
+marcador:Shooting Range=Galería de tiro
+marcador:Ammu-Nation with Shooting Range=Ammu-Nation con galería de tiro
+marcador:Strip Club=Club de striptease
+marcador:Tennis=Tenis
+marcador:Triathlon=Triatlón
+marcador:Off-Road Racing=Carrera todoterreno
+marcador:Movie Theater=Cine
+marcador:Music Venue=Sala de conciertos
+marcador:Stash=Alijo
+marcador:Hunting=Caza
+marcador:Health=Salud
+marcador:Armor=Chaleco
+marcador:Cab=Taxi
+marcador:Fairground=Parque de atracciones
+marcador:Fairground Ride=Atracción de feria
+marcador:Property Management=Gestión de propiedades
+marcador:Enemy=Enemigo
+marcador:Friend=Amigo
+marcador:Race=Carrera
+marcador:Street Race=Carrera callejera
+marcador:Sea Race=Carrera acuática
+marcador:Submarine=Submarino
+marcador:Getaway Car=Coche de huida
+marcador:Property For Sale=Propiedad en venta
+marcador:Enemy Helicopter=Helicóptero enemigo
+marcador:Marina=Puerto deportivo
+marcador:Garage=Garaje
+marcador:Helipad=Helipuerto
+marcador:Masks Store=Tienda de máscaras
+marcador:Garage For Sale=Garaje en venta
+marcador:Helipad For Sale=Helipuerto en venta
+marcador:Dock For Sale=Muelle en venta
+marcador:Hangar For Sale=Hangar en venta
+marcador:Business=Negocio
+marcador:Business For Sale=Negocio en venta
+marcador:Bike Race=Carrera de motos
+marcador:Parachute=Paracaídas
+marcador:Arm Wrestling=Pulso
+marcador:Flight School=Escuela de vuelo
+marcador:Cable Car=Teleférico
+marcador:Activities=Actividades
+marcador:Finish Line=Meta
+marcador:Fire=Fuego
+marcador:Checkpoint=Punto de control
+marcador:Point Of Interest=Punto de interés
+marcador:Vehicle=Vehículo
+marcador:Contact=Contacto
+marcador:Gym=Gimnasio
+marcador:Station=Estación

@@ -33,7 +33,7 @@ namespace GtaAcessivel
             Log.Info("Troca para o GTA Online detectada.");
             GravarMarcaOnline();
             Fala.Pedir(
-                "Atenção: não é possível jogar online com o mod ligado. O Script Hook V vai fechar o jogo.",
+                Texto.De("Atenção: não é possível jogar online com o mod ligado. O Script Hook V vai fechar o jogo."),
                 PrioridadeDaFala.Critica);
         }
 

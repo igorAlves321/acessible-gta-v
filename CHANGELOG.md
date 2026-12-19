@@ -11,6 +11,8 @@
 - Navegação curva a curva: dirigindo com o bipe do alvo ligado, fala "Vire à esquerda em 120 metros" e "Vire à esquerda agora", pela rota do GPS do jogo. Dá pra desligar com `NavegacaoCurvaACurva` na configuração.
 - Esc: abre o menu de pausa sem pausar, pro mod ler. Fala abrir e fechar, o nome da aba na barra de abas e "Item desconhecido" nas opções, que ainda não têm nome mapeado. O P continua com o pause normal.
 - Leitor do celular: abrir e fechar com a marca do aparelho, o app que abriu, a volta pra tela inicial e o número da opção focada.
+- Idiomas: o mod fala em português, inglês ou espanhol, pelo idioma do Windows ou pela escolha no menu novo "Idioma" (NumPad 7 ou 9, e NumPad 2 troca). Cada idioma é um arquivo de texto em `scripts\GtaAcessivel\idiomas\`.
+- Com o jogo em outro idioma, as opções do celular e os marcadores comuns do mapa saem traduzidos; os nomes próprios ficam como são.
 - Configuração nova: `LeitorDeMenuECelular` liga e desliga os dois leitores.
 - Os nomes das abas do menu de pausa agora vêm do texto do próprio jogo, no idioma dele.
 - ExtratorGtaAcessivel.exe: programa de linha de comando que tira o `pausemenu.xml` dos `.rpf` da cópia do jogo, achando as chaves no GTA5.exe. Fala tudo em texto simples pro leitor de tela.

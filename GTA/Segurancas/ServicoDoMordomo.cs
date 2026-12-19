@@ -27,7 +27,7 @@ namespace GtaAcessivel
         protected Vehicle Veiculo { get; private set; }
 
         /// <summary>O que ele está fazendo, pra consulta ("trazendo Sentinel, 60 metros, à direita").</summary>
-        public string Situacao => _descendo ? "descendo do veículo" : SituacaoDoTrabalho;
+        public string Situacao => _descendo ? Texto.De("descendo do veículo") : SituacaoDoTrabalho;
 
         protected abstract string SituacaoDoTrabalho { get; }
 
@@ -54,7 +54,7 @@ namespace GtaAcessivel
         }
 
         /// <summary>O jogador mandou parar.</summary>
-        public void Parar() => Terminar("O mordomo parou o serviço.");
+        public void Parar() => Terminar(Texto.De("O mordomo parou o serviço."));
 
         /// <summary>Larga tudo na hora, sem falar: o mordomo morreu, foi embora ou deu erro.</summary>
         public void Largar()

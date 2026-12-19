@@ -28,7 +28,7 @@ namespace GtaAcessivel
 
             if (!TemFogo())
             {
-                Fala.Pedir("Nenhum fogo em volta.");
+                Fala.Pedir(Texto.De("Nenhum fogo em volta."));
                 return;
             }
 
@@ -43,7 +43,7 @@ namespace GtaAcessivel
                 return;
 
             _conferirEm = null;
-            Fala.Pedir(TemFogo() ? "Ainda tem fogo: " + MaisPerto() + "." : "Fogo apagado.");
+            Fala.Pedir(TemFogo() ? Texto.De("Ainda tem fogo: {0}.", MaisPerto()) : Texto.De("Fogo apagado."));
         }
 
         public void Desistir() => _conferirEm = null;
@@ -53,7 +53,7 @@ namespace GtaAcessivel
         {
             return NoCorpo()
                 ?? LeitorDeFogo.Procurar(Corpo.De(Game.Player.Character), Raio)?.Descrever()
-                ?? "nenhum até " + TextoDeDistancia.Metros(Raio);
+                ?? Texto.De("nenhum até {0}", TextoDeDistancia.Metros(Raio));
         }
 
         private static bool TemFogo()
@@ -66,10 +66,10 @@ namespace GtaAcessivel
         {
             Ped eu = Game.Player.Character;
             if (eu.IsOnFire)
-                return "em você";
+                return Texto.De("em você");
 
             Vehicle veiculo = Veiculos.AtualDe(eu);
-            return veiculo != null && LeitorDeFogo.EstaEmChamas(veiculo) ? "no seu veículo" : null;
+            return veiculo != null && LeitorDeFogo.EstaEmChamas(veiculo) ? Texto.De("no seu veículo") : null;
         }
 
         private static void ApagarTudo()

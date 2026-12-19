@@ -34,8 +34,8 @@ namespace GtaAcessivel
         }
 
         protected override string SituacaoDoTrabalho => _partiu && Veiculo.Exists()
-            ? "dirigindo, faltam " + TextoDeDistancia.MetrosOuQuilometros(_rota.DistanciaQueFalta)
-            : "pegando o volante";
+            ? Texto.De("dirigindo, faltam {0}", TextoDeDistancia.MetrosOuQuilometros(_rota.DistanciaQueFalta))
+            : Texto.De("pegando o volante");
 
         public void Partir(Seguranca mordomo)
         {
@@ -55,7 +55,7 @@ namespace GtaAcessivel
             _pedidoEm = Game.GameTime;
             Comecar(mordomo, veiculo);
             mordomo.EntrarEmServico();
-            Fala.Pedir("O mordomo vai pegar o volante.");
+            Fala.Pedir(Texto.De("O mordomo vai pegar o volante."));
         }
 
         public void MudarVelocidade(float velocidadeMs)
@@ -67,13 +67,13 @@ namespace GtaAcessivel
         protected override void Continuar()
         {
             if (!Veiculo.Exists() || Veiculo.IsDead)
-                Terminar("O veículo quebrou.", PrioridadeDaFala.Critica);
+                Terminar(Texto.De("O veículo quebrou."), PrioridadeDaFala.Critica);
             else if (!_jogador.IsInVehicle(Veiculo))
-                Terminar("Você saiu do veículo. Viagem encerrada.");
+                Terminar(Texto.De("Você saiu do veículo. Viagem encerrada."));
             else if (!_partiu)
                 TrocarDeBanco();
             else if (!AoVolante)
-                Terminar("O mordomo perdeu o volante.", PrioridadeDaFala.Critica);
+                Terminar(Texto.De("O mordomo perdeu o volante."), PrioridadeDaFala.Critica);
             else
                 Dirigir();
         }
@@ -81,7 +81,7 @@ namespace GtaAcessivel
         protected override void AoPerderMordomo()
         {
             if (Veiculo.Exists() && _jogador.IsInVehicle(Veiculo))
-                Fala.Pedir("O veículo está parando, sem motorista.", PrioridadeDaFala.Critica);
+                Fala.Pedir(Texto.De("O veículo está parando, sem motorista."), PrioridadeDaFala.Critica);
         }
 
         protected override void AoDescer()
@@ -92,23 +92,23 @@ namespace GtaAcessivel
 
             if (Veiculo.IsSeatFree(VehicleSeat.Driver))
                 _jogador.SetIntoVehicle(Veiculo, VehicleSeat.Driver);
-            Fala.Pedir("O volante é seu.");
+            Fala.Pedir(Texto.De("O volante é seu."));
         }
 
         private static string MotivoPraNaoPartir(Ped eu, Vehicle veiculo, Vector3? destino)
         {
             if (destino == null)
-                return "Marque um waypoint no mapa primeiro.";
+                return Texto.De("Marque um waypoint no mapa primeiro.");
             if (veiculo == null)
-                return "Entre num veículo primeiro.";
+                return Texto.De("Entre num veículo primeiro.");
             if (!Veiculos.EhDeRua(veiculo) || veiculo.ClassType == VehicleClass.Cycles || veiculo.PassengerCapacity < 1)
-                return "O mordomo não dirige este veículo.";
+                return Texto.De("O mordomo não dirige este veículo.");
 
             Ped motorista = veiculo.Driver;
             if (motorista != null && motorista.Exists() && motorista != eu)
-                return "Já tem outra pessoa no volante.";
+                return Texto.De("Já tem outra pessoa no volante.");
 
-            return veiculo.Speed > VelocidadeParaTrocarDeBanco ? "Pare o veículo pra trocar de lugar." : null;
+            return veiculo.Speed > VelocidadeParaTrocarDeBanco ? Texto.De("Pare o veículo pra trocar de lugar.") : null;
         }
 
         /// <summary>Um passo por vez, olhando como os bancos estão agora: os outros seguranças também entram e saem.</summary>
@@ -117,7 +117,7 @@ namespace GtaAcessivel
             if (AoVolante)
                 SairPraRua();
             else if (Game.GameTime - _pedidoEm > LimiteDaTrocaMs)
-                Terminar("Não deu pra trocar de lugar com o mordomo.", PrioridadeDaFala.Critica);
+                Terminar(Texto.De("Não deu pra trocar de lugar com o mordomo."), PrioridadeDaFala.Critica);
             else if (Veiculo.Driver == _jogador)
                 LiberarVolante();
             else if (Veiculo.IsSeatFree(VehicleSeat.Driver))
@@ -133,7 +133,7 @@ namespace GtaAcessivel
             else if (Mordomo.Pessoa.IsInVehicle(Veiculo))
                 Mordomo.Pessoa.Task.ClearAllImmediately(); // sai e deixa o banco dele livre
             else
-                Terminar("Não tem banco livre pra você. Mande um segurança embora.");
+                Terminar(Texto.De("Não tem banco livre pra você. Mande um segurança embora."));
         }
 
         private void SairPraRua()
@@ -142,8 +142,8 @@ namespace GtaAcessivel
             _tentativas.Reiniciar(Veiculo.Position);
             _rota.Preparar(Mordomo.Pessoa, Veiculo);
             _rota.IrPara(_destino, Configuracao.Atual.Segurancas.VelocidadeDoMordomoMs);
-            Fala.Pedir("Mordomo dirigindo pro waypoint. "
-                + TextoDeDistancia.MetrosOuQuilometros(_rota.DistanciaQueFalta) + ".");
+            Fala.Pedir(Texto.De("Mordomo dirigindo pro waypoint. {0}.",
+                TextoDeDistancia.MetrosOuQuilometros(_rota.DistanciaQueFalta)));
         }
 
         private void Dirigir()
@@ -152,12 +152,12 @@ namespace GtaAcessivel
 
             AndamentoDaRota andamento = _rota.Conferir();
             if (andamento == AndamentoDaRota.Chegou)
-                Terminar("Chegamos ao destino.", PrioridadeDaFala.Critica);
+                Terminar(Texto.De("Chegamos ao destino."), PrioridadeDaFala.Critica);
             else if (andamento == AndamentoDaRota.Refeita && _tentativas.PodeTentar(Veiculo.Position))
-                Fala.Pedir("Recalculando a rota.");
+                Fala.Pedir(Texto.De("Recalculando a rota."));
             else if (andamento == AndamentoDaRota.Refeita)
-                Terminar("O mordomo não consegue passar daqui. Faltam "
-                    + TextoDeDistancia.MetrosOuQuilometros(_rota.DistanciaQueFalta) + ".", PrioridadeDaFala.Critica);
+                Terminar(Texto.De("O mordomo não consegue passar daqui. Faltam {0}.",
+                    TextoDeDistancia.MetrosOuQuilometros(_rota.DistanciaQueFalta)), PrioridadeDaFala.Critica);
         }
 
         /// <summary>Sem waypoint, segue pro último: o jogo apaga ele ao chegar perto.</summary>
@@ -169,7 +169,7 @@ namespace GtaAcessivel
 
             _destino = novo.Value;
             _rota.IrPara(_destino, Configuracao.Atual.Segurancas.VelocidadeDoMordomoMs);
-            Fala.Pedir("Novo destino. " + TextoDeDistancia.MetrosOuQuilometros(_rota.DistanciaQueFalta) + ".");
+            Fala.Pedir(Texto.De("Novo destino. {0}.", TextoDeDistancia.MetrosOuQuilometros(_rota.DistanciaQueFalta)));
         }
     }
 }

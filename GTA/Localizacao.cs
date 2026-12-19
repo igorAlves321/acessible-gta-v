@@ -15,7 +15,7 @@ namespace GtaAcessivel
         {
             Ped jogador = Game.Player.Character;
             string texto = DescreverLugar(jogador.Position);
-            texto += ". " + Game.Player.Money.ToString("N0", Idioma.PtBr) + " dólares.";
+            texto += ". " + MenuDoJogador.Dinheiro() + ".";
             Fala.Pedir(texto);
         }
 
@@ -24,18 +24,18 @@ namespace GtaAcessivel
             Fala.Pedir(HoraDoJogo() + ", " + DataDoJogo() + ".");
         }
 
-        public static string HoraDoJogo() => World.CurrentDate.ToString("HH:mm", Idioma.PtBr);
+        public static string HoraDoJogo() => World.CurrentDate.ToString("HH:mm", Idioma.Cultura);
 
-        public static string DataDoJogo() => World.CurrentDate.ToString("dddd, d 'de' MMMM", Idioma.PtBr);
+        public static string DataDoJogo() => World.CurrentDate.ToString(Texto.De("dddd, d 'de' MMMM"), Idioma.Cultura);
 
         public static string DescreverLugar(Vector3 posicao)
         {
             string rua = NomeDaRua(posicao, out string cruzamento);
             string bairro = NomeDoBairro(posicao);
 
-            string texto = string.IsNullOrEmpty(rua) ? "Rua desconhecida" : rua;
+            string texto = string.IsNullOrEmpty(rua) ? Texto.De("Rua desconhecida") : rua;
             if (!string.IsNullOrEmpty(cruzamento))
-                texto += ", esquina com " + cruzamento;
+                texto = Texto.De("{0}, esquina com {1}", texto, cruzamento);
             if (!string.IsNullOrEmpty(bairro))
                 texto += ", " + bairro;
 

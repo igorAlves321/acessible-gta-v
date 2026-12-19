@@ -1,0 +1,1556 @@
+# English. "texto em português=tradução", uma por linha. Mantenha as lacunas {0}, {1}.
+
+# Configuracao
+Erro no arquivo de configuração. Guardei uma cópia dele.=Error in the settings file. I kept a copy of it.
+Erro no arquivo de configuração.=Error in the settings file.
+Não deu pra salvar a configuração. Veja o log.=Could not save the settings. See the log.
+
+# CurvaACurva
+Erro na navegação curva a curva. Ela foi desligada.=Turn-by-turn navigation error. It was turned off.
+Vire à esquerda agora.=Turn left now.
+Vire à direita agora.=Turn right now.
+Vire à esquerda em {0} metros.=Turn left in {0} meters.
+Vire à direita em {0} metros.=Turn right in {0} meters.
+
+# Localizacao
+dddd, d 'de' MMMM=dddd, MMMM d
+Rua desconhecida=Unknown street
+{0}, esquina com {1}={0}, corner of {1}
+
+# Marcadores
+Nenhum marcador no mapa.=No markers on the map.
+{0} de {1}, waypoint marcado.={0} of {1}, waypoint set.
+Virado para {0}.=Facing {0}.
+Bipe desligado.=Beep off.
+Seguindo o waypoint. {0}.=Following the waypoint. {0}.
+Nenhum waypoint nem marcador no mapa.=No waypoint or markers on the map.
+Seguindo {0}. {1}.=Following {0}. {1}.
+{0} marcadores no mapa.={0} markers on the map.
+Erro no bipe do alvo. Bipe desligado.=Target beep error. Beep off.
+Waypoint removido. Bipe desligado.=Waypoint removed. Beep off.
+O marcador sumiu do mapa. Bipe desligado.=The marker is gone from the map. Beep off.
+Você chegou ao waypoint.=You reached the waypoint.
+Você chegou em {0}.=You reached {0}.
+Objetivo=Objective
+Estranhos e Malucos=Strangers and Freaks
+Missão do Michael=Michael's mission
+Missão do Franklin=Franklin's mission
+Missão do Trevor=Trevor's mission
+Missão do Lester=Lester's mission
+Seu carro=Your car
+Marcador=Marker
+{0} amarelo={0}, yellow
+{0} azul={0}, blue
+{0} verde={0}, green
+{0} vermelho={0}, red
+
+# ModPrincipal
+GTA Acessível carregado. Modo história.=Accessible GTA loaded. Story mode.
+no aviso do Online=in the Online warning
+no piloto automático=in the autopilot
+no bipe do alvo=in the target beep
+no assistente de direção=in the driving assistant
+na navegação curva a curva=in turn-by-turn navigation
+no leitor de menu=in the menu reader
+ao guardar os textos do Resumo=while saving the texts for the Brief tab
+na roda de personagens=in the character wheel
+no leitor de celular=in the phone reader
+no radar=in the radar
+nos extras=in the extras
+no combate=in combat
+nos avisos a pé=in the on-foot alerts
+no acompanhamento do menu=while tracking a menu item
+no teleporte ou ao criar veículo=while teleporting or creating a vehicle
+nos seguranças=in the bodyguards
+Erro ao executar {0}.=Error running {0}.
+Teclas do mod ligadas.=Mod keys on.
+Teclas do mod desligadas.=Mod keys off.
+Configuração recarregada.=Settings reloaded.
+Idioma {0} não encontrado.=Language {0} not found.
+Usando os valores padrão.=Using the default values.
+Continuo com a configuração de antes.=Keeping the previous settings.
+
+# ProtecaoOnline
+Atenção: não é possível jogar online com o mod ligado. O Script Hook V vai fechar o jogo.=Warning: you cannot play online with the mod on. Script Hook V will close the game.
+
+# Proximidades
+Veículos=Vehicles
+Nenhum veículo por perto.=No vehicles nearby.
+Portas=Doors
+Nenhuma porta por perto.=No doors nearby.
+Porta ou portão=Door or gate
+Pessoas=People
+Ninguém por perto.=Nobody nearby.
+Objetos=Objects
+Nenhum objeto por perto.=No objects nearby.
+{0} acima={0} above
+{0} abaixo={0} below
+E mais {0}.=And {0} more.
+parado=stopped
+a {0} quilômetros por hora indo {1}=at {0} kilometers per hour heading {1}
+vazio=empty
+com 1 pessoa=with 1 person
+com {0} pessoas=with {0} people
+sirene ligada=siren on
+Animal=Animal
+Policial=Police officer
+Paramédico=Paramedic
+Bombeiro=Firefighter
+Soldado=Soldier
+Mulher=Woman
+Homem=Man
+Pessoa=Person
+ferida=injured
+veículo=vehicle
+dirigindo {0}=driving {0}
+dentro de {0}=inside {0}
+atirando=shooting
+brigando=fighting
+em combate=in combat
+mirando=aiming
+fugindo=running away
+pegando fogo=on fire
+caída no chão=down on the ground
+nadando=swimming
+caindo=falling
+subindo=climbing
+protegida=in cover
+correndo rápido {0}=sprinting {0}
+correndo {0}=running {0}
+andando {0}=walking {0}
+parada=standing still
+trancada=locked
+aberta=open
+fechada=closed
+Objeto pequeno=Small object
+Objeto de 1 metro=1 meter object
+Objeto de {0} metros={0} meter object
+
+# Arredores/Arredores
+no aviso de queda e água=in the drop and water alert
+no aviso de veículo vindo=in the approaching vehicle alert
+no aviso de lugar fechado e escada de mão=in the indoors and ladder alert
+no aviso de portas e itens=in the door and item alert
+no aviso de fôlego=in the breath alert
+
+# Arredores/AvisoDeChao
+O aviso de queda e água está sem resposta do jogo.=The drop and water alert is getting no answer from the game.
+
+# Arredores/AvisoDeLugar
+Entrou em lugar fechado.=You went indoors.
+Saiu do lugar fechado.=You went outdoors.
+Na escada de mão.=On the ladder.
+Saiu da escada de mão.=Off the ladder.
+
+# Arredores/AvisoDePortasEItens
+Porta {0}=Door {0}
+Item pra pegar=Item to pick up
+
+# Arredores/AvisoDeVeiculoVindo
+{0} vindo, {1}.={0} coming, {1}.
+Moto=Motorcycle
+Bicicleta=Bicycle
+Trem=Train
+Veículo=Vehicle
+
+# Arredores/MenuDosArredores
+Avisos a pé=On-foot alerts
+Queda=Drop
+Água=Water
+Veículo vindo=Approaching vehicle
+Lugar fechado=Indoors
+Escada de mão=Ladder
+Itens=Items
+sim=yes
+não=no
+
+# Arredores/PerigoNoChao
+Água à frente.=Water ahead.
+Água à frente, {0} abaixo.=Water ahead, {0} below.
+Barranco à frente.=Steep slope ahead.
+Queda de mais de {0} à frente.=Drop of more than {0} ahead.
+Queda de {0} à frente.=Drop of {0} ahead.
+
+# Combate/Combate
+no combate: inimigos=in combat: enemies
+no combate: mira=in combat: aim
+no combate: som de acerto=in combat: hit sound
+no combate: munição=in combat: ammo
+
+# Combate/CombateInimigos
+Nenhum inimigo por perto, mas a polícia ainda procura você.=No enemies nearby, but the police are still looking for you.
+O perigo acabou.=The danger is over.
+1 inimigo.=1 enemy.
+{0} inimigos.={0} enemies.
+
+# Combate/CombateMira
+Perdi o alvo de vista.=I lost sight of the target.
+Mira solta.=Aim released.
+Presa de novo.=Locked again.
+Mira presa. {0}.=Aim locked. {0}.
+Inimigo.=Enemy.
+Alvo morto.=Target dead.
+{0} no veículo={0} in a vehicle
+sem vida=dead
+
+# Combate/CombateTiros
+Pente baixo, {0}.=Magazine low, {0}.
+Pente vazio.=Magazine empty.
+Acabou a munição.=Out of ammo.
+
+# Combate/MenuDoCombate
+ligado=on
+desligado=off
+Combate=Combat
+Inimigos=Enemies
+Inimigo mais próximo=Nearest enemy
+Aviso de inimigos=Enemy alert
+Bipe dos inimigos=Enemy beep
+Falar quem está na mira=Say who is in the crosshairs
+Prender a mira no inimigo=Lock aim on the enemy
+Som de acerto=Hit sound
+Aviso de munição=Ammo alert
+sem leitura agora=no reading right now
+nenhum=none
+
+# Core/Armas
+desarmado=unarmed
+sem nome no jogo=no name in the game
+esta arma não usa=this weapon uses none
+{0} no pente, {1} de reserva={0} in the magazine, {1} in reserve
+
+# Core/Bussola
+norte=north
+nordeste=northeast
+leste=east
+sudeste=southeast
+sul=south
+sudoeste=southwest
+oeste=west
+noroeste=northwest
+ao norte=north
+a nordeste=northeast
+a leste=east
+a sudeste=southeast
+ao sul=south
+a sudoeste=southwest
+a oeste=west
+a noroeste=northwest
+à frente=ahead
+à frente pela direita=ahead to the right
+à frente pela esquerda=ahead to the left
+à direita=to the right
+à esquerda=to the left
+atrás pela direita=behind to the right
+atrás pela esquerda=behind to the left
+atrás=behind
+
+# Core/Interrupcao
+o jogo está carregando=the game is loading
+o personagem está sendo trocado=the character is being switched
+você morreu=you died
+você foi preso=you were arrested
+o personagem mudou=the character changed
+começou uma cena=a cutscene started
+começou uma missão=a mission started
+
+# Core/MenuFalado
+{0} de {1}={0} of {1}
+
+# Core/MomentoDoJogo
+Espere o jogo voltar.=Wait for the game to come back.
+Você está morto. Espere voltar.=You are dead. Wait to respawn.
+Agora não dá, está passando uma cena.=Not now, a cutscene is playing.
+Agora não dá, está trocando de personagem.=Not now, the character is being switched.
+Agora não dá, o jogo está no controle do personagem.=Not now, the game is controlling the character.
+
+# Core/Numeros
+desconhecido=unknown
+
+# Core/ParteDoTick
+Erro {0}. Veja o log.=Error {0}. See the log.
+
+# Core/Pessoas
+morto=dead
+
+# Core/TextoDeDistancia
+menos de 1 metro=less than 1 meter
+1 metro=1 meter
+{0} metros={0} meters
+1 quilômetro=1 kilometer
+{0} quilômetros={0} kilometers
+
+# Core/TextoDePosicao
+acima=above
+abaixo=below
+
+# Core/Tons
+Os tons do mod não vão tocar. Veja o log.=The mod's tones will not play. See the log.
+
+# Direcao/AssistenteDeDirecao
+Assistente de direção assistivo. Ele avisa e freia antes de bater.=Assistive driving assistant. It warns you and brakes before a crash.
+Assistente de direção completo. Você acelera, e ele segura o carro na faixa, reduz antes das curvas e mantém distância do carro da frente. Mexeu no volante, o controle é seu.=Full driving assistant. You accelerate, and it keeps the car in the lane, slows down before curves and keeps its distance from the car ahead. Move the wheel and you take control.
+Assistente de direção desligado.=Driving assistant off.
+
+# Direcao/DirecaoAvisos
+De volta à pista.=Back on the road.
+Fora da pista.=Off the road.
+A pista está {0}.=The road is {0}.
+Contramão. Sua faixa está à direita.=Wrong way. Your lane is to the right.
+Contramão. Esta rua é de mão única pro outro lado.=Wrong way. This is a one-way street in the other direction.
+Cruzamento em {0}.=Intersection in {0}.
+Curva forte à direita, reduza já.=Sharp right curve, slow down now.
+Curva forte à esquerda, reduza já.=Sharp left curve, slow down now.
+Curva forte à direita em {0}, reduza.=Sharp right curve in {0}, slow down.
+Curva forte à esquerda em {0}, reduza.=Sharp left curve in {0}, slow down.
+
+# Direcao/DirecaoCompleta
+Não sei onde está a faixa. O volante é seu.=I can't tell where the lane is. The wheel is yours.
+Segurando a faixa de novo.=Keeping the lane again.
+O assistente perdeu o volante. Dirija você.=The assistant lost the wheel. You drive.
+Reduzindo. Curva à direita.=Slowing down. Curve to the right.
+Reduzindo. Curva à esquerda.=Slowing down. Curve to the left.
+Carro à frente, a {0}. Mantendo distância.=Car ahead, {0}. Keeping distance.
+Não achei caminho reto. Escolha o lado em {0}.=I found no way straight ahead. Choose a side in {0}.
+
+# Direcao/DirecaoEncostar
+Encostando à direita. Freio ou volante cancela.=Pulling over to the right. Brake or steer to cancel.
+Desligue o piloto automático antes de encostar.=Turn off the autopilot before pulling over.
+Sente no banco do motorista de um carro pra encostar.=Sit in the driver's seat of a car to pull over.
+O assistente de direção teve um erro. Troque o modo dele pra tentar de novo.=The driving assistant had an error. Change its mode to try again.
+Não sei onde está a pista aqui. Não dá pra encostar.=I can't tell where the road is here. Can't pull over.
+Não sei pra que lado esta rua anda. Não dá pra encostar.=I can't tell which way this street goes. Can't pull over.
+Você está na contramão. Volte pra sua faixa antes de encostar.=You are going the wrong way. Go back to your lane before pulling over.
+Você já está encostado.=You are already pulled over.
+Perdi a pista.=I lost the road.
+Você pegou o volante.=You took the wheel.
+Você freou.=You braked.
+Demorou demais.=It took too long.
+Carro parado.=Car stopped.
+Carro encostado.=Car pulled over.
+Carro parado, mas a {0} da beira da pista.=Car stopped, but {0} from the edge of the road.
+O volante é seu.=The wheel is yours.
+Encostar cancelado.=Pull over canceled.
+
+# Direcao/DirecaoFreio
+Freio automático.=Automatic braking.
+Caminho bloqueado à frente. Dê ré ou espere.=The way ahead is blocked. Reverse or wait.
+
+# Direcao/DirecaoPreso
+O carro não sai do lugar.=The car won't move.
+Tem roda fora do chão. Tente dar ré.=A wheel is off the ground. Try reversing.
+Não achei nada na frente. Pode ser algo baixo, como um meio-fio. Tente dar ré.=I found nothing in front. It may be something low, like a curb. Try reversing.
+Na frente: veículo, a {0}. Espere, ou dê ré e desvie.=In front: vehicle, {0}. Wait, or reverse and go around.
+Na frente: pessoa, a {0}. Espere, ou dê ré e desvie.=In front: person, {0}. Wait, or reverse and go around.
+Na frente: objeto, a {0}. Dê ré e desvie.=In front: object, {0}. Reverse and go around.
+Na frente: parede ou barreira, a {0}. Dê ré e desvie.=In front: wall or barrier, {0}. Reverse and go around.
+
+# Direcao/DirecaoVia
+Erro no assistente de direção. O volante é seu. Só o freio automático continua.=Driving assistant error. The wheel is yours. Only automatic braking still works.
+O carro está indo pra trás.=The car is rolling backward.
+
+# Direcao/MenuDaDirecao
+Direção=Driving
+Modo do assistente=Assistant mode
+Encostar o carro=Pull over
+Estilo do piloto de carro=Car autopilot style
+corrida=racing
+calmo=calm
+Aviso de saída da pista=Off-road alert
+Aviso de contramão=Wrong-way alert
+Aviso de cruzamento=Intersection alert
+Aviso de curva forte=Sharp curve alert
+Aviso de carro preso=Stuck car alert
+fala=speech
+tom=tone
+assistivo=assistive
+completo=full
+
+# Extras/ApagadorDeFogo
+Nenhum fogo em volta.=No fire around you.
+Ainda tem fogo: {0}.=There is still fire: {0}.
+Fogo apagado.=Fire put out.
+nenhum até {0}=none within {0}
+em você=on you
+no seu veículo=on your vehicle
+
+# Extras/AvisoDeFogo
+Você não está mais no fogo.=You are no longer on fire.
+Você está pegando fogo!=You are on fire!
+Seu veículo está pegando fogo e pode explodir!=Your vehicle is on fire and may explode!
+
+# Extras/Bebida
+Sua vida já está cheia.=Your health is already full.
+Refrigerante. Vida: {0}.=Soda. Health: {0}.
+Agora não dá, você está numa missão.=Not now, you are on a mission.
+Cerveja. Você está {0}.=Beer. You are {0}.
+Efeito da bebida cortado.=Drink effect removed.
+Você já está sóbrio.=You are already sober.
+sóbrio=sober
+{0}, passa em {1} segundos={0}, wears off in {1} seconds
+O efeito da bebida passou.=The drink has worn off.
+A bebida está passando. Você está {0}.=The drink is wearing off. You are {0}.
+O jogo não carregou o efeito da bebida.=The game did not load the drink effect.
+alegre=tipsy
+bêbado=drunk
+muito bêbado=very drunk
+
+# Extras/Extras
+no aviso de fogo=in the fire alert
+no tumulto=in the riot
+no efeito da bebida=in the drink effect
+ao apagar o fogo=while putting out the fire
+
+# Extras/FaseDoTumulto
+bate-boca=shouting match
+primeiras brigas=first fights
+pancadaria=brawl
+tumulto geral=full riot
+
+# Extras/LeitorDeFogo
+Veículo pegando fogo=Vehicle on fire
+Fogo=Fire
+
+# Extras/Tumulto
+Ninguém por perto ainda.=Nobody nearby yet.
+Tumulto começou, {0}.=Riot started, {0}.
+Não tem tumulto agora.=There is no riot right now.
+Tumulto parado.=Riot stopped.
+ninguém brigando=nobody fighting
+{0} pessoas brigando={0} people fighting
+nenhuma=none
+fase {0} de {1}, {2}=phase {0} of {1}, {2}
+O tumulto já está acontecendo: {0}.=The riot is already going on: {0}.
+O tumulto parou: {0}.=The riot stopped: {0}.
+Alguém do tumulto virou contra você: {0}. Tirei da briga.=Someone in the riot turned on you: {0}. I took them out of the fight.
+Tumulto, {0}.=Riot, {0}.
+Briga: {0}.=Fight: {0}.
+Tumulto sem brigas: pouca gente na rua aqui.=Riot with no fights: few people on the street here.
+Tumulto sem brigas: as pessoas por perto não estão brigando.=Riot with no fights: the people nearby are not fighting.
+
+# Funcoes/CriadorDeVeiculos
+Espere, ainda estou criando {0}.=Wait, I'm still creating {0}.
+Criando {0}.=Creating {0}.
+Vá pra rua pra criar um veículo.=Go outside to create a vehicle.
+Você está no ar. Desça pra criar um veículo.=You are in the air. Come down to create a vehicle.
+O jogo não carregou {0}.=The game did not load {0}.
+{0} precisa de água livre por perto.={0} needs open water nearby.
+Sem espaço livre pra {0} aqui. Vá pra um lugar mais aberto.=No free space for {0} here. Go to a more open place.
+O jogo não deixou criar {0}.=The game did not allow creating {0}.
+Apaguei o mais antigo que você criou, {0}.=I deleted the oldest one you created, {0}.
+{0} criado {1}, a {2}.={0} created {1}, {2} away.
+O jogo apagou {0}.=The game deleted {0}.
+
+# Funcoes/Funcoes
+no teleporte=while teleporting
+ao listar os modelos=while listing the models
+ao criar o veículo=while creating the vehicle
+Piloto automático desligado.=Autopilot off.
+Erro {0}.=Error {0}.
+
+# Funcoes/ListaDeModelos
+Sem nome, {0}=No name, {0}
+{0}, versão {1}={0}, version {1}
+
+# Funcoes/LugaresUteis
+Casa=Safehouse
+Loja de armas=Gun shop
+Oficina=Mod shop
+Hospital=Hospital
+Delegacia=Police station
+Loja de conveniência=Convenience store
+Loja de roupas=Clothes store
+Barbearia=Barber shop
+Tatuador=Tattoo parlor
+Lava-rápido=Car wash
+Garagem=Garage
+Hangar=Hangar
+Heliponto=Helipad
+Marina=Marina
+
+# Funcoes/Teleporte
+Espere, o teleporte ainda não terminou.=Wait, the teleport isn't finished yet.
+Indo: {0}.=Going to: {0}.
+Não dá pra teleportar de dentro do trem.=You can't teleport from inside the train.
+Você está de passageiro. Saia do veículo ou dirija pra teleportar.=You are a passenger. Get out or drive to teleport.
+Teleporte cancelado.=Teleport canceled.
+Teleporte interrompido, o jogo assumiu o controle.=Teleport interrupted, the game took control.
+Não achei lugar seguro em {0}. Você voltou pra onde estava.=I found no safe place at {0}. You are back where you were.
+Chegou: {0}. {1}.=Arrived: {0}. {1}.
+Você está na água.=You are in the water.
+O ponto fica a {0}.=The exact spot is {0}.
+
+# Idiomas/TrocaDeIdioma
+Idioma=Language
+Idioma da fala=Speech language
+automático, {0}=automatic, {0}
+
+# Menu/Acompanhamento
+Erro ao ler {0}. Parei de acompanhar=Error reading {0}. I stopped tracking it
+
+# Menu/MenuDeCriarVeiculo
+Compactos=Compacts
+Sedãs=Sedans
+Utilitários esportivos=SUVs
+Cupês=Coupes
+Carros potentes=Muscle cars
+Esportivos clássicos=Sports classics
+Esportivos=Sports cars
+Superesportivos=Super cars
+Carros de corrida=Open wheel
+Fora de estrada=Off-road
+Motos=Motorcycles
+Bicicletas=Bicycles
+Vans=Vans
+Caminhões=Commercial trucks
+Industriais=Industrial
+Utilitários e reboques=Utility and trailers
+Serviço, como táxi e ônibus=Service, like taxis and buses
+Emergência=Emergency
+Militares=Military
+Barcos=Boats
+Helicópteros=Helicopters
+Aviões=Planes
+Criar veículo=Create vehicle
+{0}: nenhum modelo neste jogo.={0}: no models in this game.
+Voltar às categorias=Back to categories
+1 modelo=1 model
+{0} modelos={0} models
+Categorias.=Categories.
+
+# Menu/MenuDeFuncoes
+Funções=Functions
+Reparar veículo=Repair vehicle
+Desvirar veículo=Flip vehicle upright
+Encher vida e colete=Fill health and armor
+Subir nível de procurado=Raise wanted level
+Baixar nível de procurado=Lower wanted level
+Marcar waypoint aqui=Set waypoint here
+Você está a pé. Entre num veículo primeiro.=You are on foot. Get in a vehicle first.
+O veículo está destruído, não tem conserto.=The vehicle is destroyed and can't be repaired.
+{0} reparado.={0} repaired.
+O veículo não está virado.=The vehicle is not flipped over.
+O veículo está longe do chão. Não dá pra desvirar agora.=The vehicle is far from the ground. It can't be flipped now.
+Veículo desvirado.=Vehicle upright.
+Não deu pra desvirar o veículo aqui.=Could not flip the vehicle here.
+Vida e colete cheios.=Health and armor full.
+Você já está sem estrelas.=You already have no stars.
+O jogo não deixa passar de {0} agora.=The game won't go above {0} right now.
+Procurado: {0}.=Wanted: {0}.
+Waypoint marcado aqui. {0}.=Waypoint set here. {0}.
+
+# Menu/MenuDeTeleporte
+Ir pro waypoint=Go to the waypoint
+Ir pro marcador=Go to the marker
+Teleporte=Teleport
+nenhum no mapa agora=none on the map right now
+{0}: nenhum no mapa agora.={0}: none on the map right now.
+waypoint=waypoint
+Nenhum waypoint marcado.=No waypoint set.
+nenhum marcado=none set
+nenhum no mapa=none on the map
+
+# Menu/MenuDoJogador
+Jogador=Player
+Vida=Health
+Colete=Armor
+Procurado=Wanted
+Arma=Weapon
+Munição=Ammo
+Situação=Status
+Dinheiro=Money
+{0} dólares={0} dollars
+sem colete=no armor
+a polícia perdeu você de vista=the police lost sight of you
+nenhuma estrela=no stars
+1 estrela=1 star
+{0} estrelas={0} stars
+no veículo=in the vehicle
+de paraquedas aberto=parachute open
+debaixo d'água=underwater
+escalando=climbing
+em cobertura=in cover
+a pé, em lugar fechado=on foot, indoors
+a pé, na rua=on foot, outdoors
+
+# Menu/MenuDoMod
+Menu {0}.={0} menu.
+Acompanhando {0}.=Tracking {0}.
+Parei de acompanhar {0}.=Stopped tracking {0}.
+
+# Menu/MenuDoMundo
+Mundo=World
+Lugar=Place
+Virado para=Facing
+Hora=Time
+Data=Date
+Clima=Weather
+Próximo clima=Next weather
+sol forte=bright sun
+céu limpo=clear sky
+algumas nuvens=some clouds
+poluição no ar=smog
+neblina=fog
+nublado=overcast
+chuva=rain
+tempestade com raios=thunderstorm
+chuva passando=rain clearing
+neve=snow
+nevasca=blizzard
+neve fraca=light snow
+neve de Natal=Christmas snow
+clima de Halloween=Halloween weather
+
+# Menu/MenuDoVeiculo
+Velocidade=Speed
+{0} quilômetros por hora={0} kilometers per hour
+Motor=Engine
+Lataria=Body
+Tanque=Fuel tank
+Pneus=Tires
+Posição=Position
+Faróis=Headlights
+ligados=on
+desligados=off
+Passageiros=Passengers
+Altura do chão=Height above ground
+Trem de pouso=Landing gear
+sem veículo=no vehicle
+destruído=destroyed
+nenhum furado=none flat
+1 furado=1 flat
+{0} furados={0} flat
+de cabeça pra baixo=upside down
+na água=in the water
+no ar=in the air
+com todas as rodas no chão=all wheels on the ground
+inclinado, com roda fora do chão=tilted, with a wheel off the ground
+só avião tem=only planes have it
+abaixado=down
+abaixando=going down
+recolhendo=going up
+recolhido=up
+quebrado=broken
+
+# Menu/MenuDosExtras
+Extras=Extras
+Começar tumulto=Start riot
+Parar tumulto=Stop riot
+Situação do tumulto=Riot status
+Briga mais perto=Nearest fight
+Fogo mais perto=Nearest fire
+Apagar fogo em volta=Put out nearby fire
+Aviso de fogo=Fire alert
+Tomar refrigerante=Drink soda
+Tomar cerveja=Drink beer
+Embriaguez=Drunkenness
+Cortar efeito da bebida=Remove drink effect
+
+# Personagens/TrocaDePersonagem
+GTA Online. Não solte aqui, volte pra um personagem.=GTA Online. Don't release here, go back to a character.
+{0}, atual.={0}, current.
+{0}, não liberado agora.={0}, not available now.
+Nenhum outro liberado.=Nobody else available.
+Também: {0}.=Also: {0}.
+{0} e {1}={0} and {1}
+Nesta versão do jogo não consigo ler a roda de personagens. F5 é Michael, F6 é Franklin, F7 é Trevor.=I can't read the character wheel in this version of the game. F5 is Michael, F6 is Franklin, F7 is Trevor.
+
+# Piloto/JeitoDeVeiculo
+Você saiu do banco do motorista.=You left the driver's seat.
+Velocidade máxima.=Maximum speed.
+Velocidade mínima.=Minimum speed.
+
+# Piloto/JeitoDeVoar
+{0} de altitude={0} altitude
+Agora não dá pra mudar a altitude.=The altitude can't be changed now.
+Altitude máxima.=Maximum altitude.
+Altitude mínima segura.=Minimum safe altitude.
+Atenção: o motor parou no ar.=Warning: the engine stopped in the air.
+
+# Piloto/PilotoAPe
+Você está na água. Saia dela pra usar o piloto a pé.=You are in the water. Get out to use the on-foot autopilot.
+Fique em pé no chão pra usar o piloto a pé.=Stand on the ground to use the on-foot autopilot.
+Marque um waypoint pra ir a pé até ele.=Set a waypoint to walk to it.
+Você já está no waypoint.=You are already at the waypoint.
+Correndo até o waypoint. {0}. Pra assumir o controle, ande.=Running to the waypoint. {0}. Move to take control.
+Andando até o waypoint. {0}. Pra assumir o controle, ande.=Walking to the waypoint. {0}. Move to take control.
+Você entrou num veículo.=You got into a vehicle.
+Você caiu na água.=You fell into the water.
+Piloto desligado. Você está no controle.=Autopilot off. You are in control.
+Já está correndo.=Already running.
+Já está andando.=Already walking.
+Correndo.=Running.
+Andando.=Walking.
+Refazendo o caminho.=Finding the way again.
+Chegou ao destino. Você está no controle.=You reached the destination. You are in control.
+Cheguei ao ponto mais perto que dá a pé. Waypoint a {0}. Você está no controle.=I got as close as I can on foot. Waypoint {0}. You are in control.
+Não achei caminho a pé. Parei. Waypoint a {0}. Você está no controle.=I found no way on foot. I stopped. Waypoint {0}. You are in control.
+
+# Piloto/PilotoAutomatico
+Sente no banco do motorista pra usar o piloto automático.=Sit in the driver's seat to use the autopilot.
+O piloto automático não funciona neste veículo.=The autopilot does not work in this vehicle.
+Agora não dá pra ligar o piloto automático.=The autopilot can't be turned on now.
+Você está no ar. Aperte de novo pra assumir o controle.=You are in the air. Press again to take control.
+Piloto automático desligado. Você está no controle.=Autopilot off. You are in control.
+Vale quando você ligar o piloto de novo.=It applies when you turn the autopilot on again.
+Erro no piloto automático. Você está no controle.=Autopilot error. You are in control.
+Continuo pro destino anterior.=Continuing to the previous destination.
+Novo destino. {0}.=New destination. {0}.
+Você morreu.=You died.
+Você foi preso.=You were arrested.
+O jogo assumiu o controle.=The game took control.
+Você está no ar.=You are in the air.
+Piloto automático desligado. O mod está encerrando.=Autopilot off. The mod is shutting down.
+
+# Piloto/PilotoDeAviao
+O avião quebrou.=The plane broke down.
+O piloto não decola nem pousa avião. Suba a mais de {0} do chão e ligue de novo.=The autopilot can't take off or land a plane. Climb more than {0} above the ground and turn it on again.
+O motor está parado. O piloto não consegue voar assim.=The engine is off. The autopilot can't fly like this.
+Piloto de avião sem waypoint. Circulando aqui a {0}.=Plane autopilot with no waypoint. Circling here at {0}.
+Piloto de avião. {0}. Voando a {1}.=Plane autopilot. {0}. Flying at {1}.
+Chegou. Circulando sobre o destino a {0}. O piloto não pousa avião: marque outro waypoint, ou aperte a tecla do piloto duas vezes pra assumir.=Arrived. Circling over the destination at {0}. The autopilot can't land a plane: set another waypoint, or press the autopilot key twice to take over.
+
+# Piloto/PilotoDeBarco
+O barco quebrou.=The boat broke down.
+O barco não está na água.=The boat is not in the water.
+Marque um waypoint pra ir de barco até perto dele.=Set a waypoint to go near it by boat.
+Não achei água perto do destino que este barco alcance.=I found no water near the destination that this boat can reach.
+Piloto de barco a {0} quilômetros por hora. {1}.=Boat autopilot at {0} kilometers per hour. {1}.
+O barco não consegue avançar mais. Waypoint a {0}. Você está no controle.=The boat can't go any further. Waypoint {0}. You are in control.
+Recalculando a rota.=Recalculating the route.
+Chegou ao ponto de água mais perto. Waypoint a {0}, por terra. Você está no controle.=You reached the closest point by water. Waypoint {0}, by land. You are in control.
+O destino fica na água.=The destination is in the water.
+De lá faltam uns {0} por terra.=From there it is about {0} by land.
+
+# Piloto/PilotoDeCarro
+O carro quebrou.=The car broke down.
+Piloto automático passeando a {0} quilômetros por hora. Marque um waypoint pra ir a um lugar.=Autopilot cruising at {0} kilometers per hour. Set a waypoint to go somewhere.
+Piloto em corrida pro waypoint a {0} quilômetros por hora. {1}.=Racing autopilot going to the waypoint at {0} kilometers per hour. {1}.
+Piloto automático indo pro waypoint a {0} quilômetros por hora. {1}.=Autopilot going to the waypoint at {0} kilometers per hour. {1}.
+Chegou ao marcador. Você está no controle.=You reached the marker. You are in control.
+Parei perto. O marcador está a {0}. Você está no controle.=I stopped close by. The marker is {0}. You are in control.
+
+# Piloto/PilotoDeHelicoptero
+O helicóptero quebrou.=The helicopter broke down.
+Marque um waypoint pra ir de helicóptero até ele.=Set a waypoint to go there by helicopter.
+Piloto de helicóptero sem waypoint. Procurando onde pousar aqui perto.=Helicopter autopilot with no waypoint. Looking for a place to land nearby.
+Piloto de helicóptero. {0}. Subindo até {1}.=Helicopter autopilot. {0}. Climbing to {1}.
+Piloto de helicóptero. {0}. Voando a {1}.=Helicopter autopilot. {0}. Flying at {1}.
+Voando até o destino a {0} quilômetros por hora.=Flying to the destination at {0} kilometers per hour.
+O helicóptero não consegue subir daqui. Você está no controle.=The helicopter can't climb from here. You are in control.
+Não consigo subir até a altitude da rota.=I can't climb to the route altitude.
+Perto do destino. Procurando onde pousar.=Near the destination. Looking for a place to land.
+O helicóptero não consegue avançar.=The helicopter can't move forward.
+Retomando o voo.=Resuming the flight.
+Não achei lugar seguro pra pousar.=I found no safe place to land.
+Pousando a {0} do waypoint.=Landing {0} from the waypoint.
+Pousando.=Landing.
+Pousou. Waypoint a {0}. Você está no controle.=Landed. Waypoint {0}. You are in control.
+Pousou. Você está no controle.=Landed. You are in control.
+Não consegui pousar.=I couldn't land.
+O pouso falhou. Tentando outro lugar.=The landing failed. Trying another place.
+Parado no ar, ainda no piloto. Marque outro waypoint, ou aperte a tecla do piloto duas vezes pra assumir.=Hovering, autopilot still on. Set another waypoint, or press the autopilot key twice to take over.
+
+# Piloto/PilotoDePerseguicao
+Correndo contra {0}, {1}.=Racing against {0}, {1}.
+Seguindo {0}, {1}.=Following {0}, {1}.
+Agora {0}, {1}.=Now {0}, {1}.
+O carro que eu seguia sumiu. Você está no controle.=The car I was following is gone. You are in control.
+O motorista que eu seguia desceu do carro, a {0}. Você está no controle.=The driver I was following got out of the car, {0}. You are in control.
+Preso. Dando ré.=Stuck. Reversing.
+
+# Piloto/PosicaoNaPerseguicao
+Ele está escapando. {0}.=He is getting away. {0}.
+Alcançando. {0}.=Catching up. {0}.
+Você passou na frente.=You took the lead.
+Ele passou na frente.=He took the lead.
+
+# Radar/LequeDeSondas
+Livre à frente por mais de {0} metros=Clear ahead for more than {0} meters
+Livre à frente por {0}=Clear ahead for {0}
+Bloqueado à frente, {0}=Blocked ahead, {0}
+Passagem {0}, {1}=Opening {0}, {1}
+na diagonal esquerda=diagonally left
+na diagonal direita=diagonally right
+
+# Radar/Radar
+Erro no radar. Veja o log.=Radar error. See the log.
+Radar ligado.=Radar on.
+Radar desligado.=Radar off.
+
+# Radar/RadarConsulta
+Frente: {0}. Direita: {1}. Atrás: {2}. Esquerda: {3}.=Front: {0}. Right: {1}. Back: {2}. Left: {3}.
+Frente: {0}.=Front: {0}.
+Não deu pra olhar à frente agora. Tente de novo.=Could not look ahead now. Try again.
+Virado para o {0}.=Facing {0}.
+O radar não conseguiu olhar agora. Tente de novo.=The radar could not look now. Try again.
+
+# Radar/RadarVarredura
+pessoa=person
+obstáculo=obstacle
+parede=wall
+obstáculo baixo=low obstacle
+
+# Radar/ZonaDoRadar
+livre=free
+se aproximando=getting closer
+
+# Segurancas/CentralDeSegurancas
+Você não tem seguranças.=You have no bodyguards.
+Os seguranças e o carro do mordomo foram embora.=The bodyguards and the butler's car are gone.
+Os seguranças foram embora.=The bodyguards are gone.
+O carro do mordomo foi embora.=The butler's car is gone.
+Você trocou de personagem.=You switched characters.
+Começou uma missão.=A mission started.
+{0} morreu.={0} died.
+{0} sumiu do jogo.={0} disappeared from the game.
+{0} alcançou você.={0} caught up with you.
+{0} ficou pra trás, {1}.={0} fell behind, {1}.
+nenhum segurança=no bodyguards
+Espere, já vem um segurança.=Wait, a bodyguard is already coming.
+Chamando {0}.=Calling {0}.
+Os seguranças seguem você.=The bodyguards are following you.
+Os seguranças ficam aqui.=The bodyguards are staying here.
+Você está no ar. Desça primeiro.=You are in the air. Come down first.
+Vida e colete dos seguranças cheios.=Bodyguards' health and armor full.
+{0} foi embora.={0} left.
+O mordomo não está em serviço.=The butler is not on a job.
+Você não tem mordomo. Chame um segurança primeiro.=You have no butler. Call a bodyguard first.
+O mordomo está ocupado: {0}.=The butler is busy: {0}.
+O mordomo está em serviço e não há outro segurança.=The butler is on a job and there is no other bodyguard.
+Pare o veículo primeiro.=Stop the vehicle first.
+Você já está no limite, {0}.=You are already at the limit, {0}.
+Em missão os seguranças não vêm. Dá pra mudar na opção Ficar em missões.=Bodyguards don't come during missions. You can change that in the Stay during missions option.
+Saia da água pra chamar um segurança.=Get out of the water to call a bodyguard.
+Você está no ar. Desça pra chamar um segurança.=You are in the air. Come down to call a bodyguard.
+Pare o veículo pra chamar um segurança.=Stop the vehicle to call a bodyguard.
+
+# Segurancas/CriadorDeSegurancas
+O jogo não carregou o segurança.=The game did not load the bodyguard.
+Sem espaço livre pro segurança aqui. Vá pra um lugar mais aberto.=No free space for the bodyguard here. Go to a more open place.
+O jogo não deixou criar o segurança.=The game did not allow creating the bodyguard.
+{0} com você, {1}.={0} is with you, {1}.
+
+# Segurancas/EntregaDeVeiculo
+buscando um carro=getting a car
+trazendo {0}=bringing {0}
+O mordomo foi buscar um carro.=The butler went to get a car.
+Não achei rua livre pro mordomo chegar aqui.=I found no clear street for the butler to get here.
+O veículo do mordomo quebrou.=The butler's vehicle broke down.
+Você entrou no veículo. O mordomo vai descer.=You got into the vehicle. The butler will get out.
+O mordomo perdeu o volante.=The butler lost the wheel.
+Você já está num veículo. Desça primeiro.=You are already in a vehicle. Get out first.
+Vá pra rua pro mordomo trazer o veículo.=Go outside so the butler can bring the vehicle.
+Não tem rua perto de você. Vá pra perto de uma.=There is no street near you. Get close to one.
+Seu último veículo não existe mais. Peça um carro novo.=Your last vehicle no longer exists. Ask for a new car.
+Seu último veículo está destruído. Peça um carro novo.=Your last vehicle is destroyed. Ask for a new car.
+O mordomo só traz carro, moto ou caminhão.=The butler only brings cars, motorcycles or trucks.
+Tem gente no seu último veículo.=There is someone in your last vehicle.
+Seu último veículo já está perto: {0}.=Your last vehicle is already close: {0}.
+O jogo não carregou o carro do mordomo.=The game did not load the butler's car.
+O jogo não deixou criar o carro do mordomo.=The game did not allow creating the butler's car.
+Mordomo a caminho com {0}.=Butler on the way with {0}.
+Mordomo chegou.=The butler has arrived.
+O mordomo não consegue chegar mais perto.=The butler can't get any closer.
+O mordomo demorou demais e parou.=The butler took too long and stopped.
+Mordomo chegando, {0}.=Butler arriving, {0}.
+
+# Segurancas/MenuDosSegurancas
+Seguranças=Bodyguards
+Chamar segurança=Call a bodyguard
+Equipe=Team
+Me sigam=Follow me
+Fiquem aqui=Stay here
+Trazer todos pra perto=Bring everyone close
+Curar todos=Heal everyone
+Defender=Defend me
+Mordomo=Butler
+Mordomo, traga meu último veículo=Butler, bring my last vehicle
+Mordomo, traga um carro novo=Butler, bring a new car
+Buzinar o veículo do mordomo=Honk the butler's vehicle
+Mordomo, dirija até o waypoint=Butler, drive to the waypoint
+Velocidade do mordomo=Butler's speed
+Parar o serviço do mordomo=Stop the butler's job
+Mandar um embora=Send one away
+Mandar todos embora=Send everyone away
+Avisar quem fica pra trás=Say who falls behind
+Voltar sozinhos=Come back on their own
+Ficar em missões=Stay during missions
+
+# Segurancas/ReuniaoDaEquipe
+Sem espaço pra trazer {0} aqui.=No space to bring {0} here.
+1 segurança perto de você.=1 bodyguard close to you.
+{0} seguranças perto de você.={0} bodyguards close to you.
+
+# Segurancas/Seguranca
+Segurança {0}=Bodyguard {0}
+parado no posto=standing guard
+{0}, vida {1}, {2}={0}, health {1}, {2}
+
+# Segurancas/ServicoDoMordomo
+descendo do veículo=getting out of the vehicle
+O mordomo parou o serviço.=The butler stopped the job.
+
+# Segurancas/VeiculoDoMordomo
+O mordomo não trouxe nenhum veículo.=The butler has not brought any vehicle.
+
+# Segurancas/ViagemComMordomo
+dirigindo, faltam {0}=driving, {0} to go
+pegando o volante=taking the wheel
+O mordomo vai pegar o volante.=The butler will take the wheel.
+O veículo quebrou.=The vehicle broke down.
+Você saiu do veículo. Viagem encerrada.=You left the vehicle. Trip over.
+O veículo está parando, sem motorista.=The vehicle is stopping, with no driver.
+Marque um waypoint no mapa primeiro.=Set a waypoint on the map first.
+Entre num veículo primeiro.=Get in a vehicle first.
+O mordomo não dirige este veículo.=The butler does not drive this vehicle.
+Já tem outra pessoa no volante.=Someone else is already at the wheel.
+Pare o veículo pra trocar de lugar.=Stop the vehicle to change seats.
+Não deu pra trocar de lugar com o mordomo.=Could not change seats with the butler.
+Não tem banco livre pra você. Mande um segurança embora.=There is no free seat for you. Send a bodyguard away.
+Mordomo dirigindo pro waypoint. {0}.=Butler driving to the waypoint. {0}.
+Chegamos ao destino.=We reached the destination.
+O mordomo não consegue passar daqui. Faltam {0}.=The butler can't get past here. {0} to go.
+
+# Iniciador/Programa
+O GTA V já está aberto.=GTA V is already open.
+Abrindo o GTA V. A fala do mod começa quando o modo história terminar de carregar. Escolha sempre o modo história.=Opening GTA V. The mod starts speaking when story mode finishes loading. Always choose story mode.
+Não consegui abrir o GTA V. Coloque o iniciador na pasta do jogo, junto do GTA5.exe.=I couldn't open GTA V. Put the launcher in the game folder, next to GTA5.exe.
+O GTA V não abriu depois de cinco minutos. O iniciador vai fechar.=GTA V did not open after five minutes. The launcher will close.
+O GTA V fechou porque entrou no GTA Online. Não é possível jogar online com o mod ligado. Abra de novo e escolha o modo história.=GTA V closed because it went into GTA Online. You can't play online with the mod on. Open it again and choose story mode.
+O GTA V fechou.=GTA V closed.
+
+# Celular
+Contatos=Contacts
+Mensagens=Messages
+E-mail=Email
+Internet=Internet
+Câmera=Camera
+Configurações do celular=Phone settings
+Checklist=Checklist
+Trackify=Trackify
+ZiT=ZiT
+Salvar o jogo=Save the game
+Vazio=Empty
+{0} nova={0} new
+{0} novas={0} new
+{0} novo={0} new
+{0} novos={0} new
+Celular=Phone
+Celular guardado=Phone put away
+Tela inicial=Home screen
+Item {0}=Item {0}
+Nesta versão do jogo, só consigo dizer o número dos itens do celular.=In this version of the game, I can only say the number of each phone item.
+Não consigo ler as opções do celular.=I can't read the phone options.
+{0}, atual={0}, current
+Nenhuma missão aberta=No open missions
+Os números deste assunto eu não consigo ler. Esc volta.=I can't read the numbers for this topic. Esc goes back.
+Nenhum e-mail=No emails
+{0}, novo={0}, new
+Nenhuma mensagem=No messages
+{0}, nova={0}, new
+O texto desta mensagem eu não consigo ler.=I can't read the text of this message.
+Asterisco=Star
+Jogo da velha=Pound
+Tem certeza?=Are you sure?
+Qual serviço?=Which service?
+Chamada recebida=Incoming call
+{0} está ligando={0} is calling
+Enter atende.=Enter answers.
+Enter atende, Esc recusa.=Enter answers, Esc declines.
+Em chamada=On a call
+Em chamada com {0}=On a call with {0}
+O contato espera uma resposta.=The contact is waiting for an answer.
+{0} Enter: {1}. Esc: {2}.={0} Enter: {1}. Esc: {2}.
+
+# Menu de pausa
+Mapa=Map
+Resumo=Brief
+Estatísticas=Stats
+Configurações=Settings
+Jogo=Game
+Online=Online
+Amigos=Friends
+Galeria=Gallery
+Loja=Store
+Rockstar Editor=Rockstar Editor
+{0}, aba={0}, tab
+Enter aceita, Esc volta. Se houver a opção não, é Espaço.=Enter accepts, Esc goes back. If there is a no option, it is Space.
+não consegui ler o texto.=I could not read the text.
+Aviso do jogo: {0}=Game warning: {0}
+Isto só troca o desenho do controle na tela: a pé, de carro e outros. Não muda nada no jogo.=This only changes the controller picture on screen: on foot, in a car and others. It changes nothing in the game.
+padrão=standard
+alternativo=alternate
+canhoto=southpaw
+alternativo canhoto=alternate southpaw
+padrão de tiro=standard FPS
+alternativo de tiro=alternate FPS
+canhoto de tiro=southpaw FPS
+alternativo canhoto de tiro=alternate southpaw FPS
+padrão de tiro 2=standard FPS 2
+alternativo de tiro 2=alternate FPS 2
+canhoto de tiro 2=southpaw FPS 2
+alternativo canhoto de tiro 2=alternate southpaw FPS 2
+câmera=camera
+Mostrar comandos de=Show controls for
+Modo de mira=Targeting mode
+mira assistida total=assisted aim, full
+mira assistida parcial=assisted aim, partial
+mira livre assistida=free aim, assisted
+mira livre=free aim
+Vibração=Vibration
+Inverter visão=Invert look
+Tipo de controle em terceira pessoa=Third person control type
+Tipo de controle em primeira pessoa=First person control type
+Sensibilidade ao mirar em terceira pessoa=Third person aiming sensitivity
+Sensibilidade ao olhar em primeira pessoa=First person look-around sensitivity
+Sensibilidade ao mirar em primeira pessoa=First person aiming sensitivity
+Sensibilidade ao olhar em terceira pessoa=Third person look-around sensitivity
+Zona morta em terceira pessoa=Third person deadzone
+Zona morta em primeira pessoa=First person deadzone
+Aceleração da visão em terceira pessoa=Third person look acceleration
+Aceleração da visão em primeira pessoa=First person look acceleration
+Andar com a mira aproximada=Move while zoomed in
+Trocar freio de mão com abaixar=Swap handbrake with duck
+Atirar do carro=Shoot from the car
+só atirar=fire only
+mirar e atirar=aim and fire
+Entrada do mouse=Mouse input
+Raw Input=Raw Input
+DirectInput=DirectInput
+Windows=Windows
+Sensibilidade do mouse=Mouse sensitivity
+Suavização do mouse=Mouse smoothing
+Mira de precisão=Fine aim control
+Inverter mouse=Invert mouse
+Mirar sem segurar o botão=Toggle aim
+Mira em primeira pessoa=First person aim type
+normal=normal
+mira de ferro=iron sights
+Mouse ao dirigir mexe em=Mouse while driving controls
+Mouse ao voar mexe em=Mouse while flying controls
+Mouse no submarino mexe em=Mouse in the submarine controls
+Sensibilidade do mouse ao dirigir=Mouse driving sensitivity
+Sensibilidade do mouse no avião=Mouse plane sensitivity
+Sensibilidade do mouse no helicóptero=Mouse helicopter sensitivity
+Sensibilidade do mouse no submarino=Mouse submarine sensitivity
+Inverter mouse ao voar=Invert mouse while flying
+Inverter mouse no submarino=Invert mouse in the submarine
+Mouse ao voar controla=Mouse flying axes
+rolagem e inclinação=roll and pitch
+direção e inclinação=yaw and pitch
+Centralizar mouse na moto=Mouse auto-center on bike
+Centralizar mouse no carro=Mouse auto-center in car
+Centralizar mouse na aeronave=Mouse auto-center in aircraft
+Volume dos efeitos=SFX volume
+Volume da música=Music volume
+Reforço dos diálogos=Dialogue boost
+Estação de rádio=Radio station
+Modo da rádio própria=Self radio mode
+rádio=radio
+em sequência=sequential
+aleatório=random
+Procurar músicas sozinho=Auto-scan for music
+Saída de som=Sound output
+som surround=surround sound
+TV=TV
+fone de ouvido=headphones
+caixas estéreo=stereo speakers
+Mudo quando o jogo sai da frente=Mute audio on focus loss
+Câmeras independentes=Independent camera modes
+Altura da câmera no veículo=Vehicle camera height
+baixa=low
+alta=high
+Primeira pessoa, nivelar a câmera sozinha=First person, auto-level camera
+Primeira pessoa, campo de visão=First person, field of view
+Primeira pessoa, câmera ao cair=First person, ragdoll camera
+Primeira pessoa, rolamento em combate=First person, combat roll
+Primeira pessoa, balanço da cabeça=First person, head bobbing
+Primeira pessoa, cobertura em terceira pessoa=First person, third person cover
+Primeira pessoa, centralizar no veículo=First person, vehicle auto-center
+Primeira pessoa, câmera no capô=First person, hood camera
+Primeira pessoa, câmera segue o veículo ao atirar=First person, camera follows the vehicle while shooting
+Radar do jogo=Game radar
+só marcadores=blips only
+Informações na tela=HUD
+Alvo da arma=Weapon target
+simples=simple
+complexo=complex
+Tamanho da mira simples=Simple reticule size
+Rota do GPS=GPS route
+Tamanho da área segura=Safe zone size
+Efeitos de morte na tela=Screen kill effects
+Legendas=Subtitles
+Sistema de medidas=Measurement system
+imperial=imperial
+métrico=metric
+Ignorar limites sugeridos=Ignore suggested limits
+Chat de voz=Voice chat
+Avisos do celular=Phone alerts
+Avisos de estatísticas=Stats alerts
+Novidades da equipe=Crew updates
+Novidades dos amigos=Friend updates
+Serviços da Rockstar=Rockstar Games services
+Avisos da loja=Store alerts
+Dicas=Tooltips
+Frequência das mensagens=Message frequency
+Espaço reservado em disco=Allocated storage
+Gravar replay ao morrer=Auto-save action replay on death
+Privacidade no YouTube=YouTube upload status
+Dicas do editor=Rockstar Editor tooltips
+Melhorar gráficos ao exportar vídeo=Upgrade graphics for video export
+Tela inicial ao abrir o jogo=Landing page
+Salvar sozinho=Autosave
+Enter pede confirmação. O que não foi salvo se perde.=Enter asks for confirmation. Anything not saved is lost.
+Nenhuma ajuda guardada ainda.=No help text stored yet.
+Nenhum diálogo guardado ainda.=No dialogue stored yet.
+O texto das notificações eu não consigo ler: o jogo não passa pro mod.=I cannot read the notification text: the game does not give it to the mod.
+{0} min={0} min
+{0} h e {1} min={0} h {1} min
+Habilidades=Skills
+Especial=Special
+Vigor=Stamina
+Tiro=Shooting
+Força=Strength
+Furtividade=Stealth
+Voo=Flying
+Fôlego=Lung capacity
+Geral=General
+Tempo jogado=Time played
+Missões concluídas=Missions passed
+Mortes=Deaths
+Mortes por explosão=Deaths by explosion
+Mortes por queda=Deaths by falling
+Distância andando=Distance walked
+Distância correndo=Distance run
+Crimes=Crimes
+Prisões=Times arrested
+Vezes procurado=Times wanted
+Estrelas ganhas=Stars gained
+Estrelas despistadas=Stars evaded
+Policiais mortos=Police killed
+Inocentes mortos=Innocents killed
+Distância de carro=Distance driven
+Tempo de carro=Time driving
+Batidas de carro=Car crashes
+Carros roubados=Cars stolen
+Motos roubadas=Motorcycles stolen
+Carros explodidos=Cars blown up
+Gasto no total=Total spent
+Gasto em oficinas=Spent on car mods
+Gasto em armas=Spent on weapons
+Gasto em roupas=Spent on clothes
+Tiros dados=Shots fired
+Tiros que acertaram=Shots that hit
+Pessoas mortas=People killed
+Mortes com tiro na cabeça=Headshot kills
+Mortes em silêncio=Stealth kills
+Armas=Weapons
+Lista dos 100%=100% checklist
+Jogo completo=Game completed
+Socos=Fists
+Faca=Knife
+Cassetete=Nightstick
+Pé de cabra=Crowbar
+Martelo=Hammer
+Taco de beisebol=Baseball bat
+Taco de golfe=Golf club
+Pistola=Pistol
+Pistola de combate=Combat pistol
+Pistola .50=Pistol .50
+Pistola AP=AP pistol
+Microsubmetralhadora=Micro SMG
+Submetralhadora=SMG
+Submetralhadora de assalto=Assault SMG
+Fuzil de assalto=Assault rifle
+Carabina=Carbine rifle
+Fuzil avançado=Advanced rifle
+Metralhadora=MG
+Metralhadora de combate=Combat MG
+Escopeta=Shotgun
+Escopeta de cano serrado=Sawed-off shotgun
+Escopeta bullpup=Bullpup shotgun
+Escopeta de assalto=Assault shotgun
+Rifle de precisão=Sniper rifle
+nenhuma morte contada=no kills counted
+não consegui ler os números=I could not read the numbers
+{0}, mortes com cada arma={0}, kills with each weapon
+(uma tecla)=(a key)
+O Resumo do menu vai ficar sem diálogos e ajudas: o Script Hook V .NET é antigo.=The menu Brief will have no dialogue or help text: Script Hook V .NET is too old.
+Não consegui ler os jogos salvos.=I could not read the saved games.
+Nenhum jogo salvo.=No saved games.
+1 jogo salvo.=1 saved game.
+{0} jogos salvos.={0} saved games.
+O mais novo: {0}.=The newest: {0}.
+Jogo salvo. Qual é, eu não consigo ler.=Saved game. I cannot read which one.
+Jogo salvo {0}. O nome eu não consigo ler.=Saved game {0}. I cannot read its name.
+sem nome=no name
+{0}, salvo sozinho em {1}={0}, autosaved on {1}
+{0}, salvo em {1}={0}, saved on {1}
+Menu fechado=Menu closed
+Menu de pausa. {0}=Pause menu. {0}
+Atenção, o jogo gravou {0}.=Attention, the game saved {0}.
+Erro no leitor de menu.=Error in the menu reader.
+Leitor de menu e celular desligado por erro. Veja o log.=Menu and phone reader turned off because of errors. Check the log.
+Item desconhecido=Unknown item
+Depois de restaurar os padrões, só leio o valor quando o menu fechar.=After restoring defaults, I can only read the value once the menu closes.
+Aperte a tecla nova. Esc cancela.=Press the new key. Esc cancels.
+Você está em {0}=You are at {0}
+Destino tirado.=Destination removed.
+Destino marcado: {0}.=Destination set: {0}.
+Mapa aberto, mas não consigo ler onde está o cursor.=Map open, but I cannot read where the cursor is.
+onde você está=where you are
+{0} {1} de você={0} {1} of you
+Mapa da cidade. As setas pulam pelos marcadores, e Enter marca o destino.=Map of the city. The arrows jump between markers, and Enter sets the destination.
+Planta da casa. As setas pulam pelos marcadores. Caps Lock abre o mapa da cidade, onde dá pra marcar destino.=Floor plan of the house. The arrows jump between markers. Caps Lock opens the city map, where you can set a destination.
+Marcador perto: {0}, {1} {2} do cursor.=Marker nearby: {0}, {1} {2} of the cursor.
+Você não está em uma missão agora.=You are not on a mission right now.
+Objetivo: {0}=Objective: {0}
+A missão tem um objetivo, mas ele apareceu antes do mod começar a guardar.=The mission has an objective, but it appeared before the mod started storing them.
+Você está em uma missão, ainda sem objetivo na tela.=You are on a mission, with no objective on screen yet.
+Nesta versão do jogo eu não leio o nome das missões.=I cannot read mission names in this game version.
+Durante uma missão não dá pra repetir outra.=You cannot replay a mission during another one.
+Ainda não há nenhuma pra repetir.=There is none to replay yet.
+Não consegui ler qual missão está focada.=I could not read which mission is focused.
+Missão {0}, não consegui ler o nome=Mission {0}, I could not read the name
+Cuidado: Enter começa a missão na hora.=Careful: Enter starts the mission right away.
+O valor desta opção eu não consigo ler.=I cannot read the value of this option.
+O valor novo eu só leio depois que o jogo gravar. Gravado agora: {0}.=I can only read the new value after the game saves it. Saved now: {0}.
+muito alta=very high
+ultra=ultra
+nítidas=sharp
+suaves=soft
+mais suaves=softer
+as mais suaves=softest
+desligada=off
+DirectX 10=DirectX 10
+DirectX 10.1=DirectX 10.1
+DirectX 11=DirectX 11
+automática=auto
+Versão do DirectX=DirectX version
+Tipo de tela=Screen type
+Resolução=Resolution
+Proporção da tela=Aspect ratio
+Monitor=Output monitor
+FXAA=FXAA
+MSAA=MSAA
+Sincronização vertical=VSync
+Pausar quando o jogo sai da frente=Pause game on focus loss
+Densidade da população=Population density
+Variedade da população=Population variety
+Escala de distância=Distance scaling
+Qualidade das texturas=Texture quality
+Qualidade dos shaders=Shader quality
+Qualidade das sombras=Shadow quality
+Qualidade dos reflexos=Reflection quality
+MSAA dos reflexos=Reflection MSAA
+Qualidade da água=Water quality
+Qualidade das partículas=Particles quality
+Qualidade da grama=Grass quality
+Sombras suaves=Soft shadows
+Efeitos de pós-processamento=Post FX
+Desfoque de movimento=Motion blur strength
+Profundidade de campo=In-game depth of field
+Filtro anisotrópico=Anisotropic filtering
+Oclusão de ambiente=Ambient occlusion
+Tesselação=Tessellation
+Sombras longas=Long shadows
+Sombras em alta resolução=High resolution shadows
+Mais detalhes ao voar=High detail streaming while flying
+Escala de distância estendida=Extended distance scaling
+Escala da imagem=Frame scaling mode
+{0} vezes={0} times
+Pausar=Pause
+Trocar câmera=Cycle camera
+Zoom do radar=Radar zoom
+Habilidade especial=Special ability
+Roda de personagens=Character wheel
+Trocar pra Michael=Switch to Michael
+Trocar pra Franklin=Switch to Franklin
+Trocar pra Trevor=Switch to Trevor
+Trocar pro GTA Online=Switch to GTA Online
+Menu de interação=Interaction menu
+Começar ou parar gravação=Start or stop recording
+Começar ou parar replay=Start or stop action replay
+Cancelar gravação=Cancel recording
+Painel da Rockstar=Rockstar Games overlay
+Interagir=Context action
+Movimento=Movement
+Andar pra frente=Move forward
+Andar pra trás=Move back
+Andar pra esquerda=Move left
+Andar pra direita=Move right
+Correr=Sprint
+Pular=Jump
+Entrar no veículo=Enter vehicle
+Andar escondido=Stealth mode
+Olhar pra trás=Look behind
+Mirar=Aim
+Cobertura=Take cover
+Jogar granada=Throw grenade
+Golpe leve=Light melee attack
+Golpe forte=Heavy melee attack
+Esquivar=Melee dodge
+Atirar=Fire weapon
+Recarregar=Reload
+Acessório da arma=Weapon accessory
+Aproximar a mira=Zoom in
+Afastar a mira=Zoom out
+Escolha de armas=Weapon selection
+Roda de armas=Weapon wheel
+Próxima arma=Next weapon
+Arma anterior=Previous weapon
+Próxima arma do tipo=Next weapon in slot
+Arma anterior do tipo=Previous weapon in slot
+Desarmado=Unarmed
+Arma branca=Melee weapon
+Arma pesada=Heavy weapon
+Arma especial=Special weapon
+Fuzil=Assault rifle
+Veículos em geral=Vehicles in general
+Sair do veículo=Exit vehicle
+Próxima arma do veículo=Next vehicle weapon
+Arma anterior do veículo=Previous vehicle weapon
+Próxima rádio=Next radio station
+Rádio anterior=Previous radio station
+Próxima música da rádio própria=Next self radio track
+Música anterior da rádio própria=Previous self radio track
+Câmera de cinema=Cinematic camera
+Roda de rádios=Radio wheel
+Câmera lenta de cinema=Cinematic slow motion
+Abaixar=Duck
+Acelerar câmera lenta do salto=Stunt jump slow motion speed up
+Desacelerar câmera lenta do salto=Stunt jump slow motion speed down
+Carros, motos e barcos=Cars, motorcycles and boats
+Acelerar=Accelerate
+Frear=Brake
+Virar à esquerda=Turn left
+Virar à direita=Turn right
+Inclinar pra frente=Lean forward
+Inclinar pra trás=Lean back
+Mirar do carro=Aim from the car
+Freio de mão=Handbrake
+Buzina=Horn
+Correr de bicicleta=Bicycle sprint
+Freio dianteiro da bicicleta=Bicycle front brake
+Segurar pra dirigir com o mouse=Hold to steer with the mouse
+Aeronaves=Aircraft
+Mais potência=Throttle up
+Menos potência=Throttle down
+Rolar à esquerda=Roll left
+Rolar à direita=Roll right
+Alvo à esquerda=Target left
+Alvo à direita=Target right
+Gancho=Grapple
+Câmera da arma=Weapon camera
+Segurar pra voar com o mouse=Hold to fly with the mouse
+Submarinos=Submarines
+Curva fechada à esquerda=Hard turn left
+Curva fechada à direita=Hard turn right
+Subir=Ascend
+Descer=Descend
+Paraquedas=Parachute
+Abrir=Deploy
+Soltar=Detach
+Freio esquerdo=Left brake
+Freio direito=Right brake
+Pouso de precisão=Precision landing
+Fumaça=Smoke
+Pegar o celular=Take out the phone
+Pra cima=Up
+Pra baixo=Down
+Pra esquerda=Left
+Pra direita=Right
+Escolher=Select
+Cancelar=Cancel
+Opção=Option
+Opção especial=Special option
+Rolar pra frente=Scroll forward
+Rolar pra trás=Scroll back
+Modo da câmera=Camera mode
+Expressão na câmera=Camera expression
+Grade da câmera=Camera grid
+Foco da câmera=Camera depth of field
+Travar foco da câmera=Lock camera focus
+GTA Online=GTA Online
+Veículos do GTA Online=GTA Online vehicles
+Criador de missões do GTA Online=GTA Online mission creator
+Restaurar todas as teclas=Restore all key bindings
+botão esquerdo do mouse=left mouse button
+botão direito do mouse=right mouse button
+botão do meio do mouse=middle mouse button
+roda do mouse pra cima=mouse wheel up
+roda do mouse pra baixo=mouse wheel down
+roda do mouse=mouse wheel
+menos do numérico=numpad minus
+mais do numérico=numpad plus
+seta pra cima=up arrow
+seta pra baixo=down arrow
+seta pra esquerda=left arrow
+seta pra direita=right arrow
+Delete=Delete
+Esc=Esc
+Insert=Insert
+sem tecla=no key
+Shift esquerdo=left Shift
+Tab=Tab
+Enter=Enter
+Backspace=Backspace
+Home=Home
+Page Up=Page Up
+Page Down=Page Down
+Caps Lock=Caps Lock
+Ctrl esquerdo=left Ctrl
+Ctrl direito=right Ctrl
+Alt esquerdo=left Alt
+Espaço=Space
+ponto=period
+vírgula=comma
+ponto e vírgula=semicolon
+barra=slash
+barra invertida=backslash
+igual=equals
+menos=minus
+aspas simples=single quote
+acento agudo=acute accent
+crase=grave accent
+til=tilde
+abre colchete=left bracket
+fecha colchete=right bracket
+tecla desconhecida=unknown key
+{0} do numérico=numpad {0}
+janela=windowed
+tela cheia=fullscreen
+janela sem borda=borderless window
+{0} por {1}={0} by {1}
+Restaurar padrões=Restore defaults
+Controle=Gamepad
+Teclado e mouse=Keyboard and mouse
+Configurar teclas=Key bindings
+Áudio=Audio
+Tela=Display
+Gráficos=Graphics
+Gráficos avançados=Advanced graphics
+Notificações=Notifications
+Salvamento e início=Saving and startup
+Missão=Mission
+Ajuda=Help
+Diálogos=Dialogue
+Repetir missão=Replay mission
+Repetir estranhos e doidos=Replay strangers and freaks
+Carregar jogo=Load game
+Novo jogo=New game
+Enviar jogo salvo=Upload saved game
+Créditos e avisos legais=Credits and legal
+Sair do jogo=Quit game
+Calibrar controle=Calibrate gamepad
+Busca rápida de músicas=Quick scan for music
+Busca completa de músicas=Full scan for music
+Brilho=Brightness
+Do mais novo pro mais velho: {0}=From newest to oldest: {0}
+Os {0} mais novos, de {1}: {2}=The {0} newest, out of {1}: {2}
+{0}, antes de você mexer={0}, before your change
+Enter aceita.=Enter accepts.
+Enter faz uma ligação.=Enter makes a call.
+O jogo não deixa repetir missões agora.=The game does not allow replaying missions right now.
+
+# Menu Comandos e menu pelo controle
+no menu pelo controle=in the controller menu
+Atalho do controle inválido. Usando {0}.=Invalid controller shortcut. Using {0}.
+Guarde o celular primeiro.=Put the phone away first.
+Direcional anda, A escolhe, B fecha.=D-pad moves, A selects, B closes.
+Menu do mod fechado.=Mod menu closed.
+Comandos=Commands
+Onde estou=Where am I
+O que tem em volta=What is around me
+O que tem à frente=What is ahead
+Pra onde estou virado=Which way I am facing
+Próximo marcador do mapa=Next map marker
+Marcador anterior do mapa=Previous map marker
+Bipe até o destino=Beep to the destination
+Piloto automático=Autopilot
+Piloto mais rápido=Autopilot faster
+Piloto mais devagar=Autopilot slower
+Piloto mais alto=Autopilot higher
+Piloto mais baixo=Autopilot lower
+Veículos por perto=Nearby vehicles
+Pessoas por perto=Nearby people
+Portas por perto=Nearby doors
+Objetos por perto=Nearby objects
+Radar de bipes=Beep radar
+Hora e data=Time and date
+O piloto automático está desligado.=The autopilot is off.
+Só muda a altura voando.=Altitude only changes while flying.
+Você foi preso. Espere voltar.=You were arrested. Wait to come back.
+Recarregar configuração=Reload settings
+
+# Textos do próprio jogo, pra quem joga com ele em outro idioma. Nomes próprios ficam de fora.
+jogo:CELL_131=Emergency services
+jogo:CELL_180=Mechanic
+jogo:CELL_139=Real estate agent
+jogo:CELL_136=Tennis coach
+jogo:CELL_130=Detonate
+jogo:CELL_601=Which service?
+jogo:CELL_602=Ambulance
+jogo:CELL_603=Fire department
+jogo:CELL_604=Police
+jogo:CELL_208=Call
+jogo:CELL_209=Hang out
+jogo:CELL_222=Cancel hangout
+jogo:CELL_269=Cancel?
+jogo:CELL_270=Yes
+jogo:CELL_271=No
+jogo:PRC_MARK=Mark the getaway spot
+jogo:PRC_MARKVEH=Getaway vehicle ready
+jogo:CELL_212=Yes
+jogo:CELL_213=No
+jogo:CELL_226=Accept?
+jogo:CELL_228=Replay the mission?
+jogo:CELL_249=Are you sure?
+jogo:CELL_7001=A: kill Trevor
+jogo:CELL_7002=B: kill Michael
+jogo:CELL_7003=C: deathwish
+jogo:CELL_229=On a mission
+jogo:CELL_3301=Open missions
+jogo:CELL_3302=Progress
+jogo:CELL_3001=Missions
+jogo:CELL_3004=Strangers and freaks
+jogo:CELL_3005=Random events
+jogo:CELL_3007=Miscellaneous
+jogo:CELL_3008=Hobbies and pastimes
+jogo:CELL_700=Profile
+jogo:CELL_710=Ringtone
+jogo:CELL_720=Theme
+jogo:CELL_730=Vibrate
+jogo:CELL_740=Background
+jogo:CELL_800=Normal mode
+jogo:CELL_801=Sleep mode
+jogo:CELL_802=Silent mode
+jogo:CELL_810=Ringtone 1
+jogo:CELL_811=Ringtone 2
+jogo:CELL_812=Ringtone 3
+jogo:CELL_813=No sound
+jogo:CELL_820=Blue
+jogo:CELL_821=Green
+jogo:CELL_822=Red
+jogo:CELL_823=Orange
+jogo:CELL_824=Gray
+jogo:CELL_825=Purple
+jogo:CELL_826=Pink
+jogo:CELL_830=On
+jogo:CELL_831=Off
+jogo:CELL_840=Default
+jogo:CELL_844=Purple glow
+jogo:CELL_845=Green squares
+jogo:CELL_846=Orange herringbone
+jogo:CELL_847=Orange halftone
+jogo:CELL_848=Green triangles
+jogo:CELL_849=Green shards
+jogo:CELL_850=Blue angles
+jogo:CELL_851=Blue shards
+jogo:CELL_852=Blue circles
+jogo:CELL_853=Diamonds
+jogo:CELL_854=Green glow
+jogo:CELL_855=8-bit orange
+jogo:CELL_856=Orange triangles
+jogo:CELL_857=Purple tartan

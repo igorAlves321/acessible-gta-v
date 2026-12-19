@@ -54,7 +54,7 @@ namespace GtaAcessivel
         /// <summary>Começa a viagem, ou fala por que não dá.</summary>
         public void Iniciar(DestinoDeTeleporte destino)
         {
-            string motivo = EmAndamento ? "Espere, o teleporte ainda não terminou." : MotivoPraNaoIr();
+            string motivo = EmAndamento ? Texto.De("Espere, o teleporte ainda não terminou.") : MotivoPraNaoIr();
             if (motivo != null)
             {
                 Fala.Pedir(motivo);
@@ -66,7 +66,7 @@ namespace GtaAcessivel
             _origem = _corpo.Position;
             _rotacaoDeOrigem = _corpo.Rotation;
             IrPara(Etapa.Saindo);
-            Fala.Pedir("Indo: " + destino.Nome + ".");
+            Fala.Pedir(Texto.De("Indo: {0}.", destino.Nome));
         }
 
         private static string MotivoPraNaoIr()
@@ -80,9 +80,9 @@ namespace GtaAcessivel
             if (veiculo == null)
                 return null;
             if (veiculo.IsTrain)
-                return "Não dá pra teleportar de dentro do trem.";
+                return Texto.De("Não dá pra teleportar de dentro do trem.");
 
-            return veiculo.Driver == eu ? null : "Você está de passageiro. Saia do veículo ou dirija pra teleportar.";
+            return veiculo.Driver == eu ? null : Texto.De("Você está de passageiro. Saia do veículo ou dirija pra teleportar.");
         }
 
         public void Tick()
@@ -93,7 +93,7 @@ namespace GtaAcessivel
             if (!_corpo.Exists() || Game.Player.Character.IsDead)
             {
                 Cancelar();
-                Fala.Pedir("Teleporte cancelado.", PrioridadeDaFala.Critica);
+                Fala.Pedir(Texto.De("Teleporte cancelado."), PrioridadeDaFala.Critica);
                 return;
             }
 
@@ -134,7 +134,7 @@ namespace GtaAcessivel
                 _corpo.PositionNoOffset = _origem;
 
             Cancelar();
-            Fala.Pedir("Teleporte interrompido, o jogo assumiu o controle.", PrioridadeDaFala.Critica);
+            Fala.Pedir(Texto.De("Teleporte interrompido, o jogo assumiu o controle."), PrioridadeDaFala.Critica);
         }
 
         /// <summary>Para onde estiver e solta o jogador.</summary>
@@ -246,20 +246,20 @@ namespace GtaAcessivel
 
             Soltar();
             _etapa = Etapa.Parado;
-            Fala.Pedir("Não achei lugar seguro em " + _destino.Nome + ". Você voltou pra onde estava.",
+            Fala.Pedir(Texto.De("Não achei lugar seguro em {0}. Você voltou pra onde estava.", _destino.Nome),
                 PrioridadeDaFala.Critica);
         }
 
         private string DescreverChegada()
         {
             Vector3 aqui = _corpo.Position;
-            string texto = "Chegou: " + _destino.Nome + ". " + ModPrincipal.DescreverLugar(aqui) + ".";
+            string texto = Texto.De("Chegou: {0}. {1}.", _destino.Nome, ModPrincipal.DescreverLugar(aqui));
             if (_pouso.NaAgua && Veiculo == null)
-                texto += " Você está na água.";
+                texto += " " + Texto.De("Você está na água.");
 
             float desvio = Geometria.Distancia2D(aqui, _destino.Posicao);
             if (desvio > DesvioQueValeFalar)
-                texto += " O ponto fica a " + ModPrincipal.DescreverRumo(_destino.Posicao) + ".";
+                texto += " " + Texto.De("O ponto fica a {0}.", ModPrincipal.DescreverRumo(_destino.Posicao));
             return texto;
         }
 

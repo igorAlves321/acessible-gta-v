@@ -166,13 +166,13 @@ namespace GtaAcessivel
                 && !_avisouSemFaixa && !_volantePerdido)
             {
                 _avisouSemFaixa = true;
-                Fala.Pedir("Não sei onde está a faixa. O volante é seu.", PrioridadeDaFala.Critica);
+                Fala.Pedir(Texto.De("Não sei onde está a faixa. O volante é seu."), PrioridadeDaFala.Critica);
             }
 
             if (_comFaixa.Durou(!semFaixa && dependeDoMod, agora, EsperaPraAvisarComFaixaMs) && _avisouSemFaixa)
             {
                 _avisouSemFaixa = false;
-                Fala.Pedir("Segurando a faixa de novo.");
+                Fala.Pedir(Texto.De("Segurando a faixa de novo."));
             }
         }
 
@@ -194,7 +194,7 @@ namespace GtaAcessivel
             _volantePerdido = true;
             Log.Info("O volante não responde: correção " + _volante.Correcao.ToString("F2") + ", roda "
                 + angulo.ToString("F1") + " graus.");
-            Fala.Pedir("O assistente perdeu o volante. Dirija você.", PrioridadeDaFala.Critica);
+            Fala.Pedir(Texto.De("O assistente perdeu o volante. Dirija você."), PrioridadeDaFala.Critica);
         }
 
         private void LimitarPelaCurva(float velocidade)
@@ -205,7 +205,9 @@ namespace GtaAcessivel
                 return;
 
             LogarCurva("Reduzindo pra curva", curva, velocidade);
-            Fala.Pedir("Reduzindo. Curva à " + curva.Lado + ".");
+            Fala.Pedir(curva.PraDireita
+                ? Texto.De("Reduzindo. Curva à direita.")
+                : Texto.De("Reduzindo. Curva à esquerda."));
         }
 
         private void LimitarPeloCarroDaFrente(float velocidade)
@@ -223,7 +225,7 @@ namespace GtaAcessivel
                 return;
 
             _proximaFalaDoCarro = Game.GameTime + IntervaloEntreFalasDoCarroMs;
-            Fala.Pedir("Carro à frente, a " + TextoDeDistancia.Metros(_distanciaAoObstaculo) + ". Mantendo distância.");
+            Fala.Pedir(Texto.De("Carro à frente, a {0}. Mantendo distância.", TextoDeDistancia.Metros(_distanciaAoObstaculo)));
         }
 
         /// <summary>
@@ -263,7 +265,7 @@ namespace GtaAcessivel
             if (NavegacaoJaDisseOndeVirar)
                 return;
 
-            Fala.Pedir("Não achei caminho reto. Escolha o lado em " + TextoDeDistancia.MetrosRedondos(distancia) + ".",
+            Fala.Pedir(Texto.De("Não achei caminho reto. Escolha o lado em {0}.", TextoDeDistancia.MetrosRedondos(distancia)),
                 PrioridadeDaFala.Critica);
         }
 

@@ -6,13 +6,15 @@ namespace GtaAcessivel
     /// <summary>Um tipo de lugar do mapa, achado pelo ícone que o jogo mostra agora.</summary>
     public sealed class TipoDeLugar
     {
+        private readonly string _nome;
+
         public TipoDeLugar(string nome, params BlipSprite[] icones)
         {
-            Nome = nome;
+            _nome = nome;
             Icones = icones;
         }
 
-        public string Nome { get; }
+        public string Nome => Texto.De(_nome);
 
         public BlipSprite[] Icones { get; }
     }

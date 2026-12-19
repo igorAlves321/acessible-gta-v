@@ -69,20 +69,20 @@ namespace GtaAcessivel
             _ativo = true;
             _brigas.Manter(Eu, Fase.MaximoDeBrigas, Game.GameTime);
 
-            string gente = _brigas.Disponiveis.Count == 0 ? " Ninguém por perto ainda." : "";
-            Fala.Pedir("Tumulto começou, " + DescreverFase() + "." + gente);
+            string gente = _brigas.Disponiveis.Count == 0 ? " " + Texto.De("Ninguém por perto ainda.") : "";
+            Fala.Pedir(Texto.De("Tumulto começou, {0}.", DescreverFase()) + gente);
         }
 
         public void Parar()
         {
             if (!_ativo)
             {
-                Fala.Pedir("Não tem tumulto agora.");
+                Fala.Pedir(Texto.De("Não tem tumulto agora."));
                 return;
             }
 
             Desfazer();
-            Fala.Pedir("Tumulto parado.");
+            Fala.Pedir(Texto.De("Tumulto parado."));
         }
 
         /// <summary>Chamado a cada tick.</summary>
@@ -118,30 +118,32 @@ namespace GtaAcessivel
         public string Situacao()
         {
             if (!_ativo)
-                return "parado";
+                return Texto.De("parado");
 
             // Cada briga tem duas pessoas.
             int brigando = _brigas.Acontecendo.Count() * 2;
-            return DescreverFase() + ", " + (brigando == 0 ? "ninguém brigando" : brigando + " pessoas brigando");
+            return DescreverFase() + ", " + (brigando == 0
+                ? Texto.De("ninguém brigando")
+                : Texto.De("{0} pessoas brigando", brigando));
         }
 
         public string BrigaMaisPerto()
         {
             Ped pessoa = MaisPerto(_brigas.Acontecendo);
-            return pessoa == null ? "nenhuma" : _descrever(pessoa);
+            return pessoa == null ? Texto.De("nenhuma") : _descrever(pessoa);
         }
 
         private string DescreverFase()
         {
-            return "fase " + (_fase + 1) + " de " + FaseDoTumulto.Todas.Length + ", " + Fase.Nome;
+            return Texto.De("fase {0} de {1}, {2}", _fase + 1, FaseDoTumulto.Todas.Length, Fase.Nome);
         }
 
         private string MotivoPraNaoComecar()
         {
             if (_ativo)
-                return "O tumulto já está acontecendo: " + Situacao() + ".";
+                return Texto.De("O tumulto já está acontecendo: {0}.", Situacao());
             if (Game.IsMissionActive)
-                return "Agora não dá, você está numa missão.";
+                return Texto.De("Agora não dá, você está numa missão.");
             return MomentoDoJogo.MotivoPraNaoAgir();
         }
 
@@ -152,7 +154,7 @@ namespace GtaAcessivel
             if (motivo != null)
             {
                 Desfazer();
-                Fala.Pedir("O tumulto parou: " + motivo + ".");
+                Fala.Pedir(Texto.De("O tumulto parou: {0}.", motivo));
                 return false;
             }
 
@@ -161,7 +163,7 @@ namespace GtaAcessivel
             {
                 string quem = _descrever(agressor);
                 _brigas.Expulsar(agressor, Eu);
-                Fala.Pedir("Alguém do tumulto virou contra você: " + quem + ". Tirei da briga.",
+                Fala.Pedir(Texto.De("Alguém do tumulto virou contra você: {0}. Tirei da briga.", quem),
                     PrioridadeDaFala.Critica);
             }
 
@@ -184,7 +186,7 @@ namespace GtaAcessivel
             _fase = nova;
             _falouBrigaDaFase = false;
             _semBriga.Zerar();
-            Fala.Pedir("Tumulto, " + DescreverFase() + ".");
+            Fala.Pedir(Texto.De("Tumulto, {0}.", DescreverFase()));
         }
 
         /// <summary>Fala a primeira briga de cada fase e as que começam perto do jogador.</summary>
@@ -196,7 +198,7 @@ namespace GtaAcessivel
 
             nova.Avisada = true;
             _falouBrigaDaFase = true;
-            Fala.Pedir("Briga: " + _descrever(MaisPerto(new[] { nova })) + ".");
+            Fala.Pedir(Texto.De("Briga: {0}.", _descrever(MaisPerto(new[] { nova }))));
         }
 
         private bool MereceAviso(Briga briga)
@@ -213,8 +215,8 @@ namespace GtaAcessivel
 
             _semBriga.Zerar();
             Fala.Pedir(_brigas.Disponiveis.Count < 2
-                ? "Tumulto sem brigas: pouca gente na rua aqui."
-                : "Tumulto sem brigas: as pessoas por perto não estão brigando.");
+                ? Texto.De("Tumulto sem brigas: pouca gente na rua aqui.")
+                : Texto.De("Tumulto sem brigas: as pessoas por perto não estão brigando."));
         }
 
         /// <summary>O barulho do tumulto vem da voz das pessoas. Espera o leitor de tela acabar.</summary>

@@ -13,7 +13,7 @@ namespace GtaAcessivel
     /// </summary>
     internal sealed class CentralDeSegurancas
     {
-        private const string SemEquipe = "Você não tem seguranças.";
+        private static string SemEquipe => Texto.De("Você não tem seguranças.");
 
         private const int IntervaloDaVigiaMs = 1000;
         private const int EsperaPraReporMs = 10000;
@@ -106,22 +106,22 @@ namespace GtaAcessivel
 
             if (equipe)
                 return veiculo
-                    ? "Os seguranças e o carro do mordomo foram embora."
-                    : "Os seguranças foram embora.";
-            return veiculo ? "O carro do mordomo foi embora." : null;
+                    ? Texto.De("Os seguranças e o carro do mordomo foram embora.")
+                    : Texto.De("Os seguranças foram embora.");
+            return veiculo ? Texto.De("O carro do mordomo foi embora.") : null;
         }
 
         private string MotivoPraIremEmbora()
         {
             Ped eu = Game.Player.Character;
             if (eu.IsDead)
-                return "Você morreu.";
+                return Texto.De("Você morreu.");
             if (Function.Call<bool>(Hash.IS_PLAYER_BEING_ARRESTED, Game.Player, true))
-                return "Você foi preso.";
+                return Texto.De("Você foi preso.");
             if (eu != _dono || Function.Call<bool>(Hash.IS_PLAYER_SWITCH_IN_PROGRESS))
-                return "Você trocou de personagem.";
+                return Texto.De("Você trocou de personagem.");
 
-            return Game.IsMissionActive && !Opcoes.FicarEmMissoes ? "Começou uma missão." : null;
+            return Game.IsMissionActive && !Opcoes.FicarEmMissoes ? Texto.De("Começou uma missão.") : null;
         }
 
         private void Vigiar(Func<IReadOnlyList<Ped>> inimigos)
@@ -146,7 +146,9 @@ namespace GtaAcessivel
             foreach (Seguranca perdido in _equipe.RetirarPerdidos())
             {
                 bool morreu = perdido.Pessoa.Exists();
-                Fala.Pedir(perdido.Nome + (morreu ? " morreu." : " sumiu do jogo."), PrioridadeDaFala.Critica);
+                Fala.Pedir(morreu
+                    ? Texto.De("{0} morreu.", perdido.Nome)
+                    : Texto.De("{0} sumiu do jogo.", perdido.Nome), PrioridadeDaFala.Critica);
                 if (!Opcoes.VoltarSozinhos)
                     continue;
 
@@ -167,9 +169,9 @@ namespace GtaAcessivel
                 return;
 
             if (mudanca == MudancaDeAtraso.Alcancou)
-                Fala.Pedir(seguranca.Nome + " alcançou você.");
+                Fala.Pedir(Texto.De("{0} alcançou você.", seguranca.Nome));
             else if (mudanca == MudancaDeAtraso.FicouPraTras)
-                Fala.Pedir(seguranca.Nome + " ficou pra trás, " + TextoDePosicao.NoChaoAte(lugar) + ".");
+                Fala.Pedir(Texto.De("{0} ficou pra trás, {1}.", seguranca.Nome, TextoDePosicao.NoChaoAte(lugar)));
         }
 
         private void TrazerAtrasados(Ped eu)
@@ -197,18 +199,18 @@ namespace GtaAcessivel
         // Ordens pra equipe
         // ------------------------------------------------------------------
 
-        public string LerQuantos() => _equipe.Quantos + " de " + Opcoes.LimiteValido;
+        public string LerQuantos() => Texto.De("{0} de {1}", _equipe.Quantos, Opcoes.LimiteValido);
 
         public string LerEquipe()
         {
             Ped eu = Game.Player.Character;
             List<string> textos = _equipe.Todos.Where(s => s.Vivo).Select(s => s.Descrever(eu)).ToList();
-            return textos.Count == 0 ? "nenhum segurança" : string.Join(". ", textos);
+            return textos.Count == 0 ? Texto.De("nenhum segurança") : string.Join(". ", textos);
         }
 
         public void Chamar()
         {
-            string motivo = _criador.Ocupado ? "Espere, já vem um segurança." : MotivoPraNaoCriar();
+            string motivo = _criador.Ocupado ? Texto.De("Espere, já vem um segurança.") : MotivoPraNaoCriar();
             if (motivo != null)
             {
                 Fala.Pedir(motivo);
@@ -218,26 +220,26 @@ namespace GtaAcessivel
             int numero = _equipe.PrimeiroNumeroLivre();
             _dono = Game.Player.Character;
             _criador.Criar(numero);
-            Fala.Pedir("Chamando " + Seguranca.NomeDoNumero(numero) + ".");
+            Fala.Pedir(Texto.De("Chamando {0}.", Seguranca.NomeDoNumero(numero)));
         }
 
         public void MandarSeguir() => ComEquipe(false, () =>
         {
             Livres().ForEach(s => s.Seguir());
-            Fala.Pedir("Os seguranças seguem você.");
+            Fala.Pedir(Texto.De("Os seguranças seguem você."));
         });
 
         public void MandarFicar() => ComEquipe(true, () =>
         {
             _reuniao.Cancelar();
             Livres().ForEach(s => s.Ficar());
-            Fala.Pedir("Os seguranças ficam aqui.");
+            Fala.Pedir(Texto.De("Os seguranças ficam aqui."));
         });
 
         public void TrazerPraPerto() => ComEquipe(true, () =>
         {
             if (Corpo.NoAr(Game.Player.Character))
-                Fala.Pedir("Você está no ar. Desça primeiro.");
+                Fala.Pedir(Texto.De("Você está no ar. Desça primeiro."));
             else
                 _reuniao.Comecar(Livres());
         });
@@ -246,7 +248,7 @@ namespace GtaAcessivel
         {
             foreach (Seguranca seguranca in _equipe.Todos)
                 seguranca.Curar();
-            Fala.Pedir("Vida e colete dos seguranças cheios.");
+            Fala.Pedir(Texto.De("Vida e colete dos seguranças cheios."));
         });
 
         /// <summary>Passa a opção "Defender" pra quem já está na equipe.</summary>
@@ -268,7 +270,7 @@ namespace GtaAcessivel
             Seguranca ultimo = _equipe.Todos[_equipe.Quantos - 1];
             _reuniao.Cancelar();
             _equipe.Dispensar(ultimo);
-            Fala.Pedir(ultimo.Nome + " foi embora.");
+            Fala.Pedir(Texto.De("{0} foi embora.", ultimo.Nome));
         }
 
         public void MandarTodosEmbora() => Fala.Pedir(DispensarTudoEDizer() ?? SemEquipe);
@@ -277,7 +279,7 @@ namespace GtaAcessivel
         // Ordens pro mordomo
         // ------------------------------------------------------------------
 
-        public string LerServico() => ServicoAtual?.Situacao ?? (_equipe.Mordomo == null ? "nenhum" : "livre");
+        public string LerServico() => ServicoAtual?.Situacao ?? (_equipe.Mordomo == null ? Texto.De("nenhum") : Texto.De("livre"));
 
         public string LerVeiculo() => _veiculo.Descrever();
 
@@ -292,7 +294,7 @@ namespace GtaAcessivel
         public void PararServico()
         {
             if (ServicoAtual == null)
-                Fala.Pedir("O mordomo não está em serviço.");
+                Fala.Pedir(Texto.De("O mordomo não está em serviço."));
             else
                 ServicoAtual.Parar();
         }
@@ -303,8 +305,8 @@ namespace GtaAcessivel
         private void ComMordomoLivre(Action<Seguranca> ordem)
         {
             Seguranca mordomo = _equipe.Mordomo;
-            string motivo = mordomo == null || !mordomo.Vivo ? "Você não tem mordomo. Chame um segurança primeiro."
-                : ServicoAtual != null ? "O mordomo está ocupado: " + ServicoAtual.Situacao + "."
+            string motivo = mordomo == null || !mordomo.Vivo ? Texto.De("Você não tem mordomo. Chame um segurança primeiro.")
+                : ServicoAtual != null ? Texto.De("O mordomo está ocupado: {0}.", ServicoAtual.Situacao)
                 : MomentoDoJogo.MotivoPraNaoAgir();
             if (motivo != null)
             {
@@ -322,8 +324,8 @@ namespace GtaAcessivel
         {
             string motivo = _equipe.Quantos == 0 ? SemEquipe
                 : MomentoDoJogo.MotivoPraNaoAgir()
-                ?? (Livres().Count == 0 ? "O mordomo está em serviço e não há outro segurança." : null)
-                ?? (soParado && !Parado(Game.Player.Character) ? "Pare o veículo primeiro." : null);
+                ?? (Livres().Count == 0 ? Texto.De("O mordomo está em serviço e não há outro segurança.") : null)
+                ?? (soParado && !Parado(Game.Player.Character) ? Texto.De("Pare o veículo primeiro.") : null);
             if (motivo == null)
                 ordem();
             else
@@ -345,15 +347,15 @@ namespace GtaAcessivel
 
             Ped eu = Game.Player.Character;
             if (_equipe.Quantos >= Opcoes.LimiteValido)
-                return "Você já está no limite, " + LerQuantos() + ".";
+                return Texto.De("Você já está no limite, {0}.", LerQuantos());
             if (Game.IsMissionActive && !Opcoes.FicarEmMissoes)
-                return "Em missão os seguranças não vêm. Dá pra mudar na opção Ficar em missões.";
+                return Texto.De("Em missão os seguranças não vêm. Dá pra mudar na opção Ficar em missões.");
             if (eu.IsInWater)
-                return "Saia da água pra chamar um segurança.";
+                return Texto.De("Saia da água pra chamar um segurança.");
             if (Corpo.NoAr(eu))
-                return "Você está no ar. Desça pra chamar um segurança.";
+                return Texto.De("Você está no ar. Desça pra chamar um segurança.");
 
-            return Parado(eu) ? null : "Pare o veículo pra chamar um segurança.";
+            return Parado(eu) ? null : Texto.De("Pare o veículo pra chamar um segurança.");
         }
 
         private static bool Parado(Ped eu)

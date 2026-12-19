@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Text.RegularExpressions;
 using System.Threading;
 
 namespace GtaAcessivel.Iniciador
@@ -20,37 +21,38 @@ namespace GtaAcessivel.Iniciador
         [STAThread]
         private static int Main()
         {
+            Idioma.Definir(IdiomaDaConfiguracao());
             bool temFala = IniciarFala();
             try
             {
                 if (JogoAberto() != null)
                 {
-                    Falar("O GTA V já está aberto.");
+                    Falar(Texto.De("O GTA V já está aberto."));
                     return 0;
                 }
 
                 DateTime inicio = DateTime.Now;
-                Falar("Abrindo o GTA V. A fala do mod começa quando o modo história terminar de carregar. Escolha sempre o modo história.");
+                Falar(Texto.De("Abrindo o GTA V. A fala do mod começa quando o modo história terminar de carregar. Escolha sempre o modo história."));
 
                 if (!AbrirJogo())
                 {
-                    Falar("Não consegui abrir o GTA V. Coloque o iniciador na pasta do jogo, junto do GTA5.exe.");
+                    Falar(Texto.De("Não consegui abrir o GTA V. Coloque o iniciador na pasta do jogo, junto do GTA5.exe."));
                     return 1;
                 }
 
                 Process jogo = EsperarJogoAbrir();
                 if (jogo == null)
                 {
-                    Falar("O GTA V não abriu depois de cinco minutos. O iniciador vai fechar.");
+                    Falar(Texto.De("O GTA V não abriu depois de cinco minutos. O iniciador vai fechar."));
                     return 1;
                 }
 
                 jogo.WaitForExit();
 
                 if (EntrouNoOnline(inicio))
-                    Falar("O GTA V fechou porque entrou no GTA Online. Não é possível jogar online com o mod ligado. Abra de novo e escolha o modo história.");
+                    Falar(Texto.De("O GTA V fechou porque entrou no GTA Online. Não é possível jogar online com o mod ligado. Abra de novo e escolha o modo história."));
                 else
-                    Falar("O GTA V fechou.");
+                    Falar(Texto.De("O GTA V fechou."));
 
                 return 0;
             }
@@ -62,6 +64,25 @@ namespace GtaAcessivel.Iniciador
                     Thread.Sleep(8000);
                     Tolk.Descarregar();
                 }
+            }
+        }
+
+        /// <summary>
+        /// O idioma escolhido no mod, ou o do Windows. Lê só essa linha do arquivo,
+        /// pra não carregar o Newtonsoft.Json, que fica na pasta do mod.
+        /// </summary>
+        private static string IdiomaDaConfiguracao()
+        {
+            try
+            {
+                Match escolha = Regex.Match(File.ReadAllText(Caminhos.ArquivoDeConfiguracao),
+                    "\"Idioma\"\\s*:\\s*\"([^\"]*)\"");
+                return escolha.Success ? escolha.Groups[1].Value : Idioma.Automatico;
+            }
+            catch (Exception)
+            {
+                // Na primeira vez o mod ainda não criou o arquivo.
+                return Idioma.Automatico;
             }
         }
 

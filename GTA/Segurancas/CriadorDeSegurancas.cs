@@ -56,7 +56,7 @@ namespace GtaAcessivel
             else if (_carga.Estado == EstadoDaCarga.Pronto)
                 _vaga = new VagaPraVeiculo(Game.Player.Character, _carga.Modelo);
             else if (_carga.Estado == EstadoDaCarga.Falhou)
-                Falhar("O jogo não carregou o segurança.");
+                Falhar(Texto.De("O jogo não carregou o segurança."));
         }
 
         private void ProcurarLugar()
@@ -64,7 +64,7 @@ namespace GtaAcessivel
             if (_vaga.Continuar(out Vector3 lugar))
                 Colocar(lugar);
             else if (_vaga.Acabou)
-                Falhar("Sem espaço livre pro segurança aqui. Vá pra um lugar mais aberto.");
+                Falhar(Texto.De("Sem espaço livre pro segurança aqui. Vá pra um lugar mais aberto."));
         }
 
         private void Colocar(Vector3 lugar)
@@ -77,7 +77,7 @@ namespace GtaAcessivel
             Ped pessoa = World.CreatePed(_carga.Modelo, lugar, eu.Heading);
             if (pessoa == null || !pessoa.Exists())
             {
-                Falhar("O jogo não deixou criar o segurança.");
+                Falhar(Texto.De("O jogo não deixou criar o segurança."));
                 return;
             }
 
@@ -87,7 +87,7 @@ namespace GtaAcessivel
             novo.Curar();
             novo.Defender(Configuracao.Atual.Segurancas.Defender);
             novo.Seguir();
-            Fala.Pedir(novo.Nome + " com você, " + TextoDePosicao.NoChaoAte(pessoa.Position) + ".");
+            Fala.Pedir(Texto.De("{0} com você, {1}.", novo.Nome, TextoDePosicao.NoChaoAte(pessoa.Position)));
         }
 
         private static void Preparar(Ped pessoa)

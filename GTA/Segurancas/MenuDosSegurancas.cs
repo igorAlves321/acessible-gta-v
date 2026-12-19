@@ -34,7 +34,7 @@ namespace GtaAcessivel
             Opcao("Voltar sozinhos", () => Opcoes.VoltarSozinhos, valor => Opcoes.VoltarSozinhos = valor),
             Opcao("Ficar em missões", () => Opcoes.FicarEmMissoes, valor => Opcoes.FicarEmMissoes = valor));
 
-        private static string LerVelocidade() => Opcoes.VelocidadeDoMordomoKmh + " quilômetros por hora";
+        private static string LerVelocidade() => Texto.De("{0} quilômetros por hora", Opcoes.VelocidadeDoMordomoKmh);
 
         /// <summary>Passa pra próxima da lista e, depois da última, volta pra primeira.</summary>
         private static void TrocarVelocidade(CentralDeSegurancas central)
@@ -43,18 +43,18 @@ namespace GtaAcessivel
             Opcoes.VelocidadeDoMordomoKmh = VelocidadesKmh[Math.Max(0, seguinte)];
             Configuracao.Atual.Salvar();
             central.AplicarVelocidade();
-            Fala.Pedir("Velocidade do mordomo: " + LerVelocidade() + ".");
+            Fala.Pedir(Texto.De("Velocidade do mordomo") + ": " + LerVelocidade() + ".");
         }
 
         private static ItemDeMenu Opcao(string nome, Func<bool> ler, Action<bool> mudar)
         {
-            string Estado() => ler() ? "ligado" : "desligado";
+            string Estado() => ler() ? Texto.De("ligado") : Texto.De("desligado");
 
             return ItemDeMenu.Comando(nome, () =>
             {
                 mudar(!ler());
                 Configuracao.Atual.Salvar();
-                Fala.Pedir(nome + ": " + Estado() + ".");
+                Fala.Pedir(Texto.De(nome) + ": " + Estado() + ".");
             }, Estado);
         }
     }

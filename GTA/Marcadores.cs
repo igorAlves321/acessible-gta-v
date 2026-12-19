@@ -94,7 +94,7 @@ namespace GtaAcessivel
 
             if (_marcadores.Count == 0)
             {
-                Fala.Pedir("Nenhum marcador no mapa.");
+                Fala.Pedir(Texto.De("Nenhum marcador no mapa."));
                 return;
             }
 
@@ -110,7 +110,7 @@ namespace GtaAcessivel
                 AtualizarListaDeMarcadores();
                 if (_marcadores.Count == 0)
                 {
-                    Fala.Pedir("Nenhum marcador no mapa.");
+                    Fala.Pedir(Texto.De("Nenhum marcador no mapa."));
                     return;
                 }
 
@@ -124,7 +124,8 @@ namespace GtaAcessivel
             World.WaypointPosition = posicao;
             SeguirMarcador(marcador, nome);
 
-            Fala.Pedir(nome + ", " + DescreverRumo(posicao) + ". " + (_indiceDoMarcador + 1) + " de " + total + ", waypoint marcado.");
+            Fala.Pedir(nome + ", " + DescreverRumo(posicao) + ". "
+                + Texto.De("{0} de {1}, waypoint marcado.", _indiceDoMarcador + 1, total));
         }
 
         /// <summary>NumPad ponto: um toque fala a direção, dois ligam ou desligam o bipe.</summary>
@@ -137,7 +138,7 @@ namespace GtaAcessivel
             {
                 _temToqueDaDirecao = true;
                 _ultimoToqueDaDirecao = agora;
-                Fala.Pedir("Virado para " + Bussola.PontoCardeal(Game.Player.Character.ForwardVector) + ".");
+                FalarDirecao();
                 return;
             }
 
@@ -146,12 +147,15 @@ namespace GtaAcessivel
             AlternarRastreamento();
         }
 
+        private static void FalarDirecao() =>
+            Fala.Pedir(Texto.De("Virado para {0}.", Bussola.PontoCardeal(Game.Player.Character.ForwardVector)));
+
         private void AlternarRastreamento()
         {
             if (_alvo != TipoDeAlvo.Nenhum)
             {
                 PararDeSeguir();
-                Fala.Pedir("Bipe desligado.");
+                Fala.Pedir(Texto.De("Bipe desligado."));
                 return;
             }
 
@@ -161,14 +165,14 @@ namespace GtaAcessivel
                 _alvo = TipoDeAlvo.Waypoint;
                 _marcadorSeguido = null;
                 _proximoBipeDoAlvo = 0;
-                Fala.Pedir("Seguindo o waypoint. " + DescreverRumo(World.WaypointPosition) + ".");
+                Fala.Pedir(Texto.De("Seguindo o waypoint. {0}.", DescreverRumo(World.WaypointPosition)));
                 return;
             }
 
             AtualizarListaDeMarcadores();
             if (_marcadores.Count == 0)
             {
-                Fala.Pedir("Nenhum waypoint nem marcador no mapa.");
+                Fala.Pedir(Texto.De("Nenhum waypoint nem marcador no mapa."));
                 return;
             }
 
@@ -177,9 +181,9 @@ namespace GtaAcessivel
             string nome = NomeDoMarcador(maisPerto);
             SeguirMarcador(maisPerto, nome);
 
-            string texto = "Seguindo " + nome + ". " + DescreverRumo(maisPerto.Position) + ".";
+            string texto = Texto.De("Seguindo {0}. {1}.", nome, DescreverRumo(maisPerto.Position));
             if (_marcadores.Count > 1)
-                texto += " " + _marcadores.Count + " marcadores no mapa.";
+                texto += " " + Texto.De("{0} marcadores no mapa.", _marcadores.Count);
             Fala.Pedir(texto);
         }
 
@@ -229,7 +233,7 @@ namespace GtaAcessivel
             {
                 PararDeSeguir();
                 Log.Erro("Erro ao seguir o alvo.", ex);
-                Fala.Pedir("Erro no bipe do alvo. Bipe desligado.", PrioridadeDaFala.Critica);
+                Fala.Pedir(Texto.De("Erro no bipe do alvo. Bipe desligado."), PrioridadeDaFala.Critica);
             }
         }
 
@@ -247,7 +251,7 @@ namespace GtaAcessivel
                 }
 
                 PararDeSeguir();
-                Fala.Pedir("Waypoint removido. Bipe desligado.");
+                Fala.Pedir(Texto.De("Waypoint removido. Bipe desligado."));
                 return false;
             }
 
@@ -258,15 +262,17 @@ namespace GtaAcessivel
             }
 
             PararDeSeguir();
-            Fala.Pedir("O marcador sumiu do mapa. Bipe desligado.");
+            Fala.Pedir(Texto.De("O marcador sumiu do mapa. Bipe desligado."));
             return false;
         }
 
         private void AvisarChegada()
         {
-            string onde = _alvo == TipoDeAlvo.Waypoint ? "ao waypoint" : "em " + _nomeDoMarcadorSeguido;
+            string chegou = _alvo == TipoDeAlvo.Waypoint
+                ? Texto.De("Você chegou ao waypoint.")
+                : Texto.De("Você chegou em {0}.", _nomeDoMarcadorSeguido);
             PararDeSeguir();
-            Fala.Pedir("Você chegou " + onde + ".", PrioridadeDaFala.Critica);
+            Fala.Pedir(chegou, PrioridadeDaFala.Critica);
         }
 
         /// <summary>Bipa do lado do alvo: mais rápido quanto mais perto, mais grave se ele está atrás.</summary>
@@ -362,7 +368,8 @@ namespace GtaAcessivel
             string nome = null;
             try
             {
-                nome = marcador.GetAppropriateName();
+                string doJogo = marcador.GetAppropriateName();
+                nome = string.IsNullOrWhiteSpace(doJogo) ? null : Idioma.DoMarcador(doJogo.Trim());
             }
             catch (Exception ex)
             {
@@ -373,11 +380,7 @@ namespace GtaAcessivel
                 nome = NomePeloIcone(marcador.Sprite);
 
             if (marcador.Sprite == BlipSprite.Standard || marcador.Sprite == BlipSprite.BigBlip)
-            {
-                string cor = NomeDaCor(marcador.Color);
-                if (cor != null)
-                    nome += " " + cor;
-            }
+                nome = ComACor(nome, marcador.Color);
 
             return nome.Trim();
         }
@@ -386,32 +389,32 @@ namespace GtaAcessivel
         {
             switch (icone)
             {
-                case BlipSprite.Objective2: return "Objetivo";
-                case BlipSprite.StrangersAndFreaks: return "Estranhos e Malucos";
-                case BlipSprite.Michael: return "Missão do Michael";
-                case BlipSprite.Franklin: return "Missão do Franklin";
-                case BlipSprite.Trevor: return "Missão do Trevor";
-                case BlipSprite.Lester: return "Missão do Lester";
-                case BlipSprite.PersonalVehicleCar: return "Seu carro";
-                default: return "Marcador";
+                case BlipSprite.Objective2: return Texto.De("Objetivo");
+                case BlipSprite.StrangersAndFreaks: return Texto.De("Estranhos e Malucos");
+                case BlipSprite.Michael: return Texto.De("Missão do Michael");
+                case BlipSprite.Franklin: return Texto.De("Missão do Franklin");
+                case BlipSprite.Trevor: return Texto.De("Missão do Trevor");
+                case BlipSprite.Lester: return Texto.De("Missão do Lester");
+                case BlipSprite.PersonalVehicleCar: return Texto.De("Seu carro");
+                default: return Texto.De("Marcador");
             }
         }
 
-        private static string NomeDaCor(BlipColor cor)
+        private static string ComACor(string nome, BlipColor cor)
         {
             switch (cor)
             {
                 case BlipColor.Yellow:
                 case BlipColor.Yellow2:
-                    return "amarelo";
+                    return Texto.De("{0} amarelo", nome);
                 case BlipColor.Blue:
-                    return "azul";
+                    return Texto.De("{0} azul", nome);
                 case BlipColor.Green:
-                    return "verde";
+                    return Texto.De("{0} verde", nome);
                 case BlipColor.Red:
-                    return "vermelho";
+                    return Texto.De("{0} vermelho", nome);
                 default:
-                    return null;
+                    return nome;
             }
         }
 

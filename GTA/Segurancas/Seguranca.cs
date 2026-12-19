@@ -49,7 +49,9 @@ namespace GtaAcessivel
 
         public bool Vivo => Pessoa.Exists() && !Pessoa.IsDead;
 
-        public static string NomeDoNumero(int numero) => numero == NumeroDoMordomo ? "Mordomo" : "Segurança " + numero;
+        public static string NomeDoNumero(int numero) => numero == NumeroDoMordomo
+            ? Texto.De("Mordomo")
+            : Texto.De("Segurança {0}", numero);
 
         public void Seguir()
         {
@@ -125,11 +127,11 @@ namespace GtaAcessivel
         public string Descrever(Ped jogador)
         {
             string lugar = Pessoa.IsInVehicle() && jogador.IsInVehicle(Pessoa.CurrentVehicle)
-                ? "no seu veículo"
+                ? Texto.De("no seu veículo")
                 : TextoDePosicao.NoChaoAte(Pessoa.Position);
-            string situacao = Ordem == OrdemDoSeguranca.Ficar ? ", parado no posto"
-                : Pessoa.IsInCombat ? ", em combate" : "";
-            return Nome + ", vida " + Pessoas.Vida(Pessoa) + ", " + lugar + situacao;
+            string situacao = Ordem == OrdemDoSeguranca.Ficar ? ", " + Texto.De("parado no posto")
+                : Pessoa.IsInCombat ? ", " + Texto.De("em combate") : "";
+            return Texto.De("{0}, vida {1}, {2}", Nome, Pessoas.Vida(Pessoa), lugar) + situacao;
         }
 
         private void AplicarDefesa() => Pessoa.BlockPermanentEvents = !_defende;

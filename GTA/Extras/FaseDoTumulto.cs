@@ -12,14 +12,16 @@ namespace GtaAcessivel
             new FaseDoTumulto("tumulto geral", 300000, 8),
         };
 
+        private readonly string _nome;
+
         private FaseDoTumulto(string nome, int comecaEmMs, int maximoDeBrigas)
         {
-            Nome = nome;
+            _nome = nome;
             ComecaEmMs = comecaEmMs;
             MaximoDeBrigas = maximoDeBrigas;
         }
 
-        public string Nome { get; }
+        public string Nome => Texto.De(_nome);
 
         /// <summary>Tempo desde o começo do tumulto.</summary>
         public int ComecaEmMs { get; }

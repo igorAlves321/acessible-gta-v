@@ -122,7 +122,7 @@ namespace GtaAcessivel
 
             _avisouChaoSemResposta = true;
             Log.Erro("As sondas de chão estão sem resposta do jogo.");
-            Fala.Pedir("O aviso de queda e água está sem resposta do jogo.", PrioridadeDaFala.Critica);
+            Fala.Pedir(Texto.De("O aviso de queda e água está sem resposta do jogo."), PrioridadeDaFala.Critica);
         }
 
         private static bool EstaAndandoNoChao(Ped eu)

@@ -18,13 +18,13 @@ namespace GtaAcessivel
 
         private static ItemDeMenu Opcao(string nome, Func<bool> ler, Action<bool> mudar)
         {
-            string Estado() => ler() ? "sim" : "não";
+            string Estado() => ler() ? Texto.De("sim") : Texto.De("não");
 
             return ItemDeMenu.Comando(nome, () =>
             {
                 mudar(!ler());
                 Configuracao.Atual.Salvar();
-                Fala.Pedir(nome + ": " + Estado() + ".");
+                Fala.Pedir(Texto.De(nome) + ": " + Estado() + ".");
             }, Estado);
         }
     }

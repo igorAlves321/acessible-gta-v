@@ -39,7 +39,7 @@ namespace GtaAcessivel
                 return;
 
             _proximoAvisoDePreso = agora + IntervaloEntreAvisosDePresoMs;
-            Fala.Pedir("O carro não sai do lugar. " + OQuePrendeOCarro(veiculo));
+            Fala.Pedir(Texto.De("O carro não sai do lugar.") + " " + OQuePrendeOCarro(veiculo));
         }
 
         /// <summary>Acelerando sem frear nem puxar o freio de mão: senão é ele que está segurando o carro.</summary>
@@ -52,19 +52,19 @@ namespace GtaAcessivel
         private string OQuePrendeOCarro(Vehicle veiculo)
         {
             if (!veiculo.IsOnAllWheels)
-                return "Tem roda fora do chão. Tente dar ré.";
+                return Texto.De("Tem roda fora do chão. Tente dar ré.");
 
             bool temAlgo = Game.GameTime <= _resultadoValidoAte && _distanciaAoObstaculo <= DistanciaDoQuePrende;
             if (!temAlgo)
-                return "Não achei nada na frente. Pode ser algo baixo, como um meio-fio. Tente dar ré.";
+                return Texto.De("Não achei nada na frente. Pode ser algo baixo, como um meio-fio. Tente dar ré.");
 
-            string distancia = ", a " + TextoDeDistancia.Metros(_distanciaAoObstaculo) + ". ";
+            string distancia = TextoDeDistancia.Metros(_distanciaAoObstaculo);
             switch (_entidadeDaFrente)
             {
-                case Vehicle _: return "Na frente: veículo" + distancia + "Espere, ou dê ré e desvie.";
-                case Ped _: return "Na frente: pessoa" + distancia + "Espere, ou dê ré e desvie.";
-                case Prop _: return "Na frente: objeto" + distancia + "Dê ré e desvie.";
-                default: return "Na frente: parede ou barreira" + distancia + "Dê ré e desvie.";
+                case Vehicle _: return Texto.De("Na frente: veículo, a {0}. Espere, ou dê ré e desvie.", distancia);
+                case Ped _: return Texto.De("Na frente: pessoa, a {0}. Espere, ou dê ré e desvie.", distancia);
+                case Prop _: return Texto.De("Na frente: objeto, a {0}. Dê ré e desvie.", distancia);
+                default: return Texto.De("Na frente: parede ou barreira, a {0}. Dê ré e desvie.", distancia);
             }
         }
     }

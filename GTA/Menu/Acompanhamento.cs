@@ -18,6 +18,23 @@ namespace GtaAcessivel
             return true;
         }
 
+        /// <summary>Relê tudo calado. Serve pra troca de idioma, que muda o texto sem mudar o valor.</summary>
+        public void Reler()
+        {
+            foreach (ItemDeMenu item in new List<ItemDeMenu>(_ultimoTexto.Keys))
+            {
+                try
+                {
+                    _ultimoTexto[item] = item.Descrever();
+                }
+                catch (Exception ex)
+                {
+                    // Quem avisa e tira da lista é Novidades(), que vai dar o mesmo erro.
+                    Log.Erro("Erro ao reler " + item.Nome + ".", ex);
+                }
+            }
+        }
+
         /// <summary>Textos que mudaram desde a última vez. Item que dá erro sai da lista e é avisado.</summary>
         public List<string> Novidades()
         {
@@ -37,7 +54,7 @@ namespace GtaAcessivel
                 {
                     _ultimoTexto.Remove(item);
                     Log.Erro("Erro ao acompanhar " + item.Nome + ".", ex);
-                    novidades.Add("Erro ao ler " + item.Nome + ". Parei de acompanhar");
+                    novidades.Add(Texto.De("Erro ao ler {0}. Parei de acompanhar", item.Nome));
                 }
             }
 

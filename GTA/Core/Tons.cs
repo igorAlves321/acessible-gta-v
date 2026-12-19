@@ -88,7 +88,7 @@ namespace GtaAcessivel
             {
                 _falhou = true;
                 Log.Erro("Não deu pra abrir a saída de som dos tons.", ex);
-                Fala.Pedir("Os tons do mod não vão tocar. Veja o log.", PrioridadeDaFala.Critica);
+                Fala.Pedir(Texto.De("Os tons do mod não vão tocar. Veja o log."), PrioridadeDaFala.Critica);
                 Encerrar();
                 return false;
             }

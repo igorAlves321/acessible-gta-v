@@ -10,14 +10,14 @@ namespace GtaAcessivel
         {
             int inteiro = (int)Math.Round(metros);
             if (inteiro < 1)
-                return "menos de 1 metro";
-            return inteiro == 1 ? "1 metro" : inteiro + " metros";
+                return Texto.De("menos de 1 metro");
+            return inteiro == 1 ? Texto.De("1 metro") : Texto.De("{0} metros", inteiro);
         }
 
         /// <summary>De 10 em 10 metros, pra aviso com o carro andando ("60 metros"). Nunca menos de 10.</summary>
         public static string MetrosRedondos(float metros)
         {
-            return Math.Max(10, (int)Math.Round(metros / 10f) * 10) + " metros";
+            return Texto.De("{0} metros", Math.Max(10, (int)Math.Round(metros / 10f) * 10));
         }
 
         /// <summary>Em metros até 1 km; daí em diante, em quilômetros ("2,4 quilômetros").</summary>
@@ -26,8 +26,8 @@ namespace GtaAcessivel
             if (metros < 1000f)
                 return Metros(metros);
 
-            string km = (metros / 1000f).ToString("0.#", Idioma.PtBr);
-            return km + (km == "1" ? " quilômetro" : " quilômetros");
+            string km = (metros / 1000f).ToString("0.#", Idioma.Cultura);
+            return km == "1" ? Texto.De("1 quilômetro") : Texto.De("{0} quilômetros", km);
         }
     }
 }

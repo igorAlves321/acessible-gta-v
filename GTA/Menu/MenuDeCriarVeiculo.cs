@@ -77,26 +77,26 @@ namespace GtaAcessivel
 
         private void MostrarModelos(List<ModeloDeVeiculo> modelos)
         {
-            string nome = Categorias[_categoriaAberta].Value;
+            string nome = Texto.De(Categorias[_categoriaAberta].Value);
             if (modelos.Count == 0)
             {
-                Fala.Pedir(nome + ": nenhum modelo neste jogo.");
+                Fala.Pedir(Texto.De("{0}: nenhum modelo neste jogo.", nome));
                 return;
             }
 
             List<ItemDeMenu> itens = modelos.ConvertAll(
-                modelo => ItemDeMenu.Comando(modelo.Nome, () => _criador.Criar(modelo)));
+                modelo => ItemDeMenu.Comando(() => modelo.Nome, () => _criador.Criar(modelo)));
             itens.Add(ItemDeMenu.Comando("Voltar às categorias", VoltarAsCategorias));
 
             Menu.TrocarItens(itens);
-            string quantos = modelos.Count == 1 ? "1 modelo" : modelos.Count + " modelos";
+            string quantos = modelos.Count == 1 ? Texto.De("1 modelo") : Texto.De("{0} modelos", modelos.Count);
             Fala.Pedir(nome + ", " + quantos + ". " + Menu.DescreverItemAtual());
         }
 
         private void VoltarAsCategorias()
         {
             Menu.TrocarItens(_itensDasCategorias, _categoriaAberta);
-            Fala.Pedir("Categorias. " + Menu.DescreverItemAtual());
+            Fala.Pedir(Texto.De("Categorias.") + " " + Menu.DescreverItemAtual());
         }
 
         private static KeyValuePair<VehicleClass, string> Categoria(VehicleClass classe, string nome)

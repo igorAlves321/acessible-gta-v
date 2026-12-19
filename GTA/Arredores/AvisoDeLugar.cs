@@ -27,11 +27,11 @@ namespace GtaAcessivel
             Ped eu = Game.Player.Character;
             bool fechado = Corpo.EmInterior(eu);
             if (_lugarFechado.Mudou(fechado, agora) && _config.Arredores.AvisarLugarFechado)
-                Fala.Pedir(fechado ? "Entrou em lugar fechado." : "Saiu do lugar fechado.");
+                Fala.Pedir(fechado ? Texto.De("Entrou em lugar fechado.") : Texto.De("Saiu do lugar fechado."));
 
             bool naEscada = NaEscadaDeMao(eu);
             if (_escadaDeMao.Mudou(naEscada, agora) && _config.Arredores.AvisarEscadaDeMao)
-                Fala.Pedir(naEscada ? "Na escada de mão." : "Saiu da escada de mão.");
+                Fala.Pedir(naEscada ? Texto.De("Na escada de mão.") : Texto.De("Saiu da escada de mão."));
         }
 
         private static bool NaEscadaDeMao(Ped pessoa)

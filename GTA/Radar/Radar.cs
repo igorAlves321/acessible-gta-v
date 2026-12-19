@@ -61,7 +61,7 @@ namespace GtaAcessivel
                 if (!_avisouErroDoRadar)
                 {
                     _avisouErroDoRadar = true;
-                    Fala.Pedir("Erro no radar. Veja o log.", PrioridadeDaFala.Critica);
+                    Fala.Pedir(Texto.De("Erro no radar. Veja o log."), PrioridadeDaFala.Critica);
                 }
             }
         }
@@ -109,7 +109,7 @@ namespace GtaAcessivel
                 _temLeitura = false;
             }
 
-            Fala.Pedir(_config.Radar.Ligado ? "Radar ligado." : "Radar desligado.");
+            Fala.Pedir(_config.Radar.Ligado ? Texto.De("Radar ligado.") : Texto.De("Radar desligado."));
         }
 
         private void LimparZonas()

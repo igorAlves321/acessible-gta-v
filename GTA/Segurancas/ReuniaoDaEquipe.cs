@@ -51,7 +51,7 @@ namespace GtaAcessivel
                 Colocar(vez, lugar);
             else if (_vaga.Acabou)
             {
-                Fala.Pedir("Sem espaço pra trazer " + vez.Nome + " aqui.");
+                Fala.Pedir(Texto.De("Sem espaço pra trazer {0} aqui.", vez.Nome));
                 Proximo();
             }
         }
@@ -96,7 +96,9 @@ namespace GtaAcessivel
                 return;
 
             if (_trazidos > 0)
-                Fala.Pedir(_trazidos == 1 ? "1 segurança perto de você." : _trazidos + " seguranças perto de você.");
+                Fala.Pedir(_trazidos == 1
+                    ? Texto.De("1 segurança perto de você.")
+                    : Texto.De("{0} seguranças perto de você.", _trazidos));
             Cancelar();
         }
     }

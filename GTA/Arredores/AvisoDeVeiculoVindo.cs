@@ -25,7 +25,7 @@ namespace GtaAcessivel
 
             Geometria.LadoDoAlvo(eu, veiculo.Position, out float frente, out float direita);
             TocarTomDeVeiculoVindo(direita);
-            Fala.Pedir(NomeCurto(veiculo) + " vindo, " + Bussola.LadoRelativo(frente, direita) + ".",
+            Fala.Pedir(Texto.De("{0} vindo, {1}.", NomeCurto(veiculo), Bussola.LadoRelativo(frente, direita)),
                 PrioridadeDaFala.Critica);
         }
 
@@ -34,10 +34,10 @@ namespace GtaAcessivel
         {
             switch (veiculo.ClassType)
             {
-                case VehicleClass.Motorcycles: return "Moto";
-                case VehicleClass.Cycles: return "Bicicleta";
-                case VehicleClass.Trains: return "Trem";
-                default: return "Veículo";
+                case VehicleClass.Motorcycles: return Texto.De("Moto");
+                case VehicleClass.Cycles: return Texto.De("Bicicleta");
+                case VehicleClass.Trains: return Texto.De("Trem");
+                default: return Texto.De("Veículo");
             }
         }
     }

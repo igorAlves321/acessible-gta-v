@@ -25,7 +25,7 @@ namespace GtaAcessivel
         public static string Vida(Ped pessoa)
         {
             return pessoa.IsDead
-                ? "morto"
+                ? Texto.De("morto")
                 : Numeros.Porcentagem(pessoa.Health - VidaDeQuemMorreu, pessoa.MaxHealth - VidaDeQuemMorreu);
         }
 
