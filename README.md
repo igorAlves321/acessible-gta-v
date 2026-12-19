@@ -468,7 +468,7 @@ Nunca chame o `Tolk` direto. Use `Fala.Pedir("texto")`. A fala sai no fim do fra
 1. Crie um arquivo em `GTA/`, por exemplo `Velocimetro.cs`, com `public partial class ModPrincipal` e os métodos do recurso.
 2. Se ele usar uma tecla, adicione o nome da ação em `Acoes` e a tecla padrão em `Configuracao.Teclas`, no `Configuracao.cs`.
 3. Ligue a ação ao método com uma linha em `LigarAcoes`, no `ModPrincipal.cs`.
-4. Se ele precisar rodar todo frame, chame ele no `AoTick`.
+4. Se ele precisar rodar todo frame, acrescente uma linha em `CriarPartesDoTick`, no `GTA/ModPrincipal.cs`.
 5. Anote a mudança no `CHANGELOG.md`.
 
 ## Claude Code no repo

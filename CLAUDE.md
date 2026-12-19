@@ -80,7 +80,7 @@ dotnet build -c Release
 
 ## Arquitetura
 
-- `GTA/ModPrincipal.cs`: o script. O Script Hook V .NET cria essa classe ao carregar `scripts\GtaAcessivel.dll`. Tem o ciclo de vida: construtor (log, config, teclas, Tolk), `AoTick` (a cada frame), `AoApertarTecla`, `LigarAcoes` (a tabela que liga cada ação ao método do recurso) e `AoEncerrar`.
+- `GTA/ModPrincipal.cs`: o script. O Script Hook V .NET cria essa classe ao carregar `scripts\GtaAcessivel.dll`. Tem o ciclo de vida: construtor (log, config, teclas, Tolk), `AoTick` (a cada frame), `CriarPartesDoTick` (a lista do que roda no tick), `AoApertarTecla`, `LigarAcoes` (a tabela que liga cada ação ao método do recurso) e `AoEncerrar`.
 - `ModPrincipal` é `partial`. **Cada recurso é um arquivo em `GTA/`** que continua a mesma classe (ex.: `Localizacao.cs`), ou uma pasta quando ele é grande (`Radar/`). Não aumente o `ModPrincipal.cs` com lógica de recurso.
 - `GTA/Configuracao.cs`: `gtaAcessivel.json` em `Documentos\Rockstar Games\GTA V\ModSettings`, e a classe `Acoes` com o nome de cada ação.
 - `GTA/Tolk.cs`: P/Invoke do `Tolk.dll`. Só a `Fala` usa.
