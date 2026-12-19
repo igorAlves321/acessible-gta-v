@@ -99,8 +99,14 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | NumPad 8 | Lista os objetos por perto |
 | NumPad asterisco | Liga e desliga o piloto automático (no banco do motorista) |
 | Seta direita / esquerda | Com o piloto ligado: mais rápido ou mais devagar, 10 km/h por toque |
+| NumPad Mais | Vai pro próximo marcador do mapa (do mais perto pro mais longe): fala nome, distância e direção, marca o waypoint nele e liga o bipe até ele |
+| NumPad Menos | Mesmo que o NumPad Mais, mas volta pro marcador anterior |
+| NumPad ponto, um toque | Fala pra onde você está virado (norte, nordeste...) |
+| NumPad ponto, dois toques | Liga ou desliga o bipe que guia até o waypoint. Sem waypoint, guia até o marcador mais perto |
 
 As listas vão do mais perto pro mais longe. Cada item diz o que é, a distância em metros e a direção na bússola, e a altura quando está 2 metros ou mais acima ou abaixo de você. O nome do veículo vem do próprio jogo. Pessoas são ditas pelo tipo (Homem, Mulher, Policial, Michael...). Objetos ainda não têm nome, só o tamanho. Se tiver mais itens que o limite, a lista termina com "e mais 3".
+
+O bipe sai do lado em que o alvo está, fica mais rápido quanto mais perto e mais grave quando o alvo está atrás de você. Waypoint tem um bipe agudo e liso, marcador tem um bipe mais grave. A uns 10 metros ele fala que você chegou e desliga.
 
 ### Piloto automático
 
@@ -136,7 +142,10 @@ O `gtaAcessivel.json` fica assim:
     "ListarObjetos": "NumPad8",
     "AlternarPilotoAutomatico": "Multiply",
     "AumentarVelocidadeDoPiloto": "Right",
-    "DiminuirVelocidadeDoPiloto": "Left"
+    "DiminuirVelocidadeDoPiloto": "Left",
+    "ProximoMarcador": "Add",
+    "MarcadorAnterior": "Subtract",
+    "DirecaoERastreamento": "Decimal"
   }
 }
 ```
@@ -146,7 +155,7 @@ O `gtaAcessivel.json` fica assim:
 - **RaioDasListasDeProximidade:** até quantos metros as listas procuram.
 - **LimiteDeItensNasListas:** quantos itens cada lista lê no máximo.
 - **DetalharListasDeProximidade:** com `true`, as listas dizem o que pessoas e veículos estão fazendo (andando, dirigindo, parado, velocidade, quantas pessoas dentro, sirene) e se a porta está aberta, fechada ou trancada.
-- **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L`. Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
+- **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L` (no teclado numérico, `Add` é o Mais, `Subtract` é o Menos e `Decimal` é o ponto). Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
 
 Depois de mudar o arquivo, aperte Ctrl+Shift+NumPad 0 no jogo.
 
@@ -158,6 +167,7 @@ GTA/                      o projeto do mod
   ModPrincipal.cs         o script: iniciar, tick, teclas, encerrar
   Localizacao.cs          recurso: onde estou, data e hora
   Proximidades.cs         recurso: listas de veículos, portas, pessoas e objetos por perto
+  Marcadores.cs           recurso: marcadores do mapa, waypoint e bipe até o alvo
   ProtecaoOnline.cs       recurso: aviso ao entrar no GTA Online
   Configuracao.cs         gtaAcessivel.json e nomes das ações
   Tolk.cs                 ponte direta pro Tolk.dll

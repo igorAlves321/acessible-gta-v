@@ -50,6 +50,7 @@ namespace GtaAcessivel
                 {
                     TickProtecaoOnline();
                     TickPilotoAutomatico();
+                    TickMarcadores();
                 }
             }
             catch (Exception ex)
@@ -124,6 +125,18 @@ namespace GtaAcessivel
                     DiminuirVelocidadeDoPiloto();
                     break;
 
+                case Acoes.ProximoMarcador:
+                    PercorrerMarcadores(1);
+                    break;
+
+                case Acoes.MarcadorAnterior:
+                    PercorrerMarcadores(-1);
+                    break;
+
+                case Acoes.DirecaoERastreamento:
+                    DirecaoERastreamento();
+                    break;
+
                 case Acoes.LigarDesligarTeclas:
                     _teclasLigadas = !_teclasLigadas;
                     Fala.Pedir(_teclasLigadas ? "Teclas do mod ligadas." : "Teclas do mod desligadas.");
@@ -141,6 +154,7 @@ namespace GtaAcessivel
         {
             Log.Info("Encerrando o GTA Acessível.");
             Sons.PararTodos();
+            EncerrarMarcadores();
             Fala.Encerrar();
         }
     }

@@ -5,6 +5,8 @@
 - NumPad 4, 5, 6 e 8: listas de veículos, portas e portões, pessoas e objetos por perto, do mais perto pro mais longe, com distância, direção e altura. Nome do veículo vindo do jogo; nada sai da lista por falta de nome.
 - Configuração nova: raio das listas, limite de itens lidos (o resto é contado) e a opção de dizer o que pessoas e veículos estão fazendo.
 - NumPad asterisco: piloto automático de carro. Vai até o waypoint ou passeia se não tiver um, troca de destino se o waypoint mudar, refaz a rota se travar e avisa na chegada. Setas esquerda e direita mudam a velocidade de 10 em 10 km/h.
+- NumPad Mais e NumPad Menos: andam pelos marcadores do mapa, falam nome, distância e direção, marcam o waypoint e ligam o bipe até o marcador.
+- NumPad ponto: um toque fala pra onde você está virado; dois toques ligam e desligam o bipe que guia até o waypoint ou o marcador mais perto.
 
 ## 0.1.0 (não testada no jogo)
 
