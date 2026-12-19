@@ -6,26 +6,16 @@ namespace GtaAcessivel
     /// <summary>Estado do personagem: vida, colete, polícia, arma, dinheiro.</summary>
     public static class MenuDoJogador
     {
-        // No GTA V o personagem morre com a vida em 100, não em 0.
-        private const int VidaDeQuemMorreu = 100;
-
         private static Ped Eu => Game.Player.Character;
 
         public static MenuFalado Criar() => new MenuFalado("Jogador",
-            new ItemDeMenu("Vida", Vida),
+            new ItemDeMenu("Vida", () => Pessoas.Vida(Eu)),
             new ItemDeMenu("Colete", Colete),
             new ItemDeMenu("Procurado", Procurado),
             new ItemDeMenu("Arma", () => Armas.Nome(Eu.Weapons.Current)),
             new ItemDeMenu("Munição", () => Armas.Municao(Eu.Weapons.Current)),
             new ItemDeMenu("Situação", Situacao),
             new ItemDeMenu("Dinheiro", () => Game.Player.Money.ToString("N0", Idioma.PtBr) + " dólares"));
-
-        private static string Vida()
-        {
-            return Eu.IsDead
-                ? "morto"
-                : Numeros.Porcentagem(Eu.Health - VidaDeQuemMorreu, Eu.MaxHealth - VidaDeQuemMorreu);
-        }
 
         private static string Colete()
         {

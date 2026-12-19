@@ -1,0 +1,365 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using GTA;
+using GTA.Math;
+using GTA.Native;
+
+namespace GtaAcessivel
+{
+    /// <summary>
+    /// Recebe as ordens do menu e roda a equipe: criação, avisos, defesa e os
+    /// serviços do mordomo. É quem decide quando todo mundo tem que ir embora.
+    /// </summary>
+    internal sealed class CentralDeSegurancas
+    {
+        private const string SemEquipe = "Você não tem seguranças.";
+
+        private const int IntervaloDaVigiaMs = 1000;
+        private const int EsperaPraReporMs = 10000;
+        private const float VelocidadeDeParado = 2f; // m/s
+
+        private readonly EquipeDeSegurancas _equipe = new EquipeDeSegurancas();
+        private readonly VeiculoDoMordomo _veiculo = new VeiculoDoMordomo();
+        private readonly ReuniaoDaEquipe _reuniao = new ReuniaoDaEquipe();
+        private readonly Queue<int> _paraRepor = new Queue<int>();
+        private readonly Intervalo _vigia = new Intervalo(IntervaloDaVigiaMs);
+        private readonly Intervalo _reposicao = new Intervalo(EsperaPraReporMs);
+        private readonly CriadorDeSegurancas _criador;
+        private readonly EntregaDeVeiculo _entrega;
+        private readonly ViagemComMordomo _viagem;
+        private readonly ServicoDoMordomo[] _servicos;
+        private Ped _dono;
+
+        public CentralDeSegurancas(Func<Vector3?> waypoint)
+        {
+            _criador = new CriadorDeSegurancas(_equipe);
+            _entrega = new EntregaDeVeiculo(_veiculo);
+            _viagem = new ViagemComMordomo(waypoint);
+            _servicos = new ServicoDoMordomo[] { _entrega, _viagem };
+        }
+
+        private static ConfiguracaoDosSegurancas Opcoes => Configuracao.Atual.Segurancas;
+
+        private ServicoDoMordomo ServicoAtual => Array.Find(_servicos, s => s.EmAndamento);
+
+        /// <summary>Tem alguém, ou alguém a caminho.</summary>
+        private bool TemEquipe => _equipe.Quantos > 0 || _criador.Ocupado || _paraRepor.Count > 0;
+
+        private bool TemOQueApagar => TemEquipe || _equipe.TemCorpos || _veiculo.Atual != null;
+
+        public bool EhSeguranca(Ped pessoa) => _equipe.Contem(pessoa);
+
+        /// <summary>O nome falado, ou null se a pessoa não é segurança.</summary>
+        public string NomeDe(Ped pessoa) => _equipe.NomeDe(pessoa);
+
+        // ------------------------------------------------------------------
+        // Ciclo
+        // ------------------------------------------------------------------
+
+        /// <param name="inimigos">Lido só quando precisa. Não pode conter seguranças.</param>
+        /// <param name="calado">Com o menu de pausa aberto, os avisos esperam.</param>
+        public void Tick(Func<IReadOnlyList<Ped>> inimigos, bool calado)
+        {
+            if (!TemOQueApagar)
+                return;
+
+            string motivo = MotivoPraIremEmbora();
+            if (motivo != null)
+            {
+                string quemFoi = DispensarTudoEDizer();
+                if (quemFoi != null)
+                    Fala.Pedir(motivo + " " + quemFoi);
+                return;
+            }
+
+            if (calado || Game.IsCutsceneActive)
+                return;
+
+            _criador.Tick();
+            _reuniao.Tick();
+            foreach (ServicoDoMordomo servico in _servicos)
+                servico.Tick();
+
+            if (_vigia.Passou(Game.GameTime))
+                Vigiar(inimigos);
+        }
+
+        /// <summary>Apaga tudo que o mod criou aqui, sem falar. Serve também pra erro e pro fim do script.</summary>
+        public void DispensarTudo()
+        {
+            _paraRepor.Clear();
+            Limpeza.Tentar("o pedido de segurança", _criador.Cancelar);
+            Limpeza.Tentar("a reunião dos seguranças", _reuniao.Cancelar);
+            foreach (ServicoDoMordomo servico in _servicos)
+                Limpeza.Tentar("o serviço do mordomo", servico.Largar);
+            _equipe.DispensarTodos();
+            Limpeza.Tentar("o veículo do mordomo", _veiculo.Soltar);
+        }
+
+        /// <summary>Devolve a frase do que sumiu, ou null se nada que o jogador note.</summary>
+        private string DispensarTudoEDizer()
+        {
+            bool equipe = TemEquipe;
+            bool veiculo = _veiculo.VaiSumir;
+            DispensarTudo();
+
+            if (equipe)
+                return veiculo
+                    ? "Os seguranças e o carro do mordomo foram embora."
+                    : "Os seguranças foram embora.";
+            return veiculo ? "O carro do mordomo foi embora." : null;
+        }
+
+        private string MotivoPraIremEmbora()
+        {
+            Ped eu = Game.Player.Character;
+            if (eu.IsDead)
+                return "Você morreu.";
+            if (Function.Call<bool>(Hash.IS_PLAYER_BEING_ARRESTED, Game.Player, true))
+                return "Você foi preso.";
+            if (eu != _dono || Function.Call<bool>(Hash.IS_PLAYER_SWITCH_IN_PROGRESS))
+                return "Você trocou de personagem.";
+
+            return Game.IsMissionActive && !Opcoes.FicarEmMissoes ? "Começou uma missão." : null;
+        }
+
+        private void Vigiar(Func<IReadOnlyList<Ped>> inimigos)
+        {
+            Ped eu = Game.Player.Character;
+            AvisarPerdidos();
+            foreach (Seguranca seguranca in _equipe.Todos)
+                Acompanhar(seguranca, eu);
+
+            _equipe.ApagarCorposDistantes(eu);
+            if (Opcoes.Defender && _equipe.Quantos > 0)
+                DefesaDaEquipe.Distribuir(_equipe.Todos, inimigos(), eu);
+            if (Opcoes.VoltarSozinhos)
+            {
+                TrazerAtrasados(eu);
+                ReporQuemMorreu();
+            }
+        }
+
+        private void AvisarPerdidos()
+        {
+            foreach (Seguranca perdido in _equipe.RetirarPerdidos())
+            {
+                bool morreu = perdido.Pessoa.Exists();
+                Fala.Pedir(perdido.Nome + (morreu ? " morreu." : " sumiu do jogo."), PrioridadeDaFala.Critica);
+                if (!Opcoes.VoltarSozinhos)
+                    continue;
+
+                _paraRepor.Enqueue(perdido.Numero);
+                _reposicao.Reiniciar(Game.GameTime);
+            }
+        }
+
+        private static void Acompanhar(Seguranca seguranca, Ped eu)
+        {
+            seguranca.ManterPosto();
+            if (seguranca.Ordem != OrdemDoSeguranca.Seguir)
+                return;
+
+            Vector3 lugar = seguranca.Pessoa.Position;
+            MudancaDeAtraso mudanca = seguranca.Atraso.Atualizar(Geometria.Distancia2D(eu.Position, lugar), Game.GameTime);
+            if (!Opcoes.AvisarDistancia)
+                return;
+
+            if (mudanca == MudancaDeAtraso.Alcancou)
+                Fala.Pedir(seguranca.Nome + " alcançou você.");
+            else if (mudanca == MudancaDeAtraso.FicouPraTras)
+                Fala.Pedir(seguranca.Nome + " ficou pra trás, " + Lugar.EmVoltaDe(eu, lugar) + ".");
+        }
+
+        private void TrazerAtrasados(Ped eu)
+        {
+            if (_reuniao.EmAndamento || !Parado(eu) || Corpo.NoAr(eu) || MomentoDoJogo.MotivoPraNaoAgir() != null)
+                return;
+
+            List<Seguranca> atrasados = Livres().FindAll(s => s.Ordem == OrdemDoSeguranca.Seguir && s.Atraso.PraTras);
+            if (atrasados.Count > 0)
+                _reuniao.Comecar(atrasados);
+        }
+
+        private void ReporQuemMorreu()
+        {
+            if (_paraRepor.Count == 0 || _criador.Ocupado || !_reposicao.Passou(Game.GameTime)
+                || MotivoPraNaoCriar() != null)
+                return;
+
+            int numero = _paraRepor.Dequeue();
+            if (!_equipe.TemNumero(numero))
+                _criador.Criar(numero);
+        }
+
+        // ------------------------------------------------------------------
+        // Ordens pra equipe
+        // ------------------------------------------------------------------
+
+        public string LerQuantos() => _equipe.Quantos + " de " + Opcoes.LimiteValido;
+
+        public string LerEquipe()
+        {
+            Ped eu = Game.Player.Character;
+            List<string> textos = _equipe.Todos.Where(s => s.Vivo).Select(s => s.Descrever(eu)).ToList();
+            return textos.Count == 0 ? "nenhum segurança" : string.Join(". ", textos);
+        }
+
+        public void Chamar()
+        {
+            string motivo = _criador.Ocupado ? "Espere, já vem um segurança." : MotivoPraNaoCriar();
+            if (motivo != null)
+            {
+                Fala.Pedir(motivo);
+                return;
+            }
+
+            int numero = _equipe.PrimeiroNumeroLivre();
+            _dono = Game.Player.Character;
+            _criador.Criar(numero);
+            Fala.Pedir("Chamando " + Seguranca.NomeDoNumero(numero) + ".");
+        }
+
+        public void MandarSeguir() => ComEquipe(false, () =>
+        {
+            Livres().ForEach(s => s.Seguir());
+            Fala.Pedir("Os seguranças seguem você.");
+        });
+
+        public void MandarFicar() => ComEquipe(true, () =>
+        {
+            _reuniao.Cancelar();
+            Livres().ForEach(s => s.Ficar());
+            Fala.Pedir("Os seguranças ficam aqui.");
+        });
+
+        public void TrazerPraPerto() => ComEquipe(true, () =>
+        {
+            if (Corpo.NoAr(Game.Player.Character))
+                Fala.Pedir("Você está no ar. Desça primeiro.");
+            else
+                _reuniao.Comecar(Livres());
+        });
+
+        public void Curar() => ComEquipe(false, () =>
+        {
+            foreach (Seguranca seguranca in _equipe.Todos)
+                seguranca.Curar();
+            Fala.Pedir("Vida e colete dos seguranças cheios.");
+        });
+
+        /// <summary>Passa a opção "Defender" pra quem já está na equipe.</summary>
+        public void AplicarDefesa()
+        {
+            foreach (Seguranca seguranca in _equipe.Todos.Where(s => s.Vivo))
+                seguranca.Defender(Opcoes.Defender);
+        }
+
+        public void MandarUmEmbora()
+        {
+            if (_equipe.Quantos <= 1)
+            {
+                MandarTodosEmbora();
+                return;
+            }
+
+            // O mordomo, que é o primeiro, sai por último.
+            Seguranca ultimo = _equipe.Todos[_equipe.Quantos - 1];
+            _reuniao.Cancelar();
+            _equipe.Dispensar(ultimo);
+            Fala.Pedir(ultimo.Nome + " foi embora.");
+        }
+
+        public void MandarTodosEmbora() => Fala.Pedir(DispensarTudoEDizer() ?? SemEquipe);
+
+        // ------------------------------------------------------------------
+        // Ordens pro mordomo
+        // ------------------------------------------------------------------
+
+        public string LerServico() => ServicoAtual?.Situacao ?? (_equipe.Mordomo == null ? "nenhum" : "livre");
+
+        public string LerVeiculo() => _veiculo.Descrever();
+
+        public void Buzinar() => _veiculo.Buzinar();
+
+        public void TrazerUltimoVeiculo() => ComMordomoLivre(_entrega.TrazerUltimo);
+
+        public void TrazerCarroNovo() => ComMordomoLivre(_entrega.TrazerNovo);
+
+        public void LevarAoWaypoint() => ComMordomoLivre(_viagem.Partir);
+
+        public void PararServico()
+        {
+            if (ServicoAtual == null)
+                Fala.Pedir("O mordomo não está em serviço.");
+            else
+                ServicoAtual.Parar();
+        }
+
+        /// <summary>Passa a velocidade escolhida pra viagem que já está em andamento.</summary>
+        public void AplicarVelocidade() => _viagem.MudarVelocidade(Opcoes.VelocidadeDoMordomoMs);
+
+        private void ComMordomoLivre(Action<Seguranca> ordem)
+        {
+            Seguranca mordomo = _equipe.Mordomo;
+            string motivo = mordomo == null || !mordomo.Vivo ? "Você não tem mordomo. Chame um segurança primeiro."
+                : ServicoAtual != null ? "O mordomo está ocupado: " + ServicoAtual.Situacao + "."
+                : MomentoDoJogo.MotivoPraNaoAgir();
+            if (motivo != null)
+            {
+                Fala.Pedir(motivo);
+                return;
+            }
+
+            _reuniao.Cancelar();
+            ordem(mordomo);
+        }
+
+        // ------------------------------------------------------------------
+
+        private void ComEquipe(bool soParado, Action ordem)
+        {
+            string motivo = _equipe.Quantos == 0 ? SemEquipe
+                : MomentoDoJogo.MotivoPraNaoAgir()
+                ?? (Livres().Count == 0 ? "O mordomo está em serviço e não há outro segurança." : null)
+                ?? (soParado && !Parado(Game.Player.Character) ? "Pare o veículo primeiro." : null);
+            if (motivo == null)
+                ordem();
+            else
+                Fala.Pedir(motivo);
+        }
+
+        /// <summary>Os vivos que não estão a serviço.</summary>
+        private List<Seguranca> Livres()
+        {
+            bool mordomoOcupado = ServicoAtual != null;
+            return _equipe.Todos.Where(s => s.Vivo && !(s.EhMordomo && mordomoOcupado)).ToList();
+        }
+
+        private string MotivoPraNaoCriar()
+        {
+            string motivo = MomentoDoJogo.MotivoPraNaoAgir();
+            if (motivo != null)
+                return motivo;
+
+            Ped eu = Game.Player.Character;
+            if (_equipe.Quantos >= Opcoes.LimiteValido)
+                return "Você já está no limite, " + LerQuantos() + ".";
+            if (Game.IsMissionActive && !Opcoes.FicarEmMissoes)
+                return "Em missão os seguranças não vêm. Dá pra mudar na opção Ficar em missões.";
+            if (eu.IsInWater)
+                return "Saia da água pra chamar um segurança.";
+            if (Corpo.NoAr(eu))
+                return "Você está no ar. Desça pra chamar um segurança.";
+
+            return Parado(eu) ? null : "Pare o veículo pra chamar um segurança.";
+        }
+
+        private static bool Parado(Ped eu)
+        {
+            Vehicle veiculo = Veiculos.AtualDe(eu);
+            return veiculo == null || veiculo.Speed < VelocidadeDeParado;
+        }
+    }
+}

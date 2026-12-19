@@ -64,6 +64,9 @@ namespace GtaAcessivel
         /// <summary>Avisos de perigos e coisas úteis a pé.</summary>
         public ConfiguracaoDosArredores Arredores { get; set; } = new ConfiguracaoDosArredores();
 
+        /// <summary>Seguranças e mordomo.</summary>
+        public ConfiguracaoDosSegurancas Segurancas { get; set; } = new ConfiguracaoDosSegurancas();
+
         /// <summary>
         /// Tecla de cada ação. O valor é o nome da tecla do Windows Forms
         /// (ex.: "NumPad0", "F9", "L"), com Ctrl, Shift ou Alt opcionais
@@ -121,6 +124,8 @@ namespace GtaAcessivel
                     lida.Arredores = new ConfiguracaoDosArredores();
                 if (lida.Direcao == null)
                     lida.Direcao = new ConfiguracaoDaDirecao();
+                if (lida.Segurancas == null)
+                    lida.Segurancas = new ConfiguracaoDosSegurancas();
 
                 // Ações novas ganham a tecla padrão mesmo em arquivos antigos.
                 foreach (var par in padrao.Teclas)

@@ -65,6 +65,7 @@ namespace GtaAcessivel
                     TickArredores();
                     TickAcompanhamento();
                     TickFuncoes();
+                    TickSegurancas();
                 }
             }
             catch (Exception ex)
@@ -157,6 +158,7 @@ namespace GtaAcessivel
         {
             Log.Info("Encerrando o GTA Acessível.");
             EncerrarFuncoes();
+            EncerrarSegurancas();
             Sons.PararTodos();
             Tons.Encerrar();
             Fala.Encerrar();

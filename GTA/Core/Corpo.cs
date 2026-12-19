@@ -12,10 +12,21 @@ namespace GtaAcessivel
 
         private const float AlturaDoPeito = 1.0f;
 
+        /// <summary>Mais alto que isso do chão, a pessoa está voando ou caindo.</summary>
+        private const float AlturaMaximaNoChao = 5f;
+
         public static Entity De(Ped pessoa) => (Entity)Veiculos.AtualDe(pessoa) ?? pessoa;
 
         /// <summary>Se a pessoa está num lugar que o jogo trata como interior.</summary>
         public static bool EmInterior(Ped pessoa) => Function.Call<int>(Hash.GET_INTERIOR_FROM_ENTITY, pessoa) != 0;
+
+        /// <summary>Voando ou caindo, sozinha ou no veículo.</summary>
+        public static bool NoAr(Ped pessoa)
+        {
+            // Na água a altura é até o fundo, então só vale em terra.
+            Entity corpo = De(pessoa);
+            return !corpo.IsInWater && corpo.HeightAboveGround > AlturaMaximaNoChao;
+        }
 
         /// <summary>Altura (Z) do chão debaixo da pessoa.</summary>
         public static float AlturaDosPes(Ped pessoa)
