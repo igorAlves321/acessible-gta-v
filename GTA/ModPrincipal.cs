@@ -61,6 +61,8 @@ namespace GtaAcessivel
                     TickLeitorDeMenu();
                     TickLeitorDeCelular();
                     TickRadar();
+                    // Antes do combate: quem virou contra o jogador sai do tumulto antes de contar como inimigo.
+                    TickExtras();
                     TickCombate();
                     TickArredores();
                     TickAcompanhamento();
@@ -157,6 +159,7 @@ namespace GtaAcessivel
         {
             Log.Info("Encerrando o GTA Acessível.");
             EncerrarFuncoes();
+            EncerrarExtras();
             Sons.PararTodos();
             Tons.Encerrar();
             Fala.Encerrar();

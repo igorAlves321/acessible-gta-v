@@ -12,9 +12,6 @@ namespace GtaAcessivel
         private const int ValidadeDosInimigosMs = 2000;
         private const float RaioMinimoDosInimigos = 10f;
 
-        // Menos que isso de altura é o mesmo andar; não vale a fala.
-        private const float DesnivelQueImporta = 3f;
-
         // O bipe do inimigo espera o do radar acabar, mas não pra sempre.
         private const int FolgaDepoisDoRadarMs = 60;
         private const int EsperaMaximaPeloRadarMs = 250;
@@ -103,15 +100,7 @@ namespace GtaAcessivel
 
         private static string DescreverPosicao(Ped pessoa)
         {
-            Entity eu = Corpo.De(Game.Player.Character);
-            Geometria.LadoDoAlvo(eu, pessoa.Position, out float frente, out float direita);
-
-            float desnivel = pessoa.Position.Z - eu.Position.Z;
-            string altura = Math.Abs(desnivel) < DesnivelQueImporta ? "" : desnivel > 0f ? ", acima" : ", abaixo";
-
-            return QuemEPessoa(pessoa)
-                + ", " + TextoDeDistancia.Metros(eu.Position.DistanceTo(pessoa.Position))
-                + ", " + Bussola.LadoRelativo(frente, direita) + altura;
+            return QuemEPessoa(pessoa) + ", " + TextoDePosicao.DoJogadorAte(pessoa.Position);
         }
 
         private void BiparProximoInimigo(int agora)
