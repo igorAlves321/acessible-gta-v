@@ -5,7 +5,7 @@ using GTA.Native;
 
 namespace GtaAcessivel
 {
-    /// <summary>Perguntas sobre chão, água e rua num ponto do mapa. Só respondem onde o jogo já carregou.</summary>
+    /// <summary>Perguntas sobre chão e rua num ponto do mapa. Só respondem onde o jogo já carregou.</summary>
     public static class Terreno
     {
         private const float AlturaMaximaDoMapa = 850f;
@@ -16,9 +16,6 @@ namespace GtaAcessivel
 
         // Inclui ruas de terra e estacionamentos, que o trânsito não usa.
         private const int TodasAsRuas = 1;
-
-        // Sobra acima do ponto pra achar a superfície da água, mesmo com o fundo bem abaixo.
-        private const float BuscaDaAguaAcima = 100f;
 
         /// <summary>O primeiro chão abaixo do ponto. False se não há ou ainda não carregou.</summary>
         public static bool TentarChao(Vector3 ponto, out float altura)
@@ -43,16 +40,6 @@ namespace GtaAcessivel
             }
 
             return alturas;
-        }
-
-        /// <summary>Altura da superfície da água no ponto. False se não há água ali.</summary>
-        public static bool TentarAgua(Vector3 ponto, out float altura)
-        {
-            var saida = new OutputArgument();
-            bool achou = Function.Call<bool>(Hash.GET_WATER_HEIGHT_NO_WAVES,
-                ponto.X, ponto.Y, ponto.Z + BuscaDaAguaAcima, saida);
-            altura = achou ? saida.GetResult<float>() : 0f;
-            return achou;
         }
 
         /// <summary>Ponto de rua mais perto e o rumo dela.</summary>

@@ -123,7 +123,7 @@ namespace GtaAcessivel
         /// <summary>Altura do chão, ou da água pra barco, se serve pro modelo.</summary>
         private bool TentarBase(Vector3 ponto, out float altura)
         {
-            bool temAgua = Terreno.TentarAgua(ponto, out float agua);
+            bool temAgua = Agua.TentarNivelSemOndas(ponto, out float agua);
             var acima = new Vector3(ponto.X, ponto.Y, _alturaDosPes + DesnivelAceito);
             bool temChao = Terreno.TentarChao(acima, out float chao);
             bool alagado = temAgua && (!temChao || agua - chao > AguaQueConta);

@@ -1,0 +1,242 @@
+using System;
+using GTA;
+using GTA.Math;
+using GTA.Native;
+
+namespace GtaAcessivel
+{
+    /// <summary>
+    /// A pé: o personagem anda até o waypoint pela malha de caminhos do jogo. A
+    /// malha só existe perto do jogador, então um caminho longo é feito em trechos:
+    /// quando um acaba, o mod pede o próximo.
+    /// </summary>
+    internal sealed class PilotoAPe : JeitoDeIr
+    {
+        private const string NomeDaTarefa = "SCRIPT_TASK_FOLLOW_NAV_MESH_TO_COORD";
+
+        // Ritmos do jogo: 1 anda, 2 corre.
+        private const float RitmoAndando = 1f;
+        private const float RitmoCorrendo = 2f;
+
+        private const float RaioDeChegada = 3f;
+        private const float RaioDaTarefa = 1f;
+        private const int SemLimiteDeTempo = -1;
+
+        /// <summary>Destino fora da malha carregada: vai até onde dá em vez de nem sair do lugar.</summary>
+        private const int IrAteOndeDer = 4;
+
+        /// <summary>Valor do jogo pra "termine virado pra qualquer lado".</summary>
+        private const float SemDirecaoFinal = 40000f;
+
+        /// <summary>Daqui pra perto, o chão do destino já deve estar carregado.</summary>
+        private const float DistanciaPraAcertarODestino = 100f;
+
+        /// <summary>O lugar onde dá pra pisar pode ficar até essa distância do waypoint.</summary>
+        private const float DesvioMaximoDoDestino = 60f;
+
+        // Lugar seguro: não isolado, fora de interior e da água.
+        private const int FiltroDoLugarSeguro = 2 | 4 | 8;
+
+        private const int EsperaDepoisDeMandarMs = 1500;
+        private const float VelocidadeDeParado = 0.2f;
+        private const int TempoParadoMs = 5000;
+        private const int TentativasNoMesmoLugar = 3;
+
+        // Andar em círculos também é travar: tem que chegar mais perto nesse tempo.
+        private const int TempoSemChegarMaisPertoMs = 180000;
+        private const float AvancoMinimo = 10f;
+
+        private const float AlavancaMexida = 0.3f;
+
+        private readonly DetectorDeParado _parado = new DetectorDeParado(TempoParadoMs);
+        private readonly Tentativas _tentativas = new Tentativas(TentativasNoMesmoLugar);
+        private readonly VigiaDeAvanco _avanco = new VigiaDeAvanco(TempoSemChegarMaisPertoMs, AvancoMinimo);
+
+        private bool _correndo;
+        private Vector3 _waypoint;
+        private Vector3 _alvo;
+        private bool _alvoAcertado;
+        private int _mandadoEm;
+        private bool _soltouOMovimento;
+
+        private float Ritmo => _correndo ? RitmoCorrendo : RitmoAndando;
+
+        public override bool Serve(Vehicle veiculo) => veiculo == null;
+
+        public override string RecusaParaLigar()
+        {
+            if (Jogador.IsSwimming || Jogador.IsInWater)
+                return "Você está na água. Saia dela pra usar o piloto a pé.";
+
+            bool firme = !Jogador.IsInAir && !Jogador.IsFalling && !Jogador.IsRagdoll
+                && !Jogador.IsClimbing && !Jogador.IsGettingIntoVehicle;
+            return firme ? null : "Fique em pé no chão pra usar o piloto a pé.";
+        }
+
+        public override string RecusaDoDestino(Vector3? destino)
+        {
+            if (destino == null)
+                return "Marque um waypoint pra ir a pé até ele.";
+
+            return Geometria.Distancia2D(Jogador.Position, destino.Value) <= RaioDeChegada
+                ? "Você já está no waypoint."
+                : null;
+        }
+
+        public override void Partir(Vector3? destino)
+        {
+            _soltouOMovimento = false;
+            Function.Call(Hash.SET_PED_PATH_MAY_ENTER_WATER, Jogador, false);
+
+            IrPara(destino.Value);
+            Fala.Pedir((_correndo ? "Correndo" : "Andando") + " até o waypoint. " + AteLa(destino.Value)
+                + ". Pra assumir o controle, ande.");
+        }
+
+        public override void IrPara(Vector3 destino)
+        {
+            _waypoint = destino;
+            _alvo = destino;
+            _alvoAcertado = false;
+
+            // Longe, o chão exato não está carregado, e a altura 0 ficaria debaixo da terra.
+            if (!Relevo.TentarChao(destino, out _))
+                _alvo.Z = Relevo.MaisBaixoEm(destino);
+
+            _parado.Reiniciar();
+            _tentativas.Reiniciar(Jogador.Position);
+            _avanco.Reiniciar(-Geometria.Distancia2D(Jogador.Position, destino), Game.GameTime);
+            MandarAndar();
+        }
+
+        public override string MotivoPraParar()
+        {
+            // A morte é motivo de qualquer piloto, e quem avisa é a parte comum.
+            if (Jogador.IsDead)
+                return null;
+            if (Jogador.IsInVehicle())
+                return "Você entrou num veículo.";
+            return Jogador.IsSwimming ? "Você caiu na água." : null;
+        }
+
+        public override FimDoPiloto ConferirTodoFrame()
+        {
+            if (ModPrincipal.MenuDePausaAberto)
+                return null;
+
+            // Quem ligou o piloto andando ainda está com a tecla apertada: só vale
+            // um aperto novo.
+            bool mexendo = JogadorQuerAndar();
+            if (!mexendo)
+                _soltouOMovimento = true;
+
+            return mexendo && _soltouOMovimento
+                ? new FimDoPiloto("Piloto desligado. Você está no controle.", PrioridadeDaFala.Informativa)
+                : null;
+        }
+
+        public override FimDoPiloto Conferir()
+        {
+            if (Geometria.Distancia2D(Jogador.Position, _alvo) <= RaioDeChegada)
+                return Chegada();
+
+            if (!_alvoAcertado)
+                AcertarAlvo();
+
+            int agora = Game.GameTime;
+            if (_avanco.Parou(-Geometria.Distancia2D(Jogador.Position, _alvo), agora))
+                return SemCaminho();
+
+            if (agora - _mandadoEm < EsperaDepoisDeMandarMs)
+                return null;
+
+            // A tarefa acaba sozinha no fim de um trecho, ou quando não acha caminho.
+            bool acabou = Jogador.Speed < VelocidadeDeParado && !TarefaAindaEhMinha();
+            return acabou || _parado.Travou(Jogador.Speed, agora) ? TentarDeNovo() : null;
+        }
+
+        public override void MudarVelocidade(int sentido)
+        {
+            bool correr = sentido > 0;
+            if (correr == _correndo)
+            {
+                Fala.Pedir(correr ? "Já está correndo." : "Já está andando.");
+                return;
+            }
+
+            _correndo = correr;
+            MandarAndar();
+            Fala.Pedir(correr ? "Correndo." : "Andando.");
+        }
+
+        public override bool TarefaAindaEhMinha() => TarefaDoJogo.EstaAtiva(Jogador, NomeDaTarefa);
+
+        public override void Encerrar() => Function.Call(Hash.SET_PED_PATH_MAY_ENTER_WATER, Jogador, true);
+
+        private void MandarAndar()
+        {
+            _mandadoEm = Game.GameTime;
+            Function.Call(Hash.TASK_FOLLOW_NAV_MESH_TO_COORD, Jogador, _alvo.X, _alvo.Y, _alvo.Z,
+                Ritmo, SemLimiteDeTempo, RaioDaTarefa, IrAteOndeDer, SemDirecaoFinal);
+        }
+
+        /// <summary>
+        /// O waypoint pode cair num telhado ou dentro de um prédio. De perto, troca
+        /// pelo lugar mais próximo onde dá pra pisar.
+        /// </summary>
+        private void AcertarAlvo()
+        {
+            if (Geometria.Distancia2D(Jogador.Position, _waypoint) > DistanciaPraAcertarODestino
+                || !Relevo.TentarChao(_waypoint, out float chao))
+                return;
+
+            _alvoAcertado = true;
+            _alvo = new Vector3(_waypoint.X, _waypoint.Y, chao);
+
+            Vector3 seguro = World.GetSafeCoordForPed(_alvo, false, FiltroDoLugarSeguro);
+            if (seguro != Vector3.Zero && Geometria.Distancia2D(seguro, _waypoint) <= DesvioMaximoDoDestino)
+                _alvo = seguro;
+
+            MandarAndar();
+        }
+
+        private FimDoPiloto TentarDeNovo()
+        {
+            if (!_tentativas.PodeTentar(Jogador.Position))
+                return SemCaminho();
+
+            // Um trecho novo é normal e não vira fala; repetir no mesmo lugar é.
+            if (_tentativas.Repetindo)
+                Fala.Pedir("Refazendo o caminho.");
+
+            Log.Info("Piloto a pé: tarefa refeita a "
+                + Geometria.Distancia2D(Jogador.Position, _alvo).ToString("F0") + " m do destino.");
+            _parado.Reiniciar();
+            MandarAndar();
+            return null;
+        }
+
+        private FimDoPiloto Chegada()
+        {
+            bool noWaypoint = Geometria.Distancia2D(Jogador.Position, _waypoint) <= RaioDeChegada * 2f;
+            return new FimDoPiloto(noWaypoint
+                ? "Chegou ao destino. Você está no controle."
+                : "Cheguei ao ponto mais perto que dá a pé. Waypoint a " + AteLa(_waypoint)
+                    + ". Você está no controle.");
+        }
+
+        private FimDoPiloto SemCaminho()
+        {
+            return new FimDoPiloto("Não achei caminho a pé. Parei. Waypoint a " + AteLa(_waypoint)
+                + ". Você está no controle.");
+        }
+
+        private static bool JogadorQuerAndar()
+        {
+            return Math.Abs(Game.GetControlValueNormalized(Control.MoveLeftRight)) > AlavancaMexida
+                || Math.Abs(Game.GetControlValueNormalized(Control.MoveUpDown)) > AlavancaMexida
+                || Game.IsControlPressed(Control.Jump)
+                || Game.IsControlPressed(Control.Enter);
+        }
+    }
+}

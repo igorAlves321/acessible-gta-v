@@ -147,7 +147,7 @@ namespace GtaAcessivel
         private static bool TentarAgua(DestinoDeTeleporte destino, out Pouso pouso)
         {
             Vector3 ponto = destino.Posicao;
-            bool temAgua = Terreno.TentarAgua(ponto, out float superficie);
+            bool temAgua = Agua.TentarNivelSemOndas(ponto, out float superficie);
             bool temChaoAcima = temAgua && Terreno.Superficies(ponto).Exists(z => z > superficie);
 
             ponto.Z = superficie;
@@ -157,7 +157,7 @@ namespace GtaAcessivel
 
         private static bool EhFundoDeAgua(Vector3 chao, out float superficie)
         {
-            return Terreno.TentarAgua(chao, out superficie) && superficie - chao.Z > ProfundidadeQueConta;
+            return Agua.TentarNivelSemOndas(chao, out superficie) && superficie - chao.Z > ProfundidadeQueConta;
         }
     }
 }

@@ -24,7 +24,7 @@ namespace GtaAcessivel
         {
             // O piloto dirigiria pro destino antigo a partir do lugar novo.
             if (TeleporteDoJogador.EmAndamento && _pilotoLigado)
-                DesligarPiloto("Piloto automático desligado.");
+                DesligarPiloto(new FimDoPiloto("Piloto automático desligado.", PrioridadeDaFala.Informativa), false);
 
             TeleporteDoJogador.Tick();
         }

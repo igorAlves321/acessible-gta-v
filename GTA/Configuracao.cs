@@ -79,6 +79,8 @@ namespace GtaAcessivel
             [Acoes.AlternarPilotoAutomatico] = "Multiply",
             [Acoes.AumentarVelocidadeDoPiloto] = "Right",
             [Acoes.DiminuirVelocidadeDoPiloto] = "Left",
+            [Acoes.AumentarAltitudeDoPiloto] = "Up",
+            [Acoes.DiminuirAltitudeDoPiloto] = "Down",
             [Acoes.ProximoMarcador] = "Add",
             [Acoes.MarcadorAnterior] = "Subtract",
             [Acoes.DirecaoERastreamento] = "Decimal",
@@ -160,6 +162,8 @@ namespace GtaAcessivel
         public const string AlternarPilotoAutomatico = "AlternarPilotoAutomatico";
         public const string AumentarVelocidadeDoPiloto = "AumentarVelocidadeDoPiloto";
         public const string DiminuirVelocidadeDoPiloto = "DiminuirVelocidadeDoPiloto";
+        public const string AumentarAltitudeDoPiloto = "AumentarAltitudeDoPiloto";
+        public const string DiminuirAltitudeDoPiloto = "DiminuirAltitudeDoPiloto";
         public const string ProximoMarcador = "ProximoMarcador";
         public const string MarcadorAnterior = "MarcadorAnterior";
         public const string DirecaoERastreamento = "DirecaoERastreamento";
