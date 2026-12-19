@@ -73,6 +73,9 @@ namespace GtaAcessivel
         private ParteDoTick[] CriarPartesDoTick() => new[]
         {
             new ParteDoTick("no aviso do Online", TickProtecaoOnline),
+
+            // Antes dos que desligam controles do jogo.
+            new ParteDoTick("no menu pelo controle", TickMenuPeloControle),
             new ParteDoTick("no piloto automático", TickPilotoAutomatico),
             new ParteDoTick("no bipe do alvo", TickMarcadores),
             new ParteDoTick("no assistente de direção", TickAssistenteDeDirecao),
@@ -194,6 +197,7 @@ namespace GtaAcessivel
                 if (!AplicarIdioma(_config.Idioma))
                     Fala.Pedir(Texto.De("Idioma {0} não encontrado.", _config.Idioma), PrioridadeDaFala.Critica);
                 _teclas = new Teclas(_config);
+                LerAtalhoDoControle();
             }
 
             if (erro != null)

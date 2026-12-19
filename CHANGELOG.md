@@ -14,6 +14,8 @@
 - Idiomas: o mod fala em português, inglês ou espanhol, pelo idioma do Windows ou pela escolha no menu novo "Idioma" (NumPad 7 ou 9, e NumPad 2 troca). Cada idioma é um arquivo de texto em `scripts\GtaAcessivel\idiomas\`.
 - Menu de pausa, conteúdo das abas: lugar, distância e marcador embaixo do cursor no Mapa; objetivo, diálogos e ajudas no Resumo; números das Estatísticas por personagem; nome das missões pra repetir e resumo dos jogos salvos; valores de gráficos e de notificações.
 - O menu do mod toca os sons de navegar do GTA ao andar, trocar de menu e escolher. Configuração nova: `SonsDosMenus`.
+- Menu do mod pelo controle: segure R3 e aperte R1. O direcional anda, A escolhe e B fecha. Os botões mudam em `Controle`, na configuração.
+- Menu "Comandos" novo, o primeiro da lista: onde estou, marcadores, bipe, piloto, listas e radar, sem precisar do teclado numérico.
 - Segurar esquerda ou direita numa opção do menu de pausa muda um passo só.
 - Roda de personagens (Alt esquerdo, ou direcional pra baixo no controle): fala quem está destacado antes de você soltar, quem é o atual e quem já está liberado. As setas escolhem: esquerda Michael, cima Franklin, direita Trevor.
 - Com o celular na mão, o Esc só volta ou guarda o celular, sem abrir o menu de pausa.

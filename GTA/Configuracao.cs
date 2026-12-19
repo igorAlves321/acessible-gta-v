@@ -61,6 +61,9 @@ namespace GtaAcessivel
         /// <summary>Toca os sons de navegar do jogo ao andar no menu do mod.</summary>
         public bool SonsDosMenus { get; set; } = true;
 
+        /// <summary>O menu do mod pelo controle.</summary>
+        public ConfiguracaoDoControle Controle { get; set; } = new ConfiguracaoDoControle();
+
         /// <summary>Radar de bipes (obstáculos em volta).</summary>
         public ConfiguracaoDoRadar Radar { get; set; } = new ConfiguracaoDoRadar();
 
@@ -142,6 +145,9 @@ namespace GtaAcessivel
                     lida.Direcao = new ConfiguracaoDaDirecao();
                 if (lida.Segurancas == null)
                     lida.Segurancas = new ConfiguracaoDosSegurancas();
+
+                if (lida.Controle == null)
+                    lida.Controle = new ConfiguracaoDoControle();
 
                 if (lida.Teclas == null)
                     lida.Teclas = new Dictionary<string, string>();

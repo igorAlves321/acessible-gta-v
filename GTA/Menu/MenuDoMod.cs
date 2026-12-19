@@ -6,7 +6,7 @@ namespace GtaAcessivel
     /// <summary>
     /// Menu do mod: NumPad 7 e 9 trocam de menu, 1 e 3 andam nos itens, e 2
     /// escolhe: executa um comando, ou acompanha um valor, que passa a ser falado
-    /// sozinho quando muda.
+    /// sozinho quando muda. Pelo controle, quem chama é o MenuPeloControle.cs.
     /// Menu novo é uma linha em CriarMenus.
     /// </summary>
     public partial class ModPrincipal
@@ -25,6 +25,7 @@ namespace GtaAcessivel
 
         private MenuFalado[] CriarMenus() => new[]
         {
+            CriarMenuDeComandos(),
             MenuDoJogador.Criar(),
             MenuDoVeiculo.Criar(),
             MenuDoMundo.Criar(),

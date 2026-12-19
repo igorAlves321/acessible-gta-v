@@ -21,6 +21,8 @@ namespace GtaAcessivel
             Ped eu = Game.Player.Character;
             if (!eu.Exists() || eu.IsDead)
                 return Texto.De("Você está morto. Espere voltar.");
+            if (Function.Call<bool>(Hash.IS_PLAYER_BEING_ARRESTED, Game.Player, true))
+                return Texto.De("Você foi preso. Espere voltar.");
             if (Function.Call<bool>(Hash.IS_CUTSCENE_PLAYING))
                 return Texto.De("Agora não dá, está passando uma cena.");
             if (Function.Call<bool>(Hash.IS_PLAYER_SWITCH_IN_PROGRESS))
