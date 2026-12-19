@@ -105,6 +105,8 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | NumPad ponto, dois toques | Liga ou desliga o bipe que guia até o waypoint. Sem waypoint, guia até o marcador mais perto |
 | Ctrl+NumPad asterisco | Liga e desliga o assistente de direção (modo Assistivo) |
 | Esc | Abre o menu de pausa sem pausar, pro mod conseguir ler |
+| NumPad Barra (/) | Um toque: o que tem em volta. Dois toques: o que tem à frente. Segurar: onde estou |
+| Ctrl+NumPad Barra | Liga e desliga o radar de bipes |
 
 As listas vão do mais perto pro mais longe. Cada item diz o que é, a distância em metros e a direção na bússola, e a altura quando está 2 metros ou mais acima ou abaixo de você. O nome do veículo vem do próprio jogo. Pessoas são ditas pelo tipo (Homem, Mulher, Policial, Michael...). Objetos ainda não têm nome, só o tamanho. Se tiver mais itens que o limite, a lista termina com "e mais 3".
 
@@ -146,6 +148,24 @@ O pause de verdade do GTA V congela o mod, e aí ele não fala nada. Por isso o 
 
 Desligue tudo com `LeitorDeMenuECelular: false`. Aí o Esc volta a pausar normalmente. Ctrl+NumPad 2 (teclas do mod desligadas) também devolve o Esc pro jogo.
 
+### Radar de bipes
+
+O radar olha quatro zonas (esquerda, frente, direita, e atrás quando você anda de ré) e bipa o que tem lá. Funciona a pé e no carro. Só a coisa mais urgente bipa de cada vez.
+
+- **Ritmo:** é a distância. Bipe devagar, longe. Bipe rápido, perto. Quase encostando, vira um bipe quase contínuo.
+- **Nota:** é o tipo da coisa. Pessoa: nota macia (440 Hz). Carro andando: nota áspera (620 Hz). Carro parado: 480 Hz, mais curta. Parede, poste ou cerca: 330 Hz. Obstáculo baixo, na altura do joelho: bem aguda (1320 Hz).
+- **Lado do fone:** é o lado onde a coisa está. Atrás toca no meio, uma oitava abaixo e em dois toques.
+- **Nota deslizando:** subindo, a coisa está chegando perto. Descendo, está se afastando.
+- **Coisa parada:** depois de alguns bipes iguais, ela só lembra que está ali, mais devagar.
+
+No carro, as distâncias contam a partir da lataria, e o radar olha mais longe quanto mais rápido você vai. Com o assistente de direção ligado, o radar só bipa quando a coisa já está perto, pra não tocar por cima dos tons do assistente. Com o menu de pausa aberto, ele fica quieto.
+
+A tecla NumPad Barra pergunta em vez de ouvir:
+
+- **Um toque:** a coisa mais perto em cada direção, começando pela frente. Ex.: "Frente: pessoa, 3 metros, se aproximando. Direita: livre...".
+- **Dois toques:** a pé, varre a frente em leque e fala quanto está livre e onde tem passagem (porta, beco, vão entre carros). No carro, fala só a frente.
+- **Segurar:** rua, bairro e pra onde você está virado.
+
 ## Configuração
 
 O `gtaAcessivel.json` fica assim:
@@ -179,7 +199,20 @@ O `gtaAcessivel.json` fica assim:
     "MarcadorAnterior": "Subtract",
     "DirecaoERastreamento": "Decimal",
     "AlternarAssistenteDeDirecao": "Ctrl+Multiply",
-    "AbrirMenuDePausa": "Escape"
+    "AbrirMenuDePausa": "Escape",
+    "ConsultarRadar": "Divide",
+    "LigarDesligarRadar": "Ctrl+Divide"
+  },
+  "Radar": {
+    "Ligado": true,
+    "Detalhe": 2,
+    "AlcanceAPe": 8.0,
+    "Volume": 0.5,
+    "NotaPessoa": 440.0,
+    "NotaCarroAndando": 620.0,
+    "NotaCarroParado": 480.0,
+    "NotaParede": 330.0,
+    "NotaObstaculoBaixo": 1320.0
   }
 }
 ```
@@ -195,6 +228,7 @@ O `gtaAcessivel.json` fica assim:
 - **SegurarAceleradorColadoEmObstaculo:** com `false`, o assistente não segura o carro parado perto de um obstáculo.
 - **NavegacaoCurvaACurva:** dirigindo com o bipe do alvo ligado, fala as curvas da rota do GPS do jogo ("Vire à esquerda em 120 metros", depois "Vire à esquerda agora"). Com `false`, fica só o bipe.
 - **LeitorDeMenuECelular:** com `false`, o mod não lê o menu de pausa nem o celular, e o Esc volta a pausar o jogo.
+- **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
 - **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L` (no teclado numérico, `Add` é o Mais, `Subtract` é o Menos e `Decimal` é o ponto). Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
 
 Depois de mudar o arquivo, aperte Ctrl+Shift+NumPad 0 no jogo.
@@ -214,12 +248,14 @@ GTA/                      o projeto do mod
   ProtecaoOnline.cs       recurso: aviso ao entrar no GTA Online
   PilotoAutomatico.cs     recurso: piloto automático de carro até o waypoint
   AssistenteDeDirecao.cs  recurso: assistente de direção (avisa e freia antes de bater)
+  Radar.cs                recurso: radar de bipes e a tecla de consulta (NumPad Barra)
   Configuracao.cs         gtaAcessivel.json e nomes das ações
   Tolk.cs                 ponte direta pro Tolk.dll
   Core/                   peças que todo recurso usa
     Fala.cs               fala com prioridade (Ambiente, Informativa, Crítica)
     Sons.cs               toca os .wav com o NAudio
-    Tons.cs               gera tons na hora (avisos que mudam de altura)
+    Tons.cs               gera tons na hora (avisos que mudam de altura, nota que desliza, lado do fone)
+    Sonda.cs              cápsula lançada no mundo pra achar parede, sem travar o tick
     Teclas.cs             converte "Ctrl+NumPad0" em tecla e acha a ação
     Log.cs                gtaAcessivel.log
     Caminhos.cs           pastas do mod

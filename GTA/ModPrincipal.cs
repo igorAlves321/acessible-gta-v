@@ -55,6 +55,7 @@ namespace GtaAcessivel
                     TickCurvaACurva();
                     TickLeitorDeMenu();
                     TickLeitorDeCelular();
+                    TickRadar();
                 }
             }
             catch (Exception ex)
@@ -151,6 +152,14 @@ namespace GtaAcessivel
 
                 case Acoes.AbrirMenuDePausa:
                     AbrirMenuDePausaSemPausar();
+                    break;
+
+                case Acoes.ConsultarRadar:
+                    ApertouConsultaDoRadar();
+                    break;
+
+                case Acoes.LigarDesligarRadar:
+                    LigarDesligarRadar();
                     break;
 
                 case Acoes.LigarDesligarTeclas:

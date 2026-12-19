@@ -49,6 +49,9 @@ namespace GtaAcessivel
         /// </summary>
         public bool LeitorDeMenuECelular { get; set; } = true;
 
+        /// <summary>Radar de bipes (obstáculos em volta).</summary>
+        public ConfiguracaoDoRadar Radar { get; set; } = new ConfiguracaoDoRadar();
+
         /// <summary>
         /// Tecla de cada ação. O valor é o nome da tecla do Windows Forms
         /// (ex.: "NumPad0", "F9", "L"), com Ctrl, Shift ou Alt opcionais
@@ -72,6 +75,8 @@ namespace GtaAcessivel
             [Acoes.DirecaoERastreamento] = "Decimal",
             [Acoes.AlternarAssistenteDeDirecao] = "Ctrl+Multiply",
             [Acoes.AbrirMenuDePausa] = "Escape",
+            [Acoes.ConsultarRadar] = "Divide",
+            [Acoes.LigarDesligarRadar] = "Ctrl+Divide",
         };
 
         public static Configuracao Carregar()
@@ -89,6 +94,8 @@ namespace GtaAcessivel
                 }
 
                 var lida = JsonConvert.DeserializeObject<Configuracao>(File.ReadAllText(arquivo)) ?? padrao;
+                if (lida.Radar == null)
+                    lida.Radar = new ConfiguracaoDoRadar();
 
                 // Ações novas ganham a tecla padrão mesmo em arquivos antigos.
                 foreach (var par in padrao.Teclas)
@@ -140,5 +147,7 @@ namespace GtaAcessivel
         public const string DirecaoERastreamento = "DirecaoERastreamento";
         public const string AlternarAssistenteDeDirecao = "AlternarAssistenteDeDirecao";
         public const string AbrirMenuDePausa = "AbrirMenuDePausa";
+        public const string ConsultarRadar = "ConsultarRadar";
+        public const string LigarDesligarRadar = "LigarDesligarRadar";
     }
 }
