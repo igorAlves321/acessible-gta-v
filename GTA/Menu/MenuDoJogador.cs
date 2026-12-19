@@ -38,9 +38,17 @@ namespace GtaAcessivel
             if (estrelas <= 0)
                 return "não";
 
-            string texto = estrelas == 1 ? "1 estrela" : estrelas + " estrelas";
+            string texto = Estrelas(estrelas);
             bool despistou = Function.Call<bool>(Hash.ARE_PLAYER_STARS_GREYED_OUT, Game.Player);
             return despistou ? texto + ", a polícia perdeu você de vista" : texto;
+        }
+
+        /// <summary>"nenhuma estrela", "1 estrela", "3 estrelas".</summary>
+        public static string Estrelas(int quantas)
+        {
+            if (quantas <= 0)
+                return "nenhuma estrela";
+            return quantas == 1 ? "1 estrela" : quantas + " estrelas";
         }
 
         private static string Situacao()
@@ -69,8 +77,7 @@ namespace GtaAcessivel
             if (eu.IsInCover)
                 return "em cobertura";
 
-            bool emInterior = Function.Call<int>(Hash.GET_INTERIOR_FROM_ENTITY, eu) != 0;
-            return emInterior ? "a pé, em lugar fechado" : "a pé, na rua";
+            return Corpo.EmInterior(eu) ? "a pé, em lugar fechado" : "a pé, na rua";
         }
     }
 }

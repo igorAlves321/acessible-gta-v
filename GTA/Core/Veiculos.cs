@@ -24,6 +24,12 @@ namespace GtaAcessivel
                 ?? "Veículo";
         }
 
+        /// <summary>Nome de um modelo, no idioma do jogo, sem precisar criar o veículo. Null se o jogo não tiver.</summary>
+        public static string NomeDoModelo(Model modelo)
+        {
+            return TextoDoJogo.Ler(() => Game.GetLocalizedString(Vehicle.GetModelDisplayName(modelo)));
+        }
+
         /// <summary>Carro, moto, caminhão e afins: o que anda na rua.</summary>
         public static bool EhDeRua(Vehicle veiculo)
         {

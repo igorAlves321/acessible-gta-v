@@ -33,6 +33,7 @@ namespace GtaAcessivel
 
             Tick += AoTick;
             KeyDown += AoApertarTecla;
+            KeyUp += (s, e) => _repeticaoDoEscolher.Soltou();
             Aborted += AoEncerrar;
         }
 
@@ -62,6 +63,7 @@ namespace GtaAcessivel
                     TickCombate();
                     TickArredores();
                     TickAcompanhamento();
+                    TickFuncoes();
                 }
             }
             catch (Exception ex)
@@ -151,6 +153,7 @@ namespace GtaAcessivel
         private void AoEncerrar(object sender, EventArgs e)
         {
             Log.Info("Encerrando o GTA Acessível.");
+            EncerrarFuncoes();
             Sons.PararTodos();
             Tons.Encerrar();
             Fala.Encerrar();

@@ -1,0 +1,26 @@
+using GTA;
+using GTA.Native;
+
+namespace GtaAcessivel
+{
+    /// <summary>Diz se dá pra mexer no jogo agora, ou por que não dá.</summary>
+    public static class MomentoDoJogo
+    {
+        /// <summary>O motivo pra não agir agora, pronto pra ser falado, ou null se pode.</summary>
+        public static string MotivoPraNaoAgir()
+        {
+            if (Game.IsLoading || Game.IsPaused)
+                return "Espere o jogo voltar.";
+
+            Ped eu = Game.Player.Character;
+            if (!eu.Exists() || eu.IsDead)
+                return "Você está morto. Espere voltar.";
+            if (Function.Call<bool>(Hash.IS_CUTSCENE_PLAYING))
+                return "Agora não dá, está passando uma cena.";
+            if (Function.Call<bool>(Hash.IS_PLAYER_SWITCH_IN_PROGRESS))
+                return "Agora não dá, está trocando de personagem.";
+
+            return Game.Player.CanControlCharacter ? null : "Agora não dá, o jogo está no controle do personagem.";
+        }
+    }
+}
