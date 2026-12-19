@@ -21,6 +21,9 @@
   - A 1 metro do waypoint ou do marcador, o mod diz "1 metro" ou "menos de 1 metro", em vez de "1 metros" ou "0 metros".
   - No radar, veículo sem nome no jogo é dito pela classe ("Sedã"), como já era na lista do NumPad 4.
   - O bipe do alvo usa a mesma saída de som dos outros tons, com a mesma nota, duração, volume e lado.
+- Correção: o NumPad Barra não diz mais "livre" quando o radar não olhou (sem saída de som ou sem varredura recente). Nesse caso ele avisa.
+- Correção: o radar funciona mesmo com o Windows ligado há mais de 25 dias sem reiniciar.
+- Correção: o radar volta a avisar de longe quando o assistente de direção está ligado mas não está agindo (de passageiro, em barco, de ré) ou está com os tons desligados.
 
 ## 0.1.0 (não testada no jogo)
 

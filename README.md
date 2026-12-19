@@ -158,13 +158,15 @@ O radar olha quatro zonas (esquerda, frente, direita, e atrás quando você anda
 - **Nota deslizando:** subindo, a coisa está chegando perto. Descendo, está se afastando.
 - **Coisa parada:** depois de alguns bipes iguais, ela só lembra que está ali, mais devagar.
 
-No carro, as distâncias contam a partir da lataria, e o radar olha mais longe quanto mais rápido você vai. Com o assistente de direção ligado, o radar só bipa quando a coisa já está perto, pra não tocar por cima dos tons do assistente. Com o menu de pausa aberto, ele fica quieto.
+No carro, as distâncias contam a partir da lataria, e o radar olha mais longe quanto mais rápido você vai. Com o assistente de direção agindo e com os tons dele ligados, o radar só bipa quando a coisa já está perto, pra não tocar por cima. Quando o assistente não age (de passageiro, em barco, de ré), o radar avisa de longe normalmente. Com o menu de pausa aberto, ele fica quieto.
 
 A tecla NumPad Barra pergunta em vez de ouvir:
 
 - **Um toque:** a coisa mais perto em cada direção, começando pela frente. Ex.: "Frente: pessoa, 3 metros, se aproximando. Direita: livre...".
 - **Dois toques:** a pé, varre a frente em leque e fala quanto está livre e onde tem passagem (porta, beco, vão entre carros). No carro, fala só a frente.
 - **Segurar:** rua, bairro e pra onde você está virado.
+
+Se o radar não tiver conseguido olhar, ele fala "O radar não conseguiu olhar agora. Tente de novo.", e não "livre".
 
 ## Extrator do menu de pausa
 
@@ -283,6 +285,7 @@ GTA/                      o projeto do mod
     Veiculos.cs           veículo atual, nome dele, se é de rua
     Corpo.cs              o jogador ou o carro dele, altura dos pés e do peito
     Intervalo.cs          roda algo só a cada N milissegundos
+    Relogio.cs            tempo real desde que o mod carregou
     GestoDeTecla.cs       toque, toque duplo e segurar
     Numeros.cs            limitar valor, dar a volta numa lista
     Idioma.cs             português do Brasil pra números e datas

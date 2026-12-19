@@ -38,6 +38,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Jogador ou carro, altura dos pés e do peito | `Corpo` |
 | Texto do jogo já conferido | `TextoDoJogo` |
 | Rodar só a cada N ms no tick | `Intervalo` |
+| Tempo real (nunca `Environment.TickCount`) | `Relogio.Agora` |
 | Toque, toque duplo, segurar | `GestoDeTecla` |
 | Achar parede | `Sonda` |
 | Limitar valor, andar em círculo numa lista | `Numeros` |

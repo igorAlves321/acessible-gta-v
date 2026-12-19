@@ -77,15 +77,15 @@ namespace GtaAcessivel
         }
 
         /// <summary>
-        /// Com o assistente de direção ligado, quem avisa da frente no dia a dia
-        /// é ele. O radar só bipa quando a coisa já está perto (menos de 30% do
-        /// alcance ou uns 4 segundos), pra não tocar por cima dos tons dele.
+        /// Com o assistente de direção olhando à frente e avisando com tons, quem
+        /// avisa no dia a dia é ele. O radar só bipa quando a coisa já está perto
+        /// (menos de 30% do alcance ou uns 4 segundos), pra não tocar por cima.
+        /// Se o assistente não está agindo (passageiro, barco, ré), o radar avisa
+        /// de longe normalmente.
         /// </summary>
         private bool AssistenteJaCuidaDe(ZonaDoRadar zona)
         {
-            bool assistenteAtivo = _radarNoCarro && !_pilotoLigado
-                && _config.ModoDoAssistenteDeDirecao == ModoDoAssistente.Assistivo;
-            if (!assistenteAtivo)
+            if (!_assistenteAgindo || !_config.TonsDoAssistenteDeDirecao)
                 return false;
 
             float segundosAteBater = zona.Distancia / Math.Max(_velocidadeDoRadar, 1f);

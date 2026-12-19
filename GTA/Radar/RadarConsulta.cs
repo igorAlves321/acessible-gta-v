@@ -1,4 +1,3 @@
-using System;
 using System.Windows.Forms;
 using GTA;
 
@@ -14,7 +13,7 @@ namespace GtaAcessivel
         private readonly LequeDeSondas _leque = new LequeDeSondas();
 
         /// <summary>A tecla de consulta desceu. O resto é decidido no tick, quando ela sobe.</summary>
-        private void ApertouConsultaDoRadar() => _gestoDaConsulta.Apertar(Environment.TickCount);
+        private void ApertouConsultaDoRadar() => _gestoDaConsulta.Apertar(Relogio.Agora);
 
         private void TickConsultaDoRadar(int agora)
         {
@@ -23,7 +22,7 @@ namespace GtaAcessivel
             switch (_gestoDaConsulta.Atualizar(continuaApertada, agora))
             {
                 case Gesto.Toque:
-                    FalarEmVolta();
+                    FalarEmVolta(agora);
                     break;
                 case Gesto.ToqueDuplo:
                     FalarOQueTemAFrente(agora);
@@ -45,9 +44,9 @@ namespace GtaAcessivel
         }
 
         /// <summary>Um toque: a coisa mais perto em cada direção, começando pela frente.</summary>
-        private void FalarEmVolta()
+        private void FalarEmVolta(int agora)
         {
-            if (AvisouRadarDesligado())
+            if (AvisouRadarDesligado() || AvisouSemLeitura(agora))
                 return;
 
             Fala.Pedir("Frente: " + _zonas[ZonaFrente].Descrever()
@@ -68,7 +67,8 @@ namespace GtaAcessivel
             Ped eu = Game.Player.Character;
             if (Veiculos.AtualDe(eu) != null)
             {
-                Fala.Pedir("Frente: " + _zonas[ZonaFrente].Descrever() + ".");
+                if (!AvisouSemLeitura(agora))
+                    Fala.Pedir("Frente: " + _zonas[ZonaFrente].Descrever() + ".");
                 return;
             }
 
@@ -96,6 +96,17 @@ namespace GtaAcessivel
             Entity corpo = Corpo.De(Game.Player.Character);
             Fala.Pedir(DescreverLugar(corpo.Position) + ". Virado para o "
                 + Bussola.PontoCardealDoHeading(corpo.Heading) + ".");
+        }
+
+        /// <summary>Sem varredura recente, avisa em vez de dizer "livre" sem ter olhado.</summary>
+        private bool AvisouSemLeitura(int agora)
+        {
+            if (RadarTemLeituraRecente(agora))
+                return false;
+
+            Log.Info("Consulta do radar sem varredura recente.");
+            Fala.Pedir("O radar não conseguiu olhar agora. Tente de novo.", PrioridadeDaFala.Critica);
+            return true;
         }
 
         private bool AvisouRadarDesligado()

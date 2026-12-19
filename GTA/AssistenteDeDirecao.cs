@@ -54,6 +54,12 @@ namespace GtaAcessivel
         private float _distanciaAoObstaculo = float.PositiveInfinity;
         private int _resultadoValidoAte;
 
+        /// <summary>
+        /// O assistente está mesmo olhando à frente agora. Ligado na configuração
+        /// não basta: ele não age de passageiro, em barco, de ré ou sem leitura.
+        /// </summary>
+        private bool _assistenteAgindo;
+
         private bool _freioArmado;
         private bool _segurando;
         private int _proximoTomDeAviso;
@@ -108,11 +114,13 @@ namespace GtaAcessivel
             // Dando ré: o assistente não olha pra trás ainda.
             if (velocidadeFrente < -VelocidadeParadoAssistente)
             {
+                _assistenteAgindo = false;
                 _freioArmado = false;
                 _segurando = false;
                 return;
             }
 
+            _assistenteAgindo = resultadoValido;
             DecidirFreio(tempo, velocidadeFrente);
             DecidirSegurar(distancia, velocidadeFrente);
 
@@ -275,6 +283,7 @@ namespace GtaAcessivel
 
         private void ZerarAssistente()
         {
+            _assistenteAgindo = false;
             _freioArmado = false;
             _segurando = false;
             _avisouBloqueio = false;
