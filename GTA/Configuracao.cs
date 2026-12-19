@@ -58,6 +58,9 @@ namespace GtaAcessivel
         /// </summary>
         public bool LeitorDeMenuECelular { get; set; } = true;
 
+        /// <summary>Toca os sons de navegar do jogo ao andar no menu do mod.</summary>
+        public bool SonsDosMenus { get; set; } = true;
+
         /// <summary>Radar de bipes (obstáculos em volta).</summary>
         public ConfiguracaoDoRadar Radar { get; set; } = new ConfiguracaoDoRadar();
 

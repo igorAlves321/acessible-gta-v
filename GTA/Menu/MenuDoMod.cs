@@ -1,3 +1,4 @@
+using System;
 using GTA;
 
 namespace GtaAcessivel
@@ -41,15 +42,23 @@ namespace GtaAcessivel
         private void TrocarDeMenu(int passo)
         {
             _indiceDoMenu = Numeros.AndarEmCirculo(_indiceDoMenu, passo, _menus.Length);
+            SomDeMenu(SonsDoJogo.MudarDeLado);
             Fala.Pedir(DescreverMenuAtual());
         }
 
         private string DescreverMenuAtual() =>
             Texto.De("Menu {0}.", MenuAtual.Titulo) + " " + MenuAtual.DescreverItemAtual();
 
+        private void SomDeMenu(Action som)
+        {
+            if (_config.SonsDosMenus)
+                som();
+        }
+
         private void AndarNoMenu(int passo)
         {
             MenuAtual.Andar(passo);
+            SomDeMenu(SonsDoJogo.Andar);
             Fala.Pedir(MenuAtual.DescreverItemAtual());
         }
 
@@ -60,6 +69,7 @@ namespace GtaAcessivel
             if (_repeticaoDoEscolher.EhRepeticao(Relogio.Agora))
                 return;
 
+            SomDeMenu(SonsDoJogo.Escolher);
             ItemDeMenu item = MenuAtual.ItemAtual;
             if (item.EhComando)
                 item.Escolher();
