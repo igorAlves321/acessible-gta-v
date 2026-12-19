@@ -141,7 +141,7 @@ Quando ele freia sozinho, fala "Freio automático". Ele ainda não vira o volant
 O pause de verdade do GTA V congela o mod, e aí ele não fala nada. Por isso o **Esc** abre o mesmo menu de pausa sem pausar o jogo, e o mod lê. O **P** continua abrindo o pause normal, que fica mudo.
 
 - Dentro do menu, mexa com as setas ou WASD, Enter pra entrar e Backspace ou Esc pra voltar. Esc na barra de abas fecha o menu.
-- Ao abrir ele diz "Menu de pausa, Mapa, aba". Na barra de abas, esquerda e direita dizem o nome da aba.
+- Ao abrir ele diz "Menu de pausa, Mapa, aba". Na barra de abas, esquerda e direita dizem o nome da aba. O nome vem do próprio jogo, no idioma em que ele está (em português, se o jogo estiver em português).
 - Dentro de uma aba, cada opção nova diz "Item desconhecido". O jogo não entrega o texto da opção, e os nomes ainda não foram mapeados. O mod não chuta nome.
 - O celular diz quando abre (com a marca do aparelho: iFruit, Badger ou Facade), quando fecha, qual app abriu (Contatos, Mensagens, E-mail, Internet, Câmera...) e o número da opção focada ("Item 3"). Ao voltar pra tela inicial, diz "Tela inicial".
 - Com o menu de pausa aberto, o celular fica quieto.

@@ -24,12 +24,25 @@ namespace GtaAcessivel
     public partial class ModPrincipal
     {
         // Abas do menu de pausa do modo história, na ordem em que aparecem na tela.
-        // O menu sempre abre na primeira (Mapa).
-        private static readonly string[] AbasDoMenuDePausa =
+        // O menu sempre abre na primeira (Mapa). Cada aba tem a chave do texto do
+        // jogo, pra o nome sair no idioma em que o jogo está, e um nome reserva
+        // em português pra quando o jogo não tiver o texto.
+        private static readonly string[,] AbasDoMenuDePausa =
         {
-            "Mapa", "Resumo", "Estatísticas", "Configurações", "Jogo",
-            "Online", "Amigos", "Galeria", "Loja", "Rockstar Editor",
+            { "PM_SCR_MAP", "Mapa" },
+            { "PM_SCR_BRF", "Resumo" },
+            { "PM_SCR_STA", "Estatísticas" },
+            { "PM_SCR_SET", "Configurações" },
+            { "PM_SCR_GAM", "Jogo" },
+            { "PM_SCR_ONL", "Online" },
+            { "PM_SCR_FRI", "Amigos" },
+            { "PM_SCR_GAL", "Galeria" },
+            { "PM_SCR_STO", "Loja" },
+            { "PM_SCR_RPL", "Rockstar Editor" },
         };
+
+        // Nomes já traduzidos pelo jogo, preenchidos na primeira vez que o menu abre.
+        private static string[] _nomesDasAbas;
 
         // Controles do jogo (eControl) que o leitor desliga em certos momentos.
         private const int ControleEscPausa = 200;      // Esc abrindo o pause que congela os scripts
@@ -162,13 +175,57 @@ namespace GtaAcessivel
             if (_profundidadeNoMenu != 0)
                 return;
 
-            int total = AbasDoMenuDePausa.Length;
+            int total = AbasDoMenuDePausa.GetLength(0);
             _abaAtual = ((_abaAtual + direcao) % total + total) % total;
             Fala.Pedir(NomeDaAba(_abaAtual) + ", aba");
         }
 
-        private static string NomeDaAba(int indice) =>
-            indice >= 0 && indice < AbasDoMenuDePausa.Length ? AbasDoMenuDePausa[indice] : "Aba desconhecida";
+        private static string NomeDaAba(int indice)
+        {
+            if (indice < 0 || indice >= AbasDoMenuDePausa.GetLength(0))
+                return "Aba desconhecida";
+
+            if (_nomesDasAbas == null)
+                CarregarNomesDasAbas();
+
+            return _nomesDasAbas[indice];
+        }
+
+        /// <summary>
+        /// Pede ao jogo o nome de cada aba, no idioma do jogo. Se o jogo não
+        /// tiver o texto, usa o nome reserva e anota no log qual chave faltou.
+        /// </summary>
+        private static void CarregarNomesDasAbas()
+        {
+            int total = AbasDoMenuDePausa.GetLength(0);
+            var nomes = new string[total];
+            for (int i = 0; i < total; i++)
+            {
+                string chave = AbasDoMenuDePausa[i, 0];
+                string doJogo = TextoDoJogo(chave);
+                if (doJogo == null)
+                    Log.Info("Leitor de menu: o jogo não tem o texto " + chave + "; usando \"" + AbasDoMenuDePausa[i, 1] + "\".");
+                nomes[i] = doJogo ?? AbasDoMenuDePausa[i, 1];
+            }
+
+            _nomesDasAbas = nomes;
+        }
+
+        /// <summary>Texto do jogo para uma chave, ou null se o jogo não tiver.</summary>
+        private static string TextoDoJogo(string chave)
+        {
+            string texto = Game.GetLocalizedString(chave);
+            if (string.IsNullOrWhiteSpace(texto) || texto == chave || texto == "NULL")
+                return null;
+
+            // Os textos do menu vêm em maiúsculas ("CONFIGURAÇÕES"); o leitor
+            // de tela soletra ou grita. Deixa só a primeira letra maiúscula.
+            texto = texto.Trim();
+            if (texto == texto.ToUpper(PtBr))
+                texto = texto.Substring(0, 1) + texto.Substring(1).ToLower(PtBr);
+
+            return texto;
+        }
 
         private void TickLeitorDeMenu()
         {

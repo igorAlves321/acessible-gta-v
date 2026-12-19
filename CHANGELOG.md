@@ -12,6 +12,7 @@
 - Esc: abre o menu de pausa sem pausar, pro mod ler. Fala abrir e fechar, o nome da aba na barra de abas e "Item desconhecido" nas opções, que ainda não têm nome mapeado. O P continua com o pause normal.
 - Leitor do celular: abrir e fechar com a marca do aparelho, o app que abriu, a volta pra tela inicial e o número da opção focada.
 - Configuração nova: `LeitorDeMenuECelular` liga e desliga os dois leitores.
+- Os nomes das abas do menu de pausa agora vêm do texto do próprio jogo, no idioma dele.
 - Radar de bipes: esquerda, frente, direita e atrás (andando de ré), a pé e no carro. Ritmo pela distância, nota pelo tipo (pessoa, carro andando, carro parado, parede, obstáculo baixo), lado pelo fone, e a nota sobe ou desce quando a coisa se aproxima ou se afasta. Configurável em `Radar` no `gtaAcessivel.json`.
 - NumPad Barra: um toque fala o que tem em volta, dois toques varrem a frente atrás de passagem, segurar fala onde você está e pra onde está virado.
 - Ctrl+NumPad Barra: liga e desliga o radar.
