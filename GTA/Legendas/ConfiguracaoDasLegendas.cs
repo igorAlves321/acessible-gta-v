@@ -8,5 +8,8 @@ namespace GtaAcessivel
 
         /// <summary>Fala também os objetivos da missão, que saem no mesmo lugar da tela.</summary>
         public bool LerObjetivos { get; set; } = true;
+
+        /// <summary>Fala a caixa de ajuda do jogo ("Aperte E pra...") assim que ela aparece.</summary>
+        public bool LerAjudas { get; set; } = true;
     }
 }

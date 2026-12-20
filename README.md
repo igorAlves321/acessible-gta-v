@@ -144,7 +144,7 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Voos:** voo de avião até o waypoint ou entre as pistas, táxi de helicóptero, quem pilota, situação do voo e cancelar (veja a parte dos voos abaixo).
 - **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.
 - **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo.
-- **Legendas:** liga e desliga a leitura das legendas e dos objetivos, e repete a última legenda lida (veja a parte dela abaixo).
+- **Legendas:** liga e desliga a leitura das legendas, dos objetivos e das caixas de ajuda, e repete a última legenda lida (veja a parte dela abaixo).
 - **Seguranças:** chamar e comandar seguranças, e o mordomo, que traz um veículo ou dirige pra você (veja a parte deles abaixo).
 - **Extras:** começar e parar um tumulto, ver a situação dele, achar e apagar fogo, e ligar os incêndios florestais (veja a parte deles abaixo).
 - **Comer, beber e fumar:** um cardápio por grupo, o nível da bebedeira e da cannabis, e cortar os efeitos (veja a parte dele abaixo).
@@ -340,6 +340,7 @@ O mod fala as legendas do jogo assim que elas aparecem: os diálogos das missõe
 - A mesma linha não é lida duas vezes seguidas, a não ser que ela suma da tela e volte.
 - Com o menu de pausa aberto, a leitura espera. Ao fechar, a legenda que estiver na tela é lida.
 - O menu **Legendas** do mod liga e desliga os objetivos e repete a última legenda lida.
+- A caixa de ajuda do jogo ("Aperte E pra entrar") também é lida assim que aparece, uma vez só enquanto ela fica voltando. O botão do jogo vira "uma tecla". "Ler ajuda", no mesmo menu, liga e desliga.
 - Precisa do Script Hook V .NET 3.7.0-nightly de dezembro de 2026 ou mais novo, o mesmo do Resumo. Sem ele, o mod avisa.
 
 ### Idioma
@@ -414,7 +415,8 @@ O `gtaAcessivel.json` fica assim:
   "LeitorDeMenuECelular": true,
   "Legendas": {
     "Ler": true,
-    "LerObjetivos": true
+    "LerObjetivos": true,
+    "LerAjudas": true
   },
   "SonsDosMenus": true,
   "Controle": {
@@ -545,7 +547,7 @@ O `gtaAcessivel.json` fica assim:
 - **SegurarAceleradorColadoEmObstaculo:** com `false`, o assistente não segura o carro parado perto de um obstáculo.
 - **NavegacaoCurvaACurva:** dirigindo com o bipe do alvo ligado, fala as curvas da rota do GPS do jogo ("Vire à esquerda em 120 metros", depois "Vire à esquerda agora"). Com `false`, fica só o bipe.
 - **LeitorDeMenuECelular:** com `false`, o mod não lê o menu de pausa nem o celular, e o Esc, o P e o Start voltam a pausar o jogo.
-- **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos.
+- **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos. `LerAjudas` com `false` para a leitura das caixas de ajuda.
 - **SonsDosMenus:** com `false`, o menu do mod não toca os sons do jogo.
 - **Controle:** `Ligado: false` desliga o menu pelo controle. `Atalho` são os botões que abrem o menu do mod. Segure o primeiro e aperte o outro. Valem R1, R2, R3, L1, L2, L3, A, B, X, Y e os nomes do Xbox (RB, RT, RS, LB, LT, LS).
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.

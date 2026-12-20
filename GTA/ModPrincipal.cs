@@ -83,6 +83,7 @@ namespace GtaAcessivel
             new ParteDoTick("no leitor de menu", TickLeitorDeMenu),
             new ParteDoTick("ao guardar os textos do Resumo", TickHistoricoDoResumo),
             new ParteDoTick("na leitura das legendas", TickLeitorDeLegendas),
+            new ParteDoTick("na leitura das ajudas", TickLeitorDeAjudas),
             new ParteDoTick("na roda de personagens", TickTrocaDePersonagem),
             new ParteDoTick("no leitor de celular", TickLeitorDeCelular),
             new ParteDoTick("no radar", TickRadar),

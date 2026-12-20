@@ -54,6 +54,7 @@ na navegação curva a curva=en la navegación giro a giro
 no leitor de menu=en el lector de menús
 ao guardar os textos do Resumo=al guardar los textos del Resumen
 na leitura das legendas=en la lectura de subtítulos
+na leitura das ajudas=en la lectura de ayudas
 na roda de personagens=en la rueda de personajes
 no leitor de celular=en el lector del teléfono
 no radar=en el radar
@@ -1946,6 +1947,8 @@ Leitura das legendas desligada.=Lectura de subtítulos desactivada.
 Nenhuma legenda lida ainda.=Todavía no se leyó ningún subtítulo.
 Não dá pra ler as legendas: o Script Hook V .NET é antigo.=No se pueden leer los subtítulos: el Script Hook V .NET es antiguo.
 As legendas do jogo estão desligadas, então os diálogos não são lidos. Ligue em Configurações, Tela, Legendas.=Los subtítulos del juego están desactivados, así que los diálogos no se leen. Actívalos en Ajustes, Pantalla, Subtítulos.
+Ler ajuda=Leer ayuda
+Não dá pra ler as ajudas do jogo: o Script Hook V .NET é antigo.=No se pueden leer las ayudas del juego: el Script Hook V .NET es antiguo.
 
 # Textos do próprio jogo, pra quem joga com ele em outro idioma. Nomes próprios ficam de fora.
 jogo:CELL_131=Servicio de emergencias

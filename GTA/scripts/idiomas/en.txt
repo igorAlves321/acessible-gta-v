@@ -54,6 +54,7 @@ na navegação curva a curva=in turn-by-turn navigation
 no leitor de menu=in the menu reader
 ao guardar os textos do Resumo=while saving the texts for the Brief tab
 na leitura das legendas=in subtitle reading
+na leitura das ajudas=in help text reading
 na roda de personagens=in the character wheel
 no leitor de celular=in the phone reader
 no radar=in the radar
@@ -1946,6 +1947,8 @@ Leitura das legendas desligada.=Subtitle reading off.
 Nenhuma legenda lida ainda.=No subtitle read yet.
 Não dá pra ler as legendas: o Script Hook V .NET é antigo.=Can't read subtitles: Script Hook V .NET is too old.
 As legendas do jogo estão desligadas, então os diálogos não são lidos. Ligue em Configurações, Tela, Legendas.=The game's subtitles are off, so dialogue is not read. Turn them on in Settings, Display, Subtitles.
+Ler ajuda=Read help
+Não dá pra ler as ajudas do jogo: o Script Hook V .NET é antigo.=Can't read the game's help text: Script Hook V .NET is too old.
 
 # Textos do próprio jogo, pra quem joga com ele em outro idioma. Nomes próprios ficam de fora.
 jogo:CELL_131=Emergency services
