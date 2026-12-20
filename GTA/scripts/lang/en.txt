@@ -129,6 +129,12 @@ escondido=hidden
 Ninguém nem nenhum veículo no quadro.=No people or vehicles on screen.
 No quadro=On screen
 
+# Vista/HabitoDaPessoa
+fumando=smoking
+bebendo=drinking
+tirando foto=taking a photo
+no celular=on the phone
+
 # Proximidades
 Veículos=Vehicles
 Nenhum veículo por perto.=No vehicles nearby.
