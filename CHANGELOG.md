@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Tumulto: quem gosta do personagem (como uma gangue amiga dele) também fica de fora da escolha de brigões, como já ficava quem o respeita. Antes, um amigo podia virar brigão.
 - Som de tiro na cabeça: agora vale também quando o jogo registra o acerto no ponto de mira da cabeça, e não só no osso dela. Antes, parte dos tiros na cabeça tocava o som de acerto comum.
 - Mira presa: o inimigo que estava exatamente no centro da mira podia ficar de fora da busca, por um erro de arredondamento na conta do ângulo. Agora ele conta como o mais perto do centro.
 - Seguranças: o grupo do jogador tem lugar pra 7 seguidores, e o Chop ou um companheiro de missão também ocupam lugar. Quando o jogo não deixa um segurança entrar no grupo, ele fica parado onde está e o mod diz, interrompendo: "Segurança 3 ficou parado: seu grupo está cheio." (antes ele ficava sem seguir e sem aviso). Nesse caso, o segurança recém-chamado não diz "com você", "Seguir" não diz "Os seguranças seguem você." e "Cessar fogo" diz só "Cessar fogo.". Tudo vai pro log.
