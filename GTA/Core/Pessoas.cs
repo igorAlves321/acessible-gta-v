@@ -27,13 +27,15 @@ namespace GtaAcessivel
         /// <summary>Está no grupo do jogador ou gosta dele, como o Lamar numa missão.</summary>
         public static bool EhCompanheiro(Ped pessoa, Ped eu, int grupoDoJogador)
         {
-            if (EstaNoGrupo(pessoa, grupoDoJogador))
-                return true;
+            return EstaNoGrupo(pessoa, grupoDoJogador) || GostaDe(pessoa, eu);
+        }
 
+        /// <summary>A pessoa respeita ou gosta da outra. Quem só ignora não conta.</summary>
+        public static bool GostaDe(Ped pessoa, Ped outro)
+        {
             // No Script Hook V .NET os nomes estão deslocados: Companion é "respeita",
-            // Respect é "gosta" e Like é "ignora" (veja Relationship.cs dele). Quem só
-            // ignora o jogador não é companheiro.
-            Relationship relacao = pessoa.GetRelationshipWithPed(eu);
+            // Respect é "gosta" e Like é "ignora" (veja Relationship.cs dele).
+            Relationship relacao = pessoa.GetRelationshipWithPed(outro);
             return relacao == Relationship.Companion || relacao == Relationship.Respect;
         }
 

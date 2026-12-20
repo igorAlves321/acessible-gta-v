@@ -121,9 +121,7 @@ namespace GtaAcessivel
             if (pessoa.IsInCombatAgainst(jogador))
                 return true;
 
-            // No SHVDN 3.6 os nomes estão deslocados: Companion é "respeita" e Respect é "gosta".
-            Relationship relacao = pessoa.GetRelationshipWithPed(jogador);
-            return relacao == Relationship.Companion || relacao == Relationship.Respect || relacao == Relationship.Hate;
+            return Pessoas.GostaDe(pessoa, jogador) || pessoa.GetRelationshipWithPed(jogador) == Relationship.Hate;
         }
     }
 }
