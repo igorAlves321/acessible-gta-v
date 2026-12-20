@@ -135,6 +135,19 @@ bebendo=drinking
 tirando foto=taking a photo
 no celular=on the phone
 
+# Vista/GuiaDaVista e Vista/MenuDaVista
+Câmera da missão.=Mission camera.
+{0} atrás da câmera.={0} behind the camera.
+{0} {1}.={0} {1}.
+Alvo no centro, atrás de algo: {0}.=Target at the center, behind something: {0}.
+Alvo no centro: {0}.=Target at the center: {0}.
+Visão térmica.=Thermal vision.
+Tons de guia ligados.=Guide tones on.
+Tons de guia desligados.=Guide tones off.
+Vista=View
+Guiar até o alvo nas câmeras=Guide to the target in cameras
+Tons de guia=Guide tones
+
 # Proximidades
 Veículos=Vehicles
 Nenhum veículo por perto.=No vehicles nearby.

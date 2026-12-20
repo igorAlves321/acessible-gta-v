@@ -135,6 +135,19 @@ bebendo=bebiendo
 tirando foto=sacando una foto
 no celular=con el móvil
 
+# Vista/GuiaDaVista e Vista/MenuDaVista
+Câmera da missão.=Cámara de la misión.
+{0} atrás da câmera.={0} detrás de la cámara.
+{0} {1}.={0} {1}.
+Alvo no centro, atrás de algo: {0}.=Objetivo en el centro, detrás de algo: {0}.
+Alvo no centro: {0}.=Objetivo en el centro: {0}.
+Visão térmica.=Visión térmica.
+Tons de guia ligados.=Tonos de guía activados.
+Tons de guia desligados.=Tonos de guía desactivados.
+Vista=Vista
+Guiar até o alvo nas câmeras=Guiar hasta el objetivo en las cámaras
+Tons de guia=Tonos de guía
+
 # Proximidades
 Veículos=Vehículos
 Nenhum veículo por perto.=Ningún vehículo cerca.

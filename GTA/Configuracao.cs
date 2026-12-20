@@ -91,6 +91,9 @@ namespace GtaAcessivel
         /// <summary>Seguranças e mordomo.</summary>
         public ConfiguracaoDosSegurancas Segurancas { get; set; } = new ConfiguracaoDosSegurancas();
 
+        /// <summary>Achar coisas pela vista: o guia até o alvo nas câmeras de olhar.</summary>
+        public ConfiguracaoDaVista Vista { get; set; } = new ConfiguracaoDaVista();
+
         /// <summary>Voos de avião e táxi de helicóptero.</summary>
         public ConfiguracaoDosVoos Voos { get; set; } = new ConfiguracaoDosVoos();
 
@@ -173,6 +176,8 @@ namespace GtaAcessivel
                     lida.Voos = new ConfiguracaoDosVoos();
                 if (lida.Legendas == null)
                     lida.Legendas = new ConfiguracaoDasLegendas();
+                if (lida.Vista == null)
+                    lida.Vista = new ConfiguracaoDaVista();
 
                 if (lida.Controle == null)
                     lida.Controle = new ConfiguracaoDoControle();
