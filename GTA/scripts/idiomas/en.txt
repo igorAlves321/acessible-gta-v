@@ -533,6 +533,7 @@ prende brigões=arrests rioters
 breve=brief
 detalhado=detailed
 Comentário do tumulto=Riot commentary
+Alarmes de carro no tumulto=Car alarms in the riot
 Polícia no tumulto=Police at the riot
 
 # Extras/PoliciaDoTumulto

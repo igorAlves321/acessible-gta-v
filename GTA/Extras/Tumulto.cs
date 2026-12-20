@@ -14,6 +14,7 @@ namespace GtaAcessivel
     /// - PoliciaDoTumulto, ChamadaDaPolicia e PrisaoDeBrigao: a polícia do tumulto.
     /// - TirosNoTumulto: de onde vêm os tiros, e quem sacou arma perto.
     /// - BoletimDoTumulto: o resumo falado quando a situação muda.
+    /// - AlarmesDoTumulto: alarmes de carro disparando por perto.
     /// - GuardaDoTumulto: quando ele se desliga sozinho pra proteger o jogador.
     /// </summary>
     public sealed class Tumulto
@@ -48,6 +49,7 @@ namespace GtaAcessivel
         private readonly PoliciaDoTumulto _policia;
         private readonly GuardaDoTumulto _protecao = new GuardaDoTumulto();
         private readonly BoletimDoTumulto _boletim = new BoletimDoTumulto();
+        private readonly AlarmesDoTumulto _alarmes = new AlarmesDoTumulto();
 
         private bool _ativo;
         private int _comecouEm;
@@ -146,6 +148,9 @@ namespace GtaAcessivel
             if (_xingamento.Passou(agora))
                 AlguemXinga();
 
+            if (Opcoes.AlarmesNoTumulto)
+                _alarmes.Tick(Eu, _fase, agora);
+
             _policia.Tick(Eu, _brigas, _fase, Opcoes.PoliciaNoTumulto, _procurado, calado, agora);
 
             // Mesmo calado: tiro por perto é perigo. Os estalos são som de combate, no volume dele.
@@ -161,6 +166,7 @@ namespace GtaAcessivel
             Limpeza.Tentar("a polícia do tumulto", _policia.Desfazer);
             Limpeza.Tentar("as brigas do tumulto", _brigas.Desfazer);
             Limpeza.Tentar("o aviso de tiros do tumulto", _tiros.Zerar);
+            Limpeza.Tentar("os alarmes de carro do tumulto", _alarmes.Desfazer);
             _boletim.Zerar();
         }
 

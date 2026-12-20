@@ -29,5 +29,8 @@ namespace GtaAcessivel
 
         /// <summary>O quanto o mod comenta o tumulto: fases, brigas e o boletim quando a situação muda.</summary>
         public ComentarioDoTumulto ComentarioDoTumulto { get; set; } = ComentarioDoTumulto.Breve;
+
+        /// <summary>Durante o tumulto, alarmes disparam em carros parados entre 25 e 70 metros.</summary>
+        public bool AlarmesNoTumulto { get; set; } = true;
     }
 }

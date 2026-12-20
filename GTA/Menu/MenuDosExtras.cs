@@ -31,6 +31,11 @@ namespace GtaAcessivel
                 Opcoes.ComentarioDoTumulto = valor;
                 Configuracao.Atual.Salvar();
             }, OpcoesDoTumulto.Nome),
+            ItemDeMenu.Opcao("Alarmes de carro no tumulto", () => Opcoes.AlarmesNoTumulto, ligado =>
+            {
+                Opcoes.AlarmesNoTumulto = ligado;
+                Configuracao.Atual.Salvar();
+            }),
             new ItemDeMenu("Fogo mais perto", ApagadorDeFogo.MaisPerto),
             ItemDeMenu.Comando("Apagar fogo em volta", apagador.Apagar),
             ItemDeMenu.Opcao("Aviso de fogo", () => Opcoes.AvisarFogo, MudarAvisoDeFogo),

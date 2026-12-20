@@ -533,6 +533,7 @@ prende brigões=arresta a los alborotadores
 breve=breve
 detalhado=detallado
 Comentário do tumulto=Comentarios del disturbio
+Alarmes de carro no tumulto=Alarmas de coche en el disturbio
 Polícia no tumulto=Policía en el disturbio
 
 # Extras/PoliciaDoTumulto
