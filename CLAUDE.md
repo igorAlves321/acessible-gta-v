@@ -57,6 +57,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Carregar um modelo sem travar | `CargaDeModelo` |
 | Apagar várias coisas sem um erro parar o resto | `Limpeza.Tentar` |
 | Fazer uma pessoa dirigir até um ponto | `RotaDeCarro` (em `GTA/Piloto/`) |
+| Casa, loja de armas, hospital e outros lugares fixos | `LugaresUteis` |
 | Saber quando desfazer o que o mod mudou (morte, prisão, troca, cena, missão) | `Interrupcao` |
 | Rodar algo no tick sem que um erro cale o resto | `ParteDoTick` |
 | Só acreditar numa condição que dura N ms | `Persistencia` |
@@ -96,7 +97,7 @@ dotnet build -c Release
 - `GTA/Core/Log.cs` e `Caminhos.cs`: log em `ModSettings\gtaAcessivel.log`, e as pastas.
 - O resto do `GTA/Core/` está na tabela de "Como o código é escrito".
 - `GTA/Radar/`: `Radar.cs` (ciclo), `RadarVarredura.cs`, `RadarBipes.cs` e `RadarConsulta.cs`, mais as classes que só o radar usa.
-- `GTA/Piloto/`: `PilotoAutomatico.cs` (ligar, desligar, destino, motivo) e uma classe por jeito de ir, filhas de `JeitoDeIr`. Jeito novo é uma classe e uma linha em `_jeitosDeIr`.
+- `GTA/Piloto/`: `PilotoAutomatico.cs` (ligar, desligar, destino, motivo) e uma classe por jeito de ir, filhas de `JeitoDeIr`. Jeito novo é uma classe e uma linha em `_jeitosDeIr`. Manobra (estacionar, engatar reboque) é uma filha de `JeitoDeVeiculo` com `Destino => DestinoDoJeito.Proprio` e `Serve => false`, ligada por `LigarManobra` (`Manobras.cs`) e um item no `MenuDoPiloto`.
 - `GTA/Direcao/`: assistente de direção, um arquivo por assunto (a lista está no topo do `AssistenteDeDirecao.cs`).
 - `GTA/Segurancas/`: seguranças e mordomo. `CentralDeSegurancas` recebe as ordens; serviço novo do mordomo é uma classe filha de `ServicoDoMordomo`.
 - `GTA/MenuDePausa/`: `LeitorDeMenu.cs` (abrir, fechar, conferir), `LeituraDoMenuDePausa` (do aviso do jogo pro texto da linha), `AbasDoMenuDePausa`, `ValoresDoMenu` e as tabelas: `TelasDoMenu`, `ConfiguracoesDoJogo` e `TeclasDoJogo`. Opção nova é uma linha na tabela. O conteúdo de cada categoria é uma classe filha de `ConteudoDoMenu` e uma linha em `ConteudosDoMenu`; o mapa é o `MapaDoMenu`.
