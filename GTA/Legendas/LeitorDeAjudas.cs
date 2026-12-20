@@ -22,16 +22,23 @@ namespace GtaAcessivel
         private readonly Intervalo _lerAjudas = new Intervalo(IntervaloDasAjudasMs);
         private readonly NovaLegenda _novaAjuda = new NovaLegenda(AjudaForaDaTelaMs);
         private readonly Persistencia _caixaDeAjuda = new Persistencia();
-        private bool _avisouSemLeituraDeAjudas;
 
         private void TickLeitorDeAjudas()
         {
-            if (!Legendas.LerAjudas || MenuDePausaAberto || !_lerAjudas.Passou(Relogio.Agora))
+            if (!Legendas.LerAjudas || MenuDePausaAberto)
+            {
+                // Sem conferir a caixa por um tempo, a contagem de antes valeria como se ela nunca tivesse sumido.
+                _caixaDeAjuda.Zerar();
+                return;
+            }
+
+            if (!_lerAjudas.Passou(Relogio.Agora))
                 return;
 
+            // O mesmo aviso das legendas, uma vez só pras duas.
             if (!TextosNaTela.DaPraLer)
             {
-                AvisarSemLeituraDeAjudas();
+                AvisarSemLeituraDeLegendas();
                 return;
             }
 
@@ -48,18 +55,6 @@ namespace GtaAcessivel
             string texto = TextoCruDoJogo.Limpar(cru);
             if (texto.Length > 0)
                 Fala.Pedir(texto);
-        }
-
-        private void AvisarSemLeituraDeAjudas()
-        {
-            if (_avisouSemLeituraDeAjudas)
-                return;
-
-            _avisouSemLeituraDeAjudas = true;
-            Log.Erro("Ajudas: esta versão do Script Hook V .NET não tem Screen.HelpTextMessage. "
-                + "Precisa da 3.7.0-nightly de dezembro de 2026 ou mais nova.");
-            Fala.Pedir(Texto.De("Não dá pra ler as ajudas do jogo: o Script Hook V .NET é antigo."),
-                PrioridadeDaFala.Critica);
         }
     }
 }

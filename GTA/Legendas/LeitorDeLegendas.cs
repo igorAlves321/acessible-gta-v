@@ -99,7 +99,7 @@ namespace GtaAcessivel
                 return;
 
             _avisouSemLeituraDeLegendas = true;
-            Log.Erro("Legendas: esta versão do Script Hook V .NET não tem Screen.SubtitleMessage. "
+            Log.Erro("Legendas e ajudas: esta versão do Script Hook V .NET não tem Screen.SubtitleMessage e HelpTextMessage. "
                 + "Precisa da 3.7.0-nightly de dezembro de 2026 ou mais nova.");
             Fala.Pedir(TextoSemLeituraDeLegendas(), PrioridadeDaFala.Critica);
         }
@@ -117,7 +117,7 @@ namespace GtaAcessivel
         }
 
         private static string TextoSemLeituraDeLegendas() =>
-            Texto.De("Não dá pra ler as legendas: o Script Hook V .NET é antigo.");
+            Texto.De("Não dá pra ler as legendas e as ajudas: o Script Hook V .NET é antigo.");
 
         private static string TextoLegendasDoJogoDesligadas() =>
             Texto.De("As legendas do jogo estão desligadas, então os diálogos não são lidos. Ligue em Configurações, Tela, Legendas.");
