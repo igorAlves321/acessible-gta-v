@@ -26,9 +26,11 @@ namespace GtaAcessivel
             }
         }
 
-        /// <summary>Dá as armas e deixa a principal na mão. Serve também pra trocar a arma de quem já está na equipe.</summary>
+        /// <summary>Tira as armas que ele tinha, dá as novas e deixa a principal na mão. Serve também pra trocar.</summary>
         public static void Armar(Ped pessoa, ArmaDosSegurancas arma)
         {
+            // Sem isso, quem trocou de fuzil pra pistola continuaria escolhendo o fuzil.
+            pessoa.Weapons.RemoveAll();
             WeaponHash principal = Principal(arma);
             if (principal != ArmaDoCarro)
                 pessoa.Weapons.Give(ArmaDoCarro, Municao, false, true);
