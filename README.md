@@ -172,6 +172,8 @@ Andando a pé, o mod avisa sozinho:
 - **Portas e itens de pegar por perto**, desligados de fábrica. Arma no chão é dita pelo nome; os outros itens, só como "Item pra pegar".
 - **Lugares úteis**, ao passar a 40 metros: casa, loja de armas, hospital, delegacia, lojas, oficina, garagem e os outros do menu "Teleporte". Fala o nome, a distância e o lado, uma vez cada, sem interromper o leitor.
 
+No veículo, ele avisa quando a lataria, o motor ou o tanque cai abaixo de 75%, 50%, 25% e 10% ("Motor, 48%.").
+
 Ligue ou desligue cada um no menu "Avisos a pé".
 
 ### Seguranças e mordomo
@@ -398,6 +400,7 @@ O `gtaAcessivel.json` fica assim:
     "AvisarLugaresUteis": true,
     "AvisarLadeira": true,
     "AvisarProfundidade": true,
+    "AvisarDanoDoVeiculo": true,
     "QuedaMinima": 1.5,
     "VolumeDosTons": 0.5,
     "AnotarFolegoNoLog": true

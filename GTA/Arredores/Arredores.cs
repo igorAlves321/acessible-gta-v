@@ -3,8 +3,9 @@ using GTA;
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Perigos e coisas úteis pra quem anda a pé. Este arquivo tem só o ciclo;
-    /// cada aviso está no seu arquivo, e aviso novo é uma linha em AvisosDosArredores.
+    /// Perigos e coisas úteis pra quem anda a pé, e alguns que valem também no
+    /// veículo. Este arquivo tem só o ciclo; cada aviso está no seu arquivo, e
+    /// aviso novo é uma linha em AvisosDosArredores ou em AvisosEmQualquerLugar.
     /// </summary>
     public partial class ModPrincipal
     {
@@ -22,10 +23,27 @@ namespace GtaAcessivel
             new ParteDoTick("no aviso de profundidade", TickProfundidade),
         };
 
+        private ParteDoTick[] _avisosEmQualquerLugar;
+
+        /// <summary>Os que valem também no veículo. Aviso novo assim é uma linha aqui.</summary>
+        private ParteDoTick[] AvisosEmQualquerLugar => _avisosEmQualquerLugar ??= new[]
+        {
+            new ParteDoTick("no aviso de dano do veículo", TickDanoDoVeiculo),
+        };
+
         /// <summary>Chamado a cada tick pelo ModPrincipal.</summary>
         private void TickArredores()
         {
-            if (!PodeUsarRadarAgora() || MenuDePausaAberto || Game.Player.Character.IsInVehicle())
+            if (!PodeUsarRadarAgora() || MenuDePausaAberto)
+            {
+                PararAvisoDeChao();
+                return;
+            }
+
+            foreach (ParteDoTick aviso in AvisosEmQualquerLugar)
+                aviso.Rodar();
+
+            if (Game.Player.Character.IsInVehicle())
             {
                 PararAvisoDeChao();
                 return;

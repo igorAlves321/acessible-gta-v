@@ -77,6 +77,8 @@ Os sons: um tom limpo que sobe quer dizer que tem algo à frente. Um zumbido que
 
 Pra parar com segurança, use "Encostar o carro" no menu "Direção".
 
+Quando o carro apanha, o mod diz a parte e quanto resta: "Motor, 48%." Ele avisa abaixo de 75%, 50%, 25% e 10%, pra lataria, motor e tanque. Desliga em "Dano do veículo", no menu "Avisos a pé".
+
 ## Se algo der errado
 
 - **Carro preso:** dê ré. Se não sair, use "Desvirar veículo" ou "Reparar veículo" no menu "Funções".

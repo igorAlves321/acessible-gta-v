@@ -36,6 +36,9 @@ namespace GtaAcessivel
         /// <summary>Debaixo d'água, fala a profundidade a cada 2 metros e avisa a volta à superfície.</summary>
         public bool AvisarProfundidade { get; set; } = true;
 
+        /// <summary>No veículo, fala quando lataria, motor ou tanque cai abaixo de 75%, 50%, 25% e 10%.</summary>
+        public bool AvisarDanoDoVeiculo { get; set; } = true;
+
         /// <summary>Volume dos tons destes avisos, de 0 a 1. Zero deixa só a fala.</summary>
         public float VolumeDosTons { get; set; } = 0.5f;
 

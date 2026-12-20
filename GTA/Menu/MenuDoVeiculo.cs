@@ -8,8 +8,6 @@ namespace GtaAcessivel
     /// <summary>Estado do veículo em que você está. A pé, todo item diz "sem veículo".</summary>
     public static class MenuDoVeiculo
     {
-        // Motor, lataria e tanque vão até 1000 no jogo. Motor abaixo de 0 pega fogo.
-        private const float SaudeCheia = 1000f;
         private const float KmhPorMetroPorSegundo = 3.6f;
 
         // Números do native pra cada roda. Uma roda que o veículo não tem nunca está furada.
@@ -19,8 +17,8 @@ namespace GtaAcessivel
             Item("Velocidade", v => Texto.De("{0} quilômetros por hora", (int)Math.Round(v.Speed * KmhPorMetroPorSegundo))),
             Item("Veículo", Veiculos.Nome),
             Item("Motor", Motor),
-            Item("Lataria", v => Numeros.Porcentagem(v.BodyHealth, SaudeCheia)),
-            Item("Tanque", v => Numeros.Porcentagem(v.PetrolTankHealth, SaudeCheia)),
+            Item("Lataria", v => Numeros.Porcentagem(v.BodyHealth, Veiculos.SaudeCheia)),
+            Item("Tanque", v => Numeros.Porcentagem(v.PetrolTankHealth, Veiculos.SaudeCheia)),
             Item("Pneus", Pneus),
             Item("Posição", Posicao),
             Item("Faróis", v => v.AreLightsOn ? Texto.De("ligados") : Texto.De("desligados")),
@@ -44,7 +42,7 @@ namespace GtaAcessivel
             if (veiculo.EngineHealth < 0f)
                 return Texto.De("pegando fogo");
 
-            string saude = Numeros.Porcentagem(veiculo.EngineHealth, SaudeCheia);
+            string saude = Numeros.Porcentagem(veiculo.EngineHealth, Veiculos.SaudeCheia);
             return (veiculo.IsEngineRunning ? Texto.De("ligado") : Texto.De("desligado")) + ", " + saude;
         }
 
