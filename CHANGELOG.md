@@ -63,6 +63,7 @@
 - Correção: o piloto a pé não para mais longe de um destino que já estava perto.
 - Correção: a mira presa não segura mais em inimigo escondido atrás de um carro. Se só a cabeça aparece, mira nela.
 - Correção: o leitor de celular lê o aparelho que está na mão, e não mais o da marca do personagem. No prólogo ele pedia ao jogo um celular que não existia ali.
+- Avisos a pé: passando a 40 metros de casa, loja de armas, hospital, delegacia, lojas, oficina, garagem e outros lugares do mapa, o mod diz o nome, a distância e o lado, uma vez cada. Opção nova "Lugares úteis", ligada de fábrica.
 
 ## 0.1.0 (não testada no jogo)
 

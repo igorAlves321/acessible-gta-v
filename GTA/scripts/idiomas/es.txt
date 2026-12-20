@@ -132,6 +132,7 @@ no aviso de veículo vindo=en el aviso de vehículo que viene
 no aviso de lugar fechado e escada de mão=en el aviso de interiores y escalera de mano
 no aviso de portas e itens=en el aviso de puertas y objetos
 no aviso de fôlego=en el aviso de aliento
+no aviso de lugares úteis=en el aviso de lugares útiles
 
 # Arredores/AvisoDeChao
 O aviso de queda e água está sem resposta do jogo.=El aviso de caída y agua no recibe respuesta del juego.
@@ -161,6 +162,7 @@ Veículo vindo=Vehículo que viene
 Lugar fechado=Interiores
 Escada de mão=Escalera de mano
 Itens=Objetos para recoger
+Lugares úteis=Lugares útiles
 sim=sí
 não=no
 

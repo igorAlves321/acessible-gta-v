@@ -132,6 +132,7 @@ no aviso de veículo vindo=in the approaching vehicle alert
 no aviso de lugar fechado e escada de mão=in the indoors and ladder alert
 no aviso de portas e itens=in the door and item alert
 no aviso de fôlego=in the breath alert
+no aviso de lugares úteis=in the useful places alert
 
 # Arredores/AvisoDeChao
 O aviso de queda e água está sem resposta do jogo.=The drop and water alert is getting no answer from the game.
@@ -161,6 +162,7 @@ Veículo vindo=Approaching vehicle
 Lugar fechado=Indoors
 Escada de mão=Ladder
 Itens=Items
+Lugares úteis=Useful places
 sim=yes
 não=no
 

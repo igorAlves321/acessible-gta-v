@@ -27,6 +27,9 @@ namespace GtaAcessivel
         /// <summary>Fala os itens de pegar que aparecem perto.</summary>
         public bool AvisarItens { get; set; } = false;
 
+        /// <summary>Fala casa, hospital, loja de armas e outros lugares do mapa quando você passa perto.</summary>
+        public bool AvisarLugaresUteis { get; set; } = true;
+
         /// <summary>Volume dos tons destes avisos, de 0 a 1. Zero deixa só a fala.</summary>
         public float VolumeDosTons { get; set; } = 0.5f;
 
