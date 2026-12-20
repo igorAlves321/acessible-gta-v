@@ -883,6 +883,7 @@ Buzinar o veículo do mordomo=Tocar el claxon del vehículo del mayordomo
 Bipe do mordomo=Pitido del mayordomo
 Mordomo, dirija até o waypoint=Mayordomo, conduce hasta el punto de ruta
 Mordomo, venha me buscar de carro=Mayordomo, ven a buscarme en coche
+Mordomo, venha me buscar de helicóptero=Mayordomo, ven a buscarme en helicóptero
 Velocidade do mordomo=Velocidad del mayordomo
 Parar o serviço do mordomo=Parar el servicio del mayordomo
 Mandar um embora=Despedir a uno
@@ -975,6 +976,18 @@ Você desceu. O mordomo encerrou o resgate.=Te bajaste. El mayordomo terminó el
 de carro=en coche
 Saia da água pro mordomo buscar você de carro.=Sal del agua para que el mayordomo te busque en coche.
 Vá pra rua pro mordomo buscar você.=Sal a la calle para que el mayordomo te busque.
+
+# Segurancas/ResgateDeHelicoptero
+de helicóptero=en helicóptero
+O mordomo parou o serviço e voltou pra perto de você.=El mayordomo paró el servicio y volvió contigo.
+O mordomo vai pousar aqui perto.=El mayordomo va a aterrizar aquí cerca.
+Saia da água pro helicóptero pousar perto de você.=Sal del agua para que el helicóptero aterrice cerca de ti.
+Saia pra um lugar aberto pro helicóptero pousar.=Ve a un lugar abierto para que el helicóptero aterrice.
+Não achei onde pousar perto de você. O mordomo voltou. Vá pra um lugar aberto e peça de novo.=No encontré dónde aterrizar cerca de ti. El mayordomo volvió. Ve a un lugar abierto y pídelo de nuevo.
+Pousamos. Waypoint a {0}.=Aterrizamos. Punto de ruta a {0}.
+Não achei onde pousar perto do waypoint. Parado no ar. Marque outro waypoint.=No encontré dónde aterrizar cerca del punto de ruta. Quieto en el aire. Marca otro punto de ruta.
+O mordomo pousou e parou o serviço.=El mayordomo aterrizó y paró el servicio.
+Não achei onde pousar aqui. Parado no ar. Marque um waypoint pra pousar lá.=No encontré dónde aterrizar aquí. Quieto en el aire. Marca un punto de ruta para aterrizar allí.
 
 # Iniciador/Programa
 O GTA V já está aberto.=GTA V ya está abierto.

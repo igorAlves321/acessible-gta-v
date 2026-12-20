@@ -50,6 +50,7 @@ namespace GtaAcessivel
             }),
             ItemDeMenu.Comando("Mordomo, dirija até o waypoint", central.LevarAoWaypoint),
             ItemDeMenu.Comando("Mordomo, venha me buscar de carro", central.ResgatarDeCarro),
+            ItemDeMenu.Comando("Mordomo, venha me buscar de helicóptero", central.ResgatarDeHelicoptero),
             ItemDeMenu.Comando("Velocidade do mordomo", () => TrocarVelocidade(central), LerVelocidade),
             ItemDeMenu.Comando("Parar o serviço do mordomo", central.PararServico),
             ItemDeMenu.Comando("Mandar um embora", central.MandarUmEmbora),

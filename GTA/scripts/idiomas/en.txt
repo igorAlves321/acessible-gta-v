@@ -883,6 +883,7 @@ Buzinar o veículo do mordomo=Honk the butler's vehicle
 Bipe do mordomo=Butler beacon
 Mordomo, dirija até o waypoint=Butler, drive to the waypoint
 Mordomo, venha me buscar de carro=Butler, pick me up by car
+Mordomo, venha me buscar de helicóptero=Butler, pick me up by helicopter
 Velocidade do mordomo=Butler's speed
 Parar o serviço do mordomo=Stop the butler's job
 Mandar um embora=Send one away
@@ -975,6 +976,18 @@ Você desceu. O mordomo encerrou o resgate.=You got off. The butler ended the pi
 de carro=by car
 Saia da água pro mordomo buscar você de carro.=Get out of the water so the butler can pick you up by car.
 Vá pra rua pro mordomo buscar você.=Go outside so the butler can pick you up.
+
+# Segurancas/ResgateDeHelicoptero
+de helicóptero=by helicopter
+O mordomo parou o serviço e voltou pra perto de você.=The butler stopped the job and came back to you.
+O mordomo vai pousar aqui perto.=The butler will land nearby.
+Saia da água pro helicóptero pousar perto de você.=Get out of the water so the helicopter can land near you.
+Saia pra um lugar aberto pro helicóptero pousar.=Go to an open place so the helicopter can land.
+Não achei onde pousar perto de você. O mordomo voltou. Vá pra um lugar aberto e peça de novo.=I found no place to land near you. The butler came back. Go to an open place and ask again.
+Pousamos. Waypoint a {0}.=We landed. Waypoint {0} away.
+Não achei onde pousar perto do waypoint. Parado no ar. Marque outro waypoint.=I found no place to land near the waypoint. Hovering. Set another waypoint.
+O mordomo pousou e parou o serviço.=The butler landed and stopped the job.
+Não achei onde pousar aqui. Parado no ar. Marque um waypoint pra pousar lá.=I found no place to land here. Hovering. Set a waypoint to land there.
 
 # Iniciador/Programa
 O GTA V já está aberto.=GTA V is already open.

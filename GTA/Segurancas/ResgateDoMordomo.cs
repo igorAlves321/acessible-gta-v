@@ -30,6 +30,7 @@ namespace GtaAcessivel
         private const float DesnivelPraEmbarcar = 3f;
         private const float MudancaDeWaypoint = 30f;
         private const int BuzinadaDeChegadaMs = 700;
+        private const float AtrasDoJogador = 2f;
 
         private readonly VeiculoDoMordomo _guardado;
         private readonly Func<Vector3?> _waypoint;
@@ -140,6 +141,35 @@ namespace GtaAcessivel
                 PrioridadeDaFala.Critica);
         }
 
+        /// <summary>
+        /// Uma etapa própria do veículo (como pousar antes de parar) que passa na frente
+        /// das etapas comuns. True enquanto ela está em andamento.
+        /// </summary>
+        protected virtual bool ContinuarEtapaPropria() => false;
+
+        /// <summary>
+        /// Larga o serviço sem descer do veículo (no ar ele cairia): o veículo some e o
+        /// mordomo volta pra junto do jogador.
+        /// </summary>
+        protected void DesistirEVoltar(string aviso)
+        {
+            Seguranca mordomo = Mordomo;
+            Largar();
+
+            // Sai antes: apagar o veículo com ele dentro apagaria ele junto.
+            if (mordomo.Vivo)
+            {
+                Ped eu = Jogador;
+                mordomo.Pessoa.Task.ClearAllImmediately();
+                mordomo.Pessoa.Position = eu.Position - eu.ForwardVector * AtrasDoJogador;
+                mordomo.Seguir();
+            }
+
+            _guardado.Soltar();
+
+            Fala.Pedir(aviso, PrioridadeDaFala.Critica);
+        }
+
         /// <summary>Fica parado onde está até o jogador marcar outro waypoint.</summary>
         protected void EsperarOutroWaypoint()
         {
@@ -169,7 +199,7 @@ namespace GtaAcessivel
                 Terminar(Texto.De("O veículo do mordomo quebrou."), PrioridadeDaFala.Critica);
             else if (!AoVolante)
                 Terminar(Texto.De("O mordomo perdeu o controle do veículo."), PrioridadeDaFala.Critica);
-            else
+            else if (!ContinuarEtapaPropria())
                 ContinuarEtapa();
         }
 
