@@ -43,6 +43,7 @@ Estas correções vieram da conferência dos natives e das validações (`audito
    - Ligue o piloto (NumPad asterisco) e o curva a curva: a rota e a distância têm que fazer sentido.
    - Teste também o táxi de helicóptero e o voo até o waypoint.
    - Perto, nada muda.
+   - Waypoint longe no mar, indo de barco (piloto e mordomo de barco): o barco tem que ir até lá.
 3. **Perseguição:** siga um carro no estilo Corrida e desligue. Depois, ligue o piloto comum até um waypoint: ele tem que dirigir calmo.
 4. **Pouso com o piloto de avião:** "Baixando o trem de pouso" sai como antes.
 5. **Pro bPrecise e pra beira da rua:** depois de alguns pousos e de um tempo dirigindo com o assistente, mande o log. As linhas "Pouso em ..." e "Beira da rua: ..." decidem se o avião precisa de pouso preciso e se o lado da rua está certo.
