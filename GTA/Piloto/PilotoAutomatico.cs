@@ -240,7 +240,7 @@ namespace GtaAcessivel
             if (!jogador.Exists() || jogador.IsDead)
                 return Texto.De("Você morreu.");
             if (Function.Call<bool>(Hash.IS_PLAYER_BEING_ARRESTED, Game.Player, true))
-                return Texto.De("Você foi preso.");
+                return Texto.De("A polícia está prendendo você.");
 
             bool jogoNoControle = Game.Player.Character != jogador
                 || !Game.Player.CanControlCharacter

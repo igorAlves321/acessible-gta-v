@@ -348,7 +348,7 @@ atrás=detrás
 o jogo está carregando=el juego está cargando
 o personagem está sendo trocado=se está cambiando de personaje
 você morreu=moriste
-você foi preso=te arrestaron
+a polícia está prendendo você=la policía te está arrestando
 o personagem mudou=cambió el personaje
 começou uma cena=empezó una escena
 começou uma missão=empezó una misión
@@ -1118,7 +1118,7 @@ Erro no piloto automático. Você está no controle.=Error en el piloto automát
 Continuo pro destino anterior.=Sigo hacia el destino anterior.
 Novo destino. {0}.=Nuevo destino. {0}.
 Você morreu.=Moriste.
-Você foi preso.=Te arrestaron.
+A polícia está prendendo você.=La policía te está arrestando.
 O jogo assumiu o controle.=El juego tomó el control.
 Você está no ar.=Estás en el aire.
 Piloto automático desligado. O mod está encerrando.=Piloto automático desactivado. El mod se está cerrando.
@@ -2141,7 +2141,7 @@ Hora e data=Hora y fecha
 Ler legendas=Leer subtítulos
 O piloto automático está desligado.=El piloto automático está apagado.
 Só muda a altura voando.=La altura solo cambia volando.
-Você foi preso. Espere voltar.=Te han detenido. Espera a volver.
+A polícia está prendendo você. Espere voltar.=La policía te está arrestando. Espera a volver.
 Recarregar configuração=Recargar configuración
 
 # Legendas

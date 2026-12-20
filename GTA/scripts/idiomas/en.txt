@@ -348,7 +348,7 @@ atrás=behind
 o jogo está carregando=the game is loading
 o personagem está sendo trocado=the character is being switched
 você morreu=you died
-você foi preso=you were arrested
+a polícia está prendendo você=the police are arresting you
 o personagem mudou=the character changed
 começou uma cena=a cutscene started
 começou uma missão=a mission started
@@ -1118,7 +1118,7 @@ Erro no piloto automático. Você está no controle.=Autopilot error. You are in
 Continuo pro destino anterior.=Continuing to the previous destination.
 Novo destino. {0}.=New destination. {0}.
 Você morreu.=You died.
-Você foi preso.=You were arrested.
+A polícia está prendendo você.=The police are arresting you.
 O jogo assumiu o controle.=The game took control.
 Você está no ar.=You are in the air.
 Piloto automático desligado. O mod está encerrando.=Autopilot off. The mod is shutting down.
@@ -2141,7 +2141,7 @@ Hora e data=Time and date
 Ler legendas=Read subtitles
 O piloto automático está desligado.=The autopilot is off.
 Só muda a altura voando.=Altitude only changes while flying.
-Você foi preso. Espere voltar.=You were arrested. Wait to come back.
+A polícia está prendendo você. Espere voltar.=The police are arresting you. Wait to come back.
 Recarregar configuração=Reload settings
 
 # Legendas
