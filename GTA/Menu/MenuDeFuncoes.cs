@@ -16,15 +16,16 @@ namespace GtaAcessivel
         // Parte vertical do "pra cima" do veículo: 1 é de pé, 0 é de lado, -1 é de cabeça pra baixo.
         private const float InclinacaoDePe = 0.7f;
 
-        /// <param name="daEquipe">Diz se o veículo é dos seguranças ou do mordomo, que nunca explodem.</param>
-        public static MenuFalado Criar(Func<Vehicle, bool> daEquipe) => new MenuFalado("Funções",
+        /// <param name="veiculoDaEquipe">Diz se o veículo é dos seguranças ou do mordomo, que nunca explodem.</param>
+        /// <param name="ehSeguranca">Diz se a pessoa é segurança ou o mordomo, que nenhuma explosão pode pegar.</param>
+        public static MenuFalado Criar(Func<Vehicle, bool> veiculoDaEquipe, Func<Ped, bool> ehSeguranca) => new MenuFalado("Funções",
             ItemDeMenu.Comando("Reparar veículo", () => NoVeiculo(Reparar)),
             ItemDeMenu.Comando("Desvirar veículo", () => NoVeiculo(Desvirar)),
             ItemDeMenu.Comando("Encher vida e colete", () => SePuder(EncherVidaEColete)),
             ItemDeMenu.Comando("Subir nível de procurado", () => SePuder(() => MudarProcurado(1)), LerProcurado),
             ItemDeMenu.Comando("Baixar nível de procurado", () => SePuder(() => MudarProcurado(-1)), LerProcurado),
             ItemDeMenu.Comando("Marcar waypoint aqui", () => SePuder(MarcarWaypointAqui)),
-            ItemDeMenu.Comando("Explodir veículos por perto", () => ExplodirVeiculos(daEquipe)));
+            ItemDeMenu.Comando("Explodir veículos por perto", () => ExplodirVeiculos(veiculoDaEquipe, ehSeguranca)));
 
         private static void SePuder(Action acao)
         {
@@ -113,7 +114,7 @@ namespace GtaAcessivel
             Fala.Pedir(Texto.De("Procurado: {0}.", MenuDoJogador.Estrelas(novo)));
         }
 
-        private static void ExplodirVeiculos(Func<Vehicle, bool> daEquipe)
+        private static void ExplodirVeiculos(Func<Vehicle, bool> veiculoDaEquipe, Func<Ped, bool> ehSeguranca)
         {
             string motivo = MomentoDoJogo.MotivoPraNaoAgirForaDeMissao();
             if (motivo != null)
@@ -122,7 +123,7 @@ namespace GtaAcessivel
                 return;
             }
 
-            ExplosaoDeVeiculos.Resultado resultado = ExplosaoDeVeiculos.Explodir(Game.Player.Character, daEquipe);
+            ExplosaoDeVeiculos.Resultado resultado = ExplosaoDeVeiculos.Explodir(Game.Player.Character, veiculoDaEquipe, ehSeguranca);
             Log.Info("Explodir veículos: " + resultado.Explodidos + " explodidos, "
                 + resultado.PertoDemais + " perto demais.");
             Fala.Pedir(DescreverExplosao(resultado));

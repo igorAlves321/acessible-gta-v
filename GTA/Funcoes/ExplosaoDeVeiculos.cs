@@ -1,15 +1,18 @@
 using System;
 using System.Collections.Generic;
 using GTA;
+using GTA.Math;
 using GTA.Native;
 
 namespace GtaAcessivel
 {
     /// <summary>
     /// Explode os veículos em volta do jogador. Ficam de fora o veículo dele (com o
-    /// reboque e o que ele guincha), os da
-    /// equipe de seguranças, os de missão (que incluem os criados por script), os
-    /// trens e os que levam o jogador, um companheiro ou alguém da história.
+    /// reboque e o que ele guincha), os da equipe de seguranças, os de missão (que
+    /// incluem os criados por script), os trens e os que levam alguém protegido: o
+    /// jogador, um segurança, um companheiro ou alguém da história.
+    /// Nenhuma explosão acontece perto de algo protegido, nem perto de um veículo
+    /// que ficou de fora, que poderia explodir em cadeia.
     /// </summary>
     public static class ExplosaoDeVeiculos
     {
@@ -17,49 +20,87 @@ namespace GtaAcessivel
         public const float Raio = 30f;
 
         // Palpite, a conferir no jogo: um carro explodindo machuca a uns 8 metros.
-        // Mais perto que isso, o jogador cego não teria como se afastar antes.
+        // Mais perto que isso, quem está ali não teria como se afastar antes.
         private const float DistanciaSegura = 10f;
 
         public struct Resultado
         {
             public int Explodidos;
 
-            /// <summary>Podiam explodir, mas estavam perto demais do jogador.</summary>
+            /// <summary>Podiam explodir, mas estavam perto demais de algo protegido.</summary>
             public int PertoDemais;
         }
 
-        /// <param name="daEquipe">Diz se o veículo é dos seguranças ou do mordomo.</param>
-        public static Resultado Explodir(Ped jogador, Func<Vehicle, bool> daEquipe)
+        /// <param name="veiculoDaEquipe">Diz se o veículo é dos seguranças ou do mordomo.</param>
+        /// <param name="ehSeguranca">Diz se a pessoa é segurança ou o mordomo.</param>
+        public static Resultado Explodir(Ped jogador, Func<Vehicle, bool> veiculoDaEquipe, Func<Ped, bool> ehSeguranca)
         {
-            var resultado = new Resultado();
             int grupoDoJogador = Pessoas.GrupoDoJogador();
+            bool Protegida(Ped pessoa) => pessoa == jogador || ehSeguranca(pessoa) || EhDeMissao(pessoa)
+                || Pessoas.EhCompanheiro(pessoa, jogador, grupoDoJogador);
+
+            // Procura além do raio: o que está protegido logo depois dele também não pode ser pego.
+            float alcance = Raio + DistanciaSegura;
             HashSet<int> doJogador = VeiculosDoJogador(jogador);
-            foreach (Vehicle veiculo in World.GetNearbyVehicles(jogador.Position, Raio))
+            var alvos = new List<Vehicle>();
+            var protegidos = new List<Vector3> { jogador.Position };
+
+            foreach (Vehicle veiculo in World.GetNearbyVehicles(jogador.Position, alcance))
             {
-                if (doJogador.Contains(veiculo.Handle) || !PodeExplodir(veiculo, jogador, grupoDoJogador, daEquipe))
+                if (!veiculo.Exists() || veiculo.IsDead || veiculo.Type == VehicleType.Train)
                     continue;
 
-                if (veiculo.Position.DistanceTo(jogador.Position) < DistanciaSegura)
-                {
-                    resultado.PertoDemais++;
-                    continue;
-                }
-
-                veiculo.Explode();
-                resultado.Explodidos++;
+                if (doJogador.Contains(veiculo.Handle) || VeiculoProtegido(veiculo, veiculoDaEquipe, Protegida))
+                    protegidos.Add(veiculo.Position);
+                else if (veiculo.Position.DistanceTo(jogador.Position) <= Raio)
+                    alvos.Add(veiculo);
             }
 
-            return resultado;
+            foreach (Ped pessoa in World.GetNearbyPeds(jogador.Position, alcance))
+            {
+                if (pessoa.Exists() && !pessoa.IsDead && Protegida(pessoa))
+                    protegidos.Add(pessoa.Position);
+            }
+
+            int pertoDemais = TirarOsPertoDemais(alvos, protegidos);
+            foreach (Vehicle veiculo in alvos)
+                veiculo.Explode();
+
+            return new Resultado { Explodidos = alvos.Count, PertoDemais = pertoDemais };
         }
 
-        private static bool PodeExplodir(Vehicle veiculo, Ped jogador, int grupoDoJogador, Func<Vehicle, bool> daEquipe)
+        private static bool VeiculoProtegido(Vehicle veiculo, Func<Vehicle, bool> veiculoDaEquipe, Func<Ped, bool> protegida)
         {
-            if (!veiculo.Exists() || veiculo.IsDead || veiculo.Type == VehicleType.Train)
-                return false;
-            if (EhDeMissao(veiculo) || daEquipe(veiculo))
-                return false;
+            return EhDeMissao(veiculo) || veiculoDaEquipe(veiculo) || Array.Exists(veiculo.Occupants, pessoa => protegida(pessoa));
+        }
 
-            return Array.TrueForAll(veiculo.Occupants, pessoa => PessoaQualquer(pessoa, jogador, grupoDoJogador));
+        /// <summary>
+        /// Tira dos alvos os que estão perto de algo protegido. Quem sai também
+        /// passa a ser protegido, porque explodir do lado dele o explodiria em cadeia.
+        /// Repete até nenhum sair.
+        /// </summary>
+        /// <returns>Quantos saíram.</returns>
+        private static int TirarOsPertoDemais(List<Vehicle> alvos, List<Vector3> protegidos)
+        {
+            int tirados = 0;
+            bool tirouAlgum = true;
+            while (tirouAlgum)
+            {
+                tirouAlgum = false;
+                for (int i = alvos.Count - 1; i >= 0; i--)
+                {
+                    Vector3 lugar = alvos[i].Position;
+                    if (!protegidos.Exists(protegido => protegido.DistanceTo(lugar) < DistanciaSegura))
+                        continue;
+
+                    protegidos.Add(lugar);
+                    alvos.RemoveAt(i);
+                    tirados++;
+                    tirouAlgum = true;
+                }
+            }
+
+            return tirados;
         }
 
         /// <summary>O veículo atual e o último do jogador, com o reboque e o guinchado de cada um.</summary>
@@ -82,14 +123,6 @@ namespace GtaAcessivel
             }
 
             return doJogador;
-        }
-
-        /// <summary>Gente da rua: nem o jogador, nem companheiro, nem personagem que um script segura.</summary>
-        private static bool PessoaQualquer(Ped pessoa, Ped jogador, int grupoDoJogador)
-        {
-            return pessoa != jogador
-                && !EhDeMissao(pessoa)
-                && !Pessoas.EhCompanheiro(pessoa, jogador, grupoDoJogador);
         }
 
         private static bool EhDeMissao(Entity entidade) =>
