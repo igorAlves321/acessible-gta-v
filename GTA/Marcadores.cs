@@ -370,8 +370,9 @@ namespace GtaAcessivel
                     continue;
 
                 // A lista do Script Hook V .NET traz também os marcadores que o jogo
-                // escondeu do mapa: quem enxerga não vê, então o mod não fala.
-                if (marcador.DisplayType == BlipDisplayType.NoDisplay || marcador.Alpha == 0)
+                // escondeu do mapa: quem enxerga não vê, então o mod não fala. Os que só
+                // aparecem no minimapa ficam: quem enxerga vê eles lá.
+                if (ExibicaoDoMarcador.Escondido(marcador) || marcador.Alpha == 0)
                     continue;
 
                 // O marcador do próprio jogador não é destino.
