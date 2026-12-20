@@ -17,6 +17,9 @@ namespace GtaAcessivel
         // O jogo devolve 100000 quando não acha rota (ruas daquela parte do mapa não carregadas).
         private const float DistanciaQueIndicaFalhaDaRota = 99999f;
 
+        // Daí pra cima, a próxima curva é dita em quilômetros.
+        private const float MetrosNumQuilometro = 1000f;
+
         /// <param name="destino">O destino que o bipe segue, ou null sem destino.</param>
         public static MenuFalado Criar(Func<Vector3?> destino) => new MenuFalado("Navegação",
             ComDestino("Destino", destino, ModPrincipal.DescreverRumo),
@@ -96,8 +99,11 @@ namespace GtaAcessivel
             if (!ModPrincipal.DistanciaDaCurvaValida(metros))
                 return Texto.De("o jogo não achou a rota agora");
 
-            // Pedida na hora, a curva pode estar a quilômetros, na estrada.
-            string ate = TextoDeDistancia.MetrosOuQuilometros(metros);
+            // Número redondo, como nos avisos ("350 metros", não "347"); na
+            // estrada a curva pode estar a quilômetros.
+            string ate = metros < MetrosNumQuilometro
+                ? TextoDeDistancia.MetrosRedondos(metros)
+                : TextoDeDistancia.MetrosOuQuilometros(metros);
             bool fechada = ModPrincipal.CurvaFechada(codigo);
             if (ModPrincipal.CurvaAEsquerda(codigo))
                 return fechada ? Texto.De("curva fechada à esquerda em {0}", ate) : Texto.De("à esquerda em {0}", ate);
