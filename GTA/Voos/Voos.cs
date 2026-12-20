@@ -93,7 +93,6 @@ namespace GtaAcessivel
             ComecarVoo(new VooDeAviao(de, ate, _config.Voos.JogadorPilota, TeleporteDoJogador));
         }
 
-        /// <param name="destinoPorTerra">Onde ir de carro depois do pouso, ou null pra descer na pista.</param>
         /// <summary>Um helicóptero aparece pousado perto do jogador, já com ele a bordo, e leva até o waypoint.</summary>
         private void PedirTaxiDeHelicoptero()
         {
@@ -111,6 +110,7 @@ namespace GtaAcessivel
             ComecarVoo(new TaxiDeHelicoptero(waypoint.Value, LerWaypoint));
         }
 
+        /// <param name="destinoPorTerra">Onde ir de carro depois do pouso, ou null pra descer na pista.</param>
         private void ComecarVoo(ViagemAerea voo, Vector3? destinoPorTerra = null)
         {
             SoltarCarroDoVoo();
