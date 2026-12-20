@@ -52,8 +52,9 @@ namespace GtaAcessivel
 
             Ped eu = Game.Player.Character;
             bool podeVigiar = eu.Exists() && !eu.IsDead && !MomentoDoJogo.JogoNoControle;
-            bool escondido = podeVigiar && !eu.IsInVehicle() && Function.Call<bool>(Hash.GET_PED_STEALTH_MOVEMENT, eu);
-            AvisarSeMudouOJeitoDeAndar(podeVigiar, escondido);
+            bool aPe = podeVigiar && !eu.IsInVehicle();
+            bool escondido = aPe && Function.Call<bool>(Hash.GET_PED_STEALTH_MOVEMENT, eu);
+            AvisarSeMudouOJeitoDeAndar(aPe, escondido);
 
             if (!podeVigiar || !(escondido || _furtividadeSempre))
             {
@@ -67,12 +68,15 @@ namespace GtaAcessivel
             AvisarSeNinguemMaisVe(vigias, agora);
         }
 
-        /// <summary>Quem não enxerga não sabe se o agachar pegou: diz quando muda.</summary>
-        private void AvisarSeMudouOJeitoDeAndar(bool podeVigiar, bool escondido)
+        /// <summary>
+        /// Quem não enxerga não sabe se o agachar pegou: diz quando muda. Entrar num
+        /// veículo ou numa cena também tira do agachado, mas aí não vale a fala.
+        /// </summary>
+        private void AvisarSeMudouOJeitoDeAndar(bool aPe, bool escondido)
         {
-            if (!podeVigiar || escondido == _estavaEscondido)
+            if (!aPe || escondido == _estavaEscondido)
             {
-                if (!podeVigiar)
+                if (!aPe)
                     _estavaEscondido = false;
                 return;
             }
