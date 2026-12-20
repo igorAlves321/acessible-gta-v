@@ -43,6 +43,7 @@
 - Menus Teleporte, Criar veículo e Funções (reparar, desvirar, vida e colete, nível de procurado, waypoint aqui). Segurar o NumPad 2 vale um toque só.
 - Menu "Seguranças": chamar seguranças que seguem e defendem você, e um mordomo que traz um veículo ou dirige até o waypoint.
 - Seguranças: até 7 (antes 6), e opções novas no menu e na configuração: limite, roupa (de terno, leão de chácara, vigilante, executivo), arma (pistola, submetralhadora, fuzil, escopeta), formação (solta, em círculo, em linha) e colete (sem, 50% ou 100%). A arma e a formação mudam na hora; a roupa vale pra quem você chamar depois. Com colete zero, "Curar todos" diz que eles estão sem colete.
+- Seguranças, ordem nova "Vão até o waypoint": eles correm até o waypoint (até 300 metros), ficam de guarda lá e cada um avisa quando chega. "Equipe" diz quem ainda está a caminho.
 - Menu "Extras": tumulto na rua em quatro fases, aviso de fogo por perto e no seu veículo, comando de apagar fogo, refrigerante e cerveja.
 - Aviso crítico (queda, piloto, perigo) não é mais cortado por uma fala automática comum logo depois. A resposta a uma tecla continua saindo na hora.
 - O bipe que guia até o alvo agora são dois toques curtos, pra não ser confundido com uma pessoa no radar nem com o aviso do assistente de direção.

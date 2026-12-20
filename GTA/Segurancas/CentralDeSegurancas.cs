@@ -19,6 +19,9 @@ namespace GtaAcessivel
         private const int EsperaPraReporMs = 10000;
         private const float VelocidadeDeParado = 2f; // m/s
 
+        // O caminho a pé só existe perto do jogador: mais longe o jogo não carrega o chão por onde andar.
+        private const float AlcanceAPe = 300f;
+
         private readonly EquipeDeSegurancas _equipe = new EquipeDeSegurancas();
         private readonly VeiculoDoMordomo _veiculo = new VeiculoDoMordomo();
         private readonly ReuniaoDaEquipe _reuniao = new ReuniaoDaEquipe();
@@ -30,10 +33,12 @@ namespace GtaAcessivel
         private readonly EntregaDeVeiculo _entrega;
         private readonly ViagemComMordomo _viagem;
         private readonly ServicoDoMordomo[] _servicos;
+        private readonly Func<Vector3?> _waypoint;
         private Ped _dono;
 
         public CentralDeSegurancas(Func<Vector3?> waypoint)
         {
+            _waypoint = waypoint;
             _criador = new CriadorDeSegurancas(_equipe, _formacao);
             _entrega = new EntregaDeVeiculo(_veiculo);
             _viagem = new ViagemComMordomo(waypoint);
@@ -162,6 +167,8 @@ namespace GtaAcessivel
         private static void Acompanhar(Seguranca seguranca, Ped eu)
         {
             seguranca.ManterPosto();
+            if (seguranca.AcabouDeChegar())
+                Fala.Pedir(Texto.De("{0} chegou ao waypoint.", seguranca.Nome));
             if (seguranca.Ordem != OrdemDoSeguranca.Seguir)
                 return;
 
@@ -236,6 +243,29 @@ namespace GtaAcessivel
             _reuniao.Cancelar();
             Livres().ForEach(s => s.Ficar());
             Fala.Pedir(Texto.De("Os seguranças ficam aqui."));
+        });
+
+        public void MandarAoWaypoint() => ComEquipe(true, () =>
+        {
+            Vector3? destino = _waypoint();
+            string motivo = destino == null ? Texto.De("Marque um waypoint no mapa primeiro.")
+                : Geometria.Distancia2D(Game.Player.Character.Position, destino.Value) > AlcanceAPe
+                    ? Texto.De("O waypoint está longe demais pros seguranças irem a pé. Até {0}.",
+                        TextoDeDistancia.MetrosOuQuilometros(AlcanceAPe))
+                : null;
+            if (motivo != null)
+            {
+                Fala.Pedir(motivo);
+                return;
+            }
+
+            _reuniao.Cancelar();
+            List<Seguranca> livres = Livres();
+            livres.ForEach(s => s.IrPara(destino.Value));
+            string posicao = TextoDePosicao.NoChaoAte(destino.Value);
+            Fala.Pedir(livres.Count == 1
+                ? Texto.De("{0} indo pro waypoint, {1}.", livres[0].Nome, posicao)
+                : Texto.De("{0} seguranças indo pro waypoint, {1}.", livres.Count, posicao));
         });
 
         public void TrazerPraPerto() => ComEquipe(true, () =>

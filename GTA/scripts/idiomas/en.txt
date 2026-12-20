@@ -814,6 +814,10 @@ Os seguranças ficam aqui.=The bodyguards are staying here.
 Você está no ar. Desça primeiro.=You are in the air. Come down first.
 Vida e colete dos seguranças cheios.=Bodyguards' health and armor full.
 Vida dos seguranças cheia. Eles estão sem colete.=Bodyguards' health full. They have no armor.
+O waypoint está longe demais pros seguranças irem a pé. Até {0}.=The waypoint is too far for the bodyguards to walk. Up to {0}.
+{0} indo pro waypoint, {1}.={0} heading to the waypoint, {1}.
+{0} seguranças indo pro waypoint, {1}.={0} bodyguards heading to the waypoint, {1}.
+{0} chegou ao waypoint.={0} reached the waypoint.
 {0} foi embora.={0} left.
 O mordomo não está em serviço.=The butler is not on a job.
 Você não tem mordomo. Chame um segurança primeiro.=You have no butler. Call a bodyguard first.
@@ -862,6 +866,7 @@ Chamar segurança=Call a bodyguard
 Equipe=Team
 Me sigam=Follow me
 Fiquem aqui=Stay here
+Vão até o waypoint=Go to the waypoint
 Trazer todos pra perto=Bring everyone close
 Curar todos=Heal everyone
 Defender=Defend me
@@ -893,6 +898,7 @@ Sem espaço pra trazer {0} aqui.=No space to bring {0} here.
 # Segurancas/Seguranca
 Segurança {0}=Bodyguard {0}
 parado no posto=standing guard
+a caminho do posto=on the way to the post
 {0}, vida {1}, {2}={0}, health {1}, {2}
 
 # Segurancas/ServicoDoMordomo

@@ -23,6 +23,9 @@ namespace GtaAcessivel
         public const int NumeroDoMordomo = 1;
 
         private const float FolgaDoPosto = 4f;
+
+        // Mais longe do posto que isso, ele corre em vez de andar.
+        private const float LongeProPosto = 15f;
         private const int SemPrazo = -1;
 
         private bool _defende = true;
@@ -46,6 +49,9 @@ namespace GtaAcessivel
 
         public VigiaDeAtraso Atraso { get; } = new VigiaDeAtraso();
 
+        /// <summary>Foi mandado pra um lugar e ainda não chegou.</summary>
+        public bool ACaminho { get; private set; }
+
         public bool Vivo => Pessoa.Exists() && !Pessoa.IsDead;
 
         public static string NomeDoNumero(int numero) => numero == NumeroDoMordomo
@@ -56,6 +62,7 @@ namespace GtaAcessivel
         {
             Ordem = OrdemDoSeguranca.Seguir;
             _posto = null;
+            ACaminho = false;
             Atraso.Zerar();
             AplicarDefesa();
             Pessoa.Task.ClearAll();
@@ -70,6 +77,7 @@ namespace GtaAcessivel
         {
             Ordem = OrdemDoSeguranca.Ficar;
             _posto = null;
+            ACaminho = false;
             Atraso.Zerar();
             Pessoa.LeaveGroup();
 
@@ -79,11 +87,20 @@ namespace GtaAcessivel
                 Pessoa.Task.ClearAll();
         }
 
+        /// <summary>Vai a pé até o lugar e fica de guarda lá.</summary>
+        public void IrPara(Vector3 lugar)
+        {
+            Ficar();
+            _posto = lugar;
+            ACaminho = true;
+        }
+
         /// <summary>Sai do grupo e ignora tiro e susto, pra não largar o volante.</summary>
         public void EntrarEmServico()
         {
             Ordem = OrdemDoSeguranca.EmServico;
             _posto = null;
+            ACaminho = false;
             Atraso.Zerar();
             Pessoa.LeaveGroup();
             Pessoa.BlockPermanentEvents = true;
@@ -115,11 +132,30 @@ namespace GtaAcessivel
                 return;
 
             _posto = _posto ?? Pessoa.Position;
-            bool longe = Geometria.Distancia2D(Pessoa.Position, _posto.Value) > FolgaDoPosto;
+            float distancia = Geometria.Distancia2D(Pessoa.Position, _posto.Value);
+            bool longe = distancia > FolgaDoPosto;
             if (longe && !TarefaDoJogo.EstaAtiva(Pessoa, "SCRIPT_TASK_FOLLOW_NAV_MESH_TO_COORD"))
-                Pessoa.Task.GoTo(_posto.Value, SemPrazo);
+                IrAoPosto(distancia > LongeProPosto);
             else if (!longe && !TarefaDoJogo.EstaAtiva(Pessoa, "SCRIPT_TASK_STAND_STILL"))
                 Pessoa.Task.StandStill(SemPrazo);
+        }
+
+        /// <summary>True uma vez só, quando quem estava a caminho chega ao posto.</summary>
+        public bool AcabouDeChegar()
+        {
+            if (!ACaminho || _posto == null || Geometria.Distancia2D(Pessoa.Position, _posto.Value) > FolgaDoPosto)
+                return false;
+
+            ACaminho = false;
+            return true;
+        }
+
+        private void IrAoPosto(bool correndo)
+        {
+            if (correndo)
+                Pessoa.Task.RunTo(_posto.Value, false, SemPrazo);
+            else
+                Pessoa.Task.GoTo(_posto.Value, SemPrazo);
         }
 
         /// <summary>"Mordomo, vida 85%, 4 metros, à direita".</summary>
@@ -128,7 +164,8 @@ namespace GtaAcessivel
             string lugar = Pessoa.IsInVehicle() && jogador.IsInVehicle(Pessoa.CurrentVehicle)
                 ? Texto.De("no seu veículo")
                 : TextoDePosicao.NoChaoAte(Pessoa.Position);
-            string situacao = Ordem == OrdemDoSeguranca.Ficar ? ", " + Texto.De("parado no posto")
+            string situacao = ACaminho ? ", " + Texto.De("a caminho do posto")
+                : Ordem == OrdemDoSeguranca.Ficar ? ", " + Texto.De("parado no posto")
                 : Pessoa.IsInCombat ? ", " + Texto.De("em combate") : "";
             return Texto.De("{0}, vida {1}, {2}", Nome, Pessoas.Vida(Pessoa), lugar) + situacao;
         }
