@@ -285,6 +285,10 @@ peito=pecho
 barriga=barriga
 pernas=piernas
 
+# Combate/MiraEmVeiculosEObjetos
+Esta arma usa uma câmera própria. A mira presa não funciona nela.=Esta arma usa una cámara propia. La mira fija no funciona en ella.
+Prender a mira de dentro do veículo=Fijar la mira desde dentro del vehículo
+
 # Combate/CombateTiros
 Pente baixo, {0}.=Cargador bajo, {0}.
 Pente vazio.=Cargador vacío.

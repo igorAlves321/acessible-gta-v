@@ -16,6 +16,7 @@ namespace GtaAcessivel
         private readonly PuxaoDaCamera _puxaoDaCamera = new PuxaoDaCamera();
         private Ped _alvoDescrito;
         private int _alvoDescritoEm;
+        private int _veiculoDaCameraPropria;
 
         private void TickMira()
         {
@@ -115,16 +116,41 @@ namespace GtaAcessivel
 
         private bool PodePrenderMira()
         {
-            if (!_config.Combate.PrenderMira || !Game.IsControlPressed(Control.Aim) || !Game.Player.IsAiming)
+            if (!_config.Combate.PrenderMira || !InimigosEmDia)
                 return false;
 
             Ped eu = Game.Player.Character;
-            if (eu.IsInVehicle() || !InimigosEmDia)
+            return eu.IsInVehicle() ? PodePrenderDeDentro(eu) : PodePrenderAPe(eu);
+        }
+
+        private static bool PodePrenderAPe(Ped eu)
+        {
+            if (!Game.IsControlPressed(Control.Aim) || !Game.Player.IsAiming)
                 return false;
 
             // O lança-mísseis teleguiado tem a trava dele.
             Weapon arma = eu.Weapons.Current;
             return Armas.EhDeFogo(arma) && arma.Hash != WeaponHash.HomingLauncher;
+        }
+
+        private bool PodePrenderDeDentro(Ped eu)
+        {
+            if (!_config.Combate.PrenderMiraNoVeiculo)
+                return false;
+
+            SituacaoDaMiraDeDentro situacao = MiraDeDentro.Situacao(eu);
+            AvisarCameraPropria(situacao == SituacaoDaMiraDeDentro.CameraPropria, eu.CurrentVehicle);
+            return situacao == SituacaoDaMiraDeDentro.Mira;
+        }
+
+        /// <summary>Uma vez por veículo: repetir a cada mirada vira barulho.</summary>
+        private void AvisarCameraPropria(bool cameraPropria, Vehicle veiculo)
+        {
+            if (!cameraPropria || veiculo == null || veiculo.Handle == _veiculoDaCameraPropria)
+                return;
+
+            _veiculoDaCameraPropria = veiculo.Handle;
+            Fala.Pedir(Texto.De("Esta arma usa uma câmera própria. A mira presa não funciona nela."));
         }
 
         /// <summary>Quem está na mira livre ou na mira automática do jogo. Num veículo, o motorista.</summary>
