@@ -5,9 +5,10 @@ using GTA;
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Com o tumulto ligado, polícia e gangue podem atirar. Tiro que não dá pra
-    /// localizar é o pior que esse recurso pode fazer, então cada tiro por perto
-    /// toca estalos do lado de quem atirou, e o mod diz quem é e onde.
+    /// Enquanto o tumulto dura, presta atenção em quem dispara por perto. Cada
+    /// disparo vira estalos no lado do fone em que a pessoa está e, de tempos em
+    /// tempos, uma fala com quem é e a que distância: o jogador decide pra onde
+    /// sair sem depender de enxergar a arma.
     /// </summary>
     public sealed class TirosNoTumulto
     {

@@ -12,8 +12,8 @@ namespace GtaAcessivel
         // Atributo de combate 5 do jogo: briga em vez de fugir. Gente comum nasce sem ele.
         private const int SempreLutar = 5;
 
-        // Atributo 12: atirar sem olhar, de trás da cobertura. Tiro de quem não aparece não dá pra
-        // localizar, então fica desligado e não volta: a pessoa é da rua e logo some do mundo.
+        // Atributo 12: disparar escondido atrás de uma cobertura. O tumulto é briga de rua, não
+        // tiroteio: desligado, quem tem arma precisa aparecer pra usar, e a briga fica de frente.
         private const int AtirarAsCegas = 12;
 
         // Valores de SET_PED_COMBAT_RANGE e SET_PED_COMBAT_MOVEMENT: de perto, e indo pra cima.
