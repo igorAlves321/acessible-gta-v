@@ -51,6 +51,12 @@ namespace GtaAcessivel
         private SaidaDaPista _saida;
         private int _pousosTentados;
 
+        /// <summary>
+        /// Arremeteu e ainda não saiu da área da aproximação. Logo depois de falhar,
+        /// o avião ainda está ali perto, e um pouso novo na hora repetiria o mesmo erro.
+        /// </summary>
+        private bool _arremetendo;
+
         /// <param name="pistas">As pistas conferidas no mapa, as mesmas dos voos.</param>
         /// <param name="soPousar">True: pousa na pista mais perto do avião, sem olhar o waypoint.</param>
         public PilotoDeAviao(PistasDoMapa pistas, bool soPousar) : base(minimaKmh: 150, inicialKmh: 220, maximaKmh: 400,
@@ -336,6 +342,7 @@ namespace GtaAcessivel
         private void Voar()
         {
             MudarDeFase(Fase.Voando);
+            _arremetendo = false;
             _pistaDoPouso = _destino.NoSentidoDe(Veiculo.Position);
             Vector3 aproximacao = ManobrasDeAviao.PontoDeAproximacao(_pistaDoPouso);
             CalcularAltitude(aproximacao);
@@ -344,7 +351,19 @@ namespace GtaAcessivel
 
         private void ConferirVoo()
         {
-            if (ManobrasDeAviao.HoraDePousar(Veiculo.Position, _pistaDoPouso))
+            bool perto = ManobrasDeAviao.HoraDePousar(Veiculo.Position, _pistaDoPouso);
+            if (_arremetendo)
+            {
+                if (!perto)
+                {
+                    _arremetendo = false;
+                    Log.Info("Piloto de avião: saiu da área da aproximação, o próximo pouso está liberado.");
+                }
+
+                return;
+            }
+
+            if (perto)
                 Pousar();
         }
 
@@ -377,6 +396,7 @@ namespace GtaAcessivel
             if (_pousosTentados < ManobrasDeAviao.TentativasDePouso)
             {
                 Voar();
+                _arremetendo = true;
                 Fala.Pedir(Texto.De("O pouso não deu certo. Arremetendo pra tentar de novo."), PrioridadeDaFala.Critica);
             }
             else
