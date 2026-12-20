@@ -314,7 +314,7 @@ O pause de verdade do GTA V congela o mod, e aí ele não fala nada. Por isso o 
 
 - Dentro do menu, mexa com as setas ou WASD, Enter pra entrar e Backspace ou Esc pra voltar. Esc na barra de abas fecha o menu.
 - Ao abrir ele diz "Menu de pausa. Mapa, aba". Na barra de abas, esquerda e direita dizem o nome da aba.
-- Nas listas de categorias (Resumo, Configurações, Jogo) e nas Estatísticas, ele diz a posição junto do nome: "Áudio, 4 de 12". Nas opções de dentro de uma categoria, ainda não, porque o mod não conhece a lista inteira de cada uma com certeza. "Posição no menu de pausa", no menu **Configurações** do mod, desliga.
+- Nas listas de categorias (Resumo, Configurações, Jogo) e nas Estatísticas, ele diz a posição junto do nome: "Áudio, 4 de 12". Se a linha que o jogo diz não bate com a lista do mod, ele fala só o nome. Nas opções de dentro de uma categoria, ainda não, porque o mod não conhece a lista inteira de cada uma com certeza. "Posição no menu de pausa", no menu **Configurações** do mod, desliga.
 - Em **Configurações**, ele diz a categoria, o nome da opção e o valor: "Legendas: desligado", "Volume da música: 9 de 10". Esquerda e direita mudam e ele fala o valor novo. Cada toque muda um passo, mesmo segurando. Numa lista, Enter também avança.
 - O jogo só grava ao fechar o menu. Nessa hora o mod confere e, se algum valor falado não bateu, diz o certo.
 - Em **Configurar teclas**, ele diz o comando e a tecla principal: "Correr: Shift esquerdo". Enter troca: aperte a tecla nova e ele fala como ficou.
