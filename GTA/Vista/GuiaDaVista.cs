@@ -155,15 +155,17 @@ namespace GtaAcessivel
             if (!TentarAlvoMaisPertoDoCentro(camera, out Blip alvo, out float direita, out float acima, out bool naFrente))
                 return;
 
-            if (!_ondeAlvoDito)
-            {
-                _ondeAlvoDito = true;
-                Fala.Pedir(OndeEstaOAlvo(camera, alvo, direita, acima, naFrente));
-            }
-
             float centro = CentroDoGuia(camera, alvo);
             float doCentro = CameraDaTela.DistanciaDoCentro(direita, acima);
             bool noCentro = naFrente && doCentro <= (_alvoNoCentro == alvo.Handle ? centro * FolgaPraSairDoCentro : centro);
+
+            // Já no centro ao abrir, o "Alvo no centro" abaixo diz tudo.
+            if (!_ondeAlvoDito)
+            {
+                _ondeAlvoDito = true;
+                if (!noCentro)
+                    Fala.Pedir(OndeEstaOAlvo(camera, alvo, direita, acima, naFrente));
+            }
 
             if (noCentro && _alvoNoCentro != alvo.Handle)
             {
