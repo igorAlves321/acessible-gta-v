@@ -503,7 +503,10 @@ O `gtaAcessivel.json` fica assim:
     "RaioDoFogo": 20.0,
     "VolumeDoTomDeFogo": 0.5,
     "IncendiosFlorestais": false,
-    "MinutosEntreIncendios": 5
+    "MinutosEntreIncendios": 5,
+    "QuemBrigaNoTumulto": "SoCivis",
+    "IntensidadeDoTumulto": "Calma",
+    "PoliciaNoTumulto": "Nenhuma"
   },
   "Voos": {
     "JogadorPilota": false
