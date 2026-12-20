@@ -74,7 +74,7 @@ O piloto também funciona a pé, de helicóptero, de avião já voando e de barc
 - **Assistivo:** você dirige, e ele avisa e freia antes de bater.
 - **Completo:** você acelera, e ele segura a faixa, reduz nas curvas e mantém distância.
 
-Os sons: um tom limpo que sobe quer dizer que tem algo à frente. Um zumbido quer dizer freie agora. Um ronco grave quer dizer que você está colado num obstáculo: dê ré.
+Os sons: um tom limpo que sobe quer dizer que tem algo à frente. Um zumbido quer dizer freie agora. Um ronco grave quer dizer que você está colado num obstáculo: dê ré. No menu "Direção", "Tons do assistente" desliga os tons e deixa só as falas, e "Volume dos tons do assistente" muda o volume deles, tocando um exemplo.
 
 Se o carro vai pra água, o mod fala "Água à frente" e toca uma nota grave, mesmo com o assistente desligado. Com o assistente ligado, ele também freia antes. De ré, ele diz "Água atrás". Com barranco, beira de viaduto ou penhasco no caminho, é igual, com "Queda à frente" e uma nota que despenca. Os dois desligam no menu "Direção".
 

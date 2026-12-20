@@ -300,6 +300,8 @@ Os três tons:
 
 Quando ele freia sozinho, fala "Freio automático".
 
+No menu Direção, **Tons do assistente** liga e desliga os tons sem calar as falas (configuração `TonsDoAssistenteDeDirecao`), e **Volume dos tons do assistente** sobe de 25 em 25%, voltando a 25% depois de 100%, e toca um tom de exemplo no volume novo (configuração `VolumeDosTonsDoAssistente`).
+
 No Assistivo e no Completo, o mod também avisa quando você sai da pista, entra na contramão, chega num cruzamento, vai rápido demais pra uma curva forte (só no Assistivo) ou acelera sem sair do lugar. No menu Direção, cada aviso de rua pode ser fala, tom ou desligado; o de carro preso liga e desliga.
 
 **Água à frente:** dirigindo, em qualquer modo e velocidade, o mod olha o caminho que o carro vai fazer (atrás, de ré), seguindo a curva que você já está fazendo. Se o chão vira água funda, ele fala "Água à frente" (ou "Água atrás") e toca uma nota grave, que se repete enquanto o carro vai pra lá. No Assistivo e no Completo, também freia a tempo de parar e, parado na beira, não deixa acelerar pra dentro ("Água à frente. Dê ré."). Ponte, píer e túnel debaixo d'água não contam. Barco e veículo anfíbio ficam de fora. Liga e desliga em "Aviso de água à frente", no menu Direção (vem ligado).
