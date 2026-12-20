@@ -52,8 +52,6 @@ namespace GtaAcessivel
         /// <summary>Leitura do rumo mais velha que isso (menu aberto, frames lentos) não diz a curva de agora.</summary>
         private const int RumoVelhoDemaisMs = 3 * IntervaloDoChaoMs;
 
-        /// <summary>O chão logo depois do obstáculo ainda conta, em metros: o teste da frente mede até a face dele.</summary>
-        private const float AlemDoObstaculo = 1f;
 
         private readonly Intervalo _leituraDoChao = new Intervalo(IntervaloDoChaoMs);
         private readonly Persistencia _aguaNoCaminho = new Persistencia();
@@ -126,12 +124,12 @@ namespace GtaAcessivel
             float alcance = Numeros.Limitar(Math.Abs(velocidade) * SegundosOlhadosNoCaminho,
                 AlcanceMinimoNoCaminho, AlcanceMaximoNoCaminho);
 
-            // Atrás da parede ou do carro que o freio automático já vê, o chão não importa: o carro para antes.
+            // Atrás da parede, da mureta ou do carro que o freio automático já vê, o chão não é caminho.
             if (!deRe && Game.GameTime <= _resultadoValidoAte)
-                alcance = Math.Min(alcance, _distanciaAoObstaculo + AlemDoObstaculo);
+                alcance = Math.Min(alcance, _distanciaAoObstaculo);
 
             bool procurarAgua = _config.Direcao.AvisarAguaAFrente && !AndaNaAgua(veiculo);
-            _perigoDoChao = ChaoNoCaminho.Olhar(partida, rumo, CurvaDoCarro(veiculo, velocidade), alcance,
+            _perigoDoChao = ChaoNoCaminho.Olhar(veiculo, partida, rumo, CurvaDoCarro(veiculo, velocidade), alcance,
                 procurarAgua, _config.Direcao.AvisarQuedaAFrente);
             _chaoLidoDeRe = deRe;
 
