@@ -2604,3 +2604,21 @@ marcador:Vehicle=Vehículo
 marcador:Contact=Contacto
 marcador:Gym=Gimnasio
 marcador:Station=Estación
+
+# Lojas
+Ler os menus de loja=Leer los menús de tienda
+Repetir o menu da loja=Repetir el menú de la tienda
+Não sei ler os menus de loja nesta versão do jogo.=No sé leer los menús de tienda en esta versión del juego.
+Nenhum menu de loja agora.=Ningún menú de tienda ahora.
+Menu vazio.=Menú vacío.
+{0}, {1} de {2}={0}, {1} de {2}
+{0}, muda com {1}={0}, cambia con {1}
+os direcionais=la cruceta
+{0} ou {1}={0} o {1}
+novo=nuevo
+já tem=ya lo tienes
+marcado=marcado
+desmarcado=desmarcado
+bloqueado=bloqueado
+atenção=atención
+em promoção=en oferta

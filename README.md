@@ -115,6 +115,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | Ctrl+NumPad 6 | Um toque: quem está te vendo ou desconfiando. Dois toques: o aviso de quem te vê fica ligado também de pé |
 | Ctrl+NumPad 7 | Liga e desliga o piloto que segue de longe quem você escolheu com NumPad Mais (carro, a pé ou helicóptero) |
 | Ctrl+NumPad 9 | Debaixo d'água: um toque diz profundidade, fundo, ar e onde fica o alvo; dois toques ligam o bipe até o alvo |
+| Ctrl+NumPad menos | Num menu de loja (armas, roupas, máscaras, barbeiro, tatuagem, oficina), repete o título, a linha escolhida, a descrição e os botões |
 | Ctrl+NumPad 4 | Leva o veículo em que você dirige pra rua mais perto, na faixa da direita, virado no sentido do trânsito e parado |
 | Ctrl+NumPad 8, um toque | Voo de precisão: fala a altura do chão e onde está o alvo (distância, direção, lado, se está acima ou abaixo e, se ele anda, se você chega perto) |
 | Ctrl+NumPad 8, dois toques | Liga e desliga os tons de voo: tom de altura e bipe do alvo, voando ou de paraquedas |
@@ -388,6 +389,17 @@ O pause de verdade do GTA V congela o mod, e aí ele não fala nada. Por isso o 
 
 Desligue tudo com `LeitorDeMenuECelular: false`. Aí o Esc volta a pausar normalmente. Ctrl+NumPad 2 (teclas do mod desligadas) também devolve o Esc pro jogo.
 
+### Menus de loja
+
+Na Ammu-Nation, nas lojas de roupa e de máscara, no barbeiro, no estúdio de tatuagem e na Los Santos Customs, o jogo mostra um menu com as setas. O mod lê esse menu:
+
+- Ao abrir: o título, a linha escolhida com tudo o que ela mostra (nome, preço, e o sentido do ícone: "já tem", "novo", "bloqueado", "em promoção", "marcado"), a posição ("2 de 12"), a descrição embaixo e os botões com a tecla de cada um: "Comprar: Enter. Voltar: Backspace." No controle, diz só o nome do botão.
+- Andando com as setas, diz cada linha nova. Quando a descrição muda (por exemplo, sem dinheiro), diz ela. Entrando numa parte nova do menu (o título muda), diz tudo de novo.
+- Linha que o jogo mostra apagada vem com "indisponível". Linha com setas pros lados (cor, modelo) diz com que teclas o valor muda.
+- **Ctrl+NumPad menos** repete tudo. Com o menu de loja aberto, o Esc é da loja e não abre o menu de pausa.
+- Os textos são os do jogo, no idioma dele. Isso lê a memória do menu comum das lojas e só funciona na versão 3889 (a 1.0.3889). "Ler os menus de loja", no menu **Configurações** do mod, liga e desliga.
+- Ainda não lê: o quadro de planejamento dos golpes (escolher o jeito e a equipe) e a escolha do final.
+
 ### Legendas
 
 O mod fala as legendas do jogo assim que elas aparecem: os diálogos das missões, das cenas e das ligações, e os objetivos ("Vá até o carro"). Ele lê o texto que o jogo já mostra na tela, no idioma do jogo, e não tira nada dos arquivos dele.
@@ -495,6 +507,7 @@ O `gtaAcessivel.json` fica assim:
   "NavegacaoCurvaACurva": true,
   "LeitorDeMenuECelular": true,
   "PosicaoNoMenuDePausa": true,
+  "LerMenusDeLoja": true,
   "Legendas": {
     "Ler": true,
     "LerObjetivos": true,
@@ -552,6 +565,7 @@ O `gtaAcessivel.json` fica assim:
     "GuiaNaAgua": "Ctrl+NumPad9",
     "TempoQueFalta": "Ctrl+NumPad3",
     "SeguirDeLonge": "Ctrl+NumPad7"
+    "RepetirMenuDaLoja": "Ctrl+Subtract"
   },
   "Radar": {
     "Ligado": true,
@@ -684,6 +698,7 @@ O `gtaAcessivel.json` fica assim:
 - **NavegacaoCurvaACurva:** dirigindo com o bipe do alvo ligado, fala as curvas da rota do GPS do jogo ("Vire à esquerda em 120 metros", depois "Vire à esquerda agora"), mais cedo quanto mais rápido, e "Dê meia-volta" contra a rota. Com `false`, fica só o bipe.
 - **LeitorDeMenuECelular:** com `false`, o mod não lê o menu de pausa nem o celular, e o Esc, o P e o Start voltam a pausar o jogo.
 - **PosicaoNoMenuDePausa:** com `false`, o leitor do menu de pausa não diz a posição das categorias ("4 de 12").
+- **LerMenusDeLoja:** com `false`, o mod não lê sozinho os menus das lojas (o Ctrl+NumPad menos continua).
 - **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos. `FalarOndeFicaOObjetivo` com `false` cala a fala de onde fica o alvo depois de cada objetivo (o Ctrl+NumPad ponto continua). `LerAjudas` com `false` para a leitura das caixas de ajuda. `AvisarFimDeMissao` com `false` cala "Missão concluída", "Morto", "Preso" e "Missão falhou". `LerTelaDeFalha` com `false` cala a leitura da tela de falha de missão (o Ctrl+NumPad 1 continua). `DescreverCenas` com `false` para a descrição das cenas.
 - **Vista:** `GuiarAteOAlvo` com `false` desliga o guia até o alvo nas câmeras de olhar (o Ctrl+NumPad 8 continua). `TonsDeGuia` com `false` deixa só a fala do guia. `VolumeDosTons` vai de 0 a 1.
 - **SonsDosMenus:** com `false`, o menu do mod não toca os sons do jogo.
@@ -729,6 +744,7 @@ GTA/                      o projeto do mod
   Extras/                 recurso: tumulto, aviso de fogo, incêndios florestais, e comer, beber e fumar
   Legendas/               recurso: lê as legendas e as ajudas do jogo na hora, e avisa o fim da missão, a morte e a prisão
   Cenas/                  recurso: descreve as cenas com os dados do jogo
+  Lojas/                  recurso: lê o menu comum das lojas (armas, roupas, máscaras, barbeiro, tatuagem, oficina)
   Funcoes/                recurso: teleporte e criação de veículos
   Voos/                   recurso: voos de avião entre pistas e até o waypoint, e táxi de helicóptero
   VooDePrecisao/          recurso: tons de altura e do alvo, pairar, gancho do Cargobob, encostar em avião e pouso de paraquedas

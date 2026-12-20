@@ -23,6 +23,7 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Aviso de quem te vê também de pé", AlternarFurtividadeSempre, () => TextoDeEstado.LigadoOuDesligado(_furtividadeSempre)),
             ItemDeMenu.Comando("Como está o mergulho", FalarGuiaNaAgua),
             ItemDeMenu.Comando("Bipe na água", AlternarBipeNaAgua, () => TextoDeEstado.LigadoOuDesligado(_bipeNaAgua)),
+            ItemDeMenu.Comando("Repetir o menu da loja", RepetirMenuDaLoja),
             ItemDeMenu.Comando("Bipe até o destino", AlternarRastreamento, () => TextoDeEstado.LigadoOuDesligado(_alvo != TipoDeAlvo.Nenhum)),
             ItemDeMenu.Comando("Piloto automático", AlternarPilotoAutomatico, () => TextoDeEstado.LigadoOuDesligado(_pilotoLigado)),
             ItemDeMenu.Comando("Seguir de longe", AlternarSeguirDeLonge, () => TextoDeEstado.LigadoOuDesligado(SeguindoDeLonge)),

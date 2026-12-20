@@ -93,6 +93,7 @@ namespace GtaAcessivel
             new ParteDoTick("nos avisos de fim de missão", TickAvisosDeFim),
             new ParteDoTick("no tempo que falta", TickCronometro),
             new ParteDoTick("na tela de falha", TickTelaDeFalha),
+            new ParteDoTick("no menu de loja", TickLeitorDeLojas),
             new ParteDoTick("na roda de personagens", TickTrocaDePersonagem),
             new ParteDoTick("no leitor de celular", TickLeitorDeCelular),
             new ParteDoTick("no radar", TickRadar),
@@ -197,6 +198,7 @@ namespace GtaAcessivel
             [Acoes.GuiaNaAgua] = GuiaNaAguaNaTecla,
             [Acoes.TempoQueFalta] = FalarTempoQueFalta,
             [Acoes.SeguirDeLonge] = AlternarSeguirDeLonge,
+            [Acoes.RepetirMenuDaLoja] = RepetirMenuDaLoja,
         };
 
         private void LigarDesligarTeclas()
