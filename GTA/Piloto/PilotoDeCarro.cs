@@ -6,7 +6,9 @@ namespace GtaAcessivel
 {
     /// <summary>
     /// Carro, moto e caminhão: o próprio jogo dirige até o waypoint do mapa, ou
-    /// fica passeando pela cidade se não houver waypoint.
+    /// fica passeando pela cidade se não houver waypoint. Perto do waypoint,
+    /// procura uma vaga na beira da rua e encosta lá, do mesmo jeito que entra
+    /// devagar num marcador de missão. Sem vaga, para onde a tarefa do jogo parar.
     /// </summary>
     internal sealed class PilotoDeCarro : JeitoDeVeiculo
     {
@@ -25,6 +27,16 @@ namespace GtaAcessivel
         private const float VelocidadeNoMarcadorMs = 7f;
         private const int TentativasNoMarcador = 3;
 
+        /// <summary>A esta distância do waypoint, em metros, começa a procurar vaga. A busca olha até uns 90 m à frente.</summary>
+        private const float DistanciaPraProcurarVaga = 70f;
+
+        /// <summary>Vaga mais longe que isso do waypoint, em metros, deixaria o jogador longe demais do destino.</summary>
+        private const float VagaLongeDoWaypoint = 40f;
+
+        // Vaga mais perto que a freada não serve: o carro passaria dela. Freada calma (m/s²) e folga (m).
+        private const float FreadaAteAVaga = 4f;
+        private const float FolgaAteAVaga = 10f;
+
         private readonly EstiloDoPiloto _estilo;
         private readonly Func<bool> _destinoEhMarcador;
         private readonly RotaDeCarro _rota;
@@ -34,6 +46,9 @@ namespace GtaAcessivel
         private Vector3? _destino;
         private bool _ateOMarcador;
         private bool _encostando;
+
+        /// <summary>A vaga na beira perto do waypoint, quando o carro já está indo pra ela.</summary>
+        private VagaNaRua _vaga;
 
         /// <param name="destinoEhMarcador">Se o destino de agora é um marcador do mapa, e não um waypoint solto.</param>
         public PilotoDeCarro(EstiloDoPiloto estilo, Func<bool> destinoEhMarcador)
@@ -78,6 +93,7 @@ namespace GtaAcessivel
             _destino = destino;
             _ateOMarcador = _destinoEhMarcador();
             _encostando = false;
+            _vaga = null;
             _rota.IrPara(destino, VelocidadeMs);
         }
 
@@ -86,12 +102,14 @@ namespace GtaAcessivel
             if (_destino == null)
                 return null;
             if (_encostando)
-                return ConferirMarcador();
+                return _vaga != null ? ConferirVaga() : ConferirMarcador();
             if (_ateOMarcador && _rota.DistanciaQueFalta <= RaioDeChegada)
             {
                 EncostarNoMarcador();
                 return null;
             }
+            if (!_ateOMarcador && _rota.DistanciaQueFalta <= DistanciaPraProcurarVaga && TentarEncostarNaBeira())
+                return null;
 
             switch (_rota.Conferir())
             {
@@ -113,6 +131,41 @@ namespace GtaAcessivel
             _tentativas.Reiniciar(Veiculo.Position);
             _rotaFinal.IrPara(_destino.Value, Math.Min(VelocidadeMs, VelocidadeNoMarcadorMs));
             Log.Info("Piloto: entrando no marcador, a " + _rota.DistanciaQueFalta.ToString("F0") + " m.");
+        }
+
+        /// <summary>Achou vaga perto do waypoint: leva o carro devagar até ela, como no marcador.</summary>
+        private bool TentarEncostarNaBeira()
+        {
+            VagaNaRua vaga = BuscaDeVaga.ProcurarPerto(Veiculo, _destino.Value, VagaLongeDoWaypoint);
+            float freada = Veiculo.Speed * Veiculo.Speed / (2f * FreadaAteAVaga) + FolgaAteAVaga;
+            if (vaga == null || Geometria.Distancia2D(Veiculo.Position, vaga.Ponto) < freada)
+                return false;
+
+            _vaga = vaga;
+            _encostando = true;
+            _tentativas.Reiniciar(Veiculo.Position);
+            _rotaFinal.IrPara(vaga.Ponto, Math.Min(VelocidadeMs, VelocidadeNoMarcadorMs));
+            Fala.Pedir(Texto.De("Chegando. Vou encostar na beira da rua."));
+            Log.Info("Piloto: encostando perto do waypoint, vaga a "
+                + Geometria.Distancia2D(vaga.Ponto, _destino.Value).ToString("F0") + " m dele.");
+            return true;
+        }
+
+        private FimDoPiloto ConferirVaga()
+        {
+            switch (_rotaFinal.Conferir())
+            {
+                case AndamentoDaRota.Chegou:
+                    return new FimDoPiloto(_vaga.DescreverParada(Veiculo) + " "
+                        + Texto.De("Waypoint a {0}. Você está no controle.", TextoDePosicao.NoChaoAte(_destino.Value)));
+                case AndamentoDaRota.Refeita:
+                    return _tentativas.PodeTentar(Veiculo.Position)
+                        ? null
+                        : new FimDoPiloto(Texto.De("Não consegui encostar. O waypoint está a {0}. Você está no controle.",
+                            AteLa(_destino.Value)));
+                default:
+                    return null;
+            }
         }
 
         private FimDoPiloto ConferirMarcador()
@@ -147,6 +200,7 @@ namespace GtaAcessivel
         {
             _destino = null;
             _encostando = false;
+            _vaga = null;
             _rota.Passear(VelocidadeMs);
         }
     }

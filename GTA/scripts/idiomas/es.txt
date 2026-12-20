@@ -983,6 +983,9 @@ Correndo.=Corriendo.
 Andando.=Andando.
 Refazendo o caminho.=Rehaciendo el camino.
 Chegou ao destino. Você está no controle.=Llegaste al destino. Tienes el control.
+Chegando. Vou encostar na beira da rua.=Llegando. Voy a parar al lado de la calle.
+Waypoint a {0}. Você está no controle.=Punto de ruta a {0}. Tienes el control.
+Não consegui encostar. O waypoint está a {0}. Você está no controle.=No pude parar al lado. El punto de ruta está a {0}. Tienes el control.
 Cheguei ao ponto mais perto que dá a pé. Waypoint a {0}. Você está no controle.=Llegué al punto más cercano a pie. Punto de ruta a {0}. Tienes el control.
 Não achei caminho a pé. Parei. Waypoint a {0}. Você está no controle.=No encontré camino a pie. Me detuve. Punto de ruta a {0}. Tienes el control.
 

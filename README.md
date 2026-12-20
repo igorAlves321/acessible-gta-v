@@ -250,7 +250,7 @@ Menu próprio, logo depois do Extras. Os primeiros itens são os grupos: comida,
 No banco do motorista de um carro, moto ou caminhão, o NumPad asterisco passa a direção pro jogo. Com waypoint marcado no mapa, ele leva você até lá, respeitando sinal e parando pra carros e pedestres, e avisa a distância ao sair. Sem waypoint, fica passeando pela cidade. Começa a 50 km/h.
 
 - Marcar um waypoint no meio do caminho troca o destino.
-- Na chegada ele diz "Chegou ao destino" e devolve o controle.
+- Chegando perto do waypoint (uns 70 metros), ele procura à frente uma vaga na beira direita da rua, a até uns 40 metros do waypoint, com as mesmas regras do "Estacionar na vaga mais perto": diz "Chegando. Vou encostar na beira da rua.", encosta devagar e termina com "Carro estacionado na beira da rua. Waypoint a 12 metros, à direita. Você está no controle." Sem vaga (rodovia, rua cheia), para como antes, na rua, e diz "Chegou ao destino".
 - Se o carro ficar parado uns 8 segundos longe do destino, ele refaz a rota.
 - Se o destino é um marcador escolhido com NumPad Mais, ele entra devagar no marcador, até dentro de garagem. Se não der, para e diz a que distância ficou.
 - Se o marcador escolhido é de alguém dirigindo, ele persegue o carro da pessoa, sem esperar sinal: avisa quem está na frente, se ela está escapando e quando alcança. As setas mudam o limite de velocidade. Escolher outro marcador larga a perseguição e vai até ele.

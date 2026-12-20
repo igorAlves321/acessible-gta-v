@@ -58,7 +58,7 @@ No jogo: W acelera, S freia e dá ré, A e D viram, Espaço é o freio de mão, 
 
 ### Deixar o jogo dirigir
 
-Marque um destino, entre no carro e aperte **NumPad asterisco**. O piloto leva você e avisa quando chega.
+Marque um destino, entre no carro e aperte **NumPad asterisco**. O piloto leva você e avisa quando chega. Perto do destino, se achar lugar, ele encosta na beira da rua antes de parar e diz de que lado ficou o waypoint.
 
 - As setas esquerda e direita mudam a velocidade. No controle, use "Piloto mais rápido" e "Piloto mais devagar", no menu Comandos.
 - Sem destino, ele passeia pela cidade.

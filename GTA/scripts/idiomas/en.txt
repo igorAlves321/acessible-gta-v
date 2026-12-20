@@ -983,6 +983,9 @@ Correndo.=Running.
 Andando.=Walking.
 Refazendo o caminho.=Finding the way again.
 Chegou ao destino. Você está no controle.=You reached the destination. You are in control.
+Chegando. Vou encostar na beira da rua.=Arriving. I'll pull over at the side of the road.
+Waypoint a {0}. Você está no controle.=Waypoint {0}. You are in control.
+Não consegui encostar. O waypoint está a {0}. Você está no controle.=I couldn't pull over. The waypoint is {0}. You are in control.
 Cheguei ao ponto mais perto que dá a pé. Waypoint a {0}. Você está no controle.=I got as close as I can on foot. Waypoint {0}. You are in control.
 Não achei caminho a pé. Parei. Waypoint a {0}. Você está no controle.=I found no way on foot. I stopped. Waypoint {0}. You are in control.
 

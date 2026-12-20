@@ -15,6 +15,22 @@ namespace GtaAcessivel
         public Vector3 Ponto { get; }
 
         public TrechoDePista Trecho { get; }
+
+        /// <summary>
+        /// Como o carro ficou, pronto pra falar. O piloto do jogo aceita parar a
+        /// uns metros da vaga: mede a beira antes de dizer que encostou.
+        /// </summary>
+        public string DescreverParada(Vehicle veiculo)
+        {
+            float falta = Trecho.FaltaAteABeira(veiculo.Position, Veiculos.Largura(veiculo));
+            Log.Info("Estacionei. Falta de lado: " + falta.ToString("F1") + " m.");
+
+            if (falta > ParadaNaBeira.Encostado)
+                return Texto.De("Carro parado, mas a {0} da beira da pista.", TextoDeDistancia.Metros(falta));
+            if (falta < -ParadaNaBeira.Encostado)
+                return Texto.De("Carro parado.");
+            return Texto.De("Carro estacionado na beira da rua.");
+        }
     }
 
     /// <summary>
@@ -61,6 +77,35 @@ namespace GtaAcessivel
                 ? Texto.De("Na rodovia não estaciono. Saia dela e tente de novo.")
                 : Texto.De("Não achei vaga segura à frente. Ande mais um pouco e tente de novo.");
             return null;
+        }
+
+        /// <summary>
+        /// A vaga à frente mais perto do destino, a até tantos metros dele, ou null.
+        /// Pro piloto que chega: melhor parar na beira um pouco antes ou depois do
+        /// que no meio da rua em cima do destino.
+        /// </summary>
+        public static VagaNaRua ProcurarPerto(Vehicle veiculo, Vector3 destino, float distanciaMaxima)
+        {
+            if (!LeitorDePista.TemDados(veiculo.Position))
+                return null;
+
+            Vector3 frente = Geometria.DirecaoNoChao(veiculo.ForwardVector);
+            int rodovias = 0;
+            int ruas = 0;
+            VagaNaRua melhor = null;
+            float menor = distanciaMaxima;
+            foreach (float distancia in DistanciasAFrente)
+            {
+                VagaNaRua vaga = TentarEm(veiculo, veiculo.Position + frente * distancia, frente, ref rodovias, ref ruas);
+                float ateODestino = vaga == null ? float.MaxValue : Geometria.Distancia2D(vaga.Ponto, destino);
+                if (ateODestino <= menor)
+                {
+                    melhor = vaga;
+                    menor = ateODestino;
+                }
+            }
+
+            return melhor;
         }
 
         /// <param name="rodovias">Quantos pontos caíram em rodovia, pra explicar a recusa.</param>
