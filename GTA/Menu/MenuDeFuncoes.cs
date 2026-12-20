@@ -18,12 +18,14 @@ namespace GtaAcessivel
 
         /// <param name="veiculoDaEquipe">Diz se o veículo é dos seguranças ou do mordomo, que nunca explodem.</param>
         /// <param name="ehSeguranca">Diz se a pessoa é segurança ou o mordomo, que nenhuma explosão pode pegar.</param>
-        public static MenuFalado Criar(Func<Vehicle, bool> veiculoDaEquipe, Func<Ped, bool> ehSeguranca) => new MenuFalado("Funções",
+        /// <param name="procuradoMudou">Chamado depois de mudar as estrelas, pra o aviso de procurado não repetir a fala.</param>
+        public static MenuFalado Criar(Func<Vehicle, bool> veiculoDaEquipe, Func<Ped, bool> ehSeguranca,
+            Action procuradoMudou) => new MenuFalado("Funções",
             ItemDeMenu.Comando("Reparar veículo", () => NoVeiculo(Reparar)),
             ItemDeMenu.Comando("Desvirar veículo", () => NoVeiculo(Desvirar)),
             ItemDeMenu.Comando("Encher vida e colete", () => SePuder(EncherVidaEColete)),
-            ItemDeMenu.Comando("Subir nível de procurado", () => SePuder(() => MudarProcurado(1)), LerProcurado),
-            ItemDeMenu.Comando("Baixar nível de procurado", () => SePuder(() => MudarProcurado(-1)), LerProcurado),
+            ItemDeMenu.Comando("Subir nível de procurado", () => SePuder(() => MudarProcurado(1, procuradoMudou)), LerProcurado),
+            ItemDeMenu.Comando("Baixar nível de procurado", () => SePuder(() => MudarProcurado(-1, procuradoMudou)), LerProcurado),
             ItemDeMenu.Comando("Marcar waypoint aqui", () => SePuder(MarcarWaypointAqui)),
             ItemDeMenu.Comando("Explodir veículos por perto", () => ExplodirVeiculos(veiculoDaEquipe, ehSeguranca)));
 
@@ -93,7 +95,7 @@ namespace GtaAcessivel
 
         private static string LerProcurado() => MenuDoJogador.Estrelas(Game.Player.WantedLevel);
 
-        private static void MudarProcurado(int passo)
+        private static void MudarProcurado(int passo, Action procuradoMudou)
         {
             int atual = Game.Player.WantedLevel;
             int novo = atual + passo;
@@ -111,6 +113,7 @@ namespace GtaAcessivel
             }
 
             Game.Player.WantedLevel = novo;
+            procuradoMudou();
             Fala.Pedir(Texto.De("Procurado: {0}.", MenuDoJogador.Estrelas(novo)));
         }
 

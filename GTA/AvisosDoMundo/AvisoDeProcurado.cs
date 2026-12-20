@@ -1,5 +1,4 @@
 using GTA;
-using GTA.Native;
 
 namespace GtaAcessivel
 {
@@ -13,13 +12,20 @@ namespace GtaAcessivel
         /// <summary>Uma estrela que sobe e já desce, ou o cinza que pisca, não vira aviso.</summary>
         private const int DuracaoDaMudancaMs = 1000;
 
+        /// <summary>
+        /// Depois de o menu "Funções" mudar as estrelas, que ele mesmo fala, as
+        /// leituras são só guardadas por esse tempo: cobre a espera da mudança e
+        /// o cinza que aparece logo depois.
+        /// </summary>
+        private const int SilencioDepoisDoMenuMs = 2000;
+
         private readonly MudancaEstavel<string> _situacao = new MudancaEstavel<string>(DuracaoDaMudancaMs);
+        private int _caladoAte;
 
         /// <summary>Lê mesmo com o aviso desligado, pra que ligar não fale as estrelas que você já tinha.</summary>
         public void Atualizar(int agora, bool avisar)
         {
-            // Preso, as estrelas somem sem a polícia ter sido despistada.
-            if (Function.Call<bool>(Hash.IS_PLAYER_BEING_ARRESTED, Game.Player, true))
+            if (agora < _caladoAte)
             {
                 Esquecer();
                 return;
@@ -39,5 +45,12 @@ namespace GtaAcessivel
         /// seguinte é só guardada, sem dizer que a polícia parou de procurar.
         /// </summary>
         public void Esquecer() => _situacao.Esquecer();
+
+        /// <summary>O menu "Funções" mudou as estrelas e já falou: não repete nem diz que a polícia parou de procurar.</summary>
+        public void MudouPeloMenu(int agora)
+        {
+            _caladoAte = agora + SilencioDepoisDoMenuMs;
+            Esquecer();
+        }
     }
 }

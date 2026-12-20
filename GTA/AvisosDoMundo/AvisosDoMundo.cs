@@ -18,6 +18,7 @@ namespace GtaAcessivel
         private readonly AvisoDeRumo _avisoDeRumo = new AvisoDeRumo();
         private readonly AvisoDeAreaRestrita _avisoDeAreaRestrita = new AvisoDeAreaRestrita();
         private readonly AvisoDeProcurado _avisoDeProcurado = new AvisoDeProcurado();
+        private readonly Interrupcao _interrupcaoDosAvisosDoMundo = new Interrupcao();
 
         private ParteDoTick[] _avisosDoMundo;
 
@@ -36,12 +37,18 @@ namespace GtaAcessivel
         /// <summary>Chamado a cada tick pelo ModPrincipal.</summary>
         private void TickAvisosDoMundo()
         {
-            if (!PodeUsarRadarAgora() || MenuDePausaAberto)
+            // Morte, prisão e troca de personagem zeram as estrelas e mudam o lugar
+            // sem você ter fugido nem andado: o que vier depois é só guardado.
+            if (_interrupcaoDosAvisosDoMundo.MotivoForaDeMissao() != null)
             {
-                // Morto ou trocando de personagem, as estrelas somem sem você ter despistado a polícia.
                 _avisoDeProcurado.Esquecer();
+                _avisoDeAreaRestrita.Esquecer();
+                _interrupcaoDosAvisosDoMundo.Comecar();
                 return;
             }
+
+            if (!PodeUsarRadarAgora() || MenuDePausaAberto)
+                return;
 
             if (!_checagemDosAvisosDoMundo.Passou(Game.GameTime))
                 return;
