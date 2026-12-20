@@ -27,10 +27,11 @@ namespace GtaAcessivel
         private readonly Interrupcao _interrupcaoDaVibracao = new Interrupcao();
         private bool _vibrouNaDirecao;
 
-        /// <summary>Opção ligada, controle em uso, e nada tirou o jogador do jogo (missão não conta).</summary>
+        /// <summary>Opção ligada, controle em uso, menu de pausa fechado, e nada tirou o jogador do jogo (missão não conta).</summary>
         private bool PodeVibrarNaDirecao()
         {
-            if (!_config.Direcao.VibracaoDoControle || !VibracaoDoControle.ControleEmUso())
+            // Com o menu de pausa aberto, o controle está navegando no menu, não dirigindo.
+            if (!_config.Direcao.VibracaoDoControle || MenuDePausaAberto || !VibracaoDoControle.ControleEmUso())
                 return false;
             if (_interrupcaoDaVibracao.MotivoForaDeMissao() == null)
                 return true;
