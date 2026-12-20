@@ -598,6 +598,8 @@ namespace GtaAcessivel
             Ped eu = Game.Player.Character;
             if (_equipe.Quantos >= Opcoes.LimiteValido)
                 return Texto.De("Você já está no limite, {0}.", LerQuantos());
+            if (Pessoas.GrupoCheio(Pessoas.GrupoDoJogador()))
+                return Texto.De("Seu grupo está cheio: não cabe mais um segurança.");
             if (Game.IsMissionActive && !Opcoes.FicarEmMissoes)
                 return Texto.De("Em missão os seguranças não vêm. Dá pra mudar na opção Ficar em missões.");
             if (eu.IsInWater)

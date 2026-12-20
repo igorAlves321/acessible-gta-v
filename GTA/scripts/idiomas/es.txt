@@ -1286,6 +1286,7 @@ O mordomo está ocupado: {0}.=El mayordomo está ocupado: {0}.
 O mordomo está em serviço e não há outro segurança.=El mayordomo está en servicio y no hay otro guardaespaldas.
 Pare o veículo primeiro.=Para el vehículo primero.
 Você já está no limite, {0}.=Ya estás en el límite, {0}.
+Seu grupo está cheio: não cabe mais um segurança.=Tu grupo está lleno: no cabe otro guardaespaldas.
 Em missão os seguranças não vêm. Dá pra mudar na opção Ficar em missões.=En misión los guardaespaldas no vienen. Se cambia en la opción Quedarse en misiones.
 Saia da água pra chamar um segurança.=Sal del agua para llamar a un guardaespaldas.
 Você está no ar. Desça pra chamar um segurança.=Estás en el aire. Baja para llamar a un guardaespaldas.

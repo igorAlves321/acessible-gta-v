@@ -1286,6 +1286,7 @@ O mordomo está ocupado: {0}.=The butler is busy: {0}.
 O mordomo está em serviço e não há outro segurança.=The butler is on a job and there is no other bodyguard.
 Pare o veículo primeiro.=Stop the vehicle first.
 Você já está no limite, {0}.=You are already at the limit, {0}.
+Seu grupo está cheio: não cabe mais um segurança.=Your group is full: there's no room for another bodyguard.
 Em missão os seguranças não vêm. Dá pra mudar na opção Ficar em missões.=Bodyguards don't come during missions. You can change that in the Stay during missions option.
 Saia da água pra chamar um segurança.=Get out of the water to call a bodyguard.
 Você está no ar. Desça pra chamar um segurança.=You are in the air. Come down to call a bodyguard.
