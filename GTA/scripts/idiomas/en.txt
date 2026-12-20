@@ -11,6 +11,11 @@ Vire à esquerda agora.=Turn left now.
 Vire à direita agora.=Turn right now.
 Vire à esquerda em {0} metros.=Turn left in {0} meters.
 Vire à direita em {0} metros.=Turn right in {0} meters.
+Dê meia-volta.=Make a U-turn.
+Curva fechada à esquerda agora.=Sharp left now.
+Curva fechada à direita agora.=Sharp right now.
+Curva fechada à esquerda em {0} metros.=Sharp left in {0} meters.
+Curva fechada à direita em {0} metros.=Sharp right in {0} meters.
 
 # Localizacao
 dddd, d 'de' MMMM=dddd, MMMM d
@@ -692,6 +697,10 @@ o jogo não achou a rota agora=the game found no route right now
 à esquerda em {0}=left in {0}
 à direita em {0}=right in {0}
 nenhuma curva pra avisar=no turn to announce
+dê meia-volta, ou o jogo ainda está calculando a rota=make a U-turn, or the game is still working out the route
+curva fechada à esquerda em {0}=sharp left in {0}
+curva fechada à direita em {0}=sharp right in {0}
+siga reto no cruzamento em {0}=straight on at the junction in {0}
 
 # Menu/MenuDeCriarVeiculo
 Compactos=Compacts

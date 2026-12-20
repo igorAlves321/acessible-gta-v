@@ -11,6 +11,11 @@ Vire à esquerda agora.=Gira a la izquierda ahora.
 Vire à direita agora.=Gira a la derecha ahora.
 Vire à esquerda em {0} metros.=Gira a la izquierda en {0} metros.
 Vire à direita em {0} metros.=Gira a la derecha en {0} metros.
+Dê meia-volta.=Da la vuelta.
+Curva fechada à esquerda agora.=Curva cerrada a la izquierda ahora.
+Curva fechada à direita agora.=Curva cerrada a la derecha ahora.
+Curva fechada à esquerda em {0} metros.=Curva cerrada a la izquierda en {0} metros.
+Curva fechada à direita em {0} metros.=Curva cerrada a la derecha en {0} metros.
 
 # Localizacao
 dddd, d 'de' MMMM=dddd, d 'de' MMMM
@@ -692,6 +697,10 @@ o jogo não achou a rota agora=el juego no encontró ruta ahora
 à esquerda em {0}=a la izquierda en {0}
 à direita em {0}=a la derecha en {0}
 nenhuma curva pra avisar=ningún giro que avisar
+dê meia-volta, ou o jogo ainda está calculando a rota=da la vuelta, o el juego todavía está calculando la ruta
+curva fechada à esquerda em {0}=curva cerrada a la izquierda en {0}
+curva fechada à direita em {0}=curva cerrada a la derecha en {0}
+siga reto no cruzamento em {0}=sigue recto en el cruce en {0}
 
 # Menu/MenuDeCriarVeiculo
 Compactos=Compactos

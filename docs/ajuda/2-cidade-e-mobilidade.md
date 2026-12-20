@@ -47,7 +47,7 @@ Dois toques no **NumPad ponto** ligam o bipe até o destino. São dois toques cu
 3. Ande. Quanto mais rápido, mais perto.
 4. O mod fala quando você chega.
 
-Dirigindo com o bipe ligado, ele também fala as curvas: "Vire à esquerda em 120 metros".
+Dirigindo com o bipe ligado, ele também fala as curvas: "Vire à esquerda em 120 metros", e depois "Vire à esquerda agora". Quanto mais rápido você vai, mais cedo ele avisa. Se você estiver indo contra a rota, ele diz "Dê meia-volta".
 
 ## Pegar um carro
 

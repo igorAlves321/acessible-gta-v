@@ -89,16 +89,23 @@ namespace GtaAcessivel
         private static string ProximaCurva(Vector3 destino)
         {
             ModPrincipal.LerProximaDirecao(destino, out int codigo, out float distancia);
+
+            // Contra a rota, a distância pode vir sem sentido. O mesmo código aparece com a rota sendo calculada.
+            if (codigo == ModPrincipal.CodigoContraARota)
+                return Texto.De("dê meia-volta, ou o jogo ainda está calculando a rota");
             if (distancia < 0f || distancia > ModPrincipal.DistanciaMaximaDaCurva)
                 return Texto.De("o jogo não achou a rota agora");
 
             string ate = TextoDeDistancia.MetrosRedondos(distancia);
+            bool fechada = ModPrincipal.CurvaFechada(codigo);
             if (ModPrincipal.CurvaAEsquerda(codigo))
-                return Texto.De("à esquerda em {0}", ate);
+                return fechada ? Texto.De("curva fechada à esquerda em {0}", ate) : Texto.De("à esquerda em {0}", ate);
             if (ModPrincipal.CurvaADireita(codigo))
-                return Texto.De("à direita em {0}", ate);
+                return fechada ? Texto.De("curva fechada à direita em {0}", ate) : Texto.De("à direita em {0}", ate);
+            if (codigo == ModPrincipal.CodigoSigaReto)
+                return Texto.De("siga reto no cruzamento em {0}", ate);
 
-            // Os outros códigos são seguir a rota, seguir reto ou rota sendo calculada.
+            // Os outros códigos são seguir a rota ou o GPS sem saber a rota agora.
             return Texto.De("nenhuma curva pra avisar");
         }
 
