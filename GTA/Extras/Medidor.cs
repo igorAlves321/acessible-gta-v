@@ -10,6 +10,8 @@ namespace GtaAcessivel
     /// </summary>
     public sealed class Medidor
     {
+        private const int MsPorSegundo = 1000;
+
         private readonly int _msPorEstagio;
         private readonly int _estagios;
         private int _acabaEm;
@@ -37,7 +39,7 @@ namespace GtaAcessivel
             return falta <= 0 ? 0 : Math.Min(_estagios, (falta + _msPorEstagio - 1) / _msPorEstagio);
         }
 
-        public int SegundosPraPassar(int agora) => Math.Max(0, (_acabaEm - agora) / 1000);
+        public int SegundosPraPassar(int agora) => Math.Max(0, (_acabaEm - agora) / MsPorSegundo);
 
         public void Zerar() => _acabaEm = 0;
     }

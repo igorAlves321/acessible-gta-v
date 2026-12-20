@@ -4,7 +4,8 @@ namespace GtaAcessivel
     /// Liga os extras ao ciclo do mod. Cada um tem os seus arquivos:
     /// - Tumulto.cs, FaseDoTumulto.cs, BrigasDeRua.cs, Briga.cs e EscolhaDeBrigoes.cs.
     /// - AvisoDeFogo.cs, VigiaDeFogo.cs, LeitorDeFogo.cs e ApagadorDeFogo.cs.
-    /// - Consumo.cs, Cardapio.cs, Consumivel.cs, Intoxicacao.cs, Medidor.cs, EfeitoDoAlcool.cs e AndarDeBebado.cs.
+    /// - Consumo.cs, Cardapio.cs, Consumivel.cs, Intoxicacao.cs, Medidor.cs, EfeitoDoAlcool.cs,
+    ///   EfeitoDaCannabis.cs, GestoDeConsumo.cs e AndarDeBebado.cs.
     /// </summary>
     public partial class ModPrincipal
     {
