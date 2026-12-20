@@ -106,7 +106,9 @@ namespace GtaAcessivel
         {
             foreach (Ped pessoa in World.GetNearbyPeds(jogador, AlcanceDoPolicial))
             {
+                // Policial de missão, de outro script ou do grupo do jogador tem dono: não é o mod que manda nele.
                 if (pessoa.Exists() && !pessoa.IsDead && !pessoa.IsInjured && pessoa.IsHuman
+                    && !pessoa.IsPersistent && !pessoa.IsInGroup
                     && !pessoa.IsInVehicle() && Pessoas.EhDaLei(pessoa) && !brigas.EstaNumaBriga(pessoa)
                     && !pessoa.IsInCombatAgainst(jogador))
                     return pessoa;
