@@ -24,8 +24,12 @@ namespace GtaAcessivel
         }
 
         /// <summary>Anda numa lista que dá a volta: depois do último vem o primeiro, e vice-versa.</summary>
+        /// <returns>O índice de antes, sem mexer, se a lista está vazia.</returns>
         public static int AndarEmCirculo(int indice, int passo, int total)
         {
+            if (total <= 0)
+                return indice;
+
             return ((indice + passo) % total + total) % total;
         }
     }
