@@ -133,6 +133,7 @@ namespace GtaAcessivel
             [Acoes.QuemTeVe] = "Ctrl+NumPad6",
             [Acoes.GuiaNaAgua] = "Ctrl+NumPad9",
             [Acoes.TempoQueFalta] = "Ctrl+NumPad3",
+            [Acoes.SeguirDeLonge] = "Ctrl+NumPad7",
         };
 
         /// <param name="erro">
@@ -268,5 +269,6 @@ namespace GtaAcessivel
         public const string QuemTeVe = "QuemTeVe";
         public const string GuiaNaAgua = "GuiaNaAgua";
         public const string TempoQueFalta = "TempoQueFalta";
+        public const string SeguirDeLonge = "SeguirDeLonge";
     }
 }

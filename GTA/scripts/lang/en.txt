@@ -146,6 +146,25 @@ O objetivo de agora apareceu há {0}.=The current objective appeared {0} ago.
 {0} e {1} segundos={0} and {1} seconds
 Tempo que falta=Time left
 
+# Piloto/SeguirDeLonge
+Distância mínima.=Minimum distance.
+Distância máxima.=Maximum distance.
+Seguindo a {0}.=Following at {0}.
+Perto demais, {0}. Freando.=Too close, {0}. Slowing down.
+Ficando pra trás, {0}. Acelerando.=Falling behind, {0}. Speeding up.
+Na distância de novo, {0}.=Back at the right distance, {0}.
+Seguindo {0} de longe, {1}. Mantendo {2}. Setas mudam a distância.=Following {0} from a distance, {1}. Keeping {2}. Arrows change the distance.
+Quem eu seguia sumiu. Você está no controle.=The person I was following is gone. You are in control.
+Quem eu seguia entrou num veículo, a {0}. Você está no controle.=The person I was following got into a vehicle, {0}. You are in control.
+Seguindo {0} de longe pelo ar, {1}. Mantendo {2} atrás e {3} acima. Setas mudam a distância e a altura.=Following {0} from a distance by air, {1}. Keeping {2} behind and {3} above. Arrows change the distance and height.
+Altura máxima.=Maximum height.
+Altura mínima.=Minimum height.
+{0} acima do alvo.={0} above the target.
+Perdi quem eu seguia. Parado no ar, ainda no piloto. Escolha outro marcador, ou aperte a tecla do piloto duas vezes pra assumir.=I lost who I was following. Hovering, still on autopilot. Pick another marker, or press the autopilot key twice to take over.
+Escolha quem seguir com NumPad Mais primeiro. Tem que ser uma pessoa ou um veículo.=Pick who to follow with NumPad Plus first. It must be a person or a vehicle.
+Quem você escolheu está num veículo. Entre num carro pra seguir de longe.=Who you picked is in a vehicle. Get in a car to follow from a distance.
+Não dá pra seguir de longe com este veículo.=You can't follow from a distance with this vehicle.
+Seguir de longe=Follow from a distance
 
 # ProtecaoOnline
 Atenção: não é possível jogar online com o mod ligado. O Script Hook V vai fechar o jogo.=Warning: you cannot play online with the mod on. Script Hook V will close the game.

@@ -146,6 +146,25 @@ O objetivo de agora apareceu há {0}.=El objetivo actual apareció hace {0}.
 {0} e {1} segundos={0} y {1} segundos
 Tempo que falta=Tiempo que queda
 
+# Piloto/SeguirDeLonge
+Distância mínima.=Distancia mínima.
+Distância máxima.=Distancia máxima.
+Seguindo a {0}.=Siguiendo a {0}.
+Perto demais, {0}. Freando.=Demasiado cerca, {0}. Frenando.
+Ficando pra trás, {0}. Acelerando.=Quedándote atrás, {0}. Acelerando.
+Na distância de novo, {0}.=A buena distancia otra vez, {0}.
+Seguindo {0} de longe, {1}. Mantendo {2}. Setas mudam a distância.=Siguiendo a {0} de lejos, {1}. Manteniendo {2}. Las flechas cambian la distancia.
+Quem eu seguia sumiu. Você está no controle.=A quien seguía desapareció. Tienes el control.
+Quem eu seguia entrou num veículo, a {0}. Você está no controle.=A quien seguía subió a un vehículo, a {0}. Tienes el control.
+Seguindo {0} de longe pelo ar, {1}. Mantendo {2} atrás e {3} acima. Setas mudam a distância e a altura.=Siguiendo a {0} de lejos por el aire, {1}. Manteniendo {2} detrás y {3} arriba. Las flechas cambian la distancia y la altura.
+Altura máxima.=Altura máxima.
+Altura mínima.=Altura mínima.
+{0} acima do alvo.={0} por encima del objetivo.
+Perdi quem eu seguia. Parado no ar, ainda no piloto. Escolha outro marcador, ou aperte a tecla do piloto duas vezes pra assumir.=Perdí a quien seguía. Quieto en el aire, aún en piloto. Elige otro marcador, o pulsa la tecla del piloto dos veces para tomar el control.
+Escolha quem seguir com NumPad Mais primeiro. Tem que ser uma pessoa ou um veículo.=Elige a quién seguir con NumPad Más primero. Tiene que ser una persona o un vehículo.
+Quem você escolheu está num veículo. Entre num carro pra seguir de longe.=A quien elegiste está en un vehículo. Sube a un coche para seguirlo de lejos.
+Não dá pra seguir de longe com este veículo.=No se puede seguir de lejos con este vehículo.
+Seguir de longe=Seguir de lejos
 
 # ProtecaoOnline
 Atenção: não é possível jogar online com o mod ligado. O Script Hook V vai fechar o jogo.=Atención: no se puede jugar online con el mod activado. Script Hook V va a cerrar el juego.

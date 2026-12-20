@@ -24,6 +24,7 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Bipe na água", AlternarBipeNaAgua, () => TextoDeEstado.LigadoOuDesligado(_bipeNaAgua)),
             ItemDeMenu.Comando("Bipe até o destino", AlternarRastreamento, () => TextoDeEstado.LigadoOuDesligado(_alvo != TipoDeAlvo.Nenhum)),
             ItemDeMenu.Comando("Piloto automático", AlternarPilotoAutomatico, () => TextoDeEstado.LigadoOuDesligado(_pilotoLigado)),
+            ItemDeMenu.Comando("Seguir de longe", AlternarSeguirDeLonge, () => TextoDeEstado.LigadoOuDesligado(SeguindoDeLonge)),
             ItemDeMenu.Comando("Piloto mais rápido", () => ComPilotoLigado(AumentarVelocidadeDoPiloto)),
             ItemDeMenu.Comando("Piloto mais devagar", () => ComPilotoLigado(DiminuirVelocidadeDoPiloto)),
             ItemDeMenu.Comando("Piloto mais alto", () => ComPilotoQueVoa(AumentarAltitudeDoPiloto)),

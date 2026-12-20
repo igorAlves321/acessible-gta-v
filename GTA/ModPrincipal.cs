@@ -190,6 +190,7 @@ namespace GtaAcessivel
             [Acoes.QuemTeVe] = FurtividadeNaTecla,
             [Acoes.GuiaNaAgua] = GuiaNaAguaNaTecla,
             [Acoes.TempoQueFalta] = FalarTempoQueFalta,
+            [Acoes.SeguirDeLonge] = AlternarSeguirDeLonge,
         };
 
         private void LigarDesligarTeclas()
