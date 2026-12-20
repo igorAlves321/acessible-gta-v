@@ -183,6 +183,8 @@ No mesmo menu você escolhe a roupa, a arma, a formação em que eles andam atr�
 
 Pra achar o mordomo, ligue "Bipe do mordomo": um bipe curto, que sobe de nota, sai do lado em que ele está. Quanto mais perto, mais rápido; atrás de você, mais grave. Com você no mesmo veículo que ele, o bipe fica quieto.
 
+Com ou sem seguranças, o mod avisa quem sacou arma de fogo a até 30 metros, antes de atirar: "Arma à vista: Homem, 12 metros, à direita". Desliga em "Avisar pessoa armada", no mesmo menu.
+
 O item "Equipe" diz onde cada um está e quanta vida tem. Os seguranças vão embora se você morre, é preso, troca de personagem ou começa uma missão. A opção "Ficar em missões" muda o caso das missões. O carro novo que o mordomo trouxe some junto com ele, a não ser que você esteja dentro.
 
 O radar bipa os seguranças como pessoas, porque eles ocupam espaço de verdade.
@@ -414,6 +416,7 @@ O `gtaAcessivel.json` fica assim:
     "AvisarDistancia": true,
     "VoltarSozinhos": false,
     "FicarEmMissoes": false,
+    "AvisarArmados": true,
     "BipeDoMordomo": false,
     "VelocidadeDoMordomoKmh": 60
   },

@@ -53,6 +53,7 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Parar o serviço do mordomo", central.PararServico),
             ItemDeMenu.Comando("Mandar um embora", central.MandarUmEmbora),
             ItemDeMenu.Comando("Mandar todos embora", central.MandarTodosEmbora),
+            Opcao("Avisar pessoa armada", () => Opcoes.AvisarArmados, valor => Opcoes.AvisarArmados = valor),
             Opcao("Avisar quem fica pra trás", () => Opcoes.AvisarDistancia, valor => Opcoes.AvisarDistancia = valor),
             Opcao("Voltar sozinhos", () => Opcoes.VoltarSozinhos, valor => Opcoes.VoltarSozinhos = valor),
             Opcao("Ficar em missões", () => Opcoes.FicarEmMissoes, valor => Opcoes.FicarEmMissoes = valor));

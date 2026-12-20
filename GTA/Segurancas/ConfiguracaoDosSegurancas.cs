@@ -71,6 +71,9 @@ namespace GtaAcessivel
         /// </summary>
         public bool FicarEmMissoes { get; set; } = false;
 
+        /// <summary>Avisa quem está com arma de fogo na mão por perto, antes de atirar. Vale mesmo sem seguranças.</summary>
+        public bool AvisarArmados { get; set; } = true;
+
         /// <summary>Bipa do lado em que o mordomo está, pra achar ele. Fica quieto com você no mesmo veículo que ele.</summary>
         public bool BipeDoMordomo { get; set; } = false;
 

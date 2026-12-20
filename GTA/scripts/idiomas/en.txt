@@ -63,6 +63,7 @@ no acompanhamento do menu=while tracking a menu item
 no teleporte ou ao criar veículo=while teleporting or creating a vehicle
 nos seguranças=in the bodyguards
 no bipe do mordomo=in the butler beacon
+no aviso de pessoa armada=in the armed person warning
 Erro ao executar {0}.=Error running {0}.
 Teclas do mod ligadas.=Mod keys on.
 Teclas do mod desligadas.=Mod keys off.
@@ -887,6 +888,7 @@ Mandar um embora=Send one away
 Mandar todos embora=Send everyone away
 Avisar quem fica pra trás=Say who falls behind
 Voltar sozinhos=Come back on their own
+Avisar pessoa armada=Warn about armed people
 Ficar em missões=Stay during missions
 Limite de seguranças=Bodyguard limit
 Roupa dos seguranças=Bodyguards' outfit
@@ -926,6 +928,10 @@ fuzil=rifle
 em círculo=in a circle
 em linha=in a line
 solta=loose
+
+# Segurancas/AvisoDeArmados
+Arma à vista: {0}.=Weapon in sight: {0}.
+{0} pessoas armadas por perto. Mais perto: {1}.={0} armed people nearby. Closest: {1}.
 
 # Segurancas/ViagemComMordomo
 dirigindo, faltam {0}=driving, {0} to go

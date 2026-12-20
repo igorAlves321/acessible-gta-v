@@ -25,6 +25,7 @@ namespace GtaAcessivel
             Proteger("nos seguranças",
                 () => Segurancas.Tick(InimigosDeAgora, MenuDePausaAberto), LargarSegurancasPorErro);
             Proteger("no bipe do mordomo", TickBipeDoMordomo, () => _config.Segurancas.BipeDoMordomo = false);
+            Proteger("no aviso de pessoa armada", TickArmados, () => _config.Segurancas.AvisarArmados = false);
         }
 
         private void TickBipeDoMordomo()

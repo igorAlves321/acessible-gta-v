@@ -35,6 +35,7 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 - Q no teclado, ou RB no controle, encosta numa proteção.
 - R, ou B, recarrega. O mod avisa pente baixo.
 - No menu "Jogador", escolha Vida e Colete pra ele avisar sozinho quando mudarem.
+- "Arma à vista" quer dizer que alguém perto sacou uma arma, mas ainda não atacou você. Dá tempo de se afastar ou de se proteger.
 - No menu "Seguranças" você chama ajuda. Eles vão embora quando uma missão começa, a não ser que você ligue "Ficar em missões".
 - "Vão até o waypoint" manda os seguranças na frente, até 300 metros. Eles ficam lá até você dizer "Me sigam".
 - "Ataquem o alvo": mire em alguém, solte e escolha o item em até 15 segundos. Sem ninguém mirado, eles vão no inimigo mais perto.

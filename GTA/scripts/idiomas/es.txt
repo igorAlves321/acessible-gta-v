@@ -63,6 +63,7 @@ no acompanhamento do menu=en el seguimiento del menú
 no teleporte ou ao criar veículo=en el teletransporte o al crear un vehículo
 nos seguranças=en los guardaespaldas
 no bipe do mordomo=en el pitido del mayordomo
+no aviso de pessoa armada=en el aviso de persona armada
 Erro ao executar {0}.=Error al ejecutar {0}.
 Teclas do mod ligadas.=Teclas del mod activadas.
 Teclas do mod desligadas.=Teclas del mod desactivadas.
@@ -887,6 +888,7 @@ Mandar um embora=Despedir a uno
 Mandar todos embora=Despedir a todos
 Avisar quem fica pra trás=Avisar quién se queda atrás
 Voltar sozinhos=Volver solos
+Avisar pessoa armada=Avisar de personas armadas
 Ficar em missões=Quedarse en misiones
 Limite de seguranças=Límite de guardaespaldas
 Roupa dos seguranças=Ropa de los guardaespaldas
@@ -926,6 +928,10 @@ fuzil=fusil
 em círculo=en círculo
 em linha=en línea
 solta=suelta
+
+# Segurancas/AvisoDeArmados
+Arma à vista: {0}.=Arma a la vista: {0}.
+{0} pessoas armadas por perto. Mais perto: {1}.={0} personas armadas cerca. La más cercana: {1}.
 
 # Segurancas/ViagemComMordomo
 dirigindo, faltam {0}=conduciendo, faltan {0}

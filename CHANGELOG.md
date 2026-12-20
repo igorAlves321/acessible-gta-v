@@ -46,6 +46,7 @@
 - Seguranças, ordem nova "Vão até o waypoint": eles correm até o waypoint (até 300 metros), ficam de guarda lá e cada um avisa quando chega. "Equipe" diz quem ainda está a caminho.
 - Seguranças, ordem nova "Ataquem o alvo": eles atacam a última pessoa que esteve na sua mira nos últimos 15 segundos ou, sem ela, o inimigo mais perto que não seja da polícia. O mod diz quem e onde.
 - Mordomo: opção "Bipe do mordomo" (desligada). Ligada, um bipe que sobe de nota sai do lado em que ele está, mais rápido quanto mais perto e mais grave quando ele está atrás. Fica quieto com você no mesmo veículo que ele. Configuração nova: `BipeDoMordomo`.
+- Aviso de pessoa armada (ligado, mesmo sem seguranças): quem saca arma de fogo ou explosivo a até 30 metros é avisado antes de atirar, com quem é, distância e lado ("Arma à vista: Homem, 12 metros, à direita"). Cada pessoa é avisada uma vez enquanto segura a arma, com 4 segundos entre avisos; quem já luta contra você fica pro aviso de inimigos. Desliga em "Avisar pessoa armada", no menu "Seguranças", ou em `AvisarArmados`.
 - Menu "Extras": tumulto na rua em quatro fases, aviso de fogo por perto e no seu veículo, comando de apagar fogo, refrigerante e cerveja.
 - Aviso crítico (queda, piloto, perigo) não é mais cortado por uma fala automática comum logo depois. A resposta a uma tecla continua saindo na hora.
 - O bipe que guia até o alvo agora são dois toques curtos, pra não ser confundido com uma pessoa no radar nem com o aviso do assistente de direção.
