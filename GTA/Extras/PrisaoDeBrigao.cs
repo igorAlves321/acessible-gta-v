@@ -47,8 +47,8 @@ namespace GtaAcessivel
             // ele segue até o fim ou até o tempo acabar. Soltar devolve.
             policial.BlockPermanentEvents = true;
 
-            // Pede ao jogo pra não apagar a ordem quando o mod largar o policial (recarregar o
-            // mod com F11, por exemplo). Não segura o policial na prisão: isso é a linha de cima.
+            // Segura a ordem de prender no policial enquanto o mod acompanha a prisão; Soltar desliga.
+            // Quem impede a reação a tiro e briga é a linha de cima.
             Function.Call(Hash.SET_PED_KEEP_TASK, policial, true);
             Function.Call(Hash.TASK_ARREST_PED, policial, brigao);
             return true;
