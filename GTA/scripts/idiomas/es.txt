@@ -536,6 +536,9 @@ sua vida caiu pra {0}=tu vida bajó a {0}
 ele estava travando o jogo=estaba congelando el juego
 O tumulto se desligou: {0}.=El disturbio se apagó solo: {0}.
 
+# Extras/PrisaoDeBrigao, desistência
+A polícia desistiu da prisão.=La policía desistió del arresto.
+
 # Funcoes/CriadorDeVeiculos
 Espere, ainda estou criando {0}.=Espera, todavía estoy creando {0}.
 Criando {0}.=Creando {0}.

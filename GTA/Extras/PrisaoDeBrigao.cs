@@ -40,6 +40,9 @@ namespace GtaAcessivel
             _policial = policial;
             _brigao = brigao;
             _comecouEm = agora;
+
+            // Sem isso, o policial larga a prisão no primeiro susto, e o jogador ouviria uma prisão que não houve.
+            Function.Call(Hash.SET_PED_KEEP_TASK, policial, true);
             Function.Call(Hash.TASK_ARREST_PED, policial, brigao);
             return true;
         }
@@ -56,7 +59,7 @@ namespace GtaAcessivel
             if (!_brigao.Exists() || !_policial.Exists() || _policial.IsDead)
             {
                 Soltar();
-                return null;
+                return Desistiu();
             }
 
             if (_brigao.IsDead)
@@ -71,16 +74,18 @@ namespace GtaAcessivel
                 return Texto.De("Brigão preso.");
             }
 
-            if (agora - _comecouEm > TempoMaximoMs)
-            {
-                Log.Info("Tumulto: a prisão de um brigão não aconteceu a tempo.");
-                Cancelar();
-            }
+            if (agora - _comecouEm <= TempoMaximoMs)
+                return null;
 
-            return null;
+            Log.Info("Tumulto: a prisão de um brigão não aconteceu a tempo.");
+            Cancelar();
+            return Desistiu();
         }
 
-        /// <summary>Tira a ordem do policial e esquece a prisão.</summary>
+        /// <summary>Quem ouviu "prendendo um brigão" precisa saber que não deu.</summary>
+        private static string Desistiu() => Texto.De("A polícia desistiu da prisão.");
+
+        /// <summary>Tira a ordem do policial e esquece a prisão, sem falar.</summary>
         public void Cancelar()
         {
             if (Acontecendo && _policial.Exists() && !_policial.IsDead)
@@ -88,8 +93,11 @@ namespace GtaAcessivel
             Soltar();
         }
 
+        /// <summary>Devolve o policial ao jogo, que volta a decidir o que ele faz, e esquece a prisão.</summary>
         private void Soltar()
         {
+            if (_policial != null && _policial.Exists())
+                Function.Call(Hash.SET_PED_KEEP_TASK, _policial, false);
             _policial = null;
             _brigao = null;
         }
