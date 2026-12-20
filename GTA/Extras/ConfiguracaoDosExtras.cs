@@ -11,5 +11,8 @@ namespace GtaAcessivel
 
         /// <summary>Volume do tom de fogo, de 0 a 1. Zero deixa só a fala.</summary>
         public float VolumeDoTomDeFogo { get; set; } = 0.5f;
+
+        /// <summary>Quem entra nas brigas do tumulto. Gangue e polícia podem estar armadas.</summary>
+        public QuemBriga QuemBrigaNoTumulto { get; set; } = QuemBriga.SoCivis;
     }
 }

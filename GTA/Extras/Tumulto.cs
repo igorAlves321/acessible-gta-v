@@ -51,6 +51,10 @@ namespace GtaAcessivel
 
         private static Ped Eu => Game.Player.Character;
 
+        private static ConfiguracaoDosExtras Opcoes => Configuracao.Atual.Extras;
+
+        public bool Ativo => _ativo;
+
         private FaseDoTumulto Fase => FaseDoTumulto.Todas[_fase];
 
         public void Comecar()
@@ -69,7 +73,7 @@ namespace GtaAcessivel
             _interrupcao.Comecar();
             _brigas.Comecar(Eu);
             _ativo = true;
-            _brigas.Manter(Eu, Fase.MaximoDeBrigas, Game.GameTime);
+            _brigas.Manter(Eu, Opcoes.QuemBrigaNoTumulto, Fase.MaximoDeBrigas, Game.GameTime);
 
             string gente = _brigas.Disponiveis.Count == 0 ? " " + Texto.De("Ninguém por perto ainda.") : "";
             Fala.Pedir(Texto.De("Tumulto começou, {0}.", DescreverFase()) + gente);
@@ -100,7 +104,7 @@ namespace GtaAcessivel
 
             if (_manutencao.Passou(agora))
             {
-                _brigas.Manter(Eu, Fase.MaximoDeBrigas, agora);
+                _brigas.Manter(Eu, Opcoes.QuemBrigaNoTumulto, Fase.MaximoDeBrigas, agora);
                 if (!calado)
                     Narrar(agora);
             }
@@ -131,6 +135,12 @@ namespace GtaAcessivel
             return DescreverFase() + ", " + (brigando == 0
                 ? Texto.De("ninguém brigando")
                 : Texto.De("{0} pessoas brigando", brigando));
+        }
+
+        /// <summary>Dito depois de mudar uma escolha do tumulto: quem já briga continua como estava.</summary>
+        public string LembreteDeEscolha()
+        {
+            return _ativo ? Texto.De("Vale pras brigas que começarem daqui pra frente.") : null;
         }
 
         public string BrigaMaisPerto()

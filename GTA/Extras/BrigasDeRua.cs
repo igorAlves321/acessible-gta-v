@@ -49,12 +49,12 @@ namespace GtaAcessivel
         }
 
         /// <summary>Encerra o que acabou, insiste no que não começou e abre brigas até o máximo.</summary>
-        public void Manter(Ped jogador, int maximo, int agora)
+        public void Manter(Ped jogador, QuemBriga quem, int maximo, int agora)
         {
             foreach (Briga briga in _brigas.ToList())
                 Conferir(briga, jogador, agora);
 
-            Disponiveis = EscolhaDeBrigoes.Disponiveis(jogador);
+            Disponiveis = EscolhaDeBrigoes.Disponiveis(jogador, quem);
             Disponiveis.RemoveAll(p => _recusados.Contains(p.Handle) || EstaNumaBriga(p));
 
             int novas = Math.Min(BrigasNovasPorRodada, maximo - _brigas.Count);

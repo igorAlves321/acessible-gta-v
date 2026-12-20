@@ -57,6 +57,7 @@ O menu "Jogador" diz quantas estrelas você tem e se a polícia perdeu você de 
 
 No menu "Extras", "Começar tumulto" faz as pessoas da rua brigarem entre si. Você não é alvo. "Situação do tumulto" diz em que pé ele está, e "Parar tumulto" acaba com tudo.
 
+- **Quem briga:** só civis (o padrão), civis e gangues, civis e polícia, ou todos. Gangue e polícia andam armadas, então espere tiros.
 - **Tiros:** se alguém por perto atirar, dois estalos agudos tocam do lado de onde veio o tiro, e o mod diz quem foi e onde: "Tiros: Policial, 20 metros, à esquerda". Afaste-se pro lado contrário.
 
 ## Trocar de personagem

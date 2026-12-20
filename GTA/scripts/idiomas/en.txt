@@ -488,6 +488,14 @@ Tumulto sem brigas: as pessoas por perto não estão brigando.=Riot with no figh
 # Extras/TirosNoTumulto
 Tiros: {0}.=Gunfire: {0}.
 
+# Extras/OpcoesDoTumulto
+só civis=civilians only
+civis e gangues=civilians and gangs
+civis e polícia=civilians and police
+todos=everyone
+Quem briga=Who fights
+Vale pras brigas que começarem daqui pra frente.=It applies to fights that start from now on.
+
 # Funcoes/CriadorDeVeiculos
 Espere, ainda estou criando {0}.=Wait, I'm still creating {0}.
 Criando {0}.=Creating {0}.
