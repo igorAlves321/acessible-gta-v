@@ -43,7 +43,7 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 - "Mordomo, venha me buscar de helicóptero": fique num lugar aberto, longe de prédios e árvores. O barulho das hélices mostra de onde ele vem. Depois do pouso, ande até ele com o bipe do mordomo ligado.
 - Caiu na água longe da margem? "Mordomo, venha me buscar de barco". Fique boiando: ele para do seu lado e você sobe sozinho.
 - "Bipe do mordomo" toca um bipe do lado em que o mordomo está. Siga o som: mais rápido é mais perto, mais grave é atrás.
-- No mesmo menu você escolhe quantos seguranças pode ter (até 7), a roupa, a arma, a formação e o colete deles.
+- No mesmo menu você escolhe quantos seguranças pode ter (até 7, ou 6 se eles ficam em missões), a roupa, a arma, a formação e o colete deles.
 
 ## Polícia
 

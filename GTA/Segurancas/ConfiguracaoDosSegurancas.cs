@@ -36,13 +36,18 @@ namespace GtaAcessivel
     /// <summary>Ajustes dos seguranças, dentro do gtaAcessivel.json.</summary>
     public class ConfiguracaoDosSegurancas
     {
-        // O grupo do jogador no jogo tem 7 lugares além dele.
+        // O grupo do jogador no jogo tem 7 lugares além dele. Uma missão que põe
+        // alguém no grupo (como o Lamar) quebra com ele lotado: ficando em missões, sobra um.
         private const int LimiteMaximo = 7;
+        private const int LimiteEmMissoes = 6;
         private const int VelocidadeMinimaKmh = 20;
         private const int VelocidadeMaximaKmh = 150;
         private const int ColeteMaximo = 100;
 
-        /// <summary>Quantos seguranças dá pra ter ao mesmo tempo, de 1 a 7. Três cabem num carro comum com você.</summary>
+        /// <summary>
+        /// Quantos seguranças dá pra ter ao mesmo tempo, de 1 a 7 (até 6 com FicarEmMissoes).
+        /// Três cabem num carro comum com você.
+        /// </summary>
         public int Limite { get; set; } = 3;
 
         /// <summary>A roupa de quem for chamado daqui pra frente.</summary>
@@ -80,9 +85,10 @@ namespace GtaAcessivel
         /// <summary>Velocidade do mordomo levando você até o waypoint, em km/h, de 20 a 150.</summary>
         public int VelocidadeDoMordomoKmh { get; set; } = 60;
 
-        internal int LimiteValido => Numeros.Limitar(Limite, 1, LimiteMaximo);
+        internal int LimiteValido => Numeros.Limitar(Limite, 1, LimiteMaximoAgora);
 
-        internal static int LimiteMaximoValido => LimiteMaximo;
+        /// <summary>7, ou 6 se os seguranças ficam em missões.</summary>
+        internal int LimiteMaximoAgora => FicarEmMissoes ? LimiteEmMissoes : LimiteMaximo;
 
         internal int ColeteValido => Numeros.Limitar(Colete, 0, ColeteMaximo);
 

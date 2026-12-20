@@ -173,7 +173,7 @@ Ligue ou desligue cada um no menu "Avisos a pé".
 
 ### Seguranças e mordomo
 
-No menu "Seguranças" você chama até 3 seguranças (dá pra mudar no item "Limite de seguranças", até 7). Eles seguem você, entram no carro e defendem você. O primeiro é o mordomo: ele traz seu último veículo ou um carro novo, avisa quando sai e quando chega, com a distância e o lado, e buzina. Com você num veículo parado, ele também pega o volante e leva você até o waypoint.
+No menu "Seguranças" você chama até 3 seguranças (dá pra mudar no item "Limite de seguranças", até 7, ou até 6 com "Ficar em missões" ligado). Eles seguem você, entram no carro e defendem você. O primeiro é o mordomo: ele traz seu último veículo ou um carro novo, avisa quando sai e quando chega, com a distância e o lado, e buzina. Com você num veículo parado, ele também pega o volante e leva você até o waypoint.
 
 Com "Vão até o waypoint", eles correm até o waypoint, se ele estiver a até 300 metros, e ficam de guarda lá; cada um avisa quando chega. "Me sigam" chama de volta.
 
@@ -452,7 +452,7 @@ O `gtaAcessivel.json` fica assim:
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
 - **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. O resto liga e desliga cada aviso, e também está no menu.
 - **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `VolumeDosTons` vai de 0 a 1. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
-- **Segurancas:** `Limite` vai de 1 a 7. `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
+- **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
 - **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1.
 - **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L` (no teclado numérico, `Add` é o Mais, `Subtract` é o Menos e `Decimal` é o ponto). Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
 

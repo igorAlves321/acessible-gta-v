@@ -902,6 +902,7 @@ Arma dos seguranças=Bodyguards' weapon
 Formação=Formation
 Colete dos seguranças=Bodyguards' armor
 Vale pra quem chegar e ao curar.=Applies to new arrivals and when healing.
+Com Ficar em missões ligado, o máximo é {0}, pra sobrar lugar pra quem a missão trouxer.=With Stay during missions on, the maximum is {0}, to leave room for whoever the mission brings.
 
 # Segurancas/ReuniaoDaEquipe
 Sem espaço pra trazer {0} aqui.=No space to bring {0} here.

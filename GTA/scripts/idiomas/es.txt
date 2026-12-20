@@ -902,6 +902,7 @@ Arma dos seguranças=Arma de los guardaespaldas
 Formação=Formación
 Colete dos seguranças=Chaleco de los guardaespaldas
 Vale pra quem chegar e ao curar.=Vale para los que lleguen y al curar.
+Com Ficar em missões ligado, o máximo é {0}, pra sobrar lugar pra quem a missão trouxer.=Con Quedarse en misiones activado, el máximo es {0}, para dejar sitio a quien traiga la misión.
 
 # Segurancas/ReuniaoDaEquipe
 Sem espaço pra trazer {0} aqui.=No hay espacio para traer a {0} aquí.

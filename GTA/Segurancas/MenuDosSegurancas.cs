@@ -75,9 +75,13 @@ namespace GtaAcessivel
 
         private static void TrocarLimite()
         {
-            Opcoes.Limite = Numeros.AndarEmCirculo(Opcoes.LimiteValido - 1, 1, ConfiguracaoDosSegurancas.LimiteMaximoValido) + 1;
+            Opcoes.Limite = Numeros.AndarEmCirculo(Opcoes.LimiteValido - 1, 1, Opcoes.LimiteMaximoAgora) + 1;
             Configuracao.Atual.Salvar();
-            Fala.Pedir(Texto.De("Limite de seguranças") + ": " + Opcoes.LimiteValido + ".");
+            string texto = Texto.De("Limite de seguranças") + ": " + Opcoes.LimiteValido + ".";
+            if (Opcoes.FicarEmMissoes && Opcoes.LimiteValido == Opcoes.LimiteMaximoAgora)
+                texto += " " + Texto.De("Com Ficar em missões ligado, o máximo é {0}, pra sobrar lugar pra quem a missão trouxer.",
+                    Opcoes.LimiteMaximoAgora);
+            Fala.Pedir(texto);
         }
 
         private static string LerColete() => Opcoes.ColeteValido == 0
