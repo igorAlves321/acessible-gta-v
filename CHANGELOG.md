@@ -101,6 +101,7 @@
 - Correção: em inglês e espanhol, "à frente" e "atrás" saíam em português nas falas de direção.
 - Menu do mod: toda opção de ligar e desligar diz o estado assim que você passa por ela ("Aviso de cobertura: ligado. 3 de 8."), e escolher inverte e diz o estado novo. No menu "Avisos a pé", as opções passam a dizer "ligado" e "desligado" no lugar de "sim" e "não", como nos outros menus.
 - Correção: a navegação curva a curva e a "Próxima curva" do menu de navegação usavam os códigos de direção errados do GPS do jogo (falavam "esquerda" quando ele só mandava seguir a rota, e nunca falavam as curvas à direita). Agora seguem o NativeDB, contam as curvas fechadas e gravam no log o código cru a cada troca, pra conferir no jogo.
+- Correção: nas listas de portas (NumPad 5) e no aviso de portas a pé, porta destrancada ou aberta à força por uma missão era dita como "trancada". Agora só porta trancada ou presa fechada diz "trancada"; o resto diz "aberta" ou "fechada".
 
 ## 0.1.0 (não testada no jogo)
 

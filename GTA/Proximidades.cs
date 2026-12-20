@@ -344,12 +344,20 @@ namespace GtaAcessivel
             return idDaPorta != 0;
         }
 
+        /// <summary>
+        /// Estados de porta do jogo (NativeDB, DOOR_SYSTEM_SET_DOOR_STATE): 0 livre,
+        /// 1 trancada, 2 trancada até o jogador se afastar, 3 destrancada à força,
+        /// 4 trancada à força, 5 aberta à força, 6 fechada à força. Só a tranca e o
+        /// fechado à força seguram o jogador; o resto (e -1, porta que o jogo não
+        /// conhece) fica pela abertura.
+        /// </summary>
+        private static bool PortaPresa(int estado) =>
+            estado == 1 || estado == 2 || estado == 4 || estado == 6;
+
         private static string EstadoDaPorta(int idDaPorta)
         {
-            // Estado diferente de 0 é tranca ou porta presa por script:
-            // nos dois casos o jogador não passa.
             int estado = Function.Call<int>(Hash.DOOR_SYSTEM_GET_DOOR_STATE, idDaPorta);
-            if (estado != 0)
+            if (PortaPresa(estado))
                 return Texto.De("trancada");
 
             float abertura = Function.Call<float>(Hash.DOOR_SYSTEM_GET_OPEN_RATIO, idDaPorta);
