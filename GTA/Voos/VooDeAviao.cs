@@ -370,8 +370,13 @@ namespace GtaAcessivel
         {
             MudarEtapa(Etapa.Pousado);
             Vector3 onde = Tripulacao.Aeronave.Position;
-            Log.Info("Voo: pousou em " + _destino.Nome + ", parado em " + onde + ".");
-            Fala.Pedir(Texto.De("Pousamos em {0}.", _destino.NomeFalado), PrioridadeDaFala.Critica);
+            bool naPista = _pistaDoPouso.Cobre(onde);
+            Log.Info("Voo: pousou em " + _destino.Nome + ", parado em " + onde + (naPista ? ", na pista." : ", fora da pista."));
+            Fala.Pedir(naPista
+                ? Texto.De("Pousamos em {0}.", _destino.NomeFalado)
+                : Texto.De("Paramos fora da pista, a {0} dela, em {1}.",
+                    TextoDeDistancia.MetrosOuQuilometros(_pistaDoPouso.DistanciaDaLinha(onde)), _destino.NomeFalado),
+                PrioridadeDaFala.Critica);
             return AndamentoDoVoo.Pousou;
         }
 

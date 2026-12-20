@@ -374,10 +374,24 @@ namespace GtaAcessivel
 
         private FimDoPiloto Pousou()
         {
-            Log.Info("Piloto de avião: pousou em " + _destino.Nome + ", parado em " + Veiculo.Position + ".");
+            Vector3 onde = Veiculo.Position;
+            bool naPista = _pistaDoPouso.Cobre(onde);
+            Log.Info("Piloto de avião: parou em " + onde + ", " + (naPista ? "na pista " : "fora da pista ") + _destino.Nome + ".");
+            if (!naPista)
+                return ParouForaDaPista(TextoDeDistancia.MetrosOuQuilometros(_pistaDoPouso.DistanciaDaLinha(onde)));
+
             return new FimDoPiloto(_waypoint == null
                 ? Texto.De("Pousou em {0}. Você está no controle.", _destino.NomeFalado)
                 : Texto.De("Pousou em {0}. Waypoint a {1}. Você está no controle.", _destino.NomeFalado, AteLa(_waypoint.Value)));
+        }
+
+        /// <summary>Parado na grama ou no pátio: dizer "pousou em" faria o jogador achar que está na pista.</summary>
+        private FimDoPiloto ParouForaDaPista(string distancia)
+        {
+            return new FimDoPiloto(_waypoint == null
+                ? Texto.De("Parou fora da pista, a {0} dela, em {1}. Você está no controle.", distancia, _destino.NomeFalado)
+                : Texto.De("Parou fora da pista, a {0} dela, em {1}. Waypoint a {2}. Você está no controle.",
+                    distancia, _destino.NomeFalado, AteLa(_waypoint.Value)));
         }
 
         private void Circular()

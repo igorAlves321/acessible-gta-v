@@ -1,3 +1,4 @@
+using System;
 using GTA.Math;
 
 namespace GtaAcessivel
@@ -5,6 +6,9 @@ namespace GtaAcessivel
     /// <summary>Uma pista de pouso, com sentido: o avião decola e pousa do início pro fim.</summary>
     internal sealed class Pista
     {
+        /// <summary>Metade da largura de uma pista pequena, em metros: mais pro lado, já é grama ou pátio.</summary>
+        private const float MeiaLargura = 25f;
+
         public Pista(string nome, Vector3 inicio, Vector3 fim)
         {
             Nome = nome;
@@ -40,6 +44,24 @@ namespace GtaAcessivel
         public Pista NoSentidoDe(Vector3 vindoDe)
         {
             return Geometria.Distancia2D(vindoDe, Inicio) <= Geometria.Distancia2D(vindoDe, Fim) ? this : Invertida();
+        }
+
+        /// <summary>Quanto o ponto já está à frente do início, medido ao longo da pista. Negativo antes dele.</summary>
+        public float AndadoAte(Vector3 ponto) => Vector3.Dot(Geometria.SemAltura(ponto - Inicio), Rumo);
+
+        /// <summary>O ponto está em cima da pista: entre as pontas e sem passar da largura.</summary>
+        public bool Cobre(Vector3 ponto)
+        {
+            float andado = AndadoAte(ponto);
+            float deLado = Math.Abs(Vector3.Dot(Geometria.SemAltura(ponto - Inicio), Geometria.ADireitaDe(Rumo)));
+            return andado >= 0f && andado <= Comprimento && deLado <= MeiaLargura;
+        }
+
+        /// <summary>Distância no chão até a linha do meio da pista, de ponta a ponta.</summary>
+        public float DistanciaDaLinha(Vector3 ponto)
+        {
+            float andado = Math.Max(0f, Math.Min(Comprimento, AndadoAte(ponto)));
+            return Geometria.Distancia2D(ponto, Ponto(andado));
         }
 
         /// <summary>Distância até o meio da pista, no chão.</summary>

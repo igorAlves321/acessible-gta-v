@@ -11,9 +11,6 @@ namespace GtaAcessivel
     /// </summary>
     internal sealed class SaidaDaPista
     {
-        /// <summary>Metade da largura de uma pista pequena, em metros: mais pro lado, o avião está na grama ou no pátio.</summary>
-        private const float MeiaLarguraDaPista = 25f;
-
         /// <summary>Nariz mais torto que isso em relação à pista, em graus, e a corrida sairia da pista.</summary>
         private const float GrausDeAlinhado = 20f;
 
@@ -52,14 +49,9 @@ namespace GtaAcessivel
 
         private static bool ProntoPraCorrer(Pista sentido, Vector3 aqui, Vector3 nariz)
         {
-            Vector3 doInicio = Geometria.SemAltura(aqui - sentido.Inicio);
-            float andado = Vector3.Dot(doInicio, sentido.Rumo);
-            float deLado = Math.Abs(Vector3.Dot(doInicio, Geometria.ADireitaDe(sentido.Rumo)));
-            bool naPista = andado >= 0f && andado <= sentido.Comprimento && deLado <= MeiaLarguraDaPista;
-
-            return naPista
+            return sentido.Cobre(aqui)
                 && Math.Abs(Geometria.GrausPraDireita(nariz, sentido.Rumo)) <= GrausDeAlinhado
-                && sentido.Comprimento - andado >= sentido.Comprimento * FracaoDaPistaAFrente;
+                && sentido.Comprimento - sentido.AndadoAte(aqui) >= sentido.Comprimento * FracaoDaPistaAFrente;
         }
     }
 }
