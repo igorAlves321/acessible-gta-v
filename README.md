@@ -109,6 +109,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | Ctrl+NumPad 5 | Liga e desliga a leitura das legendas do jogo |
 | Ctrl+NumPad ponto | Diz onde fica o alvo do objetivo da missão, pra que lado e com que tecla andar |
 | Ctrl+NumPad 1 | Na tela de falha de missão, repete o motivo e as opções com a tecla de cada uma |
+| Ctrl+NumPad 8 | Vista da câmera. Um toque: o que está no centro da tela. Dois toques: o que aparece na tela. Segurar: liga e desliga os tons de guia |
 | Ctrl+NumPad 4 | Leva o veículo em que você dirige pra rua mais perto, na faixa da direita, virado no sentido do trânsito e parado |
 | NumPad asterisco | Liga e desliga o piloto automático: a pé, de carro, helicóptero, avião ou barco |
 | Seta direita / esquerda | Com o piloto ligado: mais rápido ou mais devagar (a pé, correr ou andar) |
@@ -372,6 +373,16 @@ O mod fala as legendas do jogo assim que elas aparecem: os diálogos das missõe
 - A caixa de ajuda do jogo ("Aperte E pra entrar") também é lida assim que aparece, uma vez só enquanto ela fica voltando. O botão do jogo é dito pelo nome da tecla que está nele agora ("Aperte E"), seguindo o que você mudou nas teclas do jogo; no controle, ou se o jogo não diz a tecla, vira "uma tecla". "Ler ajuda", no mesmo menu, liga e desliga.
 - Precisa do Script Hook V .NET 3.7.0-nightly de dezembro de 2026 ou mais novo, o mesmo do Resumo. Sem ele, o mod avisa.
 
+### Vista da câmera
+
+Pra achar coisas pela vista: fotos com o celular, a câmera do helicóptero, a luneta, alvo por pista, o carro certo. Vale pra qualquer câmera que o jogo estiver mostrando.
+
+- **Ctrl+NumPad 8, um toque:** o que está no centro da tela. "Homem, fumando, parado, 42 metros", "Sultan, parado, vazio, 30 metros", "Objeto de 2 metros, 8 metros", ou, sem nada, "Parede, 12 metros", "Chão", "Teto", "Água". Se o jogo marcou a coisa como alvo, vem antes: "Alvo vermelho: Homem...". Uma pessoa longe é fina demais pra acertar no meio exato, então o mod pega a coisa mais perto do centro que não está atrás do que o centro acertou, e diz se ela está "um pouco à esquerda", "acima" e assim por diante. A distância é contada da câmera.
+- **Dois toques:** o que aparece na tela, com a parte dela ("à esquerda", "um pouco acima", "no centro"). Primeiro os alvos marcados, depois o resto, do mais perto pro mais longe. Quem está atrás de parede fica de fora, menos os alvos, que vêm com "escondido". Respeita o limite das listas.
+- **Pessoas:** o mod diz o que o jogo deixa saber de longe: "fumando", "bebendo", "tirando foto", "no celular" (pelos cenários prontos dos pedestres; uma animação feita pela missão não aparece), e o resto que as listas de perto já dizem (armado, correndo, parado...). Barba, roupa e mão com que fuma o jogo não informa.
+- **Guia até o alvo:** ao abrir a câmera do celular, mirar com luneta ou binóculo, ou quando a missão passa pra uma câmera dela com você no controle (helicóptero, óculos), o mod diz "Câmera da missão." (só nessa última) e, se o jogo marcou um alvo no mapa, onde ele está na tela: "Alvo vermelho à esquerda, abaixo." Depois, a cada 0,3 segundo, um bipe curto mostra o lado no fone e a altura pela nota (mais aguda com o alvo acima, mais grave abaixo); atrás da câmera, um zumbido grave. No centro, dois bipes agudos e "Alvo no centro: Homem, parado, 80 metros." (ou "atrás de algo", se tem parede no meio). Com a visão térmica, diz "Visão térmica." Só funciona pra alvo que o jogo marca no mapa.
+- **Segurar Ctrl+NumPad 8** liga e desliga os tons de guia (a fala continua). No menu **Vista**: "Guiar até o alvo nas câmeras", "Tons de guia" e os dois comandos.
+
 ### Idioma
 
 O mod fala em português, inglês ou espanhol. No automático, ele segue o idioma do jogo; se o mod não tem esse idioma, usa o do Windows, e se também não tem esse, fala em inglês. O iniciador, que fala antes do jogo abrir, usa o do Windows. Pra trocar, vá com NumPad 7 ou 9 até o menu **Idioma** e aperte NumPad 2: ele passa por automático, português, inglês e espanhol, e já confirma no idioma novo.
@@ -452,6 +463,11 @@ O `gtaAcessivel.json` fica assim:
     "LerTelaDeFalha": true,
     "DescreverCenas": true
   },
+  "Vista": {
+    "GuiarAteOAlvo": true,
+    "TonsDeGuia": true,
+    "VolumeDosTons": 0.35
+  },
   "SonsDosMenus": true,
   "Controle": {
     "Ligado": true,
@@ -486,7 +502,8 @@ O `gtaAcessivel.json` fica assim:
     "AlternarLeituraDeLegendas": "Ctrl+NumPad5",
     "LevarCarroPraRua": "Ctrl+NumPad4",
     "OndeFicaOObjetivo": "Ctrl+Decimal",
-    "RepetirTelaDeFalha": "Ctrl+NumPad1"
+    "RepetirTelaDeFalha": "Ctrl+NumPad1",
+    "OQueEstaNaVista": "Ctrl+NumPad8"
   },
   "Radar": {
     "Ligado": true,
@@ -613,6 +630,7 @@ O `gtaAcessivel.json` fica assim:
 - **LeitorDeMenuECelular:** com `false`, o mod não lê o menu de pausa nem o celular, e o Esc, o P e o Start voltam a pausar o jogo.
 - **PosicaoNoMenuDePausa:** com `false`, o leitor do menu de pausa não diz a posição das categorias ("4 de 12").
 - **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos. `FalarOndeFicaOObjetivo` com `false` cala a fala de onde fica o alvo depois de cada objetivo (o Ctrl+NumPad ponto continua). `LerAjudas` com `false` para a leitura das caixas de ajuda. `AvisarFimDeMissao` com `false` cala "Missão concluída", "Morto", "Preso" e "Missão falhou". `LerTelaDeFalha` com `false` cala a leitura da tela de falha de missão (o Ctrl+NumPad 1 continua). `DescreverCenas` com `false` para a descrição das cenas.
+- **Vista:** `GuiarAteOAlvo` com `false` desliga o guia até o alvo nas câmeras de olhar (o Ctrl+NumPad 8 continua). `TonsDeGuia` com `false` deixa só a fala do guia. `VolumeDosTons` vai de 0 a 1.
 - **SonsDosMenus:** com `false`, o menu do mod não toca os sons do jogo.
 - **Controle:** `Ligado: false` desliga o menu pelo controle. `Atalho` são os botões que abrem o menu do mod. Segure o primeiro e aperte o outro. Valem R1, R2, R3, L1, L2, L3, A, B, X, Y e os nomes do Xbox (RB, RT, RS, LB, LT, LS).
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
