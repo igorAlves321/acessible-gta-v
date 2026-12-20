@@ -1,23 +1,37 @@
 namespace GtaAcessivel
 {
-    /// <summary>Tumulto e fogo. Comer e beber ficam no MenuDeConsumo.</summary>
+    /// <summary>Tumulto, fogo e incêndios florestais. Comer e beber ficam no MenuDeConsumo.</summary>
     public static class MenuDosExtras
     {
         private static ConfiguracaoDosExtras Opcoes => Configuracao.Atual.Extras;
 
-        public static MenuFalado Criar(Tumulto tumulto, ApagadorDeFogo apagador) => new MenuFalado("Extras",
+        public static MenuFalado Criar(Tumulto tumulto, ApagadorDeFogo apagador, IncendiosFlorestais incendios) => new MenuFalado("Extras",
             ItemDeMenu.Comando("Começar tumulto", tumulto.Comecar),
             ItemDeMenu.Comando("Parar tumulto", tumulto.Parar),
             new ItemDeMenu("Situação do tumulto", tumulto.Situacao),
             new ItemDeMenu("Briga mais perto", tumulto.BrigaMaisPerto),
             new ItemDeMenu("Fogo mais perto", ApagadorDeFogo.MaisPerto),
             ItemDeMenu.Comando("Apagar fogo em volta", apagador.Apagar),
-            ItemDeMenu.Opcao("Aviso de fogo", () => Opcoes.AvisarFogo, MudarAvisoDeFogo));
+            ItemDeMenu.Opcao("Aviso de fogo", () => Opcoes.AvisarFogo, MudarAvisoDeFogo),
+            ItemDeMenu.Opcao("Incêndios florestais", () => Opcoes.IncendiosFlorestais, MudarIncendiosFlorestais,
+                LembreteDosIncendios),
+            new ItemDeMenu("Incêndio mais perto", incendios.MaisPerto));
 
         private static void MudarAvisoDeFogo(bool ligado)
         {
             Opcoes.AvisarFogo = ligado;
             Configuracao.Atual.Salvar();
+        }
+
+        private static void MudarIncendiosFlorestais(bool ligado)
+        {
+            Opcoes.IncendiosFlorestais = ligado;
+            Configuracao.Atual.Salvar();
+        }
+
+        private static string LembreteDosIncendios()
+        {
+            return Opcoes.IncendiosFlorestais ? Texto.De("O primeiro começa em meio minuto, se tiver mato por perto.") : "";
         }
     }
 }

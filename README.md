@@ -144,7 +144,7 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.
 - **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo.
 - **Seguranças:** chamar e comandar seguranças, e o mordomo, que traz um veículo ou dirige pra você (veja a parte deles abaixo).
-- **Extras:** começar e parar um tumulto, ver a situação dele, e achar e apagar fogo (veja a parte deles abaixo).
+- **Extras:** começar e parar um tumulto, ver a situação dele, achar e apagar fogo, e ligar os incêndios florestais (veja a parte deles abaixo).
 - **Comer, beber e fumar:** um cardápio por grupo, o nível da bebedeira e da cannabis, e cortar os efeitos (veja a parte dele abaixo).
 - **Funções:** reparar e desvirar o veículo, encher vida e colete, subir e baixar o nível de procurado, marcar waypoint onde você está.
 
@@ -214,6 +214,8 @@ O radar bipa os seguranças como pessoas, porque eles ocupam espaço de verdade.
 **Tumulto:** as pessoas da rua brigam entre si, em quatro fases que sobem em cinco minutos. Você não é alvo. Se alguém se virar contra você, o mod avisa e tira essa pessoa da briga. Para sozinho se você morrer, for preso, trocar de personagem ou entrar numa cena ou missão.
 
 **Fogo:** o mod avisa fogo por perto, com lado e distância, e quando você ou o seu veículo está queimando. Três estalos graves tocam do lado do fogo. "Apagar fogo em volta" apaga tudo em 30 metros. O aviso pode ser desligado no menu.
+
+**Incêndios florestais:** vem desligado. Ligado no menu, de vez em quando começa um incêndio no mato, no campo e longe da cidade, e o mod diz onde: "Incêndio no mato, 250 metros a noroeste". Ele cresce aos poucos, nunca em cima de você, e se apaga sozinho depois de uns 4 minutos. "Incêndio mais perto" diz onde ele está. Perto dele, o aviso de fogo guia, e "Apagar fogo em volta" funciona nele. Some se você se afastar muito, morrer, for preso, trocar de personagem ou entrar numa cena ou missão.
 
 ### Comer, beber e fumar
 
@@ -482,7 +484,9 @@ O `gtaAcessivel.json` fica assim:
   "Extras": {
     "AvisarFogo": true,
     "RaioDoFogo": 20.0,
-    "VolumeDoTomDeFogo": 0.5
+    "VolumeDoTomDeFogo": 0.5,
+    "IncendiosFlorestais": false,
+    "MinutosEntreIncendios": 5
   },
   "Voos": {
     "JogadorPilota": false
@@ -509,7 +513,7 @@ O `gtaAcessivel.json` fica assim:
 - **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. O resto liga e desliga cada aviso, e também está no menu.
 - **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `VolumeDosTons` vai de 0 a 1. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
 - **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
-- **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1.
+- **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1. `MinutosEntreIncendios` é a espera entre um incêndio no mato e o próximo, de 1 a 60.
 - **Voos:** `JogadorPilota` com `true` põe você no banco do piloto nos voos de avião.
 - **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L` (no teclado numérico, `Add` é o Mais, `Subtract` é o Menos e `Decimal` é o ponto). Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
 
@@ -540,7 +544,7 @@ GTA/                      o projeto do mod
   Combate/                recurso: inimigos, mira, acertos e munição
   Arredores/              recurso: avisos a pé (queda, água, veículo vindo, portas)
   Segurancas/             recurso: seguranças e mordomo
-  Extras/                 recurso: tumulto, aviso de fogo, e comer, beber e fumar
+  Extras/                 recurso: tumulto, aviso de fogo, incêndios florestais, e comer, beber e fumar
   Funcoes/                recurso: teleporte e criação de veículos
   Voos/                   recurso: voos de avião entre pistas e até o waypoint, e táxi de helicóptero
   Menu/                   recurso: menu do mod

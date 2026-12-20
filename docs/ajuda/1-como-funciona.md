@@ -93,7 +93,7 @@ Pra trocar os botões, mude `Atalho` em `Controle`, no arquivo de configuração
 - **Teleporte:** waypoint, marcador, casa, loja de armas, oficina, hospital e outros.
 - **Criar veículo:** escolha a categoria e depois o modelo.
 - **Funções:** reparar e desvirar o veículo, encher vida e colete, nível de procurado, marcar waypoint aqui.
-- **Extras:** tumulto e fogo.
+- **Extras:** tumulto, fogo e incêndios florestais. Ligue "Incêndios florestais" pra, de vez em quando, começar um incêndio no mato longe da cidade; o mod diz onde ("Incêndio no mato, 250 metros a noroeste"), e "Incêndio mais perto" repete.
 - **Comer, beber e fumar:** comida, bebidas, fumo, o nível da bebedeira e da cannabis, e cortar os efeitos.
 - **Seguranças:** chamar seguranças e o mordomo.
 - **Idioma:** português, inglês, espanhol ou o do Windows.

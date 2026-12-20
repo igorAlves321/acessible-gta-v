@@ -457,12 +457,24 @@ no aviso de fogo=in the fire alert
 no tumulto=in the riot
 no efeito do que você consumiu=in the effect of what you consumed
 ao apagar o fogo=while putting out the fire
+nos incêndios florestais=in the wildfires
 
 # Extras/FaseDoTumulto
 bate-boca=shouting match
 primeiras brigas=first fights
 pancadaria=brawl
 tumulto geral=full riot
+
+# Extras/IncendiosFlorestais
+Incêndios florestais desligados.=Wildfires turned off.
+Incêndio no mato, {0}.=Brush fire, {0}.
+Incêndio no mato apagado: {0}.=Brush fire put out: {0}.
+O incêndio no mato apagou.=The brush fire has burned out.
+Incêndios florestais: nenhum mato por perto. O próximo espera você ir pro campo.=Wildfires: no brush nearby. The next one waits until you go to the countryside.
+Incêndios florestais: o jogo não acendeu o fogo. Veja o log.=Wildfires: the game did not light the fire. See the log.
+nenhum, a opção está desligada=none, the option is off
+1 foco=1 spot
+{0} focos={0} spots
 
 # Extras/LeitorDeFogo
 Veículo pegando fogo=Vehicle on fire
@@ -756,6 +768,9 @@ Briga mais perto=Nearest fight
 Fogo mais perto=Nearest fire
 Apagar fogo em volta=Put out nearby fire
 Aviso de fogo=Fire alert
+Incêndios florestais=Wildfires
+Incêndio mais perto=Nearest wildfire
+O primeiro começa em meio minuto, se tiver mato por perto.=The first one starts in half a minute, if there is brush nearby.
 
 # Menu/MenuDeConsumo
 Comer, beber e fumar=Eat, drink and smoke
