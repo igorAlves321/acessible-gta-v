@@ -55,9 +55,11 @@ namespace GtaAcessivel
             if (ConduzirCarroNaPista())
                 return;
 
-            if (_voo.Tripulacao.JogadorPilota && _pilotoLigado)
+            // O piloto automático do mod só assume avião no ar; no chão, o voo continua sendo do menu.
+            TripulacaoDoVoo tripulacao = _voo.Tripulacao;
+            if (tripulacao.JogadorPilota && tripulacao.NoAr && _pilotoLigado)
             {
-                _voo.Tripulacao.ManterTarefaDoJogador();
+                tripulacao.ManterTarefaDoJogador();
                 _voo.Largar();
                 _voo = null;
                 Fala.Pedir(Texto.De("O piloto automático assumiu. O voo do menu terminou."));
