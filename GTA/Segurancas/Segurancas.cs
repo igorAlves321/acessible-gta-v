@@ -23,7 +23,7 @@ namespace GtaAcessivel
                 return;
 
             Proteger("nos seguranças",
-                () => Segurancas.Tick(InimigosDeAgora, MenuDePausaAberto), LargarSegurancasPorErro);
+                () => Segurancas.Tick(InimigosDeAgora, SemPerigoConfirmado, MenuDePausaAberto), LargarSegurancasPorErro);
             Proteger("no bipe do mordomo", TickBipeDoMordomo, () => _config.Segurancas.BipeDoMordomo = false);
             Proteger("no aviso de pessoa armada", TickArmados, () => _config.Segurancas.AvisarArmados = false);
         }
@@ -55,6 +55,9 @@ namespace GtaAcessivel
                 return InimigosVivos();
             return NenhumInimigo;
         }
+
+        /// <summary>Sem varredura recente, "nenhum inimigo" seria um chute.</summary>
+        private bool SemPerigoConfirmado() => InimigosEmDia && InimigosVivos().Count == 0;
 
         private static void EncerrarSegurancas() => Segurancas.DispensarTudo();
     }

@@ -44,6 +44,7 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 - No menu "Seguranças" você chama ajuda. Eles vão embora quando uma missão começa, a não ser que você ligue "Ficar em missões".
 - "Vão até o waypoint" manda os seguranças na frente, até 300 metros. Eles ficam lá até você dizer "Me sigam".
 - "Ataquem o alvo": mire em alguém, solte e escolha o item em até 15 segundos. Sem ninguém mirado, eles vão no inimigo mais perto.
+- "Cessar fogo": os seguranças param de atirar e voltam pra perto de você. Serve pra não piorar uma briga ou pra não acertar quem não é inimigo. Eles voltam a defender sozinhos quando o perigo passa.
 - "Mordomo, venha me buscar de carro": espere na calçada. Quando ele disser que chegou, ande até o carro (o bipe do mordomo ajuda) e você entra sozinho. Marque o waypoint antes ou depois de entrar.
 - "Mordomo, venha me buscar de helicóptero": fique num lugar aberto, longe de prédios e árvores. O barulho das hélices mostra de onde ele vem. Depois do pouso, ande até ele com o bipe do mordomo ligado.
 - Caiu na água longe da margem? "Mordomo, venha me buscar de barco". Fique boiando: ele para do seu lado e você sobe sozinho.

@@ -193,7 +193,7 @@ No menu "Seguranças" você chama até 3 seguranças (dá pra mudar no item "Lim
 
 Com "Vão até o waypoint", eles correm até o waypoint, se ele estiver a até 300 metros, e ficam de guarda lá; cada um avisa quando chega. "Me sigam" chama de volta.
 
-"Ataquem o alvo" manda todos atacarem quem você mirou por último (vale por 15 segundos depois de soltar a mira) ou, sem ninguém mirado, o inimigo mais perto. Policial só é atacado se você mirou nele.
+"Ataquem o alvo" manda todos atacarem quem você mirou por último (vale por 15 segundos depois de soltar a mira) ou, sem ninguém mirado, o inimigo mais perto. Policial só é atacado se você mirou nele. "Cessar fogo" faz todos pararem de atirar e voltarem a seguir você; eles voltam a defender na próxima ordem ou depois de uns 10 segundos sem inimigo, e o mod avisa.
 
 No mesmo menu você escolhe a roupa, a arma, a formação em que eles andam atrás de você (solta, em círculo ou em linha) e o colete com que eles chegam. A arma e a formação mudam na hora; a roupa vale pra quem você chamar depois.
 

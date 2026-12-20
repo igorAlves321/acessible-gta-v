@@ -57,6 +57,9 @@ namespace GtaAcessivel
 
         public bool Vivo => Pessoa.Exists() && !Pessoa.IsDead;
 
+        /// <summary>Mandado cessar fogo: acompanha sem lutar, mesmo com "Defender" ligado.</summary>
+        public bool SegurandoFogo { get; private set; }
+
         public static string NomeDoNumero(int numero) => numero == NumeroDoMordomo
             ? Texto.De("Mordomo")
             : Texto.De("Segurança {0}", numero);
@@ -114,6 +117,24 @@ namespace GtaAcessivel
             Atraso.Zerar();
             Pessoa.LeaveGroup();
             Pessoa.BlockPermanentEvents = true;
+        }
+
+        /// <summary>Para de lutar e volta a seguir o jogador, sem reagir a tiro até VoltarADefender.</summary>
+        public void CessarFogo()
+        {
+            SegurandoFogo = true;
+            Seguir();
+        }
+
+        /// <summary>Desfaz o cessar-fogo: volta a reagir como a opção "Defender" manda.</summary>
+        public void VoltarADefender()
+        {
+            if (!SegurandoFogo)
+                return;
+
+            SegurandoFogo = false;
+            if (Ordem != OrdemDoSeguranca.EmServico)
+                AplicarDefesa();
         }
 
         public void Defender(bool defende)
@@ -180,6 +201,6 @@ namespace GtaAcessivel
             return Texto.De("{0}, vida {1}, {2}", Nome, Pessoas.Vida(Pessoa), lugar) + situacao;
         }
 
-        private void AplicarDefesa() => Pessoa.BlockPermanentEvents = !_defende;
+        private void AplicarDefesa() => Pessoa.BlockPermanentEvents = !_defende || SegurandoFogo;
     }
 }
