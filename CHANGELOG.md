@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Menu novo "Comer, beber e fumar", logo depois do "Extras": 18 coisas em três grupos (comida, bebidas sem álcool, bebidas alcoólicas). Comida e bebida sem álcool devolvem vida; bebida alcoólica sobe o medidor de álcool, com os três estágios de bebedeira do jogo, andar cambaleante e câmera balançando. Cada estágio vale 2 minutos e a cerveja soma 1 (antes cada cerveja era um estágio de 1 minuto). "Tomar refrigerante", "Tomar cerveja", "Embriaguez" e "Cortar efeito da bebida" saíram do "Extras" e estão lá (o último virou "Cortar os efeitos").
 - Menu "Piloto": escolher de novo "Estacionar na vaga mais perto" ou "Engatar o reboque mais perto" com a manobra em andamento cancela ela e diz "Manobra cancelada". Antes, ele começava tudo de novo e, no reboque, podia dar erro.
 - "Engatar o reboque mais perto", no menu "Piloto": de caminhão, acha o reboque parado mais perto (até uns 50 metros), leva o caminhão até a frente dele, virado pro mesmo lado, e engata. Diz "Reboque engatado" ou, se não der, onde está o engate do reboque. NumPad asterisco cancela.
 - "Estacionar na vaga mais perto", no menu "Piloto": procura à frente um lugar na beira direita da rua, na sua mão, longe de cruzamento, fora de rodovia e sem outro veículo, e o piloto leva o carro devagar até lá e para. Fala a distância e o lado da vaga ao sair, e "Carro estacionado na beira da rua" ao chegar. Se parar longe da beira, diz "Carro parado, mas a X da beira da pista". NumPad asterisco cancela.

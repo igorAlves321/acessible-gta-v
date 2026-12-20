@@ -4,12 +4,12 @@ namespace GtaAcessivel
     /// Liga os extras ao ciclo do mod. Cada um tem os seus arquivos:
     /// - Tumulto.cs, FaseDoTumulto.cs, BrigasDeRua.cs, Briga.cs e EscolhaDeBrigoes.cs.
     /// - AvisoDeFogo.cs, VigiaDeFogo.cs, LeitorDeFogo.cs e ApagadorDeFogo.cs.
-    /// - Bebida.cs e AndarDeBebado.cs.
+    /// - Consumo.cs, Cardapio.cs, Consumivel.cs, Intoxicacao.cs, Medidor.cs, EfeitoDoAlcool.cs e AndarDeBebado.cs.
     /// </summary>
     public partial class ModPrincipal
     {
         private readonly Tumulto _tumulto = new Tumulto(DescreverPosicao);
-        private readonly Bebida _bebida = new Bebida();
+        private readonly Consumo _consumo = new Consumo();
         private readonly ApagadorDeFogo _apagador = new ApagadorDeFogo();
         private ParteDoTick _avisoDeFogo;
 
@@ -20,7 +20,7 @@ namespace GtaAcessivel
         {
             // No menu de pausa sem pausa o jogo continua, mas a fala é do menu.
             Proteger("no tumulto", () => _tumulto.Tick(MenuDePausaAberto), _tumulto.Desfazer);
-            Proteger("no efeito da bebida", _bebida.Tick, _bebida.Desfazer);
+            Proteger("no efeito do que você consumiu", _consumo.Tick, _consumo.Desfazer);
             Proteger("ao apagar o fogo", _apagador.Tick, _apagador.Desistir);
             AvisoDeFogo.Rodar();
         }
@@ -29,7 +29,7 @@ namespace GtaAcessivel
         {
             // O erro de um não pode deixar o outro sem desfazer.
             Limpeza.Tentar("o tumulto", _tumulto.Desfazer);
-            Limpeza.Tentar("o efeito da bebida", _bebida.Desfazer);
+            Limpeza.Tentar("o efeito do que você consumiu", _consumo.Desfazer);
         }
     }
 }
