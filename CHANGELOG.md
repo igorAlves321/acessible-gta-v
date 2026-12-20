@@ -103,6 +103,7 @@
 - Correção: a navegação curva a curva e a "Próxima curva" do menu de navegação usavam os códigos de direção errados do GPS do jogo (falavam "esquerda" quando ele só mandava seguir a rota, e nunca falavam as curvas à direita). Agora seguem o NativeDB, contam as curvas fechadas e gravam no log o código cru a cada troca, pra conferir no jogo.
 - Correção: nas listas de portas (NumPad 5) e no aviso de portas a pé, porta destrancada ou aberta à força por uma missão era dita como "trancada". Agora só porta trancada ou presa fechada diz "trancada"; o resto diz "aberta" ou "fechada".
 - Correção: o mordomo, ao trazer o seu último veículo, tirava o carro do script do jogo que cuidava dele (como o carro pessoal) e nunca devolvia. Agora deixa o carro com o dono dele, e durante uma missão não traz veículo da missão: diz "Seu último veículo é da missão. Peça um carro novo."
+- Correção: a lista de veículos (NumPad 4) e o item "Passageiros" do menu "Veículo" contavam gente morta dentro do veículo. Agora só contam quem está vivo.
 
 ## 0.1.0 (não testada no jogo)
 

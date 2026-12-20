@@ -218,7 +218,7 @@ namespace GtaAcessivel
 
             Ped motorista = veiculo.Driver;
             bool temMotorista = motorista != null && motorista.Exists() && motorista.IsAlive;
-            int ocupantes = (temMotorista ? 1 : 0) + veiculo.PassengerCount;
+            int ocupantes = (temMotorista ? 1 : 0) + Veiculos.PassageirosVivos(veiculo);
             if (ocupantes == 0)
                 texto.Append(", ").Append(Texto.De("vazio"));
             else

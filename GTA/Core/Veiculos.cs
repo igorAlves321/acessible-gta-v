@@ -1,6 +1,7 @@
 using System;
 using GTA;
 using GTA.Math;
+using GTA.Native;
 
 namespace GtaAcessivel
 {
@@ -9,6 +10,14 @@ namespace GtaAcessivel
     {
         /// <summary>Lataria, motor e tanque vão até isso no jogo. Motor e tanque abaixo de zero estão pegando fogo.</summary>
         public const float SaudeCheia = 1000f;
+
+        /// <summary>
+        /// Passageiros vivos, sem contar quem dirige. O PassengerCount do Script Hook V
+        /// .NET conta também os mortos (GET_VEHICLE_NUMBER_OF_PASSENGERS com
+        /// includeDeadOccupants ligado), o que não serve pra dizer "com 2 pessoas".
+        /// </summary>
+        public static int PassageirosVivos(Vehicle veiculo) =>
+            Function.Call<int>(Hash.GET_VEHICLE_NUMBER_OF_PASSENGERS, veiculo, false, false);
 
         /// <summary>O veículo em que a pessoa está, ou null se ela está a pé.</summary>
         public static Vehicle AtualDe(Ped pessoa)

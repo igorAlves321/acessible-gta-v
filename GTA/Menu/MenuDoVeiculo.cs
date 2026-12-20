@@ -72,8 +72,9 @@ namespace GtaAcessivel
 
         private static string Passageiros(Vehicle veiculo)
         {
-            // PassengerCount não conta quem dirige.
-            return veiculo.PassengerCount == 0 ? Texto.De("nenhum") : veiculo.PassengerCount.ToString();
+            // Não conta quem dirige nem os mortos.
+            int passageiros = Veiculos.PassageirosVivos(veiculo);
+            return passageiros == 0 ? Texto.De("nenhum") : passageiros.ToString();
         }
 
         internal static string TremDePouso(Vehicle veiculo)
