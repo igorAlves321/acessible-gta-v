@@ -794,6 +794,11 @@ escalando=climbing
 em cobertura=in cover
 a pé, em lugar fechado=on foot, indoors
 a pé, na rua=on foot, outdoors
+Ar debaixo d'água=Air underwater
+você não está mergulhado=you are not underwater
+acabou, perdendo vida=ran out, losing health
+1 segundo=1 second
+{0} segundos={0} seconds
 
 # Menu/MenuDoMod
 Menu {0}.={0} menu.
@@ -853,6 +858,28 @@ abaixando=going down
 recolhendo=going up
 recolhido=up
 quebrado=broken
+Tipo=Type
+Classe=Class
+Sirene=Siren
+Rádio=Radio
+carro=car
+carro anfíbio=amphibious car
+carro submarino=submarine car
+moto=motorcycle
+quadriciclo=quad bike
+quadriciclo anfíbio=amphibious quad bike
+bicicleta=bicycle
+barco=boat
+submarino=submarine
+avião=plane
+helicóptero=helicopter
+dirigível=blimp
+autogiro=autogyro
+trem=train
+reboque=trailer
+este veículo não tem=this vehicle has none
+ligada=on
+estação sem nome no jogo=station with no name in the game
 
 # Menu/MenuDosExtras
 Extras=Extras

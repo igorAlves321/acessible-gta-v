@@ -81,8 +81,8 @@ Pra trocar os botões, mude `Atalho` em `Controle`, no arquivo de configuração
 ## Os menus do mod
 
 - **Comandos:** as ações que no teclado têm tecla própria.
-- **Jogador:** vida, colete, procurado (e a opção de avisar sozinho quando ele muda), arma, munição, situação, habilidade especial e dinheiro.
-- **Veículo:** velocidade, motor, lataria, pneus, faróis e mais.
+- **Jogador:** vida, colete, procurado (e a opção de avisar sozinho quando ele muda), arma, munição, situação, ar debaixo d'água, habilidade especial e dinheiro.
+- **Veículo:** velocidade, nome, tipo, classe, motor, lataria, pneus, faróis, sirene, rádio e mais.
 - **Mundo:** lugar, direção, hora, data, clima e quadros por segundo. No fim, liga e desliga os avisos de rua nova, bairro novo, rumo novo e área restrita.
 - **Navegação:** destino, distância pela rua, tempo até lá, próxima curva, rua, rumo em graus e altitude.
 - **Aeronave:** altitude, altura do chão, velocidade, subida, rumo, nariz, inclinação, trem de pouso, motor, rotores e destino. Pra pousar, acompanhe a altura do chão.

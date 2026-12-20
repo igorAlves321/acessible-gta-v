@@ -794,6 +794,11 @@ escalando=escalando
 em cobertura=a cubierto
 a pé, em lugar fechado=a pie, en un interior
 a pé, na rua=a pie, en la calle
+Ar debaixo d'água=Aire bajo el agua
+você não está mergulhado=no estás sumergido
+acabou, perdendo vida=se acabó, perdiendo vida
+1 segundo=1 segundo
+{0} segundos={0} segundos
 
 # Menu/MenuDoMod
 Menu {0}.=Menú {0}.
@@ -853,6 +858,28 @@ abaixando=bajando
 recolhendo=subiendo
 recolhido=subido
 quebrado=roto
+Tipo=Tipo
+Classe=Clase
+Sirene=Sirena
+Rádio=Radio
+carro=coche
+carro anfíbio=coche anfibio
+carro submarino=coche submarino
+moto=moto
+quadriciclo=cuatrimoto
+quadriciclo anfíbio=cuatrimoto anfibia
+bicicleta=bicicleta
+barco=barco
+submarino=submarino
+avião=avión
+helicóptero=helicóptero
+dirigível=dirigible
+autogiro=autogiro
+trem=tren
+reboque=remolque
+este veículo não tem=este vehículo no tiene
+ligada=activada
+estação sem nome no jogo=emisora sin nombre en el juego
 
 # Menu/MenuDosExtras
 Extras=Extras

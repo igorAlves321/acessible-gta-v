@@ -11,15 +11,22 @@ namespace GtaAcessivel
         // Números do native pra cada roda. Uma roda que o veículo não tem nunca está furada.
         private static readonly int[] Rodas = { 0, 1, 2, 3, 4, 5 };
 
+        // GET_PLAYER_RADIO_STATION_INDEX devolve isso com o rádio desligado.
+        private const int RadioDesligado = 255;
+
         public static MenuFalado Criar() => new MenuFalado("Veículo",
             Item("Velocidade", v => TextoDeVelocidade.Kmh(v.Speed)),
             Item("Veículo", Veiculos.Nome),
+            Item("Tipo", Tipo),
+            Item("Classe", Classe),
             Item("Motor", Motor),
             Item("Lataria", v => Numeros.Porcentagem(v.BodyHealth, Veiculos.SaudeCheia)),
             Item("Tanque", v => Numeros.Porcentagem(v.PetrolTankHealth, Veiculos.SaudeCheia)),
             Item("Pneus", Pneus),
             Item("Posição", Posicao),
             Item("Faróis", v => v.AreLightsOn ? Texto.De("ligados") : Texto.De("desligados")),
+            Item("Sirene", Sirene),
+            Item("Rádio", _ => Radio()),
             Item("Passageiros", Passageiros),
             Item("Altura do chão", AlturaDoChao),
             Item("Trem de pouso", TremDePouso));
@@ -49,6 +56,54 @@ namespace GtaAcessivel
 
             string saude = Numeros.Porcentagem(veiculo.EngineHealth, Veiculos.SaudeCheia);
             return TextoDeEstado.LigadoOuDesligado(veiculo.IsEngineRunning) + ", " + saude;
+        }
+
+        private static string Tipo(Vehicle veiculo)
+        {
+            switch (veiculo.Type)
+            {
+                case VehicleType.Automobile: return Texto.De("carro");
+                case VehicleType.AmphibiousAutomobile: return Texto.De("carro anfíbio");
+                case VehicleType.SubmarineCar: return Texto.De("carro submarino");
+                case VehicleType.Motorcycle: return Texto.De("moto");
+                case VehicleType.QuadBike: return Texto.De("quadriciclo");
+                case VehicleType.AmphibiousQuadBike: return Texto.De("quadriciclo anfíbio");
+                case VehicleType.Bicycle: return Texto.De("bicicleta");
+                case VehicleType.Boat: return Texto.De("barco");
+                case VehicleType.Submarine: return Texto.De("submarino");
+                case VehicleType.Plane: return Texto.De("avião");
+                case VehicleType.Helicopter: return Texto.De("helicóptero");
+                case VehicleType.Blimp: return Texto.De("dirigível");
+                case VehicleType.Autogyro: return Texto.De("autogiro");
+                case VehicleType.Train: return Texto.De("trem");
+                case VehicleType.Trailer: return Texto.De("reboque");
+                default: return Texto.De("desconhecido");
+            }
+        }
+
+        /// <summary>A classe com o nome que o próprio jogo dá ("Esportivos", "Utilitários").</summary>
+        private static string Classe(Vehicle veiculo)
+        {
+            // ClassDisplayName é a chave do texto, VEH_CLASS_ e o número de GET_VEHICLE_CLASS.
+            return TextoDoJogo.DaChave(veiculo.ClassDisplayName) ?? Texto.De("sem nome no jogo");
+        }
+
+        private static string Sirene(Vehicle veiculo)
+        {
+            if (!veiculo.HasSiren)
+                return Texto.De("este veículo não tem");
+            return veiculo.IsSirenActive ? Texto.De("ligada") : Texto.De("desligada");
+        }
+
+        /// <summary>A estação que toca no veículo em que você está, com o nome que o jogo mostra.</summary>
+        private static string Radio()
+        {
+            if (Function.Call<int>(Hash.GET_PLAYER_RADIO_STATION_INDEX) == RadioDesligado)
+                return Texto.De("desligado");
+
+            // O native devolve uma chave ("RADIO_01_CLASS_ROCK"); o nome vem da tabela de textos do jogo.
+            string chave = Function.Call<string>(Hash.GET_PLAYER_RADIO_STATION_NAME);
+            return (string.IsNullOrEmpty(chave) ? null : TextoDoJogo.DaChave(chave)) ?? Texto.De("estação sem nome no jogo");
         }
 
         private static string Pneus(Vehicle veiculo)

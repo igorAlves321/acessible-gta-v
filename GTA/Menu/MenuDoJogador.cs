@@ -1,3 +1,4 @@
+using System;
 using GTA;
 using GTA.Native;
 
@@ -17,6 +18,7 @@ namespace GtaAcessivel
             new ItemDeMenu("Arma", () => Armas.Nome(Eu.Weapons.Current)),
             new ItemDeMenu("Munição", () => Armas.Municao(Eu.Weapons.Current)),
             new ItemDeMenu("Situação", Situacao),
+            new ItemDeMenu("Ar debaixo d'água", ArDebaixoDagua),
             new ItemDeMenu("Habilidade especial", HabilidadeEspecial),
             new ItemDeMenu("Dinheiro", Dinheiro));
 
@@ -44,6 +46,23 @@ namespace GtaAcessivel
             // Quase sumindo já quer dizer que a polícia perdeu você de vista: as duas juntas ficam longas.
             bool quaseSumindo = Function.Call<bool>(Hash.ARE_PLAYER_FLASHING_STARS_ABOUT_TO_DROP, Game.Player);
             return texto + ", " + (quaseSumindo ? Texto.De("quase sumindo") : Texto.De("a polícia perdeu você de vista"));
+        }
+
+        /// <summary>
+        /// Quantos segundos de ar ainda restam antes de começar a perder vida. Fora
+        /// d'água o jogo devolve o fôlego cheio, que não diz nada.
+        /// </summary>
+        private static string ArDebaixoDagua()
+        {
+            if (!Eu.IsSwimmingUnderWater)
+                return Texto.De("você não está mergulhado");
+
+            float segundos = Game.Player.RemainingUnderwaterTime;
+            if (segundos <= 0f)
+                return Texto.De("acabou, perdendo vida");
+
+            int inteiros = (int)Math.Ceiling(segundos);
+            return inteiros == 1 ? Texto.De("1 segundo") : Texto.De("{0} segundos", inteiros);
         }
 
         /// <summary>O jogo não diz quanto a barra tem, só se está cheia ou em uso.</summary>
