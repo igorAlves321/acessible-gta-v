@@ -146,6 +146,7 @@ Saiu da escada de mão.=Off the ladder.
 # Arredores/AvisoDePortasEItens
 Porta {0}=Door {0}
 Item pra pegar=Item to pick up
+{0} pra pegar={0} to pick up
 
 # Arredores/AvisoDeVeiculoVindo
 {0} vindo, {1}.={0} coming, {1}.

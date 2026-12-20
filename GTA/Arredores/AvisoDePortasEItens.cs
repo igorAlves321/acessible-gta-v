@@ -52,9 +52,15 @@ namespace GtaAcessivel
                 World.GetNearbyPickupObjects(aqui, _itensAvisados.RaioDaBusca)
                     .Where(objeto => objeto != null && objeto.Exists() && objeto.IsVisible), aqui);
 
-            // O jogo diz que é um item de pegar, mas não diz qual.
             if (item != null)
-                FalarCoisaPerto(_itensAvisados, item, Texto.De("Item pra pegar"));
+                FalarCoisaPerto(_itensAvisados, item, DescreverItem(item));
+        }
+
+        /// <summary>O jogo diz que é um item de pegar, mas não diz qual. Só a arma dá pra reconhecer.</summary>
+        private static string DescreverItem(Prop item)
+        {
+            string arma = ArmasNoChao.Nome(item);
+            return arma == null ? Texto.De("Item pra pegar") : Texto.De("{0} pra pegar", arma);
         }
 
         private static void FalarCoisaPerto(CoisasAvisadas avisadas, Prop coisa, string descricao)

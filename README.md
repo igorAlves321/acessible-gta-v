@@ -167,7 +167,7 @@ Andando a pé, o mod avisa sozinho:
 - **Água funda à frente**, com um tom grave.
 - **Veículo vindo na sua direção**, com o lado e duas notas que sobem.
 - **Lugar fechado e escada de mão**, quando você entra e sai.
-- **Portas e itens de pegar por perto**, desligados de fábrica.
+- **Portas e itens de pegar por perto**, desligados de fábrica. Arma no chão é dita pelo nome; os outros itens, só como "Item pra pegar".
 - **Lugares úteis**, ao passar a 40 metros: casa, loja de armas, hospital, delegacia, lojas, oficina, garagem e os outros do menu "Teleporte". Fala o nome, a distância e o lado, uma vez cada, sem interromper o leitor.
 
 Ligue ou desligue cada um no menu "Avisos a pé".

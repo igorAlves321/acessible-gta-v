@@ -146,6 +146,7 @@ Saiu da escada de mão.=Fuera de la escalera de mano.
 # Arredores/AvisoDePortasEItens
 Porta {0}=Puerta {0}
 Item pra pegar=Objeto para recoger
+{0} pra pegar={0} para recoger
 
 # Arredores/AvisoDeVeiculoVindo
 {0} vindo, {1}.=Viene {0}, {1}.
