@@ -79,14 +79,14 @@ namespace GtaAcessivel
             Devolver(_outro, _empenhada);
         }
 
-        /// <summary>Faz a pessoa largar tudo e se afastar do jogador. Chame depois de Desfazer.</summary>
-        public static void Afastar(Ped pessoa, Ped jogador)
+        /// <summary>Faz a pessoa largar tudo e se afastar de alguém. Chame depois de Desfazer.</summary>
+        public static void Afastar(Ped pessoa, Ped deQuem)
         {
             if (!pessoa.Exists() || pessoa.IsDead || pessoa.IsPersistent)
                 return;
 
             pessoa.Task.ClearAllImmediately();
-            pessoa.Task.FleeFrom(jogador, TempoDaFugaMs);
+            pessoa.Task.FleeFrom(deQuem, TempoDaFugaMs);
         }
 
         private static Antes Guardar(Ped pessoa, RelationshipGroup grupoDoMod)

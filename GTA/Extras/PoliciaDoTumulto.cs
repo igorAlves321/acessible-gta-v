@@ -39,13 +39,15 @@ namespace GtaAcessivel
             _prisao = new PrisaoDeBrigao(descrever);
         }
 
+        /// <param name="procurado">Com estrela, a polícia é do jogador: nada de chamada nem de prisão de brigão.</param>
         /// <param name="calado">Não anuncia agora; o que acontece continua acontecendo.</param>
-        public void Tick(Ped jogador, BrigasDeRua brigas, int fase, PoliciaNoTumulto modo, bool calado, int agora)
+        public void Tick(Ped jogador, BrigasDeRua brigas, int fase, PoliciaNoTumulto modo, bool procurado, bool calado,
+            int agora)
         {
             if (!_intervalo.Passou(agora))
                 return;
 
-            if (modo == PoliciaNoTumulto.Nenhuma)
+            if (modo == PoliciaNoTumulto.Nenhuma || procurado)
             {
                 Desfazer();
                 return;

@@ -76,5 +76,16 @@ namespace GtaAcessivel
         public static bool AceitaGangues(QuemBriga quem) => quem == QuemBriga.CivisEGangues || quem == QuemBriga.Todos;
 
         public static bool AceitaPolicia(QuemBriga quem) => quem == QuemBriga.CivisEPolicia || quem == QuemBriga.Todos;
+
+        /// <summary>A mesma escolha, sem a polícia: com o jogador procurado, ela é dele.</summary>
+        public static QuemBriga SemPolicia(QuemBriga quem)
+        {
+            switch (quem)
+            {
+                case QuemBriga.CivisEPolicia: return QuemBriga.SoCivis;
+                case QuemBriga.Todos: return QuemBriga.CivisEGangues;
+                default: return quem;
+            }
+        }
     }
 }

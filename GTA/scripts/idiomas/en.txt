@@ -515,6 +515,10 @@ Polícia prendendo um brigão: {0}.=Police arresting a rioter: {0}.
 O brigão que a polícia ia prender morreu.=The rioter the police were arresting died.
 Brigão preso.=Rioter arrested.
 
+# Extras/Tumulto, procurado
+Você está procurado: a multidão recuou da polícia.=You are wanted: the crowd backed off from the police.
+Sem estrelas: a polícia volta pro tumulto.=No stars: the police go back to the riot.
+
 # Funcoes/CriadorDeVeiculos
 Espere, ainda estou criando {0}.=Wait, I'm still creating {0}.
 Criando {0}.=Creating {0}.

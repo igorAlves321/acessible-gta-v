@@ -515,6 +515,10 @@ Polícia prendendo um brigão: {0}.=Policía arrestando a un alborotador: {0}.
 O brigão que a polícia ia prender morreu.=El alborotador que la policía iba a arrestar murió.
 Brigão preso.=Alborotador arrestado.
 
+# Extras/Tumulto, procurado
+Você está procurado: a multidão recuou da polícia.=Te buscan: la multitud se apartó de la policía.
+Sem estrelas: a polícia volta pro tumulto.=Sin estrellas: la policía vuelve al disturbio.
+
 # Funcoes/CriadorDeVeiculos
 Espere, ainda estou criando {0}.=Espera, todavía estoy creando {0}.
 Criando {0}.=Creando {0}.

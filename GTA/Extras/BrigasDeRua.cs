@@ -88,6 +88,27 @@ namespace GtaAcessivel
             Briga.Afastar(pessoa, jogador);
         }
 
+        /// <summary>Acaba com as brigas contra a polícia, e quem brigava foge do policial. Devolve quantas acabaram.</summary>
+        public int SoltarPolicia()
+        {
+            int soltas = 0;
+            foreach (Briga briga in _brigas.ToList())
+            {
+                if (briga.Acabou)
+                    continue;
+
+                Ped policial = Pessoas.EhDaLei(briga.Um) ? briga.Um : Pessoas.EhDaLei(briga.Outro) ? briga.Outro : null;
+                if (policial == null)
+                    continue;
+
+                Fechar(briga);
+                Briga.Afastar(policial == briga.Um ? briga.Outro : briga.Um, policial);
+                soltas++;
+            }
+
+            return soltas;
+        }
+
         /// <summary>Tira a pessoa de vez e acaba com a briga dela, devolvendo os dois ao que eram.</summary>
         public void Tirar(Ped pessoa)
         {

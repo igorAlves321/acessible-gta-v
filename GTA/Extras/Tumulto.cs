@@ -45,6 +45,7 @@ namespace GtaAcessivel
         private int _comecouEm;
         private int _fase;
         private bool _falouBrigaDaFase;
+        private bool _procurado;
 
         /// <param name="descrever">Quem é a pessoa e onde está ("Homem, 8 metros, à direita").</param>
         public Tumulto(Func<Ped, string> descrever)
@@ -73,6 +74,7 @@ namespace GtaAcessivel
 
             _fase = 0;
             _falouBrigaDaFase = false;
+            _procurado = false;
             _semBriga.Zerar();
             _comecouEm = Game.GameTime;
             _interrupcao.Comecar();
@@ -104,8 +106,12 @@ namespace GtaAcessivel
                 return;
 
             int agora = Game.GameTime;
-            if (_guarda.Passou(agora) && !ContinuaSeguro())
-                return;
+            if (_guarda.Passou(agora))
+            {
+                if (!ContinuaSeguro())
+                    return;
+                AfastarDaPoliciaSeProcurado();
+            }
 
             if (_manutencao.Passou(agora))
             {
@@ -117,7 +123,7 @@ namespace GtaAcessivel
             if (_xingamento.Passou(agora))
                 AlguemXinga();
 
-            _policia.Tick(Eu, _brigas, _fase, Opcoes.PoliciaNoTumulto, calado, agora);
+            _policia.Tick(Eu, _brigas, _fase, Opcoes.PoliciaNoTumulto, _procurado, calado, agora);
 
             // Mesmo calado: tiro por perto é perigo.
             _tiros.Tick(Eu, agora);
@@ -164,7 +170,34 @@ namespace GtaAcessivel
 
         private void ManterBrigas(int agora)
         {
-            _brigas.Manter(Eu, Opcoes.QuemBrigaNoTumulto, Opcoes.IntensidadeDoTumulto, MaximoDeBrigas(), agora);
+            QuemBriga quem = _procurado ? OpcoesDoTumulto.SemPolicia(Opcoes.QuemBrigaNoTumulto) : Opcoes.QuemBrigaNoTumulto;
+            _brigas.Manter(Eu, quem, Opcoes.IntensidadeDoTumulto, MaximoDeBrigas(), agora);
+        }
+
+        /// <summary>
+        /// Com estrela, a polícia vem atrás do jogador: ninguém do tumulto fica
+        /// brigando com ela no caminho, e a polícia do tumulto é cancelada.
+        /// </summary>
+        private void AfastarDaPoliciaSeProcurado()
+        {
+            bool procurado = Game.Player.WantedLevel > 0;
+            if (procurado)
+                _brigas.SoltarPolicia();
+
+            if (procurado == _procurado)
+                return;
+
+            _procurado = procurado;
+            if (procurado)
+                Fala.Pedir(Texto.De("Você está procurado: a multidão recuou da polícia."), PrioridadeDaFala.Critica);
+            else if (PoliciaTemPapel())
+                Fala.Pedir(Texto.De("Sem estrelas: a polícia volta pro tumulto."));
+        }
+
+        private static bool PoliciaTemPapel()
+        {
+            return Opcoes.PoliciaNoTumulto != PoliciaNoTumulto.Nenhuma
+                || OpcoesDoTumulto.AceitaPolicia(Opcoes.QuemBrigaNoTumulto);
         }
 
         private int MaximoDeBrigas()
