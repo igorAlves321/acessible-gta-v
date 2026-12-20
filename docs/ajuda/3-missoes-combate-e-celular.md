@@ -18,6 +18,10 @@ Durante a cena, só ouça. O mod diz quem aparece, onde e a hora, avisa quando a
 - **Saber o objetivo:** aperte Esc e vá até a aba **Resumo**. Ela lê o objetivo, os últimos diálogos e as ajudas.
 - **Ir até o próximo ponto:** NumPad Mais escolhe o marcador, e NumPad asterisco leva você.
 - **Seguir alguém de carro:** escolha o marcador da pessoa e ligue o piloto. Ele persegue o carro e diz se ela está escapando. Em corrida, escolha antes o estilo "corrida" no menu "Piloto".
+- **Seguir alguém sem ser notado:** escolha a pessoa ou o carro com NumPad Mais e aperte **Ctrl+NumPad 7**. O piloto segue de longe, de carro, a pé ou de helicóptero, e diz quando ficou perto demais ou pra trás. Seta direita aproxima, esquerda afasta. Ctrl+NumPad 7 de novo desliga.
+- **Missão furtiva:** agache pra andar escondido. O mod avisa quem te vê ou desconfia, com o lado e a distância, e um bipe do lado de quem te vê. **Ctrl+NumPad 6** diz agora quem está te vendo.
+- **Mergulho e submarino:** o mod avisa o ar e o fundo perto. **Ctrl+NumPad 9** diz a profundidade, o fundo, o ar e onde fica o alvo, acima ou abaixo. Dois toques ligam um bipe que guia até ele.
+- **Tempo contando:** quando o objetivo ou a ajuda dizem o prazo, o mod conta e avisa com 1 minuto, 30 e 10 segundos. **Ctrl+NumPad 3** diz quanto falta. A barra de tempo da tela o mod não consegue ler.
 - **Fim da missão:** o mod diz "Missão concluída". Ao morrer, ele diz "Morto"; ao ser preso, "Preso"; no meio de uma missão, junto vem "Missão falhou". No menu **Legendas**, "Avisar fim de missão, morte e prisão" liga e desliga.
 - **Quando a missão falha:** o mod diz o motivo ("Lamar morreu") e as opções com a tecla de cada uma: "Tentar de novo: Enter. Sair: Backspace." Depois de falhar algumas vezes, vem também "Pular este trecho" com a tecla. Se escolher sair ou pular, o jogo pergunta se tem certeza, e o mod lê com o sim e o não. Perdeu? Aperte **Ctrl+NumPad 1**. Nessa tela, o Esc é do jogo e não abre o menu de pausa.
 - **Falhou:** o jogo oferece tentar de novo do último ponto.

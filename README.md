@@ -109,6 +109,10 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | Ctrl+NumPad 5 | Liga e desliga a leitura das legendas do jogo |
 | Ctrl+NumPad ponto | Diz onde fica o alvo do objetivo da missão, pra que lado e com que tecla andar |
 | Ctrl+NumPad 1 | Na tela de falha de missão, repete o motivo e as opções com a tecla de cada uma |
+| Ctrl+NumPad 3 | Quanto tempo falta, pelo prazo escrito no objetivo ou na ajuda da missão |
+| Ctrl+NumPad 6 | Um toque: quem está te vendo ou desconfiando. Dois toques: o aviso de quem te vê fica ligado também de pé |
+| Ctrl+NumPad 7 | Liga e desliga o piloto que segue de longe quem você escolheu com NumPad Mais (carro, a pé ou helicóptero) |
+| Ctrl+NumPad 9 | Debaixo d'água: um toque diz profundidade, fundo, ar e onde fica o alvo; dois toques ligam o bipe até o alvo |
 | Ctrl+NumPad 4 | Leva o veículo em que você dirige pra rua mais perto, na faixa da direita, virado no sentido do trânsito e parado |
 | NumPad asterisco | Liga e desliga o piloto automático: a pé, de carro, helicóptero, avião ou barco |
 | Seta direita / esquerda | Com o piloto ligado: mais rápido ou mais devagar (a pé, correr ou andar) |
@@ -372,6 +376,17 @@ O mod fala as legendas do jogo assim que elas aparecem: os diálogos das missõe
 - A caixa de ajuda do jogo ("Aperte E pra entrar") também é lida assim que aparece, uma vez só enquanto ela fica voltando. O botão do jogo é dito pelo nome da tecla que está nele agora ("Aperte E"), seguindo o que você mudou nas teclas do jogo; no controle, ou se o jogo não diz a tecla, vira "uma tecla". "Ler ajuda", no mesmo menu, liga e desliga.
 - Precisa do Script Hook V .NET 3.7.0-nightly de dezembro de 2026 ou mais novo, o mesmo do Resumo. Sem ele, o mod avisa.
 
+### Furtividade, água, tempo e seguir de longe
+
+Pra missões furtivas, de mergulho, com tempo contando e de seguir alguém sem ser notado.
+
+- **Quem te vê:** andando escondido (agachado), o mod avisa quando um inimigo, policial, armado ou alguém marcado no mapa piora o jeito de olhar pra você: "Homem desconfia, 30 metros, atrás." (ouviu algo), "procura você" (sabe de onde veio), "te vê" (você está à frente dele, sem parede no meio, a até 40 metros) e "te achou" (alerta total ou lutando com você, interrompendo). "Te vê" e "te achou" tocam um bipe do lado da pessoa. Quando ninguém mais te vê, diz "Ninguém te vendo.". Ao agachar e levantar, diz "Andando escondido." e "Andando normal.". **Ctrl+NumPad 6** diz agora quem te vê; dois toques deixam o aviso ligado também de pé, até recarregar o mod.
+- **Debaixo d'água:** nadando ou de submarino. O mod avisa o ar em fração do que você tinha ao afundar ("Metade do ar.", "Um quarto do ar.", "Ar acabando. Suba agora."), porque o jogo não diz em que unidade dá o ar; com equipamento de mergulho o ar não cai e nada é dito. Avisa o fundo a menos de 4 metros. No submarino, fala a profundidade de 5 em 5 metros e avisa quando passa do limite dele. **Ctrl+NumPad 9** diz profundidade, fundo, ar e onde fica o alvo, com a altura ("Lamar: 40 metros, à frente pela esquerda, 12 metros abaixo."). O alvo é o marcador seguido (NumPad Mais), o waypoint (sem altura) ou o marcador mais perto da cor do objetivo. Dois toques ligam o bipe até o alvo: sai do lado dele, sobe se ele está acima, desce se está abaixo, fica grave atrás e acelera chegando perto.
+- **Tempo que falta:** o jogo não deixa ler a barra de tempo que ele desenha. O mod lê o prazo escrito no objetivo ou na caixa de ajuda ("2:00", "1 minuto e 30 segundos", "50 seconds") e conta a partir de quando o texto apareceu. Avisa com 1 minuto, 30 e 10 segundos, e quando acaba. **Ctrl+NumPad 3** diz quanto falta; sem prazo lido, diz há quanto tempo o objetivo de agora apareceu. O prazo lido vai pro log, pra conferir no jogo.
+- **Seguir de longe:** escolha a pessoa ou o veículo com NumPad Mais e aperte **Ctrl+NumPad 7**. De carro, segue a 60 metros: acelera quando fica pra trás e freia quando chega perto demais, sem ultrapassar. A pé, anda atrás a 20 metros e corre só se ficar muito pra trás. De helicóptero, fica 80 metros atrás e 50 acima do alvo. Diz "Perto demais, 25 metros. Freando.", "Ficando pra trás, 110 metros. Acelerando." e "Na distância de novo.". Seta direita aproxima e esquerda afasta, 10 metros por toque (5 a pé); no helicóptero, seta pra cima e pra baixo mudam a altura. Escolher outra pessoa ou veículo com NumPad Mais troca o alvo. Se perder o alvo no ar, o helicóptero para no ar, ainda no piloto. Ctrl+NumPad 7 ou NumPad asterisco desligam.
+
+Tudo isso também está no menu **Comandos**.
+
 ### Idioma
 
 O mod fala em português, inglês ou espanhol. No automático, ele segue o idioma do jogo; se o mod não tem esse idioma, usa o do Windows, e se também não tem esse, fala em inglês. O iniciador, que fala antes do jogo abrir, usa o do Windows. Pra trocar, vá com NumPad 7 ou 9 até o menu **Idioma** e aperte NumPad 2: ele passa por automático, português, inglês e espanhol, e já confirma no idioma novo.
@@ -486,7 +501,11 @@ O `gtaAcessivel.json` fica assim:
     "AlternarLeituraDeLegendas": "Ctrl+NumPad5",
     "LevarCarroPraRua": "Ctrl+NumPad4",
     "OndeFicaOObjetivo": "Ctrl+Decimal",
-    "RepetirTelaDeFalha": "Ctrl+NumPad1"
+    "RepetirTelaDeFalha": "Ctrl+NumPad1",
+    "QuemTeVe": "Ctrl+NumPad6",
+    "GuiaNaAgua": "Ctrl+NumPad9",
+    "TempoQueFalta": "Ctrl+NumPad3",
+    "SeguirDeLonge": "Ctrl+NumPad7"
   },
   "Radar": {
     "Ligado": true,
