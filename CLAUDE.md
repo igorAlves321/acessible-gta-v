@@ -48,6 +48,8 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Tentar de novo algo que falhou, com espera que dobra até um teto | `EsperaCrescente` |
 | Tempo real (nunca `Environment.TickCount`) | `Relogio.Agora` |
 | Toque, toque duplo, segurar | `GestoDeTecla` |
+| Toque e toque duplo decididos ao apertar, sem esperar a tecla subir | `ToqueDuplo` |
+| Uma tecla que faz coisas diferentes conforme a situação | `AcaoPorSituacao` (as teclas ficam em `GTA/TeclasPorSituacao.cs`) |
 | Achar parede | `Sonda` |
 | Limitar valor, porcentagem, andar em círculo numa lista | `Numeros` |
 | Nome e munição de uma arma | `Armas` |
@@ -118,7 +120,7 @@ dotnet build -c Release
 - `GTA/Radar/`: `Radar.cs` (ciclo), `RadarVarredura.cs`, `RadarBipes.cs` e `RadarConsulta.cs`, mais as classes que só o radar usa.
 - `GTA/Piloto/`: `PilotoAutomatico.cs` (ligar, desligar, destino, motivo) e uma classe por jeito de ir, filhas de `JeitoDeIr`. Jeito novo é uma classe e uma linha em `_jeitosDeIr`. Manobra (estacionar, engatar reboque) é uma filha de `JeitoDeVeiculo` com `Destino => DestinoDoJeito.Proprio` e `Serve => false`, ligada por `LigarManobra` (`Manobras.cs`) e um item no `MenuDoPiloto`.
 - `GTA/Voos/`: voos de avião entre pistas e até o waypoint, e táxi de helicóptero. Pista nova é uma linha em `PistasConhecidas` (conferida no mapa de alturas ao carregar). O voo de helicóptero e o pouso comuns ficam em `GTA/Piloto/` (`VooDeHelicoptero`, `PousoDeHelicoptero`).
-- `GTA/VooDePrecisao/`: o que pede chegar num ponto exato no ar. `VooDePrecisao.cs` (Ctrl+NumPad 8 e o tick), `AlvoDePrecisao` (o alvo de tudo: marcador seguido, waypoint ou marcador mais perto), `TonsDoVoo` e as manobras, filhas de `JeitoDeVeiculo` ligadas por `LigarManobra` (`PairarNoPonto`, `EngatarComOGancho`, `EncostarNoAviao`). A tecla Ctrl+NumPad 9 escolhe a manobra pela situação: opção nova é uma linha em `OpcoesDeManobra` (`ManobrasDePrecisao.cs`). O paraquedas não é veículo e tem o próprio ciclo (`Paraquedas.cs`, `PousoGuiadoDeParaquedas`).
+- `GTA/VooDePrecisao/`: o que pede chegar num ponto exato no ar. `VooDePrecisao.cs` (situação e tons do voo, e o tick), `AlvoDePrecisao` (o alvo de tudo: marcador seguido, waypoint ou marcador mais perto), `TonsDoVoo` e as manobras, filhas de `JeitoDeVeiculo` ligadas por `LigarManobra` (`PairarNoPonto`, `EngatarComOGancho`, `EncostarNoAviao`). A tecla Ctrl+NumPad 9 escolhe a manobra pela situação: opção nova é uma linha em `OpcoesDeManobra` (`ManobrasDePrecisao.cs`). O paraquedas não é veículo e tem o próprio ciclo (`Paraquedas.cs`, `PousoGuiadoDeParaquedas`).
 - `GTA/Manobra/`: guia de manobra até um ponto exato (`GuiaDeManobra`: teclas, tick e falas sozinhas). `MedidaDaManobra` mede frente, lado, ângulo e velocidade em relação ao alvo (ponto ou veículo), `FalaDaManobra` e `TonsDaManobra` dizem a medida, e `VeiculosDaManobra` acha trem e veículo andando sem marcador.
 - `GTA/Direcao/`: assistente de direção, um arquivo por assunto (a lista está no topo do `AssistenteDeDirecao.cs`).
 - `GTA/Segurancas/`: seguranças e mordomo. `CentralDeSegurancas` recebe as ordens; serviço novo do mordomo é uma classe filha de `ServicoDoMordomo`.
@@ -131,6 +133,8 @@ dotnet build -c Release
 - `GTA/Cenas/`: descreve as cenas pelos dados do jogo. `RetratoDaCena` lê o lugar da câmera e quem aparece; `DescricaoDeCena` fala no começo e em cada corte.
 - `GTA/Legendas/`: lê as legendas e a caixa de ajuda do jogo na hora em que aparecem, e avisa morte, prisão e missão concluída. `NovaLegenda` decide se a linha é nova; `TextoCruDoJogo` (no `Core`) limpa e separa objetivo de diálogo. `RumoDoObjetivo` guarda a cor do alvo do objetivo e diz onde fica o marcador dessa cor, com a tecla de andar. `TelaDeFalha` lê a tela de falha de missão (motivo e opções com a tecla); os lugares da memória ficam em `MemoriaDaFalha`, só da versão 3889.
 - `GTA/Furtividade/` (quem te vê), `GTA/Mergulho/` (guia debaixo d'água), `GTA/Cronometro/` (prazo escrito na missão) e, em `GTA/Piloto/`, os jeitos `SeguirDeLonge*` (fora de `_jeitosDeIr`: só a tecla Ctrl+NumPad 7 liga).
+- `GTA/Vista/`: vista da câmera. `CentroDaCamera` e `QuadroDaCamera` dizem o que está no centro e o que aparece na tela, e `GuiaDaVista` guia até o alvo marcado nas câmeras de olhar (celular, luneta, câmera da missão).
+- `GTA/TeclasPorSituacao.cs`: as teclas que mudam com a situação (Ctrl+NumPad 1, 8, 9 e Menos). Cada uma é uma lista de `AcaoPorSituacao` em ordem, e a primeira que vale decide; situação nova é uma linha. A ação de cada recurso continua em `Acoes`, sem tecla padrão.
 - `GTA/Lojas/`: o menu comum das lojas (Ammu-Nation, roupas e máscaras, barbeiro, tatuagem, Los Santos Customs). `MemoriaDoMenuDaLoja` tem os lugares (só versão 3889); `LeituraDoMenuDaLoja` acha a linha escolhida andando pelas listas por tipo, como o jogo faz ao desenhar, e monta o texto com a descrição e os botões; `LeitorDeLojas` fala o que mudou.
 - `GTA/Minigames/`: aviso e explicação dos minigames só de tela das missões (`MinigamesConhecidos`: minigame novo é uma linha lá, com o script da missão) e o eco dos analógicos.
 - `GTA/Extras/`: tumulto (opções em `OpcoesDoTumulto`), aviso de fogo, incêndios florestais e comer, beber e fumar (item novo do cardápio é uma linha em `Cardapio.cs`).
@@ -145,7 +149,7 @@ dotnet build -c Release
 
 - Nomes em português (classes, métodos, variáveis, mensagens), sem acento em identificador.
 - Fala curta, a informação mais importante primeiro ("Grove Street, Davis" e não "Você está na rua...").
-- Teclas no teclado numérico, como no Revo, sempre configuráveis via `Configuracao.Teclas`. Antes de escolher uma, confira se o jogo já usa.
+- Teclas no teclado numérico, como no Revo, sempre configuráveis via `Configuracao.Teclas`. Antes de escolher uma, confira se o jogo já usa e se o mod já usa. Quando a tecla que faz sentido já é de outro recurso, mas os dois nunca valem ao mesmo tempo (voando, debaixo d'água, numa loja), divida a tecla em `TeclasPorSituacao` em vez de pegar uma combinação nova.
 - Natives com `Function.Call(Hash.NOME, ...)`. Prefira a API gerenciada do SHVDN quando ela existir.
 - Cada ação e cada tick de recurso protegidos por try/catch que loga e fala o erro (o `ModPrincipal` já faz isso pras ações).
 - Mudou algo que o jogador nota? Anote no `CHANGELOG.md` e no README (teclas e configuração).

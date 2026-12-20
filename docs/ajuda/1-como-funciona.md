@@ -42,7 +42,7 @@ Não precisa ligar mais nada: ele já começa ativo. Ctrl+NumPad 2 desliga e lig
 **Ir pros lugares**
 
 - NumPad Mais e NumPad Menos: próximo marcador do mapa e o anterior.
-- Ctrl+NumPad Mais: liga o guia de manobra, pra chegar num ponto exato. Ctrl+NumPad Menos troca o alvo dele.
+- Ctrl+NumPad Mais: liga o guia de manobra, pra chegar num ponto exato. Ctrl+NumPad Menos troca o alvo dele (num menu de loja, repete o menu).
 - NumPad asterisco: liga e desliga o piloto automático.
 - Ctrl+NumPad asterisco: troca o modo do assistente de direção.
 - Ctrl+NumPad Barra: liga e desliga o radar de bipes.
@@ -52,7 +52,11 @@ Não precisa ligar mais nada: ele já começa ativo. Ctrl+NumPad 2 desliga e lig
 
 - Ctrl+NumPad 3: quanto tempo falta.
 - Ctrl+NumPad 6: quem está te vendo.
-- Ctrl+NumPad 9: debaixo d'água, profundidade, ar e onde fica o alvo.
+- Ctrl+NumPad 1: repete a tela de falha. Numa missão com minigame, explica o minigame, e dois toques ligam o eco dos analógicos.
+- Ctrl+NumPad 8: o que está no centro da tela, e dois toques o que aparece nela. Voando, a altura e o alvo. Debaixo d'água, profundidade, ar e onde fica o alvo.
+- Ctrl+NumPad 9: voando ou de paraquedas, a manobra de precisão. No resto, troca no que a mira presa segura: pessoas, veículos ou objetos.
+
+Ctrl+NumPad 1, 8, 9 e Menos mudam com a situação: a mesma tecla faz a coisa que serve pra onde você está.
 
 **Menu do mod**
 

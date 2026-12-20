@@ -93,7 +93,7 @@ Ele não lê a tela inicial do jogo: isso ninguém de fora do jogo consegue ler.
 
 ## Teclas
 
-As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa estar ligado.
+As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa estar ligado. Ctrl+NumPad 1, 8, 9 e Menos mudam com a situação: a ideia da tecla é a mesma, e o que ela faz depende de onde você está.
 
 | Tecla | O que faz |
 |---|---|
@@ -108,27 +108,20 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | NumPad 8 | Lista os objetos por perto |
 | Ctrl+NumPad 5 | Liga e desliga a leitura das legendas do jogo |
 | Ctrl+NumPad ponto | Diz onde fica o alvo do objetivo da missão, pra que lado e com que tecla andar |
-| Ctrl+NumPad 1 | Na tela de falha de missão, repete o motivo e as opções com a tecla de cada uma |
-| Ctrl+NumPad 8 | Vista da câmera. Um toque: o que está no centro da tela. Dois toques: o que aparece na tela. Segurar: liga e desliga os tons de guia |
-| Ctrl+NumPad 8 | Troca no que a mira presa segura: pessoas, veículos ou objetos |
+| Ctrl+NumPad 1 | Na tela de falha de missão, repete o motivo e as opções com a tecla de cada uma. Numa missão com minigame (ioga, tortura, hacking...), um toque explica como ele funciona, e dois toques ligam e desligam o eco dos analógicos (diz pra onde cada analógico aponta e quando os dois gatilhos são apertados) |
 | Ctrl+NumPad 3 | Quanto tempo falta, pelo prazo escrito no objetivo ou na ajuda da missão |
+| Ctrl+NumPad 4 | Leva o veículo em que você dirige pra rua mais perto, na faixa da direita, virado no sentido do trânsito e parado |
 | Ctrl+NumPad 6 | Um toque: quem está te vendo ou desconfiando. Dois toques: o aviso de quem te vê fica ligado também de pé |
 | Ctrl+NumPad 7 | Liga e desliga o piloto que segue de longe quem você escolheu com NumPad Mais (carro, a pé ou helicóptero) |
-| Ctrl+NumPad 9 | Debaixo d'água: um toque diz profundidade, fundo, ar e onde fica o alvo; dois toques ligam o bipe até o alvo |
-| Ctrl+NumPad menos | Num menu de loja (armas, roupas, máscaras, barbeiro, tatuagem, oficina), repete o título, a linha escolhida, a descrição e os botões |
-| Ctrl+NumPad 7 | Numa missão com minigame (ioga, tortura, hacking...), explica como ele funciona |
-| Ctrl+NumPad 9 | Liga e desliga o eco dos analógicos: diz pra onde cada analógico aponta e quando os dois gatilhos são apertados |
-| Ctrl+NumPad 4 | Leva o veículo em que você dirige pra rua mais perto, na faixa da direita, virado no sentido do trânsito e parado |
-| Ctrl+NumPad 8, um toque | Voo de precisão: fala a altura do chão e onde está o alvo (distância, direção, lado, se está acima ou abaixo e, se ele anda, se você chega perto) |
-| Ctrl+NumPad 8, dois toques | Liga e desliga os tons de voo: tom de altura e bipe do alvo, voando ou de paraquedas |
-| Ctrl+NumPad 9 | Manobra de precisão do momento: pairar sobre o alvo (helicóptero), engatar ou soltar a carga (Cargobob), encostar no avião alvo (avião) ou pouso guiado (paraquedas). Aperte de novo pra cancelar |
+| Ctrl+NumPad 8 | O que tem por aí. Nas câmeras de olhar (celular, luneta, câmera da missão), a pé e no carro, a vista da câmera: um toque diz o que está no centro da tela, dois toques o que aparece na tela, segurar liga e desliga os tons de guia. Voando ou de paraquedas: um toque fala a altura do chão e onde está o alvo (distância, direção, lado, se está acima ou abaixo e, se ele anda, se você chega perto), dois toques ligam e desligam os tons de voo. Debaixo d'água: um toque diz profundidade, fundo, ar e onde fica o alvo, dois toques ligam o bipe até o alvo |
+| Ctrl+NumPad 9 | Precisão. Pilotando avião ou helicóptero, ou de paraquedas: a manobra de precisão do momento, pairar sobre o alvo (helicóptero), engatar ou soltar a carga (Cargobob), encostar no avião alvo (avião) ou pouso guiado (paraquedas); aperte de novo pra cancelar. Fora disso, inclusive de passageiro: troca no que a mira presa segura, pessoas, veículos ou objetos |
 | NumPad asterisco | Liga e desliga o piloto automático: a pé, de carro, helicóptero, avião ou barco |
 | Seta direita / esquerda | Com o piloto ligado: mais rápido ou mais devagar (a pé, correr ou andar) |
 | Seta pra cima / pra baixo | Com o piloto de helicóptero ou avião ligado: mais alto ou mais baixo, 20 metros por toque |
 | NumPad Mais | Vai pro próximo marcador do mapa (do mais perto pro mais longe): fala nome, distância e direção, marca o waypoint nele e liga o bipe até ele |
 | NumPad Menos | Mesmo que o NumPad Mais, mas volta pro marcador anterior |
 | Ctrl+NumPad Mais | Guia de manobra: liga no alvo da missão e diz onde ele está. Ligado, um toque repete onde ele está com a tecla do que fazer, e dois toques desligam |
-| Ctrl+NumPad Menos | Guia de manobra: passa pro próximo alvo (marcador, waypoint, trem, veículo andando à frente) |
+| Ctrl+NumPad Menos | Num menu de loja (armas, roupas, máscaras, barbeiro, tatuagem, oficina), repete o título, a linha escolhida, a descrição e os botões. Fora da loja, guia de manobra: passa pro próximo alvo (marcador, waypoint, trem, veículo andando à frente) |
 | NumPad ponto, um toque | Fala pra onde você está virado (norte, nordeste...) |
 | NumPad ponto, dois toques | Liga ou desliga o bipe que guia até o waypoint. Sem waypoint, guia até o marcador mais perto |
 | Ctrl+NumPad asterisco | Troca o modo do assistente de direção: Desligado, Assistivo, Completo |
@@ -189,7 +182,7 @@ No fim do menu "Combate" ficam três ajudas, desligadas de fábrica: "Munição 
 
 Com a mira presa, dê um puxão rápido no mouse (ou no analógico direito) pra trocar a parte do corpo mirada: pra esquerda sobe, pra direita desce, dando a volta. As partes são cabeça, peito, barriga e pernas, e o mod fala o nome com um bipe mais agudo quanto mais alto. Começa no peito, e a escolha vale pros próximos alvos. Se um carro esconde a parte escolhida, a mira vai pro peito ou pra cabeça até ela aparecer, e o mod diz onde está mirando ("Pernas, atrás de um veículo. Mirando: peito."). Dá pra desligar no menu com "Trocar a parte do corpo mirada".
 
-**Mira presa em veículo e objeto.** **Ctrl+NumPad 8** troca no que a mira presa segura, e o mod diz: "Mira presa em veículos." São três: pessoas (o de sempre), veículos e objetos. Também dá pra trocar em "Alvo da mira presa", no menu "Combate" e no "Comandos".
+**Mira presa em veículo e objeto.** **Ctrl+NumPad 9** troca no que a mira presa segura (pilotando avião ou helicóptero, ou de paraquedas, essa tecla é do voo de precisão), e o mod diz: "Mira presa em veículos." São três: pessoas (o de sempre), veículos e objetos. Também dá pra trocar em "Alvo da mira presa", no menu "Combate" e no "Comandos".
 
 - **Veículos:** os que têm inimigo dentro, ou que a missão marcou de vermelho no mapa, até 250 metros, como o helicóptero da polícia. A mira começa no meio do veículo. O puxão pros lados troca a parte: motorista (piloto, na aeronave), rotor de trás (só helicóptero), meio do veículo, motor e pneus. Nos pneus, vai pro pneu inteiro mais perto de você. Com a mira presa, o mod avisa "Pneu furado.", "Piloto sem vida.", "Veículo com 50% de saúde." (a cada quarto que cai) e "Veículo destruído.".
 - **Objetos:** o que a missão marcou no mapa até 80 metros (o alarme do banco, por exemplo), as vitrines da joalheria e pontos marcados de vermelho no chão até 50 metros, sem nada em cima. Diz "Acertou o objeto." no primeiro tiro que pega, e "O marcador do alvo sumiu." quando a missão tira o marcador.
@@ -422,7 +415,7 @@ O mod fala as legendas do jogo assim que elas aparecem: os diálogos das missõe
 
 ### Vista da câmera
 
-Pra achar coisas pela vista: fotos com o celular, a câmera do helicóptero, a luneta, alvo por pista, o carro certo. Vale pra qualquer câmera que o jogo estiver mostrando.
+Pra achar coisas pela vista: fotos com o celular, a câmera do helicóptero, a luneta, alvo por pista, o carro certo. Vale pra qualquer câmera que o jogo estiver mostrando. Voando ou debaixo d'água, o Ctrl+NumPad 8 é do voo e do mergulho, a não ser numa câmera de olhar (celular, luneta, câmera da missão), onde ele continua sendo da vista.
 
 - **Ctrl+NumPad 8, um toque:** o que está no centro da tela. "Homem, fumando, parado, 42 metros", "Sultan, parado, vazio, 30 metros", "Objeto de 2 metros, 8 metros", ou, sem nada, "Parede, 12 metros", "Chão", "Teto", "Água". Se o jogo marcou a coisa como alvo, vem antes: "Alvo vermelho: Homem...". Uma pessoa longe é fina demais pra acertar no meio exato, então o mod pega a coisa mais perto do centro que não está atrás do que o centro acertou, e diz se ela está "um pouco à esquerda", "acima" e assim por diante. A distância é contada da câmera.
 - **Dois toques:** o que aparece na tela, com a parte dela ("à esquerda", "um pouco acima", "no centro"). Primeiro os alvos marcados, depois o resto, do mais perto pro mais longe. Quem está atrás de parede fica de fora, menos os alvos, que vêm com "escondido". Respeita o limite das listas.
@@ -434,7 +427,7 @@ Pra achar coisas pela vista: fotos com o celular, a câmera do helicóptero, a l
 Pra missões furtivas, de mergulho, com tempo contando e de seguir alguém sem ser notado.
 
 - **Quem te vê:** andando escondido (agachado), o mod avisa quando um inimigo, policial, armado ou alguém marcado no mapa piora o jeito de olhar pra você: "Homem desconfia, 30 metros, atrás." (ouviu algo), "procura você" (sabe de onde veio), "te vê" (você está à frente dele, sem parede no meio, a até 40 metros) e "te achou" (alerta total ou lutando com você, interrompendo). "Te vê" e "te achou" tocam um bipe do lado da pessoa. Quando ninguém mais te vê, diz "Ninguém te vendo.". Ao agachar e levantar, diz "Andando escondido." e "Andando normal.". **Ctrl+NumPad 6** diz agora quem te vê; dois toques deixam o aviso ligado também de pé, até recarregar o mod.
-- **Debaixo d'água:** nadando ou de submarino. O mod avisa o ar em fração do que você tinha ao afundar ("Metade do ar.", "Um quarto do ar.", "Ar acabando. Suba agora."), porque o jogo não diz em que unidade dá o ar; com equipamento de mergulho o ar não cai e nada é dito. Avisa o fundo a menos de 4 metros. No submarino, fala a profundidade de 5 em 5 metros e avisa quando passa do limite dele. **Ctrl+NumPad 9** diz profundidade, fundo, ar e onde fica o alvo, com a altura ("Lamar: 40 metros, à frente pela esquerda, 12 metros abaixo."). O alvo é o marcador seguido (NumPad Mais), o waypoint (sem altura) ou o marcador mais perto da cor do objetivo. Dois toques ligam o bipe até o alvo: sai do lado dele, sobe se ele está acima, desce se está abaixo, fica grave atrás e acelera chegando perto.
+- **Debaixo d'água:** nadando ou de submarino. O mod avisa o ar em fração do que você tinha ao afundar ("Metade do ar.", "Um quarto do ar.", "Ar acabando. Suba agora."), porque o jogo não diz em que unidade dá o ar; com equipamento de mergulho o ar não cai e nada é dito. Avisa o fundo a menos de 4 metros. No submarino, fala a profundidade de 5 em 5 metros e avisa quando passa do limite dele. **Ctrl+NumPad 8** (debaixo d'água ele é do mergulho) diz profundidade, fundo, ar e onde fica o alvo, com a altura ("Lamar: 40 metros, à frente pela esquerda, 12 metros abaixo."). O alvo é o marcador seguido (NumPad Mais), o waypoint (sem altura) ou o marcador mais perto da cor do objetivo. Dois toques ligam o bipe até o alvo: sai do lado dele, sobe se ele está acima, desce se está abaixo, fica grave atrás e acelera chegando perto.
 - **Tempo que falta:** o jogo não deixa ler a barra de tempo que ele desenha. O mod lê o prazo escrito no objetivo ou na caixa de ajuda ("2:00", "1 minuto e 30 segundos", "50 seconds") e conta a partir de quando o texto apareceu. Avisa com 1 minuto, 30 e 10 segundos, e quando acaba. **Ctrl+NumPad 3** diz quanto falta; sem prazo lido, diz há quanto tempo o objetivo de agora apareceu. O prazo lido vai pro log, pra conferir no jogo.
 - **Seguir de longe:** escolha a pessoa ou o veículo com NumPad Mais e aperte **Ctrl+NumPad 7**. De carro, segue a 60 metros: acelera quando fica pra trás e freia quando chega perto demais, sem ultrapassar. A pé, anda atrás a 20 metros e corre só se ficar muito pra trás. De helicóptero, fica 80 metros atrás e 50 acima do alvo. Diz "Perto demais, 25 metros. Freando.", "Ficando pra trás, 110 metros. Acelerando." e "Na distância de novo.". Seta direita aproxima e esquerda afasta, 10 metros por toque (5 a pé); no helicóptero, seta pra cima e pra baixo mudam a altura. Escolher outra pessoa ou veículo com NumPad Mais troca o alvo. Se perder o alvo no ar, o helicóptero para no ar, ainda no piloto. Ctrl+NumPad 7 ou NumPad asterisco desligam.
 
@@ -452,9 +445,9 @@ Cada idioma é um arquivo de texto em `scripts\GtaAcessivel\lang\`, com uma linh
 
 Alguns trechos de missão são minigames só desenhados na tela, que o mod não consegue ler: ioga (Did Somebody Say Yoga?), tortura (By the Book), estúdio de tatuagem (Reuniting the Family), as janelas do computador (Friend Request), o hacking (The Bureau Raid, pelo telhado) e o controle dos semáforos (The Big Score, jeito sutil).
 
-- **Aviso:** quando uma dessas missões começa, ou quando o jogo carrega no meio dela, o mod diz "Esta missão tem minigame: ioga. Ctrl+NumPad 7 explica." O jogo não diz quando o minigame começa, só que a missão está rodando, então o aviso vem no começo da missão.
-- **Ctrl+NumPad 7** explica o minigame da missão de agora em poucas frases, contadas pelo mod a partir dos guias: o que fazer e o que o mod não consegue ler. As teclas de cada passo continuam vindo da caixa de ajuda do jogo, que o mod já lê. Fora dessas missões: "Nenhuma missão com minigame conhecido agora."
-- **Eco dos analógicos (Ctrl+NumPad 9):** ligado, diz pra onde cada analógico aponta sempre que a posição muda e fica parada um instante ("Esquerdo: cima e direita", ou os dois juntos), em oito direções ou "centro", e quando os dois gatilhos são apertados juntos ou soltos. Ajuda a procurar as posições da ioga e a girar o analógico no alicate da tortura. Lê os controles que os scripts das missões usam, mesmo com os controles do jogador desligados pela missão; no teclado, segue as teclas que o jogo liga a esses controles. Vem desligado e não liga sozinho, porque fala a cada mexida. Com o menu de pausa aberto, fica quieto.
+- **Aviso:** quando uma dessas missões começa, ou quando o jogo carrega no meio dela, o mod diz "Esta missão tem minigame: ioga. Ctrl+NumPad 1 explica." O jogo não diz quando o minigame começa, só que a missão está rodando, então o aviso vem no começo da missão.
+- **Ctrl+NumPad 1** explica o minigame da missão de agora em poucas frases, contadas pelo mod a partir dos guias: o que fazer e o que o mod não consegue ler. As teclas de cada passo continuam vindo da caixa de ajuda do jogo, que o mod já lê. Fora dessas missões: "Nenhuma missão com minigame conhecido agora."
+- **Eco dos analógicos (dois toques em Ctrl+NumPad 1, numa missão com minigame):** ligado, diz pra onde cada analógico aponta sempre que a posição muda e fica parada um instante ("Esquerdo: cima e direita", ou os dois juntos), em oito direções ou "centro", e quando os dois gatilhos são apertados juntos ou soltos. Ajuda a procurar as posições da ioga e a girar o analógico no alicate da tortura. Lê os controles que os scripts das missões usam, mesmo com os controles do jogador desligados pela missão; no teclado, segue as teclas que o jogo liga a esses controles. Vem desligado e não liga sozinho, porque fala a cada mexida. Com o menu de pausa aberto, fica quieto.
 - Os dois também estão no menu **Comandos** ("Explicar o minigame" e "Eco dos analógicos").
 
 ### Trocar de personagem
@@ -570,20 +563,13 @@ O `gtaAcessivel.json` fica assim:
     "LevarCarroPraRua": "Ctrl+NumPad4",
     "OndeFicaOObjetivo": "Ctrl+Decimal",
     "RepetirTelaDeFalha": "Ctrl+NumPad1",
-    "OQueEstaNaVista": "Ctrl+NumPad8"
-    "TrocarAlvoDaMira": "Ctrl+NumPad8"
-    "SituacaoOuTonsDeVoo": "Ctrl+NumPad8",
-    "ManobraDeVooDePrecisao": "Ctrl+NumPad9"
+    "VistaOuSituacao": "Ctrl+NumPad8",
+    "ManobraDeVooOuAlvoDaMira": "Ctrl+NumPad9",
+    "MenuDaLojaOuAlvoDaManobra": "Ctrl+Subtract",
     "QuemTeVe": "Ctrl+NumPad6",
-    "GuiaNaAgua": "Ctrl+NumPad9",
     "TempoQueFalta": "Ctrl+NumPad3",
-    "SeguirDeLonge": "Ctrl+NumPad7"
-    "RepetirMenuDaLoja": "Ctrl+Subtract"
-    "GuiaDeManobra": "Ctrl+Add",
-    "TrocarAlvoDaManobra": "Ctrl+Subtract"
-    "AlternarEcoDosAnalogicos": "Ctrl+NumPad9"
-    "AlternarEcoDosAnalogicos": "Ctrl+NumPad9",
-    "ExplicarMinigame": "Ctrl+NumPad7"
+    "SeguirDeLonge": "Ctrl+NumPad7",
+    "GuiaDeManobra": "Ctrl+Add"
   },
   "Radar": {
     "Ligado": true,
@@ -729,7 +715,7 @@ O `gtaAcessivel.json` fica assim:
 - **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1. `MinutosEntreIncendios` é a espera entre um incêndio no mato e o próximo, de 1 a 60. `FogoPertoViraIncendio` liga o incêndio que nasce de fogo de verdade perto de você.
 - **Voos:** `JogadorPilota` com `true` põe você no banco do piloto nos voos de avião. Em `Precisao`: `TonsDeVoo` liga os tons de altura e do alvo, `VolumeDosTons` vai de 0 a 1, `AlturaDoPairar` são os metros acima do alvo (2 a 150) em que o helicóptero fica parado, `AvisarPraAbrirOParaquedas` com `false` cala o "Abra o paraquedas agora" e `AlturaPraAbrirOParaquedas` são os metros do chão desse aviso e de onde o pouso guiado abre o paraquedas.
 - **Extras, tumulto:** `QuemBrigaNoTumulto` é `SoCivis` (o padrão), `CivisEGangues`, `CivisEPolicia` ou `Todos`. Também está no menu "Extras". `IntensidadeDoTumulto` é `Calma` (o padrão) ou `Empenhada`. `PoliciaNoTumulto` é `Nenhuma` (o padrão), `VemAoLocal` ou `PrendeBrigoes`. `ComentarioDoTumulto` é `Desligado`, `Breve` (o padrão) ou `Detalhado`. `AlarmesNoTumulto` liga os alarmes de carro durante o tumulto.
-- **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L` (no teclado numérico, `Add` é o Mais, `Subtract` é o Menos e `Decimal` é o ponto). Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
+- **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L` (no teclado numérico, `Add` é o Mais, `Subtract` é o Menos e `Decimal` é o ponto). Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa. `VistaOuSituacao` (Ctrl+NumPad 8), `ManobraDeVooOuAlvoDaMira` (Ctrl+NumPad 9), `MenuDaLojaOuAlvoDaManobra` (Ctrl+NumPad Menos) e `RepetirTelaDeFalha` (Ctrl+NumPad 1) mudam com a situação. Quem quiser uma tecla só pra uma das coisas delas pode acrescentar a ação dela, que não tem tecla padrão: `OQueEstaNaVista`, `SituacaoOuTonsDeVoo`, `GuiaNaAgua`, `ManobraDeVooDePrecisao`, `TrocarAlvoDaMira`, `RepetirMenuDaLoja`, `TrocarAlvoDaManobra`, `ExplicarMinigame` ou `AlternarEcoDosAnalogicos`.
 
 Depois de mudar o arquivo, aperte Ctrl+Shift+NumPad 0 no jogo.
 
