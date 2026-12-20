@@ -539,6 +539,9 @@ O tumulto se desligou: {0}.=El disturbio se apagó solo: {0}.
 # Extras/PrisaoDeBrigao, desistência
 A polícia desistiu da prisão.=La policía desistió del arresto.
 
+# Extras/PoliciaDoTumulto, recusa
+A polícia não pôde ser chamada agora.=No se pudo llamar a la policía ahora.
+
 # Funcoes/CriadorDeVeiculos
 Espere, ainda estou criando {0}.=Espera, todavía estoy creando {0}.
 Criando {0}.=Creando {0}.

@@ -29,6 +29,7 @@ namespace GtaAcessivel
         private readonly Intervalo _intervalo = new Intervalo(IntervaloMs);
 
         private bool _avisouChamada;
+        private bool _avisouRecusa;
         private bool _chegou;
         private int _prisaoAcabouEm;
 
@@ -82,6 +83,7 @@ namespace GtaAcessivel
             _chamada.Cancelar();
             _prisao.Cancelar();
             _avisouChamada = false;
+            _avisouRecusa = false;
             _chegou = false;
         }
 
@@ -93,8 +95,17 @@ namespace GtaAcessivel
             Briga maisPerto = brigas.Acontecendo
                 .OrderBy(b => b.Um.Position.DistanceToSquared(jogador.Position))
                 .FirstOrDefault();
-            if (maisPerto == null || !_chamada.Chamar(jogador, Meio(maisPerto), fase))
+            if (maisPerto == null)
                 return;
+
+            if (!_chamada.Chamar(jogador, Meio(maisPerto), fase, agora))
+            {
+                // Uma vez por tumulto: a recusa costuma se repetir, e a fala viraria barulho.
+                if (!_avisouRecusa && !calado)
+                    Fala.Pedir(Texto.De("A polícia não pôde ser chamada agora."));
+                _avisouRecusa = true;
+                return;
+            }
 
             _chegou = false;
             if (_avisouChamada)

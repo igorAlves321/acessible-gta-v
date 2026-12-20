@@ -539,6 +539,9 @@ O tumulto se desligou: {0}.=The riot shut itself off: {0}.
 # Extras/PrisaoDeBrigao, desistência
 A polícia desistiu da prisão.=The police gave up on the arrest.
 
+# Extras/PoliciaDoTumulto, recusa
+A polícia não pôde ser chamada agora.=The police could not be called right now.
+
 # Funcoes/CriadorDeVeiculos
 Espere, ainda estou criando {0}.=Wait, I'm still creating {0}.
 Criando {0}.=Creating {0}.

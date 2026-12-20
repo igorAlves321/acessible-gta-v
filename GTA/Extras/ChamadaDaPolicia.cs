@@ -41,9 +41,9 @@ namespace GtaAcessivel
             return _incidente == 0 && (_acabouEm == null || agora - _acabouEm.Value >= EsperaEntreChamadasMs);
         }
 
-        /// <summary>Chama as viaturas pra perto da briga. False se o jogo recusou.</summary>
+        /// <summary>Chama as viaturas pra perto da briga. False se o jogo recusou; aí espera o intervalo pra tentar de novo.</summary>
         /// <param name="unidades">Quantas o jogo manda; sobe com a fase.</param>
-        public bool Chamar(Ped jogador, Vector3 briga, int unidades)
+        public bool Chamar(Ped jogador, Vector3 briga, int unidades, int agora)
         {
             Vector3 ponto = PontoLongeDoJogador(jogador, briga);
             var saida = new OutputArgument();
@@ -52,6 +52,7 @@ namespace GtaAcessivel
             int incidente = aceitou ? saida.GetResult<int>() : 0;
             if (incidente == 0)
             {
+                _acabouEm = agora;
                 Log.Info("Tumulto: o jogo recusou a chamada da polícia.");
                 return false;
             }
