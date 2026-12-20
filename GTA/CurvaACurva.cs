@@ -31,8 +31,16 @@ namespace GtaAcessivel
         private const float DistanciaMinimaDoAgoraDaCurvaM = 30f;
         private const float DistanciaMaximaDoAgoraDaCurvaM = 100f;
 
-        // Passou da curva, a distância salta pra da próxima. Crescer mais que isso é outra curva.
-        private const float SaltoQueIndicaOutraCurvaM = 30f;
+        // Passou da curva, a distância salta pra da próxima. Crescer mais que isso
+        // é outra curva. Tem que ser pequeno: duas curvas pro mesmo lado a uns
+        // 40 metros uma da outra saltam pouco, e um salto grande deixaria a
+        // segunda calada. A leitura vem a cada 750 ms, e com o carro andando a
+        // distância só diminui; só o GPS recalculando faz ela oscilar um pouco.
+        private const float SaltoQueIndicaOutraCurvaM = 10f;
+
+        // Depois do "agora" o carro está em cima da curva: qualquer aumento maior
+        // que o tremor do GPS já é a próxima, por mais perto que ela venha.
+        private const float SaltoDepoisDoAgoraM = 5f;
 
         // O aviso de longe diz a distância redonda. Perto, de 10 em 10 metros; a
         // partir de 100, de 50 em 50: lá longe a dezena muda a cada segundo, só
@@ -223,7 +231,8 @@ namespace GtaAcessivel
             }
 
             // Outra direção, ou a distância cresceu (passou da curva e já é a próxima).
-            if (codigo != _codigoDaCurva || distancia > _distanciaDaCurva + SaltoQueIndicaOutraCurvaM)
+            float salto = _avisosDaCurva == 2 ? SaltoDepoisDoAgoraM : SaltoQueIndicaOutraCurvaM;
+            if (codigo != _codigoDaCurva || distancia > _distanciaDaCurva + salto)
             {
                 _codigoDaCurva = codigo;
                 _avisosDaCurva = 0;
