@@ -457,12 +457,23 @@ no aviso de fogo=en el aviso de fuego
 no tumulto=en el disturbio
 no efeito do que você consumiu=en el efecto de lo que consumiste
 ao apagar o fogo=al apagar el fuego
+nos incêndios florestais=en los incendios forestales
 
 # Extras/FaseDoTumulto
 bate-boca=discusiones
 primeiras brigas=primeras peleas
 pancadaria=pelea general
 tumulto geral=disturbio general
+
+# Extras/IncendiosFlorestais
+Incêndio no mato, {0}.=Incendio en el monte, {0}.
+Incêndio no mato apagado: {0}.=Incendio en el monte apagado: {0}.
+O incêndio no mato apagou.=El incendio en el monte se apagó.
+Incêndios florestais: nenhum mato por perto. O próximo espera você ir pro campo.=Incendios forestales: no hay monte cerca. El próximo espera a que vayas al campo.
+Incêndios florestais: o jogo não acendeu o fogo. Veja o log.=Incendios forestales: el juego no encendió el fuego. Mira el registro.
+nenhum, a opção está desligada=ninguno, la opción está apagada
+1 foco=1 foco
+{0} focos={0} focos
 
 # Extras/LeitorDeFogo
 Veículo pegando fogo=Vehículo en llamas
@@ -755,6 +766,9 @@ Briga mais perto=Pelea más cercana
 Fogo mais perto=Fuego más cercano
 Apagar fogo em volta=Apagar el fuego alrededor
 Aviso de fogo=Aviso de fuego
+Incêndios florestais=Incendios forestales
+Incêndio mais perto=Incendio más cercano
+O primeiro começa em meio minuto, se tiver mato por perto.=El primero empieza en medio minuto, si hay monte cerca.
 
 # Menu/MenuDeConsumo
 Comer, beber e fumar=Comer, beber y fumar

@@ -11,5 +11,11 @@ namespace GtaAcessivel
 
         /// <summary>Volume do tom de fogo, de 0 a 1. Zero deixa só a fala.</summary>
         public float VolumeDoTomDeFogo { get; set; } = 0.5f;
+
+        /// <summary>De vez em quando começa um incêndio no mato, longe da cidade. Vem desligado.</summary>
+        public bool IncendiosFlorestais { get; set; }
+
+        /// <summary>Minutos entre o fim de um incêndio no mato e a procura do próximo, de 1 a 60.</summary>
+        public int MinutosEntreIncendios { get; set; } = 5;
     }
 }
