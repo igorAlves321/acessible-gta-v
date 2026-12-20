@@ -1597,6 +1597,20 @@ no voo de precisão=in precision flight
 Voo de precisão=Precision flight
 Volume dos tons de voo=Flight tones volume
 Situação do voo de precisão=Precision flight status
+Pairar só funciona de helicóptero.=Hovering only works in a helicopter.
+Sem alvo. Pairando aqui, a {0} do chão.=No target. Hovering here, {0} above the ground.
+Indo pairar a {0} acima de {1}. {2}.=Going to hover {0} above {1}. {2}.
+O alvo sumiu. Pairando aqui.=The target is gone. Hovering here.
+Altura máxima.=Maximum height.
+Altura mínima.=Minimum height.
+Pairando a {0}.=Hovering at {0}.
+Parado no ar.=Holding still in the air.
+Em cima de {0}.=Above {0}.
+Saiu de cima. Voltando.=Drifted off. Going back.
+Nenhuma manobra de precisão aqui. Use de helicóptero, de avião ou de paraquedas.=No precision maneuver here. Use it in a helicopter, a plane or with a parachute.
+Pairar sobre o alvo=Hover over the target
+Altura do pairar=Hover height
+Manobra de precisão=Precision maneuver
 
 # Iniciador/Programa
 O GTA V já está aberto.=GTA V is already open.

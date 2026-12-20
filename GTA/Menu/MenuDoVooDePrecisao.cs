@@ -9,6 +9,7 @@ namespace GtaAcessivel
     public partial class ModPrincipal
     {
         private static readonly float[] VolumesDosTonsDeVoo = { 0.1f, 0.2f, 0.3f, 0.5f, 0.7f, 1f };
+        private static readonly int[] AlturasDoPairar = { 2, 4, 6, 8, 10, 15, 20, 30, 50 };
 
         private MenuFalado CriarMenuDoVooDePrecisao() =>
             new MenuFalado("Voo de precisão", ItensDoVooDePrecisao().ToArray());
@@ -27,6 +28,13 @@ namespace GtaAcessivel
                 Precisao.VolumeDosTons = volume;
                 _config.Salvar();
             }, VolumesDosTonsDeVoo, volume => Numeros.Porcentagem(volume, 1f)),
+            ItemDeMenu.Comando("Pairar sobre o alvo", PairarSobreOAlvo,
+                () => TextoDeEstado.LigadoOuDesligado(_jeitoDoPiloto == _pairar)),
+            ItemDeMenu.Escolha("Altura do pairar", () => Precisao.AlturaDoPairar, altura =>
+            {
+                Precisao.AlturaDoPairar = altura;
+                _config.Salvar();
+            }, AlturasDoPairar, altura => TextoDeDistancia.Metros(altura)),
         };
     }
 }

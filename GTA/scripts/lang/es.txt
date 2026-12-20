@@ -1597,6 +1597,20 @@ no voo de precisão=en el vuelo de precisión
 Voo de precisão=Vuelo de precisión
 Volume dos tons de voo=Volumen de los tonos de vuelo
 Situação do voo de precisão=Situación del vuelo de precisión
+Pairar só funciona de helicóptero.=Quedarse suspendido solo funciona en helicóptero.
+Sem alvo. Pairando aqui, a {0} do chão.=Sin objetivo. Suspendido aquí, a {0} del suelo.
+Indo pairar a {0} acima de {1}. {2}.=Voy a quedar suspendido a {0} sobre {1}. {2}.
+O alvo sumiu. Pairando aqui.=El objetivo desapareció. Suspendido aquí.
+Altura máxima.=Altura máxima.
+Altura mínima.=Altura mínima.
+Pairando a {0}.=Suspendido a {0}.
+Parado no ar.=Quieto en el aire.
+Em cima de {0}.=Encima de {0}.
+Saiu de cima. Voltando.=Te saliste de encima. Volviendo.
+Nenhuma manobra de precisão aqui. Use de helicóptero, de avião ou de paraquedas.=No hay maniobra de precisión aquí. Úsala en helicóptero, en avión o con paracaídas.
+Pairar sobre o alvo=Quedarse sobre el objetivo
+Altura do pairar=Altura de suspensión
+Manobra de precisão=Maniobra de precisión
 
 # Iniciador/Programa
 O GTA V já está aberto.=GTA V ya está abierto.

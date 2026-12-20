@@ -131,6 +131,7 @@ namespace GtaAcessivel
             [Acoes.OndeFicaOObjetivo] = "Ctrl+Decimal",
             [Acoes.RepetirTelaDeFalha] = "Ctrl+NumPad1",
             [Acoes.SituacaoOuTonsDeVoo] = "Ctrl+NumPad8",
+            [Acoes.ManobraDeVooDePrecisao] = "Ctrl+NumPad9",
         };
 
         /// <param name="erro">
@@ -264,5 +265,6 @@ namespace GtaAcessivel
         public const string OndeFicaOObjetivo = "OndeFicaOObjetivo";
         public const string RepetirTelaDeFalha = "RepetirTelaDeFalha";
         public const string SituacaoOuTonsDeVoo = "SituacaoOuTonsDeVoo";
+        public const string ManobraDeVooDePrecisao = "ManobraDeVooDePrecisao";
     }
 }
