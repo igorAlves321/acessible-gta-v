@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using GTA;
 using GTA.Native;
@@ -8,8 +9,25 @@ namespace GtaAcessivel
     /// <summary>Estado do veículo em que você está. A pé, todo item diz "sem veículo".</summary>
     public static class MenuDoVeiculo
     {
-        // Números do native pra cada roda. Uma roda que o veículo não tem nunca está furada.
-        private static readonly int[] Rodas = { 0, 1, 2, 3, 4, 5 };
+        // Números que IS_VEHICLE_TYRE_BURST aceita, pela roda (NativeDB e o próprio
+        // SHVDN): frente, meio e trás, esquerda e direita. Moto e bicicleta usam
+        // os da esquerda. As rodas do meio extras (wheel_lm2, wheel_rm2 e as de
+        // número 3) ficam de fora: o SHVDN diz que nenhum native chega nelas, e
+        // os 45 e 47 que o NativeDB cita pra elas não são números da tabela do
+        // jogo. Sem conferir no jogo, perguntar por eles é arriscar ler lixo.
+        private static readonly Dictionary<VehicleWheelBoneId, int> NumeroDaRoda = new Dictionary<VehicleWheelBoneId, int>
+        {
+            { VehicleWheelBoneId.WheelLeftFront, 0 },
+            { VehicleWheelBoneId.WheelRightFront, 1 },
+            { VehicleWheelBoneId.WheelLeftMiddle1, 2 },
+            { VehicleWheelBoneId.WheelRightMiddle1, 3 },
+            { VehicleWheelBoneId.WheelLeftRear, 4 },
+            { VehicleWheelBoneId.WheelRightRear, 5 },
+        };
+
+        // Sem a lista de rodas do veículo (versão do jogo que o SHVDN não lê),
+        // pergunta por todos os números: roda que não existe não conta como furada.
+        private static readonly int[] TodosOsNumeros = { 0, 1, 2, 3, 4, 5 };
 
         // GET_PLAYER_RADIO_STATION_INDEX devolve isso com o rádio desligado.
         private const int RadioDesligado = 255;
@@ -108,10 +126,25 @@ namespace GtaAcessivel
 
         private static string Pneus(Vehicle veiculo)
         {
-            int furados = Rodas.Count(roda => Function.Call<bool>(Hash.IS_VEHICLE_TYRE_BURST, veiculo, roda, false));
+            VehicleWheel[] rodas = veiculo.Wheels.GetAllWheels();
+            IEnumerable<int> numeros = rodas.Length == 0
+                ? TodosOsNumeros
+                : rodas.Where(roda => NumeroDaRoda.ContainsKey(roda.BoneId)).Select(roda => NumeroDaRoda[roda.BoneId]);
+            int furados = numeros.Count(numero => Function.Call<bool>(Hash.IS_VEHICLE_TYRE_BURST, veiculo, numero, false));
+            int semResposta = rodas.Count(roda => !NumeroDaRoda.ContainsKey(roda.BoneId));
+
+            string texto;
             if (furados == 0)
-                return Texto.De("nenhum furado");
-            return furados == 1 ? Texto.De("1 furado") : Texto.De("{0} furados", furados);
+                texto = Texto.De("nenhum furado");
+            else
+                texto = furados == 1 ? Texto.De("1 furado") : Texto.De("{0} furados", furados);
+
+            // Melhor dizer que faltou conferir do que dizer "nenhum" sem saber.
+            if (semResposta == 0)
+                return texto;
+            return texto + ", " + (semResposta == 1
+                ? Texto.De("fora 1 roda que o jogo não informa")
+                : Texto.De("fora {0} rodas que o jogo não informa", semResposta));
         }
 
         private static string Posicao(Vehicle veiculo)
