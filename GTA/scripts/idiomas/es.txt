@@ -134,6 +134,7 @@ no aviso de portas e itens=en el aviso de puertas y objetos
 no aviso de fôlego=en el aviso de aliento
 no aviso de lugares úteis=en el aviso de lugares útiles
 no aviso de ladeira=en el aviso de pendiente
+no aviso de profundidade=en el aviso de profundidad
 
 # Arredores/AvisoDeChao
 O aviso de queda e água está sem resposta do jogo.=El aviso de caída y agua no recibe respuesta del juego.
@@ -143,6 +144,10 @@ Entrou em lugar fechado.=Entraste en un interior.
 Saiu do lugar fechado.=Saliste al exterior.
 Na escada de mão.=En la escalera de mano.
 Saiu da escada de mão.=Fuera de la escalera de mano.
+
+# Arredores/AvisoDeProfundidade
+Na superfície.=En la superficie.
+{0} de profundidade.={0} de profundidad.
 
 # Arredores/MedidorDeLadeira
 Subida.=Subida.
@@ -173,6 +178,7 @@ Escada de mão=Escalera de mano
 Itens=Objetos para recoger
 Lugares úteis=Lugares útiles
 Ladeira=Pendiente
+Profundidade=Profundidad
 sim=sí
 não=no
 

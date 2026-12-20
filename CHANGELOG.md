@@ -66,6 +66,7 @@
 - Avisos a pé: passando a 40 metros de casa, loja de armas, hospital, delegacia, lojas, oficina, garagem e outros lugares do mapa, o mod diz o nome, a distância e o lado, uma vez cada. Opção nova "Lugares úteis", ligada de fábrica.
 - Avisos a pé: arma largada no chão é dita pelo nome ("Pistola pra pegar, 5 metros, à frente"). Os outros itens continuam como "Item pra pegar".
 - Avisos a pé: andando, o mod diz "Subida", "Descida" ("íngreme" a partir de uns 22 graus) e "Chão plano" quando a inclinação muda e dura um pouco. Escada também conta como subida ou descida. Opção nova "Ladeira", ligada de fábrica.
+- Avisos a pé: debaixo d'água, o mod diz a profundidade ("4 metros de profundidade") a cada 2 metros que você desce ou sobe, e "Na superfície" quando você volta. Opção nova "Profundidade", ligada de fábrica.
 
 ## 0.1.0 (não testada no jogo)
 
