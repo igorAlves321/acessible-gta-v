@@ -30,6 +30,7 @@ namespace GtaAcessivel
     /// - DirecaoCompleta.cs: modo Completo (faixa, velocidade e distância).
     /// - DirecaoEncostar.cs: para o carro no acostamento.
     /// - DirecaoPreso.cs: acelerando sem sair do lugar.
+    /// - DirecaoChao.cs e ChaoNoCaminho.cs: água no caminho do carro, em qualquer modo.
     /// </summary>
     public partial class ModPrincipal
     {

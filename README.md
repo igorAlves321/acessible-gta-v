@@ -301,6 +301,8 @@ Quando ele freia sozinho, fala "Freio automático".
 
 No Assistivo e no Completo, o mod também avisa quando você sai da pista, entra na contramão, chega num cruzamento, vai rápido demais pra uma curva forte (só no Assistivo) ou acelera sem sair do lugar. No menu Direção, cada aviso de rua pode ser fala, tom ou desligado; o de carro preso liga e desliga.
 
+**Água à frente:** dirigindo, em qualquer modo e velocidade, o mod olha o caminho que o carro vai fazer (atrás, de ré), seguindo a curva que você já está fazendo. Se o chão vira água funda, ele fala "Água à frente" (ou "Água atrás") e toca uma nota grave, que se repete enquanto o carro vai pra lá. No Assistivo e no Completo, também freia a tempo de parar e, parado na beira, não deixa acelerar pra dentro ("Água à frente. Dê ré."). Ponte, píer e túnel debaixo d'água não contam. Barco e veículo anfíbio ficam de fora. Liga e desliga em "Aviso de água à frente", no menu Direção (vem ligado).
+
 **Vibração do controle**, no menu Direção (vem desligada), faz o controle vibrar junto com os três tons: toque leve pra algo à frente, toque firme pra frear agora, tremor longo pro acelerador segurado. Quanto mais perto da batida, mais forte. Só vibra se você está jogando no controle.
 
 No **Completo**, você acelera e o mod segura o carro na faixa, reduz antes das curvas e mantém distância do carro da frente. Mexeu no volante, o controle é seu na hora. Se o mod não souber onde está a faixa, ele solta o volante e avisa. Nos cruzamentos, quem escolhe o caminho é você. Com o menu de pausa aberto, o tempo para e o carro também.
@@ -481,6 +483,7 @@ O `gtaAcessivel.json` fica assim:
     "AvisoDeCruzamento": "Fala",
     "AvisoDeCurvaForte": "Fala",
     "AvisarCarroPreso": true,
+    "AvisarAguaAFrente": true,
     "VibracaoDoControle": false,
     "ForcaDoVolante": 1.0,
     "SegundosAteOCarroDaFrente": 1.6

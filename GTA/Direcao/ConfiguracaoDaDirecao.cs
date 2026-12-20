@@ -60,6 +60,9 @@ namespace GtaAcessivel
         /// <summary>Acelerando sem sair do lugar, diz o que está na frente.</summary>
         public bool AvisarCarroPreso { get; set; } = true;
 
+        /// <summary>Dirigindo, avisa água no caminho do carro. Nos modos Assistivo e Completo, também freia.</summary>
+        public bool AvisarAguaAFrente { get; set; } = true;
+
         /// <summary>Os avisos de batida também vibram o controle, se ele estiver em uso.</summary>
         public bool VibracaoDoControle { get; set; }
 

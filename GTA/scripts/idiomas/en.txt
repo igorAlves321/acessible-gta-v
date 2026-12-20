@@ -50,6 +50,7 @@ no aviso do Online=in the Online warning
 no piloto automático=in the autopilot
 no bipe do alvo=in the target beep
 no assistente de direção=in the driving assistant
+no aviso de água dirigindo=in the water warning while driving
 na navegação curva a curva=in turn-by-turn navigation
 no leitor de menu=in the menu reader
 ao guardar os textos do Resumo=while saving the texts for the Brief tab
@@ -401,6 +402,11 @@ Na frente: parede ou barreira, a {0}. Dê ré e desvie.=In front: wall or barrie
 Erro no assistente de direção. O volante é seu. Só o freio automático continua.=Driving assistant error. The wheel is yours. Only automatic braking still works.
 O carro está indo pra trás.=The car is rolling backward.
 
+# Direcao/DirecaoChao
+Água atrás.=Water behind.
+Água à frente. Dê ré.=Water ahead. Back up.
+Água atrás. Vá pra frente.=Water behind. Drive forward.
+
 # Direcao/MenuDaDirecao
 Direção=Driving
 Modo do assistente=Assistant mode
@@ -413,6 +419,7 @@ Aviso de contramão=Wrong-way alert
 Aviso de cruzamento=Intersection alert
 Aviso de curva forte=Sharp curve alert
 Aviso de carro preso=Stuck car alert
+Aviso de água à frente=Water ahead alert
 Vibração do controle=Controller vibration
 Só vibra quando você joga no controle.=It only vibrates when you play with a controller.
 fala=speech

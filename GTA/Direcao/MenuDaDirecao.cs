@@ -15,6 +15,8 @@ namespace GtaAcessivel
             Aviso("Aviso de curva forte", config, d => d.AvisoDeCurvaForte, (d, forma) => d.AvisoDeCurvaForte = forma),
             ItemDeMenu.Opcao("Aviso de carro preso", () => config().Direcao.AvisarCarroPreso,
                 ligado => MudarCarroPreso(config(), ligado)),
+            ItemDeMenu.Opcao("Aviso de água à frente", () => config().Direcao.AvisarAguaAFrente,
+                ligado => Gravar(config(), d => d.AvisarAguaAFrente = ligado)),
             ItemDeMenu.Opcao("Vibração do controle", () => config().Direcao.VibracaoDoControle,
                 ligado => MudarVibracao(config(), ligado), () => LembreteDaVibracao(config())));
 
@@ -34,6 +36,12 @@ namespace GtaAcessivel
         private static void MudarCarroPreso(Configuracao config, bool ligado)
         {
             config.Direcao.AvisarCarroPreso = ligado;
+            config.Salvar();
+        }
+
+        private static void Gravar(Configuracao config, Action<ConfiguracaoDaDirecao> mudar)
+        {
+            mudar(config.Direcao);
             config.Salvar();
         }
 
