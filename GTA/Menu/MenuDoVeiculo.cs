@@ -12,9 +12,9 @@ namespace GtaAcessivel
         // Números que IS_VEHICLE_TYRE_BURST aceita, pela roda (NativeDB e o próprio
         // SHVDN): frente, meio e trás, esquerda e direita. Moto e bicicleta usam
         // os da esquerda. As rodas do meio extras (wheel_lm2, wheel_rm2 e as de
-        // número 3) ficam de fora: o SHVDN diz que nenhum native chega nelas, e
-        // os 45 e 47 que o NativeDB cita pra elas não são números da tabela do
-        // jogo. Sem conferir no jogo, perguntar por eles é arriscar ler lixo.
+        // número 3) ficam de fora: o native não chega nelas (o SHVDN documenta
+        // isso, e a tabela de números dele vai só de 0 a 7). O 45 e o 47 que o
+        // NativeDB cita não estão nessa tabela, então o mod não pergunta por eles.
         private static readonly Dictionary<VehicleWheelBoneId, int> NumeroDaRoda = new Dictionary<VehicleWheelBoneId, int>
         {
             { VehicleWheelBoneId.WheelLeftFront, 0 },
@@ -146,8 +146,8 @@ namespace GtaAcessivel
             if (semResposta == 0)
                 return texto;
             return texto + ", " + (semResposta == 1
-                ? Texto.De("fora 1 roda que o jogo não informa")
-                : Texto.De("fora {0} rodas que o jogo não informa", semResposta));
+                ? Texto.De("1 roda sem informação")
+                : Texto.De("{0} rodas sem informação", semResposta));
         }
 
         private static string Posicao(Vehicle veiculo)
