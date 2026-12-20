@@ -121,6 +121,14 @@ namespace GtaAcessivel
 
         protected override void AoDescer() => PassarOVolante(Jogador, Veiculo);
 
+        /// <summary>Em qualquer fim, até sem embarque, o bote fica solto pra quem pegar o leme.</summary>
+        protected override void AoLargar()
+        {
+            base.AoLargar();
+            if (Veiculo != null && Veiculo.Exists())
+                Ancorar(false);
+        }
+
         private void Navegar(Vector3 alvo, float velocidadeMs)
         {
             _alvo = alvo;
