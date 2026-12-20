@@ -109,6 +109,15 @@ Ou escolha uma rota fixa, como "De Sandy Shores pra Aeroporto de Los Santos". Pe
 - "Quem pilota o avião" põe você no banco do piloto. O avião continua voando sozinho; cancele o voo pra assumir.
 - Se uma rota diz "indisponível", o mod não achou aquela pista no mapa do jogo.
 
+## Voo de precisão
+
+Algumas missões pedem chegar num ponto exato no ar: parar o helicóptero em cima de um prédio, pegar um carro com o gancho, pousar o paraquedas num teto, entrar com um avião dentro de outro. Primeiro escolha o alvo como pra qualquer destino: siga o marcador com NumPad Mais, ou marque um waypoint.
+
+- **Ctrl+NumPad 8** diz a sua altura do chão e onde está o alvo, inclusive se ele está acima ou abaixo de você.
+- **Ctrl+NumPad 8 duas vezes** liga os tons de voo. Um tom limpo diz a altura: mais agudo, mais alto. Logo depois, um bipe vem do lado do alvo e desliza pra cima se ele está mais alto, pra baixo se está mais baixo. Bem em cima do alvo, esse bipe fica agudo e no meio.
+- **Ctrl+NumPad 9** faz o trabalho fino. De helicóptero, ele fica parado no ar em cima do alvo; as setas pra cima e pra baixo mudam a altura. No Cargobob, ele engata o alvo no gancho e sobe; com a carga presa, a mesma tecla solta. De avião, ele vai pra trás do avião alvo e chega mais perto aos poucos, até entrar. Caindo de paraquedas, ele abre o paraquedas e leva você até o alvo.
+- Pra largar, aperte Ctrl+NumPad 9 de novo. Caindo sem pouso guiado, o mod avisa a hora de abrir o paraquedas.
+
 ## Se algo der errado
 
 - **Carro preso:** dê ré. Se não sair, use "Desvirar veículo" ou "Reparar veículo" no menu "Funções". Se nada resolver, aperte **Ctrl+NumPad 4** ("Levar o carro pra rua", nos menus "Funções" e "Comandos"): o carro vai pra rua mais perto, na faixa da direita, parado e virado no sentido do trânsito, e o mod diz a rua.

@@ -112,6 +112,9 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | Ctrl+NumPad 8 | Vista da câmera. Um toque: o que está no centro da tela. Dois toques: o que aparece na tela. Segurar: liga e desliga os tons de guia |
 | Ctrl+NumPad 8 | Troca no que a mira presa segura: pessoas, veículos ou objetos |
 | Ctrl+NumPad 4 | Leva o veículo em que você dirige pra rua mais perto, na faixa da direita, virado no sentido do trânsito e parado |
+| Ctrl+NumPad 8, um toque | Voo de precisão: fala a altura do chão e onde está o alvo (distância, direção, lado, se está acima ou abaixo e, se ele anda, se você chega perto) |
+| Ctrl+NumPad 8, dois toques | Liga e desliga os tons de voo: tom de altura e bipe do alvo, voando ou de paraquedas |
+| Ctrl+NumPad 9 | Manobra de precisão do momento: pairar sobre o alvo (helicóptero), engatar ou soltar a carga (Cargobob), encostar no avião alvo (avião) ou pouso guiado (paraquedas). Aperte de novo pra cancelar |
 | NumPad asterisco | Liga e desliga o piloto automático: a pé, de carro, helicóptero, avião ou barco |
 | Seta direita / esquerda | Com o piloto ligado: mais rápido ou mais devagar (a pé, correr ou andar) |
 | Seta pra cima / pra baixo | Com o piloto de helicóptero ou avião ligado: mais alto ou mais baixo, 20 metros por toque |
@@ -146,6 +149,7 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Aeronave:** os instrumentos de voo. Altitude acima do mar, altura do chão, velocidade, subida ou descida por segundo, rumo em graus, nariz pra cima ou pra baixo, inclinação lateral, trem de pouso, motor, rotores (helicóptero), destino com o rumo até ele ("rumo 45 graus", pra comparar com o seu) e tempo até lá. Acompanhe a altura do chão na hora de pousar. Fora de avião ou helicóptero, cada item diz isso.
 - **Combate**, **Avisos a pé** e **Direção:** consulta e liga ou desliga cada aviso (veja as partes deles abaixo).
 - **Piloto:** estacionar na vaga mais perto, engatar o reboque mais perto, pousar o avião, estilo do piloto de carro e por onde ele passa (veja a parte do piloto automático abaixo).
+- **Voo de precisão:** situação, tons de voo e volume, pairar sobre o alvo e a altura dele, engatar com o gancho, soltar a carga, baixar ou recolher o gancho, encostar no avião alvo, pouso guiado de paraquedas, aviso pra abrir o paraquedas e a altura dele (veja a parte do voo de precisão abaixo).
 - **Voos:** voo de avião até o waypoint ou entre as pistas, táxi de helicóptero, quem pilota, situação do voo e cancelar (veja a parte dos voos abaixo).
 - **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.
 - **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo. Depois das categorias vêm duas opções, que vêm desligadas: "Entrar no veículo criado" põe você no banco do motorista assim que ele aparece ("Adder criado. Você está no banco do motorista."), e "Mordomo traz o veículo" faz o modelo escolhido vir dirigido pelo mordomo até a rua mais perto, como no "Mordomo, traga um carro novo" (precisa do mordomo; só carro, moto ou caminhão).
@@ -315,6 +319,19 @@ Ou escolha uma rota fixa, como "De Sandy Shores pra Aeroporto de Los Santos". As
 - Se você morrer, for preso, trocar de personagem ou começar uma cena ou missão, o voo acaba e o avião e o piloto somem. Com você a bordo no ar, nada some: o piloto continua voando.
 
 As posições das pistas são uma estimativa nossa, ainda não medidas no jogo. Ao carregar, o mod confere cada pista no mapa de alturas do jogo (plana, seca e sem prédio) e, se não achar, a rota fica "indisponível". O log grava a linha que ele escolheu pra cada pista e onde o avião parou.
+
+### Voo de precisão
+
+Pro que o piloto automático não faz: chegar num ponto exato no ar. Tudo usa o mesmo alvo: o marcador que o bipe segue (NumPad Mais ou NumPad ponto duas vezes), o waypoint ou, sem nenhum dos dois, o marcador mais perto. Quando o marcador é de uma coisa (um carro, um avião), o alvo é a coisa, e anda com ela. Nada disso foi testado no jogo ainda.
+
+- **Ctrl+NumPad 8, um toque:** "35 metros do chão. Objetivo azul, 120 metros a nordeste, à direita, 30 metros abaixo." Se o alvo anda, diz também "aproximando a 12 quilômetros por hora" ou "afastando". No Cargobob, diz o gancho e a carga; de paraquedas, se está aberto.
+- **Ctrl+NumPad 8, dois toques: tons de voo.** Vêm desligados. Voando (no ar, em qualquer banco) ou caindo de paraquedas, tocam dois bipes. O primeiro, um tom limpo, é a altura do chão: mais agudo mais alto, e fica mais rápido abaixo de 50 e de 10 metros. Perto do chão, poucos metros já mudam a nota. O segundo, mais macio, vem do lado do alvo: desliza pra cima se o alvo está mais alto que você e pra baixo se está mais baixo; atrás, é mais grave. Bem em cima do alvo (a 3 metros), vira um bipe agudo e limpo no meio.
+- **Ctrl+NumPad 9** escolhe a manobra pela situação. Com uma em andamento, cancela. As manobras usam o ciclo do piloto automático: NumPad asterisco também cancela (no ar, aperte duas vezes), e as setas mudam a altura e a velocidade.
+- **Pairar sobre o alvo (helicóptero):** o jogo leva o helicóptero até o alvo e fica parado no ar, a 10 metros acima do teto dele (ou do chão), e diz "Em cima de...". Setas pra cima e pra baixo mudam a altura de 2 em 2 metros, e fica gravado. Se o alvo anda, vai junto. Sem alvo, para onde está. Serve pra descer de rapel, ficar sobre um buraco, ou antes de engatar. Só termina quando você cancela.
+- **Engatar com o gancho (Cargobob):** se o gancho está recolhido, o mod baixa. A carga é a coisa do marcador seguido ou, sem ela, o veículo mais perto (até 80 metros). O helicóptero vai pra cima dela, desce de metro em metro até a ponta do gancho encostar, espera o jogo prender e sobe 20 metros: "Sedan engatado. Subindo." e "Carga presa. Você está no controle." Se a ponta encostou e o jogo não prendeu em 2 segundos, o mod prende. Com o ímã, ele é ligado em cima da carga. Desiste depois de 45 segundos descendo.
+- **Soltar a carga:** Ctrl+NumPad 9 no Cargobob com carga presa solta e diz a que altura do chão ela estava.
+- **Encostar no avião alvo (avião):** o jogo persegue o avião do marcador seguido (ou o voando mais perto, até 2 quilômetros), ficando atrás dele, e o mod encurta a distância por etapas: 120, 60, 30 e 12 metros da traseira, passando pra próxima só depois de 3 segundos alinhado. Depois, "Alinhado. Entrando em...", e, quando você está dentro, "Dentro de... Você está no controle." A velocidade é a do avião alvo. Feito pra entrar na rampa do avião de carga.
+- **Paraquedas:** caindo com o paraquedas fechado, o mod diz "Abra o paraquedas agora" com a tecla do jogo a 200 metros do chão. Ctrl+NumPad 9 caindo liga o pouso guiado: o jogo abre o paraquedas nessa altura e plana até o alvo (num prédio, até o teto), e o mod diz "Pousou a 4 metros de...". Ctrl+NumPad 9 de novo devolve o paraquedas a você.
 
 ### Assistente de direção
 
@@ -515,6 +532,8 @@ O `gtaAcessivel.json` fica assim:
     "RepetirTelaDeFalha": "Ctrl+NumPad1",
     "OQueEstaNaVista": "Ctrl+NumPad8"
     "TrocarAlvoDaMira": "Ctrl+NumPad8"
+    "SituacaoOuTonsDeVoo": "Ctrl+NumPad8",
+    "ManobraDeVooDePrecisao": "Ctrl+NumPad9"
   },
   "Radar": {
     "Ligado": true,
@@ -621,7 +640,14 @@ O `gtaAcessivel.json` fica assim:
     "AlarmesNoTumulto": true
   },
   "Voos": {
-    "JogadorPilota": false
+    "JogadorPilota": false,
+    "Precisao": {
+      "TonsDeVoo": false,
+      "VolumeDosTons": 0.3,
+      "AlturaDoPairar": 10,
+      "AvisarPraAbrirOParaquedas": true,
+      "AlturaPraAbrirOParaquedas": 200
+    }
   }
 }
 ```
@@ -650,7 +676,7 @@ O `gtaAcessivel.json` fica assim:
 - **AvisosDoMundo:** `AvisarRuaNova` e `AvisarBairroNovo` falam sozinhos a rua e o bairro novos. `AvisarRumoNovo` fala o ponto cardeal quando você vira. `AvisarAreaRestrita` avisa quando Fort Zancudo ou a penitenciária aparecem perto (o aeroporto fica de fora), e quando você entra ou sai. Também estão no fim do menu "Mundo". `AvisarProcurado` fala quando o nível de procurado muda; está no menu "Jogador".
 - **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `Estilo` é o jeito de lutar: `Equilibrado`, `Agressivo`, `Defensivo`, `DeLonge` ou `ColadoEmMim`. `Invenciveis` faz nada ferir os seguranças. `AvisarVida` fala quando a vida de um deles cai pra três quartos, metade e um quarto. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
 - **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1. `MinutosEntreIncendios` é a espera entre um incêndio no mato e o próximo, de 1 a 60. `FogoPertoViraIncendio` liga o incêndio que nasce de fogo de verdade perto de você.
-- **Voos:** `JogadorPilota` com `true` põe você no banco do piloto nos voos de avião.
+- **Voos:** `JogadorPilota` com `true` põe você no banco do piloto nos voos de avião. Em `Precisao`: `TonsDeVoo` liga os tons de altura e do alvo, `VolumeDosTons` vai de 0 a 1, `AlturaDoPairar` são os metros acima do alvo (2 a 150) em que o helicóptero fica parado, `AvisarPraAbrirOParaquedas` com `false` cala o "Abra o paraquedas agora" e `AlturaPraAbrirOParaquedas` são os metros do chão desse aviso e de onde o pouso guiado abre o paraquedas.
 - **Extras, tumulto:** `QuemBrigaNoTumulto` é `SoCivis` (o padrão), `CivisEGangues`, `CivisEPolicia` ou `Todos`. Também está no menu "Extras". `IntensidadeDoTumulto` é `Calma` (o padrão) ou `Empenhada`. `PoliciaNoTumulto` é `Nenhuma` (o padrão), `VemAoLocal` ou `PrendeBrigoes`. `ComentarioDoTumulto` é `Desligado`, `Breve` (o padrão) ou `Detalhado`. `AlarmesNoTumulto` liga os alarmes de carro durante o tumulto.
 - **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L` (no teclado numérico, `Add` é o Mais, `Subtract` é o Menos e `Decimal` é o ponto). Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
 
@@ -687,6 +713,7 @@ GTA/                      o projeto do mod
   Cenas/                  recurso: descreve as cenas com os dados do jogo
   Funcoes/                recurso: teleporte e criação de veículos
   Voos/                   recurso: voos de avião entre pistas e até o waypoint, e táxi de helicóptero
+  VooDePrecisao/          recurso: tons de altura e do alvo, pairar, gancho do Cargobob, encostar em avião e pouso de paraquedas
   Menu/                   recurso: menu do mod
     MenuDoMod.cs          navegar e acompanhar itens
     MenuDoJogador.cs, MenuDoVeiculo.cs, MenuDoMundo.cs   os itens de cada menu
