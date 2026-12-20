@@ -79,6 +79,9 @@ namespace GtaAcessivel
         /// <summary>Seguranças e mordomo.</summary>
         public ConfiguracaoDosSegurancas Segurancas { get; set; } = new ConfiguracaoDosSegurancas();
 
+        /// <summary>Voos de avião e táxi de helicóptero.</summary>
+        public ConfiguracaoDosVoos Voos { get; set; } = new ConfiguracaoDosVoos();
+
         /// <summary>
         /// Tecla de cada ação. O valor é o nome da tecla do Windows Forms
         /// (ex.: "NumPad0", "F9", "L"), com Ctrl, Shift ou Alt opcionais
@@ -145,6 +148,8 @@ namespace GtaAcessivel
                     lida.Direcao = new ConfiguracaoDaDirecao();
                 if (lida.Segurancas == null)
                     lida.Segurancas = new ConfiguracaoDosSegurancas();
+                if (lida.Voos == null)
+                    lida.Voos = new ConfiguracaoDosVoos();
 
                 if (lida.Controle == null)
                     lida.Controle = new ConfiguracaoDoControle();

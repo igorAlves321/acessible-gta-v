@@ -1,0 +1,158 @@
+using GTA;
+
+namespace GtaAcessivel
+{
+    /// <summary>
+    /// Liga os voos ao ciclo do mod: pedir, acompanhar, cancelar e desfazer
+    /// quando o jogo interrompe. Os arquivos desta pasta:
+    /// - PistasConhecidas, MedicaoDePista e PistasDoMapa: onde ficam as pistas, conferidas no mapa do jogo.
+    /// - Pista: uma pista com sentido.
+    /// - TripulacaoDoVoo: a aeronave e o piloto criados, e o fim deles.
+    /// - VooDeAviao: o voo de uma pista pra outra.
+    /// O menu fica em GTA/Menu/MenuDeVoos.cs.
+    /// </summary>
+    public partial class ModPrincipal
+    {
+        private const int IntervaloDosVoosMs = 500;
+
+        private readonly PistasDoMapa _pistas = new PistasDoMapa();
+        private readonly Intervalo _checagemDoVoo = new Intervalo(IntervaloDosVoosMs);
+        private readonly Interrupcao _interrupcaoDoVoo = new Interrupcao();
+        private VooDeAviao _voo;
+
+        private bool VooEmAndamento => _voo != null;
+
+        private void TickVoos()
+        {
+            if (Game.IsPaused || Game.IsLoading)
+                return;
+
+            if (!_pistas.Pronto)
+                Proteger("ao conferir as pistas", _pistas.Continuar, _pistas.Desistir);
+
+            if (VooEmAndamento && _checagemDoVoo.Passou(Game.GameTime))
+                Proteger("no voo", ConferirVoo, LargarVooPorErro);
+        }
+
+        private void ConferirVoo()
+        {
+            string motivo = _interrupcaoDoVoo.Motivo();
+            if (motivo != null)
+            {
+                InterromperVoo(motivo);
+                return;
+            }
+
+            if (_voo.Tripulacao.JogadorPilota && _pilotoLigado)
+            {
+                _voo.Largar();
+                _voo = null;
+                Fala.Pedir(Texto.De("O piloto automático assumiu. O voo do menu terminou."));
+                return;
+            }
+
+            switch (_voo.Conferir())
+            {
+                case AndamentoDoVoo.Pousou:
+                    _voo.Desembarcar();
+                    break;
+                case AndamentoDoVoo.Acabou:
+                    _voo = null;
+                    break;
+            }
+        }
+
+        /// <summary>Voo de uma pista da lista pra outra. Os números são a ordem de PistasConhecidas.</summary>
+        private void PedirVooEntrePistas(int origem, int destino)
+        {
+            string motivo = MotivoPraNaoVoar() ?? MotivoDaPista(origem) ?? MotivoDaPista(destino);
+            if (motivo != null)
+            {
+                Fala.Pedir(motivo);
+                return;
+            }
+
+            Pista de = _pistas.Conferida(origem);
+            Pista ate = _pistas.Conferida(destino);
+            Fala.Pedir(Texto.De("Voo de {0} pra {1}.", de.NomeFalado, ate.NomeFalado));
+            ComecarVoo(new VooDeAviao(de, ate, _config.Voos.JogadorPilota, TeleporteDoJogador.Iniciar,
+                () => TeleporteDoJogador.EmAndamento));
+        }
+
+        private void ComecarVoo(VooDeAviao voo)
+        {
+            _interrupcaoDoVoo.Comecar();
+            _checagemDoVoo.Reiniciar(Game.GameTime);
+            _voo = voo;
+            voo.Comecar();
+        }
+
+        /// <summary>O que impede qualquer voo agora, pronto pra falar, ou null.</summary>
+        private string MotivoPraNaoVoar()
+        {
+            if (VooEmAndamento)
+                return Texto.De("Já tem um voo em andamento. Cancele antes de pedir outro.");
+
+            string motivo = MomentoDoJogo.MotivoPraNaoAgir();
+            if (motivo != null)
+                return motivo;
+            if (Game.IsMissionActive)
+                return Texto.De("Não dá pra pedir voo durante uma missão.");
+            if (TeleporteDoJogador.EmAndamento)
+                return Texto.De("Espere, o teleporte ainda não terminou.");
+
+            Ped eu = Game.Player.Character;
+            if (Veiculos.AtualDe(eu) != null)
+                return Texto.De("Desça do veículo pra pedir o voo.");
+            return Corpo.NoAr(eu) ? Texto.De("Você está no ar. Desça pra pedir o voo.") : null;
+        }
+
+        private string MotivoDaPista(int indice)
+        {
+            if (!_pistas.Pronto)
+                return Texto.De("Ainda estou conferindo as pistas no mapa do jogo. Tente de novo daqui a pouco.");
+
+            return _pistas.Conferida(indice) == null
+                ? Texto.De("{0} não confere com o mapa do jogo. Esse voo não está disponível.", Texto.De(_pistas.Nome(indice)))
+                : null;
+        }
+
+        private void CancelarVoo()
+        {
+            if (!VooEmAndamento)
+            {
+                Fala.Pedir(Texto.De("Nenhum voo em andamento."));
+                return;
+            }
+
+            if (_voo.Cancelar(_pistas) == AndamentoDoVoo.Acabou)
+                _voo = null;
+        }
+
+        private string SituacaoDoVoo() => VooEmAndamento ? _voo.Situacao : Texto.De("nenhum voo");
+
+        /// <summary>No ar com o jogador a bordo, nada é apagado: o piloto segue a tarefa que tinha.</summary>
+        private void InterromperVoo(string motivo)
+        {
+            TripulacaoDoVoo tripulacao = _voo.Tripulacao;
+            bool noAr = tripulacao.NoAr && tripulacao.JogadorABordo;
+            bool jogadorPilota = tripulacao.JogadorPilota;
+            _voo.Largar();
+            _voo = null;
+
+            string aviso = Texto.De("Voo encerrado: {0}.", motivo);
+            if (noAr)
+                aviso += " " + (jogadorPilota ? Texto.De("Você está no controle.") : Texto.De("O piloto continua voando."));
+            Fala.Pedir(aviso, PrioridadeDaFala.Critica);
+            Log.Info("Voo interrompido: " + motivo);
+        }
+
+        private void LargarVooPorErro()
+        {
+            _voo?.Largar();
+            _voo = null;
+        }
+
+        private void EncerrarVoos() => Limpeza.Tentar("o voo", LargarVooPorErro);
+    }
+}

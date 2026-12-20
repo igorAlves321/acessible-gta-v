@@ -82,6 +82,15 @@ De caminhão, "Engatar o reboque mais perto", no menu "Piloto", leva você até 
 
 Quando o carro apanha, o mod diz a parte e quanto resta: "Motor, 48%." Ele avisa abaixo de 75%, 50%, 25% e 10%, pra lataria, motor e tanque. Desliga em "Dano do veículo", no menu "Avisos a pé".
 
+## Voar
+
+No menu "Voos", escolha uma rota, como "De Sandy Shores pra Aeroporto de Los Santos". Peça a pé e fora de missão. O mod leva você até a pista, põe você num avião com um piloto e ele decola, voa e pousa sozinho, falando cada fase. Na chegada, você desce e o avião some.
+
+- "Situação do voo" diz a fase e quanto falta.
+- "Cancelar voo" para no chão. No ar, o piloto vai pousar na pista mais perto.
+- "Quem pilota o avião" põe você no banco do piloto. O avião continua voando sozinho; cancele o voo pra assumir.
+- Se uma rota diz "indisponível", o mod não achou aquela pista no mapa do jogo.
+
 ## Se algo der errado
 
 - **Carro preso:** dê ré. Se não sair, use "Desvirar veículo" ou "Reparar veículo" no menu "Funções".
