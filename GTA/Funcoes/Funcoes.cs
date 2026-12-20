@@ -4,14 +4,16 @@ using GTA;
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Liga o teleporte e a criação de veículos ao ciclo do mod. Os menus ficam em
-    /// GTA/Menu/, e o trabalho em Teleporte.cs e CriadorDeVeiculos.cs.
+    /// Liga o teleporte, a criação de veículos e as opções do veículo ao ciclo do
+    /// mod. Os menus ficam em GTA/Menu/, e o trabalho em Teleporte.cs,
+    /// CriadorDeVeiculos.cs, CarroPraRua.cs e RadioDesligado.cs.
     /// </summary>
     public partial class ModPrincipal
     {
         // Estáticos porque a lista _menus é montada antes do construtor.
         private static readonly Teleporte TeleporteDoJogador = new Teleporte();
         private static readonly CriadorDeVeiculos Criador = new CriadorDeVeiculos();
+        private static readonly RadioDesligado Radio = new RadioDesligado();
         private static readonly MenuDeCriarVeiculo CriarVeiculo = new MenuDeCriarVeiculo(Criador,
             modelo => Segurancas.TrazerModelo(modelo.Modelo, modelo.Nome));
 
@@ -20,6 +22,8 @@ namespace GtaAcessivel
             Proteger("no teleporte", TickTeleporte, TeleporteDoJogador.Desistir);
             Proteger("ao listar os modelos", CriarVeiculo.Tick, CriarVeiculo.Cancelar);
             Proteger("ao criar o veículo", Criador.Tick, Criador.Encerrar);
+            Proteger("ao desligar o rádio", () => Radio.Atualizar(_config.Veiculo.RadioSempreDesligado),
+                () => _config.Veiculo.RadioSempreDesligado = false);
         }
 
         private void TickTeleporte()

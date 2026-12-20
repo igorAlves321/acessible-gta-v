@@ -149,7 +149,7 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Seguranças:** chamar e comandar seguranças, e o mordomo, que traz um veículo ou dirige pra você (veja a parte deles abaixo).
 - **Extras:** começar e parar um tumulto, ver a situação dele, achar e apagar fogo, e ligar os incêndios florestais (veja a parte deles abaixo).
 - **Comer, beber e fumar:** um cardápio por grupo, o nível da bebedeira e da cannabis, e cortar os efeitos (veja a parte dele abaixo).
-- **Funções:** reparar e desvirar o veículo, levar o carro pra rua (o mesmo do Ctrl+NumPad 4: põe o carro, a moto ou o caminhão em que você dirige na faixa da direita da rua mais perto, a até uns 75 metros, virado no sentido do trânsito e parado, e diz a rua e o sentido; recusa no ar, andando, com reboque, de passageiro e com o piloto automático ligado), encher vida e colete, subir e baixar o nível de procurado, marcar waypoint onde você está, explodir os veículos a até 30 metros (menos o seu, os dos seguranças, os de missão e os a menos de 10 metros de você, da sua equipe ou de um veículo que não explode; fora de missão).
+- **Funções:** reparar e desvirar o veículo, levar o carro pra rua (o mesmo do Ctrl+NumPad 4: põe o carro, a moto ou o caminhão em que você dirige na faixa da direita da rua mais perto, a até uns 75 metros, virado no sentido do trânsito e parado, e diz a rua e o sentido; recusa no ar, andando, com reboque, de passageiro e com o piloto automático ligado), rádio sempre desligado (vem desligada: ligada, o mod desliga o rádio de todo veículo em que você entra, mesmo de passageiro, durante os primeiros segundos; depois, se você ligar o rádio, ele fica), encher vida e colete, subir e baixar o nível de procurado, marcar waypoint onde você está, explodir os veículos a até 30 metros (menos o seu, os dos seguranças, os de missão e os a menos de 10 metros de você, da sua equipe ou de um veículo que não explode; fora de missão).
 
 Andar e escolher tocam os sons dos menus do jogo. Desligue com `SonsDosMenus: false`.
 
@@ -495,7 +495,8 @@ O `gtaAcessivel.json` fica assim:
   },
   "Veiculo": {
     "EntrarNoVeiculoCriado": false,
-    "MordomoTrazOVeiculoCriado": false
+    "MordomoTrazOVeiculoCriado": false,
+    "RadioSempreDesligado": false
   },
   "Arredores": {
     "AvisarQueda": true,

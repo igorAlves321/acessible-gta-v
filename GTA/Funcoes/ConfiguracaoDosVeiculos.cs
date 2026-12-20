@@ -8,5 +8,8 @@ namespace GtaAcessivel
 
         /// <summary>Criar veículo: em vez de aparecer perto de você, o mordomo traz o modelo escolhido.</summary>
         public bool MordomoTrazOVeiculoCriado { get; set; }
+
+        /// <summary>Desliga o rádio ao entrar em qualquer veículo. Depois, ligar de novo é com você.</summary>
+        public bool RadioSempreDesligado { get; set; }
     }
 }
