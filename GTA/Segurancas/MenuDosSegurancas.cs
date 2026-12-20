@@ -102,15 +102,11 @@ namespace GtaAcessivel
         private static ItemDeMenu Escolha<T>(string nome, Func<T> ler, Action<T> mudar, Func<T, string> falar,
             string lembrete = null) where T : struct, Enum
         {
-            return ItemDeMenu.Comando(nome, () =>
+            return ItemDeMenu.Escolha(nome, ler, valor =>
             {
-                var valores = (T[])Enum.GetValues(typeof(T));
-                int atual = Array.IndexOf(valores, ler());
-                mudar(valores[Numeros.AndarEmCirculo(atual, 1, valores.Length)]);
+                mudar(valor);
                 Configuracao.Atual.Salvar();
-                string texto = Texto.De(nome) + ": " + falar(ler()) + ".";
-                Fala.Pedir(lembrete == null ? texto : texto + " " + Texto.De(lembrete));
-            }, () => falar(ler()));
+            }, falar, lembrete == null ? (Func<string>)null : () => Texto.De(lembrete));
         }
 
         private static ItemDeMenu Opcao(string nome, Func<bool> ler, Action<bool> mudar)

@@ -60,6 +60,27 @@ namespace GtaAcessivel
             }, Estado);
         }
 
+        /// <summary>
+        /// Opção de lista. No foco já diz "Nome: valor"; escolher passa pro valor
+        /// seguinte (depois do último, volta pro primeiro) e fala o novo. Quem salva
+        /// a escolha é o <paramref name="mudar"/>.
+        /// </summary>
+        /// <param name="nome">Em português. É traduzido na hora de falar.</param>
+        /// <param name="falar">O valor em palavras, já traduzido.</param>
+        /// <param name="lembrete">Texto já traduzido dito depois do valor novo, ou vazio. Pode ser null.</param>
+        public static ItemDeMenu Escolha<T>(string nome, Func<T> ler, Action<T> mudar, Func<T, string> falar,
+            Func<string> lembrete = null) where T : struct, Enum
+        {
+            return Comando(nome, () =>
+            {
+                var valores = (T[])Enum.GetValues(typeof(T));
+                int atual = Array.IndexOf(valores, ler());
+                mudar(valores[Numeros.AndarEmCirculo(atual, 1, valores.Length)]);
+                string depois = lembrete?.Invoke();
+                Fala.Pedir(Texto.De(nome) + ": " + falar(ler()) + "." + (string.IsNullOrEmpty(depois) ? "" : " " + depois));
+            }, () => falar(ler()));
+        }
+
         public string Nome => _lerNome();
 
         public bool EhComando => _aoEscolher != null;
