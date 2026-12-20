@@ -42,7 +42,9 @@ namespace GtaAcessivel
                 return quem + ", " + (feminina ? Texto.De("morta") : Texto.De("morto"));
             }
 
-            return quem + ", " + DetalheDaPessoa(pessoa);
+            // O hábito vem antes: é por ele que se reconhece alguém de longe ("o que está fumando").
+            string habito = HabitoDaPessoa.De(pessoa);
+            return quem + ", " + (habito == null ? "" : habito + ", ") + DetalheDaPessoa(pessoa);
         }
 
         /// <summary>
