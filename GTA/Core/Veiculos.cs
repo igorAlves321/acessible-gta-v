@@ -108,9 +108,12 @@ namespace GtaAcessivel
         }
 
         /// <summary>Carro, moto, caminhão e afins: o que anda na rua.</summary>
-        public static bool EhDeRua(Vehicle veiculo)
+        public static bool EhDeRua(Vehicle veiculo) => EhDeRua(veiculo.ClassType);
+
+        /// <summary>O mesmo, pela classe, pra um modelo que ainda não virou veículo.</summary>
+        public static bool EhDeRua(VehicleClass classe)
         {
-            switch (veiculo.ClassType)
+            switch (classe)
             {
                 case VehicleClass.Boats:
                 case VehicleClass.Helicopters:

@@ -78,19 +78,8 @@ namespace GtaAcessivel
             }
         }
 
-        /// <summary>O piloto do jogo aceita parar a uns metros da vaga: mede a beira antes de dizer que encostou.</summary>
-        private FimDoPiloto Chegou()
-        {
-            float falta = _vaga.Trecho.FaltaAteABeira(Veiculo.Position, Veiculos.Largura(Veiculo));
-            Log.Info("Estacionei. Falta de lado: " + falta.ToString("F1") + " m.");
-
-            string texto = Texto.De("Carro estacionado na beira da rua.");
-            if (falta > ParadaNaBeira.Encostado)
-                texto = Texto.De("Carro parado, mas a {0} da beira da pista.", TextoDeDistancia.Metros(falta));
-            else if (falta < -ParadaNaBeira.Encostado)
-                texto = Texto.De("Carro parado.");
-            return new FimDoPiloto(texto + " " + Texto.De("Você está no controle."));
-        }
+        private FimDoPiloto Chegou() =>
+            new FimDoPiloto(_vaga.DescreverParada(Veiculo) + " " + Texto.De("Você está no controle."));
 
         public override bool TarefaAindaEhMinha() =>
             TarefaDoJogo.EstaAtiva(Jogador, "SCRIPT_TASK_VEHICLE_DRIVE_TO_COORD_LONGRANGE");

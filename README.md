@@ -107,6 +107,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | NumPad 6 | Lista as pessoas por perto |
 | NumPad 8 | Lista os objetos por perto |
 | Ctrl+NumPad 5 | Liga e desliga a leitura das legendas do jogo |
+| Ctrl+NumPad 4 | Leva o veículo em que você dirige pra rua mais perto, na faixa da direita, virado no sentido do trânsito e parado |
 | NumPad asterisco | Liga e desliga o piloto automático: a pé, de carro, helicóptero, avião ou barco |
 | Seta direita / esquerda | Com o piloto ligado: mais rápido ou mais devagar (a pé, correr ou andar) |
 | Seta pra cima / pra baixo | Com o piloto de helicóptero ou avião ligado: mais alto ou mais baixo, 20 metros por toque |
@@ -143,13 +144,13 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Piloto:** estacionar na vaga mais perto, engatar o reboque mais perto, pousar o avião, estilo do piloto de carro e por onde ele passa (veja a parte do piloto automático abaixo).
 - **Voos:** voo de avião até o waypoint ou entre as pistas, táxi de helicóptero, quem pilota, situação do voo e cancelar (veja a parte dos voos abaixo).
 - **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.
-- **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo.
+- **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo. Depois das categorias vêm duas opções, que vêm desligadas: "Entrar no veículo criado" põe você no banco do motorista assim que ele aparece ("Adder criado. Você está no banco do motorista."), e "Mordomo traz o veículo" faz o modelo escolhido vir dirigido pelo mordomo até a rua mais perto, como no "Mordomo, traga um carro novo" (precisa do mordomo; só carro, moto ou caminhão).
 - **Legendas:** liga e desliga a leitura das legendas, dos objetivos e das caixas de ajuda, e os avisos de fim de missão, morte e prisão, e repete a última legenda lida (veja a parte dela abaixo).
 - **Configurações:** as opções gerais, que antes só mudavam no arquivo: leitor do menu de pausa e do celular, sons dos menus, anunciar ao carregar, voz do Windows sem leitor de tela, posição no menu de pausa, menu pelo controle, raio das listas (10 a 100 metros), limite das listas (5 a 30 itens), detalhes nas listas, detalhe do radar (1 a 3), alcance do radar a pé (4 a 15 metros), volume do radar (10 a 100%) e curva a curva. Numa opção de número, NumPad 2 passa pro próximo valor e, depois do maior, volta pro menor. Tudo é gravado na hora. "Menu pelo controle" só desliga pelo teclado: pelo próprio controle o mod recusa, porque depois ele não abriria mais o menu.
 - **Seguranças:** chamar e comandar seguranças, e o mordomo, que traz um veículo ou dirige pra você (veja a parte deles abaixo).
 - **Extras:** começar e parar um tumulto, ver a situação dele, achar e apagar fogo, e ligar os incêndios florestais (veja a parte deles abaixo).
 - **Comer, beber e fumar:** um cardápio por grupo, o nível da bebedeira e da cannabis, e cortar os efeitos (veja a parte dele abaixo).
-- **Funções:** reparar e desvirar o veículo, encher vida e colete, subir e baixar o nível de procurado, marcar waypoint onde você está, explodir os veículos a até 30 metros (menos o seu, os dos seguranças, os de missão e os a menos de 10 metros de você, da sua equipe ou de um veículo que não explode; fora de missão).
+- **Funções:** reparar e desvirar o veículo, levar o carro pra rua (o mesmo do Ctrl+NumPad 4: põe o carro, a moto ou o caminhão em que você dirige na faixa da direita da rua mais perto, a até uns 75 metros, virado no sentido do trânsito e parado, e diz a rua e o sentido; recusa no ar, andando, com reboque, de passageiro e com o piloto automático ligado), rádio sempre desligado (vem desligada: ligada, o mod desliga o rádio de todo veículo em que você está, mesmo de passageiro, nos primeiros segundos depois que o motor liga, toda vez que ele liga; depois disso, se você ligar o rádio, ele fica), veículo indestrutível (vem desligada: o veículo em que você está, de motorista ou passageiro, não perde vida com batida, tiro, fogo ou explosão, não fura pneu e não quebra roda (a lataria ainda pode amassar por fora); ao descer ou trocar de veículo, o anterior volta a ser como era; morte, prisão, troca de personagem, cena e missão põem a proteção em pausa, com aviso, e ela volta sozinha depois), encher vida e colete, subir e baixar o nível de procurado, marcar waypoint onde você está, explodir os veículos a até 30 metros (menos o seu, os dos seguranças, os de missão e os a menos de 10 metros de você, da sua equipe ou de um veículo que não explode; fora de missão).
 
 Andar e escolher tocam os sons dos menus do jogo. Desligue em "Sons dos menus", no menu **Configurações**.
 
@@ -263,7 +264,7 @@ Menu próprio, logo depois do Extras. Os primeiros itens são os grupos: comida,
 No banco do motorista de um carro, moto ou caminhão, o NumPad asterisco passa a direção pro jogo. Com waypoint marcado no mapa, ele leva você até lá, respeitando sinal e parando pra carros e pedestres, e avisa a distância ao sair. Sem waypoint, fica passeando pela cidade. Começa a 50 km/h.
 
 - Marcar um waypoint no meio do caminho troca o destino.
-- Na chegada ele diz "Chegou ao destino" e devolve o controle.
+- Chegando perto do waypoint (uns 70 metros), ele procura à frente uma vaga na beira direita da rua, a até uns 40 metros do waypoint, com as mesmas regras do "Estacionar na vaga mais perto": diz "Chegando. Vou encostar na beira da rua.", encosta devagar e termina com "Carro estacionado na beira da rua. Waypoint a 12 metros, à direita. Você está no controle." Sem vaga (rodovia, rua cheia), para como antes, na rua, e diz "Chegou ao destino".
 - Se o carro ficar parado uns 8 segundos longe do destino, ele refaz a rota.
 - Se o destino é um marcador escolhido com NumPad Mais, ele entra devagar no marcador, até dentro de garagem. Se não der, para e diz a que distância ficou.
 - Se o marcador escolhido é de alguém dirigindo, ele persegue o carro da pessoa, sem esperar sinal: avisa quem está na frente, se ela está escapando e quando alcança. As setas mudam o limite de velocidade. Escolher outro marcador larga a perseguição e vai até ele.
@@ -314,7 +315,13 @@ Os três tons:
 
 Quando ele freia sozinho, fala "Freio automático".
 
+No menu Direção, **Tons do assistente** liga e desliga os tons sem calar as falas (configuração `TonsDoAssistenteDeDirecao`), e **Volume dos tons do assistente** sobe de 25 em 25%, voltando a 25% depois de 100%, e toca um tom de exemplo no volume novo (configuração `VolumeDosTonsDoAssistente`).
+
 No Assistivo e no Completo, o mod também avisa quando você sai da pista, entra na contramão, chega num cruzamento, vai rápido demais pra uma curva forte (só no Assistivo) ou acelera sem sair do lugar. No menu Direção, cada aviso de rua pode ser fala, tom ou desligado; o de carro preso liga e desliga.
+
+**Água à frente:** dirigindo, em qualquer modo e velocidade, o mod olha o caminho que o carro vai fazer (atrás, de ré), seguindo a curva que você já está fazendo. Se o chão vira água funda, ele fala "Água à frente" (ou "Água atrás") e toca uma nota grave, que se repete enquanto o carro vai pra lá. No Assistivo e no Completo, também freia a tempo de parar e, parado na beira, não deixa acelerar pra dentro ("Água à frente. Dê ré."). Ponte, píer e túnel debaixo d'água não contam. Barco e veículo anfíbio ficam de fora. Liga e desliga em "Aviso de água à frente", no menu Direção (vem ligado).
+
+**Queda à frente:** do mesmo jeito, se o caminho do carro passa por um barranco, a beira de um viaduto ou um penhasco (o chão desce mais de 2 metros de uma vez), o mod fala "Queda à frente" (ou "Queda atrás") com uma nota que despenca e, no Assistivo e no Completo, freia. Ladeira, rampa e meio-fio não contam, e a queda tem que aparecer por mais de meio segundo, pra uma curva de serra não virar alarme. O que está atrás de mureta, guarda-corpo ou muro não conta, e a queda só vale depois que o caminho sai do asfalto (acostamento, grama, terra): numa curva de viaduto, a reta à frente sairia da pista sem o carro ir pra lá. Cair na água de cima de um barranco conta como queda. Liga e desliga em "Aviso de queda à frente", no menu Direção (vem ligado).
 
 **Vibração do controle**, no menu Direção (vem desligada), faz o controle vibrar junto com os três tons: toque leve pra algo à frente, toque firme pra frear agora, tremor longo pro acelerador segurado. Quanto mais perto da batida, mais forte. Só vibra se você está jogando no controle.
 
@@ -468,7 +475,8 @@ O `gtaAcessivel.json` fica assim:
     "ItemAnterior": "NumPad1",
     "ProximoItem": "NumPad3",
     "EscolherItem": "NumPad2",
-    "AlternarLeituraDeLegendas": "Ctrl+NumPad5"
+    "AlternarLeituraDeLegendas": "Ctrl+NumPad5",
+    "LevarCarroPraRua": "Ctrl+NumPad4"
   },
   "Radar": {
     "Ligado": true,
@@ -506,9 +514,17 @@ O `gtaAcessivel.json` fica assim:
     "AvisoDeCruzamento": "Fala",
     "AvisoDeCurvaForte": "Fala",
     "AvisarCarroPreso": true,
+    "AvisarAguaAFrente": true,
+    "AvisarQuedaAFrente": true,
     "VibracaoDoControle": false,
     "ForcaDoVolante": 1.0,
     "SegundosAteOCarroDaFrente": 1.6
+  },
+  "Veiculo": {
+    "EntrarNoVeiculoCriado": false,
+    "MordomoTrazOVeiculoCriado": false,
+    "RadioSempreDesligado": false,
+    "VeiculoIndestrutivel": false
   },
   "Arredores": {
     "AvisarQueda": true,

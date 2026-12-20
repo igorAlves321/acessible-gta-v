@@ -49,7 +49,18 @@ namespace GtaAcessivel
             ? Texto.De("buscando um carro")
             : Texto.De("trazendo {0}", _guardado.Descrever());
 
-        public void TrazerNovo(Seguranca mordomo)
+        public void TrazerNovo(Seguranca mordomo) => Buscar(mordomo, ModeloNovo, Texto.De("O mordomo foi buscar um carro."));
+
+        /// <summary>O modelo escolhido no menu Criar veículo.</summary>
+        public void TrazerModelo(Seguranca mordomo, Model modelo, string nome)
+        {
+            if (MordomoSabeDirigir(Vehicle.GetModelClass(modelo)))
+                Buscar(mordomo, modelo, Texto.De("O mordomo foi buscar {0}.", nome));
+            else
+                Fala.Pedir(Texto.De("O mordomo só traz carro, moto ou caminhão."));
+        }
+
+        private void Buscar(Seguranca mordomo, Model modelo, string fala)
         {
             string motivo = MotivoPraNaoTrazer();
             if (motivo != null)
@@ -59,8 +70,8 @@ namespace GtaAcessivel
             }
 
             Comecar(mordomo, null);
-            _carga = new CargaDeModelo(ModeloNovo);
-            Fala.Pedir(Texto.De("O mordomo foi buscar um carro."));
+            _carga = new CargaDeModelo(modelo);
+            Fala.Pedir(fala);
         }
 
         public void TrazerUltimo(Seguranca mordomo)
@@ -133,7 +144,7 @@ namespace GtaAcessivel
                 return Texto.De("Seu último veículo não existe mais. Peça um carro novo.");
             if (veiculo.IsDead)
                 return Texto.De("Seu último veículo está destruído. Peça um carro novo.");
-            if (!Veiculos.EhDeRua(veiculo) || veiculo.ClassType == VehicleClass.Cycles)
+            if (!MordomoSabeDirigir(veiculo.ClassType))
                 return Texto.De("O mordomo só traz carro, moto ou caminhão.");
             if (!veiculo.IsSeatFree(VehicleSeat.Driver) || veiculo.PassengerCount > 0)
                 return Texto.De("Tem gente no seu último veículo.");
@@ -146,6 +157,9 @@ namespace GtaAcessivel
                 ? Texto.De("Seu último veículo já está perto: {0}.", TextoDePosicao.NoChaoAte(veiculo.Position))
                 : null;
         }
+
+        private static bool MordomoSabeDirigir(VehicleClass classe) =>
+            Veiculos.EhDeRua(classe) && classe != VehicleClass.Cycles;
 
         /// <summary>False se não há rua perto do jogador. Nesse caso vale a última que serviu.</summary>
         private bool AtualizarRua()

@@ -72,7 +72,7 @@ Aperte o R3 primeiro. Se o R1 for antes, o personagem pode se encostar numa pare
 
 Com o menu aberto o jogo continua. Você ainda anda, olha, mira, atira, acelera e freia. Os outros botões ficam pro menu até você fechar.
 
-O primeiro menu é o **Comandos**, que tem o que no teclado é tecla: onde estou, o que tem em volta, marcadores, bipe, piloto automático, listas, radar e hora.
+O primeiro menu é o **Comandos**, que tem o que no teclado é tecla: onde estou, o que tem em volta, marcadores, bipe, piloto automático, levar o carro pra rua, listas, radar e hora.
 
 O **Start** abre o menu de pausa, que o mod também lê.
 
@@ -91,8 +91,8 @@ Pra trocar os botões, mude `Atalho` em `Controle`, no arquivo de configuração
 - **Direção:** assistente, encostar o carro, avisos de rua e vibração do controle.
 - **Piloto:** estacionar na vaga mais perto, engatar o reboque mais perto, estilo do piloto de carro e por onde ele passa.
 - **Teleporte:** waypoint, marcador, casa, loja de armas, oficina, hospital e outros.
-- **Criar veículo:** escolha a categoria e depois o modelo.
-- **Funções:** reparar e desvirar o veículo, encher vida e colete, nível de procurado, marcar waypoint aqui, explodir veículos por perto (nunca o seu nem os que estão perto de você ou da sua equipe).
+- **Criar veículo:** escolha a categoria e depois o modelo. No fim da lista de categorias, "Entrar no veículo criado" já põe você ao volante, e "Mordomo traz o veículo" faz o mordomo trazer o modelo escolhido até a rua.
+- **Funções:** reparar e desvirar o veículo, levar o carro pra rua, rádio sempre desligado (o rádio não liga sozinho quando você entra num veículo), veículo indestrutível (o veículo em que você está não leva dano; fica em pausa nas missões), encher vida e colete, nível de procurado, marcar waypoint aqui, explodir veículos por perto (nunca o seu nem os que estão perto de você ou da sua equipe).
 - **Extras:** tumulto, fogo e incêndios florestais. Ligue "Incêndios florestais" pra, de vez em quando, começar um incêndio no mato longe da cidade; o mod diz onde ("Incêndio no mato, 250 metros a noroeste"), e "Incêndio mais perto" repete. Ligue "Fogo perto vira incêndio" pra um molotov, um carro em chamas ou uma explosão perto de você, no campo, pegar no mato e virar incêndio ("O fogo pegou no mato, 80 metros a norte").
 - **Comer, beber e fumar:** comida, bebidas, fumo, o nível da bebedeira e da cannabis, e cortar os efeitos.
 - **Seguranças:** chamar seguranças e o mordomo.

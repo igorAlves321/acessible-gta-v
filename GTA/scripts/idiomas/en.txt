@@ -71,6 +71,7 @@ no aviso do Online=in the Online warning
 no piloto automático=in the autopilot
 no bipe do alvo=in the target beep
 no assistente de direção=in the driving assistant
+no aviso de água e queda dirigindo=in the water and drop warning while driving
 na navegação curva a curva=in turn-by-turn navigation
 no leitor de menu=in the menu reader
 ao guardar os textos do Resumo=while saving the texts for the Brief tab
@@ -442,15 +443,29 @@ Na frente: veículo, a {0}. Espere, ou dê ré e desvie.=In front: vehicle, {0}.
 Na frente: pessoa, a {0}. Espere, ou dê ré e desvie.=In front: person, {0}. Wait, or reverse and go around.
 Na frente: objeto, a {0}. Dê ré e desvie.=In front: object, {0}. Reverse and go around.
 Na frente: parede ou barreira, a {0}. Dê ré e desvie.=In front: wall or barrier, {0}. Reverse and go around.
+Se não sair, use Levar o carro pra rua.=If it won't move, use Take the car to the road.
 
 # Direcao/DirecaoVia
 Erro no assistente de direção. O volante é seu. Só o freio automático continua.=Driving assistant error. The wheel is yours. Only automatic braking still works.
 O carro está indo pra trás.=The car is rolling backward.
 
+# Direcao/DirecaoChao
+Água atrás.=Water behind.
+Água à frente. Dê ré.=Water ahead. Back up.
+Água atrás. Vá pra frente.=Water behind. Drive forward.
+Queda à frente.=Drop ahead.
+Queda atrás.=Drop behind.
+Queda à frente. Dê ré.=Drop ahead. Back up.
+Queda atrás. Vá pra frente.=Drop behind. Drive forward.
+
 # Direcao/MenuDaDirecao
 Direção=Driving
 Modo do assistente=Assistant mode
 Encostar o carro=Pull over
+Tons do assistente=Assistant tones
+As falas continuam.=The spoken warnings continue.
+Volume dos tons do assistente=Assistant tone volume
+Os tons estão desligados.=The tones are off.
 Estilo do piloto de carro=Car autopilot style
 corrida=racing
 calmo=calm
@@ -459,6 +474,8 @@ Aviso de contramão=Wrong-way alert
 Aviso de cruzamento=Intersection alert
 Aviso de curva forte=Sharp curve alert
 Aviso de carro preso=Stuck car alert
+Aviso de água à frente=Water ahead alert
+Aviso de queda à frente=Drop ahead alert
 Vibração do controle=Controller vibration
 Só vibra quando você joga no controle.=It only vibrates when you play with a controller.
 fala=speech
@@ -632,13 +649,31 @@ O jogo não deixou criar {0}.=The game did not allow creating {0}.
 Apaguei o mais antigo que você criou, {0}.=I deleted the oldest one you created, {0}.
 {0} criado {1}, a {2}.={0} created {1}, {2} away.
 O jogo apagou {0}.=The game deleted {0}.
+{0} criado. Você está no banco do motorista.={0} created. You are in the driver's seat.
 
 # Funcoes/Funcoes
 no teleporte=while teleporting
 ao listar os modelos=while listing the models
 ao criar o veículo=while creating the vehicle
+ao desligar o rádio=while turning off the radio
+no veículo indestrutível=in the indestructible vehicle
 Piloto automático desligado.=Autopilot off.
 Erro {0}.=Error {0}.
+Desligue o piloto automático primeiro.=Turn off the autopilot first.
+
+# Funcoes/CarroPraRua
+O veículo está destruído.=The vehicle is destroyed.
+Só dá pra levar o veículo pra rua estando ao volante.=You can only take the vehicle to the road from the driver's seat.
+O veículo está no ar. Pouse ou espere ele cair.=The vehicle is in the air. Land, or wait for it to come down.
+Só carro, moto ou caminhão vão pra rua.=Only cars, motorcycles and trucks can go to the road.
+Solte o reboque primeiro.=Detach the trailer first.
+Não achei rua perto daqui.=I couldn't find a road near here.
+A rua mais perto está ocupada agora. Tente de novo em instantes.=The nearest road is occupied right now. Try again in a moment.
+Na rua: {0}, sentido {1}.=On the road: {0}, heading {1}.
+
+# Funcoes/VeiculoIndestrutivel
+Veículo indestrutível de novo.=Indestructible vehicle again.
+Veículo indestrutível em pausa: {0}.=Indestructible vehicle paused: {0}.
 
 # Funcoes/ListaDeModelos
 Sem nome, {0}=No name, {0}
@@ -747,6 +782,9 @@ Compactos=Compacts
 Sedãs=Sedans
 Utilitários esportivos=SUVs
 Cupês=Coupes
+Entrar no veículo criado=Get in the created vehicle
+Mordomo traz o veículo=Butler brings the vehicle
+Precisa do mordomo, no menu Seguranças. Ele só traz carro, moto ou caminhão.=You need the butler, from the Bodyguards menu. He only brings cars, motorcycles or trucks.
 Carros potentes=Muscle cars
 Esportivos clássicos=Sports classics
 Esportivos=Sports cars
@@ -776,6 +814,10 @@ Categorias.=Categories.
 Funções=Functions
 Reparar veículo=Repair vehicle
 Desvirar veículo=Flip vehicle upright
+Levar o carro pra rua=Take the car to the road
+Rádio sempre desligado=Radio always off
+Veículo indestrutível=Indestructible vehicle
+Vale pro veículo em que você estiver. Fica em pausa em missões e cenas.=It applies to whatever vehicle you are in. It pauses during missions and cutscenes.
 Encher vida e colete=Fill health and armor
 Subir nível de procurado=Raise wanted level
 Baixar nível de procurado=Lower wanted level
@@ -1056,6 +1098,9 @@ Correndo.=Running.
 Andando.=Walking.
 Refazendo o caminho.=Finding the way again.
 Chegou ao destino. Você está no controle.=You reached the destination. You are in control.
+Chegando. Vou encostar na beira da rua.=Arriving. I'll pull over at the side of the road.
+Waypoint a {0}. Você está no controle.=Waypoint {0}. You are in control.
+Não consegui encostar. O waypoint está a {0}. Você está no controle.=I couldn't pull over. The waypoint is {0}. You are in control.
 Cheguei ao ponto mais perto que dá a pé. Waypoint a {0}. Você está no controle.=I got as close as I can on foot. Waypoint {0}. You are in control.
 Não achei caminho a pé. Parei. Waypoint a {0}. Você está no controle.=I found no way on foot. I stopped. Waypoint {0}. You are in control.
 
@@ -1254,6 +1299,7 @@ O jogo não deixou criar o segurança.=The game did not allow creating the bodyg
 buscando um carro=getting a car
 trazendo {0}=bringing {0}
 O mordomo foi buscar um carro.=The butler went to get a car.
+O mordomo foi buscar {0}.=The butler went to get the {0}.
 Não achei rua livre pro mordomo chegar aqui.=I found no clear street for the butler to get here.
 O veículo do mordomo quebrou.=The butler's vehicle broke down.
 Você entrou no veículo. O mordomo vai descer.=You got into the vehicle. The butler will get out.

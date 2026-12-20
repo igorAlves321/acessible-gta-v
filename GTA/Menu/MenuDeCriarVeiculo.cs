@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using GTA;
 
@@ -6,6 +7,8 @@ namespace GtaAcessivel
     /// <summary>
     /// Menu de dois níveis: a lista de categorias e, ao escolher uma, os modelos
     /// dela, com "Voltar às categorias" no fim (um passo pra trás do primeiro).
+    /// Depois das categorias vêm as opções: entrar no veículo criado e o mordomo
+    /// trazer o modelo escolhido, em vez de ele aparecer perto de você.
     /// </summary>
     public sealed class MenuDeCriarVeiculo
     {
@@ -37,24 +40,51 @@ namespace GtaAcessivel
         };
 
         private readonly CriadorDeVeiculos _criador;
+        private readonly Action<ModeloDeVeiculo> _pedirAoMordomo;
         private readonly ListaDeModelos _modelos = new ListaDeModelos();
         private readonly MenuDeGrupos _grupos;
         private int _categoriaAberta;
 
-        public MenuDeCriarVeiculo(CriadorDeVeiculos criador)
+        /// <param name="pedirAoMordomo">Manda o mordomo trazer o modelo. Ele mesmo fala se não der.</param>
+        public MenuDeCriarVeiculo(CriadorDeVeiculos criador, Action<ModeloDeVeiculo> pedirAoMordomo)
         {
             _criador = criador;
-            var itensDasCategorias = new ItemDeMenu[Categorias.Length];
+            _pedirAoMordomo = pedirAoMordomo;
+            var itensDasCategorias = new List<ItemDeMenu>();
             for (int i = 0; i < Categorias.Length; i++)
             {
                 int indice = i;
-                itensDasCategorias[i] = ItemDeMenu.Comando(Categorias[i].Value, () => Abrir(indice));
+                itensDasCategorias.Add(ItemDeMenu.Comando(Categorias[i].Value, () => Abrir(indice)));
             }
+
+            // Depois das categorias, pra o índice de cada uma continuar sendo o da lista.
+            itensDasCategorias.Add(ItemDeMenu.Opcao("Entrar no veículo criado",
+                () => Opcoes.EntrarNoVeiculoCriado,
+                ligado => ConfiguracaoDosVeiculos.Gravar(o => o.EntrarNoVeiculoCriado = ligado)));
+            itensDasCategorias.Add(ItemDeMenu.Opcao("Mordomo traz o veículo",
+                () => Opcoes.MordomoTrazOVeiculoCriado,
+                ligado => ConfiguracaoDosVeiculos.Gravar(o => o.MordomoTrazOVeiculoCriado = ligado),
+                LembreteDoMordomo));
 
             _grupos = new MenuDeGrupos("Criar veículo", itensDasCategorias, "Voltar às categorias", "Categorias.");
         }
 
         public MenuFalado Menu => _grupos.Menu;
+
+        private static ConfiguracaoDosVeiculos Opcoes => Configuracao.Atual.Veiculo;
+
+        private static string LembreteDoMordomo() => Opcoes.MordomoTrazOVeiculoCriado
+            ? Texto.De("Precisa do mordomo, no menu Seguranças. Ele só traz carro, moto ou caminhão.")
+            : "";
+
+        /// <summary>Cria aqui ou pede ao mordomo, conforme a opção.</summary>
+        private void Pedir(ModeloDeVeiculo modelo)
+        {
+            if (Opcoes.MordomoTrazOVeiculoCriado)
+                _pedirAoMordomo(modelo);
+            else
+                _criador.Criar(modelo);
+        }
 
         /// <summary>Continua a montar a lista da categoria escolhida, se houver uma.</summary>
         public void Tick()
@@ -85,7 +115,7 @@ namespace GtaAcessivel
             }
 
             List<ItemDeMenu> itens = modelos.ConvertAll(
-                modelo => ItemDeMenu.Comando(() => modelo.Nome, () => _criador.Criar(modelo)));
+                modelo => ItemDeMenu.Comando(() => modelo.Nome, () => Pedir(modelo)));
             string quantos = modelos.Count == 1 ? Texto.De("1 modelo") : Texto.De("{0} modelos", modelos.Count);
             _grupos.Mostrar(_categoriaAberta, itens, nome + ", " + quantos);
         }

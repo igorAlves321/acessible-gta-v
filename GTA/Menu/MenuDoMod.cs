@@ -39,7 +39,7 @@ namespace GtaAcessivel
             MenuDeTeleporte.Criar(TeleporteDoJogador, MarcadorSeguidoOuMaisPerto),
             CriarVeiculo.Menu,
             MenuDeFuncoes.Criar(Segurancas.UsaOVeiculo, Segurancas.EhSeguranca,
-                () => _avisoDeProcurado.MudouPeloMenu(Game.GameTime)),
+                () => _avisoDeProcurado.MudouPeloMenu(Game.GameTime), LevarCarroPraRua),
             MenuDosExtras.Criar(_tumulto, _apagador, _incendios),
             new MenuDeConsumo(_consumo).Menu,
             MenuDosSegurancas.Criar(Segurancas),

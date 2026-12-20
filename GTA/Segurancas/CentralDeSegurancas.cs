@@ -515,6 +515,10 @@ namespace GtaAcessivel
 
         public void TrazerCarroNovo() => ComMordomoLivre(_entrega.TrazerNovo);
 
+        /// <summary>O modelo escolhido no menu Criar veículo.</summary>
+        public void TrazerModelo(Model modelo, string nome) =>
+            ComMordomoLivre(mordomo => _entrega.TrazerModelo(mordomo, modelo, nome));
+
         public void LevarAoWaypoint() => ComMordomoLivre(_viagem.Partir);
 
         public void ResgatarDeCarro() => ComMordomoLivre(_resgateDeCarro.Pedir);

@@ -71,6 +71,7 @@ no aviso do Online=en el aviso de Online
 no piloto automático=en el piloto automático
 no bipe do alvo=en el pitido del objetivo
 no assistente de direção=en el asistente de conducción
+no aviso de água e queda dirigindo=en el aviso de agua y caída al conducir
 na navegação curva a curva=en la navegación giro a giro
 no leitor de menu=en el lector de menús
 ao guardar os textos do Resumo=al guardar los textos del Resumen
@@ -442,15 +443,29 @@ Na frente: veículo, a {0}. Espere, ou dê ré e desvie.=Delante: vehículo, a {
 Na frente: pessoa, a {0}. Espere, ou dê ré e desvie.=Delante: persona, a {0}. Espera, o da marcha atrás y esquiva.
 Na frente: objeto, a {0}. Dê ré e desvie.=Delante: objeto, a {0}. Da marcha atrás y esquiva.
 Na frente: parede ou barreira, a {0}. Dê ré e desvie.=Delante: pared o barrera, a {0}. Da marcha atrás y esquiva.
+Se não sair, use Levar o carro pra rua.=Si no sale, usa Llevar el coche a la calle.
 
 # Direcao/DirecaoVia
 Erro no assistente de direção. O volante é seu. Só o freio automático continua.=Error en el asistente de conducción. El volante es tuyo. Solo sigue el freno automático.
 O carro está indo pra trás.=El coche va hacia atrás.
 
+# Direcao/DirecaoChao
+Água atrás.=Agua detrás.
+Água à frente. Dê ré.=Agua delante. Da marcha atrás.
+Água atrás. Vá pra frente.=Agua detrás. Avanza.
+Queda à frente.=Caída delante.
+Queda atrás.=Caída detrás.
+Queda à frente. Dê ré.=Caída delante. Da marcha atrás.
+Queda atrás. Vá pra frente.=Caída detrás. Avanza.
+
 # Direcao/MenuDaDirecao
 Direção=Conducción
 Modo do assistente=Modo del asistente
 Encostar o carro=Detener el coche al lado
+Tons do assistente=Tonos del asistente
+As falas continuam.=Los avisos hablados siguen.
+Volume dos tons do assistente=Volumen de los tonos del asistente
+Os tons estão desligados.=Los tonos están apagados.
 Estilo do piloto de carro=Estilo del piloto de coche
 corrida=carrera
 calmo=tranquilo
@@ -459,6 +474,8 @@ Aviso de contramão=Aviso de sentido contrario
 Aviso de cruzamento=Aviso de cruce
 Aviso de curva forte=Aviso de curva cerrada
 Aviso de carro preso=Aviso de coche atascado
+Aviso de água à frente=Aviso de agua delante
+Aviso de queda à frente=Aviso de caída delante
 Vibração do controle=Vibración del mando
 Só vibra quando você joga no controle.=Solo vibra cuando juegas con mando.
 fala=voz
@@ -632,13 +649,31 @@ O jogo não deixou criar {0}.=El juego no dejó crear {0}.
 Apaguei o mais antigo que você criou, {0}.=Borré el más antiguo que creaste, {0}.
 {0} criado {1}, a {2}.={0} creado {1}, a {2}.
 O jogo apagou {0}.=El juego borró {0}.
+{0} criado. Você está no banco do motorista.={0} creado. Estás en el asiento del conductor.
 
 # Funcoes/Funcoes
 no teleporte=en el teletransporte
 ao listar os modelos=al listar los modelos
 ao criar o veículo=al crear el vehículo
+ao desligar o rádio=al apagar la radio
+no veículo indestrutível=en el vehículo indestructible
 Piloto automático desligado.=Piloto automático desactivado.
 Erro {0}.=Error {0}.
+Desligue o piloto automático primeiro.=Apaga el piloto automático primero.
+
+# Funcoes/CarroPraRua
+O veículo está destruído.=El vehículo está destruido.
+Só dá pra levar o veículo pra rua estando ao volante.=Solo puedes llevar el vehículo a la calle desde el volante.
+O veículo está no ar. Pouse ou espere ele cair.=El vehículo está en el aire. Aterriza o espera a que caiga.
+Só carro, moto ou caminhão vão pra rua.=Solo coches, motos y camiones van a la calle.
+Solte o reboque primeiro.=Suelta el remolque primero.
+Não achei rua perto daqui.=No encontré ninguna calle cerca de aquí.
+A rua mais perto está ocupada agora. Tente de novo em instantes.=La calle más cercana está ocupada ahora. Prueba otra vez en un momento.
+Na rua: {0}, sentido {1}.=En la calle: {0}, sentido {1}.
+
+# Funcoes/VeiculoIndestrutivel
+Veículo indestrutível de novo.=Vehículo indestructible de nuevo.
+Veículo indestrutível em pausa: {0}.=Vehículo indestructible en pausa: {0}.
 
 # Funcoes/ListaDeModelos
 Sem nome, {0}=Sin nombre, {0}
@@ -747,6 +782,9 @@ Compactos=Compactos
 Sedãs=Sedanes
 Utilitários esportivos=Todocaminos
 Cupês=Cupés
+Entrar no veículo criado=Entrar en el vehículo creado
+Mordomo traz o veículo=El mayordomo trae el vehículo
+Precisa do mordomo, no menu Seguranças. Ele só traz carro, moto ou caminhão.=Necesitas al mayordomo, en el menú Guardaespaldas. Solo trae coches, motos o camiones.
 Carros potentes=Coches potentes
 Esportivos clássicos=Deportivos clásicos
 Esportivos=Deportivos
@@ -776,6 +814,10 @@ Categorias.=Categorías.
 Funções=Funciones
 Reparar veículo=Reparar vehículo
 Desvirar veículo=Enderezar vehículo
+Levar o carro pra rua=Llevar el coche a la calle
+Rádio sempre desligado=Radio siempre apagada
+Veículo indestrutível=Vehículo indestructible
+Vale pro veículo em que você estiver. Fica em pausa em missões e cenas.=Vale para el vehículo en el que estés. Se pausa en misiones y escenas.
 Encher vida e colete=Llenar vida y chaleco
 Subir nível de procurado=Subir nivel de búsqueda
 Baixar nível de procurado=Bajar nivel de búsqueda
@@ -1056,6 +1098,9 @@ Correndo.=Corriendo.
 Andando.=Andando.
 Refazendo o caminho.=Rehaciendo el camino.
 Chegou ao destino. Você está no controle.=Llegaste al destino. Tienes el control.
+Chegando. Vou encostar na beira da rua.=Llegando. Voy a parar al lado de la calle.
+Waypoint a {0}. Você está no controle.=Punto de ruta a {0}. Tienes el control.
+Não consegui encostar. O waypoint está a {0}. Você está no controle.=No pude parar al lado. El punto de ruta está a {0}. Tienes el control.
 Cheguei ao ponto mais perto que dá a pé. Waypoint a {0}. Você está no controle.=Llegué al punto más cercano a pie. Punto de ruta a {0}. Tienes el control.
 Não achei caminho a pé. Parei. Waypoint a {0}. Você está no controle.=No encontré camino a pie. Me detuve. Punto de ruta a {0}. Tienes el control.
 
@@ -1254,6 +1299,7 @@ O jogo não deixou criar o segurança.=El juego no dejó crear al guardaespaldas
 buscando um carro=buscando un coche
 trazendo {0}=trayendo {0}
 O mordomo foi buscar um carro.=El mayordomo fue a buscar un coche.
+O mordomo foi buscar {0}.=El mayordomo fue a buscar {0}.
 Não achei rua livre pro mordomo chegar aqui.=No encontré calle libre para que el mayordomo llegue aquí.
 O veículo do mordomo quebrou.=El vehículo del mayordomo se rompió.
 Você entrou no veículo. O mordomo vai descer.=Entraste en el vehículo. El mayordomo va a bajar.

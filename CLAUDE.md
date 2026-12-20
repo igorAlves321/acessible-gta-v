@@ -56,6 +56,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Altura da água, ou se um ponto do mapa é água | `Agua` (`CobreOChao`) |
 | Saber se uma tarefa do jogo ainda está ativa | `TarefaDoJogo` |
 | Saber se um espaço está livre | `TesteDeEspaco` |
+| Saber se um veículo cabe num lugar, sem outro veículo (nem pessoa) em cima | `EspacoParaVeiculo` |
 | Saber se dá pra agir agora, ou o motivo falado | `MomentoDoJogo` |
 | "12 metros, à direita, acima", ou sem a altura | `TextoDePosicao` |
 | Carregar um modelo sem travar | `CargaDeModelo` |

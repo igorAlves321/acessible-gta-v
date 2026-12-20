@@ -62,7 +62,7 @@ No jogo: W acelera, S freia e dá ré, A e D viram, Espaço é o freio de mão, 
 
 ### Deixar o jogo dirigir
 
-Marque um destino, entre no carro e aperte **NumPad asterisco**. O piloto leva você e avisa quando chega.
+Marque um destino, entre no carro e aperte **NumPad asterisco**. O piloto leva você e avisa quando chega. Perto do destino, se achar lugar, ele encosta na beira da rua antes de parar e diz de que lado ficou o waypoint.
 
 - As setas esquerda e direita mudam a velocidade. No controle, use "Piloto mais rápido" e "Piloto mais devagar", no menu Comandos.
 - Sem destino, ele passeia pela cidade.
@@ -82,7 +82,9 @@ Voando sem waypoint, ou se quiser descer logo, escolha "Pousar o avião", no men
 - **Assistivo:** você dirige, e ele avisa e freia antes de bater.
 - **Completo:** você acelera, e ele segura a faixa, reduz nas curvas e mantém distância.
 
-Os sons: um tom limpo que sobe quer dizer que tem algo à frente. Um zumbido quer dizer freie agora. Um ronco grave quer dizer que você está colado num obstáculo: dê ré.
+Os sons: um tom limpo que sobe quer dizer que tem algo à frente. Um zumbido quer dizer freie agora. Um ronco grave quer dizer que você está colado num obstáculo: dê ré. No menu "Direção", "Tons do assistente" desliga os tons e deixa só as falas, e "Volume dos tons do assistente" muda o volume deles, tocando um exemplo.
+
+Se o carro vai pra água, o mod fala "Água à frente" e toca uma nota grave, mesmo com o assistente desligado. Com o assistente ligado, ele também freia antes. De ré, ele diz "Água atrás". Com barranco, beira de viaduto ou penhasco no caminho, é igual, com "Queda à frente" e uma nota que despenca. Os dois desligam no menu "Direção".
 
 Jogando no controle, ligue "Vibração do controle" no menu "Direção" pra sentir os mesmos avisos na mão: um toque leve quer dizer algo à frente, um toque firme quer dizer freie, e um tremor longo quer dizer que você está colado num obstáculo. Quanto mais perto da batida, mais forte.
 
@@ -109,7 +111,7 @@ Ou escolha uma rota fixa, como "De Sandy Shores pra Aeroporto de Los Santos". Pe
 
 ## Se algo der errado
 
-- **Carro preso:** dê ré. Se não sair, use "Desvirar veículo" ou "Reparar veículo" no menu "Funções".
+- **Carro preso:** dê ré. Se não sair, use "Desvirar veículo" ou "Reparar veículo" no menu "Funções". Se nada resolver, aperte **Ctrl+NumPad 4** ("Levar o carro pra rua", nos menus "Funções" e "Comandos"): o carro vai pra rua mais perto, na faixa da direita, parado e virado no sentido do trânsito, e o mod diz a rua.
 - **Perdido num lugar sem saída:** use o menu "Teleporte". Evite no meio de uma missão, porque pode atrapalhar.
 - **Caiu na água:** o mod avisa água funda antes. Dentro dela, siga o bipe até a terra.
 

@@ -4,7 +4,7 @@ using GTA.Math;
 
 namespace GtaAcessivel
 {
-    /// <summary>Ajudas rápidas: consertar, desvirar, curar, polícia, waypoint e explodir veículos.</summary>
+    /// <summary>Ajudas rápidas: consertar, desvirar, levar pra rua, rádio, indestrutível, curar, polícia, waypoint e explodir veículos.</summary>
     public static class MenuDeFuncoes
     {
         // Acima disso do chão, em metros, o veículo está voando ou afundando, não capotado.
@@ -19,15 +19,25 @@ namespace GtaAcessivel
         /// <param name="veiculoDaEquipe">Diz se o veículo é dos seguranças ou do mordomo, que nunca explodem.</param>
         /// <param name="ehSeguranca">Diz se a pessoa é segurança ou o mordomo, que nenhuma explosão pode pegar.</param>
         /// <param name="procuradoMudou">Chamado depois de mudar as estrelas, pra o aviso de procurado não repetir a fala.</param>
+        /// <param name="levarPraRua">O mesmo comando da tecla, que confere o piloto automático.</param>
         public static MenuFalado Criar(Func<Vehicle, bool> veiculoDaEquipe, Func<Ped, bool> ehSeguranca,
-            Action procuradoMudou) => new MenuFalado("Funções",
+            Action procuradoMudou, Action levarPraRua) => new MenuFalado("Funções",
             ItemDeMenu.Comando("Reparar veículo", () => NoVeiculo(Reparar)),
             ItemDeMenu.Comando("Desvirar veículo", () => NoVeiculo(Desvirar)),
+            ItemDeMenu.Comando("Levar o carro pra rua", levarPraRua),
+            ItemDeMenu.Opcao("Rádio sempre desligado", () => Configuracao.Atual.Veiculo.RadioSempreDesligado,
+                ligado => ConfiguracaoDosVeiculos.Gravar(o => o.RadioSempreDesligado = ligado)),
+            ItemDeMenu.Opcao("Veículo indestrutível", () => Configuracao.Atual.Veiculo.VeiculoIndestrutivel,
+                ligado => ConfiguracaoDosVeiculos.Gravar(o => o.VeiculoIndestrutivel = ligado), LembreteDoIndestrutivel),
             ItemDeMenu.Comando("Encher vida e colete", () => SePuder(EncherVidaEColete)),
             ItemDeMenu.Comando("Subir nível de procurado", () => SePuder(() => MudarProcurado(1, procuradoMudou)), LerProcurado),
             ItemDeMenu.Comando("Baixar nível de procurado", () => SePuder(() => MudarProcurado(-1, procuradoMudou)), LerProcurado),
             ItemDeMenu.Comando("Marcar waypoint aqui", () => SePuder(MarcarWaypointAqui)),
             ItemDeMenu.Comando("Explodir veículos por perto", () => ExplodirVeiculos(veiculoDaEquipe, ehSeguranca)));
+
+        private static string LembreteDoIndestrutivel() => Configuracao.Atual.Veiculo.VeiculoIndestrutivel
+            ? Texto.De("Vale pro veículo em que você estiver. Fica em pausa em missões e cenas.")
+            : "";
 
         private static void SePuder(Action acao)
         {
