@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Aviso "Preso.": agora só vem quando a prisão acontece de fato, na tela de preso do jogo. Antes vinha já de mãos pra cima, e quem ainda escapava ouvia "Preso." sem ter sido preso.
 - Tumulto, "Polícia no tumulto": a chamada agora usa o tipo do despacho do jogo que pede viatura pra um lugar, em vez do tipo da perseguição a quem tem estrela. As falas não mudam; o que pode mudar é a polícia chegar de fato ao ponto dito.
 - Menu "Combate": três ajudas novas no fim, todas desligadas de fábrica. "Munição infinita" (o pente nunca esvazia, com qualquer arma), "Jogador invencível" (nada fere você) e "Polícia ignora você" (a polícia não vem atrás de você e a estrela de procurado some assim que aparece; em missão que pede pra despistar a polícia, ela some sozinha). Valem na hora, continuam depois de morrer, trocar de personagem e recarregar o mod, e são desfeitas ao desligar. Com "Polícia ignora você" ligada, "Subir nível de procurado", no menu "Funções", diz por que não sobe. Configuração nova: `Combate.MunicaoInfinita`, `Combate.JogadorInvencivel` e `Combate.PoliciaIgnora`.
 - Menu "Combate": opção nova "Tom da inclinação da mira", desligada de fábrica. Mirando a pé, toca um bipe curto cada vez que a câmera sobe ou desce uns 10 graus: mais agudo pra cima, mais grave pra baixo, e uma nota do meio no horizonte. Ao começar a mirar, toca a nota de onde a mira está. Usa o volume dos sons do combate. Configuração nova: `Combate.TomDaInclinacao`.

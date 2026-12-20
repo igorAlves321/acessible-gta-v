@@ -43,12 +43,15 @@ namespace GtaAcessivel
             if (_fimDeMissao.Atualizar(missaoAtiva, MusicaDeMissaoCumprida, TotalDeMissoesConcluidas(), agora))
                 Fala.Pedir(Texto.De("Missão concluída."));
 
-            FimDoJogador fim = _morteOuPrisao.Atualizar(Game.Player.IsDead, JogadorSendoPreso, agora);
+            FimDoJogador fim = _morteOuPrisao.Atualizar(Game.Player.IsDead, JogadorPreso, agora);
             if (fim != FimDoJogador.Nenhum)
                 FalarFimDoJogador(fim, missaoAtiva && !_fimDeMissao.ConcluiuEstaMissao);
         }
 
-        private static bool JogadorSendoPreso => Function.Call<bool>(Hash.IS_PLAYER_BEING_ARRESTED, Game.Player, true);
+        // Com false, só vale quando a tela de preso aparece (doc de IS_PLAYER_BEING_ARRESTED no
+        // citizenfx/natives). Com true, já valeria de mãos pra cima, e quem ainda escapa ouviria "Preso.".
+        // O Interrupcao e o MomentoDoJogo usam true de propósito: lá o que conta é o jogo ter tomado o controle.
+        private static bool JogadorPreso => Function.Call<bool>(Hash.IS_PLAYER_BEING_ARRESTED, Game.Player, false);
 
         private static bool MusicaDeMissaoCumprida => Function.Call<bool>(Hash.IS_MISSION_COMPLETE_PLAYING);
 
