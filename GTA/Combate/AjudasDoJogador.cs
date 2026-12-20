@@ -75,10 +75,7 @@ namespace GtaAcessivel
 
             // Ignorar não tira a estrela que já veio, nem impede um crime de dar outra.
             if (ligar && Game.Player.WantedLevel > 0)
-            {
-                Function.Call(Hash.SET_PLAYER_WANTED_LEVEL, Game.Player, 0, false);
-                Function.Call(Hash.SET_PLAYER_WANTED_LEVEL_NOW, Game.Player, false);
-            }
+                Game.Player.WantedLevel = 0;
         }
     }
 }
