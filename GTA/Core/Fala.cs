@@ -47,6 +47,11 @@ namespace GtaAcessivel
         private const int LeituraPorLetraMs = 25;
         private const int LeituraMaximaMs = 2000;
 
+        // Já o aviso crítico é protegido com a conta de uma voz lenta: aqui errar pra menos
+        // deixaria uma fala automática comum cortar o aviso no meio pra quem lê devagar.
+        private const int ProtecaoDoCriticoPorLetraMs = 60;
+        private const int ProtecaoDoCriticoMaximaMs = 4000;
+
         // Primeira recarga na hora; depois a espera dobra até 1 minuto, pra não travar o jogo sem leitor nenhum.
         private const int PrimeiraEsperaDaRecargaMs = 2000;
         private const int MaiorEsperaDaRecargaMs = 60000;
@@ -197,7 +202,7 @@ namespace GtaAcessivel
                         Emitir(pedido, primeira);
                         primeira = false;
                         if (nivel == PrioridadeDaFala.Critica)
-                            _criticaAte = Relogio.Agora + TempoDeLeitura(pedido.Texto);
+                            _criticaAte = Relogio.Agora + TempoDeProtecaoDoCritico(pedido.Texto);
                     }
                 }
             }
@@ -269,6 +274,9 @@ namespace GtaAcessivel
         }
 
         private static int TempoDeLeitura(string texto) => Math.Min(LeituraMaximaMs, texto.Length * LeituraPorLetraMs);
+
+        private static int TempoDeProtecaoDoCritico(string texto) =>
+            Math.Min(ProtecaoDoCriticoMaximaMs, texto.Length * ProtecaoDoCriticoPorLetraMs);
 
         /// <summary>Guarda até quando o leitor deve ficar falando: a fala que interrompe começa agora, a da fila vai pro fim.</summary>
         private static void AnotarFalaNoAr(string texto, bool interromper)
