@@ -31,7 +31,7 @@ namespace GtaAcessivel
         private bool PodeVibrarNaDirecao()
         {
             // Com o menu de pausa aberto, o controle está navegando no menu, não dirigindo.
-            if (!_config.Direcao.VibracaoDoControle || MenuDePausaAberto || !VibracaoDoControle.ControleEmUso())
+            if (!_config.Direcao.VibracaoDoControle || MenuDePausaAberto || ControlesDoJogador.NoTecladoEMouse())
                 return false;
             if (_interrupcaoDaVibracao.MotivoForaDeMissao() == null)
                 return true;

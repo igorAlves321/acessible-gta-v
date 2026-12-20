@@ -45,7 +45,7 @@ namespace GtaAcessivel
 
         /// <summary>Ligar pelo teclado não vibra nada até o controle ser usado: melhor dizer.</summary>
         private static string LembreteDaVibracao(Configuracao config) =>
-            config.Direcao.VibracaoDoControle && !VibracaoDoControle.ControleEmUso()
+            config.Direcao.VibracaoDoControle && ControlesDoJogador.NoTecladoEMouse()
                 ? Texto.De("Só vibra quando você joga no controle.")
                 : "";
 
