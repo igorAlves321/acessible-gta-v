@@ -14,8 +14,8 @@ namespace GtaAcessivel
         private const int TarefaDeEscadaDeMao = 1;
 
         private readonly Intervalo _checagemDeLugar = new Intervalo(IntervaloDoLugarMs);
-        private readonly MudancaEstavel _lugarFechado = new MudancaEstavel(DuracaoDeLugarNovoMs);
-        private readonly MudancaEstavel _escadaDeMao = new MudancaEstavel(DuracaoNaEscadaMs);
+        private readonly MudancaEstavel<bool> _lugarFechado = new MudancaEstavel<bool>(DuracaoDeLugarNovoMs);
+        private readonly MudancaEstavel<bool> _escadaDeMao = new MudancaEstavel<bool>(DuracaoNaEscadaMs);
 
         private void TickAvisoDeLugar()
         {

@@ -167,6 +167,7 @@ Andando a pé, o mod avisa sozinho:
 - **Água funda à frente**, com um tom grave.
 - **Veículo vindo na sua direção**, com o lado e duas notas que sobem.
 - **Lugar fechado e escada de mão**, quando você entra e sai.
+- **Ladeira**, andando: "Subida", "Descida", "Subida íngreme", "Descida íngreme" e "Chão plano" quando volta ao plano. Escada também conta.
 - **Portas e itens de pegar por perto**, desligados de fábrica. Arma no chão é dita pelo nome; os outros itens, só como "Item pra pegar".
 - **Lugares úteis**, ao passar a 40 metros: casa, loja de armas, hospital, delegacia, lojas, oficina, garagem e os outros do menu "Teleporte". Fala o nome, a distância e o lado, uma vez cada, sem interromper o leitor.
 
@@ -394,6 +395,7 @@ O `gtaAcessivel.json` fica assim:
     "AvisarPortas": false,
     "AvisarItens": false,
     "AvisarLugaresUteis": true,
+    "AvisarLadeira": true,
     "QuedaMinima": 1.5,
     "VolumeDosTons": 0.5,
     "AnotarFolegoNoLog": true

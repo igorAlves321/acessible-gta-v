@@ -15,7 +15,8 @@ namespace GtaAcessivel
             Opcao("Escada de mão", () => Opcoes.AvisarEscadaDeMao, valor => Opcoes.AvisarEscadaDeMao = valor),
             Opcao("Portas", () => Opcoes.AvisarPortas, valor => Opcoes.AvisarPortas = valor),
             Opcao("Itens", () => Opcoes.AvisarItens, valor => Opcoes.AvisarItens = valor),
-            Opcao("Lugares úteis", () => Opcoes.AvisarLugaresUteis, valor => Opcoes.AvisarLugaresUteis = valor));
+            Opcao("Lugares úteis", () => Opcoes.AvisarLugaresUteis, valor => Opcoes.AvisarLugaresUteis = valor),
+            Opcao("Ladeira", () => Opcoes.AvisarLadeira, valor => Opcoes.AvisarLadeira = valor));
 
         private static ItemDeMenu Opcao(string nome, Func<bool> ler, Action<bool> mudar)
         {

@@ -18,6 +18,7 @@ namespace GtaAcessivel
             new ParteDoTick("no aviso de portas e itens", TickPortasEItens),
             new ParteDoTick("no aviso de fôlego", TickDiarioDeFolego),
             new ParteDoTick("no aviso de lugares úteis", TickLugaresUteis),
+            new ParteDoTick("no aviso de ladeira", TickLadeira),
         };
 
         /// <summary>Chamado a cada tick pelo ModPrincipal.</summary>

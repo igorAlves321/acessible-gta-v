@@ -30,6 +30,9 @@ namespace GtaAcessivel
         /// <summary>Fala casa, hospital, loja de armas e outros lugares do mapa quando você passa perto.</summary>
         public bool AvisarLugaresUteis { get; set; } = true;
 
+        /// <summary>Fala quando o chão começa a subir ou a descer, e quando volta a ficar plano.</summary>
+        public bool AvisarLadeira { get; set; } = true;
+
         /// <summary>Volume dos tons destes avisos, de 0 a 1. Zero deixa só a fala.</summary>
         public float VolumeDosTons { get; set; } = 0.5f;
 

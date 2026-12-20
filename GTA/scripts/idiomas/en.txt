@@ -133,6 +133,7 @@ no aviso de lugar fechado e escada de mão=in the indoors and ladder alert
 no aviso de portas e itens=in the door and item alert
 no aviso de fôlego=in the breath alert
 no aviso de lugares úteis=in the useful places alert
+no aviso de ladeira=in the slope alert
 
 # Arredores/AvisoDeChao
 O aviso de queda e água está sem resposta do jogo.=The drop and water alert is getting no answer from the game.
@@ -142,6 +143,13 @@ Entrou em lugar fechado.=You went indoors.
 Saiu do lugar fechado.=You went outdoors.
 Na escada de mão.=On the ladder.
 Saiu da escada de mão.=Off the ladder.
+
+# Arredores/MedidorDeLadeira
+Subida.=Uphill.
+Subida íngreme.=Steep uphill.
+Descida.=Downhill.
+Descida íngreme.=Steep downhill.
+Chão plano.=Level ground.
 
 # Arredores/AvisoDePortasEItens
 Porta {0}=Door {0}
@@ -164,6 +172,7 @@ Lugar fechado=Indoors
 Escada de mão=Ladder
 Itens=Items
 Lugares úteis=Useful places
+Ladeira=Slope
 sim=yes
 não=no
 
