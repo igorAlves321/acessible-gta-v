@@ -534,6 +534,13 @@ O `gtaAcessivel.json` fica assim:
     "BipeDoMordomo": false,
     "VelocidadeDoMordomoKmh": 60
   },
+  "AvisosDoMundo": {
+    "AvisarRuaNova": true,
+    "AvisarBairroNovo": true,
+    "AvisarRumoNovo": false,
+    "AvisarAreaRestrita": true,
+    "AvisarProcurado": true
+  },
   "Extras": {
     "AvisarFogo": true,
     "RaioDoFogo": 20.0,
@@ -555,13 +562,13 @@ O `gtaAcessivel.json` fica assim:
 - **AnunciarAoCarregar:** fala "GTA Acessível carregado" quando o jogo termina de carregar.
 - **RaioDasListasDeProximidade:** até quantos metros as listas procuram.
 - **LimiteDeItensNasListas:** quantos itens cada lista lê no máximo.
-- **DetalharListasDeProximidade:** com `true`, as listas dizem o que pessoas e veículos estão fazendo (andando, dirigindo, parado, velocidade, quantas pessoas dentro, sirene) e se a porta está aberta, fechada ou trancada.
+- **DetalharListasDeProximidade:** com `true`, as listas dizem o que pessoas e veículos estão fazendo (andando, dirigindo, parado, velocidade, quantas pessoas dentro, sirene), se a pessoa está com arma de fogo e qual, e se a porta está aberta, fechada ou trancada.
 - **ModoDoAssistenteDeDirecao:** `Desligado`, `Assistivo` ou `Completo`.
 - **Direcao:** cada `AvisoDe...` pode ser `Fala`, `Tom` ou `Desligado`. `ForcaDoVolante` é o quanto o modo Completo corrige o volante, de 0 a 2. `SegundosAteOCarroDaFrente` é a distância que ele mantém, de 0,5 a 5 segundos. `VibracaoDoControle` faz o controle vibrar junto com os tons do assistente.
 - **TonsDoAssistenteDeDirecao:** com `false`, os três tons do assistente param. A fala continua.
 - **VolumeDosTonsDoAssistente:** de 0 a 1.
 - **SegurarAceleradorColadoEmObstaculo:** com `false`, o assistente não segura o carro parado perto de um obstáculo.
-- **NavegacaoCurvaACurva:** dirigindo com o bipe do alvo ligado, fala as curvas da rota do GPS do jogo ("Vire à esquerda em 120 metros", depois "Vire à esquerda agora"). Com `false`, fica só o bipe.
+- **NavegacaoCurvaACurva:** dirigindo com o bipe do alvo ligado, fala as curvas da rota do GPS do jogo ("Vire à esquerda em 120 metros", depois "Vire à esquerda agora"), mais cedo quanto mais rápido, e "Dê meia-volta" contra a rota. Com `false`, fica só o bipe.
 - **LeitorDeMenuECelular:** com `false`, o mod não lê o menu de pausa nem o celular, e o Esc, o P e o Start voltam a pausar o jogo.
 - **PosicaoNoMenuDePausa:** com `false`, o leitor do menu de pausa não diz a posição das categorias ("4 de 12").
 - **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos. `LerAjudas` com `false` para a leitura das caixas de ajuda. `AvisarFimDeMissao` com `false` cala "Missão concluída", "Morto", "Preso" e "Missão falhou".
@@ -570,6 +577,7 @@ O `gtaAcessivel.json` fica assim:
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
 - **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. `TomDaInclinacao` toca um bipe mirando a pé quando a câmera sobe ou desce uma faixa (mais agudo pra cima). `MunicaoInfinita`, `JogadorInvencivel` e `PoliciaIgnora` são as ajudas do fim do menu. O resto liga e desliga cada aviso, e também está no menu.
 - **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `VolumeDosTons` vai de 0 a 1. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
+- **AvisosDoMundo:** `AvisarRuaNova` e `AvisarBairroNovo` falam sozinhos a rua e o bairro novos. `AvisarRumoNovo` fala o ponto cardeal quando você vira. `AvisarAreaRestrita` avisa quando Fort Zancudo ou a penitenciária aparecem perto (o aeroporto fica de fora), e quando você entra ou sai. Também estão no fim do menu "Mundo". `AvisarProcurado` fala quando o nível de procurado muda; está no menu "Jogador".
 - **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `Estilo` é o jeito de lutar: `Equilibrado`, `Agressivo`, `Defensivo`, `DeLonge` ou `ColadoEmMim`. `Invenciveis` faz nada ferir os seguranças. `AvisarVida` fala quando a vida de um deles cai pra três quartos, metade e um quarto. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
 - **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1. `MinutosEntreIncendios` é a espera entre um incêndio no mato e o próximo, de 1 a 60.
 - **Voos:** `JogadorPilota` com `true` põe você no banco do piloto nos voos de avião.
@@ -602,6 +610,7 @@ GTA/                      o projeto do mod
   Direcao/                recurso: assistente de direção (freio, avisos, faixa, encostar)
   Combate/                recurso: inimigos, mira, acertos e munição
   Arredores/              recurso: avisos a pé (queda, água, veículo vindo, portas)
+  AvisosDoMundo/          recurso: avisos sozinhos de rua, bairro e rumo novos, de área restrita e de procurado
   Segurancas/             recurso: seguranças e mordomo
   Extras/                 recurso: tumulto, aviso de fogo, incêndios florestais, e comer, beber e fumar
   Legendas/               recurso: lê as legendas e as ajudas do jogo na hora, e avisa o fim da missão, a morte e a prisão

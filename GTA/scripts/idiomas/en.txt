@@ -11,11 +11,32 @@ Vire à esquerda agora.=Turn left now.
 Vire à direita agora.=Turn right now.
 Vire à esquerda em {0} metros.=Turn left in {0} meters.
 Vire à direita em {0} metros.=Turn right in {0} meters.
+Dê meia-volta.=Make a U-turn.
+Curva fechada à esquerda agora.=Sharp left now.
+Curva fechada à direita agora.=Sharp right now.
+Curva fechada à esquerda em {0} metros.=Sharp left in {0} meters.
+Curva fechada à direita em {0} metros.=Sharp right in {0} meters.
 
 # Localizacao
 dddd, d 'de' MMMM=dddd, MMMM d
 Rua desconhecida=Unknown street
 {0}, esquina com {1}={0}, corner of {1}
+
+# AvisosDoMundo
+nos avisos de rua, bairro e rumo=in the street, district and heading alerts
+no aviso de rua e bairro=in the street and district alert
+no aviso de rumo=in the heading alert
+Avisar rua nova=Announce new street
+Avisar bairro novo=Announce new district
+Avisar rumo novo=Announce new heading
+no aviso de área restrita=in the restricted area alert
+Avisar área restrita=Announce restricted areas
+Entrou em área restrita: {0}.=Entered a restricted area: {0}.
+Saiu da área restrita.=Left the restricted area.
+{0}, área restrita, {1}, a menos de {2}.={0}, restricted area, {1}, less than {2} away.
+no aviso de procurado=in the wanted level alert
+Avisar procurado=Announce wanted level
+A polícia parou de procurar você.=The police stopped looking for you.
 
 # Marcadores
 Nenhum marcador no mapa.=No markers on the map.
@@ -132,6 +153,13 @@ fechada=closed
 Objeto pequeno=Small object
 Objeto de 1 metro=1 meter object
 Objeto de {0} metros={0} meter object
+armada=armed
+armada com {0}=armed with {0}
+ferido=injured
+caído no chão=down on the ground
+protegido=in cover
+armado=armed
+armado com {0}=armed with {0}
 
 # Arredores/Arredores
 no aviso de queda e água=in the drop and water alert
@@ -683,6 +711,10 @@ o jogo não achou a rota agora=the game found no route right now
 à esquerda em {0}=left in {0}
 à direita em {0}=right in {0}
 nenhuma curva pra avisar=no turn to announce
+dê meia-volta, ou o jogo ainda está calculando a rota=make a U-turn, or the game is still working out the route
+curva fechada à esquerda em {0}=sharp left in {0}
+curva fechada à direita em {0}=sharp right in {0}
+siga reto no cruzamento em {0}=straight on at the junction in {0}
 
 # Menu/MenuDeCriarVeiculo
 Compactos=Compacts
@@ -777,6 +809,11 @@ escalando=climbing
 em cobertura=in cover
 a pé, em lugar fechado=on foot, indoors
 a pé, na rua=on foot, outdoors
+Ar debaixo d'água=Air underwater
+você não está mergulhado=you are not underwater
+acabou, perdendo vida=ran out, losing health
+1 segundo=1 second
+{0} segundos={0} seconds
 
 # Menu/MenuDoMod
 Menu {0}.={0} menu.
@@ -836,6 +873,28 @@ abaixando=going down
 recolhendo=going up
 recolhido=up
 quebrado=broken
+Tipo=Type
+Classe=Class
+Sirene=Siren
+Rádio=Radio
+carro=car
+carro anfíbio=amphibious car
+carro submarino=submarine car
+moto=motorcycle
+quadriciclo=quad bike
+quadriciclo anfíbio=amphibious quad bike
+bicicleta=bicycle
+barco=boat
+submarino=submarine
+avião=plane
+helicóptero=helicopter
+dirigível=blimp
+autogiro=autogyro
+trem=train
+reboque=trailer
+este veículo não tem=this vehicle has none
+ligada=on
+estação sem nome no jogo=station with no name in the game
 
 # Menu/MenuDosExtras
 Extras=Extras

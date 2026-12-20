@@ -9,6 +9,10 @@ Como andar, dirigir e achar lugares em Los Santos. As teclas são do mod, a não
 - **NumPad Barra**, um toque, diz o que tem na frente, à direita, atrás e à esquerda.
 - **NumPad Barra**, dois toques, varre a frente e diz onde tem passagem. Bom pra achar porta, beco ou vão.
 
+O mod também fala sozinho a rua quando você entra numa rua nova e o bairro quando entra num bairro novo. Se quiser ouvir o ponto cardeal toda vez que virar ("nordeste"), ligue "Avisar rumo novo" no fim do menu "Mundo". Lá também dá pra desligar os outros dois.
+
+Chegando perto de Fort Zancudo ou da penitenciária, o mod avisa: "Fort Zancudo, área restrita, a oeste, a menos de 300 metros." O aeroporto não é avisado. Ao entrar, ele diz "Entrou em área restrita", e ao sair, "Saiu da área restrita". Desliga em "Avisar área restrita", no fim do menu "Mundo".
+
 ## O radar de bipes
 
 Ele fica ligado e bipa a coisa mais perto.
@@ -43,7 +47,7 @@ Dois toques no **NumPad ponto** ligam o bipe até o destino. São dois toques cu
 3. Ande. Quanto mais rápido, mais perto.
 4. O mod fala quando você chega.
 
-Dirigindo com o bipe ligado, ele também fala as curvas: "Vire à esquerda em 120 metros".
+Dirigindo com o bipe ligado, ele também fala as curvas: "Vire à esquerda em 120 metros", e depois "Vire à esquerda agora". Quanto mais rápido você vai, mais cedo ele avisa. Se você estiver indo contra a rota, ele diz "Dê meia-volta".
 
 ## Pegar um carro
 

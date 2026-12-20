@@ -69,7 +69,7 @@ namespace GtaAcessivel
                         return null;
 
                     string quem = QuemEPessoa(pessoa);
-                    return _config.DetalharListasDeProximidade ? quem + ", " + OQueAPessoaFaz(pessoa) : quem;
+                    return _config.DetalharListasDeProximidade ? quem + ", " + DetalheDaPessoa(pessoa) : quem;
                 });
         }
 
@@ -271,11 +271,27 @@ namespace GtaAcessivel
             return Texto.De("Pessoa");
         }
 
+        /// <summary>A arma de fogo na mão, se houver, que importa mais, e depois o que a pessoa faz.</summary>
+        private static string DetalheDaPessoa(Ped pessoa)
+        {
+            // O nome da lista é "Mulher" ou "Homem": o resto concorda com ele. Bicho e quem não tem gênero ficam no masculino.
+            bool feminina = pessoa.Model.IsFemalePed && !pessoa.Model.IsAnimalPed;
+            string faz = OQueAPessoaFaz(pessoa, feminina);
+            if (!Pessoas.ArmadaPraAtirar(pessoa))
+                return faz;
+
+            string arma = Armas.NomeNoJogo(pessoa.Weapons.Current);
+            string armada = arma == null
+                ? (feminina ? Texto.De("armada") : Texto.De("armado"))
+                : (feminina ? Texto.De("armada com {0}", arma) : Texto.De("armado com {0}", arma));
+            return armada + ", " + faz;
+        }
+
         /// <summary>O que a pessoa está fazendo, da situação mais urgente pra mais calma.</summary>
-        private static string OQueAPessoaFaz(Ped pessoa)
+        private static string OQueAPessoaFaz(Ped pessoa, bool feminina)
         {
             if (pessoa.IsInjured)
-                return Texto.De("ferida");
+                return feminina ? Texto.De("ferida") : Texto.De("ferido");
 
             if (pessoa.IsInVehicle())
             {
@@ -298,7 +314,7 @@ namespace GtaAcessivel
             if (pessoa.IsOnFire)
                 return Texto.De("pegando fogo");
             if (pessoa.IsRagdoll)
-                return Texto.De("caída no chão");
+                return feminina ? Texto.De("caída no chão") : Texto.De("caído no chão");
             if (pessoa.IsSwimming)
                 return Texto.De("nadando");
             if (pessoa.IsFalling)
@@ -306,7 +322,7 @@ namespace GtaAcessivel
             if (pessoa.IsClimbing)
                 return Texto.De("subindo");
             if (pessoa.IsInCover)
-                return Texto.De("protegida");
+                return feminina ? Texto.De("protegida") : Texto.De("protegido");
 
             Vector3 frente = pessoa.ForwardVector;
             if (pessoa.IsSprinting)
@@ -316,7 +332,7 @@ namespace GtaAcessivel
             if (pessoa.IsWalking)
                 return Texto.De("andando {0}", Bussola.Direcao(frente));
 
-            return Texto.De("parada");
+            return feminina ? Texto.De("parada") : Texto.De("parado");
         }
 
         // ------------------------------------------------------------------

@@ -11,11 +11,32 @@ Vire à esquerda agora.=Gira a la izquierda ahora.
 Vire à direita agora.=Gira a la derecha ahora.
 Vire à esquerda em {0} metros.=Gira a la izquierda en {0} metros.
 Vire à direita em {0} metros.=Gira a la derecha en {0} metros.
+Dê meia-volta.=Da la vuelta.
+Curva fechada à esquerda agora.=Curva cerrada a la izquierda ahora.
+Curva fechada à direita agora.=Curva cerrada a la derecha ahora.
+Curva fechada à esquerda em {0} metros.=Curva cerrada a la izquierda en {0} metros.
+Curva fechada à direita em {0} metros.=Curva cerrada a la derecha en {0} metros.
 
 # Localizacao
 dddd, d 'de' MMMM=dddd, d 'de' MMMM
 Rua desconhecida=Calle desconocida
 {0}, esquina com {1}={0}, esquina con {1}
+
+# AvisosDoMundo
+nos avisos de rua, bairro e rumo=en los avisos de calle, barrio y rumbo
+no aviso de rua e bairro=en el aviso de calle y barrio
+no aviso de rumo=en el aviso de rumbo
+Avisar rua nova=Avisar calle nueva
+Avisar bairro novo=Avisar barrio nuevo
+Avisar rumo novo=Avisar rumbo nuevo
+no aviso de área restrita=en el aviso de zona restringida
+Avisar área restrita=Avisar zona restringida
+Entrou em área restrita: {0}.=Entraste en una zona restringida: {0}.
+Saiu da área restrita.=Saliste de la zona restringida.
+{0}, área restrita, {1}, a menos de {2}.={0}, zona restringida, {1}, a menos de {2}.
+no aviso de procurado=en el aviso de búsqueda policial
+Avisar procurado=Avisar nivel de búsqueda
+A polícia parou de procurar você.=La policía dejó de buscarte.
 
 # Marcadores
 Nenhum marcador no mapa.=No hay marcadores en el mapa.
@@ -107,7 +128,7 @@ Soldado=Soldado
 Mulher=Mujer
 Homem=Hombre
 Pessoa=Persona
-ferida=con heridas
+ferida=herida
 veículo=vehículo
 dirigindo {0}=conduciendo {0}
 dentro de {0}=dentro de {0}
@@ -132,6 +153,13 @@ fechada=cerrada
 Objeto pequeno=Objeto pequeño
 Objeto de 1 metro=Objeto de 1 metro
 Objeto de {0} metros=Objeto de {0} metros
+armada=armada
+armada com {0}=armada con {0}
+ferido=herido
+caído no chão=en el suelo
+protegido=a cubierto
+armado=armado
+armado com {0}=armado con {0}
 
 # Arredores/Arredores
 no aviso de queda e água=en el aviso de caída y agua
@@ -683,6 +711,10 @@ o jogo não achou a rota agora=el juego no encontró ruta ahora
 à esquerda em {0}=a la izquierda en {0}
 à direita em {0}=a la derecha en {0}
 nenhuma curva pra avisar=ningún giro que avisar
+dê meia-volta, ou o jogo ainda está calculando a rota=da la vuelta, o el juego todavía está calculando la ruta
+curva fechada à esquerda em {0}=curva cerrada a la izquierda en {0}
+curva fechada à direita em {0}=curva cerrada a la derecha en {0}
+siga reto no cruzamento em {0}=sigue recto en el cruce en {0}
 
 # Menu/MenuDeCriarVeiculo
 Compactos=Compactos
@@ -777,6 +809,11 @@ escalando=escalando
 em cobertura=a cubierto
 a pé, em lugar fechado=a pie, en un interior
 a pé, na rua=a pie, en la calle
+Ar debaixo d'água=Aire bajo el agua
+você não está mergulhado=no estás sumergido
+acabou, perdendo vida=se acabó, perdiendo vida
+1 segundo=1 segundo
+{0} segundos={0} segundos
 
 # Menu/MenuDoMod
 Menu {0}.=Menú {0}.
@@ -836,6 +873,28 @@ abaixando=bajando
 recolhendo=subiendo
 recolhido=subido
 quebrado=roto
+Tipo=Tipo
+Classe=Clase
+Sirene=Sirena
+Rádio=Radio
+carro=coche
+carro anfíbio=coche anfibio
+carro submarino=coche submarino
+moto=moto
+quadriciclo=cuatrimoto
+quadriciclo anfíbio=cuatrimoto anfibia
+bicicleta=bicicleta
+barco=barco
+submarino=submarino
+avião=avión
+helicóptero=helicóptero
+dirigível=dirigible
+autogiro=autogiro
+trem=tren
+reboque=remolque
+este veículo não tem=este vehículo no tiene
+ligada=activada
+estação sem nome no jogo=emisora sin nombre en el juego
 
 # Menu/MenuDosExtras
 Extras=Extras
