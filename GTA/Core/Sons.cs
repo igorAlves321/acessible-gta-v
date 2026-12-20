@@ -51,7 +51,7 @@ namespace GtaAcessivel
             catch (Exception ex)
             {
                 Log.Erro("Falha ao tocar " + nome + ".", ex);
-                AvisarUmaVez(ref _avisouErro, Texto.De("Os sons do mod não vão tocar. Veja o log."));
+                AvisarUmaVez(ref _avisouErro, Texto.De("O som {0} não tocou. Veja o log.", nome));
             }
         }
 
