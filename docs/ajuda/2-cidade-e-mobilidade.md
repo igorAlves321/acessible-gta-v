@@ -11,6 +11,8 @@ Como andar, dirigir e achar lugares em Los Santos. As teclas são do mod, a não
 
 O mod também fala sozinho a rua quando você entra numa rua nova e o bairro quando entra num bairro novo. Se quiser ouvir o ponto cardeal toda vez que virar ("nordeste"), ligue "Avisar rumo novo" no fim do menu "Mundo". Lá também dá pra desligar os outros dois.
 
+Chegando perto do aeroporto, de Fort Zancudo ou da penitenciária, o mod avisa: "Área restrita a oeste, a menos de 300 metros: Fort Zancudo." Entrar nesses lugares chama a polícia ou o exército. Ao entrar, ele diz "Entrou em área restrita", e ao sair, "Saiu da área restrita". Desliga em "Avisar área restrita", no fim do menu "Mundo".
+
 ## O radar de bipes
 
 Ele fica ligado e bipa a coisa mais perto.

@@ -24,6 +24,11 @@ no aviso de rumo=in the heading alert
 Avisar rua nova=Announce new street
 Avisar bairro novo=Announce new district
 Avisar rumo novo=Announce new heading
+no aviso de área restrita=in the restricted area alert
+Avisar área restrita=Announce restricted areas
+Entrou em área restrita: {0}.=Entered a restricted area: {0}.
+Saiu da área restrita.=Left the restricted area.
+Área restrita {0}, a menos de {1}: {2}.=Restricted area {0}, less than {1} away: {2}.
 
 # Marcadores
 Nenhum marcador no mapa.=No markers on the map.

@@ -83,7 +83,7 @@ Pra trocar os botões, mude `Atalho` em `Controle`, no arquivo de configuração
 - **Comandos:** as ações que no teclado têm tecla própria.
 - **Jogador:** vida, colete, procurado, arma, munição, situação, habilidade especial e dinheiro.
 - **Veículo:** velocidade, motor, lataria, pneus, faróis e mais.
-- **Mundo:** lugar, direção, hora, data, clima e quadros por segundo. No fim, liga e desliga os avisos de rua nova, bairro novo e rumo novo.
+- **Mundo:** lugar, direção, hora, data, clima e quadros por segundo. No fim, liga e desliga os avisos de rua nova, bairro novo, rumo novo e área restrita.
 - **Navegação:** destino, distância pela rua, tempo até lá, próxima curva, rua, rumo em graus e altitude.
 - **Aeronave:** altitude, altura do chão, velocidade, subida, rumo, nariz, inclinação, trem de pouso, motor, rotores e destino. Pra pousar, acompanhe a altura do chão.
 - **Combate:** inimigos por perto e os avisos de luta.

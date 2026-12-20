@@ -16,7 +16,8 @@ namespace GtaAcessivel
             new ItemDeMenu("Quadros por segundo", QuadrosPorSegundo),
             Opcao("Avisar rua nova", () => Avisos.AvisarRuaNova, valor => Avisos.AvisarRuaNova = valor),
             Opcao("Avisar bairro novo", () => Avisos.AvisarBairroNovo, valor => Avisos.AvisarBairroNovo = valor),
-            Opcao("Avisar rumo novo", () => Avisos.AvisarRumoNovo, valor => Avisos.AvisarRumoNovo = valor));
+            Opcao("Avisar rumo novo", () => Avisos.AvisarRumoNovo, valor => Avisos.AvisarRumoNovo = valor),
+            Opcao("Avisar área restrita", () => Avisos.AvisarAreaRestrita, valor => Avisos.AvisarAreaRestrita = valor));
 
         private static ConfiguracaoDosAvisosDoMundo Avisos => Configuracao.Atual.AvisosDoMundo;
 

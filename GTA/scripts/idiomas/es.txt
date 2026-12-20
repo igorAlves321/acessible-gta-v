@@ -24,6 +24,11 @@ no aviso de rumo=en el aviso de rumbo
 Avisar rua nova=Avisar calle nueva
 Avisar bairro novo=Avisar barrio nuevo
 Avisar rumo novo=Avisar rumbo nuevo
+no aviso de área restrita=en el aviso de zona restringida
+Avisar área restrita=Avisar zona restringida
+Entrou em área restrita: {0}.=Entraste en una zona restringida: {0}.
+Saiu da área restrita.=Saliste de la zona restringida.
+Área restrita {0}, a menos de {1}: {2}.=Zona restringida {0}, a menos de {1}: {2}.
 
 # Marcadores
 Nenhum marcador no mapa.=No hay marcadores en el mapa.
