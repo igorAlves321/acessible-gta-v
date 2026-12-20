@@ -28,6 +28,14 @@ namespace GtaAcessivel
         private const float FundoPertoM = 4f;
         private const float FundoLongeDeNovoM = 8f;
 
+        private const int SemAlvoNaAguaMs = 1000;
+
+        /// <summary>
+        /// O limite de profundidade é dos submarinos novos do jogo. Não se sabe o que o do
+        /// modo história responde: na superfície ele não vale, e cada mudança vai pro log.
+        /// </summary>
+        private const float FundoPraLimiteDoSubmarinoM = 10f;
+
         /// <summary>Tão perto assim, em linha reta, já chegou no alvo.</summary>
         private const float ChegadaNaAguaM = 3f;
 
@@ -91,16 +99,20 @@ namespace GtaAcessivel
 
         private void AvisarSubmarino(Vehicle submarino)
         {
-            bool alemDoLimite = Function.Call<bool>(Hash.GET_SUBMARINE_IS_UNDER_DESIGN_DEPTH, submarino);
+            bool temProfundidade = LeituraDaAgua.TentarProfundidade(submarino.Position, out float profundidade);
+            bool alemDoLimite = temProfundidade && profundidade >= FundoPraLimiteDoSubmarinoM
+                && Function.Call<bool>(Hash.GET_SUBMARINE_IS_UNDER_DESIGN_DEPTH, submarino);
             if (alemDoLimite != _avisouLimiteDoSubmarino)
             {
                 _avisouLimiteDoSubmarino = alemDoLimite;
+                Log.Info("Submarino: limite de profundidade " + (alemDoLimite ? "passado" : "de volta") + " a "
+                    + profundidade.ToString("F0") + " m.");
                 Fala.Pedir(alemDoLimite
                     ? Texto.De("Fundo demais pro submarino. Suba.")
                     : Texto.De("Profundidade segura de novo."), alemDoLimite ? PrioridadeDaFala.Critica : PrioridadeDaFala.Informativa);
             }
 
-            if (!LeituraDaAgua.TentarProfundidade(submarino.Position, out float profundidade))
+            if (!temProfundidade)
                 return;
 
             int metros = (int)Math.Round(profundidade);
@@ -180,7 +192,7 @@ namespace GtaAcessivel
             string ar = submarino == null ? _arDoMergulho.Descrever() : null;
             if (ar != null)
                 partes.Add(ar + ".");
-            if (submarino != null && Function.Call<bool>(Hash.GET_SUBMARINE_IS_UNDER_DESIGN_DEPTH, submarino))
+            if (submarino != null && _avisouLimiteDoSubmarino)
                 partes.Add(Texto.De("Fundo demais pro submarino."));
 
             partes.Add(TentarAlvoNaAgua(out Vector3 alvo, out string nome, out bool temAltura)
@@ -205,8 +217,14 @@ namespace GtaAcessivel
 
         private void BiparNaAgua(Ped eu, int agora)
         {
-            if (agora < _proximoBipeNaAgua || !TentarAlvoNaAgua(out Vector3 alvo, out string nome, out bool temAltura))
+            if (agora < _proximoBipeNaAgua)
                 return;
+            if (!TentarAlvoNaAgua(out Vector3 alvo, out string nome, out bool temAltura))
+            {
+                // Sem alvo, procurar todo frame pesaria à toa: olha de novo daqui a pouco.
+                _proximoBipeNaAgua = agora + SemAlvoNaAguaMs;
+                return;
+            }
 
             Entity quem = Corpo.De(eu);
             float distancia = temAltura ? quem.Position.DistanceTo(alvo) : Geometria.Distancia2D(quem.Position, alvo);
