@@ -342,7 +342,7 @@ O mod fala as legendas do jogo assim que elas aparecem: os diálogos das missõe
 - A mesma linha não é lida duas vezes seguidas, a não ser que ela suma da tela e volte.
 - Com o menu de pausa aberto, a leitura espera. Ao fechar, a legenda que estiver na tela é lida.
 - O menu **Legendas** do mod liga e desliga os objetivos e repete a última legenda lida.
-- No fim de uma missão, o mod diz "Missão concluída" ou "Missão falhou". O motivo da falha ("Lamar morreu") só aparece desenhado na tela, e o mod ainda não lê. Ao morrer, diz "Morto"; ao ser preso, "Preso". "Avisar fim de missão, morte e prisão", no menu **Legendas**, liga e desliga.
+- No fim de uma missão, o mod diz "Missão concluída". Ao morrer, diz "Morto"; ao ser preso, "Preso"; se foi no meio de uma missão, diz junto "Missão falhou". As outras falhas ("Lamar morreu") só aparecem desenhadas na tela, e o mod ainda não lê: aí ele fica quieto, e o jogo oferece tentar de novo. "Avisar fim de missão, morte e prisão", no menu **Legendas**, liga e desliga.
 - A caixa de ajuda do jogo ("Aperte E pra entrar") também é lida assim que aparece, uma vez só enquanto ela fica voltando. O botão do jogo vira "uma tecla". "Ler ajuda", no mesmo menu, liga e desliga.
 - Precisa do Script Hook V .NET 3.7.0-nightly de dezembro de 2026 ou mais novo, o mesmo do Resumo. Sem ele, o mod avisa.
 
@@ -553,7 +553,7 @@ O `gtaAcessivel.json` fica assim:
 - **NavegacaoCurvaACurva:** dirigindo com o bipe do alvo ligado, fala as curvas da rota do GPS do jogo ("Vire à esquerda em 120 metros", depois "Vire à esquerda agora"). Com `false`, fica só o bipe.
 - **LeitorDeMenuECelular:** com `false`, o mod não lê o menu de pausa nem o celular, e o Esc, o P e o Start voltam a pausar o jogo.
 - **PosicaoNoMenuDePausa:** com `false`, o leitor do menu de pausa não diz a posição das categorias ("4 de 12").
-- **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos. `LerAjudas` com `false` para a leitura das caixas de ajuda. `AvisarFimDeMissao` com `false` cala "Missão concluída", "Missão falhou", "Morto" e "Preso".
+- **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos. `LerAjudas` com `false` para a leitura das caixas de ajuda. `AvisarFimDeMissao` com `false` cala "Missão concluída", "Morto", "Preso" e "Missão falhou".
 - **SonsDosMenus:** com `false`, o menu do mod não toca os sons do jogo.
 - **Controle:** `Ligado: false` desliga o menu pelo controle. `Atalho` são os botões que abrem o menu do mod. Segure o primeiro e aperte o outro. Valem R1, R2, R3, L1, L2, L3, A, B, X, Y e os nomes do Xbox (RB, RT, RS, LB, LT, LS).
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.

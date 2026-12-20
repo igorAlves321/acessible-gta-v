@@ -5,8 +5,9 @@ namespace GtaAcessivel
 {
     /// <summary>
     /// Os avisos grandes que o jogo só desenha na tela: missão concluída, missão
-    /// falhou, morto e preso. O motivo da falha ("Lamar morreu") o jogo não passa
-    /// pros scripts, então o mod diz só "Missão falhou".
+    /// falhou, morto e preso. "Missão falhou" só sai com prova: o jogador morreu ou
+    /// foi preso com a missão ativa e ainda não concluída. As outras falhas ("Lamar
+    /// morreu") o jogo não passa pros scripts, e o mod fica quieto.
     /// </summary>
     public partial class ModPrincipal
     {
@@ -36,9 +37,15 @@ namespace GtaAcessivel
                 return;
 
             int agora = Relogio.Agora;
-            FalarFimDoJogador(_morteOuPrisao.Atualizar(Game.Player.IsDead, JogadorSendoPreso, agora));
-            FalarFimDeMissao(_fimDeMissao.Atualizar(Game.IsMissionActive, MusicaDeMissaoCumprida,
-                TotalDeMissoesConcluidas(), agora));
+            bool missaoAtiva = Game.IsMissionActive;
+
+            // A missão primeiro: uma conclusão neste mesmo instante já conta.
+            if (_fimDeMissao.Atualizar(missaoAtiva, MusicaDeMissaoCumprida, TotalDeMissoesConcluidas(), agora))
+                Fala.Pedir(Texto.De("Missão concluída."));
+
+            FimDoJogador fim = _morteOuPrisao.Atualizar(Game.Player.IsDead, JogadorSendoPreso, agora);
+            if (fim != FimDoJogador.Nenhum)
+                FalarFimDoJogador(fim, missaoAtiva && !_fimDeMissao.ConcluiuEstaMissao);
         }
 
         private static bool JogadorSendoPreso => Function.Call<bool>(Hash.IS_PLAYER_BEING_ARRESTED, Game.Player, true);
@@ -60,20 +67,17 @@ namespace GtaAcessivel
             return total;
         }
 
-        private static void FalarFimDoJogador(FimDoJogador fim)
+        /// <param name="falhouAMissao">Morte e prisão no meio de uma missão sempre fazem ela falhar.</param>
+        private static void FalarFimDoJogador(FimDoJogador fim, bool falhouAMissao)
         {
-            if (fim == FimDoJogador.Morto)
-                Fala.Pedir(Texto.De("Morto."), PrioridadeDaFala.Critica);
-            else if (fim == FimDoJogador.Preso)
-                Fala.Pedir(Texto.De("Preso."), PrioridadeDaFala.Critica);
-        }
+            string texto = fim == FimDoJogador.Morto ? Texto.De("Morto.") : Texto.De("Preso.");
+            if (falhouAMissao)
+            {
+                texto += " " + Texto.De("Missão falhou.");
+                Log.Info("Fim de missão: " + (fim == FimDoJogador.Morto ? "morte" : "prisão") + " com a missão ativa. Falhou.");
+            }
 
-        private static void FalarFimDeMissao(ResultadoDaMissao resultado)
-        {
-            if (resultado == ResultadoDaMissao.Concluida)
-                Fala.Pedir(Texto.De("Missão concluída."));
-            else if (resultado == ResultadoDaMissao.Falhou)
-                Fala.Pedir(Texto.De("Missão falhou."));
+            Fala.Pedir(texto, PrioridadeDaFala.Critica);
         }
     }
 }

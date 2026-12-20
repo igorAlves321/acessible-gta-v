@@ -1,49 +1,39 @@
 namespace GtaAcessivel
 {
-    internal enum ResultadoDaMissao
-    {
-        Nenhum,
-        Concluida,
-        Falhou,
-    }
-
     /// <summary>
-    /// Percebe o fim de uma missão. O jogo não diz "falhou" nem o motivo pros
-    /// scripts: o motivo só aparece desenhado na tela. Então a conta é esta:
-    /// concluída quando toca a música de missão cumprida ou quando sobe o número
-    /// de missões concluídas das estatísticas; falhou quando a missão acaba e
-    /// nenhum dos dois acontece logo depois.
+    /// Percebe quando uma missão é concluída: toca a música de missão cumprida ou
+    /// sobe o número de missões concluídas das estatísticas.
+    ///
+    /// Falhar o jogo não diz pros scripts, e a missão acabar sem conclusão não prova
+    /// nada: minijogos, atividades e a marca de missão piscando também acabam assim.
+    /// Por isso aqui o fim sem conclusão só vai pro log. Quem diz "Missão falhou" é
+    /// a morte ou a prisão com a missão ativa (AvisosDeFim).
     /// </summary>
     internal sealed class FimDeMissao
     {
-        // Missão que some antes disso foi um piscar do jogo, e não uma missão.
-        private const int MissaoMinimaMs = 5000;
-
-        // A música e a estatística podem vir um pouco depois de a missão acabar.
-        private const int EsperaDaConclusaoMs = 6000;
-
-        // A música toca uma vez por missão; se ela voltar logo, é a mesma conclusão.
+        // A música toca uma vez por missão; se ela voltar logo, ou a estatística subir junto, é a mesma conclusão.
         private const int MesmaConclusaoMs = 30000;
+
+        private const int MsPorSegundo = 1000;
 
         private bool _comecou;
         private bool _ativa;
         private bool _tocando;
         private int _ativaDesde;
         private int? _concluidasAntes;
-        private int? _acabouEm;
         private int? _concluidaEm;
 
+        /// <summary>True se a missão de agora (ou a última) já foi concluída: aí nada dela é "falhou".</summary>
+        public bool ConcluiuEstaMissao { get; private set; }
+
         /// <summary>Esquece o que viu: a próxima chamada só toma nota de como está.</summary>
-        public void Zerar()
-        {
-            _comecou = false;
-            _acabouEm = null;
-        }
+        public void Zerar() => _comecou = false;
 
         /// <param name="missaoAtiva">Se o jogo diz que há missão agora.</param>
         /// <param name="musicaDeConclusao">Se a música de missão cumprida está tocando.</param>
         /// <param name="concluidas">Missões concluídas nas estatísticas, ou null se o jogo não respondeu.</param>
-        public ResultadoDaMissao Atualizar(bool missaoAtiva, bool musicaDeConclusao, int? concluidas, int agora)
+        /// <returns>True quando uma missão acabou de ser concluída.</returns>
+        public bool Atualizar(bool missaoAtiva, bool musicaDeConclusao, int? concluidas, int agora)
         {
             if (!_comecou)
             {
@@ -52,7 +42,8 @@ namespace GtaAcessivel
                 _tocando = musicaDeConclusao;
                 _ativaDesde = agora;
                 _concluidasAntes = concluidas;
-                return ResultadoDaMissao.Nenhum;
+                ConcluiuEstaMissao = false;
+                return false;
             }
 
             bool comecouAMusica = musicaDeConclusao && !_tocando;
@@ -64,15 +55,7 @@ namespace GtaAcessivel
             if (concluidas != null)
                 _concluidasAntes = concluidas;
 
-            if (comecouAMusica || subiuAContagem)
-                return Concluiu(comecouAMusica, agora);
-
-            if (_acabouEm == null || agora - _acabouEm.Value < EsperaDaConclusaoMs)
-                return ResultadoDaMissao.Nenhum;
-
-            _acabouEm = null;
-            Log.Info("Fim de missão: acabou sem música de conclusão e sem subir a contagem. Falhou.");
-            return ResultadoDaMissao.Falhou;
+            return (comecouAMusica || subiuAContagem) && Concluiu(comecouAMusica, agora);
         }
 
         private void AcompanharAMissao(bool missaoAtiva, int? concluidas, int agora)
@@ -84,29 +67,29 @@ namespace GtaAcessivel
             if (missaoAtiva)
             {
                 _ativaDesde = agora;
+                ConcluiuEstaMissao = false;
                 Log.Info("Fim de missão: começou uma missão. Concluídas até agora: " + (concluidas?.ToString() ?? "?") + ".");
                 return;
             }
 
-            int durou = agora - _ativaDesde;
-            bool acabouDeConcluir = _concluidaEm != null && agora - _concluidaEm.Value < EsperaDaConclusaoMs;
-            Log.Info("Fim de missão: a missão acabou depois de " + durou / 1000 + " s."
-                + (acabouDeConcluir ? " Já tinha sido concluída." : ""));
-            if (durou >= MissaoMinimaMs && !acabouDeConcluir)
-                _acabouEm = agora;
+            Log.Info("Fim de missão: a missão acabou depois de " + (agora - _ativaDesde) / MsPorSegundo + " s, "
+                + (ConcluiuEstaMissao ? "concluída." : "sem sinal de conclusão até agora. Não falo nada."));
         }
 
-        private ResultadoDaMissao Concluiu(bool pelaMusica, int agora)
+        /// <returns>False se é a mesma conclusão de antes.</returns>
+        private bool Concluiu(bool pelaMusica, int agora)
         {
-            _acabouEm = null;
             bool repetida = _concluidaEm != null && agora - _concluidaEm.Value < MesmaConclusaoMs;
             Log.Info("Fim de missão: " + (pelaMusica ? "tocou a música de conclusão" : "subiu a contagem de concluídas")
                 + (repetida ? ", da mesma conclusão." : "."));
+
+            // Mesmo com a marca de missão já apagada: a próxima missão zera ao começar.
+            ConcluiuEstaMissao = true;
             if (repetida)
-                return ResultadoDaMissao.Nenhum;
+                return false;
 
             _concluidaEm = agora;
-            return ResultadoDaMissao.Concluida;
+            return true;
         }
     }
 }
