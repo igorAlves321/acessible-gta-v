@@ -44,11 +44,11 @@ namespace GtaAcessivel
         }
 
         /// <summary>O foco foi pra esta categoria. Devolve o nome dela e o conteúdo.</summary>
-        public string Focar(int categoria)
+        /// <param name="nome">O nome da categoria como vai ser dito, já traduzido.</param>
+        public string Focar(int categoria, string nome)
         {
             Dentro = false;
             _porCategoria.TryGetValue(categoria, out _atual);
-            string nome = TelasDoMenu.NomeDaCategoria(categoria);
             string conteudo = _atual?.AoFocar();
             return conteudo == null ? nome : nome + ". " + conteudo;
         }

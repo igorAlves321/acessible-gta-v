@@ -97,7 +97,7 @@ Pra trocar os botões, mude `Atalho` em `Controle`, no arquivo de configuração
 - **Comer, beber e fumar:** comida, bebidas, fumo, o nível da bebedeira e da cannabis, e cortar os efeitos.
 - **Seguranças:** chamar seguranças e o mordomo.
 - **Legendas:** ler legendas, objetivos e ajudas, avisar fim de missão, morte e prisão, e repetir a última legenda.
-- **Configurações:** leitor do menu de pausa e do celular, sons dos menus, anunciar ao carregar, voz do Windows, menu pelo controle, raio, limite e detalhes das listas, detalhe, alcance e volume do radar, e curva a curva.
+- **Configurações:** leitor do menu de pausa e do celular, posição no menu de pausa, sons dos menus, anunciar ao carregar, voz do Windows, menu pelo controle, raio, limite e detalhes das listas, detalhe, alcance e volume do radar, e curva a curva.
 - **Idioma:** português, inglês, espanhol ou o do Windows.
 
 Ao andar, o menu toca os mesmos sons dos menus do GTA. Pra tirar, desligue "Sons dos menus" no menu **Configurações**.

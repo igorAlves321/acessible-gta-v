@@ -1958,6 +1958,7 @@ Missão falhou.=Misión fallida.
 
 # Menu Configurações
 Leitor do menu de pausa e do celular=Lector del menú de pausa y del teléfono
+Posição no menu de pausa=Posición en el menú de pausa
 Sons dos menus=Sonidos de los menús
 Anunciar ao carregar=Anunciar al cargar
 Voz do Windows sem leitor de tela=Voz de Windows sin lector de pantalla

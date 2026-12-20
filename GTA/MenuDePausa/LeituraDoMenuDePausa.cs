@@ -50,6 +50,9 @@ namespace GtaAcessivel
             _conteudos = new ConteudosDoMenu(historico);
         }
 
+        /// <summary>Junta a posição ao nome das categorias e das estatísticas ("Áudio, 4 de 12").</summary>
+        public bool DizerPosicao { get; set; }
+
         /// <summary>O nome da aba. Na do mapa, também onde o jogador está.</summary>
         public string AbaAtual => _abas.TelaAtual == TelasDoMenu.AbaMapa
             ? _abas.Atual + ". " + MapaDoMenu.OndeOJogadorEsta() + "."
@@ -217,7 +220,7 @@ namespace GtaAcessivel
             if (AbasDoMenuDePausa.EhAba(foco.Anterior))
             {
                 if (lembra && _categoria != TelasDoMenu.Nenhuma)
-                    return _conteudos.Focar(_categoria);
+                    return _conteudos.Focar(_categoria, NomeDaCategoria(_categoria));
 
                 int categoria = TelasDoMenu.CategoriaNaPosicao(foco.Anterior, foco.Item);
                 return categoria == TelasDoMenu.Nenhuma ? null : FocarCategoria(categoria);
@@ -242,20 +245,28 @@ namespace GtaAcessivel
 
             return tela == TelasDoMenu.CategoriasDeTeclas
                 ? TeclasDoJogo.NomeDoGrupo(_grupoDeTeclas)
-                : TelasDoMenu.NomeDaCategoria(tela);
+                : NomeDaCategoria(tela);
         }
 
         private string FocarCategoria(int tela)
         {
             _categoria = tela;
             EsquecerUltimaLinha();
-            return _conteudos.Focar(tela);
+            return _conteudos.Focar(tela, NomeDaCategoria(tela));
+        }
+
+        private string NomeDaCategoria(int tela)
+        {
+            string nome = TelasDoMenu.NomeDaCategoria(tela);
+            return DizerPosicao && TelasDoMenu.PosicaoDaCategoria(tela, out int indice, out int total)
+                ? PosicaoNaLista.Junto(nome, indice, total)
+                : nome;
         }
 
         private string FocarEstatistica(int posicao)
         {
             _estatistica = posicao;
-            return _estatisticas.Focar(posicao) ?? Texto.De(LinhaSemNome);
+            return _estatisticas.Focar(posicao, DizerPosicao) ?? Texto.De(LinhaSemNome);
         }
 
         private string FocarOpcao(int item)

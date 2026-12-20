@@ -145,6 +145,21 @@ namespace GtaAcessivel
             return posicao >= 0 && posicao < categorias.Length ? categorias[posicao] : Nenhuma;
         }
 
+        /// <summary>Onde a categoria está na lista da aba dela, contando do zero. False se ela não está numa lista conhecida.</summary>
+        public static bool PosicaoDaCategoria(int categoria, out int indice, out int total)
+        {
+            foreach (int[] categorias in CategoriasDaAba.Values)
+            {
+                indice = Array.IndexOf(categorias, categoria);
+                total = categorias.Length;
+                if (indice >= 0)
+                    return true;
+            }
+
+            indice = total = 0;
+            return false;
+        }
+
         /// <summary>O número da primeira opção da categoria, ou null se ela não tem opções.</summary>
         public static int? PrimeiraOpcaoDe(int categoria) =>
             PrimeiraOpcao.TryGetValue(categoria, out int item) ? item : (int?)null;

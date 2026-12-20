@@ -1958,6 +1958,7 @@ Missão falhou.=Mission failed.
 
 # Menu Configurações
 Leitor do menu de pausa e do celular=Pause menu and phone reader
+Posição no menu de pausa=Position in the pause menu
 Sons dos menus=Menu sounds
 Anunciar ao carregar=Announce on load
 Voz do Windows sem leitor de tela=Windows voice without a screen reader

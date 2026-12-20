@@ -119,11 +119,16 @@ namespace GtaAcessivel
         public void Sair() => _posicao = SemCategoria;
 
         /// <summary>O nome e o resumo da categoria nesta posição da tela, ou null se ela não existe.</summary>
-        public string Focar(int posicao)
+        /// <param name="dizerPosicao">Junta ao nome a posição na lista ("Crimes, 3 de 8").</param>
+        public string Focar(int posicao, bool dizerPosicao)
         {
             bool existe = posicao >= 0 && posicao < Categorias.Length;
             _posicao = existe ? posicao : SemCategoria;
-            return existe ? Texto.De(Categorias[posicao].Nome) + ". " + Resumo() : null;
+            if (!existe)
+                return null;
+
+            string nome = Texto.De(Categorias[posicao].Nome);
+            return (dizerPosicao ? PosicaoNaLista.Junto(nome, posicao, Categorias.Length) : nome) + ". " + Resumo();
         }
 
         /// <summary>Esquerda e direita trocam de personagem, como na tela.</summary>

@@ -95,6 +95,8 @@ Embaixo fica o GTA Online. Não solte ali, e não aperte F8.
 - **Jogo:** repetir missão e carregar jogo. Cuidado: Enter numa missão da lista começa ela na hora.
 - **Online:** não entre.
 
+Nas listas de categorias de cada aba e nas Estatísticas, o mod diz também onde você está: "Áudio, 4 de 12". Nas opções de dentro de cada categoria ele ainda não diz, porque não sabe com certeza quantas são. Pra desligar, use "Posição no menu de pausa", no menu **Configurações** do mod.
+
 ## Salvar
 
 O jogo salva sozinho depois de cada missão. Pra salvar quando quiser, vá até a cama da casa do personagem e aperte E, ou direcional pra direita no controle.
