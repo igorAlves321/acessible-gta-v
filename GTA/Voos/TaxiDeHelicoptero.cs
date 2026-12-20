@@ -38,6 +38,7 @@ namespace GtaAcessivel
         private LocalDePouso _busca;
         private Vector3? _lugar;
         private Vector3 _destino;
+        private Vector3? _waypointNaAgua;
         private Etapa _etapa;
 
         public TaxiDeHelicoptero(Vector3 destino, Func<Vector3?> waypoint)
@@ -225,12 +226,22 @@ namespace GtaAcessivel
             return AndamentoDoVoo.Seguindo;
         }
 
-        /// <summary>Waypoint novo: o táxi muda de rumo.</summary>
+        /// <summary>Waypoint novo: o táxi muda de rumo. Na água, recusa uma vez e continua pro de antes.</summary>
         private bool TrocouDeWaypoint()
         {
             Vector3? novo = _waypoint();
             if (novo == null || Geometria.Distancia2D(novo.Value, _destino) <= MudancaDeWaypoint)
                 return false;
+            if (_waypointNaAgua != null && Geometria.Distancia2D(novo.Value, _waypointNaAgua.Value) <= MudancaDeWaypoint)
+                return false;
+
+            if (Agua.CobreOChao(novo.Value))
+            {
+                _waypointNaAgua = novo;
+                Fala.Pedir(Texto.De("O waypoint está na água. Marque um lugar em terra.") + " "
+                    + Texto.De("Continuo pro destino anterior."));
+                return false;
+            }
 
             _destino = novo.Value;
             Voar();
