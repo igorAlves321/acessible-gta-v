@@ -10,6 +10,7 @@ namespace GtaAcessivel
     public static class Terreno
     {
         private const float AlturaMaximaDoMapa = 850f;
+        private const float NivelDoMar = 0f;
         private const float PassoDaBusca = 25f;
 
         /// <summary>Duas leituras mais próximas que isso são a mesma superfície.</summary>
@@ -33,14 +34,15 @@ namespace GtaAcessivel
         /// As rotas do jogo querem uma altura. Com o cenário carregado, é o chão
         /// exato; longe, onde o jogo não sabe o chão, é o mais baixo do mapa de
         /// alturas ali. Esse é grosseiro (numa encosta fica uns metros abaixo do
-        /// chão, e no mar pode ser o fundo), mas fica muito mais perto do que o zero.
+        /// chão), mas fica muito mais perto do que o zero. No mar ele daria o fundo:
+        /// por isso nunca abaixo do nível do mar.
         /// </summary>
         public static Vector3 ComAlturaSeFaltar(Vector3 ponto)
         {
             if (ponto.Z != 0f)
                 return ponto;
 
-            ponto.Z = Relevo.TentarChao(ponto, out float chao) ? chao : Relevo.MaisBaixoEm(ponto);
+            ponto.Z = Relevo.TentarChao(ponto, out float chao) ? chao : Math.Max(NivelDoMar, Relevo.MaisBaixoEm(ponto));
             return ponto;
         }
 
