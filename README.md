@@ -616,6 +616,7 @@ GTA/                      o projeto do mod
     Armas.cs              nome e munição da arma
     Pessoas.cs            policial ou não, linha de visão
     NomeDePessoa.cs       nome de quem é da história, ou o tipo da pessoa
+    TextoDoClima.cs       o clima em palavras
     Terreno.cs            chão e rua mais perto
     Relevo.cs             altura do terreno no mapa todo, pra voar
     Agua.cs               altura da água num ponto

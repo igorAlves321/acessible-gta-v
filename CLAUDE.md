@@ -37,6 +37,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Ponto cardeal, "à direita", "a nordeste" | `Bussola` |
 | "12 metros", "2,4 quilômetros" | `TextoDeDistancia` |
 | "50 km/h", "cerca de 3 minutos" | `TextoDeVelocidade`, `TextoDeTempo` |
+| "chuva", "céu limpo" | `TextoDoClima` |
 | Veículo atual, nome dele, se é de rua | `Veiculos` |
 | Jogador ou carro, altura dos pés e do peito | `Corpo` |
 | Texto do jogo já conferido | `TextoDoJogo` |
