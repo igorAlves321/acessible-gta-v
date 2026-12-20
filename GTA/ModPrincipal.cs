@@ -172,6 +172,7 @@ namespace GtaAcessivel
             [Acoes.LigarDesligarTeclas] = LigarDesligarTeclas,
             [Acoes.RecarregarConfiguracao] = RecarregarConfiguracao,
             [Acoes.AlternarLeituraDeLegendas] = AlternarLeituraDeLegendas,
+            [Acoes.LevarCarroPraRua] = LevarCarroPraRua,
         };
 
         private void LigarDesligarTeclas()

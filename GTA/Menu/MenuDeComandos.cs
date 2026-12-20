@@ -21,6 +21,7 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Piloto mais devagar", () => ComPilotoLigado(DiminuirVelocidadeDoPiloto)),
             ItemDeMenu.Comando("Piloto mais alto", () => ComPilotoQueVoa(AumentarAltitudeDoPiloto)),
             ItemDeMenu.Comando("Piloto mais baixo", () => ComPilotoQueVoa(DiminuirAltitudeDoPiloto)),
+            ItemDeMenu.Comando("Levar o carro pra rua", LevarCarroPraRua),
             ItemDeMenu.Comando("Veículos por perto", ListarVeiculosProximos),
             ItemDeMenu.Comando("Pessoas por perto", ListarPessoasProximas),
             ItemDeMenu.Comando("Portas por perto", ListarPortasProximas),

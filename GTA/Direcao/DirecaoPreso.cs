@@ -4,7 +4,8 @@ namespace GtaAcessivel
 {
     /// <summary>
     /// Carro preso: o jogador acelera e não sai do lugar. Diz o que está na frente
-    /// e sugere a saída. Não mexe no carro nem teleporta. Se é o próprio mod que
+    /// e sugere a saída. Não mexe no carro nem teleporta; do segundo aviso seguido
+    /// em diante, lembra do "Levar o carro pra rua". Se é o próprio mod que
     /// segura o carro (trânsito parado, caminho bloqueado), ele não está preso.
     /// </summary>
     public partial class ModPrincipal
@@ -17,6 +18,9 @@ namespace GtaAcessivel
 
         private readonly Persistencia _preso = new Persistencia();
         private int _proximoAvisoDePreso;
+
+        /// <summary>Avisos sem o carro sair do lugar entre um e outro. Volta a zero quando ele anda.</summary>
+        private int _avisosSeguidosDePreso;
 
         /// <summary>Neste frame, o mod tirou o acelerador pra respeitar um limite de velocidade.</summary>
         private bool _modLimitou;
@@ -34,12 +38,19 @@ namespace GtaAcessivel
             bool preso = vigiando && !modSegurando && velocidade < VelocidadeParadoAssistente
                 && veiculo.IsEngineRunning && JogadorQuerAndar();
 
+            if (velocidade > VelocidadeParadoAssistente)
+                _avisosSeguidosDePreso = 0;
+
             int agora = Game.GameTime;
             if (!_preso.Durou(preso, agora, TempoPresoMs) || agora < _proximoAvisoDePreso)
                 return;
 
             _proximoAvisoDePreso = agora + IntervaloEntreAvisosDePresoMs;
-            Fala.Pedir(Texto.De("O carro não sai do lugar.") + " " + OQuePrendeOCarro(veiculo));
+            _avisosSeguidosDePreso++;
+            string texto = Texto.De("O carro não sai do lugar.") + " " + OQuePrendeOCarro(veiculo);
+            if (_avisosSeguidosDePreso >= 2)
+                texto += " " + Texto.De("Se não sair, use Levar o carro pra rua.");
+            Fala.Pedir(texto);
         }
 
         /// <summary>Acelerando sem frear nem puxar o freio de mão: senão é ele que está segurando o carro.</summary>

@@ -397,6 +397,7 @@ Na frente: veículo, a {0}. Espere, ou dê ré e desvie.=Delante: vehículo, a {
 Na frente: pessoa, a {0}. Espere, ou dê ré e desvie.=Delante: persona, a {0}. Espera, o da marcha atrás y esquiva.
 Na frente: objeto, a {0}. Dê ré e desvie.=Delante: objeto, a {0}. Da marcha atrás y esquiva.
 Na frente: parede ou barreira, a {0}. Dê ré e desvie.=Delante: pared o barrera, a {0}. Da marcha atrás y esquiva.
+Se não sair, use Levar o carro pra rua.=Si no sale, usa Llevar el coche a la calle.
 
 # Direcao/DirecaoVia
 Erro no assistente de direção. O volante é seu. Só o freio automático continua.=Error en el asistente de conducción. El volante es tuyo. Solo sigue el freno automático.
@@ -588,6 +589,17 @@ ao listar os modelos=al listar los modelos
 ao criar o veículo=al crear el vehículo
 Piloto automático desligado.=Piloto automático desactivado.
 Erro {0}.=Error {0}.
+Desligue o piloto automático primeiro.=Apaga el piloto automático primero.
+
+# Funcoes/CarroPraRua
+O veículo está destruído.=El vehículo está destruido.
+Só dá pra levar o veículo pra rua estando ao volante.=Solo puedes llevar el vehículo a la calle desde el volante.
+O veículo está no ar. Pouse ou espere ele cair.=El vehículo está en el aire. Aterriza o espera a que caiga.
+Só carro, moto ou caminhão vão pra rua.=Solo coches, motos y camiones van a la calle.
+Solte o reboque primeiro.=Suelta el remolque primero.
+Não achei rua perto daqui.=No encontré ninguna calle cerca de aquí.
+A rua mais perto está ocupada agora. Tente de novo em instantes.=La calle más cercana está ocupada ahora. Prueba otra vez en un momento.
+Na rua: {0}, sentido {1}.=En la calle: {0}, sentido {1}.
 
 # Funcoes/ListaDeModelos
 Sem nome, {0}=Sin nombre, {0}
@@ -721,6 +733,7 @@ Categorias.=Categorías.
 Funções=Funciones
 Reparar veículo=Reparar vehículo
 Desvirar veículo=Enderezar vehículo
+Levar o carro pra rua=Llevar el coche a la calle
 Encher vida e colete=Llenar vida y chaleco
 Subir nível de procurado=Subir nivel de búsqueda
 Baixar nível de procurado=Bajar nivel de búsqueda

@@ -397,6 +397,7 @@ Na frente: veículo, a {0}. Espere, ou dê ré e desvie.=In front: vehicle, {0}.
 Na frente: pessoa, a {0}. Espere, ou dê ré e desvie.=In front: person, {0}. Wait, or reverse and go around.
 Na frente: objeto, a {0}. Dê ré e desvie.=In front: object, {0}. Reverse and go around.
 Na frente: parede ou barreira, a {0}. Dê ré e desvie.=In front: wall or barrier, {0}. Reverse and go around.
+Se não sair, use Levar o carro pra rua.=If it won't move, use Take the car to the road.
 
 # Direcao/DirecaoVia
 Erro no assistente de direção. O volante é seu. Só o freio automático continua.=Driving assistant error. The wheel is yours. Only automatic braking still works.
@@ -588,6 +589,17 @@ ao listar os modelos=while listing the models
 ao criar o veículo=while creating the vehicle
 Piloto automático desligado.=Autopilot off.
 Erro {0}.=Error {0}.
+Desligue o piloto automático primeiro.=Turn off the autopilot first.
+
+# Funcoes/CarroPraRua
+O veículo está destruído.=The vehicle is destroyed.
+Só dá pra levar o veículo pra rua estando ao volante.=You can only take the vehicle to the road from the driver's seat.
+O veículo está no ar. Pouse ou espere ele cair.=The vehicle is in the air. Land, or wait for it to come down.
+Só carro, moto ou caminhão vão pra rua.=Only cars, motorcycles and trucks can go to the road.
+Solte o reboque primeiro.=Detach the trailer first.
+Não achei rua perto daqui.=I couldn't find a road near here.
+A rua mais perto está ocupada agora. Tente de novo em instantes.=The nearest road is occupied right now. Try again in a moment.
+Na rua: {0}, sentido {1}.=On the road: {0}, heading {1}.
 
 # Funcoes/ListaDeModelos
 Sem nome, {0}=No name, {0}
@@ -721,6 +733,7 @@ Categorias.=Categories.
 Funções=Functions
 Reparar veículo=Repair vehicle
 Desvirar veículo=Flip vehicle upright
+Levar o carro pra rua=Take the car to the road
 Encher vida e colete=Fill health and armor
 Subir nível de procurado=Raise wanted level
 Baixar nível de procurado=Lower wanted level

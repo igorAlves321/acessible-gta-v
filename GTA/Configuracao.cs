@@ -118,6 +118,7 @@ namespace GtaAcessivel
             [Acoes.ProximoItem] = "NumPad3",
             [Acoes.EscolherItem] = "NumPad2",
             [Acoes.AlternarLeituraDeLegendas] = "Ctrl+NumPad5",
+            [Acoes.LevarCarroPraRua] = "Ctrl+NumPad4",
         };
 
         /// <param name="erro">
@@ -243,5 +244,6 @@ namespace GtaAcessivel
         public const string ProximoItem = "ProximoItem";
         public const string EscolherItem = "EscolherItem";
         public const string AlternarLeituraDeLegendas = "AlternarLeituraDeLegendas";
+        public const string LevarCarroPraRua = "LevarCarroPraRua";
     }
 }

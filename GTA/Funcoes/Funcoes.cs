@@ -1,4 +1,5 @@
 using System;
+using GTA;
 
 namespace GtaAcessivel
 {
@@ -30,6 +31,24 @@ namespace GtaAcessivel
             TeleporteDoJogador.Tick();
             if (estavaIndo && !TeleporteDoJogador.EmAndamento)
                 PararDeSeguirSeChegou();
+        }
+
+        /// <summary>Ctrl+NumPad 4 ou o menu Funções: põe o veículo atual na rua mais perto.</summary>
+        private void LevarCarroPraRua()
+        {
+            Ped eu = Game.Player.Character;
+            string motivo = CarroPraRua.MotivoPraNaoLevar(eu)
+                ?? (_pilotoLigado ? Texto.De("Desligue o piloto automático primeiro.") : null);
+            if (motivo != null)
+            {
+                Fala.Pedir(motivo);
+                return;
+            }
+
+            // O encostar e a faixa do modo Completo seguiriam a rua de onde o carro saiu.
+            CancelarEncostar("");
+            ZerarAssistente();
+            Fala.Pedir(CarroPraRua.Levar(Veiculos.AtualDe(eu)));
         }
 
         /// <summary>Erro larga a tarefa, então é avisado uma vez só e o próximo pedido começa limpo.</summary>

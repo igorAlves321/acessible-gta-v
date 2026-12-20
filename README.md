@@ -107,6 +107,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | NumPad 6 | Lista as pessoas por perto |
 | NumPad 8 | Lista os objetos por perto |
 | Ctrl+NumPad 5 | Liga e desliga a leitura das legendas do jogo |
+| Ctrl+NumPad 4 | Leva o veículo em que você dirige pra rua mais perto, na faixa da direita, virado no sentido do trânsito e parado |
 | NumPad asterisco | Liga e desliga o piloto automático: a pé, de carro, helicóptero, avião ou barco |
 | Seta direita / esquerda | Com o piloto ligado: mais rápido ou mais devagar (a pé, correr ou andar) |
 | Seta pra cima / pra baixo | Com o piloto de helicóptero ou avião ligado: mais alto ou mais baixo, 20 metros por toque |
@@ -148,7 +149,7 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Seguranças:** chamar e comandar seguranças, e o mordomo, que traz um veículo ou dirige pra você (veja a parte deles abaixo).
 - **Extras:** começar e parar um tumulto, ver a situação dele, achar e apagar fogo, e ligar os incêndios florestais (veja a parte deles abaixo).
 - **Comer, beber e fumar:** um cardápio por grupo, o nível da bebedeira e da cannabis, e cortar os efeitos (veja a parte dele abaixo).
-- **Funções:** reparar e desvirar o veículo, encher vida e colete, subir e baixar o nível de procurado, marcar waypoint onde você está, explodir os veículos a até 30 metros (menos o seu, os dos seguranças, os de missão e os a menos de 10 metros de você, da sua equipe ou de um veículo que não explode; fora de missão).
+- **Funções:** reparar e desvirar o veículo, levar o carro pra rua (o mesmo do Ctrl+NumPad 4: põe o carro, a moto ou o caminhão em que você dirige na faixa da direita da rua mais perto, a até uns 75 metros, virado no sentido do trânsito e parado, e diz a rua e o sentido; recusa no ar, andando, com reboque, de passageiro e com o piloto automático ligado), encher vida e colete, subir e baixar o nível de procurado, marcar waypoint onde você está, explodir os veículos a até 30 metros (menos o seu, os dos seguranças, os de missão e os a menos de 10 metros de você, da sua equipe ou de um veículo que não explode; fora de missão).
 
 Andar e escolher tocam os sons dos menus do jogo. Desligue com `SonsDosMenus: false`.
 
@@ -451,7 +452,8 @@ O `gtaAcessivel.json` fica assim:
     "ItemAnterior": "NumPad1",
     "ProximoItem": "NumPad3",
     "EscolherItem": "NumPad2",
-    "AlternarLeituraDeLegendas": "Ctrl+NumPad5"
+    "AlternarLeituraDeLegendas": "Ctrl+NumPad5",
+    "LevarCarroPraRua": "Ctrl+NumPad4"
   },
   "Radar": {
     "Ligado": true,

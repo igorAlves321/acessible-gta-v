@@ -101,7 +101,7 @@ Ou escolha uma rota fixa, como "De Sandy Shores pra Aeroporto de Los Santos". Pe
 
 ## Se algo der errado
 
-- **Carro preso:** dê ré. Se não sair, use "Desvirar veículo" ou "Reparar veículo" no menu "Funções".
+- **Carro preso:** dê ré. Se não sair, use "Desvirar veículo" ou "Reparar veículo" no menu "Funções". Se nada resolver, aperte **Ctrl+NumPad 4** ("Levar o carro pra rua", nos menus "Funções" e "Comandos"): o carro vai pra rua mais perto, na faixa da direita, parado e virado no sentido do trânsito, e o mod diz a rua.
 - **Perdido num lugar sem saída:** use o menu "Teleporte". Evite no meio de uma missão, porque pode atrapalhar.
 - **Caiu na água:** o mod avisa água funda antes. Dentro dela, siga o bipe até a terra.
 
