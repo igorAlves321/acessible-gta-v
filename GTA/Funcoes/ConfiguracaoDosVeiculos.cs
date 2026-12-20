@@ -13,7 +13,7 @@ namespace GtaAcessivel
         }
 
         /// <summary>Criar veículo: põe você no banco do motorista assim que ele aparece.</summary>
-        public bool EntrarNoVeiculoCriado { get; set; }
+        public bool EntrarNoVeiculoCriado { get; set; } = true;
 
         /// <summary>Criar veículo: em vez de aparecer perto de você, o mordomo traz o modelo escolhido.</summary>
         public bool MordomoTrazOVeiculoCriado { get; set; }

@@ -66,8 +66,8 @@ namespace GtaAcessivel
         /// <summary>Dirigindo, avisa queda ou barranco no caminho do carro. Nos modos Assistivo e Completo, também freia.</summary>
         public bool AvisarQuedaAFrente { get; set; } = true;
 
-        /// <summary>Os avisos de batida também vibram o controle, se ele estiver em uso.</summary>
-        public bool VibracaoDoControle { get; set; }
+        /// <summary>Os avisos de batida também vibram o controle, se ele estiver em uso. No teclado, não faz nada.</summary>
+        public bool VibracaoDoControle { get; set; } = true;
 
         /// <summary>Modo Completo: multiplica a correção do volante. 1 = normal, 0,5 = metade. De 0 a 2.</summary>
         public float ForcaDoVolante

@@ -33,9 +33,12 @@ namespace GtaAcessivel
         /// <summary>Nas listas, diz o que pessoas e veículos estão fazendo e se a porta está aberta.</summary>
         public bool DetalharListasDeProximidade { get; set; } = false;
 
-        /// <summary>Assistente de direção: "Desligado", "Assistivo" (avisa e freia antes de bater) ou "Completo" (também segura a faixa e a velocidade).</summary>
+        /// <summary>
+        /// Assistente de direção: "Desligado", "Assistivo" (avisa e freia antes de bater) ou "Completo" (também segura a faixa e a velocidade).
+        /// Vem no Completo pra quem chega dirigir sem ajustar nada; o volante continua respondendo ao jogador.
+        /// </summary>
         [JsonConverter(typeof(StringEnumConverter))]
-        public ModoDoAssistente ModoDoAssistenteDeDirecao { get; set; } = ModoDoAssistente.Desligado;
+        public ModoDoAssistente ModoDoAssistenteDeDirecao { get; set; } = ModoDoAssistente.Completo;
 
         /// <summary>Toca os tons de aviso do assistente de direção. Não mexe na fala.</summary>
         public bool TonsDoAssistenteDeDirecao { get; set; } = true;

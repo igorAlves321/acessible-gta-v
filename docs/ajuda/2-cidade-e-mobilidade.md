@@ -28,7 +28,7 @@ Ctrl+NumPad Barra liga e desliga. Desligado, as perguntas do que tem em volta e 
 
 No jogo: W, A, S e D andam, Shift corre, Espaço pula. No controle: analógico esquerdo, A pra correr, X pra pular.
 
-O mod avisa sozinho queda, água funda, veículo vindo na sua direção e quando você entra ou sai de um lugar fechado. Mergulhando, ele diz a profundidade a cada 2 metros e avisa quando você volta à superfície. Andando, ele diz quando o chão começa a subir ou a descer e quando volta a ficar plano. Passando perto de casa, de uma loja de armas, de um hospital ou de outro lugar útil do mapa, ele diz o nome e o lado. Se quiser saber das portas e dos itens perto, ligue no menu "Avisos a pé". Lá também tem "Bipe até o item": um bipe que toca do lado do item mais perto e acelera conforme você chega, até o mod dizer "Colete aqui." ou "Dinheiro aqui.".
+O mod avisa sozinho queda, água funda, veículo vindo na sua direção e quando você entra ou sai de um lugar fechado. Mergulhando, ele diz a profundidade a cada 2 metros e avisa quando você volta à superfície. Andando, ele diz quando o chão começa a subir ou a descer e quando volta a ficar plano. Passando perto de casa, de uma loja de armas, de um hospital ou de outro lugar útil do mapa, ele diz o nome e o lado. Os itens de pegar perto já são falados. Se quiser saber das portas também, ligue no menu "Avisos a pé". Lá também está o "Bipe até o item", que vem ligado: um bipe que toca do lado do item mais perto e acelera conforme você chega, até o mod dizer "Colete aqui." ou "Dinheiro aqui.".
 
 ## Escolher um destino
 
@@ -77,7 +77,7 @@ Voando sem waypoint, ou se quiser descer logo, escolha "Pousar o avião", no men
 
 ### Dirigir você mesmo, com ajuda
 
-**Ctrl+NumPad asterisco** troca o modo do assistente. No controle, está no menu "Direção".
+O assistente já vem no modo Completo, então dá pra entrar no carro e sair dirigindo. **Ctrl+NumPad asterisco** troca o modo do assistente. No controle, está no menu "Direção".
 
 - **Assistivo:** você dirige, e ele avisa e freia antes de bater.
 - **Completo:** você acelera, e ele segura a faixa, reduz nas curvas e mantém distância.
@@ -86,7 +86,7 @@ Os sons: um tom limpo que sobe quer dizer que tem algo à frente. Um zumbido que
 
 Se o carro vai pra água, o mod fala "Água à frente" e toca uma nota grave, mesmo com o assistente desligado. Com o assistente ligado, ele também freia antes. De ré, ele diz "Água atrás". Com barranco, beira de viaduto ou penhasco no caminho, é igual, com "Queda à frente" e uma nota que despenca. Os dois desligam no menu "Direção".
 
-Jogando no controle, ligue "Vibração do controle" no menu "Direção" pra sentir os mesmos avisos na mão: um toque leve quer dizer algo à frente, um toque firme quer dizer freie, e um tremor longo quer dizer que você está colado num obstáculo. Quanto mais perto da batida, mais forte.
+Jogando no controle, a "Vibração do controle" (vem ligada, no menu "Direção") faz você sentir os mesmos avisos na mão: um toque leve quer dizer algo à frente, um toque firme quer dizer freie, e um tremor longo quer dizer que você está colado num obstáculo. Quanto mais perto da batida, mais forte.
 
 Pra parar com segurança, use "Encostar o carro" no menu "Direção", se você está dirigindo, ou "Estacionar na vaga mais perto" no menu "Piloto", que deixa o jogo levar o carro até a beira da rua, à frente, e parar lá. NumPad asterisco cancela.
 
@@ -114,7 +114,7 @@ Ou escolha uma rota fixa, como "De Sandy Shores pra Aeroporto de Los Santos". Pe
 Algumas missões pedem chegar num ponto exato no ar: parar o helicóptero em cima de um prédio, pegar um carro com o gancho, pousar o paraquedas num teto, entrar com um avião dentro de outro. Primeiro escolha o alvo como pra qualquer destino: siga o marcador com NumPad Mais, ou marque um waypoint.
 
 - **Ctrl+NumPad 8** diz a sua altura do chão e onde está o alvo, inclusive se ele está acima ou abaixo de você.
-- **Ctrl+NumPad 8 duas vezes** liga os tons de voo. Um tom limpo diz a altura: mais agudo, mais alto. Logo depois, um bipe vem do lado do alvo e desliza pra cima se ele está mais alto, pra baixo se está mais baixo. Bem em cima do alvo, esse bipe fica agudo e no meio.
+- **Ctrl+NumPad 8 duas vezes** liga e desliga os tons de voo, que já vêm ligados. Um tom limpo diz a altura: mais agudo, mais alto. Logo depois, um bipe vem do lado do alvo e desliza pra cima se ele está mais alto, pra baixo se está mais baixo. Bem em cima do alvo, esse bipe fica agudo e no meio.
 - **Ctrl+NumPad 9** faz o trabalho fino. De helicóptero, ele fica parado no ar em cima do alvo; as setas pra cima e pra baixo mudam a altura. No Cargobob, ele engata o alvo no gancho e sobe; com a carga presa, a mesma tecla solta. De avião, ele vai pra trás do avião alvo e chega mais perto aos poucos, até entrar. Caindo de paraquedas, ele abre o paraquedas e leva você até o alvo.
 - Pra largar, aperte Ctrl+NumPad 9 de novo. Caindo sem pouso guiado, o mod avisa a hora de abrir o paraquedas.
 

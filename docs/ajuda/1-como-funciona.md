@@ -24,6 +24,8 @@ Instalar está explicado no [README](../../README.md), em "Requisitos" e "Onde c
 
 Não precisa ligar mais nada: ele já começa ativo. Ctrl+NumPad 2 desliga e liga as teclas do mod.
 
+As ajudas pra jogar já vêm ligadas na primeira vez: o assistente de direção no modo Completo, a mira presa no inimigo, o aviso e o bipe dos itens de pegar, os tons de voo, o bipe do mordomo e entrar sozinho no veículo criado. Se alguma incomodar, desligue no menu do mod. O que você muda fica gravado. Quem já usava o mod continua com o que tinha escolhido.
+
 ## As duas formas de usar
 
 - **Pelas teclas:** cada coisa tem uma tecla no teclado numérico. É o jeito mais rápido.

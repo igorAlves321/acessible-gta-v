@@ -103,7 +103,7 @@ namespace GtaAcessivel
         public bool AvisarArmados { get; set; } = true;
 
         /// <summary>Bipa do lado em que o mordomo está, pra achar ele. Fica quieto com você no mesmo veículo que ele.</summary>
-        public bool BipeDoMordomo { get; set; } = false;
+        public bool BipeDoMordomo { get; set; } = true;
 
         /// <summary>Velocidade do mordomo levando você até o waypoint, em km/h, de 20 a 150.</summary>
         public int VelocidadeDoMordomoKmh { get; set; } = 60;

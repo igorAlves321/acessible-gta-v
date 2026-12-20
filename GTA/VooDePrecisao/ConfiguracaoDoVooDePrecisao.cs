@@ -4,7 +4,7 @@ namespace GtaAcessivel
     public class ConfiguracaoDoVooDePrecisao
     {
         /// <summary>Toca o tom de altura e o bipe do alvo voando ou caindo de paraquedas.</summary>
-        public bool TonsDeVoo { get; set; } = false;
+        public bool TonsDeVoo { get; set; } = true;
 
         /// <summary>Volume dos tons de voo, de 0 a 1.</summary>
         public float VolumeDosTons { get; set; } = 0.3f;

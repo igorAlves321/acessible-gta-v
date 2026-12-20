@@ -20,9 +20,9 @@ namespace GtaAcessivel
 
         /// <summary>
         /// Com o botão de mirar apertado, vira a mira sozinha pro inimigo visível
-        /// mais perto do centro e segura nele. Mexe na câmera, por isso vem desligado.
+        /// mais perto do centro e segura nele. Vem ligado: sem ela, quem não enxerga não acerta ninguém.
         /// </summary>
-        public bool PrenderMira { get; set; } = false;
+        public bool PrenderMira { get; set; } = true;
 
         /// <summary>No que a mira presa segura: "Pessoas" (inimigos), "Veiculos" (com inimigo dentro ou marcados de vermelho) ou "Objetos" (marcados pela missão).</summary>
         [JsonConverter(typeof(StringEnumConverter))]

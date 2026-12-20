@@ -42,7 +42,7 @@ O mod avisa quantos inimigos há e onde está o mais próximo. Cada um bipa do l
 
 Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na cabeça, e três notas descendo quer dizer que morreu.
 
-**Mirar sem enxergar:** no menu "Combate", ligue "Prender a mira no inimigo". Segurar o botão de mirar passa a virar a mira pro inimigo visível.
+**Mirar sem enxergar:** "Prender a mira no inimigo" já vem ligado: segurar o botão de mirar vira a mira pro inimigo visível. Se quiser mirar sozinho, desligue no menu "Combate".
 
 **Mirar pra cima ou pra baixo:** no menu "Combate", ligue "Tom da inclinação da mira". Mirando, cada bipe é um degrau: mais agudo é mais pra cima, mais grave mais pra baixo. Ao começar a mirar, toca a nota de onde a mira está. Olhando reto pro horizonte, a nota é a do meio: decore ela, pra saber voltar. Ajuda contra quem está num telhado ou embaixo de um viaduto.
 
@@ -67,7 +67,7 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 - "Mordomo, venha me buscar de carro": espere na calçada. Quando ele disser que chegou, ande até o carro (o bipe do mordomo ajuda) e você entra sozinho. Marque o waypoint antes ou depois de entrar.
 - "Mordomo, venha me buscar de helicóptero": fique num lugar aberto, longe de prédios e árvores. O barulho das hélices mostra de onde ele vem. Depois do pouso, ande até ele com o bipe do mordomo ligado.
 - Caiu na água longe da margem? "Mordomo, venha me buscar de barco". Fique boiando: ele para do seu lado e você sobe sozinho.
-- "Bipe do mordomo" toca um bipe do lado em que o mordomo está. Siga o som: mais rápido é mais perto, mais grave é atrás.
+- "Bipe do mordomo" (vem ligado) toca um bipe do lado em que o mordomo está. Siga o som: mais rápido é mais perto, mais grave é atrás.
 - No mesmo menu você escolhe quantos seguranças pode ter (até 7, ou 6 se eles ficam em missões), a roupa, a arma, a formação e o colete deles.
 - "Estilo de combate": "colado em mim" mantém os seguranças do seu lado na luta, bom pra quem não enxerga onde eles estão. "Agressivo" manda eles pra cima do inimigo.
 - "Segurança 2, metade da vida" quer dizer que ele está apanhando. Em "um quarto da vida", escolha "Curar todos" antes que ele morra.

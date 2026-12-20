@@ -28,10 +28,10 @@ namespace GtaAcessivel
         public bool AvisarPortas { get; set; } = false;
 
         /// <summary>Fala os itens de pegar que aparecem perto.</summary>
-        public bool AvisarItens { get; set; } = false;
+        public bool AvisarItens { get; set; } = true;
 
         /// <summary>Bipe que guia até o item de pegar mais perto, até 20 metros, e diz o item a 2 metros.</summary>
-        public bool GuiarAteItem { get; set; } = false;
+        public bool GuiarAteItem { get; set; } = true;
 
         /// <summary>Fala casa, hospital, loja de armas e outros lugares do mapa quando você passa perto.</summary>
         public bool AvisarLugaresUteis { get; set; } = true;

@@ -154,7 +154,7 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Voo de precisão:** situação, tons de voo e volume, pairar sobre o alvo e a altura dele, engatar com o gancho, soltar a carga, baixar ou recolher o gancho, encostar no avião alvo, pouso guiado de paraquedas, aviso pra abrir o paraquedas e a altura dele (veja a parte do voo de precisão abaixo).
 - **Voos:** voo de avião até o waypoint ou entre as pistas, táxi de helicóptero, quem pilota, situação do voo e cancelar (veja a parte dos voos abaixo).
 - **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.
-- **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo. Depois das categorias vêm duas opções, que vêm desligadas: "Entrar no veículo criado" põe você no banco do motorista assim que ele aparece ("Adder criado. Você está no banco do motorista."), e "Mordomo traz o veículo" faz o modelo escolhido vir dirigido pelo mordomo até a rua mais perto, como no "Mordomo, traga um carro novo" (precisa do mordomo; só carro, moto ou caminhão).
+- **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo. Depois das categorias vêm duas opções: "Entrar no veículo criado" (vem ligada) põe você no banco do motorista assim que ele aparece ("Adder criado. Você está no banco do motorista."), e "Mordomo traz o veículo" (vem desligada) faz o modelo escolhido vir dirigido pelo mordomo até a rua mais perto, como no "Mordomo, traga um carro novo" (precisa do mordomo; só carro, moto ou caminhão).
 - **Legendas:** liga e desliga a leitura das legendas, dos objetivos e das caixas de ajuda, e os avisos de fim de missão, morte e prisão, e repete a última legenda lida (veja a parte dela abaixo).
 - **Configurações:** as opções gerais, que antes só mudavam no arquivo: leitor do menu de pausa e do celular, sons dos menus, anunciar ao carregar, voz do Windows sem leitor de tela, posição no menu de pausa, menu pelo controle, raio das listas (10 a 100 metros), limite das listas (5 a 30 itens), detalhes nas listas, detalhe do radar (1 a 3), alcance do radar a pé (4 a 15 metros), volume do radar (10 a 100%) e curva a curva. Numa opção de número, NumPad 2 passa pro próximo valor e, depois do maior, volta pro menor. Tudo é gravado na hora. "Menu pelo controle" só desliga pelo teclado: pelo próprio controle o mod recusa, porque depois ele não abriria mais o menu.
 - **Seguranças:** chamar e comandar seguranças, e o mordomo, que traz um veículo ou dirige pra você (veja a parte deles abaixo).
@@ -176,7 +176,7 @@ Estalo agudo é acerto, estalo com uma nota mais aguda é tiro na cabeça, e tr�
 
 Ao trocar de arma, ele fala o nome e a munição, e avisa pente baixo, pente vazio e fim da munição.
 
-No menu "Combate" você consulta os inimigos e liga ou desliga cada aviso. "Prender a mira no inimigo" vem desligado: ligado, segurar o botão de mirar vira a mira pro inimigo visível mais perto do centro. Funciona com arma de fogo, a pé e sentado num veículo (veja abaixo). "Tom da inclinação da mira", também desligado, toca um bipe curto mirando a pé cada vez que a câmera sobe ou desce uns 10 graus: mais agudo pra cima, mais grave pra baixo, e a nota do meio no horizonte.
+No menu "Combate" você consulta os inimigos e liga ou desliga cada aviso. "Prender a mira no inimigo" vem ligado: segurar o botão de mirar vira a mira pro inimigo visível mais perto do centro. Desligue no menu se quiser mirar sozinho. Funciona com arma de fogo, a pé e sentado num veículo (veja abaixo). "Tom da inclinação da mira", que vem desligado, toca um bipe curto mirando a pé cada vez que a câmera sobe ou desce uns 10 graus: mais agudo pra cima, mais grave pra baixo, e a nota do meio no horizonte.
 
 No fim do menu "Combate" ficam três ajudas, desligadas de fábrica: "Munição infinita", "Jogador invencível" e "Polícia ignora você" (a estrela de procurado some assim que aparece). Elas continuam depois de morrer e de trocar de personagem, e são desfeitas ao desligar.
 
@@ -203,8 +203,8 @@ Andando a pé, o mod avisa sozinho:
 - **Lugar fechado e escada de mão**, quando você entra e sai.
 - **Profundidade**, mergulhando: "4 metros de profundidade" a cada 2 metros, e "Na superfície" quando você volta.
 - **Ladeira**, andando: "Subida", "Descida", "Subida íngreme", "Descida íngreme" e "Chão plano" quando volta ao plano. Escada também conta.
-- **Portas e itens de pegar por perto**, desligados de fábrica. Arma no chão é dita pelo nome; vida, colete, dinheiro, munição e pacote, pelo tipo ("Colete pra pegar, 4 metros, à esquerda"). Item que o mod não reconhece é "Item pra pegar".
-- **Bipe até o item**, desligado de fábrica: um bipe agudo e curto guia até o item de pegar mais perto, a até 20 metros. Ele toca do lado do fone em que o item está, fica mais grave quando o item está atrás e repete mais rápido conforme você chega. A 2 metros, e na sua altura, o mod diz o item ("Colete aqui.") e o bipe para. Ele fica no mesmo item até você pegar ou se afastar, e só troca se outro estiver uns 3 metros mais perto.
+- **Portas e itens de pegar por perto.** Os itens vêm ligados; as portas, desligadas, porque na cidade elas não param de aparecer (o NumPad 5 lista as portas quando você quiser). Arma no chão é dita pelo nome; vida, colete, dinheiro, munição e pacote, pelo tipo ("Colete pra pegar, 4 metros, à esquerda"). Item que o mod não reconhece é "Item pra pegar".
+- **Bipe até o item**, ligado de fábrica: um bipe agudo e curto guia até o item de pegar mais perto, a até 20 metros. Ele toca do lado do fone em que o item está, fica mais grave quando o item está atrás e repete mais rápido conforme você chega. A 2 metros, e na sua altura, o mod diz o item ("Colete aqui.") e o bipe para. Ele fica no mesmo item até você pegar ou se afastar, e só troca se outro estiver uns 3 metros mais perto.
 - **Lugares úteis**, ao passar a 40 metros: casa, loja de armas, hospital, delegacia, lojas, oficina, garagem e os outros do menu "Teleporte". Fala o nome, a distância e o lado, uma vez cada, sem interromper o leitor.
 
 Dirigindo, ele avisa o veículo que vem rápido de lado ou de trás e vai bater no seu, com o lado e as mesmas duas notas: "Veículo vindo, à esquerda." O que vem pela frente fica com o assistente de direção, e quem freia a tempo de parar atrás de você não conta. Liga e desliga em "Trânsito dirigindo".
@@ -231,7 +231,7 @@ Em lugar aberto, "Mordomo, venha me buscar de helicóptero" faz ele pousar perto
 
 Nadando, "Mordomo, venha me buscar de barco" traz um bote até você. Ele leva você até a água mais perto do waypoint ou, sem waypoint, da margem mais perto, e desce: o leme fica com você.
 
-Pra achar o mordomo, ligue "Bipe do mordomo": um bipe curto, que sobe de nota, sai do lado em que ele está. Quanto mais perto, mais rápido; atrás de você, mais grave. Com você no mesmo veículo que ele, o bipe fica quieto.
+Pra achar o mordomo, use o "Bipe do mordomo" (vem ligado): um bipe curto, que sobe de nota, sai do lado em que ele está. Quanto mais perto, mais rápido; atrás de você, mais grave. Com você no mesmo veículo que ele, o bipe fica quieto.
 
 Com ou sem seguranças, o mod avisa quem sacou arma de fogo a até 30 metros, antes de atirar: "Arma à vista: Homem, 12 metros, à direita". Companheiros de missão não contam, nem a polícia quando você está procurado. Desliga em "Avisar pessoa armada", no mesmo menu.
 
@@ -327,7 +327,7 @@ As posições das pistas são uma estimativa nossa, ainda não medidas no jogo. 
 Pro que o piloto automático não faz: chegar num ponto exato no ar. Tudo usa o mesmo alvo: o marcador que o bipe segue (NumPad Mais ou NumPad ponto duas vezes), o waypoint ou, sem nenhum dos dois, o marcador mais perto. Quando o marcador é de uma coisa (um carro, um avião), o alvo é a coisa, e anda com ela. Nada disso foi testado no jogo ainda.
 
 - **Ctrl+NumPad 8, um toque:** "35 metros do chão. Objetivo azul, 120 metros a nordeste, à direita, 30 metros abaixo." Se o alvo anda, diz também "aproximando a 12 quilômetros por hora" ou "afastando". No Cargobob, diz o gancho e a carga; de paraquedas, se está aberto.
-- **Ctrl+NumPad 8, dois toques: tons de voo.** Vêm desligados. Voando (no ar, em qualquer banco) ou caindo de paraquedas, tocam dois bipes. O primeiro, um tom limpo, é a altura do chão: mais agudo mais alto, e fica mais rápido abaixo de 50 e de 10 metros. Perto do chão, poucos metros já mudam a nota. O segundo, mais macio, vem do lado do alvo: desliza pra cima se o alvo está mais alto que você e pra baixo se está mais baixo; atrás, é mais grave. Bem em cima do alvo (a 3 metros), vira um bipe agudo e limpo no meio.
+- **Ctrl+NumPad 8, dois toques: tons de voo.** Vêm ligados. Voando (no ar, em qualquer banco) ou caindo de paraquedas, tocam dois bipes. O primeiro, um tom limpo, é a altura do chão: mais agudo mais alto, e fica mais rápido abaixo de 50 e de 10 metros. Perto do chão, poucos metros já mudam a nota. O segundo, mais macio, vem do lado do alvo: desliza pra cima se o alvo está mais alto que você e pra baixo se está mais baixo; atrás, é mais grave. Bem em cima do alvo (a 3 metros), vira um bipe agudo e limpo no meio.
 - **Ctrl+NumPad 9** escolhe a manobra pela situação. Com uma em andamento, cancela. As manobras usam o ciclo do piloto automático: NumPad asterisco também cancela (no ar, aperte duas vezes), e as setas mudam a altura e a velocidade.
 - **Pairar sobre o alvo (helicóptero):** o jogo leva o helicóptero até o alvo e fica parado no ar, a 10 metros acima do teto dele (ou do chão), e diz "Em cima de...". Setas pra cima e pra baixo mudam a altura de 2 em 2 metros, e fica gravado. Se o alvo anda, vai junto. Sem alvo, para onde está. Serve pra descer de rapel, ficar sobre um buraco, ou antes de engatar. Só termina quando você cancela.
 - **Engatar com o gancho (Cargobob):** se o gancho está recolhido, o mod baixa. A carga é a coisa do marcador seguido ou, sem ela, o veículo mais perto (até 80 metros). O helicóptero vai pra cima dela, desce de metro em metro até a ponta do gancho encostar, espera o jogo prender e sobe 20 metros: "Sedan engatado. Subindo." e "Carga presa. Você está no controle." Se a ponta encostou e o jogo não prendeu em 2 segundos, o mod prende. Com o ímã, ele é ligado em cima da carga. Desiste depois de 45 segundos descendo.
@@ -337,7 +337,7 @@ Pro que o piloto automático não faz: chegar num ponto exato no ar. Tudo usa o 
 
 ### Assistente de direção
 
-Vem desligado. Ctrl+NumPad asterisco passa pelos modos Desligado, Assistivo e Completo, e guarda a escolha na configuração. No Assistivo, você dirige e o mod olha à frente do carro: calcula em quanto tempo você bate no que está lá (carro, pessoa, parede, objeto) e avisa ou freia conforme esse tempo. Quanto mais rápido você vai, mais cedo ele age. Com o piloto automático ligado, o assistente fica quieto.
+Vem no Completo, pra você já sair dirigindo. Ctrl+NumPad asterisco passa pelos modos Desligado, Assistivo e Completo, e guarda a escolha na configuração. No Assistivo, você dirige e o mod olha à frente do carro: calcula em quanto tempo você bate no que está lá (carro, pessoa, parede, objeto) e avisa ou freia conforme esse tempo. Quanto mais rápido você vai, mais cedo ele age. Com o piloto automático ligado, o assistente fica quieto.
 
 Os três tons:
 
@@ -355,7 +355,7 @@ No Assistivo e no Completo, o mod também avisa quando você sai da pista, entra
 
 **Queda à frente:** do mesmo jeito, se o caminho do carro passa por um barranco, a beira de um viaduto ou um penhasco (o chão desce mais de 2 metros de uma vez), o mod fala "Queda à frente" (ou "Queda atrás") com uma nota que despenca e, no Assistivo e no Completo, freia. Ladeira, rampa e meio-fio não contam, e a queda tem que aparecer por mais de meio segundo, pra uma curva de serra não virar alarme. O que está atrás de mureta, guarda-corpo ou muro não conta, e a queda só vale depois que o caminho sai do asfalto (acostamento, grama, terra): numa curva de viaduto, a reta à frente sairia da pista sem o carro ir pra lá. Cair na água de cima de um barranco conta como queda. Liga e desliga em "Aviso de queda à frente", no menu Direção (vem ligado).
 
-**Vibração do controle**, no menu Direção (vem desligada), faz o controle vibrar junto com os três tons: toque leve pra algo à frente, toque firme pra frear agora, tremor longo pro acelerador segurado. Quanto mais perto da batida, mais forte. Só vibra se você está jogando no controle.
+**Vibração do controle**, no menu Direção (vem ligada), faz o controle vibrar junto com os três tons: toque leve pra algo à frente, toque firme pra frear agora, tremor longo pro acelerador segurado. Quanto mais perto da batida, mais forte. Só vibra se você está jogando no controle.
 
 No **Completo**, você acelera e o mod segura o carro na faixa, reduz antes das curvas e mantém distância do carro da frente. Mexeu no volante, o controle é seu na hora. Se o mod não souber onde está a faixa, ele solta o volante e avisa. Nos cruzamentos, quem escolhe o caminho é você. Com o menu de pausa aberto, o tempo para e o carro também.
 
@@ -496,6 +496,10 @@ As chaves de criptografia do jogo ficam só na memória enquanto ele roda. Elas 
 
 ## Configuração
 
+Na primeira vez que o mod roda, ele cria o `gtaAcessivel.json` com as assistências que ajudam a jogar já ligadas: assistente de direção no Completo, mira presa no inimigo, itens de pegar e o bipe até eles, tons de voo, bipe do mordomo, entrar no veículo criado e a vibração do controle. É só entrar e jogar, e mudar o que quiser nos menus depois. Ficam desligadas as ajudas que mudam a dificuldade (munição infinita, jogador, veículo e seguranças invencíveis, polícia ignora) e os avisos que falam demais (portas, rumo novo, tom da inclinação da mira).
+
+Quem já tem o arquivo continua com o que escolheu: o mod não mexe em opção já gravada. Pra pegar os padrões novos, apague ou renomeie o `gtaAcessivel.json` (as teclas trocadas voltam ao padrão também).
+
 O `gtaAcessivel.json` fica assim:
 
 ```json
@@ -506,7 +510,7 @@ O `gtaAcessivel.json` fica assim:
   "RaioDasListasDeProximidade": 25.0,
   "LimiteDeItensNasListas": 10,
   "DetalharListasDeProximidade": false,
-  "ModoDoAssistenteDeDirecao": "Desligado",
+  "ModoDoAssistenteDeDirecao": "Completo",
   "TonsDoAssistenteDeDirecao": true,
   "VolumeDosTonsDoAssistente": 0.5,
   "SegurarAceleradorColadoEmObstaculo": true,
@@ -587,7 +591,7 @@ O `gtaAcessivel.json` fica assim:
     "BiparInimigos": true,
     "RaioDosInimigos": 80.0,
     "FalarNaMira": true,
-    "PrenderMira": false,
+    "PrenderMira": true,
     "TrocarParteDoCorpo": true,
     "AvisarCobertura": true,
     "TonsDeAcerto": true,
@@ -609,12 +613,12 @@ O `gtaAcessivel.json` fica assim:
     "AvisarCarroPreso": true,
     "AvisarAguaAFrente": true,
     "AvisarQuedaAFrente": true,
-    "VibracaoDoControle": false,
+    "VibracaoDoControle": true,
     "ForcaDoVolante": 1.0,
     "SegundosAteOCarroDaFrente": 1.6
   },
   "Veiculo": {
-    "EntrarNoVeiculoCriado": false,
+    "EntrarNoVeiculoCriado": true,
     "MordomoTrazOVeiculoCriado": false,
     "RadioSempreDesligado": false,
     "VeiculoIndestrutivel": false
@@ -627,8 +631,8 @@ O `gtaAcessivel.json` fica assim:
     "AvisarLugarFechado": true,
     "AvisarEscadaDeMao": true,
     "AvisarPortas": false,
-    "AvisarItens": false,
-    "GuiarAteItem": false,
+    "AvisarItens": true,
+    "GuiarAteItem": true,
     "AvisarLugaresUteis": true,
     "AvisarLadeira": true,
     "AvisarProfundidade": true,
@@ -652,7 +656,7 @@ O `gtaAcessivel.json` fica assim:
     "VoltarSozinhos": false,
     "FicarEmMissoes": false,
     "AvisarArmados": true,
-    "BipeDoMordomo": false,
+    "BipeDoMordomo": true,
     "VelocidadeDoMordomoKmh": 60
   },
   "AvisosDoMundo": {
@@ -678,7 +682,7 @@ O `gtaAcessivel.json` fica assim:
   "Voos": {
     "JogadorPilota": false,
     "Precisao": {
-      "TonsDeVoo": false,
+      "TonsDeVoo": true,
       "VolumeDosTons": 0.3,
       "AlturaDoPairar": 10,
       "AvisarPraAbrirOParaquedas": true,
@@ -694,7 +698,7 @@ O `gtaAcessivel.json` fica assim:
 - **RaioDasListasDeProximidade:** até quantos metros as listas procuram.
 - **LimiteDeItensNasListas:** quantos itens cada lista lê no máximo.
 - **DetalharListasDeProximidade:** com `true`, as listas dizem o que pessoas e veículos estão fazendo (andando, dirigindo, parado, velocidade, quantas pessoas dentro, sirene), se a pessoa está com arma de fogo e qual, e se a porta está aberta, fechada ou trancada.
-- **ModoDoAssistenteDeDirecao:** `Desligado`, `Assistivo` ou `Completo`.
+- **ModoDoAssistenteDeDirecao:** `Desligado`, `Assistivo` ou `Completo` (o padrão).
 - **Direcao:** cada `AvisoDe...` pode ser `Fala`, `Tom` ou `Desligado`. `ForcaDoVolante` é o quanto o modo Completo corrige o volante, de 0 a 2. `SegundosAteOCarroDaFrente` é a distância que ele mantém, de 0,5 a 5 segundos. `VibracaoDoControle` faz o controle vibrar junto com os tons do assistente.
 - **TonsDoAssistenteDeDirecao:** com `false`, os três tons do assistente param. A fala continua.
 - **VolumeDosTonsDoAssistente:** de 0 a 1.
