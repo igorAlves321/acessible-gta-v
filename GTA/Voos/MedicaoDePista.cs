@@ -122,7 +122,7 @@ namespace GtaAcessivel
             float chao = Relevo.MaisBaixoEm(ponto);
             if (Math.Abs(chao - alturaDaPista) > DesnivelMaximo)
                 return false;
-            return Relevo.MaisAltoEm(ponto) - chao <= ObstaculoQueConta && !Agua.CobreOChao(ponto);
+            return Relevo.MaisAltoEm(ponto) - chao <= ObstaculoQueConta && !Agua.CobreOChao(ponto, chao);
         }
     }
 }
