@@ -55,6 +55,7 @@ namespace GtaAcessivel
         private IEnumerable<string> ExtrasDaSituacaoDoVoo()
         {
             yield return SituacaoDoGancho();
+            yield return SituacaoDoParaquedas();
         }
 
         private void AlternarTonsDeVoo()
@@ -77,6 +78,7 @@ namespace GtaAcessivel
                 return;
 
             Proteger("nos tons de voo", TocarTonsDeVoo, DesligarTonsPorErro);
+            Proteger("no paraquedas", ConferirParaquedas, LargarPousoGuiado);
         }
 
         private void TocarTonsDeVoo()

@@ -1717,6 +1717,20 @@ gancho baixado, sem carga=gancho bajado, sin carga
 Engatar com o gancho=Enganchar con el gancho
 Soltar a carga=Soltar la carga
 Baixar ou recolher o gancho=Bajar o subir el gancho
+no paraquedas=en el paracaídas
+Abrindo o paraquedas.=Abriendo el paracaídas.
+Pousou a {0} de {1}.=Aterrizaste a {0} de {1}.
+Abra o paraquedas agora.=Abre el paracaídas ahora.
+Pouso guiado desligado. O paraquedas é seu.=Aterrizaje guiado desactivado. El paracaídas es tuyo.
+Só dá pra guiar o pouso caindo de paraquedas.=Solo se puede guiar el aterrizaje cayendo en paracaídas.
+Marque um waypoint ou siga um marcador pra pousar nele.=Marca un punto de ruta o sigue un marcador para aterrizar en él.
+Pouso guiado até {0}. {1}.=Aterrizaje guiado hasta {0}. {1}.
+paraquedas fechado=paracaídas cerrado
+paraquedas aberto=paracaídas abierto
+pouso guiado ligado=aterrizaje guiado activado
+Pouso guiado de paraquedas=Aterrizaje guiado en paracaídas
+Avisar pra abrir o paraquedas=Avisar cuándo abrir el paracaídas
+Altura pra abrir o paraquedas=Altura para abrir el paracaídas
 
 # Iniciador/Programa
 O GTA V já está aberto.=GTA V ya está abierto.
