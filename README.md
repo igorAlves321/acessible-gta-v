@@ -183,10 +183,13 @@ Andando a pé, o mod avisa sozinho:
 - **Lugar fechado e escada de mão**, quando você entra e sai.
 - **Profundidade**, mergulhando: "4 metros de profundidade" a cada 2 metros, e "Na superfície" quando você volta.
 - **Ladeira**, andando: "Subida", "Descida", "Subida íngreme", "Descida íngreme" e "Chão plano" quando volta ao plano. Escada também conta.
-- **Portas e itens de pegar por perto**, desligados de fábrica. Arma no chão é dita pelo nome; os outros itens, só como "Item pra pegar".
+- **Portas e itens de pegar por perto**, desligados de fábrica. Arma no chão é dita pelo nome; vida, colete, dinheiro, munição e pacote, pelo tipo ("Colete pra pegar, 4 metros, à esquerda"). Item que o mod não reconhece é "Item pra pegar".
+- **Bipe até o item**, desligado de fábrica: um bipe agudo e curto guia até o item de pegar mais perto, a até 20 metros. Ele toca do lado do fone em que o item está, fica mais grave quando o item está atrás e repete mais rápido conforme você chega. A 2 metros, e na sua altura, o mod diz o item ("Colete aqui.") e o bipe para. Ele fica no mesmo item até você pegar ou se afastar, e só troca se outro estiver uns 3 metros mais perto.
 - **Lugares úteis**, ao passar a 40 metros: casa, loja de armas, hospital, delegacia, lojas, oficina, garagem e os outros do menu "Teleporte". Fala o nome, a distância e o lado, uma vez cada, sem interromper o leitor.
 
-No veículo, ele avisa quando a lataria, o motor ou o tanque cai abaixo de 75%, 50%, 25% e 10% ("Motor, 48%."). E, a pé ou no veículo, com estrela de procurado, diz quantos policiais e helicópteros da polícia estão por perto quando o número muda ("4 policiais por perto. 1 helicóptero da polícia.").
+Dirigindo, ele avisa o veículo que vem rápido de lado ou de trás e vai bater no seu, com o lado e as mesmas duas notas: "Veículo vindo, à esquerda." O que vem pela frente fica com o assistente de direção, e quem freia a tempo de parar atrás de você não conta. Liga e desliga em "Trânsito dirigindo".
+
+No veículo, ele avisa também quando a lataria, o motor ou o tanque cai abaixo de 75%, 50%, 25% e 10% ("Motor, 48%."). E, a pé ou no veículo, com estrela de procurado, diz quantos policiais e helicópteros da polícia estão por perto quando o número muda ("4 policiais por perto. 1 helicóptero da polícia.").
 
 Ligue ou desligue cada um no menu "Avisos a pé".
 
@@ -220,7 +223,11 @@ O radar bipa os seguranças como pessoas, porque eles ocupam espaço de verdade.
 
 **Tumulto:** as pessoas da rua brigam entre si, em quatro fases que sobem em cinco minutos. Você não é alvo. Se alguém se virar contra você, o mod avisa e tira essa pessoa da briga. Para sozinho se você morrer, for preso, trocar de personagem ou entrar numa cena ou missão.
 
-Durante o tumulto, tiro a até 60 metros toca dois estalos agudos do lado de onde veio, no volume dos sons do combate, e o mod diz quem atirou e onde ("Tiros: Policial, 20 metros, à esquerda").
+Durante o tumulto, tiro a até 60 metros toca dois estalos agudos do lado de onde veio, no volume dos sons do combate, e o mod diz quem atirou e onde ("Tiros: Policial, 20 metros, à esquerda"). Antes do primeiro tiro, quem saca arma de fogo a até 25 metros também é avisado: "Alguém sacou arma: Homem, 12 metros, à esquerda." Quem já estava armado quando o tumulto começou não é avisado, e os policiais que vêm pelo tumulto também não (os tiros deles, sim).
+
+"Alarmes de carro no tumulto", ligado de fábrica: a partir da fase das primeiras brigas, de 15 em 15 segundos no máximo, o alarme de um carro parado e vazio dispara entre 25 e 70 metros de você, nunca mais de 3 tocando ao mesmo tempo. Não é fala: é o som da rua em confusão, que diz pra que lado ela está. Carro de missão, de polícia e o último que você usou ficam de fora. Ao parar o tumulto ou desligar a opção, os alarmes que o mod disparou calam, e cada carro volta a ter o alarme armado ou não, como era.
+
+"Comentário do tumulto": desligado, breve (o padrão) ou detalhado. Desligado, o mod não fala fases, brigas, novidades nem a polícia do tumulto (chamada, chegada e prisões); fica só o que é perigo pra você (tiros, arma sacada, quem se vira contra você, a proteção e "Você está procurado") e a falha da chamada da polícia. Breve fala as fases, as brigas novas e, quando os números mudam, uma novidade curta com o leitor quieto, com pelo menos 40 segundos entre uma e outra: "Novidade no tumulto: 2 pessoas no chão, 3 brigas em andamento." Detalhado põe na novidade quantos têm arma de fogo e onde está a briga mais próxima: "Novidade no tumulto: 2 pessoas no chão, 3 brigas em andamento, 1 com arma de fogo, a mais próxima: Homem, 12 metros, à esquerda."
 
 "Quem briga", no menu "Extras", escolhe quem entra nas brigas: só civis (o padrão), civis e gangues, civis e polícia, ou todos. Gente comum armada nunca entra; gangue e polícia podem estar armadas, e policial não briga com policial.
 
@@ -237,6 +244,8 @@ Proteção: o tumulto se desliga sozinho e diz por quê se gente dele atacar voc
 **Fogo:** o mod avisa fogo por perto, com lado e distância, e quando você ou o seu veículo está queimando. Três estalos graves tocam do lado do fogo. "Apagar fogo em volta" apaga tudo em 30 metros. O aviso pode ser desligado no menu.
 
 **Incêndios florestais:** vem desligado. Ligado no menu, de vez em quando começa um incêndio no mato, no campo e longe da cidade, e o mod diz onde: "Incêndio no mato, 250 metros a noroeste". Ele cresce aos poucos, nunca em cima de você, e se apaga sozinho depois de uns 4 minutos. "Incêndio mais perto" diz onde ele está. Perto dele, o aviso de fogo guia, e "Apagar fogo em volta" funciona nele. Some se você se afastar muito, morrer, for preso, trocar de personagem ou entrar numa cena ou missão.
+
+"Fogo perto vira incêndio", também desligado de fábrica: um fogo de verdade a até 150 metros de você, que o mod não acendeu (um molotov, um carro pegando fogo, uma explosão) e que dure uns 3 segundos, vira um incêndio no mato se tiver mato a até 12 metros dele, no campo. O mod diz "O fogo pegou no mato, 80 metros a norte", e daí em diante é igual ao incêndio de cima: cresce, se apaga sozinho e nunca nasce a menos de 8 metros de você. Na cidade, no asfalto ou na areia, nada acontece. Liga sem precisar da outra opção.
 
 ### Comer, beber e fumar
 
@@ -505,10 +514,12 @@ O `gtaAcessivel.json` fica assim:
     "AvisarQueda": true,
     "AvisarAgua": true,
     "AvisarVeiculoVindo": true,
+    "AvisarTransito": true,
     "AvisarLugarFechado": true,
     "AvisarEscadaDeMao": true,
     "AvisarPortas": false,
     "AvisarItens": false,
+    "GuiarAteItem": false,
     "AvisarLugaresUteis": true,
     "AvisarLadeira": true,
     "AvisarProfundidade": true,
@@ -548,9 +559,12 @@ O `gtaAcessivel.json` fica assim:
     "VolumeDoTomDeFogo": 0.5,
     "IncendiosFlorestais": false,
     "MinutosEntreIncendios": 5,
+    "FogoPertoViraIncendio": false,
     "QuemBrigaNoTumulto": "SoCivis",
     "IntensidadeDoTumulto": "Calma",
-    "PoliciaNoTumulto": "Nenhuma"
+    "PoliciaNoTumulto": "Nenhuma",
+    "ComentarioDoTumulto": "Breve",
+    "AlarmesNoTumulto": true
   },
   "Voos": {
     "JogadorPilota": false
@@ -577,12 +591,12 @@ O `gtaAcessivel.json` fica assim:
 - **Controle:** `Ligado: false` desliga o menu pelo controle. `Atalho` são os botões que abrem o menu do mod. Segure o primeiro e aperte o outro. Valem R1, R2, R3, L1, L2, L3, A, B, X, Y e os nomes do Xbox (RB, RT, RS, LB, LT, LS).
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
 - **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. `TomDaInclinacao` toca um bipe mirando a pé quando a câmera sobe ou desce uma faixa (mais agudo pra cima). `MunicaoInfinita`, `JogadorInvencivel` e `PoliciaIgnora` são as ajudas do fim do menu. O resto liga e desliga cada aviso, e também está no menu.
-- **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `VolumeDosTons` vai de 0 a 1. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
+- **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `GuiarAteItem` liga o bipe até o item. `VolumeDosTons` vai de 0 a 1 e vale também pra ele. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
 - **AvisosDoMundo:** `AvisarRuaNova` e `AvisarBairroNovo` falam sozinhos a rua e o bairro novos. `AvisarRumoNovo` fala o ponto cardeal quando você vira. `AvisarAreaRestrita` avisa quando Fort Zancudo ou a penitenciária aparecem perto (o aeroporto fica de fora), e quando você entra ou sai. Também estão no fim do menu "Mundo". `AvisarProcurado` fala quando o nível de procurado muda; está no menu "Jogador".
 - **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `Estilo` é o jeito de lutar: `Equilibrado`, `Agressivo`, `Defensivo`, `DeLonge` ou `ColadoEmMim`. `Invenciveis` faz nada ferir os seguranças. `AvisarVida` fala quando a vida de um deles cai pra três quartos, metade e um quarto. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
-- **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1. `MinutosEntreIncendios` é a espera entre um incêndio no mato e o próximo, de 1 a 60.
+- **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1. `MinutosEntreIncendios` é a espera entre um incêndio no mato e o próximo, de 1 a 60. `FogoPertoViraIncendio` liga o incêndio que nasce de fogo de verdade perto de você.
 - **Voos:** `JogadorPilota` com `true` põe você no banco do piloto nos voos de avião.
-- **Extras, tumulto:** `QuemBrigaNoTumulto` é `SoCivis` (o padrão), `CivisEGangues`, `CivisEPolicia` ou `Todos`. Também está no menu "Extras". `IntensidadeDoTumulto` é `Calma` (o padrão) ou `Empenhada`. `PoliciaNoTumulto` é `Nenhuma` (o padrão), `VemAoLocal` ou `PrendeBrigoes`.
+- **Extras, tumulto:** `QuemBrigaNoTumulto` é `SoCivis` (o padrão), `CivisEGangues`, `CivisEPolicia` ou `Todos`. Também está no menu "Extras". `IntensidadeDoTumulto` é `Calma` (o padrão) ou `Empenhada`. `PoliciaNoTumulto` é `Nenhuma` (o padrão), `VemAoLocal` ou `PrendeBrigoes`. `ComentarioDoTumulto` é `Desligado`, `Breve` (o padrão) ou `Detalhado`. `AlarmesNoTumulto` liga os alarmes de carro durante o tumulto.
 - **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L` (no teclado numérico, `Add` é o Mais, `Subtract` é o Menos e `Decimal` é o ponto). Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
 
 Depois de mudar o arquivo, aperte Ctrl+Shift+NumPad 0 no jogo.

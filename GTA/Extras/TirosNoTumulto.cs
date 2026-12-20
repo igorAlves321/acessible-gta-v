@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using GTA;
 
 namespace GtaAcessivel
@@ -8,7 +9,8 @@ namespace GtaAcessivel
     /// Enquanto o tumulto dura, presta atenção em quem dispara por perto. Cada
     /// disparo vira estalos no lado do fone em que a pessoa está e, de tempos em
     /// tempos, uma fala com quem é e a que distância: o jogador decide pra onde
-    /// sair sem depender de enxergar a arma.
+    /// sair sem depender de enxergar a arma. Também avisa quem saca arma de fogo
+    /// perto, antes do primeiro tiro.
     /// </summary>
     public sealed class TirosNoTumulto
     {
@@ -16,6 +18,9 @@ namespace GtaAcessivel
 
         /// <summary>Mais perto que isso, o aviso corta o que estiver sendo falado.</summary>
         private const float TiroPerigoso = 25f;
+
+        /// <summary>Arma sacada até essa distância, em metros, é avisada antes do tiro.</summary>
+        private const float ArmaSacadaPerto = 25f;
 
         // A lista de quem tem arma de fogo na mão é cara; conferir se alguém da lista atira, não.
         private const int IntervaloDaListaMs = 1000;
@@ -36,6 +41,12 @@ namespace GtaAcessivel
         private readonly Intervalo _estalo = new Intervalo(IntervaloEntreEstalosMs);
         private List<Ped> _armados = new List<Ped>();
 
+        /// <summary>Quem já foi visto armado: sacar de novo, guardar e sacar, não é novidade.</summary>
+        private readonly HashSet<int> _jaVistosArmados = new HashSet<int>();
+
+        // Quem já estava armado quando o tumulto começou não "sacou" nada: a primeira olhada só anota.
+        private bool _olhou;
+
         /// <param name="descrever">Quem é a pessoa e onde está ("Policial, 20 metros, à esquerda").</param>
         public TirosNoTumulto(Func<Ped, string> descrever)
         {
@@ -44,10 +55,17 @@ namespace GtaAcessivel
 
         /// <summary>Chamado a cada tick com o tumulto ligado: um tiro dura poucos frames.</summary>
         /// <param name="volume">Dos estalos, de 0 a 1. Zero deixa só a fala.</param>
-        public void Tick(Ped jogador, float volume, int agora)
+        /// <param name="policiaDoTumulto">
+        /// A polícia veio pelo tumulto, e não atrás do jogador: policial sacando arma é ela
+        /// fazendo o serviço, e não vira aviso de arma sacada. Os tiros continuam avisados.
+        /// </param>
+        public void Tick(Ped jogador, float volume, bool policiaDoTumulto, int agora)
         {
             if (_lista.Passou(agora))
+            {
                 _armados = Armados(jogador);
+                AvisarArmaSacada(jogador, policiaDoTumulto);
+            }
 
             Ped atirador = _armados.Find(p => p.Exists() && !p.IsDead && p.IsShooting);
             if (atirador == null)
@@ -60,7 +78,47 @@ namespace GtaAcessivel
                 Avisar(jogador, atirador);
         }
 
-        public void Zerar() => _armados.Clear();
+        /// <summary>Quantos estão com arma de fogo na mão por perto, na última olhada.</summary>
+        public int QuantosArmados => _armados.Count(p => p.Exists() && !p.IsDead);
+
+        public void Zerar()
+        {
+            _armados.Clear();
+            _jaVistosArmados.Clear();
+            _olhou = false;
+        }
+
+        /// <summary>Fala o mais perto de quem acabou de aparecer armado perto; os outros novos perto só ficam anotados.</summary>
+        private void AvisarArmaSacada(Ped jogador, bool policiaDoTumulto)
+        {
+            if (!_olhou)
+            {
+                _olhou = true;
+                foreach (Ped pessoa in _armados)
+                    _jaVistosArmados.Add(pessoa.Handle);
+                return;
+            }
+
+            Ped maisPerto = null;
+            float menor = ArmaSacadaPerto;
+            foreach (Ped pessoa in _armados)
+            {
+                // Quem está longe fica pra quando chegar perto; quem já atira é avisado pelos tiros.
+                float distancia = pessoa.Position.DistanceTo(jogador.Position);
+                if (distancia > ArmaSacadaPerto || (policiaDoTumulto && Pessoas.EhDaLei(pessoa))
+                    || !_jaVistosArmados.Add(pessoa.Handle) || pessoa.IsShooting)
+                    continue;
+
+                if (distancia <= menor)
+                {
+                    menor = distancia;
+                    maisPerto = pessoa;
+                }
+            }
+
+            if (maisPerto != null)
+                Fala.Pedir(Texto.De("Alguém sacou arma: {0}.", _descrever(maisPerto)), PrioridadeDaFala.Critica);
+        }
 
         private void Avisar(Ped jogador, Ped atirador)
         {

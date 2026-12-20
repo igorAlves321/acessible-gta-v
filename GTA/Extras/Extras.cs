@@ -4,7 +4,7 @@ namespace GtaAcessivel
     /// Liga os extras ao ciclo do mod. Cada um tem os seus arquivos:
     /// - Tumulto.cs, FaseDoTumulto.cs, BrigasDeRua.cs, Briga.cs e EscolhaDeBrigoes.cs.
     /// - AvisoDeFogo.cs, VigiaDeFogo.cs, LeitorDeFogo.cs e ApagadorDeFogo.cs.
-    /// - IncendiosFlorestais.cs, IncendioNoMato.cs e LugarDeIncendio.cs.
+    /// - IncendiosFlorestais.cs, IncendioNoMato.cs, LugarDeIncendio.cs e FogoQueViraIncendio.cs.
     /// - Consumo.cs, Cardapio.cs, Consumivel.cs, Intoxicacao.cs, Medidor.cs, EfeitoDoAlcool.cs,
     ///   EfeitoDaCannabis.cs, GestoDeConsumo.cs e AndarDeBebado.cs.
     /// </summary>
@@ -39,13 +39,15 @@ namespace GtaAcessivel
 
         private void TickIncendiosFlorestais()
         {
-            _incendios.Tick(_config.Extras.IncendiosFlorestais, _config.Extras.MinutosEntreIncendios, MenuDePausaAberto);
+            _incendios.Tick(_config.Extras.IncendiosFlorestais, _config.Extras.FogoPertoViraIncendio,
+                _config.Extras.MinutosEntreIncendios, MenuDePausaAberto);
         }
 
         /// <summary>Depois de um erro, apaga o que acendeu e não tenta de novo até o jogador ligar.</summary>
         private void DesligarIncendiosFlorestais()
         {
             _config.Extras.IncendiosFlorestais = false;
+            _config.Extras.FogoPertoViraIncendio = false;
             _incendios.Desfazer();
             Fala.Pedir(Texto.De("Incêndios florestais desligados."));
         }

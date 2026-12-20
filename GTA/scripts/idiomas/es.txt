@@ -205,6 +205,13 @@ Porta {0}=Puerta {0}
 Item pra pegar=Objeto para recoger
 {0} pra pegar={0} para recoger
 
+# Arredores/ItensNoChao
+Pacote=Paquete
+
+# Arredores/BipeAteOItem
+{0} aqui.={0} aquí.
+Item=Objeto
+
 # Arredores/AvisoDeVeiculoVindo
 {0} vindo, {1}.=Viene {0}, {1}.
 Moto=Moto
@@ -217,9 +224,11 @@ Avisos a pé=Avisos a pie
 Queda=Caída
 Água=Agua
 Veículo vindo=Vehículo que viene
+Trânsito dirigindo=Tráfico al conducir
 Lugar fechado=Interiores
 Escada de mão=Escalera de mano
 Itens=Objetos para recoger
+Bipe até o item=Pitido hasta el objeto
 Lugares úteis=Lugares útiles
 Ladeira=Pendiente
 Profundidade=Profundidad
@@ -508,6 +517,7 @@ tumulto geral=disturbio general
 # Extras/IncendiosFlorestais
 Incêndios florestais desligados.=Incendios forestales desactivados.
 Incêndio no mato, {0}.=Incendio en el monte, {0}.
+O fogo pegou no mato, {0}.=El fuego prendió en el monte, {0}.
 Incêndio no mato apagado: {0}.=Incendio en el monte apagado: {0}.
 O incêndio no mato apagou.=El incendio en el monte se apagó.
 Incêndios florestais: nenhum mato por perto. O próximo espera você ir pro campo.=Incendios forestales: no hay monte cerca. El próximo espera a que vayas al campo.
@@ -538,6 +548,7 @@ Tumulto sem brigas: pouca gente na rua aqui.=Disturbio sin peleas: hay poca gent
 Tumulto sem brigas: as pessoas por perto não estão brigando.=Disturbio sin peleas: la gente cercana no está peleando.
 
 # Extras/TirosNoTumulto
+Alguém sacou arma: {0}.=Alguien sacó un arma: {0}.
 Tiros: {0}.=Disparos: {0}.
 
 # Extras/OpcoesDoTumulto
@@ -556,6 +567,11 @@ Intensidade do tumulto=Intensidad del disturbio
 
 vem ao local=viene al lugar
 prende brigões=arresta a los alborotadores
+
+breve=breve
+detalhado=detallado
+Comentário do tumulto=Comentarios del disturbio
+Alarmes de carro no tumulto=Alarmas de coche en el disturbio
 Polícia no tumulto=Policía en el disturbio
 
 # Extras/PoliciaDoTumulto
@@ -581,6 +597,16 @@ polícia no local=policía en el lugar
 polícia a caminho=policía en camino
 polícia já veio, nova chamada em breve=la policía ya vino, otra llamada pronto
 polícia ainda não chamada=policía aún no llamada
+
+# Extras/BoletimDoTumulto
+1 pessoa no chão=1 persona en el suelo
+{0} pessoas no chão={0} personas en el suelo
+nenhuma briga agora=ninguna pelea ahora
+1 briga em andamento=1 pelea en marcha
+{0} brigas em andamento={0} peleas en marcha
+{0} com arma de fogo={0} con arma de fuego
+a mais próxima: {0}=la más cercana: {0}
+Novidade no tumulto: {0}.=Novedades del disturbio: {0}.
 
 # Extras/GuardaDoTumulto
 gente do tumulto atacou você {0} vezes em um minuto=gente del disturbio te atacó {0} veces en un minuto
@@ -908,6 +934,8 @@ Aviso de fogo=Aviso de fuego
 Incêndios florestais=Incendios forestales
 Incêndio mais perto=Incendio más cercano
 O primeiro começa em meio minuto, se tiver mato por perto.=El primero empieza en medio minuto, si hay monte cerca.
+Fogo perto vira incêndio=El fuego cercano se vuelve incendio
+Só no campo, onde tiver mato em volta do fogo.=Solo en el campo, donde haya monte alrededor del fuego.
 
 # Menu/MenuDeConsumo
 Comer, beber e fumar=Comer, beber y fumar

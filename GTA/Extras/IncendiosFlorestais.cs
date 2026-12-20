@@ -7,9 +7,10 @@ namespace GtaAcessivel
     /// <summary>
     /// De vez em quando começa um incêndio no mato, longe da cidade e do
     /// jogador, avisa onde ele está e apaga tudo quando ele acaba, quando a
-    /// opção é desligada ou quando algo interrompe o jogo livre. Um incêndio
-    /// por vez; como ele cresce fica no IncendioNoMato. Chegando perto, quem
-    /// guia é o aviso de fogo.
+    /// opção é desligada ou quando algo interrompe o jogo livre. Com a outra
+    /// opção, um fogo de verdade perto do jogador que pega no mato também vira
+    /// incêndio (FogoQueViraIncendio). Um incêndio por vez; como ele cresce
+    /// fica no IncendioNoMato. Chegando perto, quem guia é o aviso de fogo.
     /// </summary>
     public sealed class IncendiosFlorestais
     {
@@ -36,6 +37,9 @@ namespace GtaAcessivel
         /// <summary>Com o jogador mais longe que isso, o incêndio some.</summary>
         private const float LongeDemais = 700f;
 
+        /// <summary>Metros além do raio do incêndio que acabou em que fogo não vira incêndio novo por um tempo.</summary>
+        private const float MargemDoQueAcabou = 15f;
+
         private const int TentativasAteAvisarSemMato = 6;
         private const int FalhasAteAvisar = 3;
 
@@ -44,13 +48,18 @@ namespace GtaAcessivel
         private readonly Intervalo _espalhar = new Intervalo(IntervaloDeEspalharMs);
         private readonly Intervalo _apagar = new Intervalo(IntervaloDeApagarMs);
         private readonly Random _sorte = new Random();
+        private readonly FogoQueViraIncendio _fogoPerto = new FogoQueViraIncendio();
 
         private IncendioNoMato _atual;
         private bool _anunciado;
 
+        // O incêndio de agora nasceu de um fogo que o mod não acendeu: o anúncio diz isso.
+        private bool _nasceuDeFogo;
+
         // O fim do incêndio dito com o menu de pausa aberto se perderia: espera o menu fechar.
         private string _falaDoFim;
         private bool _ligado;
+        private bool _sorteadosLigados;
         private int _proximoEm;
         private int _tentativasSemMato;
         private bool _avisouSemMato;
@@ -60,30 +69,36 @@ namespace GtaAcessivel
         private static Ped Eu => Game.Player.Character;
 
         /// <summary>Chamado a cada tick.</summary>
-        /// <param name="ligado">A opção do menu.</param>
+        /// <param name="deTemposEmTempos">A opção "Incêndios florestais": um incêndio sorteado de vez em quando.</param>
+        /// <param name="deFogoPerto">A opção "Fogo perto vira incêndio".</param>
         /// <param name="minutosEntre">Espera entre o fim de um incêndio e o próximo.</param>
         /// <param name="calado">Não anuncia agora; o anúncio espera.</param>
-        public void Tick(bool ligado, int minutosEntre, bool calado)
+        public void Tick(bool deTemposEmTempos, bool deFogoPerto, int minutosEntre, bool calado)
         {
             int agora = Game.GameTime;
-            if (!AcompanharOpcao(ligado, agora))
+            if (!AcompanharOpcao(deTemposEmTempos || deFogoPerto, agora))
                 return;
+
+            AcompanharSorteados(deTemposEmTempos, agora);
 
             if (!calado)
                 DizerFim();
             if (Game.IsPaused || !_conferencia.Passou(agora))
                 return;
 
-            if (_atual == null)
-                TentarComecar(agora);
-            else
+            if (_atual != null)
                 Acompanhar(agora, minutosEntre, calado);
+            else if (deFogoPerto && TentarComecarDoFogo(agora))
+                return;
+            else if (deTemposEmTempos)
+                TentarComecar(agora);
         }
 
         /// <summary>Apaga tudo sem falar. Ligar de novo recomeça a espera do primeiro.</summary>
         public void Desfazer()
         {
             _ligado = false;
+            _sorteadosLigados = false;
             _falaDoFim = null;
             ApagarAtual();
         }
@@ -101,7 +116,23 @@ namespace GtaAcessivel
                 + (focos == 1 ? Texto.De("1 foco") : Texto.De("{0} focos", focos));
         }
 
-        /// <summary>False enquanto a opção está desligada. Ao ligar, marca a hora do primeiro.</summary>
+        /// <summary>
+        /// Os sorteados recém-ligados esperam o primeiro do zero, mesmo que a outra
+        /// opção já estivesse ligada e o resto continue rodando.
+        /// </summary>
+        private void AcompanharSorteados(bool ligados, int agora)
+        {
+            if (ligados && !_sorteadosLigados)
+            {
+                _proximoEm = agora + AtePrimeiroIncendioMs;
+                _tentativasSemMato = 0;
+                _avisouSemMato = false;
+            }
+
+            _sorteadosLigados = ligados;
+        }
+
+        /// <summary>False enquanto as duas opções estão desligadas.</summary>
         private bool AcompanharOpcao(bool ligado, int agora)
         {
             if (!ligado)
@@ -114,11 +145,9 @@ namespace GtaAcessivel
             if (!_ligado)
             {
                 _ligado = true;
-                _proximoEm = agora + AtePrimeiroIncendioMs;
-                _tentativasSemMato = 0;
-                _avisouSemMato = false;
                 _falhasSeguidas = 0;
                 _avisouFalha = false;
+                _fogoPerto.Zerar();
             }
 
             return true;
@@ -137,11 +166,28 @@ namespace GtaAcessivel
             }
 
             _tentativasSemMato = 0;
+            Acender(chao, agora, false);
+        }
+
+        /// <summary>Um fogo de verdade perto pegou no mato: começa um incêndio ali. True se começou.</summary>
+        private bool TentarComecarDoFogo(int agora)
+        {
+            if (Game.IsMissionActive || MomentoDoJogo.MotivoPraNaoAgir() != null
+                || !_fogoPerto.Pegou(Eu, agora, out Vector3 chao))
+                return false;
+
+            Acender(chao, agora, true);
+            return true;
+        }
+
+        private void Acender(Vector3 chao, int agora, bool deFogo)
+        {
             _atual = IncendioNoMato.Comecar(chao, agora, _sorte);
             _anunciado = false;
+            _nasceuDeFogo = deFogo;
             _interrupcao.Comecar();
             _espalhar.Reiniciar(agora);
-            Log.Info("Incêndio no mato começou em " + chao + ".");
+            Log.Info((deFogo ? "Fogo perto virou incêndio no mato em " : "Incêndio no mato começou em ") + chao + ".");
         }
 
         private bool AcharMato(Vector3 aqui, out Vector3 chao)
@@ -225,7 +271,9 @@ namespace GtaAcessivel
             _anunciado = true;
             _falhasSeguidas = 0;
             _avisouSemMato = false;
-            Fala.Pedir(Texto.De("Incêndio no mato, {0}.", Onde(_atual.Centro)));
+            Fala.Pedir(_nasceuDeFogo
+                ? Texto.De("O fogo pegou no mato, {0}.", Onde(_atual.Centro))
+                : Texto.De("Incêndio no mato, {0}.", Onde(_atual.Centro)));
         }
 
         private void Terminar(int agora, int minutosEntre)
@@ -245,6 +293,9 @@ namespace GtaAcessivel
 
         private void ApagarAtual()
         {
+            // O fogo que sobrar em volta do que acabou não pode acender outro logo em seguida.
+            if (_atual != null)
+                _fogoPerto.IgnorarEmVolta(_atual.Centro, IncendioNoMato.RaioMaximo + MargemDoQueAcabou, Game.GameTime);
             _atual?.ApagarTudo();
             _atual = null;
             _anunciado = false;

@@ -28,7 +28,7 @@ Ctrl+NumPad Barra liga e desliga. Desligado, as perguntas do que tem em volta e 
 
 No jogo: W, A, S e D andam, Shift corre, Espaço pula. No controle: analógico esquerdo, A pra correr, X pra pular.
 
-O mod avisa sozinho queda, água funda, veículo vindo na sua direção e quando você entra ou sai de um lugar fechado. Mergulhando, ele diz a profundidade a cada 2 metros e avisa quando você volta à superfície. Andando, ele diz quando o chão começa a subir ou a descer e quando volta a ficar plano. Passando perto de casa, de uma loja de armas, de um hospital ou de outro lugar útil do mapa, ele diz o nome e o lado. Se quiser saber das portas e dos itens perto, ligue no menu "Avisos a pé".
+O mod avisa sozinho queda, água funda, veículo vindo na sua direção e quando você entra ou sai de um lugar fechado. Mergulhando, ele diz a profundidade a cada 2 metros e avisa quando você volta à superfície. Andando, ele diz quando o chão começa a subir ou a descer e quando volta a ficar plano. Passando perto de casa, de uma loja de armas, de um hospital ou de outro lugar útil do mapa, ele diz o nome e o lado. Se quiser saber das portas e dos itens perto, ligue no menu "Avisos a pé". Lá também tem "Bipe até o item": um bipe que toca do lado do item mais perto e acelera conforme você chega, até o mod dizer "Colete aqui." ou "Dinheiro aqui.".
 
 ## Escolher um destino
 
@@ -91,6 +91,8 @@ Pra parar com segurança, use "Encostar o carro" no menu "Direção", se você e
 De caminhão, "Engatar o reboque mais perto", no menu "Piloto", leva você até o reboque parado mais perto e engata. Se não der, o mod diz onde está o engate do reboque.
 
 Quando o carro apanha, o mod diz a parte e quanto resta: "Motor, 48%." Ele avisa abaixo de 75%, 50%, 25% e 10%, pra lataria, motor e tanque. Desliga em "Dano do veículo", no menu "Avisos a pé".
+
+Carro vindo rápido de lado ou de trás pra bater no seu é avisado com duas notas do lado dele e "Veículo vindo, à esquerda.". O que vem pela frente é com o assistente. Desliga em "Trânsito dirigindo", no menu "Avisos a pé".
 
 ## Voar
 

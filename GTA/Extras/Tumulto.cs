@@ -12,7 +12,9 @@ namespace GtaAcessivel
     /// - BrigasDeRua, Briga e EscolhaDeBrigoes: as brigas e quem entra nelas.
     /// - OpcoesDoTumulto: quem briga, a intensidade e o que a polícia faz.
     /// - PoliciaDoTumulto, ChamadaDaPolicia e PrisaoDeBrigao: a polícia do tumulto.
-    /// - TirosNoTumulto: de onde vêm os tiros.
+    /// - TirosNoTumulto: de onde vêm os tiros, e quem sacou arma perto.
+    /// - BoletimDoTumulto: o resumo falado quando a situação muda.
+    /// - AlarmesDoTumulto: alarmes de carro disparando por perto.
     /// - GuardaDoTumulto: quando ele se desliga sozinho pra proteger o jogador.
     /// </summary>
     public sealed class Tumulto
@@ -46,6 +48,8 @@ namespace GtaAcessivel
         private readonly TirosNoTumulto _tiros;
         private readonly PoliciaDoTumulto _policia;
         private readonly GuardaDoTumulto _protecao = new GuardaDoTumulto();
+        private readonly BoletimDoTumulto _boletim = new BoletimDoTumulto();
+        private readonly AlarmesDoTumulto _alarmes = new AlarmesDoTumulto();
 
         private bool _ativo;
         private int _comecouEm;
@@ -84,6 +88,7 @@ namespace GtaAcessivel
             _falouBrigaDaFase = false;
             _procurado = false;
             _semBriga.Zerar();
+            _boletim.Zerar();
             _comecouEm = Game.GameTime;
             _interrupcao.Comecar();
             _protecao.Comecar(Eu);
@@ -136,17 +141,25 @@ namespace GtaAcessivel
             {
                 SubirDeFase(agora);
                 ManterBrigas(agora);
-                if (!calado)
+                if (!calado && Opcoes.ComentarioDoTumulto != ComentarioDoTumulto.Desligado)
                     Narrar(agora);
             }
 
             if (_xingamento.Passou(agora))
                 AlguemXinga();
 
-            _policia.Tick(Eu, _brigas, _fase, Opcoes.PoliciaNoTumulto, _procurado, calado, agora);
+            // Desligar a opção no meio do tumulto cala na hora o que já está tocando.
+            if (Opcoes.AlarmesNoTumulto)
+                _alarmes.Tick(Eu, _fase, agora);
+            else
+                _alarmes.Desfazer();
+
+            _policia.Tick(Eu, _brigas, _fase, Opcoes.PoliciaNoTumulto, _procurado, calado,
+                Opcoes.ComentarioDoTumulto == ComentarioDoTumulto.Desligado, agora);
 
             // Mesmo calado: tiro por perto é perigo. Os estalos são som de combate, no volume dele.
-            _tiros.Tick(Eu, Numeros.Limitar01(Configuracao.Atual.Combate.Volume), agora);
+            bool policiaDoTumulto = Opcoes.PoliciaNoTumulto != PoliciaNoTumulto.Nenhuma && !_procurado;
+            _tiros.Tick(Eu, Numeros.Limitar01(Configuracao.Atual.Combate.Volume), policiaDoTumulto, agora);
         }
 
         /// <summary>Para sem falar e devolve todo mundo ao que era.</summary>
@@ -158,6 +171,8 @@ namespace GtaAcessivel
             Limpeza.Tentar("a polícia do tumulto", _policia.Desfazer);
             Limpeza.Tentar("as brigas do tumulto", _brigas.Desfazer);
             Limpeza.Tentar("o aviso de tiros do tumulto", _tiros.Zerar);
+            Limpeza.Tentar("os alarmes de carro do tumulto", _alarmes.Desfazer);
+            _boletim.Zerar();
         }
 
         /// <summary>
@@ -305,6 +320,36 @@ namespace GtaAcessivel
             AnunciarFase();
             AvisarBrigas(agora);
             AvisarFaltaDeBrigas(agora);
+            DarBoletim(agora);
+        }
+
+        /// <summary>Comentário de fundo: só com o leitor quieto, e só se algum número mudou.</summary>
+        private void DarBoletim(int agora)
+        {
+            if (Fala.Ocupada)
+                return;
+
+            ComentarioDoTumulto nivel = Opcoes.ComentarioDoTumulto;
+            NumerosDoTumulto numeros = NumerosDeAgora();
+            if (!_boletim.Merece(numeros, nivel, agora))
+                return;
+
+            string brigaMaisPerto = nivel == ComentarioDoTumulto.Detalhado ? BrigaMaisPerto() : null;
+            Fala.Pedir(BoletimDoTumulto.Montar(numeros, nivel, brigaMaisPerto), PrioridadeDaFala.Ambiente,
+                () => _boletim.Lembrar(numeros, agora));
+        }
+
+        private NumerosDoTumulto NumerosDeAgora()
+        {
+            List<Briga> acontecendo = _brigas.Acontecendo.ToList();
+            Ped maisPerto = MaisPerto(acontecendo);
+            return new NumerosDoTumulto
+            {
+                Brigas = acontecendo.Count,
+                Caidos = _brigas.Caidos,
+                Armados = _tiros.QuantosArmados,
+                BrigaMaisPerto = maisPerto == null ? -1f : Distancia(maisPerto),
+            };
         }
 
         /// <summary>Sobe mesmo calado, pra a situação e o número de brigas não ficarem pra trás.</summary>

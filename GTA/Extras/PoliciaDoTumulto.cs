@@ -42,8 +42,9 @@ namespace GtaAcessivel
 
         /// <param name="procurado">Com estrela, a polícia é do jogador: nada de chamada nem de prisão de brigão.</param>
         /// <param name="calado">Não anuncia agora; o que acontece continua acontecendo.</param>
+        /// <param name="semComentario">O comentário do tumulto está desligado: só a falha é falada.</param>
         public void Tick(Ped jogador, BrigasDeRua brigas, int fase, PoliciaNoTumulto modo, bool procurado, bool calado,
-            int agora)
+            bool semComentario, int agora)
         {
             if (!_intervalo.Passou(agora))
                 return;
@@ -54,11 +55,12 @@ namespace GtaAcessivel
                 return;
             }
 
-            Chamar(jogador, brigas, fase, calado, agora);
-            AvisarChegada(jogador, brigas, calado);
+            bool semAnuncio = calado || semComentario;
+            Chamar(jogador, brigas, fase, calado, semAnuncio, agora);
+            AvisarChegada(jogador, brigas, semAnuncio);
 
             if (modo == PoliciaNoTumulto.PrendeBrigoes)
-                Prender(jogador, brigas, calado, agora);
+                Prender(jogador, brigas, semAnuncio, agora);
             else
                 _prisao.Cancelar();
         }
@@ -87,7 +89,9 @@ namespace GtaAcessivel
             _chegou = false;
         }
 
-        private void Chamar(Ped jogador, BrigasDeRua brigas, int fase, bool calado, int agora)
+        /// <param name="calado">Cala até a falha: o menu de pausa está aberto.</param>
+        /// <param name="semAnuncio">Cala o andamento, mas a falha da chamada ainda é dita.</param>
+        private void Chamar(Ped jogador, BrigasDeRua brigas, int fase, bool calado, bool semAnuncio, int agora)
         {
             if (fase < FaseDaPrimeiraChamada || !_chamada.PodeChamar(agora))
                 return;
@@ -113,7 +117,7 @@ namespace GtaAcessivel
 
             // Só a primeira chamada é falada; as seguintes são a mesma polícia de sempre.
             _avisouChamada = true;
-            if (!calado)
+            if (!semAnuncio)
                 Fala.Pedir(Texto.De("Polícia chamada pro tumulto. Ela vem pra {0}.",
                     TextoDePosicao.NoChaoAte(_chamada.Ponto)));
         }

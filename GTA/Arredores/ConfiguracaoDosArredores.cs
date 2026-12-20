@@ -15,6 +15,9 @@ namespace GtaAcessivel
         /// <summary>Avisa veículo vindo rápido na sua direção.</summary>
         public bool AvisarVeiculoVindo { get; set; } = true;
 
+        /// <summary>Dirigindo, avisa veículo vindo rápido de lado ou de trás pra bater no seu.</summary>
+        public bool AvisarTransito { get; set; } = true;
+
         /// <summary>Fala quando você entra ou sai de lugar fechado.</summary>
         public bool AvisarLugarFechado { get; set; } = true;
 
@@ -26,6 +29,9 @@ namespace GtaAcessivel
 
         /// <summary>Fala os itens de pegar que aparecem perto.</summary>
         public bool AvisarItens { get; set; } = false;
+
+        /// <summary>Bipe que guia até o item de pegar mais perto, até 20 metros, e diz o item a 2 metros.</summary>
+        public bool GuiarAteItem { get; set; } = false;
 
         /// <summary>Fala casa, hospital, loja de armas e outros lugares do mapa quando você passa perto.</summary>
         public bool AvisarLugaresUteis { get; set; } = true;

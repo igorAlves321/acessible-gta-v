@@ -9,8 +9,12 @@ namespace GtaAcessivel
     public partial class ModPrincipal
     {
         private const int IntervaloDoVeiculoVindoMs = 200;
+        private const float VelocidadeDeQuemAtropela = 6f; // m/s, uns 22 km/h
+        private const float SegundosAteAtropelar = 2.5f;
+        private const float FolgaDoCorpo = 0.6f;
 
-        private readonly DetectorDeVeiculoVindo _detectorDeVeiculo = new DetectorDeVeiculoVindo();
+        private readonly DetectorDeVeiculoVindo _detectorDeVeiculo =
+            new DetectorDeVeiculoVindo(VelocidadeDeQuemAtropela, SegundosAteAtropelar, FolgaDoCorpo);
         private readonly Intervalo _buscaDeVeiculoVindo = new Intervalo(IntervaloDoVeiculoVindoMs);
 
         private void TickVeiculoVindo()
@@ -29,7 +33,7 @@ namespace GtaAcessivel
                 PrioridadeDaFala.Critica);
         }
 
-        /// <summary>Uma palavra só: num atropelamento não dá tempo de ouvir o modelo.</summary>
+        /// <summary>Uma palavra só: numa batida não dá tempo de ouvir o modelo.</summary>
         private static string NomeCurto(Vehicle veiculo)
         {
             switch (veiculo.ClassType)

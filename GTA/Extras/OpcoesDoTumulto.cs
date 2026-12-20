@@ -37,6 +37,20 @@ namespace GtaAcessivel
         PrendeBrigoes,
     }
 
+    /// <summary>O quanto o mod comenta o andamento do tumulto. Perigo pra você é falado em qualquer um.</summary>
+    [JsonConverter(typeof(StringEnumConverter))]
+    public enum ComentarioDoTumulto
+    {
+        /// <summary>Só o que é perigo pra você: tiros, arma sacada perto, quem se vira contra você.</summary>
+        Desligado,
+
+        /// <summary>Fases, brigas novas e um boletim curto (brigando e caídos) quando muda.</summary>
+        Breve,
+
+        /// <summary>O breve, e o boletim diz também quantos estão armados e onde está a briga mais perto.</summary>
+        Detalhado,
+    }
+
     /// <summary>As escolhas do tumulto em palavras, e o que cada uma deixa entrar.</summary>
     public static class OpcoesDoTumulto
     {
@@ -70,6 +84,16 @@ namespace GtaAcessivel
                 case PoliciaNoTumulto.VemAoLocal: return Texto.De("vem ao local");
                 case PoliciaNoTumulto.PrendeBrigoes: return Texto.De("prende brigões");
                 default: return Texto.De("nenhuma");
+            }
+        }
+
+        public static string Nome(ComentarioDoTumulto comentario)
+        {
+            switch (comentario)
+            {
+                case ComentarioDoTumulto.Desligado: return Texto.De("desligado");
+                case ComentarioDoTumulto.Detalhado: return Texto.De("detalhado");
+                default: return Texto.De("breve");
             }
         }
 

@@ -26,11 +26,26 @@ namespace GtaAcessivel
                 Opcoes.PoliciaNoTumulto = valor;
                 Configuracao.Atual.Salvar();
             }, OpcoesDoTumulto.Nome),
+            ItemDeMenu.Escolha("Comentário do tumulto", () => Opcoes.ComentarioDoTumulto, valor =>
+            {
+                Opcoes.ComentarioDoTumulto = valor;
+                Configuracao.Atual.Salvar();
+            }, OpcoesDoTumulto.Nome),
+            ItemDeMenu.Opcao("Alarmes de carro no tumulto", () => Opcoes.AlarmesNoTumulto, ligado =>
+            {
+                Opcoes.AlarmesNoTumulto = ligado;
+                Configuracao.Atual.Salvar();
+            }),
             new ItemDeMenu("Fogo mais perto", ApagadorDeFogo.MaisPerto),
             ItemDeMenu.Comando("Apagar fogo em volta", apagador.Apagar),
             ItemDeMenu.Opcao("Aviso de fogo", () => Opcoes.AvisarFogo, MudarAvisoDeFogo),
             ItemDeMenu.Opcao("Incêndios florestais", () => Opcoes.IncendiosFlorestais, MudarIncendiosFlorestais,
                 LembreteDosIncendios),
+            ItemDeMenu.Opcao("Fogo perto vira incêndio", () => Opcoes.FogoPertoViraIncendio, ligado =>
+            {
+                Opcoes.FogoPertoViraIncendio = ligado;
+                Configuracao.Atual.Salvar();
+            }, LembreteDoFogoPerto),
             new ItemDeMenu("Incêndio mais perto", incendios.MaisPerto));
 
         private static void MudarAvisoDeFogo(bool ligado)
@@ -43,6 +58,11 @@ namespace GtaAcessivel
         {
             Opcoes.IncendiosFlorestais = ligado;
             Configuracao.Atual.Salvar();
+        }
+
+        private static string LembreteDoFogoPerto()
+        {
+            return Opcoes.FogoPertoViraIncendio ? Texto.De("Só no campo, onde tiver mato em volta do fogo.") : "";
         }
 
         private static string LembreteDosIncendios()

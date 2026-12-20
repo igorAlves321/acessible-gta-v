@@ -26,6 +26,9 @@ namespace GtaAcessivel
         /// <summary>Quem não quis brigar, ou se virou contra o jogador, não entra de novo.</summary>
         private readonly HashSet<int> _recusados = new HashSet<int>();
 
+        /// <summary>Quem morreu numa briga do tumulto. Guardado pelo handle, porque o corpo some do mundo.</summary>
+        private readonly HashSet<int> _caidos = new HashSet<int>();
+
         private RelationshipGroup _umLado;
         private RelationshipGroup _outroLado;
         private bool _temLados;
@@ -34,6 +37,9 @@ namespace GtaAcessivel
         public List<Ped> Disponiveis { get; private set; } = new List<Ped>();
 
         public IEnumerable<Briga> Acontecendo => _brigas.Where(b => !b.Acabou && b.Acontecendo);
+
+        /// <summary>Quantos morreram nas brigas desde o começo do tumulto.</summary>
+        public int Caidos => _caidos.Count;
 
         public void Comecar(Ped jogador)
         {
@@ -122,6 +128,7 @@ namespace GtaAcessivel
                 FecharSemParar(_brigas[_brigas.Count - 1]);
 
             _recusados.Clear();
+            _caidos.Clear();
             Disponiveis.Clear();
             if (!_temLados)
                 return;
@@ -145,6 +152,7 @@ namespace GtaAcessivel
         {
             if (briga.Acabou || EstaLonge(briga.Um, jogador) || EstaLonge(briga.Outro, jogador))
             {
+                AnotarCaidos(briga);
                 Fechar(briga);
                 return;
             }
@@ -162,6 +170,16 @@ namespace GtaAcessivel
             _recusados.Add(briga.Outro.Handle);
             Log.Info("Tumulto: uma dupla não brigou depois de " + OrdensAteDesistir + " ordens.");
             Fechar(briga);
+        }
+
+        /// <summary>IsDead também vale pra quem só sumiu do mundo: só conta quem ainda está lá, morto.</summary>
+        private void AnotarCaidos(Briga briga)
+        {
+            foreach (Ped pessoa in new[] { briga.Um, briga.Outro })
+            {
+                if (pessoa.Exists() && pessoa.IsDead)
+                    _caidos.Add(pessoa.Handle);
+            }
         }
 
         private void Fechar(Briga briga)

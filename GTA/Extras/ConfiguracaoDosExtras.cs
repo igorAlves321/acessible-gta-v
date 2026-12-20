@@ -18,6 +18,9 @@ namespace GtaAcessivel
         /// <summary>Minutos entre o fim de um incêndio no mato e a procura do próximo, de 1 a 60.</summary>
         public int MinutosEntreIncendios { get; set; } = 5;
 
+        /// <summary>Fogo de verdade a até 150 metros (molotov, carro, explosão) que pega no mato vira incêndio que se espalha. Vem desligado.</summary>
+        public bool FogoPertoViraIncendio { get; set; }
+
         /// <summary>Quem entra nas brigas do tumulto. Gangue e polícia podem estar armadas.</summary>
         public QuemBriga QuemBrigaNoTumulto { get; set; } = QuemBriga.SoCivis;
 
@@ -26,5 +29,11 @@ namespace GtaAcessivel
 
         /// <summary>Se a polícia vem às brigas, e se prende brigões.</summary>
         public PoliciaNoTumulto PoliciaNoTumulto { get; set; } = PoliciaNoTumulto.Nenhuma;
+
+        /// <summary>O quanto o mod comenta o tumulto: fases, brigas e o boletim quando a situação muda.</summary>
+        public ComentarioDoTumulto ComentarioDoTumulto { get; set; } = ComentarioDoTumulto.Breve;
+
+        /// <summary>Durante o tumulto, alarmes disparam em carros parados entre 25 e 70 metros.</summary>
+        public bool AlarmesNoTumulto { get; set; } = true;
     }
 }

@@ -205,6 +205,13 @@ Porta {0}=Door {0}
 Item pra pegar=Item to pick up
 {0} pra pegar={0} to pick up
 
+# Arredores/ItensNoChao
+Pacote=Package
+
+# Arredores/BipeAteOItem
+{0} aqui.={0} here.
+Item=Item
+
 # Arredores/AvisoDeVeiculoVindo
 {0} vindo, {1}.={0} coming, {1}.
 Moto=Motorcycle
@@ -217,9 +224,11 @@ Avisos a pé=On-foot alerts
 Queda=Drop
 Água=Water
 Veículo vindo=Approaching vehicle
+Trânsito dirigindo=Traffic while driving
 Lugar fechado=Indoors
 Escada de mão=Ladder
 Itens=Items
+Bipe até o item=Beep to the item
 Lugares úteis=Useful places
 Ladeira=Slope
 Profundidade=Depth
@@ -508,6 +517,7 @@ tumulto geral=full riot
 # Extras/IncendiosFlorestais
 Incêndios florestais desligados.=Wildfires turned off.
 Incêndio no mato, {0}.=Brush fire, {0}.
+O fogo pegou no mato, {0}.=The fire caught the brush, {0}.
 Incêndio no mato apagado: {0}.=Brush fire put out: {0}.
 O incêndio no mato apagou.=The brush fire has burned out.
 Incêndios florestais: nenhum mato por perto. O próximo espera você ir pro campo.=Wildfires: no brush nearby. The next one waits until you go to the countryside.
@@ -538,6 +548,7 @@ Tumulto sem brigas: pouca gente na rua aqui.=Riot with no fights: few people on 
 Tumulto sem brigas: as pessoas por perto não estão brigando.=Riot with no fights: the people nearby are not fighting.
 
 # Extras/TirosNoTumulto
+Alguém sacou arma: {0}.=Someone drew a gun: {0}.
 Tiros: {0}.=Gunfire: {0}.
 
 # Extras/OpcoesDoTumulto
@@ -556,6 +567,11 @@ Intensidade do tumulto=Riot intensity
 
 vem ao local=comes to the scene
 prende brigões=arrests rioters
+
+breve=brief
+detalhado=detailed
+Comentário do tumulto=Riot commentary
+Alarmes de carro no tumulto=Car alarms in the riot
 Polícia no tumulto=Police at the riot
 
 # Extras/PoliciaDoTumulto
@@ -581,6 +597,16 @@ polícia no local=police on the scene
 polícia a caminho=police on the way
 polícia já veio, nova chamada em breve=police already came, another call soon
 polícia ainda não chamada=police not called yet
+
+# Extras/BoletimDoTumulto
+1 pessoa no chão=1 person on the ground
+{0} pessoas no chão={0} people on the ground
+nenhuma briga agora=no fights right now
+1 briga em andamento=1 fight going on
+{0} brigas em andamento={0} fights going on
+{0} com arma de fogo={0} holding a gun
+a mais próxima: {0}=closest one: {0}
+Novidade no tumulto: {0}.=Crowd update: {0}.
 
 # Extras/GuardaDoTumulto
 gente do tumulto atacou você {0} vezes em um minuto=people in the riot attacked you {0} times in one minute
@@ -908,6 +934,8 @@ Aviso de fogo=Fire alert
 Incêndios florestais=Wildfires
 Incêndio mais perto=Nearest wildfire
 O primeiro começa em meio minuto, se tiver mato por perto.=The first one starts in half a minute, if there is brush nearby.
+Fogo perto vira incêndio=Nearby fire becomes a wildfire
+Só no campo, onde tiver mato em volta do fogo.=Only in the countryside, where there is brush around the fire.
 
 # Menu/MenuDeConsumo
 Comer, beber e fumar=Eat, drink and smoke
