@@ -105,6 +105,7 @@
 - Tumulto, "prende brigões": quando a prisão não acontece (o policial ou o brigão some, ou passam 30 segundos), o mod diz "A polícia desistiu da prisão." O policial agora segura a ordem de prender até o fim.
 - Tumulto, polícia: se o jogo recusar a chamada das viaturas, o mod diz uma vez "A polícia não pôde ser chamada agora." e tenta de novo um minuto depois, em vez de tentar a cada segundo.
 - Tumulto: os estalos do aviso de tiros seguem o volume do combate (`Combate.Volume`, 0,5 de fábrica, antes fixo em 0,45). Com volume zero, fica só a fala.
+- Tumulto: a fase sobe mesmo com o menu de pausa aberto, então "Situação do tumulto" e o número de brigas não ficam pra trás. A fase que subiu com o menu aberto é dita quando ele fecha.
 
 ## 0.1.0 (não testada no jogo)
 

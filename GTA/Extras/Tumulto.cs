@@ -50,6 +50,7 @@ namespace GtaAcessivel
         private bool _ativo;
         private int _comecouEm;
         private int _fase;
+        private int _faseAnunciada;
         private bool _falouBrigaDaFase;
         private bool _procurado;
 
@@ -79,6 +80,7 @@ namespace GtaAcessivel
             }
 
             _fase = 0;
+            _faseAnunciada = 0;
             _falouBrigaDaFase = false;
             _procurado = false;
             _semBriga.Zerar();
@@ -132,6 +134,7 @@ namespace GtaAcessivel
 
             if (_manutencao.Passou(agora))
             {
+                SubirDeFase(agora);
                 ManterBrigas(agora);
                 if (!calado)
                     Narrar(agora);
@@ -187,7 +190,7 @@ namespace GtaAcessivel
             return pessoa == null ? Texto.De("nenhuma") : _descrever(pessoa);
         }
 
-        /// <summary>A fase que o jogador já ouviu: a seguinte é contada a partir do começo do tumulto.</summary>
+        /// <summary>Quanto falta pra fase seguinte, contado a partir do começo do tumulto.</summary>
         private string ProximaFase()
         {
             if (_fase + 1 >= FaseDoTumulto.Todas.Length)
@@ -299,11 +302,12 @@ namespace GtaAcessivel
 
         private void Narrar(int agora)
         {
-            SubirDeFase(agora);
+            AnunciarFase();
             AvisarBrigas(agora);
             AvisarFaltaDeBrigas(agora);
         }
 
+        /// <summary>Sobe mesmo calado, pra a situação e o número de brigas não ficarem pra trás.</summary>
         private void SubirDeFase(int agora)
         {
             int nova = FaseDoTumulto.IndiceEm(agora - _comecouEm);
@@ -313,6 +317,15 @@ namespace GtaAcessivel
             _fase = nova;
             _falouBrigaDaFase = false;
             _semBriga.Zerar();
+        }
+
+        /// <summary>A fase que subiu com o menu de pausa aberto é dita assim que ele fecha.</summary>
+        private void AnunciarFase()
+        {
+            if (_faseAnunciada == _fase)
+                return;
+
+            _faseAnunciada = _fase;
             Fala.Pedir(Texto.De("Tumulto, {0}.", DescreverFase()));
         }
 
