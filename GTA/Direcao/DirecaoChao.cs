@@ -49,6 +49,12 @@ namespace GtaAcessivel
         /// <summary>Mais devagar que isso, em m/s, o rumo muda pouco e a conta da curva vira ruído.</summary>
         private const float VelocidadeParaMedirCurva = 2f;
 
+        /// <summary>Leitura do rumo mais velha que isso (menu aberto, frames lentos) não diz a curva de agora.</summary>
+        private const int RumoVelhoDemaisMs = 3 * IntervaloDoChaoMs;
+
+        /// <summary>O chão logo depois do obstáculo ainda conta, em metros: o teste da frente mede até a face dele.</summary>
+        private const float AlemDoObstaculo = 1f;
+
         private readonly Intervalo _leituraDoChao = new Intervalo(IntervaloDoChaoMs);
         private readonly Persistencia _aguaNoCaminho = new Persistencia();
         private readonly Persistencia _quedaNoCaminho = new Persistencia();
@@ -122,7 +128,7 @@ namespace GtaAcessivel
 
             // Atrás da parede ou do carro que o freio automático já vê, o chão não importa: o carro para antes.
             if (!deRe && Game.GameTime <= _resultadoValidoAte)
-                alcance = Math.Min(alcance, _distanciaAoObstaculo + 1f);
+                alcance = Math.Min(alcance, _distanciaAoObstaculo + AlemDoObstaculo);
 
             bool procurarAgua = _config.Direcao.AvisarAguaAFrente && !AndaNaAgua(veiculo);
             _perigoDoChao = ChaoNoCaminho.Olhar(partida, rumo, CurvaDoCarro(veiculo, velocidade), alcance,
@@ -143,19 +149,20 @@ namespace GtaAcessivel
         {
             int agora = Game.GameTime;
             float rumo = veiculo.Heading;
-            float segundos = (agora - _rumoLidoEm) / 1000f;
+            int passou = agora - _rumoLidoEm;
             float virou = (rumo - _rumoAnteriorDoChao + 540f) % 360f - 180f;
             _rumoAnteriorDoChao = rumo;
             _rumoLidoEm = agora;
 
             float rapidez = Math.Abs(velocidade);
-            if (segundos <= 0f || segundos > 3f * IntervaloDoChaoMs / 1000f || rapidez < VelocidadeParaMedirCurva)
+            if (passou <= 0 || passou > RumoVelhoDemaisMs || rapidez < VelocidadeParaMedirCurva)
             {
                 _curvaDoCarro = 0f;
                 return 0f;
             }
 
             // De ré o carro anda pro lado contrário, mas o caminho vira pro mesmo lado que o rumo.
+            float segundos = passou / 1000f;
             float medida = Numeros.Limitar(virou / segundos / rapidez, -CurvaMaximaGrausPorMetro, CurvaMaximaGrausPorMetro);
             _curvaDoCarro = (_curvaDoCarro + medida) / 2f; // meia a meia com a anterior: tira o tremor da leitura
             return _curvaDoCarro;

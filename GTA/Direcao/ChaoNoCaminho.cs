@@ -82,8 +82,11 @@ namespace GtaAcessivel
                 return PerigoNoCaminho.Nenhum;
             Vector3 aqui = new Vector3(partida.X, partida.Y, chaoDaPartida);
 
-            for (float andado = passo; andado <= alcance + 0.01f; andado += passo)
+            int passos = Math.Max(1, (int)Math.Round(alcance / passo));
+            for (int i = 1; i <= passos; i++)
             {
+                float andado = i * passo;
+
                 // O rumo do meio do passo: assim o arco não fica sempre por dentro da curva.
                 Vector3 direcao = Geometria.DirecaoDoHeading(rumo + curva * (andado - passo / 2f));
                 Vector3 proximo = aqui + direcao * passo;
