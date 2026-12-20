@@ -82,6 +82,7 @@ nos avisos de fim de missão=in the mission end alerts
 na roda de personagens=in the character wheel
 no leitor de celular=in the phone reader
 no radar=in the radar
+na vista da câmera=in the camera view
 nos extras=in the extras
 no combate=in combat
 nos avisos a pé=in the on-foot alerts
@@ -102,6 +103,24 @@ Continuo com a configuração de antes.=Keeping the previous settings.
 
 # ProtecaoOnline
 Atenção: não é possível jogar online com o mod ligado. O Script Hook V vai fechar o jogo.=Warning: you cannot play online with the mod on. Script Hook V will close the game.
+
+# Vista/CentroDaCamera e Vista/DescricaoNaVista
+O que está no centro da tela=What is at the center of the screen
+Algo=Something
+morta=dead
+Alvo amarelo=Yellow target
+Alvo azul=Blue target
+Alvo vermelho=Red target
+Alvo verde=Green target
+um pouco à direita=a little to the right
+um pouco à esquerda=a little to the left
+um pouco acima=a little above
+um pouco abaixo=a little below
+Nada no centro até {0}.=Nothing at the center up to {0}.
+Água, {0}.=Water, {0}.
+Chão, {0}.=Ground, {0}.
+Teto, {0}.=Ceiling, {0}.
+Parede, {0}.=Wall, {0}.
 
 # Proximidades
 Veículos=Vehicles
