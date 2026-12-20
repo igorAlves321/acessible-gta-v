@@ -181,6 +181,7 @@ Andando a pé, o mod avisa sozinho:
 - **Profundidade**, mergulhando: "4 metros de profundidade" a cada 2 metros, e "Na superfície" quando você volta.
 - **Ladeira**, andando: "Subida", "Descida", "Subida íngreme", "Descida íngreme" e "Chão plano" quando volta ao plano. Escada também conta.
 - **Portas e itens de pegar por perto**, desligados de fábrica. Arma no chão é dita pelo nome; vida, colete, dinheiro, munição e pacote, pelo tipo ("Colete pra pegar, 4 metros, à esquerda"). Item que o mod não reconhece é "Item pra pegar".
+- **Bipe até o item**, desligado de fábrica: um bipe agudo e curto guia até o item de pegar mais perto, a até 20 metros. Ele toca do lado do fone em que o item está, fica mais grave quando o item está atrás e repete mais rápido conforme você chega. A 2 metros, o mod diz o item ("Colete aqui.") e o bipe para. Pegou o item ou se afastou, ele para sozinho.
 - **Lugares úteis**, ao passar a 40 metros: casa, loja de armas, hospital, delegacia, lojas, oficina, garagem e os outros do menu "Teleporte". Fala o nome, a distância e o lado, uma vez cada, sem interromper o leitor.
 
 No veículo, ele avisa quando a lataria, o motor ou o tanque cai abaixo de 75%, 50%, 25% e 10% ("Motor, 48%."). E, a pé ou no veículo, com estrela de procurado, diz quantos policiais e helicópteros da polícia estão por perto quando o número muda ("4 policiais por perto. 1 helicóptero da polícia.").
@@ -493,6 +494,7 @@ O `gtaAcessivel.json` fica assim:
     "AvisarEscadaDeMao": true,
     "AvisarPortas": false,
     "AvisarItens": false,
+    "GuiarAteItem": false,
     "AvisarLugaresUteis": true,
     "AvisarLadeira": true,
     "AvisarProfundidade": true,
@@ -550,7 +552,7 @@ O `gtaAcessivel.json` fica assim:
 - **Controle:** `Ligado: false` desliga o menu pelo controle. `Atalho` são os botões que abrem o menu do mod. Segure o primeiro e aperte o outro. Valem R1, R2, R3, L1, L2, L3, A, B, X, Y e os nomes do Xbox (RB, RT, RS, LB, LT, LS).
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
 - **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. O resto liga e desliga cada aviso, e também está no menu.
-- **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `VolumeDosTons` vai de 0 a 1. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
+- **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `GuiarAteItem` liga o bipe até o item. `VolumeDosTons` vai de 0 a 1 e vale também pra ele. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
 - **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
 - **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1. `MinutosEntreIncendios` é a espera entre um incêndio no mato e o próximo, de 1 a 60.
 - **Voos:** `JogadorPilota` com `true` põe você no banco do piloto nos voos de avião.

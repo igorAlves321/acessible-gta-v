@@ -176,6 +176,10 @@ Item pra pegar=Item to pick up
 # Arredores/ItensNoChao
 Pacote=Package
 
+# Arredores/BipeAteOItem
+{0} aqui.={0} here.
+Item=Item
+
 # Arredores/AvisoDeVeiculoVindo
 {0} vindo, {1}.={0} coming, {1}.
 Moto=Motorcycle
@@ -191,6 +195,7 @@ Veículo vindo=Approaching vehicle
 Lugar fechado=Indoors
 Escada de mão=Ladder
 Itens=Items
+Bipe até o item=Beep to the item
 Lugares úteis=Useful places
 Ladeira=Slope
 Profundidade=Depth

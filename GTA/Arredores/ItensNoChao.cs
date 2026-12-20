@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
 using GTA;
+using GTA.Math;
 
 namespace GtaAcessivel
 {
@@ -51,6 +53,19 @@ namespace GtaAcessivel
 
         private static Dictionary<int, TipoDeItem> _tipoPorModelo;
         private static readonly HashSet<int> _desconhecidosAnotados = new HashSet<int>();
+
+        /// <summary>Os itens de pegar que dá pra ver no raio, em metros. Arma largada também conta.</summary>
+        public static IEnumerable<Prop> Perto(Vector3 aqui, float raio)
+        {
+            return World.GetNearbyPickupObjects(aqui, raio)
+                .Where(objeto => objeto != null && objeto.Exists() && objeto.IsVisible);
+        }
+
+        /// <summary>O item de pegar mais perto no raio, em metros, ou null.</summary>
+        public static Prop MaisPerto(Vector3 aqui, float raio)
+        {
+            return Perto(aqui, raio).OrderBy(item => item.Position.DistanceTo(aqui)).FirstOrDefault();
+        }
 
         /// <summary>"Vida", "Colete", "Dinheiro"... já traduzido, ou null se o modelo não está na lista.</summary>
         public static string Nome(Prop objeto)

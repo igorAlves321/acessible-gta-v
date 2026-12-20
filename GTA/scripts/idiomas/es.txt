@@ -176,6 +176,10 @@ Item pra pegar=Objeto para recoger
 # Arredores/ItensNoChao
 Pacote=Paquete
 
+# Arredores/BipeAteOItem
+{0} aqui.={0} aquí.
+Item=Objeto
+
 # Arredores/AvisoDeVeiculoVindo
 {0} vindo, {1}.=Viene {0}, {1}.
 Moto=Moto
@@ -191,6 +195,7 @@ Veículo vindo=Vehículo que viene
 Lugar fechado=Interiores
 Escada de mão=Escalera de mano
 Itens=Objetos para recoger
+Bipe até o item=Pitido hasta el objeto
 Lugares úteis=Lugares útiles
 Ladeira=Pendiente
 Profundidade=Profundidad

@@ -1,7 +1,7 @@
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Os três tons dos perigos a pé. O radar usa bipes de até 60 ms quase sem
+    /// Os tons dos perigos a pé e o bipe que guia até o item. O radar usa bipes de até 60 ms quase sem
     /// deslizar, e o bipe do alvo é uma nota reta curta: estes são longos, ou
     /// deslizam muito, pra não se confundirem. Os do assistente só tocam no carro.
     /// </summary>
@@ -40,6 +40,19 @@ namespace GtaAcessivel
             tom.Atraso = 0.17f;
             TocarNosArredores(tom);
         }
+
+        /// <summary>
+        /// Um "plim" agudo, curto e que sobe um pouco, do lado do item. Mais grave
+        /// quando o item fica pra trás, porque o lado do fone não diz frente ou trás.
+        /// </summary>
+        private void TocarBipeDoItem(float lado, bool atras) => TocarNosArredores(new Tom
+        {
+            Frequencia = atras ? 1100f : 1800f,
+            FrequenciaFinal = atras ? 1300f : 2100f,
+            Duracao = 0.07f,
+            Lado = lado,
+            Onda = FormaDeOnda.Seno,
+        });
 
         private void TocarNosArredores(Tom tom)
         {

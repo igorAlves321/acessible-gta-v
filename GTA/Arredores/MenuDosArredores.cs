@@ -15,6 +15,7 @@ namespace GtaAcessivel
             Opcao("Escada de mão", () => Opcoes.AvisarEscadaDeMao, valor => Opcoes.AvisarEscadaDeMao = valor),
             Opcao("Portas", () => Opcoes.AvisarPortas, valor => Opcoes.AvisarPortas = valor),
             Opcao("Itens", () => Opcoes.AvisarItens, valor => Opcoes.AvisarItens = valor),
+            Opcao("Bipe até o item", () => Opcoes.GuiarAteItem, valor => Opcoes.GuiarAteItem = valor),
             Opcao("Lugares úteis", () => Opcoes.AvisarLugaresUteis, valor => Opcoes.AvisarLugaresUteis = valor),
             Opcao("Ladeira", () => Opcoes.AvisarLadeira, valor => Opcoes.AvisarLadeira = valor),
             Opcao("Profundidade", () => Opcoes.AvisarProfundidade, valor => Opcoes.AvisarProfundidade = valor),

@@ -48,9 +48,7 @@ namespace GtaAcessivel
 
         private void AvisarItemPerto(Vector3 aqui)
         {
-            Prop item = _itensAvisados.MaisPertoNova(
-                World.GetNearbyPickupObjects(aqui, _itensAvisados.RaioDaBusca)
-                    .Where(objeto => objeto != null && objeto.Exists() && objeto.IsVisible), aqui);
+            Prop item = _itensAvisados.MaisPertoNova(ItensNoChao.Perto(aqui, _itensAvisados.RaioDaBusca), aqui);
 
             if (item != null)
                 FalarCoisaPerto(_itensAvisados, item, DescreverItem(item));
