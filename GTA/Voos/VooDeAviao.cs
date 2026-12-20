@@ -66,8 +66,7 @@ namespace GtaAcessivel
         private const int LeiturasParado = 2;
         private const int LimiteParaDescerMs = 10000;
 
-        private readonly Action<DestinoDeTeleporte> _teleportar;
-        private readonly Func<bool> _teleportando;
+        private readonly Teleporte _teleporte;
         private readonly bool _jogadorPilota;
         private readonly Pista _origem;
         private CargaDeModelo _cargaDoAviao;
@@ -80,13 +79,12 @@ namespace GtaAcessivel
         private int _leiturasParado;
 
         public VooDeAviao(Pista origem, Pista destino, bool jogadorPilota,
-            Action<DestinoDeTeleporte> teleportar, Func<bool> teleportando)
+            Teleporte teleporte)
         {
             _origem = origem;
             _destino = destino;
             _jogadorPilota = jogadorPilota;
-            _teleportar = teleportar;
-            _teleportando = teleportando;
+            _teleporte = teleporte;
         }
 
         public Pista Destino => _destino;
@@ -127,7 +125,7 @@ namespace GtaAcessivel
             if (Geometria.Distancia2D(Game.Player.Character.Position, partida) > PertoDaPista)
             {
                 Vector3 lado = Geometria.ADireitaDe(_origem.Rumo) * AoLadoDaPista;
-                _teleportar(new DestinoDeTeleporte(_origem.NomeFalado, partida + lado, true, false));
+                _teleporte.Iniciar(new DestinoDeTeleporte(_origem.NomeFalado, partida + lado, true, false));
             }
 
             MudarEtapa(Etapa.IndoPraPista);
@@ -167,6 +165,8 @@ namespace GtaAcessivel
         /// </summary>
         public override AndamentoDoVoo Cancelar(PistasDoMapa pistas)
         {
+            if (_etapa == Etapa.IndoPraPista)
+                _teleporte.DesistirAPedido();
             if (!Tripulacao.Existe || !Tripulacao.NoAr || !Tripulacao.JogadorABordo)
                 return Acabar(Texto.De("Voo cancelado."), PrioridadeDaFala.Informativa);
 
@@ -199,7 +199,7 @@ namespace GtaAcessivel
 
         private AndamentoDoVoo EsperarChegarNaPista()
         {
-            if (_teleportando())
+            if (_teleporte.EmAndamento)
                 return AndamentoDoVoo.Seguindo;
 
             // O teleporte já falou por que não deu.

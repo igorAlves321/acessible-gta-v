@@ -88,8 +88,7 @@ namespace GtaAcessivel
             Pista de = _pistas.Conferida(origem);
             Pista ate = _pistas.Conferida(destino);
             Fala.Pedir(Texto.De("Voo de {0} pra {1}.", de.NomeFalado, ate.NomeFalado));
-            ComecarVoo(new VooDeAviao(de, ate, _config.Voos.JogadorPilota, TeleporteDoJogador.Iniciar,
-                () => TeleporteDoJogador.EmAndamento));
+            ComecarVoo(new VooDeAviao(de, ate, _config.Voos.JogadorPilota, TeleporteDoJogador));
         }
 
         /// <param name="destinoPorTerra">Onde ir de carro depois do pouso, ou null pra descer na pista.</param>

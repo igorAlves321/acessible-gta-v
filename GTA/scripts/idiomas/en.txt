@@ -526,6 +526,7 @@ Você está de passageiro. Saia do veículo ou dirija pra teleportar.=You are a 
 Teleporte cancelado.=Teleport canceled.
 Teleporte interrompido, o jogo assumiu o controle.=Teleport interrupted, the game took control.
 Não achei lugar seguro em {0}. Você voltou pra onde estava.=I found no safe place at {0}. You are back where you were.
+Você voltou pra onde estava.=You are back where you were.
 Chegou: {0}. {1}.=Arrived: {0}. {1}.
 Você está na água.=You are in the water.
 O ponto fica a {0}.=The exact spot is {0}.

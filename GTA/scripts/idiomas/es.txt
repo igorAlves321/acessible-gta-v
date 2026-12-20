@@ -526,6 +526,7 @@ Você está de passageiro. Saia do veículo ou dirija pra teleportar.=Vas de pas
 Teleporte cancelado.=Teletransporte cancelado.
 Teleporte interrompido, o jogo assumiu o controle.=Teletransporte interrumpido, el juego tomó el control.
 Não achei lugar seguro em {0}. Você voltou pra onde estava.=No encontré un lugar seguro en {0}. Volviste a donde estabas.
+Você voltou pra onde estava.=Volviste a donde estabas.
 Chegou: {0}. {1}.=Llegaste: {0}. {1}.
 Você está na água.=Estás en el agua.
 O ponto fica a {0}.=El punto está a {0}.

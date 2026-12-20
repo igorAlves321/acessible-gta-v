@@ -45,8 +45,7 @@ namespace GtaAcessivel
             }
 
             Fala.Pedir(Texto.De("Voo até o waypoint: de {0} pra {1}, e de lá de carro.", origem.NomeFalado, destino.NomeFalado));
-            ComecarVoo(new VooDeAviao(origem, destino, _config.Voos.JogadorPilota, TeleporteDoJogador.Iniciar,
-                () => TeleporteDoJogador.EmAndamento), waypoint);
+            ComecarVoo(new VooDeAviao(origem, destino, _config.Voos.JogadorPilota, TeleporteDoJogador), waypoint);
         }
 
         /// <summary>A pista mais perto do jogador e a mais perto do waypoint. As duas null se nenhuma passou.</summary>
