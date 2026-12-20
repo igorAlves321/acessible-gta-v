@@ -1,3 +1,4 @@
+using System;
 using GTA;
 using GTA.Math;
 
@@ -40,6 +41,12 @@ namespace GtaAcessivel
         /// <summary>Cosseno de uns 30 graus: mais torto que isso, engatar giraria o reboque.</summary>
         private const float AlinhamentoMinimo = 0.85f;
 
+        /// <summary>Metros que o engate do caminhão pode ficar atrás do engate do reboque, já passando dele.</summary>
+        private const float RecuoAceito = 0.5f;
+
+        /// <summary>Metros de lado entre os dois engates: mais que isso, o caminhão está ao lado do reboque.</summary>
+        private const float DesvioLateralMaximo = 1.5f;
+
         private const int TentativasDeEngatar = 2;
 
         private readonly RotaDeCarro _rota = new RotaDeCarro(
@@ -80,8 +87,7 @@ namespace GtaAcessivel
             _rota.Preparar(Jogador, Veiculo);
             _engatesPedidos = 0;
             Vector3 engateDoReboque = BuscaDeReboque.EngateDoReboque(_reboque);
-            Log.Info("Engatar: reboque " + Veiculos.Nome(_reboque) + ", engates a "
-                + DistanciaEntreEngates().ToString("F1") + " m, alinhamento " + Alinhamento().ToString("F2") + ".");
+            Log.Info("Engatar: reboque " + Veiculos.Nome(_reboque) + ", " + Medidas() + ".");
 
             if (ProntoPraEngatar())
             {
@@ -129,8 +135,7 @@ namespace GtaAcessivel
                 return null;
             }
 
-            Log.Info("Engatar: parei com os engates a " + DistanciaEntreEngates().ToString("F1")
-                + " m, alinhamento " + Alinhamento().ToString("F2") + ".");
+            Log.Info("Engatar: parei. " + Medidas() + ".");
             if (!ProntoPraEngatar())
                 return NaoChegou();
 
@@ -199,7 +204,20 @@ namespace GtaAcessivel
         }
 
         private bool ProntoPraEngatar() =>
-            DistanciaEntreEngates() <= RaioDoEngate && Alinhamento() >= AlinhamentoMinimo;
+            DistanciaEntreEngates() <= RaioDoEngate && Alinhamento() >= AlinhamentoMinimo && EngateAFrente();
+
+        /// <summary>O engate do caminhão está na frente do engate do reboque, na linha dele, e não ao lado.</summary>
+        private bool EngateAFrente()
+        {
+            Vector3 engateDoCaminhao = BuscaDeReboque.EngateDoCaminhao(Veiculo) ?? Veiculo.Position;
+            Vector3 relativo = _reboque.GetPositionOffset(engateDoCaminhao)
+                - _reboque.GetPositionOffset(BuscaDeReboque.EngateDoReboque(_reboque));
+            return relativo.Y >= -RecuoAceito && Math.Abs(relativo.X) <= DesvioLateralMaximo;
+        }
+
+        /// <summary>Pro log: o que decide se dá pra engatar.</summary>
+        private string Medidas() => "engates a " + DistanciaEntreEngates().ToString("F1") + " m, alinhamento "
+            + Alinhamento().ToString("F2") + ", engate à frente e centrado: " + EngateAFrente();
 
         private float DistanciaEntreEngates()
         {
