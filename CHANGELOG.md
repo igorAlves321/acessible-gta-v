@@ -66,7 +66,7 @@
 - Avisos a pé: passando a 40 metros de casa, loja de armas, hospital, delegacia, lojas, oficina, garagem e outros lugares do mapa, o mod diz o nome, a distância e o lado, uma vez cada. Opção nova "Lugares úteis", ligada de fábrica.
 - Avisos a pé: arma largada no chão é dita pelo nome ("Pistola pra pegar, 5 metros, à frente"). Os outros itens continuam como "Item pra pegar".
 - Avisos a pé: andando, o mod diz "Subida", "Descida" ("íngreme" a partir de uns 22 graus) e "Chão plano" quando a inclinação muda e dura um pouco. Escada também conta como subida ou descida. Opção nova "Ladeira", ligada de fábrica.
-- Avisos a pé: debaixo d'água, o mod diz a profundidade ("4 metros de profundidade") a cada 2 metros que você desce ou sobe, e "Na superfície" quando você volta. Opção nova "Profundidade", ligada de fábrica.
+- Avisos a pé: debaixo d'água, o mod diz a profundidade ("4 metros de profundidade") a cada 2 metros que você desce ou sobe, e "Na superfície" quando você volta, se já tinha dito alguma profundidade. Opção nova "Profundidade", ligada de fábrica.
 - Aviso de dano do veículo: quando a lataria, o motor ou o tanque cai abaixo de 75%, 50%, 25% e 10%, o mod diz a parte e quanto resta ("Motor, 48%."). Entrar num veículo já batido não fala nada; o menu "Veículo" continua dizendo o estado. Opção nova "Dano do veículo" no menu "Avisos a pé", ligada de fábrica.
 - Aviso da polícia: com estrela de procurado, a pé ou no veículo, o mod diz quantos policiais estão a até 150 metros e quantos helicópteros da polícia a até 300 ("4 policiais por perto. 1 helicóptero da polícia."), quando o número muda e se firma, no máximo a cada 8 segundos. Opção nova "Polícia por perto" no menu "Avisos a pé", ligada de fábrica.
 

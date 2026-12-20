@@ -29,7 +29,9 @@ namespace GtaAcessivel
             bool mergulhado = eu.IsSwimmingUnderWater;
             if (!mergulhado)
             {
-                if (_estavaMergulhado && eu.IsSwimming)
+                // Quem só afundou a cabeça, sem ouvir profundidade nenhuma, não precisa ouvir que voltou.
+                bool falouProfundidade = _profundidadeFalada != SemProfundidadeFalada;
+                if (_estavaMergulhado && falouProfundidade && eu.IsSwimming)
                     Fala.Pedir(Texto.De("Na superfície."));
                 _estavaMergulhado = false;
                 _profundidadeFalada = SemProfundidadeFalada;
