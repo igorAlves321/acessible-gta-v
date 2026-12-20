@@ -6,12 +6,9 @@ namespace GtaAcessivel
     public static class MenuDaDirecao
     {
         /// <param name="config">Lida a cada uso, porque recarregar a configuração troca o objeto.</param>
-        public static MenuFalado Criar(Func<Configuracao> config, Action trocarModo, Action encostar,
-            Action trocarEstiloDoPiloto) => new MenuFalado("Direção",
+        public static MenuFalado Criar(Func<Configuracao> config, Action trocarModo, Action encostar) => new MenuFalado("Direção",
             ItemDeMenu.Comando("Modo do assistente", trocarModo, () => Nome(config().ModoDoAssistenteDeDirecao)),
             ItemDeMenu.Comando("Encostar o carro", encostar),
-            ItemDeMenu.Comando("Estilo do piloto de carro", trocarEstiloDoPiloto,
-                () => config().Direcao.EstiloDoPiloto == EstiloDoPiloto.Corrida ? Texto.De("corrida") : Texto.De("calmo")),
             Aviso("Aviso de saída da pista", config, d => d.AvisoDeSaidaDaPista, (d, forma) => d.AvisoDeSaidaDaPista = forma),
             Aviso("Aviso de contramão", config, d => d.AvisoDeContramao, (d, forma) => d.AvisoDeContramao = forma),
             Aviso("Aviso de cruzamento", config, d => d.AvisoDeCruzamento, (d, forma) => d.AvisoDeCruzamento = forma),

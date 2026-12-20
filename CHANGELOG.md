@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Menu "Piloto" novo, logo depois do "Direção". O "Estilo do piloto de carro" saiu do menu "Direção" e foi pra lá, e ganhou um terceiro estilo, **ágil**: desvia do trânsito em vez de esperar, mas para no sinal e pra pedestre, e começa a 70 km/h. Ao escolher, o mod explica o estilo em uma frase. Opções novas no mesmo menu: "Evitar rodovias" e "Estradas de terra e estacionamentos" (configuração `EvitarRodovias` e `UsarEstradasDeTerra`, em `Direcao`).
 - NumPad 4, 5, 6 e 8: listas de veículos, portas e portões, pessoas e objetos por perto, do mais perto pro mais longe, com distância, direção e altura. Nome do veículo vindo do jogo; nada sai da lista por falta de nome.
 - Configuração nova: raio das listas, limite de itens lidos (o resto é contado) e a opção de dizer o que pessoas e veículos estão fazendo.
 - NumPad asterisco: piloto automático de carro. Vai até o waypoint ou passeia se não tiver um, troca de destino se o waypoint mudar, refaz a rota se travar e avisa na chegada. Setas esquerda e direita mudam a velocidade de 10 em 10 km/h.

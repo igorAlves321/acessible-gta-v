@@ -137,6 +137,7 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Veículo:** velocidade, nome, motor, lataria, tanque, pneus furados, posição (no chão, no ar, de cabeça pra baixo), faróis, passageiros, altura do chão e trem de pouso. A pé, diz "sem veículo".
 - **Mundo:** lugar, pra onde você está virado, hora, data, clima e próximo clima.
 - **Combate**, **Avisos a pé** e **Direção:** consulta e liga ou desliga cada aviso (veja as partes deles abaixo).
+- **Piloto:** estilo do piloto de carro e por onde ele passa (veja a parte do piloto automático abaixo).
 - **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.
 - **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo.
 - **Seguranças:** chamar e comandar seguranças, e o mordomo, que traz um veículo ou dirige pra você (veja a parte deles abaixo).
@@ -196,7 +197,8 @@ No banco do motorista de um carro, moto ou caminhão, o NumPad asterisco passa a
 - Se o carro ficar parado uns 8 segundos longe do destino, ele refaz a rota.
 - Se o destino é um marcador escolhido com NumPad Mais, ele entra devagar no marcador, até dentro de garagem. Se não der, para e diz a que distância ficou.
 - Se o marcador escolhido é de alguém dirigindo, ele persegue o carro da pessoa, sem esperar sinal: avisa quem está na frente, se ela está escapando e quando alcança. As setas mudam o limite de velocidade. Escolher outro marcador larga a perseguição e vai até ele.
-- No menu "Direção", "Estilo do piloto de carro" escolhe entre calmo (respeita sinal, começa a 50 km/h) e corrida (não espera sinal, começa a 130 km/h e, seguindo alguém, tenta passar na frente). Corrida também serve pra fugir da polícia.
+- No menu "Piloto", "Estilo do piloto de carro" passa por calmo (respeita sinal e espera os outros carros, começa a 50 km/h), ágil (desvia do trânsito em vez de esperar, mas para no sinal e pra pedestre, começa a 70 km/h) e corrida (não espera sinal, começa a 130 km/h e, seguindo alguém, tenta passar na frente). Corrida também serve pra fugir da polícia.
+- No mesmo menu, "Evitar rodovias" faz o piloto fugir das rodovias quando dá pra chegar sem elas, e "Estradas de terra e estacionamentos" deixa ele passar por esses caminhos. Os dois vêm desligados. Estilo e caminho valem a partir da próxima vez que você liga o piloto.
 - Sair do banco do motorista ou o carro quebrar desliga o piloto, falando o motivo.
 - As setas só mudam a velocidade com o piloto ligado. Fora dele, continuam sendo do jogo (celular).
 
@@ -376,6 +378,8 @@ O `gtaAcessivel.json` fica assim:
   },
   "Direcao": {
     "EstiloDoPiloto": "Calmo",
+    "EvitarRodovias": false,
+    "UsarEstradasDeTerra": false,
     "AvisoDeSaidaDaPista": "Fala",
     "AvisoDeContramao": "Fala",
     "AvisoDeCruzamento": "Fala",

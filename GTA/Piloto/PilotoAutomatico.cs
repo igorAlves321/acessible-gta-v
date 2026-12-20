@@ -26,6 +26,7 @@ namespace GtaAcessivel
             new PilotoDePerseguicao(CarroDoMarcadorSeguido),
             new PilotoDeCarro(EstiloDoPiloto.Calmo, SeguindoMarcador),
             new PilotoDeCarro(EstiloDoPiloto.Corrida, SeguindoMarcador),
+            new PilotoDeCarro(EstiloDoPiloto.Agil, SeguindoMarcador),
             new PilotoAPe(),
             new PilotoDeHelicoptero(),
             new PilotoDeAviao(),
@@ -105,20 +106,6 @@ namespace GtaAcessivel
 
             DesligarPiloto(new FimDoPiloto(Texto.De("Piloto automático desligado. Você está no controle."),
                 PrioridadeDaFala.Informativa), false);
-        }
-
-        /// <summary>Menu Direção: troca entre calmo e corrida.</summary>
-        private void TrocarEstiloDoPiloto()
-        {
-            bool corrida = _config.Direcao.EstiloDoPiloto == EstiloDoPiloto.Calmo;
-            _config.Direcao.EstiloDoPiloto = corrida ? EstiloDoPiloto.Corrida : EstiloDoPiloto.Calmo;
-            _config.Salvar();
-
-            // A perseguição lê o estilo o tempo todo. O resto só ao ligar.
-            bool valeSoDepois = _jeitoDoPiloto is PilotoDeCarro;
-            Fala.Pedir(Texto.De("Estilo do piloto de carro") + ": "
-                + (corrida ? Texto.De("corrida") : Texto.De("calmo")) + "."
-                + (valeSoDepois ? " " + Texto.De("Vale quando você ligar o piloto de novo.") : ""));
         }
 
         // As setas também mexem no celular do jogo: fora do piloto, o mod fica quieto.

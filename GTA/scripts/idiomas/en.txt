@@ -655,6 +655,17 @@ Também: {0}.=Also: {0}.
 {0} e {1}={0} and {1}
 Nesta versão do jogo não consigo ler a roda de personagens. F5 é Michael, F6 é Franklin, F7 é Trevor.=I can't read the character wheel in this version of the game. F5 is Michael, F6 is Franklin, F7 is Trevor.
 
+# Piloto/EstilosDoPiloto
+ágil=agile
+Desvia do trânsito, mas para no sinal e pra pedestre.=Goes around traffic, but stops at lights and for pedestrians.
+Não espera sinal e ultrapassa.=Runs red lights and overtakes.
+Respeita sinal e espera os outros carros.=Obeys lights and waits for other cars.
+
+# Piloto/MenuDoPiloto
+Piloto=Autopilot
+Evitar rodovias=Avoid highways
+Estradas de terra e estacionamentos=Dirt roads and parking lots
+
 # Piloto/JeitoDeVeiculo
 Você saiu do banco do motorista.=You left the driver's seat.
 Velocidade máxima.=Maximum speed.

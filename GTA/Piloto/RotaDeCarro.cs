@@ -25,7 +25,7 @@ namespace GtaAcessivel
 
         private readonly float _distanciaDeParada;
         private readonly float _raioDeChegada;
-        private readonly int _estilo;
+        private int _estilo;
         private readonly DetectorDeEmpacado _empacado;
         private Ped _motorista;
         private Vehicle _veiculo;
@@ -42,6 +42,9 @@ namespace GtaAcessivel
             _estilo = (int)estilo;
             _empacado = new DetectorDeEmpacado(paradoAteRefazerMs, RaioDeEmpacado);
         }
+
+        /// <summary>Troca o jeito de dirigir. Vale a partir do próximo IrPara ou Passear.</summary>
+        public void MudarEstilo(VehicleDrivingFlags estilo) => _estilo = (int)estilo;
 
         public float DistanciaQueFalta => Geometria.Distancia2D(_veiculo.Position, _destino);
 
