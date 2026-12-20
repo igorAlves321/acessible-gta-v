@@ -11,5 +11,8 @@ namespace GtaAcessivel
 
         /// <summary>Desliga o rádio ao entrar em qualquer veículo. Depois, ligar de novo é com você.</summary>
         public bool RadioSempreDesligado { get; set; }
+
+        /// <summary>O veículo em que você está não leva dano. Em pausa durante missão e cena.</summary>
+        public bool VeiculoIndestrutivel { get; set; }
     }
 }

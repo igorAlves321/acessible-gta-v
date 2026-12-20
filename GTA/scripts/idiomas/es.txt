@@ -589,6 +589,7 @@ no teleporte=en el teletransporte
 ao listar os modelos=al listar los modelos
 ao criar o veículo=al crear el vehículo
 ao desligar o rádio=al apagar la radio
+no veículo indestrutível=en el vehículo indestructible
 Piloto automático desligado.=Piloto automático desactivado.
 Erro {0}.=Error {0}.
 Desligue o piloto automático primeiro.=Apaga el piloto automático primero.
@@ -602,6 +603,10 @@ Solte o reboque primeiro.=Suelta el remolque primero.
 Não achei rua perto daqui.=No encontré ninguna calle cerca de aquí.
 A rua mais perto está ocupada agora. Tente de novo em instantes.=La calle más cercana está ocupada ahora. Prueba otra vez en un momento.
 Na rua: {0}, sentido {1}.=En la calle: {0}, sentido {1}.
+
+# Funcoes/VeiculoIndestrutivel
+Veículo indestrutível de novo.=Vehículo indestructible de nuevo.
+Veículo indestrutível em pausa: {0}.=Vehículo indestructible en pausa: {0}.
 
 # Funcoes/ListaDeModelos
 Sem nome, {0}=Sin nombre, {0}
@@ -740,6 +745,8 @@ Reparar veículo=Reparar vehículo
 Desvirar veículo=Enderezar vehículo
 Levar o carro pra rua=Llevar el coche a la calle
 Rádio sempre desligado=Radio siempre apagada
+Veículo indestrutível=Vehículo indestructible
+Vale pro veículo em que você estiver. Fica em pausa em missões e cenas.=Vale para el vehículo en el que estés. Se pausa en misiones y escenas.
 Encher vida e colete=Llenar vida y chaleco
 Subir nível de procurado=Subir nivel de búsqueda
 Baixar nível de procurado=Bajar nivel de búsqueda
