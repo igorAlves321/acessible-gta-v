@@ -12,6 +12,7 @@ namespace GtaAcessivel
     public partial class ModPrincipal
     {
         private const int IntervaloDaVarreduraDaMiraMs = 500;
+        private const int IntervaloDoEstragoMs = 250;
 
         // Tempo pra varredura e a busca acharem algo antes de dizer que não há nada.
         private const int EsperaAntesDeDizerQueNaoHaMs = 800;
@@ -22,6 +23,8 @@ namespace GtaAcessivel
 
         private readonly Intervalo _varreduraDaMira = new Intervalo(IntervaloDaVarreduraDaMiraMs);
         private readonly MiraEmCoisa _miraEmCoisa = new MiraEmCoisa();
+        private readonly VigiaDoVeiculoMirado _vigiaDoVeiculoMirado = new VigiaDoVeiculoMirado();
+        private readonly Intervalo _leituraDoEstrago = new Intervalo(IntervaloDoEstragoMs);
         private readonly PuxaoDaCamera _puxaoVertical = new PuxaoDaCamera(Control.LookUpDown);
         private List<CoisaNaMira> _coisasDaMira = new List<CoisaNaMira>();
         private int _miraApertadaDesde = -1;
@@ -93,9 +96,36 @@ namespace GtaAcessivel
             }
 
             _disseQueNaoHaAlvo = true;
+            if (_leituraDoEstrago.Passou(agora))
+                FalarDoEstrago(_miraEmCoisa.Alvo);
             if (_config.Combate.TrocarParteDoCorpo)
                 TrocarParteDaCoisa(eu);
             TrocarCoisaDaMira(eu, agora);
+        }
+
+        /// <summary>"Pneu furado.", "Motorista sem vida.", "Veículo com 50% de saúde."</summary>
+        private void FalarDoEstrago(CoisaNaMira alvo)
+        {
+            Vehicle veiculo = alvo.Veiculo;
+            if (veiculo == null || !veiculo.Exists())
+                return;
+
+            foreach (AvisoDoVeiculoMirado aviso in _vigiaDoVeiculoMirado.Atualizar(veiculo))
+            {
+                switch (aviso)
+                {
+                    case AvisoDoVeiculoMirado.PneuFurado:
+                        Fala.Pedir(Texto.De("Pneu furado."));
+                        break;
+                    case AvisoDoVeiculoMirado.QuemDirigeMorreu:
+                        Fala.Pedir(veiculo.IsAircraft ? Texto.De("Piloto sem vida.") : Texto.De("Motorista sem vida."));
+                        break;
+                    case AvisoDoVeiculoMirado.Dano:
+                        string saude = Numeros.Porcentagem(VigiaDoVeiculoMirado.Saude(veiculo), 1f);
+                        Fala.Pedir(Texto.De("Veículo com {0} de saúde.", saude));
+                        break;
+                }
+            }
         }
 
         private List<CoisaNaMira> ProcurarCoisasDaMira(Ped eu)

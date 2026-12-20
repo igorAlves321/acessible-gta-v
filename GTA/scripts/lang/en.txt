@@ -308,6 +308,10 @@ rotor de trás=tail rotor
 meio do veículo=middle of the vehicle
 motor=engine
 pneus=tires
+Pneu furado.=Tire burst.
+Piloto sem vida.=Pilot dead.
+Motorista sem vida.=Driver dead.
+Veículo com {0} de saúde.=Vehicle at {0} health.
 
 # Combate/CombateTiros
 Pente baixo, {0}.=Magazine low, {0}.
