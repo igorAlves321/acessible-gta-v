@@ -234,42 +234,7 @@ namespace GtaAcessivel
         // Pessoas
         // ------------------------------------------------------------------
 
-        private static string QuemEPessoa(Ped pessoa)
-        {
-            string seguranca = Segurancas.NomeDe(pessoa);
-            if (seguranca != null)
-                return seguranca;
-
-            Model modelo = pessoa.Model;
-
-            // Os três protagonistas têm modelo próprio.
-            if (modelo == PedHash.Michael)
-                return "Michael";
-            if (modelo == PedHash.Franklin)
-                return "Franklin";
-            if (modelo == PedHash.Trevor)
-                return "Trevor";
-
-            if (modelo.IsAnimalPed)
-                return Texto.De("Animal");
-
-            // GET_PED_TYPE: 6 polícia, 20 paramédico, 21 bombeiro, 27 SWAT, 29 soldado.
-            int tipo = Function.Call<int>(Hash.GET_PED_TYPE, pessoa);
-            switch (tipo)
-            {
-                case 6:
-                case 27: return Texto.De("Policial");
-                case 20: return Texto.De("Paramédico");
-                case 21: return Texto.De("Bombeiro");
-                case 29: return Texto.De("Soldado");
-            }
-
-            if (modelo.IsFemalePed)
-                return Texto.De("Mulher");
-            if (modelo.IsMalePed)
-                return Texto.De("Homem");
-            return Texto.De("Pessoa");
-        }
+        private static string QuemEPessoa(Ped pessoa) => Segurancas.NomeDe(pessoa) ?? NomeDePessoa.De(pessoa);
 
         /// <summary>O que a pessoa está fazendo, da situação mais urgente pra mais calma.</summary>
         private static string OQueAPessoaFaz(Ped pessoa)

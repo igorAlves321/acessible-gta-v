@@ -125,7 +125,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 
 Pra usar o F11, abra o `ScriptHookVDotNet.ini`, na pasta do GTA V, e troque `ReloadKeyBinding=None` por `ReloadKeyBinding=F11`. Serve pra testar uma versão nova do mod: copie o `GtaAcessivel.dll` pra pasta `scripts` com o jogo aberto, aperte F11 e espere o "GTA Acessível carregado".
 
-As listas vão do mais perto pro mais longe. Cada item diz o que é, a distância em metros e a direção na bússola, e a altura quando está 2 metros ou mais acima ou abaixo de você. O nome do veículo vem do próprio jogo. Pessoas são ditas pelo tipo (Homem, Mulher, Policial, Michael...). Objetos ainda não têm nome, só o tamanho. Se tiver mais itens que o limite, a lista termina com "e mais 3".
+As listas vão do mais perto pro mais longe. Cada item diz o que é, a distância em metros e a direção na bússola, e a altura quando está 2 metros ou mais acima ou abaixo de você. O nome do veículo vem do próprio jogo. Pessoas da história são ditas pelo nome (Michael, Lamar, Amanda...), e as outras pelo tipo (Homem, Mulher, Policial...). Objetos ainda não têm nome, só o tamanho. Se tiver mais itens que o limite, a lista termina com "e mais 3".
 
 O bipe sai do lado em que o alvo está, fica mais rápido quanto mais perto e mais grave quando o alvo está atrás de você. São sempre dois toques curtos e iguais: agudos e lisos no waypoint, mais graves no marcador. A uns 10 metros do waypoint, ou 4 do marcador, ele fala que você chegou e desliga. Dirigindo, ele também fala as curvas da rota do GPS do jogo.
 
@@ -615,6 +615,7 @@ GTA/                      o projeto do mod
     MenuFalado.cs         menu que só existe na fala
     Armas.cs              nome e munição da arma
     Pessoas.cs            policial ou não, linha de visão
+    NomeDePessoa.cs       nome de quem é da história, ou o tipo da pessoa
     Terreno.cs            chão e rua mais perto
     Relevo.cs             altura do terreno no mapa todo, pra voar
     Agua.cs               altura da água num ponto

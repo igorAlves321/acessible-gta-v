@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- NumPad 6: os personagens da história são ditos pelo nome (Lamar, Amanda, Lester, Simeon e outros), e não mais como "Homem" ou "Mulher". O Chop é "Chop", e não "Animal".
 - Leitura das legendas: o mod fala as legendas do jogo assim que aparecem (diálogos de missão, cenas e ligações) e os objetivos da missão. Ctrl+NumPad 5 liga e desliga, e vem ligada. Menu novo "Legendas", antes do "Idioma", com "Ler legendas", "Ler objetivos" e "Repetir a última legenda", e "Ler legendas" também no menu "Comandos". Com as legendas desligadas no jogo, avisa na primeira conversa. Precisa do Script Hook V .NET 3.7.0-nightly de dezembro de 2026 ou mais novo. Configuração nova: `Legendas.Ler` e `Legendas.LerObjetivos`.
 - "Altura do chão", nos menus "Veículo" e "Aeronave", agora mede da parte de baixo do veículo, e não do meio dele: parado no chão, fala "menos de 1 metro". Sobre o mar ou um lago, mede até a água, e não até o fundo, e diz "acima da água".
 - Menu "Jogador": item novo "Habilidade especial" (em uso, cheia, ainda não está cheia ou indisponível agora; o jogo não diz quanto a barra tem). Em "Procurado", quando as estrelas estão quase sumindo, o mod diz isso no lugar de "a polícia perdeu você de vista" ("2 estrelas, quase sumindo"). Menu "Mundo": item novo "Quadros por segundo", de 5 em 5.

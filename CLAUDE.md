@@ -49,6 +49,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Limitar valor, porcentagem, andar em círculo numa lista | `Numeros` |
 | Nome e munição de uma arma | `Armas` |
 | Policial ou não, companheiro de missão, linha de visão, vida em fração | `Pessoas` |
+| Como chamar uma pessoa: nome de quem é da história ("Lamar") ou o tipo ("Mulher") | `NomeDePessoa` |
 | Chão exato, rua mais perto | `Terreno` |
 | Altura do terreno longe do jogador | `Relevo` |
 | Altura da água, ou se um ponto do mapa é água | `Agua` (`CobreOChao`) |
