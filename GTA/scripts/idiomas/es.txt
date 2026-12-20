@@ -485,6 +485,9 @@ Briga: {0}.=Pelea: {0}.
 Tumulto sem brigas: pouca gente na rua aqui.=Disturbio sin peleas: hay poca gente en la calle aquí.
 Tumulto sem brigas: as pessoas por perto não estão brigando.=Disturbio sin peleas: la gente cercana no está peleando.
 
+# Extras/TirosNoTumulto
+Tiros: {0}.=Disparos: {0}.
+
 # Funcoes/CriadorDeVeiculos
 Espere, ainda estou criando {0}.=Espera, todavía estoy creando {0}.
 Criando {0}.=Creando {0}.

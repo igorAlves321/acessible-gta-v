@@ -53,6 +53,12 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 
 O menu "Jogador" diz quantas estrelas você tem e se a polícia perdeu você de vista. Enquanto você estiver procurado, o mod diz sozinho quantos policiais e helicópteros da polícia estão por perto quando o número muda: "4 policiais por perto. 1 helicóptero da polícia." Desliga em "Polícia por perto", no menu "Avisos a pé". Pra despistar, saia da área e fique longe dela até as estrelas sumirem. O piloto no estilo "corrida" ajuda a fugir. No menu "Funções", "Baixar nível de procurado" tira estrelas.
 
+## Tumulto
+
+No menu "Extras", "Começar tumulto" faz as pessoas da rua brigarem entre si. Você não é alvo. "Situação do tumulto" diz em que pé ele está, e "Parar tumulto" acaba com tudo.
+
+- **Tiros:** se alguém por perto atirar, dois estalos agudos tocam do lado de onde veio o tiro, e o mod diz quem foi e onde: "Tiros: Policial, 20 metros, à esquerda". Afaste-se pro lado contrário.
+
 ## Trocar de personagem
 
 Segure o **Alt esquerdo**, ou o direcional pra baixo no controle. Seta esquerda é Michael, pra cima é Franklin e direita é Trevor. No controle, aponte com o analógico direito, nas mesmas direções. O mod diz quem está escolhido: solte pra trocar.

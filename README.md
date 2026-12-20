@@ -212,6 +212,8 @@ O radar bipa os seguranças como pessoas, porque eles ocupam espaço de verdade.
 
 **Tumulto:** as pessoas da rua brigam entre si, em quatro fases que sobem em cinco minutos. Você não é alvo. Se alguém se virar contra você, o mod avisa e tira essa pessoa da briga. Para sozinho se você morrer, for preso, trocar de personagem ou entrar numa cena ou missão.
 
+Durante o tumulto, tiro a até 60 metros toca dois estalos agudos do lado de onde veio, e o mod diz quem atirou e onde ("Tiros: Policial, 20 metros, à esquerda").
+
 **Fogo:** o mod avisa fogo por perto, com lado e distância, e quando você ou o seu veículo está queimando. Três estalos graves tocam do lado do fogo. "Apagar fogo em volta" apaga tudo em 30 metros. O aviso pode ser desligado no menu.
 
 ### Comer, beber e fumar

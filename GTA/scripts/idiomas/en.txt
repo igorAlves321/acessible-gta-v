@@ -485,6 +485,9 @@ Briga: {0}.=Fight: {0}.
 Tumulto sem brigas: pouca gente na rua aqui.=Riot with no fights: few people on the street here.
 Tumulto sem brigas: as pessoas por perto não estão brigando.=Riot with no fights: the people nearby are not fighting.
 
+# Extras/TirosNoTumulto
+Tiros: {0}.=Gunfire: {0}.
+
 # Funcoes/CriadorDeVeiculos
 Espere, ainda estou criando {0}.=Wait, I'm still creating {0}.
 Criando {0}.=Creating {0}.

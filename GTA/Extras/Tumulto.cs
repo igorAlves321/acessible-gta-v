@@ -35,6 +35,7 @@ namespace GtaAcessivel
         private readonly Intervalo _avisoDeBriga = new Intervalo(IntervaloEntreAvisosDeBrigaMs);
         private readonly Persistencia _semBriga = new Persistencia();
         private readonly Random _sorte = new Random();
+        private readonly TirosNoTumulto _tiros;
 
         private bool _ativo;
         private int _comecouEm;
@@ -45,6 +46,7 @@ namespace GtaAcessivel
         public Tumulto(Func<Ped, string> descrever)
         {
             _descrever = descrever;
+            _tiros = new TirosNoTumulto(descrever);
         }
 
         private static Ped Eu => Game.Player.Character;
@@ -105,6 +107,9 @@ namespace GtaAcessivel
 
             if (_xingamento.Passou(agora))
                 AlguemXinga();
+
+            // Mesmo calado: tiro por perto é perigo.
+            _tiros.Tick(Eu, agora);
         }
 
         /// <summary>Para sem falar e devolve todo mundo ao que era.</summary>
@@ -112,6 +117,7 @@ namespace GtaAcessivel
         {
             _ativo = false;
             _brigas.Desfazer();
+            _tiros.Zerar();
         }
 
         /// <summary>"fase 2 de 4, primeiras brigas, 4 pessoas brigando", ou "parado".</summary>

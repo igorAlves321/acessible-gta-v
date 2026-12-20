@@ -95,6 +95,7 @@
 - Aviso da polícia: com estrela de procurado, a pé ou no veículo, o mod diz quantos policiais estão a até 150 metros (sem contar quem está nos helicópteros) e quantos helicópteros da polícia a até 300 ("4 policiais por perto. 1 helicóptero da polícia."), quando o número fica diferente do último dito por 2 segundos, mesmo variando no meio, e no máximo a cada 8 segundos. Opção nova "Polícia por perto" no menu "Avisos a pé", ligada de fábrica.
 - Correção: em inglês e espanhol, "à frente" e "atrás" saíam em português nas falas de direção.
 - Menu do mod: toda opção de ligar e desligar diz o estado assim que você passa por ela ("Aviso de cobertura: ligado. 3 de 8."), e escolher inverte e diz o estado novo. No menu "Avisos a pé", as opções passam a dizer "ligado" e "desligado" no lugar de "sim" e "não", como nos outros menus.
+- Tumulto: com ele ligado, quem atira a até 60 metros faz tocar dois estalos agudos do lado do tiro, e o mod diz quem é e onde ("Tiros: Policial, 20 metros, à esquerda"), no máximo a cada 4 segundos. A até 25 metros, o aviso corta outra fala. Você e o seu grupo não contam.
 
 ## 0.1.0 (não testada no jogo)
 
