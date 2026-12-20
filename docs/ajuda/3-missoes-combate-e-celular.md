@@ -33,6 +33,8 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 
 **Mirar sem enxergar:** no menu "Combate", ligue "Prender a mira no inimigo". Segurar o botão de mirar passa a virar a mira pro inimigo visível.
 
+**Mirar pra cima ou pra baixo:** no menu "Combate", ligue "Tom da inclinação da mira". Mirando, cada bipe é um degrau: mais agudo é mais pra cima, mais grave mais pra baixo. Ao começar a mirar, toca a nota de onde a mira está. Olhando reto pro horizonte, a nota é a do meio: decore ela, pra saber voltar. Ajuda contra quem está num telhado ou embaixo de um viaduto.
+
 **Escolher onde acertar:** com a mira presa, dê um puxão rápido no mouse, ou no analógico direito. Pra esquerda sobe pelo corpo, pra direita desce: cabeça, peito, barriga e pernas. O mod fala a parte, e o bipe é mais agudo quanto mais alto. A mira começa no peito.
 
 **Onde se proteger:** numa luta a pé, duas notas macias subindo tocam do lado de uma parede, mureta ou carro que te esconde do inimigo mais perto, e o mod diz a distância. Ande até lá e aperte Q (ou RB). No menu "Combate", "Cobertura mais próxima" repete onde ela está.

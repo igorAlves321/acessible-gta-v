@@ -209,6 +209,7 @@ no combate: mira=en el combate: puntería
 no combate: cobertura=en el combate: cobertura
 no combate: som de acerto=en el combate: sonido de impacto
 no combate: munição=en el combate: munición
+no combate: inclinação da mira=en el combate: inclinación de la mira
 
 # Combate/CombateInimigos
 Nenhum inimigo por perto, mas a polícia ainda procura você.=Ningún enemigo cerca, pero la policía todavía te busca.
@@ -261,6 +262,7 @@ Trocar a parte do corpo mirada=Cambiar la parte del cuerpo apuntada
 Aviso de cobertura=Aviso de cobertura
 Som de acerto=Sonido de impacto
 Aviso de munição=Aviso de munición
+Tom da inclinação da mira=Tono de inclinación de la mira
 sem leitura agora=sin lectura ahora
 nenhum=ninguno
 

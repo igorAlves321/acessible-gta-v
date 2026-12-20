@@ -209,6 +209,7 @@ no combate: mira=in combat: aim
 no combate: cobertura=in combat: cover
 no combate: som de acerto=in combat: hit sound
 no combate: munição=in combat: ammo
+no combate: inclinação da mira=in combat: aim tilt
 
 # Combate/CombateInimigos
 Nenhum inimigo por perto, mas a polícia ainda procura você.=No enemies nearby, but the police are still looking for you.
@@ -261,6 +262,7 @@ Trocar a parte do corpo mirada=Change the body part aimed at
 Aviso de cobertura=Cover alert
 Som de acerto=Hit sound
 Aviso de munição=Ammo alert
+Tom da inclinação da mira=Aim tilt tone
 sem leitura agora=no reading right now
 nenhum=none
 

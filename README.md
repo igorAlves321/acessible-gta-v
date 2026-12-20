@@ -164,7 +164,7 @@ Estalo agudo é acerto, estalo com uma nota mais aguda é tiro na cabeça, e tr�
 
 Ao trocar de arma, ele fala o nome e a munição, e avisa pente baixo, pente vazio e fim da munição.
 
-No menu "Combate" você consulta os inimigos e liga ou desliga cada aviso. "Prender a mira no inimigo" vem desligado: ligado, segurar o botão de mirar vira a mira pro inimigo visível mais perto do centro. Só funciona a pé e com arma de fogo.
+No menu "Combate" você consulta os inimigos e liga ou desliga cada aviso. "Prender a mira no inimigo" vem desligado: ligado, segurar o botão de mirar vira a mira pro inimigo visível mais perto do centro. Só funciona a pé e com arma de fogo. "Tom da inclinação da mira", também desligado, toca um bipe curto mirando a pé cada vez que a câmera sobe ou desce uns 10 graus: mais agudo pra cima, mais grave pra baixo, e a nota do meio no horizonte.
 
 Com a mira presa, dê um puxão rápido no mouse (ou no analógico direito) pra trocar a parte do corpo mirada: pra esquerda sobe, pra direita desce, dando a volta. As partes são cabeça, peito, barriga e pernas, e o mod fala o nome com um bipe mais agudo quanto mais alto. Começa no peito, e a escolha vale pros próximos alvos. Se um carro esconde a parte escolhida, a mira vai pro peito ou pra cabeça até ela aparecer, e o mod diz onde está mirando ("Pernas, atrás de um veículo. Mirando: peito."). Dá pra desligar no menu com "Trocar a parte do corpo mirada".
 
@@ -472,6 +472,7 @@ O `gtaAcessivel.json` fica assim:
     "AvisarCobertura": true,
     "TonsDeAcerto": true,
     "AvisarMunicao": true,
+    "TomDaInclinacao": false,
     "Volume": 0.5
   },
   "Direcao": {
@@ -554,7 +555,7 @@ O `gtaAcessivel.json` fica assim:
 - **SonsDosMenus:** com `false`, o menu do mod não toca os sons do jogo.
 - **Controle:** `Ligado: false` desliga o menu pelo controle. `Atalho` são os botões que abrem o menu do mod. Segure o primeiro e aperte o outro. Valem R1, R2, R3, L1, L2, L3, A, B, X, Y e os nomes do Xbox (RB, RT, RS, LB, LT, LS).
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
-- **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. O resto liga e desliga cada aviso, e também está no menu.
+- **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. `TomDaInclinacao` toca um bipe mirando a pé quando a câmera sobe ou desce uma faixa (mais agudo pra cima). O resto liga e desliga cada aviso, e também está no menu.
 - **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `VolumeDosTons` vai de 0 a 1. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
 - **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `Estilo` é o jeito de lutar: `Equilibrado`, `Agressivo`, `Defensivo`, `DeLonge` ou `ColadoEmMim`. `Invenciveis` faz nada ferir os seguranças. `AvisarVida` fala quando a vida de um deles cai pra três quartos, metade e um quarto. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
 - **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1. `MinutosEntreIncendios` é a espera entre um incêndio no mato e o próximo, de 1 a 60.

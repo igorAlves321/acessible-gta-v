@@ -8,6 +8,7 @@ namespace GtaAcessivel
     /// - CombateMira.cs: quem está na mira e a mira presa.
     /// - CombateCobertura.cs: onde se proteger do inimigo mais perto.
     /// - CombateTiros.cs: os sons de acerto e os avisos de munição.
+    /// - CombateInclinacao.cs: o bipe da inclinação da mira.
     /// - MenuDoCombate.cs: o estado do combate e as opções.
     /// </summary>
     public partial class ModPrincipal
@@ -22,6 +23,7 @@ namespace GtaAcessivel
             new ParteDoTick("no combate: cobertura", TickCobertura),
             new ParteDoTick("no combate: som de acerto", TickRetornoDeTiro),
             new ParteDoTick("no combate: munição", TickMunicao),
+            new ParteDoTick("no combate: inclinação da mira", TickInclinacaoDaMira),
         };
 
         /// <summary>Chamado a cada tick pelo ModPrincipal, depois do radar.</summary>
@@ -40,6 +42,7 @@ namespace GtaAcessivel
         private void PausarCombate()
         {
             _miraPresa.Soltar();
+            _faixaDaMira.Esquecer();
 
             // Depois de morrer, o jogador renasce longe: aquele perigo não existe mais.
             if (Game.Player.IsDead)

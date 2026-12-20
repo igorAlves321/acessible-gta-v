@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Menu "Combate": opção nova "Tom da inclinação da mira", desligada de fábrica. Mirando a pé, toca um bipe curto cada vez que a câmera sobe ou desce uns 10 graus: mais agudo pra cima, mais grave pra baixo, e uma nota do meio no horizonte. Ao começar a mirar, toca a nota de onde a mira está. Usa o volume dos sons do combate. Configuração nova: `Combate.TomDaInclinacao`.
 - Menu "Seguranças": ordem nova "Cessar fogo", logo depois de "Ataquem o alvo". Os seguranças param de atirar, voltam a seguir você e não reagem a tiro, sem mudar a opção "Defender". Eles voltam a defender com a próxima ordem (seguir, ficar, waypoint ou atacar) ou sozinhos, depois de uns 10 segundos sem inimigo por perto, e o mod diz "O perigo passou. Os seguranças voltam a defender." O mordomo em serviço não muda.
 - Seguranças: o mod avisa quando a vida de um deles cai pra três quartos, metade e um quarto ("Segurança 2, metade da vida."). Cada faixa é dita uma vez; depois de curar, vale de novo. O de um quarto interrompe o que estiver sendo dito. Desliga em "Avisar vida dos seguranças", no menu "Seguranças". Configuração nova: `Segurancas.AvisarVida`. Por dentro, as faixas de dano (`FaixasDeDano`) saíram de `GTA/Arredores/` e foram pro `Core`, pra servir aos dois.
 - Menu "Seguranças": opção nova "Seguranças invencíveis", desligada de fábrica. Ligada, nada fere os seguranças nem o mordomo, os que já estão com você e os que chegarem; desligada, eles voltam a poder morrer na hora. Configuração nova: `Segurancas.Invenciveis`.

@@ -29,7 +29,8 @@ namespace GtaAcessivel
                 Opcao("Trocar a parte do corpo mirada", c => c.TrocarParteDoCorpo, (c, ligado) => c.TrocarParteDoCorpo = ligado),
                 Opcao("Aviso de cobertura", c => c.AvisarCobertura, (c, ligado) => c.AvisarCobertura = ligado),
                 Opcao("Som de acerto", c => c.TonsDeAcerto, (c, ligado) => c.TonsDeAcerto = ligado),
-                Opcao("Aviso de munição", c => c.AvisarMunicao, (c, ligado) => c.AvisarMunicao = ligado));
+                Opcao("Aviso de munição", c => c.AvisarMunicao, (c, ligado) => c.AvisarMunicao = ligado),
+                Opcao("Tom da inclinação da mira", c => c.TomDaInclinacao, (c, ligado) => c.TomDaInclinacao = ligado));
         }
     }
 

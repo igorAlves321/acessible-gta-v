@@ -1,3 +1,5 @@
+using System;
+
 namespace GtaAcessivel
 {
     /// <summary>
@@ -25,6 +27,14 @@ namespace GtaAcessivel
         private const float SaltoDaCobertura = 1.5f;
         private const float DuracaoDaNotaDaCobertura = 0.07f;
         public const float DuracaoDaCobertura = 2 * DuracaoDaNotaDaCobertura; // segundos, as duas notas
+
+        // Inclinação da mira: uma nota quadrada curta, que não se confunde com a macia da parte do corpo.
+        // Cada faixa sobe ou desce um tom inteiro a partir do horizonte.
+        private const float NotaDoHorizonte = 700f; // Hz
+        private const float SemitonsPorFaixa = 2f;
+        private const int FaixaMaisLonge = 9; // 90 graus, olhando reto pra cima ou pra baixo
+        private const float DuracaoDaInclinacao = 0.035f;
+        private const float VolumeDaInclinacao = 0.5f; // a nota quadrada soa mais forte que as outras
 
         private const float DuracaoDoAcerto = 0.03f;
         private const float DuracaoDaCabeca = 0.07f;
@@ -81,6 +91,19 @@ namespace GtaAcessivel
                 Duracao = DuracaoDaTroca,
                 Volume = volume,
                 Onda = FormaDeOnda.Triangulo,
+            });
+        }
+
+        /// <param name="faixa">0 = horizonte, positivo pra cima, negativo pra baixo.</param>
+        public static void Inclinacao(int faixa, float volume)
+        {
+            int limitada = Numeros.Limitar(faixa, -FaixaMaisLonge, FaixaMaisLonge);
+            Tons.Tocar(new Tom
+            {
+                Frequencia = NotaDoHorizonte * (float)Math.Pow(2.0, limitada * SemitonsPorFaixa / 12.0),
+                Duracao = DuracaoDaInclinacao,
+                Volume = volume * VolumeDaInclinacao,
+                Onda = FormaDeOnda.Quadrada,
             });
         }
 
