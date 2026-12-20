@@ -8,14 +8,7 @@ namespace GtaAcessivel
     /// </summary>
     public sealed class FaixasDeDano
     {
-        private static readonly float[] LimitesDoVeiculo = { 0.75f, 0.5f, 0.25f, 0.1f };
-
         private readonly float[] _limites;
-
-        /// <summary>As faixas do veículo: 75%, 50%, 25% e 10%.</summary>
-        public FaixasDeDano() : this(LimitesDoVeiculo)
-        {
-        }
 
         /// <param name="limites">Frações de 0 a 1, da maior pra menor.</param>
         public FaixasDeDano(params float[] limites)
