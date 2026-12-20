@@ -80,6 +80,7 @@ namespace GtaAcessivel
             new ParteDoTick("no menu pelo controle", TickMenuPeloControle),
             new ParteDoTick("no piloto automático", TickPilotoAutomatico),
             new ParteDoTick("no bipe do alvo", TickMarcadores),
+            new ParteDoTick("no guia de manobra", TickGuiaDeManobra),
             new ParteDoTick("no assistente de direção", TickAssistenteDeDirecao),
             new ParteDoTick("no aviso de água e queda dirigindo", TickChaoNoCaminho),
             new ParteDoTick("na navegação curva a curva", TickCurvaACurva),
@@ -184,6 +185,7 @@ namespace GtaAcessivel
             [Acoes.LevarCarroPraRua] = LevarCarroPraRua,
             [Acoes.OndeFicaOObjetivo] = FalarOndeFicaOObjetivo,
             [Acoes.RepetirTelaDeFalha] = RepetirTelaDeFalha,
+            [Acoes.GuiaDeManobra] = AlternarGuiaDeManobra,
         };
 
         private void LigarDesligarTeclas()

@@ -721,6 +721,25 @@ Idioma=Idioma
 Idioma da fala=Idioma de la voz
 automático, {0}=automático, {0}
 
+# Manobra
+no guia de manobra=en la guía de maniobra
+Guia de manobra=Guía de maniobra
+Waypoint=Waypoint
+Nenhum marcador nem waypoint pra manobra.=Ningún marcador ni waypoint para maniobrar.
+Guia de manobra: {0}.=Guía de maniobra: {0}.
+Guia de manobra desligado.=Guía de maniobra desactivada.
+Guia de manobra desligado: {0}.=Guía de maniobra desactivada: {0}.
+O alvo sumiu. Guia de manobra desligado.=El objetivo desapareció. Guía de maniobra desactivada.
+{0} à frente={0} adelante
+{0} atrás={0} atrás
+centrado=centrado
+{0} à direita={0} a la derecha
+{0} à esquerda={0} a la izquierda
+No ponto. Pare.=En el punto. Frena.
+No ponto.=En el punto.
+Dê ré com {0}.=Da marcha atrás con {0}.
+Dê ré com {0}, virando com {1}.=Da marcha atrás con {0}, girando con {1}.
+
 # Menu/Acompanhamento
 Erro ao ler {0}. Parei de acompanhar=Error al leer {0}. Dejé de seguirlo
 
