@@ -14,7 +14,10 @@ namespace GtaAcessivel
     ///   do que fazer; dois toques desligam.
     ///
     /// O alvo, em ordem: o marcador que o bipe do alvo segue, o marcador do
-    /// objetivo da missão (pela cor), o waypoint.
+    /// objetivo da missão (pela cor), o waypoint. Se o marcador está num veículo,
+    /// o guia mede pelo tamanho dele (MedidaDaManobra.DoVeiculo): a traseira pra
+    /// subir na rampa ou entrar no baú, a lateral pra emparelhar, e o ângulo e a
+    /// velocidade em relação a ele.
     ///
     /// Sozinho, ele fala quando a distância muda de faixa (50, 30, 20, 12, 8, 5,
     /// 3, 2 e 1 metro) ou quando o alvo troca de lado, e avisa ao chegar. O bipe
@@ -40,6 +43,12 @@ namespace GtaAcessivel
         // Pra contar como saiu do ponto depois de chegar.
         private const float FolgaDaChegadaM = 0.6f;
 
+        // Com um veículo alvo, o ângulo vira fala a cada tantos graus de diferença.
+        private const float FaixaDoAnguloGraus = 10f;
+
+        // Com ele andando, sai da "mesma velocidade" acima disso (uns 5 km/h).
+        private const float SaiDaMesmaVelocidadeMs = 1.4f;
+
         private readonly TonsDaManobra _tonsDaManobra = new TonsDaManobra();
         private readonly Interrupcao _interrupcaoDaManobra = new Interrupcao();
         private AlvoDaManobra _alvoDaManobra;
@@ -47,6 +56,8 @@ namespace GtaAcessivel
         private bool _temToqueDoGuia;
         private int _faixaDoGuia;
         private int _ladoDoGuia;
+        private int _anguloDoGuia;
+        private int _velocidadeDoGuia;
         private bool _chegouNoGuia;
         private float _distanciaDaChegada;
         private int _proximaFalaDoGuia;
@@ -115,7 +126,7 @@ namespace GtaAcessivel
             GuardarEstadoDoGuia(medida);
             _proximaFalaDoGuia = Relogio.Agora + IntervaloEntreFalasDoGuiaMs;
             Log.Info("Guia de manobra ligado: " + alvo.Nome + ".");
-            Fala.Pedir(Texto.De("Guia de manobra: {0}.", alvo.Nome) + " " + FalaDaManobra.ComDica(medida));
+            Fala.Pedir(Texto.De("Guia de manobra: {0}.", alvo.Nome) + " " + FalaDaManobra.ComDica(medida, alvo.Nome));
         }
 
         private void DesligarGuiaDeManobra(string fala)
@@ -134,7 +145,7 @@ namespace GtaAcessivel
                 return;
             }
 
-            Fala.Pedir(_alvoDaManobra.Nome + ": " + FalaDaManobra.ComDica(MedirManobra()));
+            Fala.Pedir(_alvoDaManobra.Nome + ": " + FalaDaManobra.ComDica(MedirManobra(), _alvoDaManobra.Nome));
         }
 
         /// <summary>Os alvos possíveis, do que o jogador escolheu por último pro que o jogo mostra.</summary>
@@ -204,8 +215,14 @@ namespace GtaAcessivel
             AvisarMudancaDoGuia(medida, agora);
         }
 
-        private MedidaDaManobra MedirManobra() =>
-            MedidaDaManobra.DoPonto(Game.Player.Character, _alvoDaManobra.Posicao());
+        private MedidaDaManobra MedirManobra()
+        {
+            Ped jogador = Game.Player.Character;
+            Vehicle veiculo = _alvoDaManobra.VeiculoDaMedida();
+            return veiculo != null
+                ? MedidaDaManobra.DoVeiculo(jogador, veiculo)
+                : MedidaDaManobra.DoPonto(jogador, _alvoDaManobra.Posicao());
+        }
 
         /// <summary>Fala sozinha quando chega, quando a distância muda de faixa ou quando o alvo troca de lado.</summary>
         private void AvisarMudancaDoGuia(MedidaDaManobra medida, int agora)
@@ -214,7 +231,7 @@ namespace GtaAcessivel
             {
                 _chegouNoGuia = true;
                 _distanciaDaChegada = medida.Distancia;
-                Fala.Pedir(FalaDaManobra.Chegada(medida), PrioridadeDaFala.Critica);
+                Fala.Pedir(FalaDaManobra.Chegada(medida, _alvoDaManobra.Nome), PrioridadeDaFala.Critica);
                 return;
             }
 
@@ -228,11 +245,16 @@ namespace GtaAcessivel
 
             int faixa = FaixaComFolga(medida.Distancia, _faixaDoGuia);
             int lado = LadoComFolga(medida.Lado, _ladoDoGuia);
-            if ((faixa == _faixaDoGuia && lado == _ladoDoGuia) || agora < _proximaFalaDoGuia)
+            int angulo = FaixaDoAngulo(medida);
+            int velocidade = VelocidadeComFolga(medida, _velocidadeDoGuia);
+            bool mudou = faixa != _faixaDoGuia || lado != _ladoDoGuia || angulo != _anguloDoGuia || velocidade != _velocidadeDoGuia;
+            if (!mudou || agora < _proximaFalaDoGuia)
                 return;
 
             _faixaDoGuia = faixa;
             _ladoDoGuia = lado;
+            _anguloDoGuia = angulo;
+            _velocidadeDoGuia = velocidade;
             _proximaFalaDoGuia = agora + IntervaloEntreFalasDoGuiaMs;
             Fala.Pedir(FalaDaManobra.Curta(medida));
         }
@@ -241,6 +263,8 @@ namespace GtaAcessivel
         {
             _faixaDoGuia = FaixaDoGuia(medida.Distancia);
             _ladoDoGuia = LadoComFolga(medida.Lado, 0);
+            _anguloDoGuia = FaixaDoAngulo(medida);
+            _velocidadeDoGuia = VelocidadeComFolga(medida, 0);
             _chegouNoGuia = medida.Chegou;
             _distanciaDaChegada = medida.Distancia;
         }
@@ -260,6 +284,27 @@ namespace GtaAcessivel
             int acima = FaixaDoGuia(distancia + FolgaDaFaixaM);
             int abaixo = FaixaDoGuia(Math.Max(0f, distancia - FolgaDaFaixaM));
             return acima == abaixo ? acima : faixaAtual;
+        }
+
+        /// <summary>De quantas faixas de 10 graus você está torto em relação ao veículo alvo; 0 reto.</summary>
+        private static int FaixaDoAngulo(MedidaDaManobra medida)
+        {
+            if (!medida.TemAngulo || Math.Abs(medida.Angulo) < FalaDaManobra.RetoGraus)
+                return 0;
+            return Math.Sign(medida.Angulo) * (1 + (int)(Math.Abs(medida.Angulo) / FaixaDoAnguloGraus));
+        }
+
+        /// <summary>Com o alvo andando: -1 mais devagar que ele, 1 mais rápido, 0 igual, com folga entre os três.</summary>
+        private static int VelocidadeComFolga(MedidaDaManobra medida, int atual)
+        {
+            if (!medida.AlvoAndando)
+                return 0;
+            float tamanho = Math.Abs(medida.VelocidadeRelativa);
+            if (tamanho < FalaDaManobra.MesmaVelocidadeMs)
+                return 0;
+            if (tamanho > SaiDaMesmaVelocidadeMs)
+                return Math.Sign(medida.VelocidadeRelativa);
+            return atual;
         }
 
         /// <summary>-1 com o alvo à esquerda, 1 à direita, 0 centrado, com folga entre os três.</summary>
