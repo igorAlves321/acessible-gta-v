@@ -64,6 +64,9 @@ namespace GtaAcessivel
         /// <summary>No menu de pausa, diz a posição da categoria na lista ("Áudio, 4 de 12").</summary>
         public bool PosicaoNoMenuDePausa { get; set; } = true;
 
+        /// <summary>Lê o menu das lojas (armas, roupas, máscaras, barbeiro, tatuagem e oficina) ao abrir e a cada linha.</summary>
+        public bool LerMenusDeLoja { get; set; } = true;
+
         /// <summary>Leitura das legendas do jogo.</summary>
         public ConfiguracaoDasLegendas Legendas { get; set; } = new ConfiguracaoDasLegendas();
 
@@ -130,6 +133,7 @@ namespace GtaAcessivel
             [Acoes.LevarCarroPraRua] = "Ctrl+NumPad4",
             [Acoes.OndeFicaOObjetivo] = "Ctrl+Decimal",
             [Acoes.RepetirTelaDeFalha] = "Ctrl+NumPad1",
+            [Acoes.RepetirMenuDaLoja] = "Ctrl+Subtract",
         };
 
         /// <param name="erro">
@@ -262,5 +266,6 @@ namespace GtaAcessivel
         public const string LevarCarroPraRua = "LevarCarroPraRua";
         public const string OndeFicaOObjetivo = "OndeFicaOObjetivo";
         public const string RepetirTelaDeFalha = "RepetirTelaDeFalha";
+        public const string RepetirMenuDaLoja = "RepetirMenuDaLoja";
     }
 }

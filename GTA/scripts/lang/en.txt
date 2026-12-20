@@ -2300,3 +2300,21 @@ jogo:CELL_854=Green glow
 jogo:CELL_855=8-bit orange
 jogo:CELL_856=Orange triangles
 jogo:CELL_857=Purple tartan
+
+# Lojas
+Ler os menus de loja=Read shop menus
+Repetir o menu da loja=Repeat the shop menu
+Não sei ler os menus de loja nesta versão do jogo.=I can't read shop menus in this game version.
+Nenhum menu de loja agora.=No shop menu right now.
+Menu vazio.=Empty menu.
+{0}, {1} de {2}={0}, {1} of {2}
+{0}, muda com {1}={0}, change with {1}
+os direcionais=the D-pad
+{0} ou {1}={0} or {1}
+novo=new
+já tem=owned
+marcado=checked
+desmarcado=unchecked
+bloqueado=locked
+atenção=warning
+em promoção=on sale

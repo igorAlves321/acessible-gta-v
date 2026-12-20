@@ -26,6 +26,7 @@ namespace GtaAcessivel
                 ligado => Opcoes.LeitorDeMenuECelular = ligado, LembreteDoLeitorDeMenu),
             Ligar("Posição no menu de pausa", () => Opcoes.PosicaoNoMenuDePausa,
                 ligado => Opcoes.PosicaoNoMenuDePausa = ligado),
+            Ligar("Ler os menus de loja", () => Opcoes.LerMenusDeLoja, ligado => Opcoes.LerMenusDeLoja = ligado),
             Ligar("Sons dos menus", () => Opcoes.SonsDosMenus, ligado => Opcoes.SonsDosMenus = ligado),
             Ligar("Anunciar ao carregar", () => Opcoes.AnunciarAoCarregar, ligado => Opcoes.AnunciarAoCarregar = ligado),
             Ligar("Voz do Windows sem leitor de tela", () => Opcoes.UsarSapiSeNaoHouverLeitor, ligado =>

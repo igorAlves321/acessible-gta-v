@@ -96,6 +96,15 @@ Embaixo fica o GTA Online. Não solte ali, e não aperte F8.
 - **Serviço de emergência:** em Contatos, escolha ele. O mod pergunta "Qual serviço?", e as setas passam por Bombeiros, Ambulância e Polícia. Enter chama de verdade, e Esc desliga.
 - Quando a mensagem ou a ligação pede resposta, o mod diz qual tecla aceita e qual recusa.
 
+## Lojas
+
+Na Ammu-Nation, nas lojas de roupa e de máscara, no barbeiro, na tatuagem e na Los Santos Customs, chegue no balcão ou no marcador e o jogo abre um menu. O mod lê:
+
+- **Ao abrir:** o título, a linha escolhida com o preço ("Pistola, $500, 1 de 12"), a descrição e os botões com a tecla ("Comprar: Enter. Voltar: Backspace.").
+- **Setas pra cima e pra baixo** andam, e o mod diz cada linha. "Já tem" quer dizer que você já tem ou está usando. "Indisponível" é linha que não dá pra escolher agora.
+- Se a linha diz "muda com Seta esquerda e Seta direita", as setas pros lados trocam o valor (cor, modelo).
+- Perdeu? **Ctrl+NumPad menos** repete. Aqui o Esc é da loja e volta, sem abrir o menu de pausa.
+
 ## Menu de pausa
 
 **Esc** abre, ou Start no controle. O tempo do jogo quase para. Com o celular na mão, guarde ele antes.
