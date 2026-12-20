@@ -549,6 +549,24 @@ cerca de {0}=about {0}
 cerca de {0} e 1 minuto=about {0} and 1 minute
 cerca de {0} e {1} minutos=about {0} and {1} minutes
 
+# Menu/MenuDaAeronave
+Aeronave=Aircraft
+Subida=Climb
+Nariz=Nose
+Inclinação lateral=Bank
+Rotores=Rotors
+fora de avião ou helicóptero=not in a plane or helicopter
+nivelado=level
+subindo {0} por segundo=climbing {0} per second
+descendo {0} por segundo=descending {0} per second
+{0} graus pra cima={0} degrees up
+{0} graus pra baixo={0} degrees down
+{0} graus pra direita={0} degrees right
+{0} graus pra esquerda={0} degrees left
+só helicóptero tem=only helicopters have them
+principal {0}, cauda {1}=main {0}, tail {1}
+{0}, rumo {1} graus={0}, heading {1} degrees
+
 # Menu/MenuDaNavegacao
 Navegação=Navigation
 Destino=Destination

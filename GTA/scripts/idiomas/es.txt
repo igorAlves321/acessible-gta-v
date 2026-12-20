@@ -549,6 +549,24 @@ cerca de {0}=alrededor de {0}
 cerca de {0} e 1 minuto=alrededor de {0} y 1 minuto
 cerca de {0} e {1} minutos=alrededor de {0} y {1} minutos
 
+# Menu/MenuDaAeronave
+Aeronave=Aeronave
+Subida=Ascenso
+Nariz=Morro
+Inclinação lateral=Alabeo
+Rotores=Rotores
+fora de avião ou helicóptero=fuera de avión o helicóptero
+nivelado=nivelado
+subindo {0} por segundo=subiendo {0} por segundo
+descendo {0} por segundo=bajando {0} por segundo
+{0} graus pra cima={0} grados hacia arriba
+{0} graus pra baixo={0} grados hacia abajo
+{0} graus pra direita={0} grados a la derecha
+{0} graus pra esquerda={0} grados a la izquierda
+só helicóptero tem=solo los helicópteros tienen
+principal {0}, cauda {1}=principal {0}, cola {1}
+{0}, rumo {1} graus={0}, rumbo {1} grados
+
 # Menu/MenuDaNavegacao
 Navegação=Navegación
 Destino=Destino

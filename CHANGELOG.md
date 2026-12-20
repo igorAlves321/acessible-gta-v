@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Menu "Aeronave" novo, depois do "Navegação": altitude acima do mar, altura do chão, velocidade, subida ou descida em metros por segundo, rumo em graus, nariz (graus pra cima ou pra baixo), inclinação lateral (graus pra direita ou pra esquerda, ou de cabeça pra baixo), trem de pouso, motor, rotores do helicóptero, destino com o rumo até ele e tempo até lá. Todos podem ser acompanhados. Fora de avião ou helicóptero, cada item diz isso.
 - Menu "Navegação" novo, logo depois do "Mundo": destino (o marcador seguido ou o waypoint, com distância e direção), distância pela rua, tempo até o destino na velocidade de agora, próxima curva do GPS, rua, rumo em graus com o ponto cardeal e altitude acima do mar. Como os outros, cada item pode ser acompanhado com NumPad 2. Sem destino, os itens dele dizem "nenhum destino marcado".
 - Menu "Piloto": escolher de novo "Estacionar na vaga mais perto" ou "Engatar o reboque mais perto" com a manobra em andamento cancela ela e diz "Manobra cancelada". Antes, ele começava tudo de novo e, no reboque, podia dar erro.
 - "Engatar o reboque mais perto", no menu "Piloto": de caminhão, acha o reboque parado mais perto (até uns 50 metros), leva o caminhão até a frente dele, virado pro mesmo lado, e engata. Diz "Reboque engatado" ou, se não der, onde está o engate do reboque. NumPad asterisco cancela.

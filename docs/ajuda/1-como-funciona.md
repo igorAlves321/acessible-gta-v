@@ -85,6 +85,7 @@ Pra trocar os botões, mude `Atalho` em `Controle`, no arquivo de configuração
 - **Veículo:** velocidade, motor, lataria, pneus, faróis e mais.
 - **Mundo:** lugar, direção, hora, data e clima.
 - **Navegação:** destino, distância pela rua, tempo até lá, próxima curva, rua, rumo em graus e altitude.
+- **Aeronave:** altitude, altura do chão, velocidade, subida, rumo, nariz, inclinação, trem de pouso, motor, rotores e destino. Pra pousar, acompanhe a altura do chão.
 - **Combate:** inimigos por perto e os avisos de luta.
 - **Avisos a pé:** queda, água, veículo vindo, portas, itens, lugares úteis, ladeira, profundidade, dano do veículo e polícia por perto.
 - **Direção:** assistente, encostar o carro e avisos de rua.
