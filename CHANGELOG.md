@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Tumulto: quem está de mãos vazias numa briga contra alguém armado agora encara em vez de fugir, então a briga anunciada continua. Ao fim da briga, a pessoa volta a poder fugir de armado.
 - Tumulto, "prende brigões": o começo agora diz "Polícia abordando um brigão: ..." (antes, "Polícia prendendo um brigão"), e o resumo do tumulto, "polícia abordando um brigão". A ordem de prender dada a um policial do jogo pode não chegar às algemas, então o mod só diz "Brigão preso." quando o jogo confirma que ele foi algemado, como antes. Durante a abordagem, o policial não larga a ordem por causa de tiro ou briga ao lado.
 - Aviso "Preso.": agora só vem quando a prisão acontece de fato, na tela de preso do jogo. Antes vinha já de mãos pra cima, e quem ainda escapava ouvia "Preso." sem ter sido preso.
 - Tumulto, "Polícia no tumulto": a chamada agora usa o tipo do despacho do jogo que pede viatura pra um lugar, em vez do tipo da perseguição a quem tem estrela. As falas não mudam; o que pode mudar é a polícia chegar de fato ao ponto dito.
