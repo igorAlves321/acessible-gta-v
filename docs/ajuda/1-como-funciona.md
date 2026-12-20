@@ -45,6 +45,13 @@ Não precisa ligar mais nada: ele já começa ativo. Ctrl+NumPad 2 desliga e lig
 - NumPad asterisco: liga e desliga o piloto automático.
 - Ctrl+NumPad asterisco: troca o modo do assistente de direção.
 - Ctrl+NumPad Barra: liga e desliga o radar de bipes.
+- Ctrl+NumPad 7: segue de longe quem você escolheu com NumPad Mais.
+
+**Missões**
+
+- Ctrl+NumPad 3: quanto tempo falta.
+- Ctrl+NumPad 6: quem está te vendo.
+- Ctrl+NumPad 9: debaixo d'água, profundidade, ar e onde fica o alvo.
 
 **Menu do mod**
 

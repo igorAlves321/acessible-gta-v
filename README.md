@@ -111,6 +111,10 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | Ctrl+NumPad 1 | Na tela de falha de missão, repete o motivo e as opções com a tecla de cada uma |
 | Ctrl+NumPad 8 | Vista da câmera. Um toque: o que está no centro da tela. Dois toques: o que aparece na tela. Segurar: liga e desliga os tons de guia |
 | Ctrl+NumPad 8 | Troca no que a mira presa segura: pessoas, veículos ou objetos |
+| Ctrl+NumPad 3 | Quanto tempo falta, pelo prazo escrito no objetivo ou na ajuda da missão |
+| Ctrl+NumPad 6 | Um toque: quem está te vendo ou desconfiando. Dois toques: o aviso de quem te vê fica ligado também de pé |
+| Ctrl+NumPad 7 | Liga e desliga o piloto que segue de longe quem você escolheu com NumPad Mais (carro, a pé ou helicóptero) |
+| Ctrl+NumPad 9 | Debaixo d'água: um toque diz profundidade, fundo, ar e onde fica o alvo; dois toques ligam o bipe até o alvo |
 | Ctrl+NumPad 4 | Leva o veículo em que você dirige pra rua mais perto, na faixa da direita, virado no sentido do trânsito e parado |
 | Ctrl+NumPad 8, um toque | Voo de precisão: fala a altura do chão e onde está o alvo (distância, direção, lado, se está acima ou abaixo e, se ele anda, se você chega perto) |
 | Ctrl+NumPad 8, dois toques | Liga e desliga os tons de voo: tom de altura e bipe do alvo, voando ou de paraquedas |
@@ -409,6 +413,16 @@ Pra achar coisas pela vista: fotos com o celular, a câmera do helicóptero, a l
 - **Pessoas:** o mod diz o que o jogo deixa saber de longe: "fumando", "bebendo", "tirando foto", "no celular" (pelos cenários prontos dos pedestres; uma animação feita pela missão não aparece), e o resto que as listas de perto já dizem (armado, correndo, parado...). Barba, roupa e mão com que fuma o jogo não informa.
 - **Guia até o alvo:** ao abrir a câmera do celular, mirar com luneta ou binóculo, ou quando a missão passa pra uma câmera dela com você no controle (helicóptero, óculos), o mod diz "Câmera da missão." (só nessa última) e, se o jogo marcou um alvo no mapa, onde ele está na tela: "Alvo vermelho à esquerda, abaixo." Depois, a cada 0,3 segundo, um bipe curto mostra o lado no fone e a altura pela nota (mais aguda com o alvo acima, mais grave abaixo); atrás da câmera, um zumbido grave. No centro, dois bipes agudos e "Alvo no centro: Homem, parado, 80 metros." (ou "atrás de algo", se tem parede no meio). Com a visão térmica, diz "Visão térmica." Só funciona pra alvo que o jogo marca no mapa.
 - **Segurar Ctrl+NumPad 8** liga e desliga os tons de guia (a fala continua). No menu **Vista**: "Guiar até o alvo nas câmeras", "Tons de guia" e os dois comandos.
+### Furtividade, água, tempo e seguir de longe
+
+Pra missões furtivas, de mergulho, com tempo contando e de seguir alguém sem ser notado.
+
+- **Quem te vê:** andando escondido (agachado), o mod avisa quando um inimigo, policial, armado ou alguém marcado no mapa piora o jeito de olhar pra você: "Homem desconfia, 30 metros, atrás." (ouviu algo), "procura você" (sabe de onde veio), "te vê" (você está à frente dele, sem parede no meio, a até 40 metros) e "te achou" (alerta total ou lutando com você, interrompendo). "Te vê" e "te achou" tocam um bipe do lado da pessoa. Quando ninguém mais te vê, diz "Ninguém te vendo.". Ao agachar e levantar, diz "Andando escondido." e "Andando normal.". **Ctrl+NumPad 6** diz agora quem te vê; dois toques deixam o aviso ligado também de pé, até recarregar o mod.
+- **Debaixo d'água:** nadando ou de submarino. O mod avisa o ar em fração do que você tinha ao afundar ("Metade do ar.", "Um quarto do ar.", "Ar acabando. Suba agora."), porque o jogo não diz em que unidade dá o ar; com equipamento de mergulho o ar não cai e nada é dito. Avisa o fundo a menos de 4 metros. No submarino, fala a profundidade de 5 em 5 metros e avisa quando passa do limite dele. **Ctrl+NumPad 9** diz profundidade, fundo, ar e onde fica o alvo, com a altura ("Lamar: 40 metros, à frente pela esquerda, 12 metros abaixo."). O alvo é o marcador seguido (NumPad Mais), o waypoint (sem altura) ou o marcador mais perto da cor do objetivo. Dois toques ligam o bipe até o alvo: sai do lado dele, sobe se ele está acima, desce se está abaixo, fica grave atrás e acelera chegando perto.
+- **Tempo que falta:** o jogo não deixa ler a barra de tempo que ele desenha. O mod lê o prazo escrito no objetivo ou na caixa de ajuda ("2:00", "1 minuto e 30 segundos", "50 seconds") e conta a partir de quando o texto apareceu. Avisa com 1 minuto, 30 e 10 segundos, e quando acaba. **Ctrl+NumPad 3** diz quanto falta; sem prazo lido, diz há quanto tempo o objetivo de agora apareceu. O prazo lido vai pro log, pra conferir no jogo.
+- **Seguir de longe:** escolha a pessoa ou o veículo com NumPad Mais e aperte **Ctrl+NumPad 7**. De carro, segue a 60 metros: acelera quando fica pra trás e freia quando chega perto demais, sem ultrapassar. A pé, anda atrás a 20 metros e corre só se ficar muito pra trás. De helicóptero, fica 80 metros atrás e 50 acima do alvo. Diz "Perto demais, 25 metros. Freando.", "Ficando pra trás, 110 metros. Acelerando." e "Na distância de novo.". Seta direita aproxima e esquerda afasta, 10 metros por toque (5 a pé); no helicóptero, seta pra cima e pra baixo mudam a altura. Escolher outra pessoa ou veículo com NumPad Mais troca o alvo. Se perder o alvo no ar, o helicóptero para no ar, ainda no piloto. Ctrl+NumPad 7 ou NumPad asterisco desligam.
+
+Tudo isso também está no menu **Comandos**.
 
 ### Idioma
 
@@ -534,6 +548,10 @@ O `gtaAcessivel.json` fica assim:
     "TrocarAlvoDaMira": "Ctrl+NumPad8"
     "SituacaoOuTonsDeVoo": "Ctrl+NumPad8",
     "ManobraDeVooDePrecisao": "Ctrl+NumPad9"
+    "QuemTeVe": "Ctrl+NumPad6",
+    "GuiaNaAgua": "Ctrl+NumPad9",
+    "TempoQueFalta": "Ctrl+NumPad3",
+    "SeguirDeLonge": "Ctrl+NumPad7"
   },
   "Radar": {
     "Ligado": true,
