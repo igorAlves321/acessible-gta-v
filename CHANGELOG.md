@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Caixa de ajuda e objetivos: a tecla do jogo agora é dita pelo nome, a que está configurada no seu jogo agora ("Aperte E pra entrar", "Use W, A, S e D pra andar"), em vez de "uma tecla". Vale também pro Resumo do menu de pausa. Jogando no controle, ou quando o jogo não diz a tecla, continua "uma tecla". Um botão que o mod não conhece vai pro log, pra ser acrescentado. Por dentro, o nome das teclas saiu do `MenuDePausa/` e foi pro `Core/` (`TeclaDoJogo`).
 - A pasta das traduções mudou de nome: agora é `scripts\GtaAcessivel\lang\` (antes `idiomas`). O build já copia a nova. Quem tem a pasta antiga pode apagar; enquanto a nova não existir, o mod e o iniciador ainda leem a antiga.
 - Idioma automático: agora segue o idioma do jogo, e não mais o do Windows. Com o jogo em português e o Windows em inglês, o mod falava os textos dele em inglês (pontos cardeais, "Friend" nos marcadores) no meio das falas do jogo em português. Se o mod não tem o idioma do jogo, usa o do Windows, como antes. O iniciador continua com o do Windows, porque fala antes do jogo abrir. O log diz de onde veio o idioma.
 - Piloto automático, seguranças e ações que esperam o jogo: quando a polícia começa a prender você (já de mãos pra cima), o motivo agora é "A polícia está prendendo você", em vez de "Você foi preso", que vinha antes da prisão acontecer.

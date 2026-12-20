@@ -365,7 +365,7 @@ O mod fala as legendas do jogo assim que elas aparecem: os diálogos das missõe
 - O menu **Legendas** do mod liga e desliga os objetivos, as ajudas, os avisos de fim de missão e a descrição das cenas, e repete a última legenda lida.
 - **Descrição das cenas:** quando uma cena começa, o mod diz quem aparece, onde e a hora: "Cena: Michael e Amanda. Rockford Hills, num lugar fechado. Noite." Quando a câmera corta pra outro bairro, ou de dentro pra fora, diz "Corta pra Vinewood, ao ar livre. Franklin e Lamar." Os personagens da história são ditos pelo nome, e os outros são contados ("mais 2 pessoas"). Isso vem dos dados do jogo: ele não diz o que acontece na cena.
 - No fim de uma missão, o mod diz "Missão concluída". Ao morrer, diz "Morto"; ao ser preso, "Preso"; se foi no meio de uma missão, diz junto "Missão falhou". As outras falhas ("Lamar morreu") só aparecem desenhadas na tela, e o mod ainda não lê: aí ele fica quieto, e o jogo oferece tentar de novo. "Avisar fim de missão, morte e prisão", no menu **Legendas**, liga e desliga.
-- A caixa de ajuda do jogo ("Aperte E pra entrar") também é lida assim que aparece, uma vez só enquanto ela fica voltando. O botão do jogo vira "uma tecla". "Ler ajuda", no mesmo menu, liga e desliga.
+- A caixa de ajuda do jogo ("Aperte E pra entrar") também é lida assim que aparece, uma vez só enquanto ela fica voltando. O botão do jogo é dito pelo nome da tecla que está nele agora ("Aperte E"), seguindo o que você mudou nas teclas do jogo; no controle, ou se o jogo não diz a tecla, vira "uma tecla". "Ler ajuda", no mesmo menu, liga e desliga.
 - Precisa do Script Hook V .NET 3.7.0-nightly de dezembro de 2026 ou mais novo, o mesmo do Resumo. Sem ele, o mod avisa.
 
 ### Idioma
