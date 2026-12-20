@@ -94,13 +94,13 @@ namespace GtaAcessivel
 
             AndamentoDoResgate andamento = Andamento();
             if (andamento == AndamentoDoResgate.Chegou)
-                Ancorar(true);
+                Ancorar();
             return andamento;
         }
 
         protected override void Levar(Vector3 destino)
         {
-            Ancorar(false);
+            SoltarAncora();
             _tentativas.Reiniciar(Veiculo.Position);
             _raioDeChegada = RaioDeChegadaAoDestino;
             float nivel = NivelDaAgua(Veiculo.Position);
@@ -126,7 +126,7 @@ namespace GtaAcessivel
         {
             base.AoLargar();
             if (Veiculo != null && Veiculo.Exists())
-                Ancorar(false);
+                SoltarAncora();
         }
 
         private void Navegar(Vector3 alvo, float velocidadeMs)
@@ -151,8 +151,19 @@ namespace GtaAcessivel
             return AndamentoDoResgate.Indo;
         }
 
-        /// <summary>Parado, o bote não vai embora com a correnteza enquanto o jogador sobe.</summary>
-        private void Ancorar(bool ancorado) => Function.Call(Hash.SET_BOAT_ANCHOR, Veiculo, ancorado);
+        /// <summary>
+        /// Parado, o bote não vai embora com a correnteza enquanto o jogador sobe. O jogo
+        /// só ancora onde permite: onde não deixa, o bote fica solto e o embarque segue.
+        /// </summary>
+        private void Ancorar()
+        {
+            if (Function.Call<bool>(Hash.CAN_ANCHOR_BOAT_HERE, Veiculo))
+                Function.Call(Hash.SET_BOAT_ANCHOR, Veiculo, true);
+            else
+                Log.Info("Resgate de barco: o jogo não deixa ancorar aqui. O bote fica solto.");
+        }
+
+        private void SoltarAncora() => Function.Call(Hash.SET_BOAT_ANCHOR, Veiculo, false);
 
         private static bool CabeOBote(Vector3 ponto, float nivel)
         {
