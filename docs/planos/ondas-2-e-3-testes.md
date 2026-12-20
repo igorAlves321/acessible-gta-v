@@ -71,7 +71,7 @@ Em todo menu, passar por uma opção deve dizer o valor dela ("Aviso de fogo: li
 1. Passe por "Quem briga", "Intensidade do tumulto" e "Polícia no tumulto": cada um diz o valor.
 2. **Tiros**: com "civis e polícia", quando alguém atirar devem tocar dois estalos do lado do tiro, com a fala "Tiros: Policial, 20 metros, à esquerda".
 3. **"Polícia no tumulto: prende brigões"**:
-   - Deve vir "Polícia chamada...", "A polícia chegou...", "Polícia prendendo um brigão..." e depois "Brigão preso." ou "A polícia desistiu da prisão."
+   - Deve vir "Polícia chamada...", "A polícia chegou...", "Polícia abordando um brigão..." e depois "Brigão preso." ou "A polícia desistiu da prisão."
    - Onde a viatura para em relação a você?
 4. **Estrela durante o tumulto**:
    - Com polícia no tumulto, deve dizer "Você está procurado: a multidão recuou da polícia."
