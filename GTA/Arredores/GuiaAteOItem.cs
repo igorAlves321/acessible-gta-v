@@ -33,7 +33,8 @@ namespace GtaAcessivel
 
         /// <param name="alvo">O handle do item guiado agora.</param>
         /// <param name="distancia">Do jogador até o item, no chão, em metros.</param>
-        public PassoDoGuia Seguir(int alvo, float distancia, int agora)
+        /// <param name="mesmaAltura">O item está na altura do jogador, e não num andar de cima ou de baixo.</param>
+        public PassoDoGuia Seguir(int alvo, float distancia, bool mesmaAltura, int agora)
         {
             if (!_temAlvo || alvo != _alvo)
             {
@@ -51,7 +52,8 @@ namespace GtaAcessivel
                 _chegou = false;
             }
 
-            if (distancia <= DistanciaDeChegada)
+            // Em cima ou embaixo, "aqui" enganaria: o bipe continua no ritmo mais rápido.
+            if (distancia <= DistanciaDeChegada && mesmaAltura)
             {
                 _chegou = true;
                 return PassoDoGuia.Chegou;

@@ -1,4 +1,6 @@
+using System;
 using GTA;
+using GTA.Math;
 
 namespace GtaAcessivel
 {
@@ -11,6 +13,12 @@ namespace GtaAcessivel
     public partial class ModPrincipal
     {
         private const int IntervaloDaBuscaDoItemGuiadoMs = 500;
+
+        // Trocar de item a cada passo deixaria o bipe pulando de lado: outro só vence se estiver bem mais perto.
+        private const float VantagemPraTrocarDeItem = 3f; // metros
+
+        /// <summary>Mais que isso de diferença de altura, em metros, o item está em outro andar.</summary>
+        private const float AlturaDoMesmoAndar = 1.5f;
 
         private readonly Intervalo _buscaDoItemGuiado = new Intervalo(IntervaloDaBuscaDoItemGuiadoMs);
         private readonly GuiaAteOItem _guiaAteOItem = new GuiaAteOItem();
@@ -27,7 +35,7 @@ namespace GtaAcessivel
             Ped eu = Game.Player.Character;
             int agora = Game.GameTime;
             if (_buscaDoItemGuiado.Passou(agora))
-                _itemGuiado = ItensNoChao.MaisPerto(eu.Position, GuiaAteOItem.Alcance);
+                _itemGuiado = EscolherItemGuiado(eu.Position);
 
             // Item pego some do mundo entre uma busca e outra: o bipe não pode continuar apontando pra ele.
             if (_itemGuiado == null || !_itemGuiado.Exists())
@@ -36,8 +44,10 @@ namespace GtaAcessivel
                 return;
             }
 
-            float distancia = Geometria.Distancia2D(eu.Position, _itemGuiado.Position);
-            switch (_guiaAteOItem.Seguir(_itemGuiado.Handle, distancia, agora))
+            Vector3 item = _itemGuiado.Position;
+            float distancia = Geometria.Distancia2D(eu.Position, item);
+            bool mesmaAltura = Math.Abs(item.Z - Corpo.AlturaDosPes(eu)) <= AlturaDoMesmoAndar;
+            switch (_guiaAteOItem.Seguir(_itemGuiado.Handle, distancia, mesmaAltura, agora))
             {
                 case PassoDoGuia.Bipe:
                     Geometria.LadoDoAlvo(eu, _itemGuiado.Position, out float frente, out float direita);
@@ -47,6 +57,22 @@ namespace GtaAcessivel
                     Fala.Pedir(Texto.De("{0} aqui.", NomeDoItem(_itemGuiado)));
                     break;
             }
+        }
+
+        /// <summary>Fica com o item de agora enquanto ele existe e está no alcance, a não ser que outro esteja bem mais perto.</summary>
+        private Prop EscolherItemGuiado(Vector3 aqui)
+        {
+            Prop maisPerto = ItensNoChao.MaisPerto(aqui, GuiaAteOItem.Alcance);
+            if (_itemGuiado == null || !_itemGuiado.Exists() || maisPerto == null)
+                return maisPerto;
+
+            float atual = Geometria.Distancia2D(aqui, _itemGuiado.Position);
+            if (atual > GuiaAteOItem.Alcance)
+                return maisPerto;
+
+            return Geometria.Distancia2D(aqui, maisPerto.Position) < atual - VantagemPraTrocarDeItem
+                ? maisPerto
+                : _itemGuiado;
         }
 
         private void PararBipeAteOItem()
