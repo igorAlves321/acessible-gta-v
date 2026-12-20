@@ -66,11 +66,14 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Saber quando desfazer o que o mod mudou (morte, prisão, troca, cena, missão) | `Interrupcao` |
 | Rodar algo no tick sem que um erro cale o resto | `ParteDoTick` |
 | Só acreditar numa condição que dura N ms | `Persistencia` |
+| Só acreditar num valor novo (rua, zona) que dura N ms | `MudancaEstavel<T>` |
+| Avisar uma vez quando uma fração (vida, dano) cai de faixa | `FaixasDeDano` |
 | Ignorar tecla segurada | `FiltroDeRepeticao` |
 | Saber se o jogador mexeu pra andar | `ControlesDoJogador.MexeuPraAndar` |
 | Vibrar o controle, e saber se o jogador está no controle ou no teclado | `VibracaoDoControle`, `ControlesDoJogador.NoTecladoEMouse` |
 | Menu só na fala, com valor lido na hora | `MenuFalado` (menu novo é uma linha em `CriarMenus`) |
 | Opção de ligar e desligar que diz o estado no foco | `ItemDeMenu.Opcao` (todo item com estado passa `lerValor`) |
+| Opção de ligar e desligar gravada no `gtaAcessivel.json` | `OpcaoSalva.Criar` (em `GTA/Menu/`) |
 | Opção de várias escolhas que diz o valor no foco | `ItemDeMenu.Escolha<T>` (de um enum, ou de uma lista de números em passos) |
 | Menu com grupos e "voltar" no fim | `MenuDeGrupos` |
 
@@ -116,9 +119,10 @@ dotnet build -c Release
 - `GTA/Personagens/`: `TrocaDePersonagem.cs` (fala) e `RodaDePersonagens` (lê a memória do script da roda). Versão nova do jogo é uma linha em `InicioPorVersao`.
 - `GTA/Controle/`: o menu do mod pelo controle (R3 e R1). Ação nova com tecla ganha também uma linha no `GTA/Menu/MenuDeComandos.cs`, senão quem joga no controle não chega nela.
 - `docs/ajuda/`: ensina a jogar com o mod, em linguagem simples. Mudou uma tecla ou um menu, atualize lá.
-- `GTA/Legendas/`: lê as legendas do jogo na hora em que aparecem. `NovaLegenda` decide se a linha é nova; `TextoCruDoJogo` (no `Core`) limpa e separa objetivo de diálogo.
+- `GTA/AvisosDoMundo/`: falas sozinhas de rua, bairro e rumo novos, área restrita e nível de procurado.
+- `GTA/Legendas/`: lê as legendas e a caixa de ajuda do jogo na hora em que aparecem, e avisa morte, prisão e missão concluída. `NovaLegenda` decide se a linha é nova; `TextoCruDoJogo` (no `Core`) limpa e separa objetivo de diálogo.
 - `GTA/Extras/`: tumulto (opções em `OpcoesDoTumulto`), aviso de fogo, incêndios florestais e comer, beber e fumar (item novo do cardápio é uma linha em `Cardapio.cs`).
-- `GTA/Combate/`, `GTA/Arredores/` (avisos a pé), `GTA/Funcoes/` (teleporte e criar veículo) e `GTA/Menu/` (menu do mod): um recurso por pasta.
+- `GTA/Combate/`, `GTA/Arredores/` (avisos a pé), `GTA/Funcoes/` (teleporte, criar veículo, levar o carro pra rua, rádio desligado e veículo indestrutível) e `GTA/Menu/` (menu do mod): um recurso por pasta.
 - `GTA/ProtecaoOnline.cs`: percebe a troca pro GTA Online, fala o aviso e grava `ModSettings\gtaAcessivel-online.txt`.
 - `Iniciador/`: o `IniciadorGtaAcessivel.exe`, um programa separado do mod que fica na pasta do `GTA5.exe`. Fala ao abrir o jogo (o mod só roda depois que o modo história carrega) e, quando o jogo fecha, explica por voz se foi por causa do Online (lendo a marca acima). Usa os mesmos `GTA/Tolk.cs` e `GTA/Core/Caminhos.cs`.
 - `GTA/scripts/`: dados do mod, copiados pra `scripts\GtaAcessivel\`.
