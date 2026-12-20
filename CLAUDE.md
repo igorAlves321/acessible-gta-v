@@ -126,7 +126,7 @@ dotnet build -c Release
 - `docs/ajuda/`: ensina a jogar com o mod, em linguagem simples. Mudou uma tecla ou um menu, atualize lá.
 - `GTA/AvisosDoMundo/`: falas sozinhas de rua, bairro e rumo novos, área restrita e nível de procurado.
 - `GTA/Cenas/`: descreve as cenas pelos dados do jogo. `RetratoDaCena` lê o lugar da câmera e quem aparece; `DescricaoDeCena` fala no começo e em cada corte.
-- `GTA/Legendas/`: lê as legendas e a caixa de ajuda do jogo na hora em que aparecem, e avisa morte, prisão e missão concluída. `NovaLegenda` decide se a linha é nova; `TextoCruDoJogo` (no `Core`) limpa e separa objetivo de diálogo. `RumoDoObjetivo` guarda a cor do alvo do objetivo e diz onde fica o marcador dessa cor, com a tecla de andar.
+- `GTA/Legendas/`: lê as legendas e a caixa de ajuda do jogo na hora em que aparecem, e avisa morte, prisão e missão concluída. `NovaLegenda` decide se a linha é nova; `TextoCruDoJogo` (no `Core`) limpa e separa objetivo de diálogo. `RumoDoObjetivo` guarda a cor do alvo do objetivo e diz onde fica o marcador dessa cor, com a tecla de andar. `TelaDeFalha` lê a tela de falha de missão (motivo e opções com a tecla); os lugares da memória ficam em `MemoriaDaFalha`, só da versão 3889.
 - `GTA/Extras/`: tumulto (opções em `OpcoesDoTumulto`), aviso de fogo, incêndios florestais e comer, beber e fumar (item novo do cardápio é uma linha em `Cardapio.cs`).
 - `GTA/Combate/`, `GTA/Arredores/` (avisos a pé), `GTA/Funcoes/` (teleporte, criar veículo, levar o carro pra rua, rádio desligado e veículo indestrutível) e `GTA/Menu/` (menu do mod): um recurso por pasta.
 - `GTA/ProtecaoOnline.cs`: percebe a troca pro GTA Online, fala o aviso e grava `ModSettings\gtaAcessivel-online.txt`.

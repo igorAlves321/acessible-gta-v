@@ -18,7 +18,8 @@ Durante a cena, só ouça. O mod diz quem aparece, onde e a hora, avisa quando a
 - **Saber o objetivo:** aperte Esc e vá até a aba **Resumo**. Ela lê o objetivo, os últimos diálogos e as ajudas.
 - **Ir até o próximo ponto:** NumPad Mais escolhe o marcador, e NumPad asterisco leva você.
 - **Seguir alguém de carro:** escolha o marcador da pessoa e ligue o piloto. Ele persegue o carro e diz se ela está escapando. Em corrida, escolha antes o estilo "corrida" no menu "Piloto".
-- **Fim da missão:** o mod diz "Missão concluída". Ao morrer, ele diz "Morto"; ao ser preso, "Preso"; no meio de uma missão, junto vem "Missão falhou". Se a missão falhar por outro motivo, como um parceiro morrer, o jogo só mostra na tela e o mod fica quieto. Você percebe pelo jogo oferecendo tentar de novo. No menu **Legendas**, "Avisar fim de missão, morte e prisão" liga e desliga.
+- **Fim da missão:** o mod diz "Missão concluída". Ao morrer, ele diz "Morto"; ao ser preso, "Preso"; no meio de uma missão, junto vem "Missão falhou". No menu **Legendas**, "Avisar fim de missão, morte e prisão" liga e desliga.
+- **Quando a missão falha:** o mod diz o motivo ("Lamar morreu") e as opções com a tecla de cada uma: "Tentar de novo: Enter. Sair: Backspace." Depois de falhar algumas vezes, vem também "Pular este trecho" com a tecla. Se escolher sair ou pular, o jogo pergunta se tem certeza, e o mod lê com o sim e o não. Perdeu? Aperte **Ctrl+NumPad 1**. Nessa tela, o Esc é do jogo e não abre o menu de pausa.
 - **Falhou:** o jogo oferece tentar de novo do último ponto.
 
 As legendas saem no idioma do jogo. Com o jogo em português, você ouve as vozes em inglês e o mod lê a legenda em português.

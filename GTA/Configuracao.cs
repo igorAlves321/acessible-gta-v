@@ -129,6 +129,7 @@ namespace GtaAcessivel
             [Acoes.AlternarLeituraDeLegendas] = "Ctrl+NumPad5",
             [Acoes.LevarCarroPraRua] = "Ctrl+NumPad4",
             [Acoes.OndeFicaOObjetivo] = "Ctrl+Decimal",
+            [Acoes.RepetirTelaDeFalha] = "Ctrl+NumPad1",
         };
 
         /// <param name="erro">
@@ -260,5 +261,6 @@ namespace GtaAcessivel
         public const string AlternarLeituraDeLegendas = "AlternarLeituraDeLegendas";
         public const string LevarCarroPraRua = "LevarCarroPraRua";
         public const string OndeFicaOObjetivo = "OndeFicaOObjetivo";
+        public const string RepetirTelaDeFalha = "RepetirTelaDeFalha";
     }
 }

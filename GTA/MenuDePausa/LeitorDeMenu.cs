@@ -67,7 +67,8 @@ namespace GtaAcessivel
         private void AbrirMenuPeloEsc()
         {
             // Com o celular na mão, o Esc é dele: volta uma tela ou guarda o celular.
-            if (!_celularAberto)
+            // Na tela de falha também: lá ele é a opção de sair ou de dizer não.
+            if (!_celularAberto && !TelaDeFalhaNaTela)
                 AbrirMenuDePausaSemPausar();
         }
 

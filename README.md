@@ -108,6 +108,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | NumPad 8 | Lista os objetos por perto |
 | Ctrl+NumPad 5 | Liga e desliga a leitura das legendas do jogo |
 | Ctrl+NumPad ponto | Diz onde fica o alvo do objetivo da missão, pra que lado e com que tecla andar |
+| Ctrl+NumPad 1 | Na tela de falha de missão, repete o motivo e as opções com a tecla de cada uma |
 | Ctrl+NumPad 4 | Leva o veículo em que você dirige pra rua mais perto, na faixa da direita, virado no sentido do trânsito e parado |
 | NumPad asterisco | Liga e desliga o piloto automático: a pé, de carro, helicóptero, avião ou barco |
 | Seta direita / esquerda | Com o piloto ligado: mais rápido ou mais devagar (a pé, correr ou andar) |
@@ -366,7 +367,8 @@ O mod fala as legendas do jogo assim que elas aparecem: os diálogos das missõe
 - O menu **Legendas** do mod liga e desliga os objetivos, as ajudas, os avisos de fim de missão e a descrição das cenas, e repete a última legenda lida.
 - **Onde fica o objetivo:** o jogo pinta o alvo do objetivo com a cor do marcador dele no mapa ("Vá até Lamar", Lamar em amarelo). Logo depois de ler um objetivo novo, o mod procura os marcadores dessa cor e diz o mais perto, como quem enxerga vê: "Lamar, 12 metros, à frente pela direita. Ande com W e D." No veículo: "Vire com D.", "Acelere com W." ou "Dê meia-volta.". Com mais de um: "3 marcadores vermelhos. O mais perto: ...". Se o alvo é um veículo a até 30 metros e você está a pé, diz também a tecla de entrar ("Pra entrar, chegue perto e aperte F."). As teclas são as que estão no seu jogo agora; no controle, o mod não diz tecla. A pé, o lado segue a câmera, porque é pra onde ela olha que o W leva; no veículo, segue a frente dele. Se passar uma cena, a fala espera você voltar a mexer. **Ctrl+NumPad ponto** diz de novo na hora (sem objetivo lido, procura amarelo, azul, vermelho e verde, nessa ordem). "Dizer onde fica o objetivo", no menu **Legendas**, liga e desliga a fala sozinha.
 - **Descrição das cenas:** quando uma cena começa, o mod diz quem aparece, onde e a hora: "Cena: Michael e Amanda. Rockford Hills, num lugar fechado. Noite." Quando a câmera corta pra outro bairro, ou de dentro pra fora, diz "Corta pra Vinewood, ao ar livre. Franklin e Lamar." Os personagens da história são ditos pelo nome, e os outros são contados ("mais 2 pessoas"). Isso vem dos dados do jogo: ele não diz o que acontece na cena.
-- No fim de uma missão, o mod diz "Missão concluída". Ao morrer, diz "Morto"; ao ser preso, "Preso"; se foi no meio de uma missão, diz junto "Missão falhou". As outras falhas ("Lamar morreu") só aparecem desenhadas na tela, e o mod ainda não lê: aí ele fica quieto, e o jogo oferece tentar de novo. "Avisar fim de missão, morte e prisão", no menu **Legendas**, liga e desliga.
+- No fim de uma missão, o mod diz "Missão concluída". Ao morrer, diz "Morto"; ao ser preso, "Preso"; se foi no meio de uma missão, diz junto "Missão falhou". "Avisar fim de missão, morte e prisão", no menu **Legendas**, liga e desliga.
+- **Tela de falha:** quando a missão falha, o mod lê o motivo assim que a tela aparece (o título do jogo e "Lamar morreu."), e depois as opções, cada uma com a tecla que está no seu jogo agora: "Tentar de novo: Enter. Sair: Backspace." Depois de falhar algumas vezes, o jogo oferece pular o trecho, e o mod diz junto ("Pular este trecho: Espaço."). As perguntas que vêm depois de escolher sair ou pular também são lidas, com o sim e o não. No controle, diz os botões (A, B, X, Y). Os textos são os do jogo, no idioma dele. **Ctrl+NumPad 1** repete o que está na tela. Com a tela de falha aberta, o Esc é dela e não abre o menu de pausa. Isso lê a memória do jogo e só funciona na versão 3889 (a 1.0.3889); nas outras, o mod fica quieto e o Ctrl+NumPad 1 avisa. "Ler a tela de falha", no menu **Legendas**, liga e desliga.
 - A caixa de ajuda do jogo ("Aperte E pra entrar") também é lida assim que aparece, uma vez só enquanto ela fica voltando. O botão do jogo é dito pelo nome da tecla que está nele agora ("Aperte E"), seguindo o que você mudou nas teclas do jogo; no controle, ou se o jogo não diz a tecla, vira "uma tecla". "Ler ajuda", no mesmo menu, liga e desliga.
 - Precisa do Script Hook V .NET 3.7.0-nightly de dezembro de 2026 ou mais novo, o mesmo do Resumo. Sem ele, o mod avisa.
 
@@ -447,6 +449,7 @@ O `gtaAcessivel.json` fica assim:
     "FalarOndeFicaOObjetivo": true,
     "LerAjudas": true,
     "AvisarFimDeMissao": true,
+    "LerTelaDeFalha": true,
     "DescreverCenas": true
   },
   "SonsDosMenus": true,
@@ -482,7 +485,8 @@ O `gtaAcessivel.json` fica assim:
     "EscolherItem": "NumPad2",
     "AlternarLeituraDeLegendas": "Ctrl+NumPad5",
     "LevarCarroPraRua": "Ctrl+NumPad4",
-    "OndeFicaOObjetivo": "Ctrl+Decimal"
+    "OndeFicaOObjetivo": "Ctrl+Decimal",
+    "RepetirTelaDeFalha": "Ctrl+NumPad1"
   },
   "Radar": {
     "Ligado": true,
@@ -608,7 +612,7 @@ O `gtaAcessivel.json` fica assim:
 - **NavegacaoCurvaACurva:** dirigindo com o bipe do alvo ligado, fala as curvas da rota do GPS do jogo ("Vire à esquerda em 120 metros", depois "Vire à esquerda agora"), mais cedo quanto mais rápido, e "Dê meia-volta" contra a rota. Com `false`, fica só o bipe.
 - **LeitorDeMenuECelular:** com `false`, o mod não lê o menu de pausa nem o celular, e o Esc, o P e o Start voltam a pausar o jogo.
 - **PosicaoNoMenuDePausa:** com `false`, o leitor do menu de pausa não diz a posição das categorias ("4 de 12").
-- **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos. `FalarOndeFicaOObjetivo` com `false` cala a fala de onde fica o alvo depois de cada objetivo (o Ctrl+NumPad ponto continua). `LerAjudas` com `false` para a leitura das caixas de ajuda. `AvisarFimDeMissao` com `false` cala "Missão concluída", "Morto", "Preso" e "Missão falhou". `DescreverCenas` com `false` para a descrição das cenas.
+- **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos. `FalarOndeFicaOObjetivo` com `false` cala a fala de onde fica o alvo depois de cada objetivo (o Ctrl+NumPad ponto continua). `LerAjudas` com `false` para a leitura das caixas de ajuda. `AvisarFimDeMissao` com `false` cala "Missão concluída", "Morto", "Preso" e "Missão falhou". `LerTelaDeFalha` com `false` cala a leitura da tela de falha de missão (o Ctrl+NumPad 1 continua). `DescreverCenas` com `false` para a descrição das cenas.
 - **SonsDosMenus:** com `false`, o menu do mod não toca os sons do jogo.
 - **Controle:** `Ligado: false` desliga o menu pelo controle. `Atalho` são os botões que abrem o menu do mod. Segure o primeiro e aperte o outro. Valem R1, R2, R3, L1, L2, L3, A, B, X, Y e os nomes do Xbox (RB, RT, RS, LB, LT, LS).
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.

@@ -7,7 +7,7 @@ namespace GtaAcessivel
     /// Os avisos grandes que o jogo só desenha na tela: missão concluída, missão
     /// falhou, morto e preso. "Missão falhou" só sai com prova: o jogador morreu ou
     /// foi preso com a missão ativa e ainda não concluída. As outras falhas ("Lamar
-    /// morreu") o jogo não passa pros scripts, e o mod fica quieto.
+    /// morreu") quem lê é a TelaDeFalha, pela memória do jogo.
     /// </summary>
     public partial class ModPrincipal
     {

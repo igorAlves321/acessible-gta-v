@@ -18,6 +18,9 @@ namespace GtaAcessivel
         /// <summary>Fala os avisos grandes da tela: missão concluída, missão falhou, morto e preso.</summary>
         public bool AvisarFimDeMissao { get; set; } = true;
 
+        /// <summary>Lê a tela de falha de missão: o motivo e cada opção com a tecla dela.</summary>
+        public bool LerTelaDeFalha { get; set; } = true;
+
         /// <summary>Nas cenas, diz quem aparece, onde e a hora, e o lugar novo quando a câmera corta.</summary>
         public bool DescreverCenas { get; set; } = true;
     }
