@@ -101,6 +101,21 @@ Idioma {0} não encontrado.=Language {0} not found.
 Usando os valores padrão.=Using the default values.
 Continuo com a configuração de antes.=Keeping the previous settings.
 
+# Furtividade/Furtividade
+{0} te achou={0} spotted you
+{0} te vê={0} sees you
+{0} procura você={0} is looking for you
+{0} desconfia={0} is suspicious
+Andando escondido.=Sneaking.
+Andando normal.=Walking normally.
+Ninguém te vendo.=Nobody sees you.
+Aviso de quem te vê sempre ligado.=Who sees you warning always on.
+Aviso de quem te vê só andando escondido.=Who sees you warning only while sneaking.
+Ninguém te vendo. Nenhum inimigo por perto.=Nobody sees you. No enemies nearby.
+Ninguém te vendo. {0} por perto.=Nobody sees you. {0} nearby.
+Quem está te vendo=Who sees you
+Aviso de quem te vê também de pé=Who sees you warning while standing too
+
 # ProtecaoOnline
 Atenção: não é possível jogar online com o mod ligado. O Script Hook V vai fechar o jogo.=Warning: you cannot play online with the mod on. Script Hook V will close the game.
 

@@ -100,6 +100,7 @@ namespace GtaAcessivel
             // Antes do combate: quem virou contra o jogador sai do tumulto antes de contar como inimigo.
             new ParteDoTick("nos extras", TickExtras),
             new ParteDoTick("no combate", TickCombate),
+            new ParteDoTick("no aviso de quem te vê", TickFurtividade),
             new ParteDoTick("nos avisos a pé", TickArredores),
             new ParteDoTick("nos avisos de rua, bairro e rumo", TickAvisosDoMundo),
             new ParteDoTick("no acompanhamento do menu", TickAcompanhamento),
@@ -190,6 +191,7 @@ namespace GtaAcessivel
             [Acoes.TrocarAlvoDaMira] = TrocarAlvoDaMira,
             [Acoes.SituacaoOuTonsDeVoo] = SituacaoOuTonsDeVoo,
             [Acoes.ManobraDeVooDePrecisao] = ManobraDeVooDePrecisao,
+            [Acoes.QuemTeVe] = FurtividadeNaTecla,
         };
 
         private void LigarDesligarTeclas()
