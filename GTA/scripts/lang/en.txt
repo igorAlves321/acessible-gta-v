@@ -1635,6 +1635,20 @@ gancho baixado, sem carga=hook lowered, no cargo
 Engatar com o gancho=Hook with the cargo hook
 Soltar a carga=Release the cargo
 Baixar ou recolher o gancho=Lower or raise the hook
+no paraquedas=in the parachute
+Abrindo o paraquedas.=Opening the parachute.
+Pousou a {0} de {1}.=Landed {0} from {1}.
+Abra o paraquedas agora.=Open the parachute now.
+Pouso guiado desligado. O paraquedas é seu.=Guided landing off. The parachute is yours.
+Só dá pra guiar o pouso caindo de paraquedas.=The landing can only be guided while falling with a parachute.
+Marque um waypoint ou siga um marcador pra pousar nele.=Set a waypoint or follow a marker to land on it.
+Pouso guiado até {0}. {1}.=Guided landing to {0}. {1}.
+paraquedas fechado=parachute closed
+paraquedas aberto=parachute open
+pouso guiado ligado=guided landing on
+Pouso guiado de paraquedas=Guided parachute landing
+Avisar pra abrir o paraquedas=Warn when to open the parachute
+Altura pra abrir o paraquedas=Height to open the parachute
 
 # Iniciador/Programa
 O GTA V já está aberto.=GTA V is already open.

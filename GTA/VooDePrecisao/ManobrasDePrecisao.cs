@@ -36,6 +36,8 @@ namespace GtaAcessivel
         /// <summary>Do mais específico pro mais geral: a primeira que serve é a que roda.</summary>
         private OpcaoDeManobra[] OpcoesDeManobra() => new[]
         {
+            new OpcaoDeManobra((eu, veiculo) => _pousoGuiado.Ativo || (veiculo == null && AlturaDeVoo.DeParaquedas(eu)),
+                AlternarPousoGuiado),
             new OpcaoDeManobra((eu, veiculo) => Cargobob.Eh(veiculo) && Cargobob.Carga(veiculo) != null, SoltarCarga),
             new OpcaoDeManobra((eu, veiculo) => Cargobob.Eh(veiculo), () => LigarManobra(_engatarComGancho)),
             new OpcaoDeManobra((eu, veiculo) => veiculo != null && veiculo.Type == VehicleType.Helicopter,

@@ -10,6 +10,7 @@ namespace GtaAcessivel
     {
         private static readonly float[] VolumesDosTonsDeVoo = { 0.1f, 0.2f, 0.3f, 0.5f, 0.7f, 1f };
         private static readonly int[] AlturasDoPairar = { 2, 4, 6, 8, 10, 15, 20, 30, 50 };
+        private static readonly int[] AlturasPraAbrirOParaquedas = { 100, 150, 200, 250, 300, 400 };
 
         private MenuFalado CriarMenuDoVooDePrecisao() =>
             new MenuFalado("Voo de precisão", ItensDoVooDePrecisao().ToArray());
@@ -39,6 +40,15 @@ namespace GtaAcessivel
                 () => TextoDeEstado.LigadoOuDesligado(_jeitoDoPiloto == _engatarComGancho)),
             ItemDeMenu.Comando("Soltar a carga", SoltarCarga),
             ItemDeMenu.Comando("Baixar ou recolher o gancho", BaixarOuRecolherGancho),
+            ItemDeMenu.Comando("Pouso guiado de paraquedas", AlternarPousoGuiado,
+                () => TextoDeEstado.LigadoOuDesligado(_pousoGuiado.Ativo)),
+            OpcaoSalva.Criar("Avisar pra abrir o paraquedas", () => Precisao.AvisarPraAbrirOParaquedas,
+                ligado => Precisao.AvisarPraAbrirOParaquedas = ligado),
+            ItemDeMenu.Escolha("Altura pra abrir o paraquedas", () => Precisao.AlturaPraAbrirOParaquedas, altura =>
+            {
+                Precisao.AlturaPraAbrirOParaquedas = altura;
+                _config.Salvar();
+            }, AlturasPraAbrirOParaquedas, altura => TextoDeDistancia.Metros(altura)),
         };
     }
 }

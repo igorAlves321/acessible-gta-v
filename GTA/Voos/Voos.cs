@@ -218,6 +218,7 @@ namespace GtaAcessivel
         {
             Limpeza.Tentar("o voo", LargarVooPorErro);
             Limpeza.Tentar("o carro do voo", SoltarCarroDoVoo);
+            Limpeza.Tentar("o pouso guiado de paraquedas", LargarPousoGuiado);
         }
     }
 }
