@@ -10,48 +10,38 @@ namespace GtaAcessivel
     public sealed class MenuDeConsumo
     {
         private readonly Consumo _consumo;
-        private readonly List<TipoDeConsumo> _grupos = Cardapio.Grupos.ToList();
-        private readonly List<ItemDeMenu> _itensDoTopo = new List<ItemDeMenu>();
-        private int _grupoAberto;
+        private readonly List<TipoDeConsumo> _tipos = Cardapio.Grupos.ToList();
+        private readonly MenuDeGrupos _grupos;
 
         public MenuDeConsumo(Consumo consumo)
         {
             _consumo = consumo;
 
-            // Os grupos vêm primeiro, na ordem de _grupos, pra voltar pro que estava aberto.
-            for (int i = 0; i < _grupos.Count; i++)
+            // Os grupos vêm primeiro, na ordem de _tipos, pra voltar pro que estava aberto.
+            var itensDoTopo = new List<ItemDeMenu>();
+            for (int i = 0; i < _tipos.Count; i++)
             {
                 int indice = i;
-                TipoDeConsumo tipo = _grupos[i];
-                _itensDoTopo.Add(ItemDeMenu.Comando(Cardapio.NomeDoGrupo(tipo), () => Abrir(indice),
+                TipoDeConsumo tipo = _tipos[i];
+                itensDoTopo.Add(ItemDeMenu.Comando(Cardapio.NomeDoGrupo(tipo), () => Abrir(indice),
                     () => QuantosItens(Cardapio.DoGrupo(tipo).Count)));
             }
 
-            _itensDoTopo.Add(new ItemDeMenu("Embriaguez", consumo.Alcool.Descrever));
-            _itensDoTopo.Add(new ItemDeMenu("Efeito da cannabis", consumo.Cannabis.Descrever));
-            _itensDoTopo.Add(ItemDeMenu.Comando("Cortar os efeitos", consumo.CortarEfeitos));
+            itensDoTopo.Add(new ItemDeMenu("Embriaguez", consumo.Alcool.Descrever));
+            itensDoTopo.Add(new ItemDeMenu("Efeito da cannabis", consumo.Cannabis.Descrever));
+            itensDoTopo.Add(ItemDeMenu.Comando("Cortar os efeitos", consumo.CortarEfeitos));
 
-            Menu = new MenuFalado("Comer, beber e fumar", _itensDoTopo.ToArray());
+            _grupos = new MenuDeGrupos("Comer, beber e fumar", itensDoTopo, "Voltar aos grupos", "Grupos.");
         }
 
-        public MenuFalado Menu { get; }
+        public MenuFalado Menu => _grupos.Menu;
 
         private void Abrir(int indice)
         {
-            _grupoAberto = indice;
-            TipoDeConsumo tipo = _grupos[indice];
+            TipoDeConsumo tipo = _tipos[indice];
             List<ItemDeMenu> itens = Cardapio.DoGrupo(tipo).ConvertAll(
                 coisa => ItemDeMenu.Comando(coisa.Nome, () => _consumo.Consumir(coisa), () => DescreverEfeito(coisa)));
-            itens.Add(ItemDeMenu.Comando("Voltar aos grupos", VoltarAosGrupos));
-
-            Menu.TrocarItens(itens);
-            Fala.Pedir(Texto.De(Cardapio.NomeDoGrupo(tipo)) + ". " + Menu.DescreverItemAtual());
-        }
-
-        private void VoltarAosGrupos()
-        {
-            Menu.TrocarItens(_itensDoTopo, _grupoAberto);
-            Fala.Pedir(Texto.De("Grupos.") + " " + Menu.DescreverItemAtual());
+            _grupos.Mostrar(indice, itens, Texto.De(Cardapio.NomeDoGrupo(tipo)));
         }
 
         private static string QuantosItens(int quantos) =>
