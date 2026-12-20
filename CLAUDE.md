@@ -63,6 +63,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Só acreditar numa condição que dura N ms | `Persistencia` |
 | Ignorar tecla segurada | `FiltroDeRepeticao` |
 | Menu só na fala, com valor lido na hora | `MenuFalado` (menu novo é uma linha em `CriarMenus`) |
+| Opção de ligar e desligar que diz o estado no foco | `ItemDeMenu.Opcao` (todo item com estado passa `lerValor`) |
 
 ## Como o trabalho anda
 
