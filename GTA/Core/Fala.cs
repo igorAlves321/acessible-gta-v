@@ -63,6 +63,7 @@ namespace GtaAcessivel
 
         private static readonly List<Pedido> Pendentes = new List<Pedido>();
         private static int _criticaAte;
+        private static int _falaAte;
         private static bool _respondendoTecla;
         private static bool _usarSapi;
         private static bool _teveLeitorDeTela;
@@ -75,7 +76,11 @@ namespace GtaAcessivel
 
         public static string LeitorDetectado { get; private set; }
 
-        /// <summary>O leitor está falando. Nem todo leitor informa isso; na dúvida, false.</summary>
+        /// <summary>
+        /// O leitor está falando. Só a voz do Windows informa isso de verdade; com
+        /// os leitores de tela (o NVDA sempre responde que não), é uma estimativa
+        /// pelo tamanho do que o mod mandou falar.
+        /// </summary>
         public static bool Ocupada => LeitorOcupado();
 
         public static void Iniciar(bool usarSapiSeNaoHouverLeitor)
@@ -189,7 +194,7 @@ namespace GtaAcessivel
                         Emitir(pedido, primeira);
                         primeira = false;
                         if (nivel == PrioridadeDaFala.Critica)
-                            _criticaAte = Relogio.Agora + Math.Min(LeituraMaximaMs, pedido.Texto.Length * LeituraPorLetraMs);
+                            _criticaAte = Relogio.Agora + TempoDeLeitura(pedido.Texto);
                     }
                 }
             }
@@ -206,6 +211,7 @@ namespace GtaAcessivel
         public static void Silenciar()
         {
             Pendentes.Clear();
+            _falaAte = 0;
             if (!Ativa)
                 return;
 
@@ -244,39 +250,67 @@ namespace GtaAcessivel
             if (!Ativa)
                 return false;
 
+            // O Tolk só sabe perguntar à voz do Windows; os leitores de tela respondem sempre "quieto".
+            if (LeitorDetectado != VozDoWindows)
+                return Relogio.Agora < _falaAte;
+
             try
             {
                 return Tolk.EstaFalando();
             }
             catch
             {
-                // Nem todo leitor informa isso; na dúvida, considera livre.
+                // Na dúvida, considera livre.
                 return false;
             }
         }
 
-        private static void Emitir(Pedido pedido, bool interromper)
+        private static int TempoDeLeitura(string texto) => Math.Min(LeituraMaximaMs, texto.Length * LeituraPorLetraMs);
+
+        /// <summary>Guarda até quando o leitor deve ficar falando: a fala que interrompe começa agora, a da fila vai pro fim.</summary>
+        private static void AnotarFalaNoAr(string texto, bool interromper)
         {
-            Emitir(pedido.Texto, interromper);
-            pedido.AoSair?.Invoke();
+            int agora = Relogio.Agora;
+            int comeco = interromper || _falaAte < agora ? agora : _falaAte;
+            _falaAte = comeco + TempoDeLeitura(texto);
         }
 
-        private static void Emitir(string texto, bool interromper)
+        private static void Emitir(Pedido pedido, bool interromper)
+        {
+            if (Emitir(pedido.Texto, interromper))
+                pedido.AoSair?.Invoke();
+        }
+
+        /// <summary>
+        /// True se a fala saiu. Sem o Tolk o mod é mudo e o log é a única saída:
+        /// aí conta como saída, senão um aviso que espera sair seria pedido e
+        /// logado de novo a cada checagem.
+        /// </summary>
+        private static bool Emitir(string texto, bool interromper)
         {
             if (string.IsNullOrWhiteSpace(texto))
-                return;
+                return false;
 
             Log.Info("Fala: " + texto);
-            if (!Ativa || TentarFalar(texto, interromper))
-                return;
+            if (!Ativa)
+                return true;
 
+            bool falou = TentarFalar(texto, interromper) || RecarregarETentar(texto, interromper);
+            if (falou)
+                AnotarFalaNoAr(texto, interromper);
+            return falou;
+        }
+
+        /// <summary>O leitor recusou a fala: recarrega o Tolk, se já deu a espera, e tenta mais uma vez.</summary>
+        private static bool RecarregarETentar(string texto, bool interromper)
+        {
             int agora = Relogio.Agora;
             if (!Recarga.PodeTentar(agora))
-                return;
+                return false;
 
             Recarga.Falhou(agora);
             Recarregar("o leitor não aceitou a fala");
-            TentarFalar(texto, interromper);
+            return TentarFalar(texto, interromper);
         }
 
         /// <summary>False se o leitor não aceitou. Loga só a primeira falha seguida e a volta.</summary>
