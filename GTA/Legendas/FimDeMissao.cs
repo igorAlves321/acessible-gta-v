@@ -7,7 +7,7 @@ namespace GtaAcessivel
     /// Falhar o jogo não diz pros scripts, e a missão acabar sem conclusão não prova
     /// nada: minijogos, atividades e a marca de missão piscando também acabam assim.
     /// Por isso aqui o fim sem conclusão só vai pro log. Quem diz "Missão falhou" é
-    /// a morte ou a prisão com a missão ativa (AvisosDeFim).
+    /// a morte ou a prisão com a missão ativa ou recém-acabada (AvisosDeFim).
     /// </summary>
     internal sealed class FimDeMissao
     {
@@ -16,15 +16,24 @@ namespace GtaAcessivel
 
         private const int MsPorSegundo = 1000;
 
+        // A marca de missão cai no mesmo instante da tela de morto ou de preso, e a leitura
+        // dessas telas pode chegar um tick depois. 5 s cobre esse atraso com folga, e é curto
+        // pra uma morte bem depois do fim de um minijogo não virar "Missão falhou".
+        private const int FimRecenteMs = 5000;
+
         private bool _comecou;
         private bool _ativa;
         private bool _tocando;
         private int _ativaDesde;
+        private int? _acabouEm;
         private int? _concluidasAntes;
         private int? _concluidaEm;
 
         /// <summary>True se a missão de agora (ou a última) já foi concluída: aí nada dela é "falhou".</summary>
         public bool ConcluiuEstaMissao { get; private set; }
+
+        /// <summary>True com missão ativa, ou se ela acabou há menos de 5 s (a marca cai junto da morte ou da prisão).</summary>
+        public bool AtivaHaPouco(int agora) => _ativa || (_acabouEm != null && agora - _acabouEm.Value < FimRecenteMs);
 
         /// <summary>Esquece o que viu: a próxima chamada só toma nota de como está.</summary>
         public void Zerar() => _comecou = false;
@@ -41,6 +50,7 @@ namespace GtaAcessivel
                 _ativa = missaoAtiva;
                 _tocando = musicaDeConclusao;
                 _ativaDesde = agora;
+                _acabouEm = null;
                 _concluidasAntes = concluidas;
                 ConcluiuEstaMissao = false;
                 return false;
@@ -67,11 +77,13 @@ namespace GtaAcessivel
             if (missaoAtiva)
             {
                 _ativaDesde = agora;
+                _acabouEm = null;
                 ConcluiuEstaMissao = false;
                 Log.Info("Fim de missão: começou uma missão. Concluídas até agora: " + (concluidas?.ToString() ?? "?") + ".");
                 return;
             }
 
+            _acabouEm = agora;
             Log.Info("Fim de missão: a missão acabou depois de " + (agora - _ativaDesde) / MsPorSegundo + " s, "
                 + (ConcluiuEstaMissao ? "concluída." : "sem sinal de conclusão até agora. Não falo nada."));
         }

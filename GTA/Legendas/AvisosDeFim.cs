@@ -44,8 +44,12 @@ namespace GtaAcessivel
                 Fala.Pedir(Texto.De("Missão concluída."));
 
             FimDoJogador fim = _morteOuPrisao.Atualizar(Game.Player.IsDead, JogadorPreso, agora);
-            if (fim != FimDoJogador.Nenhum)
-                FalarFimDoJogador(fim, missaoAtiva && !_fimDeMissao.ConcluiuEstaMissao);
+            if (fim == FimDoJogador.Nenhum)
+                return;
+
+            // A marca de missão some junto da tela de morto ou preso: a que acabou agora ainda conta.
+            bool tinhaMissao = missaoAtiva || _fimDeMissao.AtivaHaPouco(agora);
+            FalarFimDoJogador(fim, tinhaMissao && !_fimDeMissao.ConcluiuEstaMissao);
         }
 
         // Com false, só vale quando a tela de preso aparece (doc de IS_PLAYER_BEING_ARRESTED no
