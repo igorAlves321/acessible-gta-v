@@ -201,6 +201,7 @@ namespace GtaAcessivel
             [Acoes.SeguirDeLonge] = AlternarSeguirDeLonge,
             [Acoes.RepetirMenuDaLoja] = RepetirMenuDaLoja,
             [Acoes.GuiaDeManobra] = AlternarGuiaDeManobra,
+            [Acoes.TrocarAlvoDaManobra] = TrocarAlvoDaManobra,
         };
 
         private void LigarDesligarTeclas()

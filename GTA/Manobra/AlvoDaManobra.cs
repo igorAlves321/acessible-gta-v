@@ -96,5 +96,17 @@ namespace GtaAcessivel
 
         /// <summary>Se o alvo é aquele veículo ou aquela pessoa.</summary>
         public bool Eh(Entity entidade) => _entidade != null && entidade != null && _entidade.Handle == entidade.Handle;
+
+        /// <summary>Se os dois apontam pra mesma coisa: o mesmo marcador, a mesma entidade ou os dois o waypoint.</summary>
+        public bool MesmoQue(AlvoDaManobra outro)
+        {
+            if (outro == null)
+                return false;
+            if (_ehWaypoint || outro._ehWaypoint)
+                return _ehWaypoint && outro._ehWaypoint;
+            if (_marcador != null && outro._marcador != null)
+                return _marcador.Handle == outro._marcador.Handle;
+            return Eh(outro._entidade);
+        }
     }
 }

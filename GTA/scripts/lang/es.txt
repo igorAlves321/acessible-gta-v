@@ -894,6 +894,9 @@ mesma velocidade=misma velocidad
 {0} mais rápido={0} más rápido
 {0} mais devagar={0} más lento
 Chegou: {0}.=Llegaste: {0}.
+Nenhum alvo pra manobra.=Ningún objetivo para maniobrar.
+Próximo alvo da manobra=Siguiente objetivo de maniobra
+{0} de {1}.={0} de {1}.
 
 # Menu/Acompanhamento
 Erro ao ler {0}. Parei de acompanhar=Error al leer {0}. Dejé de seguirlo

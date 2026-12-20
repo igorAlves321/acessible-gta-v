@@ -12,9 +12,11 @@ namespace GtaAcessivel
     /// - Ctrl+NumPad Mais, desligado: liga o guia no alvo da missão e diz onde ele está.
     /// - Ctrl+NumPad Mais, ligado: um toque diz de novo onde o alvo está, com a tecla
     ///   do que fazer; dois toques desligam.
+    /// - Ctrl+NumPad Menos: passa pro próximo alvo possível (e liga o guia, se estava desligado).
     ///
     /// O alvo, em ordem: o marcador que o bipe do alvo segue, o marcador do
-    /// objetivo da missão (pela cor), o waypoint. Se o marcador está num veículo,
+    /// objetivo da missão (pela cor), o waypoint, o trem mais perto e o veículo
+    /// andando mais perto à sua frente. Se o marcador está num veículo,
     /// o guia mede pelo tamanho dele (MedidaDaManobra.DoVeiculo): a traseira pra
     /// subir na rampa ou entrar no baú, a lateral pra emparelhar, e o ângulo e a
     /// velocidade em relação a ele.
@@ -111,10 +113,11 @@ namespace GtaAcessivel
                 return;
             }
 
-            ComecarGuiaDeManobra(alvos[0]);
+            ComecarGuiaDeManobra(alvos[0], null);
         }
 
-        private void ComecarGuiaDeManobra(AlvoDaManobra alvo)
+        /// <param name="posicao">"2 de 3." quando veio da troca de alvo, ou null.</param>
+        private void ComecarGuiaDeManobra(AlvoDaManobra alvo, string posicao)
         {
             Tons.TentarDeNovo();
             _alvoDaManobra = alvo;
@@ -126,7 +129,10 @@ namespace GtaAcessivel
             GuardarEstadoDoGuia(medida);
             _proximaFalaDoGuia = Relogio.Agora + IntervaloEntreFalasDoGuiaMs;
             Log.Info("Guia de manobra ligado: " + alvo.Nome + ".");
-            Fala.Pedir(Texto.De("Guia de manobra: {0}.", alvo.Nome) + " " + FalaDaManobra.ComDica(medida, alvo.Nome));
+            string inicio = Texto.De("Guia de manobra: {0}.", alvo.Nome);
+            if (posicao != null)
+                inicio += " " + posicao;
+            Fala.Pedir(inicio + " " + FalaDaManobra.ComDica(medida, alvo.Nome));
         }
 
         private void DesligarGuiaDeManobra(string fala)
@@ -165,7 +171,43 @@ namespace GtaAcessivel
             if (Game.IsWaypointActive)
                 alvos.Add(AlvoDaManobra.DoWaypoint());
 
+            Ped jogador = Game.Player.Character;
+            AcrescentarVeiculo(alvos, VeiculosDaManobra.TremMaisPerto(jogador));
+            AcrescentarVeiculo(alvos, VeiculosDaManobra.AndandoAFrente(jogador));
             return alvos;
+        }
+
+        /// <summary>Põe o veículo na lista, se ele não está lá pelo marcador dele.</summary>
+        private static void AcrescentarVeiculo(List<AlvoDaManobra> alvos, Vehicle veiculo)
+        {
+            if (veiculo == null)
+                return;
+
+            AlvoDaManobra alvo = AlvoDaManobra.DoVeiculo(veiculo, Veiculos.Nome(veiculo));
+            if (!alvos.Exists(outro => outro.MesmoQue(alvo)))
+                alvos.Add(alvo);
+        }
+
+        /// <summary>Ctrl+NumPad Menos: o próximo alvo possível, a partir do que o guia segue agora.</summary>
+        private void TrocarAlvoDaManobra()
+        {
+            string motivo = MomentoDoJogo.MotivoPraNaoAgir();
+            if (motivo != null)
+            {
+                Fala.Pedir(motivo);
+                return;
+            }
+
+            List<AlvoDaManobra> alvos = AlvosDaManobra();
+            if (alvos.Count == 0)
+            {
+                Fala.Pedir(Texto.De("Nenhum alvo pra manobra."));
+                return;
+            }
+
+            int atual = GuiaDeManobraLigado ? alvos.FindIndex(alvo => alvo.MesmoQue(_alvoDaManobra)) : -1;
+            int proximo = atual < 0 ? 0 : Numeros.AndarEmCirculo(atual, 1, alvos.Count);
+            ComecarGuiaDeManobra(alvos[proximo], Texto.De("{0} de {1}.", proximo + 1, alvos.Count));
         }
 
         /// <summary>Os marcadores da cor do objetivo lido; sem ele, os da primeira cor que tiver no mapa.</summary>

@@ -894,6 +894,9 @@ mesma velocidade=same speed
 {0} mais rápido={0} faster
 {0} mais devagar={0} slower
 Chegou: {0}.=Arrived: {0}.
+Nenhum alvo pra manobra.=No target to maneuver to.
+Próximo alvo da manobra=Next maneuver target
+{0} de {1}.={0} of {1}.
 
 # Menu/Acompanhamento
 Erro ao ler {0}. Parei de acompanhar=Error reading {0}. I stopped tracking it
