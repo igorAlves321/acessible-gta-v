@@ -183,10 +183,13 @@ namespace GtaAcessivel
 
         private void RecarregarConfiguracao()
         {
+            bool vozDoWindowsAntes = _config.UsarSapiSeNaoHouverLeitor;
             if (!CarregarConfiguracao())
                 return;
 
             ReiniciarCurvaACurva();
+            if (_config.UsarSapiSeNaoHouverLeitor != vozDoWindowsAntes)
+                Fala.UsarVozDoWindows(_config.UsarSapiSeNaoHouverLeitor);
             Fala.Pedir(Texto.De("Configuração recarregada."));
         }
 
