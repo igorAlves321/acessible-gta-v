@@ -131,19 +131,26 @@ namespace GtaAcessivel
 
         private static string DescreverExplosao(ExplosaoDeVeiculos.Resultado resultado)
         {
-            string explodidos = resultado.Explodidos == 0
-                ? Texto.De("Nenhum veículo pra explodir a até {0}.", TextoDeDistancia.Metros(ExplosaoDeVeiculos.Raio))
-                : resultado.Explodidos == 1
-                    ? Texto.De("1 veículo explodido.")
-                    : Texto.De("{0} veículos explodidos.", resultado.Explodidos);
+            int explodidos = resultado.Explodidos;
+            int deFora = resultado.PertoDemais;
+            if (explodidos == 0 && deFora == 0)
+                return Texto.De("Nenhum veículo pra explodir a até {0}.", TextoDeDistancia.Metros(ExplosaoDeVeiculos.Raio));
 
-            if (resultado.PertoDemais == 0)
-                return explodidos;
+            // Nada explodiu: uma frase só, com o motivo.
+            if (explodidos == 0)
+                return deFora == 1
+                    ? Texto.De("Nenhum explodido: 1 está perto demais de você ou dos seus.")
+                    : Texto.De("Nenhum explodido: {0} estão perto demais de você ou dos seus.", deFora);
 
-            string pertoDemais = resultado.PertoDemais == 1
-                ? Texto.De("1 ficou de fora, perto demais de você.")
-                : Texto.De("{0} ficaram de fora, perto demais de você.", resultado.PertoDemais);
-            return explodidos + " " + pertoDemais;
+            string frase = explodidos == 1
+                ? Texto.De("1 veículo explodido.")
+                : Texto.De("{0} veículos explodidos.", explodidos);
+            if (deFora == 0)
+                return frase;
+
+            return frase + " " + (deFora == 1
+                ? Texto.De("1 ficou de fora, perto demais de você ou dos seus.")
+                : Texto.De("{0} ficaram de fora, perto demais de você ou dos seus.", deFora));
         }
 
         private static void MarcarWaypointAqui()
