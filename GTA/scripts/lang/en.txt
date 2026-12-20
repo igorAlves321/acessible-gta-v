@@ -1582,6 +1582,22 @@ Você saiu do helicóptero. Táxi encerrado.=You left the helicopter. Taxi ended
 O piloto não está mais no controle. Táxi encerrado.=The pilot is no longer in control. Taxi ended.
 Pousamos. Táxi encerrado.=We landed. Taxi ended.
 
+# VooDePrecisao
+{0} do chão={0} above the ground
+fora do ar=not in the air
+sem alvo=no target
+na mesma altura=at the same height
+na mesma velocidade dele=at its same speed
+aproximando a {0}=closing at {0}
+afastando a {0}=falling behind at {0}
+Tons de voo=Flight tones
+Tons de voo desligados.=Flight tones turned off.
+nos tons de voo=in the flight tones
+no voo de precisão=in precision flight
+Voo de precisão=Precision flight
+Volume dos tons de voo=Flight tones volume
+Situação do voo de precisão=Precision flight status
+
 # Iniciador/Programa
 O GTA V já está aberto.=GTA V is already open.
 Abrindo o GTA V. A fala do mod começa quando o modo história terminar de carregar. Escolha sempre o modo história.=Opening GTA V. The mod starts speaking when story mode finishes loading. Always choose story mode.
