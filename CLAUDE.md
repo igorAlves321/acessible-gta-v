@@ -51,7 +51,8 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Achar parede | `Sonda` |
 | Limitar valor, porcentagem, andar em círculo numa lista | `Numeros` |
 | Nome e munição de uma arma | `Armas` |
-| Policial ou não, companheiro de missão, linha de visão, vida em fração | `Pessoas` |
+| Policial ou não, companheiro de missão, linha de visão, vida em fração, grupo do jogador cheio | `Pessoas` |
+| Saber se o jogo mostra um marcador (mapa grande, só minimapa ou escondido) | `ExibicaoDoMarcador` |
 | Como chamar uma pessoa: nome de quem é da história ("Lamar") ou o tipo ("Mulher") | `NomeDePessoa` |
 | Chão exato, rua mais perto | `Terreno` |
 | Altura do terreno longe do jogador | `Relevo` |
@@ -156,7 +157,7 @@ dotnet build -c Release
 - **No GTA Online o Script Hook V fecha o jogo.** O mod não impede isso e não deve tentar. Ele só avisa.
 - **O menu de pausa só grava as configurações ao fechar.** Com ele aberto, `Game.GetProfileSetting` devolve o valor antigo.
 - **Alt+Tab abre o pause que congela os scripts**, se "Pausar quando o jogo sai da frente" estiver ligado no jogo. O mod fica mudo até o Esc.
-- **Com o menu de pausa do mod aberto, o tempo do jogo está parado** (`MundoParado`), e `Game.GameTime` não anda. O que roda dentro do menu usa `Relogio.Agora`. O mapa só se move com o tempo andando, então dentro dele o tempo volta enquanto o jogador mexe (`CursorDoMapa.Mexendo`). Mudar um valor também precisa do tempo: sem ele, o menu para de responder (`ControlesDoMenu.MudandoValor`).
+- **Com o menu de pausa do mod aberto, o tempo do jogo está quase parado** (`MundoParado`: o jogo não aceita escala zero e põe a menor que tem), e `Game.GameTime` quase não anda. O que roda dentro do menu usa `Relogio.Agora`. O mapa só se move com o tempo andando, então dentro dele o tempo volta enquanto o jogador mexe (`CursorDoMapa.Mexendo`). Mudar um valor também precisa do tempo: sem ele, o menu para de responder (`ControlesDoMenu.MudandoValor`).
 - **Os globais dos scripts mudam de lugar a cada versão do jogo.** Antes de ler, confira a versão e o tamanho da lista. Errado, o mod falaria um nome trocado.
 - `GET_NAME_OF_ZONE` devolve código ("DOWNT"); o nome vem de `Game.GetLocalizedString`.
 
