@@ -11,25 +11,19 @@ namespace GtaAcessivel
     /// (o voo e o pouso são os mesmos do mordomo). Depois que o jogador desce, ele
     /// vai embora e some.
     /// </summary>
-    internal sealed class TaxiDeHelicoptero : ViagemAerea
+    internal sealed class TaxiDeHelicoptero : ViagemAerea<TaxiDeHelicoptero.Etapa>
     {
-        private enum Etapa { Preparando, Voando, ParadoNoAr, PousandoPraParar, Descendo, IndoEmbora, Fim }
+        internal enum Etapa { Preparando, Voando, ParadoNoAr, PousandoPraParar, Descendo, IndoEmbora, Fim }
 
         private static readonly Model ModeloDoHelicoptero = VehicleHash.Maverick;
         private static readonly Model ModeloDoPiloto = PedHash.Pilot01SMM;
 
         private const float MudancaDeWaypoint = 30f;
-        private const int LimiteParaDescerMs = 10000;
 
         // Indo embora: some quando estiver longe do jogador, ou depois de um tempo.
         private const float DistanciaDaIda = 800f;
-        private const int AlturaDaIda = 120;
-        private const float VelocidadeDaIdaMs = 30f;
-        private const float RaioDaIda = 50f;
         private const float LongeOBastante = 150f;
         private const int LimiteDaIdaMs = 30000;
-        private const float SemDirecaoFinal = -1f;
-        private const float FreadaDoJogo = -1f;
 
         private readonly VooDeHelicoptero _voo = new VooDeHelicoptero();
         private readonly Func<Vector3?> _waypoint;
@@ -39,7 +33,6 @@ namespace GtaAcessivel
         private Vector3? _lugar;
         private Vector3 _destino;
         private Vector3? _waypointNaAgua;
-        private Etapa _etapa;
 
         public TaxiDeHelicoptero(Vector3 destino, Func<Vector3?> waypoint)
         {
@@ -47,11 +40,13 @@ namespace GtaAcessivel
             _waypoint = waypoint;
         }
 
+        protected override Vector3 PontoDeChegada => _destino;
+
         public override string Situacao
         {
             get
             {
-                switch (_etapa)
+                switch (EtapaAtual)
                 {
                     case Etapa.Preparando:
                         return Texto.De("preparando o helicóptero");
@@ -78,16 +73,16 @@ namespace GtaAcessivel
 
         public override AndamentoDoVoo Conferir()
         {
-            if (_etapa == Etapa.Preparando)
+            if (EtapaAtual == Etapa.Preparando)
                 return Preparar();
-            if (_etapa == Etapa.IndoEmbora)
+            if (EtapaAtual == Etapa.IndoEmbora)
                 return ConferirIda();
 
             string problema = Problema();
             if (problema != null)
                 return Acabar(problema, PrioridadeDaFala.Critica);
 
-            switch (_etapa)
+            switch (EtapaAtual)
             {
                 case Etapa.Voando: return ConferirVoo();
                 case Etapa.ParadoNoAr: return EsperarOutroWaypoint();
@@ -104,7 +99,7 @@ namespace GtaAcessivel
             if (!Tripulacao.NoAr || !Tripulacao.JogadorABordo)
                 return Acabar(Texto.De("Táxi cancelado."), PrioridadeDaFala.Informativa);
 
-            if (_etapa == Etapa.PousandoPraParar)
+            if (EtapaAtual == Etapa.PousandoPraParar)
             {
                 Fala.Pedir(Texto.De("O táxi já está pousando."));
                 return AndamentoDoVoo.Seguindo;
@@ -125,7 +120,7 @@ namespace GtaAcessivel
 
         public override void Largar()
         {
-            _etapa = Etapa.Fim;
+            MudarEtapa(Etapa.Fim);
             _cargaDoHelicoptero?.Soltar();
             _cargaDoPiloto?.Soltar();
             Tripulacao.Desfazer();
@@ -185,7 +180,7 @@ namespace GtaAcessivel
         {
             if (!Tripulacao.Existe || Tripulacao.Aeronave.IsDead)
                 return Texto.De("O helicóptero quebrou. Táxi encerrado.");
-            if (_etapa == Etapa.Descendo)
+            if (EtapaAtual == Etapa.Descendo)
                 return null;
             if (!Tripulacao.JogadorABordo)
                 return Texto.De("Você saiu do helicóptero. Táxi encerrado.");
@@ -295,11 +290,7 @@ namespace GtaAcessivel
             if (!Tripulacao.PilotoNoControle)
                 return;
 
-            Vector3 longe = helicoptero.Position + Geometria.DirecaoNoChao(helicoptero.ForwardVector) * DistanciaDaIda;
-            int altura = (int)Math.Ceiling(Relevo.MaisAltoNaRota(helicoptero.Position, longe, RaioDaIda)) + AlturaDaIda;
-            Tripulacao.Piloto.Task.StartHeliMission(helicoptero, new Vector3(longe.X, longe.Y, altura),
-                VehicleMissionType.GoTo, VelocidadeDaIdaMs, RaioDaIda, altura, AlturaDaIda, SemDirecaoFinal, FreadaDoJogo,
-                HeliMissionFlags.StartEngineImmediately);
+            _voo.IrSemPousar(helicoptero.Position + Geometria.DirecaoNoChao(helicoptero.ForwardVector) * DistanciaDaIda);
         }
 
         private AndamentoDoVoo ConferirIda()
@@ -311,20 +302,6 @@ namespace GtaAcessivel
 
             Largar();
             return AndamentoDoVoo.Acabou;
-        }
-
-        // ------------------------------------------------------------------
-
-        private string Falta()
-        {
-            Vector3 aqui = Tripulacao.Existe ? Tripulacao.Aeronave.Position : Game.Player.Character.Position;
-            return TextoDeDistancia.MetrosOuQuilometros(Geometria.Distancia2D(aqui, _destino));
-        }
-
-        private void MudarEtapa(Etapa etapa)
-        {
-            _etapa = etapa;
-            ReiniciarEtapa();
         }
     }
 }

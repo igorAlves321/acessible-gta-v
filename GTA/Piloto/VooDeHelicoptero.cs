@@ -54,6 +54,14 @@ namespace GtaAcessivel
             MandarVoar();
         }
 
+        /// <summary>Voa até o ponto, na altura de cruzeiro, e não pousa: quem chama não confere a fase depois.</summary>
+        public void IrSemPousar(Vector3 ponto)
+        {
+            _destino = ponto;
+            _longeDe = null;
+            MandarVoar();
+        }
+
         /// <summary>Procura onde pousar em volta do ponto, sem o voo alto.</summary>
         public void PousarPerto(Vector3 ponto, Vector3? longeDe = null)
         {
