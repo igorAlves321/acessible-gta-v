@@ -872,7 +872,6 @@ automático, {0}=automatic, {0}
 # Manobra
 no guia de manobra=in the maneuver guide
 Guia de manobra=Maneuver guide
-Waypoint=Waypoint
 Nenhum marcador nem waypoint pra manobra.=No marker or waypoint to maneuver to.
 Guia de manobra: {0}.=Maneuver guide: {0}.
 Guia de manobra desligado.=Maneuver guide off.
@@ -1778,8 +1777,6 @@ Pairar só funciona de helicóptero.=Hovering only works in a helicopter.
 Sem alvo. Pairando aqui, a {0} do chão.=No target. Hovering here, {0} above the ground.
 Indo pairar a {0} acima de {1}. {2}.=Going to hover {0} above {1}. {2}.
 O alvo sumiu. Pairando aqui.=The target is gone. Hovering here.
-Altura máxima.=Maximum height.
-Altura mínima.=Minimum height.
 Pairando a {0}.=Hovering at {0}.
 Parado no ar.=Holding still in the air.
 Em cima de {0}.=Above {0}.

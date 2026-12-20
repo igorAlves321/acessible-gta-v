@@ -872,7 +872,6 @@ automático, {0}=automático, {0}
 # Manobra
 no guia de manobra=en la guía de maniobra
 Guia de manobra=Guía de maniobra
-Waypoint=Waypoint
 Nenhum marcador nem waypoint pra manobra.=Ningún marcador ni waypoint para maniobrar.
 Guia de manobra: {0}.=Guía de maniobra: {0}.
 Guia de manobra desligado.=Guía de maniobra desactivada.
@@ -1778,8 +1777,6 @@ Pairar só funciona de helicóptero.=Quedarse suspendido solo funciona en helic�
 Sem alvo. Pairando aqui, a {0} do chão.=Sin objetivo. Suspendido aquí, a {0} del suelo.
 Indo pairar a {0} acima de {1}. {2}.=Voy a quedar suspendido a {0} sobre {1}. {2}.
 O alvo sumiu. Pairando aqui.=El objetivo desapareció. Suspendido aquí.
-Altura máxima.=Altura máxima.
-Altura mínima.=Altura mínima.
 Pairando a {0}.=Suspendido a {0}.
 Parado no ar.=Quieto en el aire.
 Em cima de {0}.=Encima de {0}.
