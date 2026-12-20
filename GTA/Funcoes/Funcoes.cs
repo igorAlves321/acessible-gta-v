@@ -56,8 +56,10 @@ namespace GtaAcessivel
         private void LevarCarroPraRua()
         {
             Ped eu = Game.Player.Character;
-            string motivo = CarroPraRua.MotivoPraNaoLevar(eu)
-                ?? (_pilotoLigado ? Texto.De("Desligue o piloto automático primeiro.") : null);
+            // O piloto primeiro: com ele ligado, "Pare o veículo primeiro" mandaria o jogador brigar com ele.
+            string motivo = _pilotoLigado
+                ? Texto.De("Desligue o piloto automático primeiro.")
+                : CarroPraRua.MotivoPraNaoLevar(eu);
             if (motivo != null)
             {
                 Fala.Pedir(motivo);
