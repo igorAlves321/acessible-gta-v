@@ -131,12 +131,19 @@ namespace GtaAcessivel
             Fala.Pedir(texto);
         }
 
-        /// <summary>No banco do motorista, o lado e a distância não servem mais: diz só que você está nele.</summary>
+        /// <summary>
+        /// No banco do motorista, o lado e a distância não servem mais: diz só que
+        /// você está nele. Se o jogo não pôs você lá, diz onde o veículo ficou, como sem a opção.
+        /// </summary>
         private string Entrar(Ped eu, Vehicle veiculo)
         {
             veiculo.NeedsToBeHotwired = false;
             eu.SetIntoVehicle(veiculo, VehicleSeat.Driver);
-            return Texto.De("{0} criado. Você está no banco do motorista.", _pedido.Nome);
+            if (eu.IsInVehicle(veiculo))
+                return Texto.De("{0} criado. Você está no banco do motorista.", _pedido.Nome);
+
+            Log.Info("Criar veículo: o jogo não pôs o jogador no banco do motorista.");
+            return DescreverCriado(eu, veiculo);
         }
 
         private string DescreverCriado(Ped eu, Vehicle veiculo)
