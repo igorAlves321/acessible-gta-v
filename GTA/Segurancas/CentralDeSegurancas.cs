@@ -235,6 +235,10 @@ namespace GtaAcessivel
                 _paraRepor.Enqueue(perdido.Numero);
                 _reposicao.Reiniciar(Game.GameTime);
             }
+
+            // Sem ninguém, a formação volta a ser a do jogo. Quem for reposto aplica de novo.
+            if (_equipe.Quantos == 0)
+                _formacao.Desfazer();
         }
 
         private static void Acompanhar(Seguranca seguranca, Ped eu)
