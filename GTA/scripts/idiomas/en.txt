@@ -62,6 +62,8 @@ nos avisos a pé=in the on-foot alerts
 no acompanhamento do menu=while tracking a menu item
 no teleporte ou ao criar veículo=while teleporting or creating a vehicle
 nos seguranças=in the bodyguards
+no bipe do mordomo=in the butler beacon
+no aviso de pessoa armada=in the armed person warning
 Erro ao executar {0}.=Error running {0}.
 Teclas do mod ligadas.=Mod keys on.
 Teclas do mod desligadas.=Mod keys off.
@@ -901,6 +903,16 @@ Os seguranças seguem você.=The bodyguards are following you.
 Os seguranças ficam aqui.=The bodyguards are staying here.
 Você está no ar. Desça primeiro.=You are in the air. Come down first.
 Vida e colete dos seguranças cheios.=Bodyguards' health and armor full.
+Vida dos seguranças cheia. Eles estão sem colete.=Bodyguards' health full. They have no armor.
+O mordomo saiu. Você está pilotando.=The butler is gone. You are flying.
+O mordomo está pilotando com você no ar. Pouse primeiro: escolha Parar o serviço do mordomo.=The butler is flying with you in the air. Land first: choose Stop the butler's job.
+O waypoint está longe demais pros seguranças irem a pé. Até {0}.=The waypoint is too far for the bodyguards to walk. Up to {0}.
+{0} indo pro waypoint, {1}.={0} heading to the waypoint, {1}.
+{0} seguranças indo pro waypoint, {1}.={0} bodyguards heading to the waypoint, {1}.
+{0} chegou ao waypoint.={0} reached the waypoint.
+Nenhum alvo. Mire em alguém e escolha de novo.=No target. Aim at someone and choose again.
+{0} atacando: {1}.={0} attacking: {1}.
+{0} seguranças atacando: {1}.={0} bodyguards attacking: {1}.
 {0} foi embora.={0} left.
 O mordomo não está em serviço.=The butler is not on a job.
 Você não tem mordomo. Chame um segurança primeiro.=You have no butler. Call a bodyguard first.
@@ -949,6 +961,8 @@ Chamar segurança=Call a bodyguard
 Equipe=Team
 Me sigam=Follow me
 Fiquem aqui=Stay here
+Vão até o waypoint=Go to the waypoint
+Ataquem o alvo=Attack the target
 Trazer todos pra perto=Bring everyone close
 Curar todos=Heal everyone
 Defender=Defend me
@@ -956,14 +970,27 @@ Mordomo=Butler
 Mordomo, traga meu último veículo=Butler, bring my last vehicle
 Mordomo, traga um carro novo=Butler, bring a new car
 Buzinar o veículo do mordomo=Honk the butler's vehicle
+Bipe do mordomo=Butler beacon
 Mordomo, dirija até o waypoint=Butler, drive to the waypoint
+Mordomo, venha me buscar de carro=Butler, pick me up by car
+Mordomo, venha me buscar de helicóptero=Butler, pick me up by helicopter
+Mordomo, venha me buscar de barco=Butler, pick me up by boat
 Velocidade do mordomo=Butler's speed
 Parar o serviço do mordomo=Stop the butler's job
 Mandar um embora=Send one away
 Mandar todos embora=Send everyone away
 Avisar quem fica pra trás=Say who falls behind
 Voltar sozinhos=Come back on their own
+Avisar pessoa armada=Warn about armed people
 Ficar em missões=Stay during missions
+Limite de seguranças=Bodyguard limit
+Roupa dos seguranças=Bodyguards' outfit
+Vale pra quem você chamar daqui pra frente.=Applies to whoever you call from now on.
+Arma dos seguranças=Bodyguards' weapon
+Formação=Formation
+Colete dos seguranças=Bodyguards' armor
+Vale pra quem chegar e ao curar.=Applies to new arrivals and when healing.
+Com Ficar em missões ligado, o máximo é {0}, pra sobrar lugar pra quem a missão trouxer.=With Stay during missions on, the maximum is {0}, to leave room for whoever the mission brings.
 
 # Segurancas/ReuniaoDaEquipe
 Sem espaço pra trazer {0} aqui.=No space to bring {0} here.
@@ -973,6 +1000,7 @@ Sem espaço pra trazer {0} aqui.=No space to bring {0} here.
 # Segurancas/Seguranca
 Segurança {0}=Bodyguard {0}
 parado no posto=standing guard
+a caminho do posto=on the way to the post
 {0}, vida {1}, {2}={0}, health {1}, {2}
 
 # Segurancas/ServicoDoMordomo
@@ -981,6 +1009,23 @@ O mordomo parou o serviço.=The butler stopped the job.
 
 # Segurancas/VeiculoDoMordomo
 O mordomo não trouxe nenhum veículo.=The butler has not brought any vehicle.
+
+# Segurancas/EquipamentoDosSegurancas
+leão de chácara=bouncer
+vigilante=security guard
+executivo=executive
+de terno=in a suit
+pistola=pistol
+submetralhadora=submachine gun
+escopeta=shotgun
+fuzil=rifle
+em círculo=in a circle
+em linha=in a line
+solta=loose
+
+# Segurancas/AvisoDeArmados
+Arma à vista: {0}.=Weapon in sight: {0}.
+{0} pessoas armadas por perto. Mais perto: {1}.={0} armed people nearby. Closest: {1}.
 
 # Segurancas/ViagemComMordomo
 dirigindo, faltam {0}=driving, {0} to go
@@ -999,6 +1044,48 @@ Não tem banco livre pra você. Mande um segurança embora.=There is no free sea
 Mordomo dirigindo pro waypoint. {0}.=Butler driving to the waypoint. {0}.
 Chegamos ao destino.=We reached the destination.
 O mordomo não consegue passar daqui. Faltam {0}.=The butler can't get past here. {0} to go.
+
+# Segurancas/ResgateDoMordomo
+buscando o veículo=getting the vehicle
+vindo buscar você, {0}=coming to pick you up, {0}
+esperando você embarcar, {0}=waiting for you to board, {0}
+esperando um waypoint=waiting for a waypoint
+levando você, faltam {0}=taking you, {0} to go
+O mordomo vem buscar você {0}.=The butler is coming to pick you up {0}.
+O mordomo não consegue chegar mais perto. Esperando você embarcar, {0}.=The butler can't get any closer. Waiting for you to board, {0}.
+O mordomo perdeu o controle do veículo.=The butler lost control of the vehicle.
+O jogo não carregou o veículo do mordomo.=The game did not load the butler's vehicle.
+Não achei de onde o mordomo pode sair pra chegar aqui.=I found no place for the butler to start from to get here.
+O jogo não deixou criar o veículo do mordomo.=The game did not allow creating the butler's vehicle.
+Mordomo chegou, {0}. Chegue perto que você embarca.=The butler has arrived, {0}. Get close and you'll board.
+O mordomo cansou de esperar.=The butler got tired of waiting.
+Você está a bordo.=You are on board.
+Você está a bordo. Marque um waypoint que o mordomo leva você.=You are on board. Set a waypoint and the butler will take you.
+Indo pro destino. {0}, {1}.=Heading to the destination. {0}, {1}.
+Você desceu. O mordomo encerrou o resgate.=You got off. The butler ended the pickup.
+
+# Segurancas/ResgateDeCarro
+de carro=by car
+Você está na água. Peça o resgate de barco.=You are in the water. Ask for the boat pickup.
+Vá pra rua pro mordomo buscar você.=Go outside so the butler can pick you up.
+
+# Segurancas/ResgateDeHelicoptero
+de helicóptero=by helicopter
+O mordomo voltou pra perto de você.=The butler came back to you.
+O mordomo já está pousando.=The butler is already landing.
+O mordomo vai pousar aqui perto.=The butler will land nearby.
+Saia da água pro helicóptero pousar perto de você.=Get out of the water so the helicopter can land near you.
+Saia pra um lugar aberto pro helicóptero pousar.=Go to an open place so the helicopter can land.
+Não achei onde pousar perto de você. Vá pra um lugar aberto e peça de novo.=I found no place to land near you. Go to an open place and ask again.
+Pousamos. Waypoint a {0}.=We landed. Waypoint {0} away.
+Não achei onde pousar perto do waypoint. Parado no ar. Marque outro waypoint.=I found no place to land near the waypoint. Hovering. Set another waypoint.
+O mordomo pousou e parou o serviço.=The butler landed and stopped the job.
+Não achei onde pousar aqui. Parado no ar. Marque um waypoint pra pousar lá.=I found no place to land here. Hovering. Set a waypoint to land there.
+
+# Segurancas/ResgateDeBarco
+de barco=by boat
+O barco é pra quando você está na água.=The boat is for when you are in the water.
+Chegamos à água mais perto do destino. Ele fica a {0}.=We reached the water closest to the destination. It is {0}.
 
 # Iniciador/Programa
 O GTA V já está aberto.=GTA V is already open.

@@ -84,16 +84,7 @@ namespace GtaAcessivel
                 Fala.Pedir(Texto.De("O veículo está parando, sem motorista."), PrioridadeDaFala.Critica);
         }
 
-        protected override void AoDescer()
-        {
-            if (!_jogador.Exists() || _jogador.IsDead || !Veiculo.Exists() || Veiculo.IsDead
-                || !_jogador.IsInVehicle(Veiculo))
-                return;
-
-            if (Veiculo.IsSeatFree(VehicleSeat.Driver))
-                _jogador.SetIntoVehicle(Veiculo, VehicleSeat.Driver);
-            Fala.Pedir(Texto.De("O volante é seu."));
-        }
+        protected override void AoDescer() => PassarOVolante(_jogador, Veiculo);
 
         private static string MotivoPraNaoPartir(Ped eu, Vehicle veiculo, Vector3? destino)
         {

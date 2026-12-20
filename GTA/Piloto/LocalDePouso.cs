@@ -32,11 +32,20 @@ namespace GtaAcessivel
         /// <summary>Tipo de rua do native: qualquer uma, até estrada de terra.</summary>
         private const int QualquerRua = 1;
 
-        private readonly IEnumerator<Vector3> _lugares;
+        /// <summary>
+        /// As hélices têm uns 12 m de ponta a ponta: pousar mais perto que isso de quem
+        /// espera seria pousar em cima dele. O primeiro anel, a 15 m, já serve.
+        /// </summary>
+        private const float LongeDeQuemEspera = 14f;
 
-        public LocalDePouso(Vector3 centro)
+        private readonly IEnumerator<Vector3> _lugares;
+        private readonly Vector3? _longeDe;
+
+        /// <param name="longeDe">Onde está quem espera o helicóptero, pra não pousar em cima dele, ou null.</param>
+        public LocalDePouso(Vector3 centro, Vector3? longeDe = null)
         {
             _lugares = Geometria.PontosEmVolta(centro, PassoEntreAneis, RaioDaBusca, LugaresPorAnel).GetEnumerator();
+            _longeDe = longeDe;
         }
 
         /// <summary>Não há mais lugar pra testar.</summary>
@@ -53,6 +62,8 @@ namespace GtaAcessivel
             }
 
             lugar = _lugares.Current;
+            if (_longeDe != null && Geometria.Distancia2D(lugar, _longeDe.Value) < LongeDeQuemEspera)
+                return false;
             if (!Relevo.TentarChao(lugar, out float chao))
                 return false;
 

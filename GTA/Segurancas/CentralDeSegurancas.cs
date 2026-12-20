@@ -19,24 +19,44 @@ namespace GtaAcessivel
         private const int EsperaPraReporMs = 10000;
         private const float VelocidadeDeParado = 2f; // m/s
 
+        // O caminho a pé só existe perto do jogador: mais longe o jogo não carrega o chão por onde andar.
+        private const float AlcanceAPe = 300f;
+
         private readonly EquipeDeSegurancas _equipe = new EquipeDeSegurancas();
         private readonly VeiculoDoMordomo _veiculo = new VeiculoDoMordomo();
         private readonly ReuniaoDaEquipe _reuniao = new ReuniaoDaEquipe();
+        private readonly FormacaoDaEquipe _formacao = new FormacaoDaEquipe();
         private readonly Queue<int> _paraRepor = new Queue<int>();
         private readonly Intervalo _vigia = new Intervalo(IntervaloDaVigiaMs);
         private readonly Intervalo _reposicao = new Intervalo(EsperaPraReporMs);
         private readonly CriadorDeSegurancas _criador;
         private readonly EntregaDeVeiculo _entrega;
         private readonly ViagemComMordomo _viagem;
+        private readonly ResgateDeCarro _resgateDeCarro;
+        private readonly ResgateDeHelicoptero _resgateDeHelicoptero;
+        private readonly ResgateDeBarco _resgateDeBarco;
         private readonly ServicoDoMordomo[] _servicos;
+        private readonly Func<Vector3?> _waypoint;
+        private readonly AlvoDoJogador _alvo;
+        private readonly Func<Ped, string> _quemE;
+        private Func<IReadOnlyList<Ped>> _inimigos = () => new Ped[0];
         private Ped _dono;
 
-        public CentralDeSegurancas(Func<Vector3?> waypoint)
+        /// <param name="naMira">Quem está na mira do jogador agora, ou null.</param>
+        /// <param name="quemE">"Homem", "Policial": como falar de uma pessoa.</param>
+        public CentralDeSegurancas(Func<Vector3?> waypoint, Func<Ped> naMira, Func<Ped, string> quemE)
         {
-            _criador = new CriadorDeSegurancas(_equipe);
+            _waypoint = waypoint;
+            _alvo = new AlvoDoJogador(naMira);
+            _quemE = quemE;
+            _criador = new CriadorDeSegurancas(_equipe, _formacao);
             _entrega = new EntregaDeVeiculo(_veiculo);
             _viagem = new ViagemComMordomo(waypoint);
-            _servicos = new ServicoDoMordomo[] { _entrega, _viagem };
+            _resgateDeCarro = new ResgateDeCarro(_veiculo, waypoint);
+            _resgateDeHelicoptero = new ResgateDeHelicoptero(_veiculo, waypoint);
+            _resgateDeBarco = new ResgateDeBarco(_veiculo, waypoint);
+            _servicos = new ServicoDoMordomo[]
+                { _entrega, _viagem, _resgateDeCarro, _resgateDeHelicoptero, _resgateDeBarco };
         }
 
         private static ConfiguracaoDosSegurancas Opcoes => Configuracao.Atual.Segurancas;
@@ -49,6 +69,20 @@ namespace GtaAcessivel
         private bool TemOQueApagar => TemEquipe || _equipe.TemCorpos || _veiculo.Atual != null;
 
         public bool EhSeguranca(Ped pessoa) => _equipe.Contem(pessoa);
+
+        /// <summary>O mordomo vivo, se o jogador não está no mesmo veículo que ele, ou null.</summary>
+        public Ped MordomoPraAchar
+        {
+            get
+            {
+                Seguranca mordomo = _equipe.Mordomo;
+                if (mordomo == null || !mordomo.Vivo)
+                    return null;
+
+                Vehicle veiculo = Veiculos.AtualDe(mordomo.Pessoa);
+                return veiculo != null && Game.Player.Character.IsInVehicle(veiculo) ? null : mordomo.Pessoa;
+            }
+        }
 
         /// <summary>O nome falado, ou null se a pessoa não é segurança.</summary>
         public string NomeDe(Ped pessoa) => _equipe.NomeDe(pessoa);
@@ -63,6 +97,9 @@ namespace GtaAcessivel
         {
             if (!TemOQueApagar)
                 return;
+
+            _inimigos = inimigos;
+            _alvo.Observar(Game.GameTime);
 
             string motivo = MotivoPraIremEmbora();
             if (motivo != null)
@@ -85,16 +122,59 @@ namespace GtaAcessivel
                 Vigiar(inimigos);
         }
 
-        /// <summary>Apaga tudo que o mod criou aqui, sem falar. Serve também pra erro e pro fim do script.</summary>
+        /// <summary>
+        /// Apaga tudo que o mod criou aqui. Serve também pra erro, missão e fim do script.
+        /// Só fala se o mordomo estava dirigindo o jogador: aí o volante passa pra ele.
+        /// </summary>
         public void DispensarTudo()
         {
+            Vehicle levando = VeiculoDoMordomoComJogador();
             _paraRepor.Clear();
+            _alvo.Esquecer();
             Limpeza.Tentar("o pedido de segurança", _criador.Cancelar);
             Limpeza.Tentar("a reunião dos seguranças", _reuniao.Cancelar);
             foreach (ServicoDoMordomo servico in _servicos)
                 Limpeza.Tentar("o serviço do mordomo", servico.Largar);
             _equipe.DispensarTodos();
+            Limpeza.Tentar("o volante pro jogador", () => PassarOVolante(levando));
+            Limpeza.Tentar("a formação dos seguranças", _formacao.Desfazer);
             Limpeza.Tentar("o veículo do mordomo", _veiculo.Soltar);
+        }
+
+        /// <summary>O veículo que o mordomo dirige com o jogador dentro, ou null.</summary>
+        private Vehicle VeiculoDoMordomoComJogador()
+        {
+            Seguranca mordomo = _equipe.Mordomo;
+            if (mordomo == null || !mordomo.Vivo)
+                return null;
+
+            Vehicle veiculo = Veiculos.AtualDe(mordomo.Pessoa);
+            return veiculo != null && veiculo.Driver == mordomo.Pessoa && Game.Player.Character.IsInVehicle(veiculo)
+                ? veiculo
+                : null;
+        }
+
+        /// <summary>Sem o mordomo, o jogador vai pro banco dele. No ar, é isso ou cair sem piloto.</summary>
+        private static void PassarOVolante(Vehicle veiculo)
+        {
+            Ped eu = Game.Player.Character;
+            if (veiculo == null || !veiculo.Exists() || veiculo.IsDead || !eu.IsInVehicle(veiculo)
+                || !veiculo.IsSeatFree(VehicleSeat.Driver))
+                return;
+
+            bool noAr = veiculo.IsInAir;
+            eu.SetIntoVehicle(veiculo, VehicleSeat.Driver);
+            Fala.Pedir(noAr ? Texto.De("O mordomo saiu. Você está pilotando.") : Texto.De("O volante é seu."),
+                PrioridadeDaFala.Critica);
+        }
+
+        /// <summary>Por ordem do jogador, o mordomo não sai com ele a bordo no ar.</summary>
+        private string MotivoPraNaoDispensarOMordomo()
+        {
+            Vehicle veiculo = VeiculoDoMordomoComJogador();
+            return veiculo != null && veiculo.IsInAir
+                ? Texto.De("O mordomo está pilotando com você no ar. Pouse primeiro: escolha Parar o serviço do mordomo.")
+                : null;
         }
 
         /// <summary>Devolve a frase do que sumiu, ou null se nada que o jogador note.</summary>
@@ -155,11 +235,17 @@ namespace GtaAcessivel
                 _paraRepor.Enqueue(perdido.Numero);
                 _reposicao.Reiniciar(Game.GameTime);
             }
+
+            // Sem ninguém, a formação volta a ser a do jogo. Quem for reposto aplica de novo.
+            if (_equipe.Quantos == 0)
+                _formacao.Desfazer();
         }
 
         private static void Acompanhar(Seguranca seguranca, Ped eu)
         {
             seguranca.ManterPosto();
+            if (seguranca.AcabouDeChegar())
+                Fala.Pedir(Texto.De("{0} chegou ao waypoint.", seguranca.Nome));
             if (seguranca.Ordem != OrdemDoSeguranca.Seguir)
                 return;
 
@@ -236,6 +322,54 @@ namespace GtaAcessivel
             Fala.Pedir(Texto.De("Os seguranças ficam aqui."));
         });
 
+        public void MandarAoWaypoint() => ComEquipe(true, () =>
+        {
+            Vector3? destino = _waypoint();
+            string motivo = destino == null ? Texto.De("Marque um waypoint no mapa primeiro.")
+                : Geometria.Distancia2D(Game.Player.Character.Position, destino.Value) > AlcanceAPe
+                    ? Texto.De("O waypoint está longe demais pros seguranças irem a pé. Até {0}.",
+                        TextoDeDistancia.MetrosOuQuilometros(AlcanceAPe))
+                : null;
+            if (motivo != null)
+            {
+                Fala.Pedir(motivo);
+                return;
+            }
+
+            _reuniao.Cancelar();
+            List<Seguranca> livres = Livres();
+            livres.ForEach(s => s.IrPara(destino.Value));
+            string posicao = TextoDePosicao.NoChaoAte(destino.Value);
+            Fala.Pedir(livres.Count == 1
+                ? Texto.De("{0} indo pro waypoint, {1}.", livres[0].Nome, posicao)
+                : Texto.De("{0} seguranças indo pro waypoint, {1}.", livres.Count, posicao));
+        });
+
+        public void AtacarOAlvo() => ComEquipe(false, () =>
+        {
+            Ped alvo = _alvo.Escolher(PodeSerAtacado, _inimigos(), Game.GameTime);
+            if (alvo == null)
+            {
+                Fala.Pedir(Texto.De("Nenhum alvo. Mire em alguém e escolha de novo."));
+                return;
+            }
+
+            _reuniao.Cancelar();
+            List<Seguranca> livres = Livres();
+            livres.ForEach(s => s.Atacar(alvo));
+            string quem = _quemE(alvo) + ", " + TextoDePosicao.DoJogadorAte(alvo.Position);
+            Fala.Pedir(livres.Count == 1
+                ? Texto.De("{0} atacando: {1}.", livres[0].Nome, quem)
+                : Texto.De("{0} seguranças atacando: {1}.", livres.Count, quem));
+        });
+
+        /// <summary>Nem um segurança, nem quem está no veículo do jogador.</summary>
+        private bool PodeSerAtacado(Ped pessoa)
+        {
+            Vehicle meu = Veiculos.AtualDe(Game.Player.Character);
+            return !_equipe.Contem(pessoa) && (meu == null || !pessoa.IsInVehicle(meu));
+        }
+
         public void TrazerPraPerto() => ComEquipe(true, () =>
         {
             if (Corpo.NoAr(Game.Player.Character))
@@ -246,10 +380,27 @@ namespace GtaAcessivel
 
         public void Curar() => ComEquipe(false, () =>
         {
+            int colete = Opcoes.ColeteValido;
             foreach (Seguranca seguranca in _equipe.Todos)
-                seguranca.Curar();
-            Fala.Pedir(Texto.De("Vida e colete dos seguranças cheios."));
+                seguranca.Curar(colete);
+            Fala.Pedir(colete > 0
+                ? Texto.De("Vida e colete dos seguranças cheios.")
+                : Texto.De("Vida dos seguranças cheia. Eles estão sem colete."));
         });
+
+        /// <summary>Passa a formação escolhida pra quem já segue o jogador.</summary>
+        public void AplicarFormacao()
+        {
+            if (_equipe.Quantos > 0)
+                _formacao.Aplicar(Opcoes.Formacao);
+        }
+
+        /// <summary>Passa a arma escolhida pra quem já está na equipe.</summary>
+        public void AplicarArma()
+        {
+            foreach (Seguranca seguranca in _equipe.Todos.Where(s => s.Vivo))
+                EquipamentoDosSegurancas.Armar(seguranca.Pessoa, Opcoes.Arma);
+        }
 
         /// <summary>Passa a opção "Defender" pra quem já está na equipe.</summary>
         public void AplicarDefesa()
@@ -260,6 +411,13 @@ namespace GtaAcessivel
 
         public void MandarUmEmbora()
         {
+            string motivo = _equipe.Quantos <= 1 ? MotivoPraNaoDispensarOMordomo() : null;
+            if (motivo != null)
+            {
+                Fala.Pedir(motivo);
+                return;
+            }
+
             if (_equipe.Quantos <= 1)
             {
                 MandarTodosEmbora();
@@ -273,7 +431,7 @@ namespace GtaAcessivel
             Fala.Pedir(Texto.De("{0} foi embora.", ultimo.Nome));
         }
 
-        public void MandarTodosEmbora() => Fala.Pedir(DispensarTudoEDizer() ?? SemEquipe);
+        public void MandarTodosEmbora() => Fala.Pedir(MotivoPraNaoDispensarOMordomo() ?? DispensarTudoEDizer() ?? SemEquipe);
 
         // ------------------------------------------------------------------
         // Ordens pro mordomo
@@ -290,6 +448,12 @@ namespace GtaAcessivel
         public void TrazerCarroNovo() => ComMordomoLivre(_entrega.TrazerNovo);
 
         public void LevarAoWaypoint() => ComMordomoLivre(_viagem.Partir);
+
+        public void ResgatarDeCarro() => ComMordomoLivre(_resgateDeCarro.Pedir);
+
+        public void ResgatarDeHelicoptero() => ComMordomoLivre(_resgateDeHelicoptero.Pedir);
+
+        public void ResgatarDeBarco() => ComMordomoLivre(_resgateDeBarco.Pedir);
 
         public void PararServico()
         {

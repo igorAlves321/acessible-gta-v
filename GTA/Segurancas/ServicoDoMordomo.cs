@@ -53,8 +53,8 @@ namespace GtaAcessivel
             }
         }
 
-        /// <summary>O jogador mandou parar.</summary>
-        public void Parar() => Terminar(Texto.De("O mordomo parou o serviço."));
+        /// <summary>O jogador mandou parar. Quem voa pousa antes.</summary>
+        public virtual void Parar() => Terminar(Texto.De("O mordomo parou o serviço."));
 
         /// <summary>Larga tudo na hora, sem falar: o mordomo morreu, foi embora ou deu erro.</summary>
         public void Largar()
@@ -108,6 +108,18 @@ namespace GtaAcessivel
             PararVeiculo();
         }
 
+        /// <summary>Com o mordomo fora, passa o jogador, se ainda estiver no veículo, pro volante.</summary>
+        protected static void PassarOVolante(Ped jogador, Vehicle veiculo)
+        {
+            if (!jogador.Exists() || jogador.IsDead || veiculo == null || !veiculo.Exists() || veiculo.IsDead
+                || !jogador.IsInVehicle(veiculo))
+                return;
+
+            if (veiculo.IsSeatFree(VehicleSeat.Driver))
+                jogador.SetIntoVehicle(veiculo, VehicleSeat.Driver);
+            Fala.Pedir(Texto.De("O volante é seu."));
+        }
+
         private void PararVeiculo()
         {
             if (Veiculo != null && Veiculo.Exists() && Veiculo.Speed > VelocidadeDeParado)
@@ -126,12 +138,20 @@ namespace GtaAcessivel
                 return;
             }
 
+            // No ar ele não desce: cairia.
+            Vehicle veiculo = pessoa.CurrentVehicle;
+            if (veiculo.IsInAir)
+            {
+                _descendoDesde = Game.GameTime;
+                return;
+            }
+
             // Porta encostada na parede: sai mesmo assim.
             if (Game.GameTime - _descendoDesde > LimiteParaDescerMs)
             {
                 pessoa.Task.ClearAllImmediately();
             }
-            else if (!_mandouDescer && pessoa.CurrentVehicle.Speed <= VelocidadeDeParado)
+            else if (!_mandouDescer && veiculo.Speed <= VelocidadeDeParado)
             {
                 _mandouDescer = true;
                 pessoa.Task.LeaveVehicle();

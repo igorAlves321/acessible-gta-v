@@ -183,7 +183,23 @@ Ligue ou desligue cada um no menu "Avisos a pé".
 
 ### Seguranças e mordomo
 
-No menu "Seguranças" você chama até 3 seguranças (dá pra mudar, até 6). Eles seguem você, entram no carro e defendem você. O primeiro é o mordomo: ele traz seu último veículo ou um carro novo, avisa quando sai e quando chega, com a distância e o lado, e buzina. Com você num veículo parado, ele também pega o volante e leva você até o waypoint.
+No menu "Seguranças" você chama até 3 seguranças (dá pra mudar no item "Limite de seguranças", até 7, ou até 6 com "Ficar em missões" ligado). Eles seguem você, entram no carro e defendem você. O primeiro é o mordomo: ele traz seu último veículo ou um carro novo, avisa quando sai e quando chega, com a distância e o lado, e buzina. Com você num veículo parado, ele também pega o volante e leva você até o waypoint.
+
+Com "Vão até o waypoint", eles correm até o waypoint, se ele estiver a até 300 metros, e ficam de guarda lá; cada um avisa quando chega. "Me sigam" chama de volta.
+
+"Ataquem o alvo" manda todos atacarem quem você mirou por último (vale por 15 segundos depois de soltar a mira) ou, sem ninguém mirado, o inimigo mais perto. Policial só é atacado se você mirou nele.
+
+No mesmo menu você escolhe a roupa, a arma, a formação em que eles andam atrás de você (solta, em círculo ou em linha) e o colete com que eles chegam. A arma e a formação mudam na hora; a roupa vale pra quem você chamar depois.
+
+Longe de um carro, escolha "Mordomo, venha me buscar de carro": ele vem com um carro novo até a rua mais perto de você, buzina e diz onde parou. Chegue a uns 6 metros e você entra sozinho, de passageiro. Com um waypoint marcado, ele leva você até lá.
+
+Em lugar aberto, "Mordomo, venha me buscar de helicóptero" faz ele pousar perto de você, a pelo menos 15 metros; chegue a uns 12 metros e você entra. Com waypoint, ele voa até lá e pousa perto. Mandar parar no ar faz ele pousar antes.
+
+Nadando, "Mordomo, venha me buscar de barco" traz um bote até você. Ele leva você até a água mais perto do waypoint ou, sem waypoint, da margem mais perto, e desce: o leme fica com você.
+
+Pra achar o mordomo, ligue "Bipe do mordomo": um bipe curto, que sobe de nota, sai do lado em que ele está. Quanto mais perto, mais rápido; atrás de você, mais grave. Com você no mesmo veículo que ele, o bipe fica quieto.
+
+Com ou sem seguranças, o mod avisa quem sacou arma de fogo a até 30 metros, antes de atirar: "Arma à vista: Homem, 12 metros, à direita". Companheiros de missão não contam, nem a polícia quando você está procurado. Desliga em "Avisar pessoa armada", no mesmo menu.
 
 O item "Equipe" diz onde cada um está e quanta vida tem. Os seguranças vão embora se você morre, é preso, troca de personagem ou começa uma missão. A opção "Ficar em missões" muda o caso das missões. O carro novo que o mordomo trouxe some junto com ele, a não ser que você esteja dentro.
 
@@ -420,10 +436,16 @@ O `gtaAcessivel.json` fica assim:
   },
   "Segurancas": {
     "Limite": 3,
+    "Modelo": "Terno",
+    "Arma": "Fuzil",
+    "Formacao": "Solta",
+    "Colete": 100,
     "Defender": true,
     "AvisarDistancia": true,
     "VoltarSozinhos": false,
     "FicarEmMissoes": false,
+    "AvisarArmados": true,
+    "BipeDoMordomo": false,
     "VelocidadeDoMordomoKmh": 60
   },
   "Extras": {
@@ -452,7 +474,7 @@ O `gtaAcessivel.json` fica assim:
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
 - **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. O resto liga e desliga cada aviso, e também está no menu.
 - **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `VolumeDosTons` vai de 0 a 1. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
-- **Segurancas:** `Limite` vai de 1 a 6. `Defender` desligado faz eles só acompanharem. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
+- **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
 - **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1.
 - **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L` (no teclado numérico, `Add` é o Mais, `Subtract` é o Menos e `Decimal` é o ponto). Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
 

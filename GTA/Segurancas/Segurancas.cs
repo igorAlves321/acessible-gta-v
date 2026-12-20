@@ -11,8 +11,11 @@ namespace GtaAcessivel
     {
         private static readonly Ped[] NenhumInimigo = new Ped[0];
 
+        private readonly BipeDoMordomo _bipeDoMordomo = new BipeDoMordomo();
+
         // Estática porque QuemEPessoa, que é estático, pergunta o nome a ela.
-        private static readonly CentralDeSegurancas Segurancas = new CentralDeSegurancas(LerWaypoint);
+        private static readonly CentralDeSegurancas Segurancas =
+            new CentralDeSegurancas(LerWaypoint, PessoaNaMira, QuemEPessoa);
 
         private void TickSegurancas()
         {
@@ -21,6 +24,23 @@ namespace GtaAcessivel
 
             Proteger("nos seguranças",
                 () => Segurancas.Tick(InimigosDeAgora, MenuDePausaAberto), LargarSegurancasPorErro);
+            Proteger("no bipe do mordomo", TickBipeDoMordomo, () => _config.Segurancas.BipeDoMordomo = false);
+            Proteger("no aviso de pessoa armada", TickArmados, () => _config.Segurancas.AvisarArmados = false);
+        }
+
+        private void TickBipeDoMordomo()
+        {
+            if (!_config.Segurancas.BipeDoMordomo || MenuDePausaAberto)
+                return;
+
+            Ped mordomo = Segurancas.MordomoPraAchar;
+            int agora = Game.GameTime;
+            if (mordomo == null || agora - _ultimoBipe < IntervaloMinimoEntreBipes)
+                return;
+
+            // O radar e os inimigos esperam o fim deste bipe.
+            if (_bipeDoMordomo.Tocar(Corpo.De(Game.Player.Character), mordomo.Position, agora))
+                _ultimoBipe = agora + BipeDoMordomo.DuracaoMs;
         }
 
         private static void LargarSegurancasPorErro()
