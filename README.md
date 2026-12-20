@@ -109,6 +109,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | Ctrl+NumPad 5 | Liga e desliga a leitura das legendas do jogo |
 | Ctrl+NumPad ponto | Diz onde fica o alvo do objetivo da missão, pra que lado e com que tecla andar |
 | Ctrl+NumPad 1 | Na tela de falha de missão, repete o motivo e as opções com a tecla de cada uma |
+| Ctrl+NumPad 8 | Troca no que a mira presa segura: pessoas, veículos ou objetos |
 | Ctrl+NumPad 4 | Leva o veículo em que você dirige pra rua mais perto, na faixa da direita, virado no sentido do trânsito e parado |
 | NumPad asterisco | Liga e desliga o piloto automático: a pé, de carro, helicóptero, avião ou barco |
 | Seta direita / esquerda | Com o piloto ligado: mais rápido ou mais devagar (a pé, correr ou andar) |
@@ -168,11 +169,20 @@ Estalo agudo é acerto, estalo com uma nota mais aguda é tiro na cabeça, e tr�
 
 Ao trocar de arma, ele fala o nome e a munição, e avisa pente baixo, pente vazio e fim da munição.
 
-No menu "Combate" você consulta os inimigos e liga ou desliga cada aviso. "Prender a mira no inimigo" vem desligado: ligado, segurar o botão de mirar vira a mira pro inimigo visível mais perto do centro. Só funciona a pé e com arma de fogo. "Tom da inclinação da mira", também desligado, toca um bipe curto mirando a pé cada vez que a câmera sobe ou desce uns 10 graus: mais agudo pra cima, mais grave pra baixo, e a nota do meio no horizonte.
+No menu "Combate" você consulta os inimigos e liga ou desliga cada aviso. "Prender a mira no inimigo" vem desligado: ligado, segurar o botão de mirar vira a mira pro inimigo visível mais perto do centro. Funciona com arma de fogo, a pé e sentado num veículo (veja abaixo). "Tom da inclinação da mira", também desligado, toca um bipe curto mirando a pé cada vez que a câmera sobe ou desce uns 10 graus: mais agudo pra cima, mais grave pra baixo, e a nota do meio no horizonte.
 
 No fim do menu "Combate" ficam três ajudas, desligadas de fábrica: "Munição infinita", "Jogador invencível" e "Polícia ignora você" (a estrela de procurado some assim que aparece). Elas continuam depois de morrer e de trocar de personagem, e são desfeitas ao desligar.
 
 Com a mira presa, dê um puxão rápido no mouse (ou no analógico direito) pra trocar a parte do corpo mirada: pra esquerda sobe, pra direita desce, dando a volta. As partes são cabeça, peito, barriga e pernas, e o mod fala o nome com um bipe mais agudo quanto mais alto. Começa no peito, e a escolha vale pros próximos alvos. Se um carro esconde a parte escolhida, a mira vai pro peito ou pra cabeça até ela aparecer, e o mod diz onde está mirando ("Pernas, atrás de um veículo. Mirando: peito."). Dá pra desligar no menu com "Trocar a parte do corpo mirada".
+
+**Mira presa em veículo e objeto.** **Ctrl+NumPad 8** troca no que a mira presa segura, e o mod diz: "Mira presa em veículos." São três: pessoas (o de sempre), veículos e objetos. Também dá pra trocar em "Alvo da mira presa", no menu "Combate" e no "Comandos".
+
+- **Veículos:** os que têm inimigo dentro, ou que a missão marcou de vermelho no mapa, até 250 metros, como o helicóptero da polícia. A mira começa no meio do veículo. O puxão pros lados troca a parte: motorista (piloto, na aeronave), rotor de trás (só helicóptero), meio do veículo, motor e pneus. Nos pneus, vai pro pneu inteiro mais perto de você. Com a mira presa, o mod avisa "Pneu furado.", "Piloto sem vida.", "Veículo com 50% de saúde." (a cada quarto que cai) e "Veículo destruído.".
+- **Objetos:** o que a missão marcou no mapa até 80 metros (o alarme do banco, por exemplo), as vitrines da joalheria e pontos marcados de vermelho no chão até 50 metros, sem nada em cima. Diz "Acertou o objeto." no primeiro tiro que pega, e "O marcador do alvo sumiu." quando a missão tira o marcador.
+- **Trocar de alvo:** com a mira presa num veículo ou objeto, um puxão pra cima vai pro próximo alvo à vista, pela distância, e pra baixo volta.
+- **Sem alvo:** mirando sem nada à vista, o mod diz uma vez "Nenhum veículo inimigo à vista." (ou objeto). Na mira de pessoas, sem ninguém à vista e com veículo inimigo por perto, ele lembra de trocar o alvo (no máximo a cada 30 segundos).
+
+**Mira presa de dentro do veículo.** Sentado num veículo, segure o botão de mirar do veículo: a mira presa vale pra arma pela janela (de motorista ou passageiro) e pra arma fixa, como a metralhadora da porta de um helicóptero ou a antiaérea. Pilotando avião ou helicóptero, não, porque ali a arma aponta pra onde a aeronave aponta. Se a arma tem uma câmera própria, o mod avisa uma vez por veículo que a mira presa não funciona nela. "Prender a mira de dentro do veículo", no menu "Combate", liga e desliga (vem ligado, mas só vale com "Prender a mira no inimigo" ligado).
 
 Numa luta a pé, o mod aponta onde se proteger: uma parede, mureta ou carro que deixe o inimigo mais perto do outro lado e esconda o corpo inteiro (poste e ponta de muro estreita não contam). Duas notas macias subindo tocam do lado da cobertura, mais graves se ela está atrás, e o mod diz "Cobertura, 6 metros, à esquerda". Ele só fala de novo quando a cobertura muda de lugar, e fica quieto quando você já está numa cobertura ou num veículo. No menu "Combate", "Cobertura mais próxima" repete onde ela está, e "Aviso de cobertura" liga e desliga.
 
@@ -486,7 +496,8 @@ O `gtaAcessivel.json` fica assim:
     "AlternarLeituraDeLegendas": "Ctrl+NumPad5",
     "LevarCarroPraRua": "Ctrl+NumPad4",
     "OndeFicaOObjetivo": "Ctrl+Decimal",
-    "RepetirTelaDeFalha": "Ctrl+NumPad1"
+    "RepetirTelaDeFalha": "Ctrl+NumPad1",
+    "TrocarAlvoDaMira": "Ctrl+NumPad8"
   },
   "Radar": {
     "Ligado": true,
@@ -616,7 +627,7 @@ O `gtaAcessivel.json` fica assim:
 - **SonsDosMenus:** com `false`, o menu do mod não toca os sons do jogo.
 - **Controle:** `Ligado: false` desliga o menu pelo controle. `Atalho` são os botões que abrem o menu do mod. Segure o primeiro e aperte o outro. Valem R1, R2, R3, L1, L2, L3, A, B, X, Y e os nomes do Xbox (RB, RT, RS, LB, LT, LS).
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
-- **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. `TomDaInclinacao` toca um bipe mirando a pé quando a câmera sobe ou desce uma faixa (mais agudo pra cima). `MunicaoInfinita`, `JogadorInvencivel` e `PoliciaIgnora` são as ajudas do fim do menu. O resto liga e desliga cada aviso, e também está no menu.
+- **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. `TomDaInclinacao` toca um bipe mirando a pé quando a câmera sobe ou desce uma faixa (mais agudo pra cima). `MunicaoInfinita`, `JogadorInvencivel` e `PoliciaIgnora` são as ajudas do fim do menu. `AlvoDaMira` é no que a mira presa segura: `"Pessoas"`, `"Veiculos"` ou `"Objetos"`. `RaioDosVeiculosNaMira` (250) e `RaioDosObjetosNaMira` (80) são até quantos metros ela procura veículos e objetos. `PrenderMiraNoVeiculo` com `false` deixa a mira presa só a pé. O resto liga e desliga cada aviso, e também está no menu.
 - **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `GuiarAteItem` liga o bipe até o item. `VolumeDosTons` vai de 0 a 1 e vale também pra ele. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
 - **AvisosDoMundo:** `AvisarRuaNova` e `AvisarBairroNovo` falam sozinhos a rua e o bairro novos. `AvisarRumoNovo` fala o ponto cardeal quando você vira. `AvisarAreaRestrita` avisa quando Fort Zancudo ou a penitenciária aparecem perto (o aeroporto fica de fora), e quando você entra ou sai. Também estão no fim do menu "Mundo". `AvisarProcurado` fala quando o nível de procurado muda; está no menu "Jogador".
 - **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `Estilo` é o jeito de lutar: `Equilibrado`, `Agressivo`, `Defensivo`, `DeLonge` ou `ColadoEmMim`. `Invenciveis` faz nada ferir os seguranças. `AvisarVida` fala quando a vida de um deles cai pra três quartos, metade e um quarto. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.

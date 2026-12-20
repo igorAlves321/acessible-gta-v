@@ -41,6 +41,10 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 
 **Escolher onde acertar:** com a mira presa, dê um puxão rápido no mouse, ou no analógico direito. Pra esquerda sobe pelo corpo, pra direita desce: cabeça, peito, barriga e pernas. O mod fala a parte, e o bipe é mais agudo quanto mais alto. A mira começa no peito.
 
+**Atirar em veículo ou objeto:** aperte **Ctrl+NumPad 8** até ouvir "Mira presa em veículos" (ou objetos). Segurando o botão de mirar, a mira vira pro helicóptero ou carro inimigo, ou pro objeto que a missão marcou, como um alarme. No veículo, o puxão pros lados troca entre motorista, meio, motor e pneus; pra cima ou pra baixo, troca de alvo. O mod avisa pneu furado, piloto morto e quanto o veículo já apanhou. Aperte Ctrl+NumPad 8 de novo pra voltar às pessoas.
+
+**Atirar de dentro do carro ou do helicóptero:** com a mira presa ligada, sentado num veículo, segure o botão de mirar do veículo. A mira vira pro alvo do mesmo jeito, na arma pela janela ou numa arma fixa. Pilotando, não.
+
 **Onde se proteger:** numa luta a pé, duas notas macias subindo tocam do lado de uma parede, mureta ou carro que te esconde do inimigo mais perto, e o mod diz a distância. Ande até lá e aperte Q (ou RB). No menu "Combate", "Cobertura mais próxima" repete onde ela está.
 
 **Ajudas:** no fim do menu "Combate", "Munição infinita", "Jogador invencível" e "Polícia ignora você" deixam a luta mais fácil enquanto você aprende. Vêm desligadas, continuam ligadas depois de morrer ou trocar de personagem, e escolher de novo desliga.
