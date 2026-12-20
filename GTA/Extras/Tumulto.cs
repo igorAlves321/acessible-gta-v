@@ -40,6 +40,7 @@ namespace GtaAcessivel
         private readonly Random _sorte = new Random();
         private readonly TirosNoTumulto _tiros;
         private readonly PoliciaDoTumulto _policia;
+        private readonly GuardaDoTumulto _protecao = new GuardaDoTumulto();
 
         private bool _ativo;
         private int _comecouEm;
@@ -78,6 +79,7 @@ namespace GtaAcessivel
             _semBriga.Zerar();
             _comecouEm = Game.GameTime;
             _interrupcao.Comecar();
+            _protecao.Comecar(Eu);
             _brigas.Comecar(Eu);
             _ativo = true;
             ManterBrigas(Game.GameTime);
@@ -105,6 +107,16 @@ namespace GtaAcessivel
             if (!_ativo || Game.IsPaused)
                 return;
 
+            int inicio = Relogio.Agora;
+            TickAtivo(calado);
+
+            string travando = _ativo ? _protecao.AnotarFrame(Relogio.Agora - inicio, Game.GameTime) : null;
+            if (travando != null)
+                Desligar(travando);
+        }
+
+        private void TickAtivo(bool calado)
+        {
             int agora = Game.GameTime;
             if (_guarda.Passou(agora))
             {
@@ -232,7 +244,7 @@ namespace GtaAcessivel
             return MomentoDoJogo.MotivoPraNaoAgir();
         }
 
-        /// <summary>Para se algo interrompeu o jogo livre, e tira da briga quem atacar o jogador.</summary>
+        /// <summary>Para se algo interrompeu o jogo livre ou se a proteção mandar, e tira da briga quem atacar o jogador.</summary>
         private bool ContinuaSeguro()
         {
             string motivo = _interrupcao.Motivo();
@@ -243,16 +255,34 @@ namespace GtaAcessivel
                 return false;
             }
 
-            Ped agressor = _brigas.QuemAtaca(Eu);
-            if (agressor != null)
-            {
-                string quem = _descrever(agressor);
-                _brigas.Expulsar(agressor, Eu);
-                Fala.Pedir(Texto.De("Alguém do tumulto virou contra você: {0}. Tirei da briga.", quem),
-                    PrioridadeDaFala.Critica);
-            }
+            string perigo = TirarAgressor() ?? _protecao.ConferirVida(Eu);
+            if (perigo == null)
+                return true;
 
-            return true;
+            Desligar(perigo);
+            return false;
+        }
+
+        /// <summary>Tira da briga quem atacar o jogador. Devolve o motivo pra desligar, se já foram ataques demais.</summary>
+        private string TirarAgressor()
+        {
+            Ped agressor = _brigas.QuemAtaca(Eu);
+            if (agressor == null)
+                return null;
+
+            string quem = _descrever(agressor);
+            _brigas.Expulsar(agressor, Eu);
+            Fala.Pedir(Texto.De("Alguém do tumulto virou contra você: {0}. Tirei da briga.", quem),
+                PrioridadeDaFala.Critica);
+            return _protecao.AnotarAtaque(Game.GameTime);
+        }
+
+        /// <summary>A proteção mandou parar: desfaz tudo e diz por quê.</summary>
+        private void Desligar(string motivo)
+        {
+            Desfazer();
+            Log.Info("Tumulto desligado pela proteção: " + motivo + ".");
+            Fala.Pedir(Texto.De("O tumulto se desligou: {0}.", motivo), PrioridadeDaFala.Critica);
         }
 
         private void Narrar(int agora)

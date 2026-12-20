@@ -224,6 +224,8 @@ Se você ganhar estrela durante o tumulto, a polícia é sua: as brigas contra p
 
 "Situação do tumulto" diz a fase, quantas pessoas estão brigando, quanto falta pra próxima fase e o que a polícia está fazendo: "fase 2 de 4, primeiras brigas, 4 pessoas brigando, próxima fase em cerca de 2 minutos, polícia a caminho".
 
+Proteção: o tumulto se desliga sozinho e diz por quê se gente dele atacar você 3 vezes em um minuto, se a sua vida cair pra 30% ou menos (e abaixo do que era no começo), ou se ele travar o jogo (3 engasgos em 30 segundos). Um erro no tumulto também desliga tudo e é falado.
+
 **Fogo:** o mod avisa fogo por perto, com lado e distância, e quando você ou o seu veículo está queimando. Três estalos graves tocam do lado do fogo. "Apagar fogo em volta" apaga tudo em 30 metros. O aviso pode ser desligado no menu.
 
 ### Comer, beber e fumar

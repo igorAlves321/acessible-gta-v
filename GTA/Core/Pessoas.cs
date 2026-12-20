@@ -22,6 +22,13 @@ namespace GtaAcessivel
             return tipo == TipoPolicial || tipo == TipoSwat || tipo == TipoSoldado;
         }
 
+        /// <summary>Quanto de vida resta, de 0 (morto) a 1 (cheia).</summary>
+        public static float FracaoDaVida(Ped pessoa)
+        {
+            float total = pessoa.MaxHealth - VidaDeQuemMorreu;
+            return total <= 0f ? 0f : Numeros.Limitar01((pessoa.Health - VidaDeQuemMorreu) / total);
+        }
+
         /// <summary>Quanto de vida resta ("85%"), ou "morto".</summary>
         public static string Vida(Ped pessoa)
         {

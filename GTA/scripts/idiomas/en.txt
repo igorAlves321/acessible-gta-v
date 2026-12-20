@@ -530,6 +530,12 @@ polícia a caminho=police on the way
 polícia já veio, nova chamada em breve=police already came, another call soon
 polícia ainda não chamada=police not called yet
 
+# Extras/GuardaDoTumulto
+gente do tumulto atacou você {0} vezes em um minuto=people in the riot attacked you {0} times in one minute
+sua vida caiu pra {0}=your health dropped to {0}
+ele estava travando o jogo=it was freezing the game
+O tumulto se desligou: {0}.=The riot shut itself off: {0}.
+
 # Funcoes/CriadorDeVeiculos
 Espere, ainda estou criando {0}.=Wait, I'm still creating {0}.
 Criando {0}.=Creating {0}.

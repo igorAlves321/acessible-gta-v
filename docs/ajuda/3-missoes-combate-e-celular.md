@@ -62,6 +62,7 @@ No menu "Extras", "Começar tumulto" faz as pessoas da rua brigarem entre si. Vo
 - **Polícia no tumulto:** nenhuma, vem ao local ou prende brigões. A polícia nunca é chamada pra cima de você: o mod diz pra onde ela vai ("Ela vem pra 40 metros, à esquerda"), quando chega, e cada brigão que ela prende.
 - **Se você ganhar estrela:** a multidão para de brigar com a polícia e o mod avisa, pra você não ficar no meio de duas confusões. Sem estrelas, a polícia volta pro tumulto.
 - **Situação do tumulto:** a fase, quantos estão brigando, quanto falta pra próxima fase e o que a polícia está fazendo.
+- **Proteção:** se gente do tumulto atacar você várias vezes, se a sua vida ficar baixa ou se o jogo começar a travar, o tumulto se desliga sozinho e o mod diz por quê. Ele também para se você morrer, for preso, trocar de personagem ou entrar numa missão.
 - **Tiros:** se alguém por perto atirar, dois estalos agudos tocam do lado de onde veio o tiro, e o mod diz quem foi e onde: "Tiros: Policial, 20 metros, à esquerda". Afaste-se pro lado contrário.
 
 ## Trocar de personagem

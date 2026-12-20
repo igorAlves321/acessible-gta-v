@@ -530,6 +530,12 @@ polícia a caminho=policía en camino
 polícia já veio, nova chamada em breve=la policía ya vino, otra llamada pronto
 polícia ainda não chamada=policía aún no llamada
 
+# Extras/GuardaDoTumulto
+gente do tumulto atacou você {0} vezes em um minuto=gente del disturbio te atacó {0} veces en un minuto
+sua vida caiu pra {0}=tu vida bajó a {0}
+ele estava travando o jogo=estaba congelando el juego
+O tumulto se desligou: {0}.=El disturbio se apagó solo: {0}.
+
 # Funcoes/CriadorDeVeiculos
 Espere, ainda estou criando {0}.=Espera, todavía estoy creando {0}.
 Criando {0}.=Creando {0}.
