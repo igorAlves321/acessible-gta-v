@@ -71,7 +71,7 @@ namespace GtaAcessivel
         public static ItemDeMenu Escolha<T>(string nome, Func<T> ler, Action<T> mudar, Func<T, string> falar,
             Func<string> lembrete = null) where T : struct, Enum
         {
-            return Escolher(nome, () =>
+            return OpcaoQueAvanca(nome, () =>
             {
                 var valores = (T[])Enum.GetValues(typeof(T));
                 int atual = Array.IndexOf(valores, ler());
@@ -94,10 +94,11 @@ namespace GtaAcessivel
             if (passos.Length == 0)
                 throw new ArgumentException("Opção sem valores.", nameof(passos));
 
-            return Escolher(nome, () => mudar(PassoSeguinte(passos, ler())), () => falar(ler()), lembrete);
+            return OpcaoQueAvanca(nome, () => mudar(PassoSeguinte(passos, ler())), () => falar(ler()), lembrete);
         }
 
-        private static ItemDeMenu Escolher(string nome, Action andar, Func<string> lerTexto, Func<string> lembrete)
+        /// <summary>Comando que avança o valor, fala "Nome: valor." e o lembrete; no foco, diz o valor.</summary>
+        private static ItemDeMenu OpcaoQueAvanca(string nome, Action andar, Func<string> lerTexto, Func<string> lembrete)
         {
             return Comando(nome, () =>
             {
