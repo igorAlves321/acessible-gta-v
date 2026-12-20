@@ -19,7 +19,6 @@ namespace GtaAcessivel
     {
         private const int IntervaloDoGuiaNaAguaMs = 500;
         private const int IntervaloDoFundoMs = 1000;
-        private const int JanelaDoToqueDuploNaAguaMs = 350;
 
         /// <summary>Nadando, o AvisoDeProfundidade já fala de 2 em 2 metros. O submarino desce rápido: 5 em 5.</summary>
         private const int MetrosEntreFalasNoSubmarino = 5;
@@ -48,8 +47,7 @@ namespace GtaAcessivel
         private bool _avisouLimiteDoSubmarino;
         private int _profundidadeDoSubmarino = SemProfundidadeFalada;
         private int _proximoBipeNaAgua;
-        private bool _temToqueNaAgua;
-        private int _ultimoToqueNaAgua;
+        private readonly ToqueDuplo _toqueNaAgua = new ToqueDuplo();
 
         private void TickGuiaNaAgua()
         {
@@ -143,18 +141,10 @@ namespace GtaAcessivel
         /// <summary>Ctrl+NumPad 9. Um toque: como está o mergulho. Dois toques: bipe até o alvo.</summary>
         private void GuiaNaAguaNaTecla()
         {
-            int agora = Relogio.Agora;
-            bool toqueDuplo = _temToqueNaAgua && agora - _ultimoToqueNaAgua <= JanelaDoToqueDuploNaAguaMs;
-            if (!toqueDuplo)
-            {
-                _temToqueNaAgua = true;
-                _ultimoToqueNaAgua = agora;
+            if (_toqueNaAgua.Apertou(Relogio.Agora))
+                AlternarBipeNaAgua();
+            else
                 FalarGuiaNaAgua();
-                return;
-            }
-
-            _temToqueNaAgua = false;
-            AlternarBipeNaAgua();
         }
 
         private void AlternarBipeNaAgua()

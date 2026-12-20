@@ -21,10 +21,7 @@ namespace GtaAcessivel
     /// </summary>
     public partial class ModPrincipal
     {
-        private const int JanelaDoToqueDuploDoVooMs = 350;
-
-        private int _ultimoToqueDoVoo;
-        private bool _temToqueDoVoo;
+        private readonly ToqueDuplo _toqueDoVoo = new ToqueDuplo();
         private int _proximoTomDoVoo;
 
         private ConfiguracaoDoVooDePrecisao Precisao => _config.Voos.Precisao;
@@ -32,18 +29,10 @@ namespace GtaAcessivel
         /// <summary>Ctrl+NumPad 8: um toque fala a situação, dois ligam ou desligam os tons.</summary>
         private void SituacaoOuTonsDeVoo()
         {
-            int agora = Relogio.Agora;
-            bool toqueDuplo = _temToqueDoVoo && agora - _ultimoToqueDoVoo <= JanelaDoToqueDuploDoVooMs;
-            if (!toqueDuplo)
-            {
-                _temToqueDoVoo = true;
-                _ultimoToqueDoVoo = agora;
+            if (_toqueDoVoo.Apertou(Relogio.Agora))
+                AlternarTonsDeVoo();
+            else
                 FalarSituacaoDoVoo();
-                return;
-            }
-
-            _temToqueDoVoo = false;
-            AlternarTonsDeVoo();
         }
 
         private void FalarSituacaoDoVoo() => Fala.Pedir(LerSituacaoDoVoo());

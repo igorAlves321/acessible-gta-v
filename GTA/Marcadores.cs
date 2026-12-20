@@ -35,7 +35,6 @@ namespace GtaAcessivel
         };
 
         private const int ValidadeDaListaDeMarcadoresMs = 2000;
-        private const int JanelaDoToqueDuploMs = 350;
         private const float DistanciaDeChegadaNoWaypoint = 10f;
 
         /// <summary>
@@ -55,8 +54,7 @@ namespace GtaAcessivel
         private int _indiceDoMarcador = -1;
         private int _marcadoresLidosEm;
         private bool _temListaDeMarcadores;
-        private int _ultimoToqueDaDirecao;
-        private bool _temToqueDaDirecao;
+        private readonly ToqueDuplo _toqueDaDirecao = new ToqueDuplo();
 
         private TipoDeAlvo _alvo = TipoDeAlvo.Nenhum;
         private static Blip _marcadorSeguido;
@@ -154,20 +152,10 @@ namespace GtaAcessivel
         /// <summary>NumPad ponto: um toque fala a direção, dois ligam ou desligam o bipe.</summary>
         private void DirecaoERastreamento()
         {
-            int agora = Relogio.Agora;
-            bool toqueDuplo = _temToqueDaDirecao && agora - _ultimoToqueDaDirecao <= JanelaDoToqueDuploMs;
-
-            if (!toqueDuplo)
-            {
-                _temToqueDaDirecao = true;
-                _ultimoToqueDaDirecao = agora;
+            if (_toqueDaDirecao.Apertou(Relogio.Agora))
+                AlternarRastreamento();
+            else
                 FalarDirecao();
-                return;
-            }
-
-            // Um terceiro toque rápido conta como um toque novo, não outro duplo.
-            _temToqueDaDirecao = false;
-            AlternarRastreamento();
         }
 
         private static void FalarDirecao() =>

@@ -27,6 +27,7 @@ namespace GtaAcessivel
     /// </summary>
     public partial class ModPrincipal
     {
+        // A janela do toque duplo do guia, um pouco mais longa que a padrão.
         private const int JanelaDoToqueDuploDoGuiaMs = 400;
 
         // Entre duas falas sozinhas, pra a fala não atropelar a manobra.
@@ -54,8 +55,7 @@ namespace GtaAcessivel
         private readonly TonsDaManobra _tonsDaManobra = new TonsDaManobra();
         private readonly Interrupcao _interrupcaoDaManobra = new Interrupcao();
         private AlvoDaManobra _alvoDaManobra;
-        private int _ultimoToqueDoGuia;
-        private bool _temToqueDoGuia;
+        private readonly ToqueDuplo _toqueDoGuia = new ToqueDuplo(JanelaDoToqueDuploDoGuiaMs);
         private int _faixaDoGuia;
         private int _ladoDoGuia;
         private int _anguloDoGuia;
@@ -76,16 +76,10 @@ namespace GtaAcessivel
                 return;
             }
 
-            if (_temToqueDoGuia && agora - _ultimoToqueDoGuia <= JanelaDoToqueDuploDoGuiaMs)
-            {
-                _temToqueDoGuia = false;
+            if (_toqueDoGuia.Apertou(agora))
                 DesligarGuiaDeManobra(Texto.De("Guia de manobra desligado."));
-                return;
-            }
-
-            _temToqueDoGuia = true;
-            _ultimoToqueDoGuia = agora;
-            FalarGuiaDeManobra();
+            else
+                FalarGuiaDeManobra();
         }
 
         /// <summary>Pelo menu: liga ou desliga, sem o toque duplo.</summary>
@@ -123,7 +117,7 @@ namespace GtaAcessivel
             _alvoDaManobra = alvo;
             _interrupcaoDaManobra.Comecar();
             _tonsDaManobra.Reiniciar();
-            _temToqueDoGuia = false;
+            _toqueDoGuia.Esquecer();
 
             MedidaDaManobra medida = MedirManobra();
             GuardarEstadoDoGuia(medida);
@@ -138,7 +132,7 @@ namespace GtaAcessivel
         private void DesligarGuiaDeManobra(string fala)
         {
             _alvoDaManobra = null;
-            _temToqueDoGuia = false;
+            _toqueDoGuia.Esquecer();
             Fala.Pedir(fala);
         }
 

@@ -19,7 +19,6 @@ namespace GtaAcessivel
     public partial class ModPrincipal
     {
         private const int IntervaloDaFurtividadeMs = 400;
-        private const int JanelaDoToqueDuploDaFurtividadeMs = 350;
 
         /// <summary>Quem para de ver precisa ficar assim um tempo: de lado, o olhar pisca entre ver e não ver.</summary>
         private const int TempoPraEsquecerOlharMs = 2000;
@@ -35,8 +34,7 @@ namespace GtaAcessivel
         private bool _furtividadeSempre;
         private bool _alguemVendo;
         private bool _estavaEscondido;
-        private bool _temToqueDaFurtividade;
-        private int _ultimoToqueDaFurtividade;
+        private readonly ToqueDuplo _toqueDaFurtividade = new ToqueDuplo();
 
         /// <summary>O pior olhar já avisado de uma pessoa, e desde quando ela está mais calma que isso.</summary>
         private sealed class LembrancaDoOlhar
@@ -173,18 +171,10 @@ namespace GtaAcessivel
         /// <summary>Ctrl+NumPad 6. Um toque: quem te vê agora. Dois toques: aviso também de pé.</summary>
         private void FurtividadeNaTecla()
         {
-            int agora = Relogio.Agora;
-            bool toqueDuplo = _temToqueDaFurtividade && agora - _ultimoToqueDaFurtividade <= JanelaDoToqueDuploDaFurtividadeMs;
-            if (!toqueDuplo)
-            {
-                _temToqueDaFurtividade = true;
-                _ultimoToqueDaFurtividade = agora;
+            if (_toqueDaFurtividade.Apertou(Relogio.Agora))
+                AlternarFurtividadeSempre();
+            else
                 FalarQuemTeVe();
-                return;
-            }
-
-            _temToqueDaFurtividade = false;
-            AlternarFurtividadeSempre();
         }
 
         private void AlternarFurtividadeSempre()
