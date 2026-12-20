@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Cannabis: se o jogo não ligar o efeito de tela em 5 segundos, o mod corta o efeito e diz "O jogo não carregou o efeito da cannabis."
 - Comer, beber e fumar: cigarro e charuto usam a animação de fumar cigarro do jogo; a de fumar maconha ficou só pro baseado e o bong.
 - Menu "Comer, beber e fumar": a pé e parado, bebidas e fumo tocam a animação do jogo de beber ou de fumar por uns 8 segundos. Andar corta. Se o jogo não começar a animação, fica uma linha no log e o efeito vale igual.
 - Menu "Comer, beber e fumar": grupo "Fumo" com cigarro, charuto, baseado e bong, e o medidor de cannabis, separado do de álcool, com três estágios (relaxado, chapado, muito chapado) e um efeito de tela do jogo. Fala ao fumar, quando cai um estágio e quando passa. Item novo "Efeito da cannabis". Cigarro e charuto dizem "Sem efeito no jogo".
