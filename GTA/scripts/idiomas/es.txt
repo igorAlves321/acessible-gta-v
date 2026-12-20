@@ -132,6 +132,11 @@ no aviso de veículo vindo=en el aviso de vehículo que viene
 no aviso de lugar fechado e escada de mão=en el aviso de interiores y escalera de mano
 no aviso de portas e itens=en el aviso de puertas y objetos
 no aviso de fôlego=en el aviso de aliento
+no aviso de lugares úteis=en el aviso de lugares útiles
+no aviso de ladeira=en el aviso de pendiente
+no aviso de profundidade=en el aviso de profundidad
+no aviso de dano do veículo=en el aviso de daños del vehículo
+no aviso da polícia=en el aviso de policía
 
 # Arredores/AvisoDeChao
 O aviso de queda e água está sem resposta do jogo.=El aviso de caída y agua no recibe respuesta del juego.
@@ -142,9 +147,28 @@ Saiu do lugar fechado.=Saliste al exterior.
 Na escada de mão.=En la escalera de mano.
 Saiu da escada de mão.=Fuera de la escalera de mano.
 
+# Arredores/ContagemDaPolicia
+Nenhum policial por perto.=Ningún policía cerca.
+1 policial por perto.=1 policía cerca.
+{0} policiais por perto.={0} policías cerca.
+1 helicóptero da polícia.=1 helicóptero de la policía.
+{0} helicópteros da polícia.={0} helicópteros de la policía.
+
+# Arredores/AvisoDeProfundidade
+Na superfície.=En la superficie.
+{0} de profundidade.={0} de profundidad.
+
+# Arredores/MedidorDeLadeira
+Subida.=Subida.
+Subida íngreme.=Subida empinada.
+Descida.=Bajada.
+Descida íngreme.=Bajada empinada.
+Chão plano.=Terreno llano.
+
 # Arredores/AvisoDePortasEItens
 Porta {0}=Puerta {0}
 Item pra pegar=Objeto para recoger
+{0} pra pegar={0} para recoger
 
 # Arredores/AvisoDeVeiculoVindo
 {0} vindo, {1}.=Viene {0}, {1}.
@@ -161,6 +185,11 @@ Veículo vindo=Vehículo que viene
 Lugar fechado=Interiores
 Escada de mão=Escalera de mano
 Itens=Objetos para recoger
+Lugares úteis=Lugares útiles
+Ladeira=Pendiente
+Profundidade=Profundidad
+Dano do veículo=Daños del vehículo
+Polícia por perto=Policía cerca
 sim=sí
 não=no
 

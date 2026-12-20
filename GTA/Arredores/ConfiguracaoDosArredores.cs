@@ -27,6 +27,21 @@ namespace GtaAcessivel
         /// <summary>Fala os itens de pegar que aparecem perto.</summary>
         public bool AvisarItens { get; set; } = false;
 
+        /// <summary>Fala casa, hospital, loja de armas e outros lugares do mapa quando você passa perto.</summary>
+        public bool AvisarLugaresUteis { get; set; } = true;
+
+        /// <summary>Fala quando o chão começa a subir ou a descer, e quando volta a ficar plano.</summary>
+        public bool AvisarLadeira { get; set; } = true;
+
+        /// <summary>Debaixo d'água, fala a profundidade a cada 2 metros e avisa a volta à superfície.</summary>
+        public bool AvisarProfundidade { get; set; } = true;
+
+        /// <summary>No veículo, fala quando lataria, motor ou tanque cai abaixo de 75%, 50%, 25% e 10%.</summary>
+        public bool AvisarDanoDoVeiculo { get; set; } = true;
+
+        /// <summary>Procurado, fala quantos policiais e helicópteros da polícia estão por perto quando o número muda.</summary>
+        public bool AvisarPolicia { get; set; } = true;
+
         /// <summary>Volume dos tons destes avisos, de 0 a 1. Zero deixa só a fala.</summary>
         public float VolumeDosTons { get; set; } = 0.5f;
 

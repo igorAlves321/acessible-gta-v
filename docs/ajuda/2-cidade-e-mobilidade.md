@@ -24,7 +24,7 @@ Ctrl+NumPad Barra liga e desliga. Desligado, as perguntas do que tem em volta e 
 
 No jogo: W, A, S e D andam, Shift corre, Espaço pula. No controle: analógico esquerdo, A pra correr, X pra pular.
 
-O mod avisa sozinho queda, água funda, veículo vindo na sua direção e quando você entra ou sai de um lugar fechado. Se quiser saber das portas e dos itens perto, ligue no menu "Avisos a pé".
+O mod avisa sozinho queda, água funda, veículo vindo na sua direção e quando você entra ou sai de um lugar fechado. Mergulhando, ele diz a profundidade a cada 2 metros e avisa quando você volta à superfície. Andando, ele diz quando o chão começa a subir ou a descer e quando volta a ficar plano. Passando perto de casa, de uma loja de armas, de um hospital ou de outro lugar útil do mapa, ele diz o nome e o lado. Se quiser saber das portas e dos itens perto, ligue no menu "Avisos a pé".
 
 ## Escolher um destino
 
@@ -76,6 +76,8 @@ O piloto também funciona a pé, de helicóptero, de avião já voando e de barc
 Os sons: um tom limpo que sobe quer dizer que tem algo à frente. Um zumbido quer dizer freie agora. Um ronco grave quer dizer que você está colado num obstáculo: dê ré.
 
 Pra parar com segurança, use "Encostar o carro" no menu "Direção".
+
+Quando o carro apanha, o mod diz a parte e quanto resta: "Motor, 48%." Ele avisa abaixo de 75%, 50%, 25% e 10%, pra lataria, motor e tanque. Desliga em "Dano do veículo", no menu "Avisos a pé".
 
 ## Se algo der errado
 

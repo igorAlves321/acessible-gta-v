@@ -5,6 +5,9 @@ namespace GtaAcessivel
     /// <summary>Perguntas sobre veículos que vários recursos fazem.</summary>
     public static class Veiculos
     {
+        /// <summary>Lataria, motor e tanque vão até isso no jogo. Motor e tanque abaixo de zero estão pegando fogo.</summary>
+        public const float SaudeCheia = 1000f;
+
         /// <summary>O veículo em que a pessoa está, ou null se ela está a pé.</summary>
         public static Vehicle AtualDe(Ped pessoa)
         {

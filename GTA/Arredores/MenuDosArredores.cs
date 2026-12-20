@@ -14,7 +14,12 @@ namespace GtaAcessivel
             Opcao("Lugar fechado", () => Opcoes.AvisarLugarFechado, valor => Opcoes.AvisarLugarFechado = valor),
             Opcao("Escada de mão", () => Opcoes.AvisarEscadaDeMao, valor => Opcoes.AvisarEscadaDeMao = valor),
             Opcao("Portas", () => Opcoes.AvisarPortas, valor => Opcoes.AvisarPortas = valor),
-            Opcao("Itens", () => Opcoes.AvisarItens, valor => Opcoes.AvisarItens = valor));
+            Opcao("Itens", () => Opcoes.AvisarItens, valor => Opcoes.AvisarItens = valor),
+            Opcao("Lugares úteis", () => Opcoes.AvisarLugaresUteis, valor => Opcoes.AvisarLugaresUteis = valor),
+            Opcao("Ladeira", () => Opcoes.AvisarLadeira, valor => Opcoes.AvisarLadeira = valor),
+            Opcao("Profundidade", () => Opcoes.AvisarProfundidade, valor => Opcoes.AvisarProfundidade = valor),
+            Opcao("Dano do veículo", () => Opcoes.AvisarDanoDoVeiculo, valor => Opcoes.AvisarDanoDoVeiculo = valor),
+            Opcao("Polícia por perto", () => Opcoes.AvisarPolicia, valor => Opcoes.AvisarPolicia = valor));
 
         private static ItemDeMenu Opcao(string nome, Func<bool> ler, Action<bool> mudar)
         {

@@ -1,14 +1,20 @@
+using System.Collections.Generic;
+
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Percebe quando um sim ou não muda de verdade: a leitura nova precisa durar
+    /// Percebe quando uma leitura muda de verdade: a leitura nova precisa durar
     /// um tempo, pra quem está na soleira da porta não ouvir "entrou, saiu, entrou".
     /// </summary>
-    internal sealed class MudancaEstavel
+    internal sealed class MudancaEstavel<T>
     {
+        private static readonly EqualityComparer<T> Iguais = EqualityComparer<T>.Default;
+
         private readonly int _duracaoMinimaMs;
-        private bool? _valor;
+        private bool _temValor;
+        private T _valor;
         private bool _diferente;
+        private T _nova;
         private int _diferenteDesde;
 
         public MudancaEstavel(int duracaoMinimaMs)
@@ -17,18 +23,21 @@ namespace GtaAcessivel
         }
 
         /// <summary>True uma vez a cada mudança. A primeira leitura só é guardada.</summary>
-        public bool Mudou(bool leitura, int agora)
+        public bool Mudou(T leitura, int agora)
         {
-            if (_valor == null || leitura == _valor)
+            if (!_temValor || Iguais.Equals(leitura, _valor))
             {
+                _temValor = true;
                 _valor = leitura;
                 _diferente = false;
                 return false;
             }
 
-            if (!_diferente)
+            // Uma terceira leitura no meio da espera começa a contagem de novo.
+            if (!_diferente || !Iguais.Equals(leitura, _nova))
             {
                 _diferente = true;
+                _nova = leitura;
                 _diferenteDesde = agora;
             }
 
@@ -38,6 +47,13 @@ namespace GtaAcessivel
             _valor = leitura;
             _diferente = false;
             return true;
+        }
+
+        /// <summary>A próxima leitura volta a ser só guardada, sem contar como mudança.</summary>
+        public void Esquecer()
+        {
+            _temValor = false;
+            _diferente = false;
         }
     }
 }

@@ -167,7 +167,12 @@ Andando a pé, o mod avisa sozinho:
 - **Água funda à frente**, com um tom grave.
 - **Veículo vindo na sua direção**, com o lado e duas notas que sobem.
 - **Lugar fechado e escada de mão**, quando você entra e sai.
-- **Portas e itens de pegar por perto**, desligados de fábrica.
+- **Profundidade**, mergulhando: "4 metros de profundidade" a cada 2 metros, e "Na superfície" quando você volta.
+- **Ladeira**, andando: "Subida", "Descida", "Subida íngreme", "Descida íngreme" e "Chão plano" quando volta ao plano. Escada também conta.
+- **Portas e itens de pegar por perto**, desligados de fábrica. Arma no chão é dita pelo nome; os outros itens, só como "Item pra pegar".
+- **Lugares úteis**, ao passar a 40 metros: casa, loja de armas, hospital, delegacia, lojas, oficina, garagem e os outros do menu "Teleporte". Fala o nome, a distância e o lado, uma vez cada, sem interromper o leitor.
+
+No veículo, ele avisa quando a lataria, o motor ou o tanque cai abaixo de 75%, 50%, 25% e 10% ("Motor, 48%."). E, a pé ou no veículo, com estrela de procurado, diz quantos policiais e helicópteros da polícia estão por perto quando o número muda ("4 policiais por perto. 1 helicóptero da polícia.").
 
 Ligue ou desligue cada um no menu "Avisos a pé".
 
@@ -392,6 +397,11 @@ O `gtaAcessivel.json` fica assim:
     "AvisarEscadaDeMao": true,
     "AvisarPortas": false,
     "AvisarItens": false,
+    "AvisarLugaresUteis": true,
+    "AvisarLadeira": true,
+    "AvisarProfundidade": true,
+    "AvisarDanoDoVeiculo": true,
+    "AvisarPolicia": true,
     "QuedaMinima": 1.5,
     "VolumeDosTons": 0.5,
     "AnotarFolegoNoLog": true

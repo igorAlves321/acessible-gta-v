@@ -7,9 +7,6 @@ namespace GtaAcessivel
     /// <summary>Ajudas rápidas: consertar, desvirar, curar, polícia e waypoint.</summary>
     public static class MenuDeFuncoes
     {
-        // Motor e tanque vão até 1000 no jogo.
-        private const float SaudeCheia = 1000f;
-
         // Acima disso do chão, em metros, o veículo está voando ou afundando, não capotado.
         private const float AlturaMaximaParaDesvirar = 5f;
 
@@ -55,8 +52,8 @@ namespace GtaAcessivel
             veiculo.Repair();
 
             // Garante motor e tanque cheios, que são o que faz o veículo pegar fogo.
-            veiculo.EngineHealth = SaudeCheia;
-            veiculo.PetrolTankHealth = SaudeCheia;
+            veiculo.EngineHealth = Veiculos.SaudeCheia;
+            veiculo.PetrolTankHealth = Veiculos.SaudeCheia;
             Fala.Pedir(Texto.De("{0} reparado.", Veiculos.Nome(veiculo)));
         }
 
