@@ -884,6 +884,7 @@ Bipe do mordomo=Pitido del mayordomo
 Mordomo, dirija até o waypoint=Mayordomo, conduce hasta el punto de ruta
 Mordomo, venha me buscar de carro=Mayordomo, ven a buscarme en coche
 Mordomo, venha me buscar de helicóptero=Mayordomo, ven a buscarme en helicóptero
+Mordomo, venha me buscar de barco=Mayordomo, ven a buscarme en barco
 Velocidade do mordomo=Velocidad del mayordomo
 Parar o serviço do mordomo=Parar el servicio del mayordomo
 Mandar um embora=Despedir a uno
@@ -974,7 +975,7 @@ Você desceu. O mordomo encerrou o resgate.=Te bajaste. El mayordomo terminó el
 
 # Segurancas/ResgateDeCarro
 de carro=en coche
-Saia da água pro mordomo buscar você de carro.=Sal del agua para que el mayordomo te busque en coche.
+Você está na água. Peça o resgate de barco.=Estás en el agua. Pide el rescate en barco.
 Vá pra rua pro mordomo buscar você.=Sal a la calle para que el mayordomo te busque.
 
 # Segurancas/ResgateDeHelicoptero
@@ -988,6 +989,11 @@ Pousamos. Waypoint a {0}.=Aterrizamos. Punto de ruta a {0}.
 Não achei onde pousar perto do waypoint. Parado no ar. Marque outro waypoint.=No encontré dónde aterrizar cerca del punto de ruta. Quieto en el aire. Marca otro punto de ruta.
 O mordomo pousou e parou o serviço.=El mayordomo aterrizó y paró el servicio.
 Não achei onde pousar aqui. Parado no ar. Marque um waypoint pra pousar lá.=No encontré dónde aterrizar aquí. Quieto en el aire. Marca un punto de ruta para aterrizar allí.
+
+# Segurancas/ResgateDeBarco
+de barco=en barco
+O barco é pra quando você está na água.=El barco es para cuando estás en el agua.
+Chegamos à água mais perto do destino. Ele fica a {0}.=Llegamos al agua más cercana al destino. Está a {0}.
 
 # Iniciador/Programa
 O GTA V já está aberto.=GTA V ya está abierto.

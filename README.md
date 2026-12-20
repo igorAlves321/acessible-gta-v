@@ -185,6 +185,8 @@ Longe de um carro, escolha "Mordomo, venha me buscar de carro": ele vem com um c
 
 Em lugar aberto, "Mordomo, venha me buscar de helicóptero" faz ele pousar perto de você; chegue a uns 12 metros e você entra. Com waypoint, ele voa até lá e pousa perto. Mandar parar no ar faz ele pousar antes.
 
+Nadando, "Mordomo, venha me buscar de barco" traz um bote até você. Ele leva você até a água mais perto do waypoint ou, sem waypoint, da margem mais perto, e desce: o leme fica com você.
+
 Pra achar o mordomo, ligue "Bipe do mordomo": um bipe curto, que sobe de nota, sai do lado em que ele está. Quanto mais perto, mais rápido; atrás de você, mais grave. Com você no mesmo veículo que ele, o bipe fica quieto.
 
 Com ou sem seguranças, o mod avisa quem sacou arma de fogo a até 30 metros, antes de atirar: "Arma à vista: Homem, 12 metros, à direita". Desliga em "Avisar pessoa armada", no mesmo menu.

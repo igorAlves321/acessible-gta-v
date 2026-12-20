@@ -41,6 +41,7 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 - "Ataquem o alvo": mire em alguém, solte e escolha o item em até 15 segundos. Sem ninguém mirado, eles vão no inimigo mais perto.
 - "Mordomo, venha me buscar de carro": espere na calçada. Quando ele disser que chegou, ande até o carro (o bipe do mordomo ajuda) e você entra sozinho. Marque o waypoint antes ou depois de entrar.
 - "Mordomo, venha me buscar de helicóptero": fique num lugar aberto, longe de prédios e árvores. O barulho das hélices mostra de onde ele vem. Depois do pouso, ande até ele com o bipe do mordomo ligado.
+- Caiu na água longe da margem? "Mordomo, venha me buscar de barco". Fique boiando: ele para do seu lado e você sobe sozinho.
 - "Bipe do mordomo" toca um bipe do lado em que o mordomo está. Siga o som: mais rápido é mais perto, mais grave é atrás.
 - No mesmo menu você escolhe quantos seguranças pode ter (até 7), a roupa, a arma, a formação e o colete deles.
 

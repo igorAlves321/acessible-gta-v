@@ -884,6 +884,7 @@ Bipe do mordomo=Butler beacon
 Mordomo, dirija até o waypoint=Butler, drive to the waypoint
 Mordomo, venha me buscar de carro=Butler, pick me up by car
 Mordomo, venha me buscar de helicóptero=Butler, pick me up by helicopter
+Mordomo, venha me buscar de barco=Butler, pick me up by boat
 Velocidade do mordomo=Butler's speed
 Parar o serviço do mordomo=Stop the butler's job
 Mandar um embora=Send one away
@@ -974,7 +975,7 @@ Você desceu. O mordomo encerrou o resgate.=You got off. The butler ended the pi
 
 # Segurancas/ResgateDeCarro
 de carro=by car
-Saia da água pro mordomo buscar você de carro.=Get out of the water so the butler can pick you up by car.
+Você está na água. Peça o resgate de barco.=You are in the water. Ask for the boat pickup.
 Vá pra rua pro mordomo buscar você.=Go outside so the butler can pick you up.
 
 # Segurancas/ResgateDeHelicoptero
@@ -988,6 +989,11 @@ Pousamos. Waypoint a {0}.=We landed. Waypoint {0} away.
 Não achei onde pousar perto do waypoint. Parado no ar. Marque outro waypoint.=I found no place to land near the waypoint. Hovering. Set another waypoint.
 O mordomo pousou e parou o serviço.=The butler landed and stopped the job.
 Não achei onde pousar aqui. Parado no ar. Marque um waypoint pra pousar lá.=I found no place to land here. Hovering. Set a waypoint to land there.
+
+# Segurancas/ResgateDeBarco
+de barco=by boat
+O barco é pra quando você está na água.=The boat is for when you are in the water.
+Chegamos à água mais perto do destino. Ele fica a {0}.=We reached the water closest to the destination. It is {0}.
 
 # Iniciador/Programa
 O GTA V já está aberto.=GTA V is already open.

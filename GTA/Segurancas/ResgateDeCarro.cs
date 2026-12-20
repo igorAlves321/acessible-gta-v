@@ -48,7 +48,7 @@ namespace GtaAcessivel
             if (jogador.IsInVehicle())
                 return Texto.De("Você já está num veículo. Desça primeiro.");
             if (jogador.IsInWater)
-                return Texto.De("Saia da água pro mordomo buscar você de carro.");
+                return Texto.De("Você está na água. Peça o resgate de barco.");
             if (Corpo.EmInterior(jogador))
                 return Texto.De("Vá pra rua pro mordomo buscar você.");
 
