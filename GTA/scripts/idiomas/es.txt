@@ -927,6 +927,7 @@ Manobra cancelada. Você está no controle.=Maniobra cancelada. Tienes el contro
 Piloto=Piloto
 Estacionar na vaga mais perto=Aparcar en el sitio más cercano
 Engatar o reboque mais perto=Enganchar el remolque más cercano
+Pousar o avião=Aterrizar el avión
 Evitar rodovias=Evitar autopistas
 Estradas de terra e estacionamentos=Caminos de tierra y aparcamientos
 
@@ -1005,6 +1006,9 @@ Pousou em {0}. Waypoint a {1}. Você está no controle.=Aterrizó en {0}. Punto 
 Não consegui pousar em {0}. Circulando sobre a pista.=No pude aterrizar en {0}. Dando vueltas sobre la pista.
 Marque outro waypoint, ou aperte a tecla do piloto duas vezes pra assumir.=Marca otro punto de ruta, o pulsa la tecla del piloto dos veces para tomar el control.
 Escolha Pousar o avião de novo pra tentar outra pista, ou aperte a tecla do piloto duas vezes pra assumir.=Elige Aterrizar el avión de nuevo para probar otra pista, o pulsa la tecla del piloto dos veces para tomar el control.
+
+# Piloto/PousoDoAviao
+Você não está num avião.=No estás en un avión.
 
 # Piloto/PilotoDeBarco
 O barco quebrou.=El barco se rompió.

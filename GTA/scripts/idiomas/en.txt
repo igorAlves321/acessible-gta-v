@@ -927,6 +927,7 @@ Manobra cancelada. Você está no controle.=Maneuver canceled. You are in contro
 Piloto=Autopilot
 Estacionar na vaga mais perto=Park at the nearest spot
 Engatar o reboque mais perto=Hitch the nearest trailer
+Pousar o avião=Land the plane
 Evitar rodovias=Avoid highways
 Estradas de terra e estacionamentos=Dirt roads and parking lots
 
@@ -1005,6 +1006,9 @@ Pousou em {0}. Waypoint a {1}. Você está no controle.=Landed at {0}. Waypoint 
 Não consegui pousar em {0}. Circulando sobre a pista.=I could not land at {0}. Circling over the runway.
 Marque outro waypoint, ou aperte a tecla do piloto duas vezes pra assumir.=Set another waypoint, or press the autopilot key twice to take over.
 Escolha Pousar o avião de novo pra tentar outra pista, ou aperte a tecla do piloto duas vezes pra assumir.=Choose Land the plane again to try another runway, or press the autopilot key twice to take over.
+
+# Piloto/PousoDoAviao
+Você não está num avião.=You are not in a plane.
 
 # Piloto/PilotoDeBarco
 O barco quebrou.=The boat broke down.

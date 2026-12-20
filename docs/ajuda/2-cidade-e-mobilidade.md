@@ -69,6 +69,8 @@ O piloto também funciona a pé, de helicóptero, de avião e de barco. A pé, e
 
 De avião, marque um waypoint e aperte NumPad asterisco, no chão ou no ar. O piloto vai até a pista, decola, voa e pousa na pista mais perto do waypoint, falando cada fase. Se o pouso falhar, ele tenta de novo, até 3 vezes, e depois fica circulando sobre a pista. No ar, aperte a tecla do piloto duas vezes pra assumir.
 
+Voando sem waypoint, ou se quiser descer logo, escolha "Pousar o avião", no menu "Piloto": ele pousa na pista mais perto do avião.
+
 ### Dirigir você mesmo, com ajuda
 
 **Ctrl+NumPad asterisco** troca o modo do assistente. No controle, está no menu "Direção".
