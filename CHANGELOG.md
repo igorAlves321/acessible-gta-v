@@ -114,6 +114,12 @@
 - Tumulto, polícia: se o jogo recusar a chamada das viaturas, o mod diz uma vez "A polícia não pôde ser chamada agora." e tenta de novo um minuto depois, em vez de tentar a cada segundo.
 - Tumulto: os estalos do aviso de tiros seguem o volume do combate (`Combate.Volume`, 0,5 de fábrica, antes fixo em 0,45). Com volume zero, fica só a fala.
 - Tumulto: a fase sobe mesmo com o menu de pausa aberto, então "Situação do tumulto" e o número de brigas não ficam pra trás. A fase que subiu com o menu aberto é dita quando ele fecha.
+- Correção: a navegação curva a curva e a "Próxima curva" do menu de navegação usavam os códigos de direção errados do GPS do jogo (falavam "esquerda" quando ele só mandava seguir a rota, e nunca falavam as curvas à direita). Agora seguem o NativeDB, contam as curvas fechadas e gravam no log o código cru a cada troca, pra conferir no jogo.
+- Correção: nas listas de portas (NumPad 5) e no aviso de portas a pé, porta destrancada ou aberta à força por uma missão era dita como "trancada". Agora só porta trancada ou presa fechada diz "trancada"; o resto diz "aberta" ou "fechada".
+- Correção: o mordomo, ao trazer o seu último veículo, tirava o carro do script do jogo que cuidava dele (como o carro pessoal) e nunca devolvia. Agora deixa o carro com o dono dele, e durante uma missão não traz veículo da missão: diz "Seu último veículo é da missão. Peça um carro novo."
+- Correção: a lista de veículos (NumPad 4) e o item "Passageiros" do menu "Veículo" contavam gente morta dentro do veículo. Agora só contam quem está vivo.
+- Correção: o aviso de pessoas armadas deixava de fora quem só ignora o jogador, achando que era companheiro. Agora só fica de fora quem é do seu grupo, gosta ou respeita você.
+- Correção: NumPad Mais e NumPad Menos passavam também por marcadores que o jogo deixa escondidos no mapa. Agora só os que aparecem pra quem enxerga.
 
 ## 0.1.0 (não testada no jogo)
 

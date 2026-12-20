@@ -1130,6 +1130,7 @@ Seu último veículo não existe mais. Peça um carro novo.=Your last vehicle no
 Seu último veículo está destruído. Peça um carro novo.=Your last vehicle is destroyed. Ask for a new car.
 O mordomo só traz carro, moto ou caminhão.=The butler only brings cars, motorcycles or trucks.
 Tem gente no seu último veículo.=There is someone in your last vehicle.
+Seu último veículo é da missão. Peça um carro novo.=Your last vehicle belongs to the mission. Ask for a new car.
 Seu último veículo já está perto: {0}.=Your last vehicle is already close: {0}.
 O jogo não carregou o carro do mordomo.=The game did not load the butler's car.
 O jogo não deixou criar o carro do mordomo.=The game did not allow creating the butler's car.

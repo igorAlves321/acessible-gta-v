@@ -93,12 +93,12 @@ namespace GtaAcessivel
                 return Texto.De("o jogo não achou a rota agora");
 
             string ate = TextoDeDistancia.MetrosRedondos(distancia);
-            if (codigo == ModPrincipal.CodigoVireAEsquerda)
+            if (ModPrincipal.CurvaAEsquerda(codigo))
                 return Texto.De("à esquerda em {0}", ate);
-            if (codigo == ModPrincipal.CodigoVireADireita)
+            if (ModPrincipal.CurvaADireita(codigo))
                 return Texto.De("à direita em {0}", ate);
 
-            // Os outros códigos são seguir reto ou valores ainda não conferidos no jogo.
+            // Os outros códigos são seguir a rota, seguir reto ou rota sendo calculada.
             return Texto.De("nenhuma curva pra avisar");
         }
 

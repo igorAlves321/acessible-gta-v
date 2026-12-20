@@ -30,8 +30,12 @@ namespace GtaAcessivel
                 _eraPersistente = !criado && veiculo.IsPersistent;
             }
 
-            // O jogo não pode sumir com ele no meio do caminho.
-            veiculo.IsPersistent = true;
+            // O jogo não pode sumir com ele no meio do caminho. Se já é de algum
+            // script do jogo (carro pessoal, por exemplo), já não some, e marcar de
+            // novo tiraria ele desse script (SET_ENTITY_AS_MISSION_ENTITY pega o
+            // veículo de outro script), que perderia o controle dele pra sempre.
+            if (!veiculo.IsPersistent)
+                veiculo.IsPersistent = true;
 
             // O jogador não precisa fazer ligação direta quando pegar.
             veiculo.PreviouslyOwnedByPlayer = true;
