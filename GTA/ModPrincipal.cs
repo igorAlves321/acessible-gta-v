@@ -189,6 +189,7 @@ namespace GtaAcessivel
             [Acoes.OQueEstaNaVista] = ApertouTeclaDaVista,
             [Acoes.TrocarAlvoDaMira] = TrocarAlvoDaMira,
             [Acoes.SituacaoOuTonsDeVoo] = SituacaoOuTonsDeVoo,
+            [Acoes.ManobraDeVooDePrecisao] = ManobraDeVooDePrecisao,
         };
 
         private void LigarDesligarTeclas()

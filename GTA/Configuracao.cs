@@ -136,6 +136,7 @@ namespace GtaAcessivel
             [Acoes.OQueEstaNaVista] = "Ctrl+NumPad8",
             [Acoes.TrocarAlvoDaMira] = "Ctrl+NumPad8",
             [Acoes.SituacaoOuTonsDeVoo] = "Ctrl+NumPad8",
+            [Acoes.ManobraDeVooDePrecisao] = "Ctrl+NumPad9",
         };
 
         /// <param name="erro">
@@ -273,5 +274,6 @@ namespace GtaAcessivel
         public const string OQueEstaNaVista = "OQueEstaNaVista";
         public const string TrocarAlvoDaMira = "TrocarAlvoDaMira";
         public const string SituacaoOuTonsDeVoo = "SituacaoOuTonsDeVoo";
+        public const string ManobraDeVooDePrecisao = "ManobraDeVooDePrecisao";
     }
 }

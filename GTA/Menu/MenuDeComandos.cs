@@ -26,6 +26,7 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Piloto mais baixo", () => ComPilotoQueVoa(DiminuirAltitudeDoPiloto)),
             ItemDeMenu.Comando("Situação do voo de precisão", FalarSituacaoDoVoo),
             ItemDeMenu.Comando("Tons de voo", AlternarTonsDeVoo, () => TextoDeEstado.LigadoOuDesligado(Precisao.TonsDeVoo)),
+            ItemDeMenu.Comando("Manobra de precisão", ManobraDeVooDePrecisao),
             ItemDeMenu.Comando("Levar o carro pra rua", LevarCarroPraRua),
             ItemDeMenu.Comando("Veículos por perto", ListarVeiculosProximos),
             ItemDeMenu.Comando("Pessoas por perto", ListarPessoasProximas),
