@@ -19,6 +19,7 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Repetir a tela de falha", RepetirTelaDeFalha),
             ItemDeMenu.Comando("Bipe até o destino", AlternarRastreamento, () => TextoDeEstado.LigadoOuDesligado(_alvo != TipoDeAlvo.Nenhum)),
             ItemDeMenu.Comando("Guia de manobra", LigarOuDesligarGuiaDeManobra, () => TextoDeEstado.LigadoOuDesligado(GuiaDeManobraLigado)),
+            ItemDeMenu.Comando("Próximo alvo da manobra", TrocarAlvoDaManobra),
             ItemDeMenu.Comando("Piloto automático", AlternarPilotoAutomatico, () => TextoDeEstado.LigadoOuDesligado(_pilotoLigado)),
             ItemDeMenu.Comando("Piloto mais rápido", () => ComPilotoLigado(AumentarVelocidadeDoPiloto)),
             ItemDeMenu.Comando("Piloto mais devagar", () => ComPilotoLigado(DiminuirVelocidadeDoPiloto)),
