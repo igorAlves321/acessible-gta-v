@@ -1000,6 +1000,7 @@ Decolou. Pouso em {0}, {1}. Voando a {2}.=Despegó. Aterrizaje en {0}, {1}. Vola
 O avião não decolou. Você está no controle.=El avión no despegó. Tienes el control.
 Aproximação de {0}. Começando o pouso.=Aproximación a {0}. Comenzando el aterrizaje.
 Aproximação de {0}. Tentativa {1} de {2}.=Aproximación a {0}. Intento {1} de {2}.
+Baixando o trem de pouso.=Bajando el tren de aterrizaje.
 O pouso não deu certo. Arremetendo pra tentar de novo.=El aterrizaje no salió bien. Abortando para intentarlo de nuevo.
 Pousou em {0}. Você está no controle.=Aterrizó en {0}. Tienes el control.
 Pousou em {0}. Waypoint a {1}. Você está no controle.=Aterrizó en {0}. Punto de ruta a {1}. Tienes el control.
@@ -1009,6 +1010,10 @@ Escolha Pousar o avião de novo pra tentar outra pista, ou aperte a tecla do pil
 
 # Piloto/PousoDoAviao
 Você não está num avião.=No estás en un avión.
+
+# Voos/TremDePouso
+Atenção: o trem de pouso está quebrado.=Atención: el tren de aterrizaje está roto.
+Atenção: o trem de pouso não desceu. Está {0}.=Atención: el tren de aterrizaje no bajó. Está {0}.
 
 # Piloto/PilotoDeBarco
 O barco quebrou.=El barco se rompió.

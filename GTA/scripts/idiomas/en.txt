@@ -1000,6 +1000,7 @@ Decolou. Pouso em {0}, {1}. Voando a {2}.=Took off. Landing at {0}, {1}. Flying 
 O avião não decolou. Você está no controle.=The plane did not take off. You are in control.
 Aproximação de {0}. Começando o pouso.=Approach to {0}. Starting the landing.
 Aproximação de {0}. Tentativa {1} de {2}.=Approach to {0}. Attempt {1} of {2}.
+Baixando o trem de pouso.=Lowering the landing gear.
 O pouso não deu certo. Arremetendo pra tentar de novo.=The landing did not work. Going around to try again.
 Pousou em {0}. Você está no controle.=Landed at {0}. You are in control.
 Pousou em {0}. Waypoint a {1}. Você está no controle.=Landed at {0}. Waypoint {1}. You are in control.
@@ -1009,6 +1010,10 @@ Escolha Pousar o avião de novo pra tentar outra pista, ou aperte a tecla do pil
 
 # Piloto/PousoDoAviao
 Você não está num avião.=You are not in a plane.
+
+# Voos/TremDePouso
+Atenção: o trem de pouso está quebrado.=Warning: the landing gear is broken.
+Atenção: o trem de pouso não desceu. Está {0}.=Warning: the landing gear did not come down. It is {0}.
 
 # Piloto/PilotoDeBarco
 O barco quebrou.=The boat broke down.

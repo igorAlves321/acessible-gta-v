@@ -11,6 +11,7 @@ namespace GtaAcessivel
     /// - TripulacaoDoVoo: a aeronave e o piloto criados, e o fim deles.
     /// - VooDeAviao: o voo de uma pista pra outra.
     /// - ManobrasDeAviao e ParadaDoAviao: decolar, entrar no pouso e pousar, iguais no voo e no piloto automático.
+    /// - SaidaDaPista e TremDePouso (com LeituraDoTrem e OrdemDoTrem): de onde o avião do jogador decola e o trem dele, só do piloto automático.
     /// - ViagemAerea: o que é igual no avião e no táxi.
     /// - TaxiDeHelicoptero: o táxi até o waypoint.
     /// - VooAteOWaypoint e CarroNaPista: o voo até a pista mais perto do waypoint, e o carro pro resto.

@@ -39,6 +39,7 @@ namespace GtaAcessivel
 
         private readonly PistasDoMapa _pistas;
         private readonly bool _soPousar;
+        private readonly TremDePouso _trem = new TremDePouso();
         private readonly ParadaDoAviao _parada = new ParadaDoAviao();
         private readonly VigiaDeAvanco _caminhoNoChao = new VigiaDeAvanco(TempoSemAvancarNoChaoMs, AvancoMinimoNoChao);
 
@@ -111,6 +112,7 @@ namespace GtaAcessivel
         public override void Partir(Vector3? destino)
         {
             _pousosTentados = 0;
+            _trem.Comecar(Veiculo);
 
             if (_soPousar)
             {
@@ -204,6 +206,7 @@ namespace GtaAcessivel
         public override FimDoPiloto Conferir()
         {
             AvisarSeOMotorParou();
+            _trem.Conferir();
 
             switch (_fase)
             {
@@ -290,6 +293,7 @@ namespace GtaAcessivel
         {
             if (EstaNoAr && Veiculo.HeightAboveGround > ManobrasDeAviao.AlturaDeDecolado)
             {
+                _trem.PedirEmCima();
                 Voar();
                 Fala.Pedir(Texto.De("Decolou. Pouso em {0}, {1}. Voando a {2}.",
                     _destino.NomeFalado, AteLa(_destino.Meio), TextoDaAltitude()));
@@ -330,6 +334,8 @@ namespace GtaAcessivel
                 ? Texto.De("Aproximação de {0}. Começando o pouso.", _destino.NomeFalado)
                 : Texto.De("Aproximação de {0}. Tentativa {1} de {2}.", _destino.NomeFalado,
                     _pousosTentados + 1, ManobrasDeAviao.TentativasDePouso);
+            if (_trem.PedirEmbaixo())
+                aviso += " " + Texto.De("Baixando o trem de pouso.");
             Fala.Pedir(aviso);
         }
 
