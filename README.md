@@ -138,7 +138,7 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Mundo:** lugar, pra onde você está virado, hora, data, clima e próximo clima.
 - **Combate**, **Avisos a pé** e **Direção:** consulta e liga ou desliga cada aviso (veja as partes deles abaixo).
 - **Piloto:** estacionar na vaga mais perto, engatar o reboque mais perto, estilo do piloto de carro e por onde ele passa (veja a parte do piloto automático abaixo).
-- **Voos:** voo de avião entre as pistas, quem pilota, situação do voo e cancelar (veja a parte dos voos abaixo).
+- **Voos:** voo de avião até o waypoint ou entre as pistas, táxi de helicóptero, quem pilota, situação do voo e cancelar (veja a parte dos voos abaixo).
 - **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.
 - **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo.
 - **Seguranças:** chamar e comandar seguranças, e o mordomo, que traz um veículo ou dirige pra você (veja a parte deles abaixo).
@@ -242,6 +242,8 @@ No helicóptero e no avião, as setas pra cima e pra baixo mudam a altitude; nes
 ### Voos
 
 No menu "Voos", "Voar até o waypoint" leva você da pista mais perto até a pista mais perto do waypoint (o item diz quais). Depois do pouso, se o waypoint estiver a mais de 300 metros, o mod cria um carro do lado do avião, põe você ao volante e o piloto automático leva você até lá. Mais perto que isso, ele diz onde fica o waypoint e você desce a pé. Waypoint na água é recusado.
+
+"Táxi de helicóptero até o waypoint" não depende de pista: um helicóptero com piloto aparece pousado num lugar livre perto de você, já com você a bordo, voa até o waypoint e pousa perto dele. Você desce sozinho e ele vai embora. Marcar outro waypoint no caminho muda o destino; "Cancelar voo" no ar faz ele pousar ali perto. Peça num lugar aberto, a pé. Não precisa do mordomo.
 
 Ou escolha uma rota fixa, como "De Sandy Shores pra Aeroporto de Los Santos". As pistas são o Aeroporto de Los Santos, Sandy Shores e a Pista McKenzie, em Grapeseed. Cada rota diz a distância, ou "indisponível". Peça a pé, fora de missão.
 
@@ -528,7 +530,7 @@ GTA/                      o projeto do mod
   Segurancas/             recurso: seguranças e mordomo
   Extras/                 recurso: tumulto, aviso de fogo e bebidas
   Funcoes/                recurso: teleporte e criação de veículos
-  Voos/                   recurso: voos de avião entre pistas e até o waypoint
+  Voos/                   recurso: voos de avião entre pistas e até o waypoint, e táxi de helicóptero
   Menu/                   recurso: menu do mod
     MenuDoMod.cs          navegar e acompanhar itens
     MenuDoJogador.cs, MenuDoVeiculo.cs, MenuDoMundo.cs   os itens de cada menu

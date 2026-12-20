@@ -86,10 +86,12 @@ Quando o carro apanha, o mod diz a parte e quanto resta: "Motor, 48%." Ele avisa
 
 Pra ir longe, marque um waypoint e escolha "Voar até o waypoint", no menu "Voos". Você voa até a pista mais perto do destino e, de lá, segue de carro com o piloto automático. Se o destino for perto da pista, você desce e vai a pé.
 
+Sem pista, use "Táxi de helicóptero até o waypoint", no mesmo menu. Num lugar aberto, um helicóptero aparece do seu lado, já com você dentro, e pousa perto do destino. Você desce sozinho.
+
 Ou escolha uma rota fixa, como "De Sandy Shores pra Aeroporto de Los Santos". Peça a pé e fora de missão. O mod leva você até a pista, põe você num avião com um piloto e ele decola, voa e pousa sozinho, falando cada fase. Na chegada, você desce e o avião some.
 
 - "Situação do voo" diz a fase e quanto falta.
-- "Cancelar voo" para no chão. No ar, o piloto vai pousar na pista mais perto.
+- "Cancelar voo" para no chão. No ar, o avião vai pousar na pista mais perto, e o helicóptero ali perto.
 - "Quem pilota o avião" põe você no banco do piloto. O avião continua voando sozinho; cancele o voo pra assumir.
 - Se uma rota diz "indisponível", o mod não achou aquela pista no mapa do jogo.
 

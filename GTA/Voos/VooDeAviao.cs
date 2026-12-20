@@ -22,7 +22,7 @@ namespace GtaAcessivel
     /// pousa com a tarefa de pouso do jogo. Quem pilota pode ser uma pessoa
     /// criada pelo mod ou o próprio jogador, com as mesmas tarefas.
     /// </summary>
-    internal sealed class VooDeAviao
+    internal sealed class VooDeAviao : ViagemAerea
     {
         private enum Etapa { IndoPraPista, Embarcando, Decolando, Voando, Pousando, Circulando, Pousado, Descendo, Fim }
 
@@ -66,7 +66,6 @@ namespace GtaAcessivel
         private const int LeiturasParado = 2;
         private const int LimiteParaDescerMs = 10000;
 
-        private readonly TripulacaoDoVoo _tripulacao = new TripulacaoDoVoo();
         private readonly Action<DestinoDeTeleporte> _teleportar;
         private readonly Func<bool> _teleportando;
         private readonly bool _jogadorPilota;
@@ -76,7 +75,6 @@ namespace GtaAcessivel
         private Pista _destino;
         private Pista _pistaDoPouso;
         private Etapa _etapa;
-        private int _etapaDesde;
         private int _altitude;
         private int _pousosTentados;
         private int _leiturasParado;
@@ -91,15 +89,10 @@ namespace GtaAcessivel
             _teleportando = teleportando;
         }
 
-        public TripulacaoDoVoo Tripulacao => _tripulacao;
-
         public Pista Destino => _destino;
 
-        /// <summary>O jogador está a bordo e a pista de pouso mudou por causa de um cancelamento.</summary>
-        public bool Desviado { get; private set; }
-
-        /// <summary>Pra consulta no menu: "voando pra Sandy Shores, faltam 3 quilômetros".</summary>
-        public string Situacao
+        /// <summary>"voando pra Sandy Shores, faltam 3 quilômetros".</summary>
+        public override string Situacao
         {
             get
             {
@@ -122,8 +115,8 @@ namespace GtaAcessivel
             }
         }
 
-        /// <summary>Começa a viagem até a pista de saída. A recusa (veículo, missão) é de quem chama.</summary>
-        public void Comecar()
+        /// <summary>Começa a ida até a pista de saída.</summary>
+        public override void Comecar()
         {
             _cargaDoAviao = new CargaDeModelo(ModeloDoAviao);
             _cargaDoPiloto = _jogadorPilota ? null : new CargaDeModelo(ModeloDoPiloto);
@@ -140,8 +133,7 @@ namespace GtaAcessivel
             MudarEtapa(Etapa.IndoPraPista);
         }
 
-        /// <summary>Chame a cada meio segundo, mais ou menos.</summary>
-        public AndamentoDoVoo Conferir()
+        public override AndamentoDoVoo Conferir()
         {
             if (_etapa == Etapa.IndoPraPista)
                 return EsperarChegarNaPista();
@@ -163,8 +155,7 @@ namespace GtaAcessivel
             }
         }
 
-        /// <summary>Depois de pousar: o jogador desce e o avião some.</summary>
-        public void Desembarcar()
+        public override void Desembarcar()
         {
             MudarEtapa(Etapa.Descendo);
             Game.Player.Character.Task.LeaveVehicle();
@@ -174,18 +165,18 @@ namespace GtaAcessivel
         /// O jogador pediu pra parar. No chão, para na hora. No ar, se ele pilota,
         /// o controle é dele; se não, o piloto pousa na pista mais perto.
         /// </summary>
-        public AndamentoDoVoo Cancelar(PistasDoMapa pistas)
+        public override AndamentoDoVoo Cancelar(PistasDoMapa pistas)
         {
-            if (!_tripulacao.Existe || !_tripulacao.NoAr || !_tripulacao.JogadorABordo)
+            if (!Tripulacao.Existe || !Tripulacao.NoAr || !Tripulacao.JogadorABordo)
                 return Acabar(Texto.De("Voo cancelado."), PrioridadeDaFala.Informativa);
 
-            if (_tripulacao.JogadorPilota)
+            if (Tripulacao.JogadorPilota)
             {
                 Game.Player.Character.Task.ClearAll();
                 return Acabar(Texto.De("Voo cancelado. Você está no controle."), PrioridadeDaFala.Critica);
             }
 
-            Pista maisPerto = pistas.MaisPerto(_tripulacao.Aeronave.Position, _etapa == Etapa.Circulando ? _destino : null)
+            Pista maisPerto = pistas.MaisPerto(Tripulacao.Aeronave.Position, _etapa == Etapa.Circulando ? _destino : null)
                 ?? _destino;
             _destino = maisPerto;
             Desviado = true;
@@ -196,13 +187,12 @@ namespace GtaAcessivel
             return AndamentoDoVoo.Seguindo;
         }
 
-        /// <summary>Morte, prisão, troca, cena, missão ou fim do mod: desfaz sem falar.</summary>
-        public void Largar()
+        public override void Largar()
         {
             _etapa = Etapa.Fim;
             _cargaDoAviao?.Soltar();
             _cargaDoPiloto?.Soltar();
-            _tripulacao.Desfazer();
+            Tripulacao.Desfazer();
         }
 
         // ------------------------------------------------------------------
@@ -238,14 +228,14 @@ namespace GtaAcessivel
                 return Acabar(Texto.De("{0}: a pista está ocupada ou com algo no caminho. Voo cancelado.",
                     _origem.NomeFalado), PrioridadeDaFala.Critica);
 
-            bool montou = _tripulacao.Montar(_cargaDoAviao.Modelo, _jogadorPilota ? (Model?)null : _cargaDoPiloto.Modelo,
+            bool montou = Tripulacao.Montar(_cargaDoAviao.Modelo, _jogadorPilota ? (Model?)null : _cargaDoPiloto.Modelo,
                 lugar, _origem.Heading);
             _cargaDoAviao.Soltar();
             _cargaDoPiloto?.Soltar();
             if (!montou)
                 return Acabar(Texto.De("O jogo não deixou criar o avião."), PrioridadeDaFala.Critica);
 
-            _tripulacao.Aeronave.PlaceOnGround();
+            Tripulacao.Aeronave.PlaceOnGround();
             Decolar();
             Fala.Pedir(_jogadorPilota
                 ? Texto.De("Você está no banco do piloto. O avião decola sozinho de {0}. Cancele o voo pra assumir.",
@@ -299,16 +289,16 @@ namespace GtaAcessivel
         /// <summary>O que impede de continuar, ou null.</summary>
         private string Problema()
         {
-            if (!_tripulacao.Existe || _tripulacao.Aeronave.IsDead)
+            if (!Tripulacao.Existe || Tripulacao.Aeronave.IsDead)
                 return Texto.De("O avião quebrou. Voo encerrado.");
             if (_etapa == Etapa.Descendo)
                 return null;
-            if (!_tripulacao.JogadorABordo)
+            if (!Tripulacao.JogadorABordo)
                 return Texto.De("Você saiu do avião. Voo encerrado.");
-            if (_tripulacao.PilotoNoControle)
+            if (Tripulacao.PilotoNoControle)
                 return null;
 
-            return _tripulacao.JogadorPilota
+            return Tripulacao.JogadorPilota
                 ? Texto.De("Você saiu do banco do piloto. Voo encerrado.")
                 : Texto.De("O piloto não está mais no controle. Voo encerrado.");
         }
@@ -322,15 +312,15 @@ namespace GtaAcessivel
 
         private AndamentoDoVoo ConferirDecolagem()
         {
-            if (_tripulacao.NoAr && _tripulacao.Aeronave.HeightAboveGround > AlturaDeDecolado)
+            if (Tripulacao.NoAr && Tripulacao.Aeronave.HeightAboveGround > AlturaDeDecolado)
             {
                 Voar();
                 Fala.Pedir(Texto.De("Decolamos. {0}, {1}, {2}.", _destino.NomeFalado, Falta(),
-                    Bussola.Direcao(_destino.Meio - _tripulacao.Aeronave.Position)));
+                    Bussola.Direcao(_destino.Meio - Tripulacao.Aeronave.Position)));
                 return AndamentoDoVoo.Seguindo;
             }
 
-            return PassouNaEtapa(LimiteDaDecolagemMs) && !_tripulacao.NoAr
+            return PassouNaEtapa(LimiteDaDecolagemMs) && !Tripulacao.NoAr
                 ? Acabar(Texto.De("O avião não decolou. Voo cancelado."), PrioridadeDaFala.Critica)
                 : AndamentoDoVoo.Seguindo;
         }
@@ -339,7 +329,7 @@ namespace GtaAcessivel
         private void Voar()
         {
             MudarEtapa(Etapa.Voando);
-            _pistaDoPouso = _destino.NoSentidoDe(_tripulacao.Aeronave.Position);
+            _pistaDoPouso = _destino.NoSentidoDe(Tripulacao.Aeronave.Position);
             Missao(Aproximacao(), VehicleMissionType.GoTo, RaioDaTarefa);
         }
 
@@ -347,7 +337,7 @@ namespace GtaAcessivel
 
         private AndamentoDoVoo ConferirVoo()
         {
-            if (Geometria.Distancia2D(_tripulacao.Aeronave.Position, Aproximacao()) <= ComecaOPouso)
+            if (Geometria.Distancia2D(Tripulacao.Aeronave.Position, Aproximacao()) <= ComecaOPouso)
                 Pousar();
             return AndamentoDoVoo.Seguindo;
         }
@@ -358,7 +348,7 @@ namespace GtaAcessivel
             _leiturasParado = 0;
             Vector3 inicio = _pistaDoPouso.Inicio;
             Vector3 fim = _pistaDoPouso.Fim;
-            Function.Call(Hash.TASK_PLANE_LAND, _tripulacao.Piloto, _tripulacao.Aeronave,
+            Function.Call(Hash.TASK_PLANE_LAND, Tripulacao.Piloto, Tripulacao.Aeronave,
                 inicio.X, inicio.Y, inicio.Z, fim.X, fim.Y, fim.Z);
             Fala.Pedir(Texto.De("Começando o pouso em {0}.", _destino.NomeFalado));
         }
@@ -397,7 +387,7 @@ namespace GtaAcessivel
         /// <summary>No chão e quase parado em duas leituras seguidas.</summary>
         private bool Parado()
         {
-            bool parado = !_tripulacao.NoAr && _tripulacao.Aeronave.Speed < VelocidadeDeParado;
+            bool parado = !Tripulacao.NoAr && Tripulacao.Aeronave.Speed < VelocidadeDeParado;
             _leiturasParado = parado ? _leiturasParado + 1 : 0;
             return _leiturasParado >= LeiturasParado;
         }
@@ -405,7 +395,7 @@ namespace GtaAcessivel
         private AndamentoDoVoo ChegouNoChao()
         {
             MudarEtapa(Etapa.Pousado);
-            Vector3 onde = _tripulacao.Aeronave.Position;
+            Vector3 onde = Tripulacao.Aeronave.Position;
             Log.Info("Voo: pousou em " + _destino.Nome + ", parado em " + onde + ".");
             Fala.Pedir(Texto.De("Pousamos em {0}.", _destino.NomeFalado), PrioridadeDaFala.Critica);
             return AndamentoDoVoo.Pousou;
@@ -413,10 +403,10 @@ namespace GtaAcessivel
 
         private AndamentoDoVoo ConferirDescida()
         {
-            if (!_tripulacao.JogadorABordo || PassouNaEtapa(LimiteParaDescerMs))
+            if (!Tripulacao.JogadorABordo || PassouNaEtapa(LimiteParaDescerMs))
             {
                 _etapa = Etapa.Fim;
-                _tripulacao.Desfazer();
+                Tripulacao.Desfazer();
                 return AndamentoDoVoo.Acabou;
             }
 
@@ -425,33 +415,22 @@ namespace GtaAcessivel
 
         private void Missao(Vector3 alvo, VehicleMissionType tipo, float raio)
         {
-            _tripulacao.Piloto.Task.StartPlaneMission(_tripulacao.Aeronave, new Vector3(alvo.X, alvo.Y, _altitude), tipo,
+            Tripulacao.Piloto.Task.StartPlaneMission(Tripulacao.Aeronave, new Vector3(alvo.X, alvo.Y, _altitude), tipo,
                 VelocidadeDeCruzeiroMs, raio, _altitude, FolgaMinimaDoChao, SemDirecaoFinal, false);
         }
 
         // ------------------------------------------------------------------
 
-        private AndamentoDoVoo Acabar(string aviso, PrioridadeDaFala prioridade)
-        {
-            bool ficouNoAr = _tripulacao.NoAr && _tripulacao.JogadorABordo;
-            Largar();
-            Fala.Pedir(ficouNoAr && !_jogadorPilota ? aviso + " " + Texto.De("Você está no ar.") : aviso, prioridade);
-            Log.Info("Voo: " + aviso);
-            return AndamentoDoVoo.Acabou;
-        }
-
         private string Falta()
         {
-            Vector3 aqui = _tripulacao.Existe ? _tripulacao.Aeronave.Position : Game.Player.Character.Position;
+            Vector3 aqui = Tripulacao.Existe ? Tripulacao.Aeronave.Position : Game.Player.Character.Position;
             return TextoDeDistancia.MetrosOuQuilometros(Geometria.Distancia2D(aqui, _destino.Meio));
         }
 
         private void MudarEtapa(Etapa etapa)
         {
             _etapa = etapa;
-            _etapaDesde = Game.GameTime;
+            ReiniciarEtapa();
         }
-
-        private bool PassouNaEtapa(int milissegundos) => Game.GameTime - _etapaDesde > milissegundos;
     }
 }

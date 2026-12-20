@@ -10,6 +10,8 @@ namespace GtaAcessivel
     /// - Pista: uma pista com sentido.
     /// - TripulacaoDoVoo: a aeronave e o piloto criados, e o fim deles.
     /// - VooDeAviao: o voo de uma pista pra outra.
+    /// - ViagemAerea: o que é igual no avião e no táxi.
+    /// - TaxiDeHelicoptero: o táxi até o waypoint.
     /// - VooAteOWaypoint e CarroNaPista: o voo até a pista mais perto do waypoint, e o carro pro resto.
     /// O menu fica em GTA/Menu/MenuDeVoos.cs.
     /// </summary>
@@ -20,7 +22,7 @@ namespace GtaAcessivel
         private readonly PistasDoMapa _pistas = new PistasDoMapa();
         private readonly Intervalo _checagemDoVoo = new Intervalo(IntervaloDosVoosMs);
         private readonly Interrupcao _interrupcaoDoVoo = new Interrupcao();
-        private VooDeAviao _voo;
+        private ViagemAerea _voo;
 
         private bool VooEmAndamento => _voo != null;
 
@@ -90,7 +92,24 @@ namespace GtaAcessivel
         }
 
         /// <param name="destinoPorTerra">Onde ir de carro depois do pouso, ou null pra descer na pista.</param>
-        private void ComecarVoo(VooDeAviao voo, Vector3? destinoPorTerra = null)
+        /// <summary>Um helicóptero aparece pousado perto do jogador, já com ele a bordo, e leva até o waypoint.</summary>
+        private void PedirTaxiDeHelicoptero()
+        {
+            Vector3? waypoint = LerWaypoint();
+            string motivo = MotivoPraNaoVoar() ?? MotivoDoWaypoint(waypoint);
+            if (motivo == null && Corpo.EmInterior(Game.Player.Character))
+                motivo = Texto.De("Saia pra um lugar aberto pro helicóptero pousar.");
+            if (motivo != null)
+            {
+                Fala.Pedir(motivo);
+                return;
+            }
+
+            Fala.Pedir(Texto.De("Chamando o táxi de helicóptero."));
+            ComecarVoo(new TaxiDeHelicoptero(waypoint.Value, LerWaypoint));
+        }
+
+        private void ComecarVoo(ViagemAerea voo, Vector3? destinoPorTerra = null)
         {
             SoltarCarroDoVoo();
             _destinoPorTerra = destinoPorTerra;
@@ -120,10 +139,27 @@ namespace GtaAcessivel
             return Corpo.NoAr(eu) ? Texto.De("Você está no ar. Desça pra pedir o voo.") : null;
         }
 
+        /// <summary>Por que não dá pra ir até o waypoint, pronto pra falar, ou null.</summary>
+        private static string MotivoDoWaypoint(Vector3? waypoint)
+        {
+            if (waypoint == null)
+                return Texto.De("Marque um waypoint no mapa primeiro.");
+
+            return Agua.CobreOChao(waypoint.Value) ? Texto.De("O waypoint está na água. Marque um lugar em terra.") : null;
+        }
+
+        private string MotivoDasPistas()
+        {
+            return _pistas.Pronto
+                ? null
+                : Texto.De("Ainda estou conferindo as pistas no mapa do jogo. Tente de novo daqui a pouco.");
+        }
+
         private string MotivoDaPista(int indice)
         {
-            if (!_pistas.Pronto)
-                return Texto.De("Ainda estou conferindo as pistas no mapa do jogo. Tente de novo daqui a pouco.");
+            string motivo = MotivoDasPistas();
+            if (motivo != null)
+                return motivo;
 
             return _pistas.Conferida(indice) == null
                 ? Texto.De("{0} não confere com o mapa do jogo. Esse voo não está disponível.", Texto.De(_pistas.Nome(indice)))

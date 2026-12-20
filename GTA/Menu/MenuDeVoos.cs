@@ -3,7 +3,7 @@ using GTA.Math;
 
 namespace GtaAcessivel
 {
-    /// <summary>Menu "Voos": voar até o waypoint, as rotas entre as pistas, quem pilota, a situação e cancelar.</summary>
+    /// <summary>Menu "Voos": voar até o waypoint, táxi de helicóptero, as rotas entre as pistas, quem pilota, a situação e cancelar.</summary>
     public partial class ModPrincipal
     {
         private MenuFalado CriarMenuDeVoos()
@@ -11,6 +11,7 @@ namespace GtaAcessivel
             var itens = new List<ItemDeMenu>
             {
                 ItemDeMenu.Comando("Voar até o waypoint", PedirVooAteOWaypoint, DescreverVooAteOWaypoint),
+                ItemDeMenu.Comando("Táxi de helicóptero até o waypoint", PedirTaxiDeHelicoptero, DescreverWaypointDoTaxi),
                 new ItemDeMenu("Situação do voo", SituacaoDoVoo),
                 ItemDeMenu.Comando("Cancelar voo", CancelarVoo),
                 ItemDeMenu.Comando("Quem pilota o avião", TrocarQuemPilota, LerQuemPilota),
@@ -66,6 +67,12 @@ namespace GtaAcessivel
             return origem.Nome == destino.Nome
                 ? Texto.De("mesma pista nas duas pontas")
                 : Texto.De("de {0} pra {1}", origem.NomeFalado, destino.NomeFalado);
+        }
+
+        private static string DescreverWaypointDoTaxi()
+        {
+            Vector3? waypoint = LerWaypoint();
+            return waypoint == null ? Texto.De("sem waypoint") : DescreverRumo(waypoint.Value);
         }
 
         private string LerQuemPilota() => _config.Voos.JogadorPilota ? Texto.De("você") : Texto.De("piloto do jogo");

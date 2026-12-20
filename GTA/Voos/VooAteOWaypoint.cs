@@ -23,7 +23,7 @@ namespace GtaAcessivel
         private void PedirVooAteOWaypoint()
         {
             Vector3? waypoint = LerWaypoint();
-            string motivo = MotivoPraNaoVoar() ?? MotivoDoWaypoint(waypoint);
+            string motivo = MotivoPraNaoVoar() ?? MotivoDoWaypoint(waypoint) ?? MotivoDasPistas();
             if (motivo != null)
             {
                 Fala.Pedir(motivo);
@@ -39,7 +39,7 @@ namespace GtaAcessivel
 
             if (origem.Nome == destino.Nome)
             {
-                Fala.Pedir(Texto.De("A pista mais perto do waypoint é a mesma que a mais perto de você, {0}. Vá de carro.",
+                Fala.Pedir(Texto.De("A pista mais perto do waypoint é a mesma que a mais perto de você, {0}. Vá de carro ou de táxi de helicóptero.",
                     origem.NomeFalado));
                 return;
             }
@@ -53,17 +53,6 @@ namespace GtaAcessivel
         private (Pista origem, Pista destino) PistasDoVooAte(Vector3 waypoint)
         {
             return (_pistas.MaisPerto(Game.Player.Character.Position), _pistas.MaisPerto(waypoint));
-        }
-
-        /// <summary>Por que não dá pra ir até o waypoint, pronto pra falar, ou null.</summary>
-        private string MotivoDoWaypoint(Vector3? waypoint)
-        {
-            if (waypoint == null)
-                return Texto.De("Marque um waypoint no mapa primeiro.");
-            if (!_pistas.Pronto)
-                return Texto.De("Ainda estou conferindo as pistas no mapa do jogo. Tente de novo daqui a pouco.");
-
-            return Agua.CobreOChao(waypoint.Value) ? Texto.De("O waypoint está na água. Marque um lugar em terra.") : null;
         }
 
         /// <summary>Pousou: desce na pista ou, num voo até o waypoint longe dela, segue de carro.</summary>
