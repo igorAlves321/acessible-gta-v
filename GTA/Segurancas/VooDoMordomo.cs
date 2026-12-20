@@ -49,6 +49,7 @@ namespace GtaAcessivel
         private Ped _piloto;
         private Vehicle _helicoptero;
         private Vector3 _destino;
+        private Vector3? _longeDe;
         private int _faseDesde;
         private LocalDePouso _busca;
         private Vector3 _pouso;
@@ -64,18 +65,21 @@ namespace GtaAcessivel
         }
 
         /// <summary>Voa até perto do ponto e pousa ali.</summary>
-        public void IrPara(Vector3 destino)
+        /// <param name="longeDe">Quem espera o helicóptero: o pouso fica longe das hélices dele. Null se ninguém.</param>
+        public void IrPara(Vector3 destino, Vector3? longeDe = null)
         {
             _destino = destino;
+            _longeDe = longeDe;
             MudarDeFase(FaseDoVoo.Voando);
             _parado.Reiniciar();
             MandarVoar();
         }
 
         /// <summary>Procura onde pousar em volta do ponto, sem o voo alto.</summary>
-        public void PousarPerto(Vector3 ponto)
+        public void PousarPerto(Vector3 ponto, Vector3? longeDe = null)
         {
             _destino = ponto;
+            _longeDe = longeDe;
             _busca = null;
             _alturaDeManobra = (int)Math.Ceiling(Relevo.MaisAltoEmVolta(ponto, RaioDoRelevoDoPouso)) + FolgaDeManobra;
             MudarDeFase(FaseDoVoo.Procurando);
@@ -117,7 +121,7 @@ namespace GtaAcessivel
         private void ConferirVoo()
         {
             if (Geometria.Distancia2D(_helicoptero.Position, _destino) <= PertoDoDestino)
-                PousarPerto(_destino);
+                PousarPerto(_destino, _longeDe);
             else if (_parado.Travou(_helicoptero.Speed, Game.GameTime))
                 MandarVoar();
         }
@@ -130,7 +134,7 @@ namespace GtaAcessivel
                 if (!EmCima(_destino) && !PassouNaFase(EsperaPorPosicaoMs))
                     return;
 
-                _busca = new LocalDePouso(_destino);
+                _busca = new LocalDePouso(_destino, _longeDe);
             }
 
             if (_busca.TestarProximo(out Vector3 lugar))

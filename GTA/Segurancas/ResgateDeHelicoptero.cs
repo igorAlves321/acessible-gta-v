@@ -81,7 +81,7 @@ namespace GtaAcessivel
             Function.Call(Hash.SET_HELI_BLADES_FULL_SPEED, Veiculo);
             _voo.Preparar(Mordomo.Pessoa, Veiculo);
             _jogadorEstava = jogador;
-            _voo.IrPara(jogador);
+            _voo.IrPara(jogador, jogador);
         }
 
         protected override AndamentoDoResgate ConferirBusca(Vector3 jogador)
@@ -89,7 +89,7 @@ namespace GtaAcessivel
             if (_voo.Fase == FaseDoVoo.Voando && Geometria.Distancia2D(jogador, _jogadorEstava) > JogadorMudouDeLugar)
             {
                 _jogadorEstava = jogador;
-                _voo.IrPara(jogador);
+                _voo.IrPara(jogador, jogador);
             }
 
             return Andamento(_voo.Conferir());

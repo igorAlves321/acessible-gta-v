@@ -183,7 +183,7 @@ No mesmo menu você escolhe a roupa, a arma, a formação em que eles andam atr�
 
 Longe de um carro, escolha "Mordomo, venha me buscar de carro": ele vem com um carro novo até a rua mais perto de você, buzina e diz onde parou. Chegue a uns 6 metros e você entra sozinho, de passageiro. Com um waypoint marcado, ele leva você até lá.
 
-Em lugar aberto, "Mordomo, venha me buscar de helicóptero" faz ele pousar perto de você; chegue a uns 12 metros e você entra. Com waypoint, ele voa até lá e pousa perto. Mandar parar no ar faz ele pousar antes.
+Em lugar aberto, "Mordomo, venha me buscar de helicóptero" faz ele pousar perto de você, a pelo menos 15 metros; chegue a uns 12 metros e você entra. Com waypoint, ele voa até lá e pousa perto. Mandar parar no ar faz ele pousar antes.
 
 Nadando, "Mordomo, venha me buscar de barco" traz um bote até você. Ele leva você até a água mais perto do waypoint ou, sem waypoint, da margem mais perto, e desce: o leme fica com você.
 
