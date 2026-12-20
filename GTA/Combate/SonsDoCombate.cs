@@ -24,6 +24,7 @@ namespace GtaAcessivel
         private const float NotaDaCobertura = 660f;
         private const float SaltoDaCobertura = 1.5f;
         private const float DuracaoDaNotaDaCobertura = 0.07f;
+        public const float DuracaoDaCobertura = 2 * DuracaoDaNotaDaCobertura; // segundos, as duas notas
 
         private const float DuracaoDoAcerto = 0.03f;
         private const float DuracaoDaCabeca = 0.07f;

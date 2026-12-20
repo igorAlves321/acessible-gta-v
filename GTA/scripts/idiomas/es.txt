@@ -201,6 +201,7 @@ Não vejo o alvo agora. A parte não mudou.=No veo el objetivo ahora. La parte n
 Cobertura, {0}.=Cobertura, {0}.
 só durante um combate=solo durante un combate
 você já está numa cobertura=ya estás en una cobertura
+só a pé=solo a pie
 
 # Combate/ParteDoCorpo
 cabeça=cabeza

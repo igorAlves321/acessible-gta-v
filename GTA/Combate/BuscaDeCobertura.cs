@@ -1,16 +1,18 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using GTA;
 using GTA.Math;
 
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Procura onde se proteger de um inimigo: sondas em roda, na altura da
-    /// cintura, acham paredes, muretas e carros, e vale o lugar colado numa
-    /// delas que deixa o inimigo do outro lado.
+    /// Primeira etapa da cobertura: sondas em roda, na altura da cintura, acham
+    /// paredes, muretas e carros, e cada batida vira um lugar candidato, colado
+    /// nela e com o inimigo do outro lado. Se o lugar esconde mesmo, quem diz é
+    /// a ConfirmacaoDeCobertura.
     ///
-    /// Uso: Lancar(), e depois Terminou() a cada frame até dar true. Aí
-    /// TentarAchar() diz o lugar mais perto do jogador.
+    /// Uso: Lancar(), depois Terminou() a cada frame até dar true, e Candidatos().
     /// </summary>
     internal sealed class BuscaDeCobertura
     {
@@ -34,96 +36,63 @@ namespace GtaAcessivel
         private const int EsperaMaximaMs = 700;
 
         // Sem isso o carro do mundo não contaria, e ele é a proteção mais comum na rua.
-        private const IntersectFlags Camadas = Sonda.CamadasDeParede | IntersectFlags.Vehicles;
+        public const IntersectFlags Camadas = Sonda.CamadasDeParede | IntersectFlags.Vehicles;
 
-        private readonly Sonda[] _sondas = new Sonda[Quantidade];
+        private readonly GrupoDeSondas _roda = new GrupoDeSondas(Quantidade, EsperaMaximaMs);
+        private Vector3 _jogador;
         private Vector3 _inimigo;
-        private float _alturaDosPes;
-        private int _lancadaEm;
-        private int _lancadaEmTempoDoJogo;
 
         /// <summary>Tem sondas lançadas esperando as respostas do jogo.</summary>
-        public bool Ativa { get; private set; }
+        public bool Ativa => _roda.Ativo;
 
-        public BuscaDeCobertura()
-        {
-            for (int i = 0; i < Quantidade; i++)
-                _sondas[i] = new Sonda();
-        }
+        /// <summary>Altura do chão debaixo do jogador no lançamento.</summary>
+        public float AlturaDosPes { get; private set; }
 
         /// <param name="inimigo">De quem se proteger.</param>
         /// <param name="agora">Relogio.Agora.</param>
         public void Lancar(Ped jogador, Vector3 inimigo, int agora)
         {
+            _jogador = jogador.Position;
             _inimigo = inimigo;
-            _alturaDosPes = Corpo.AlturaDosPes(jogador);
-            _lancadaEm = agora;
-            _lancadaEmTempoDoJogo = Game.GameTime;
-            Ativa = true;
+            AlturaDosPes = Corpo.AlturaDosPes(jogador);
+            _roda.Comecar(agora);
 
             Vector3 origem = Corpo.NaAltura(jogador, AlturaDaSonda);
             for (int i = 0; i < Quantidade; i++)
             {
                 double angulo = 2.0 * Math.PI * i / Quantidade;
                 var direcao = new Vector3((float)Math.Cos(angulo), (float)Math.Sin(angulo), 0f);
-
-                _sondas[i].Zerar();
-                _sondas[i].Lancar(origem, direcao, Alcance, RaioDaSonda, Camadas, jogador);
+                _roda.Sondas[i].Lancar(origem, direcao, Alcance, RaioDaSonda, Camadas, jogador);
             }
         }
 
-        /// <summary>Recolhe as respostas. Chame todo frame: o jogo descarta o pedido que passa um frame sem ser conferido.</summary>
-        public bool Terminou(int agora)
+        public bool Terminou(int agora) => _roda.Terminou(agora);
+
+        /// <summary>Os lugares com o inimigo do outro lado da parede, do mais perto do jogador pro mais longe.</summary>
+        public List<Vector3> Candidatos(int maximo)
         {
-            bool faltando = false;
-            foreach (Sonda sonda in _sondas)
+            var lugares = new List<Vector3>();
+            for (int i = 0; i < Quantidade; i++)
             {
-                sonda.Recolher();
-                faltando |= sonda.Aguardando;
-            }
-
-            if (faltando && agora - _lancadaEm < EsperaMaximaMs)
-                return false;
-
-            Ativa = false;
-            return true;
-        }
-
-        /// <summary>O lugar protegido mais perto do jogador. False se nenhuma sonda achou um.</summary>
-        public bool TentarAchar(Vector3 jogador, out Vector3 lugar)
-        {
-            lugar = Vector3.Zero;
-            float maisPerto = float.MaxValue;
-
-            foreach (Sonda sonda in _sondas)
-            {
-                bool respondeuAgora = sonda.LidaEm != 0 && sonda.LidaEm >= _lancadaEmTempoDoJogo;
-                if (!respondeuAgora || !sonda.BateuEmObstaculo(_alturaDosPes))
+                if (!_roda.Bateu(i, AlturaDosPes))
                     continue;
 
-                Vector3 candidato = LugarColadoNa(sonda);
-                if (!Protege(candidato, Geometria.DirecaoNoChao(sonda.NormalDaBatida)))
-                    continue;
-
-                float distancia = Geometria.Distancia2D(jogador, candidato);
-                if (distancia < maisPerto)
-                {
-                    maisPerto = distancia;
-                    lugar = candidato;
-                }
+                Sonda sonda = _roda.Sondas[i];
+                Vector3 frenteDaParede = Geometria.DirecaoNoChao(sonda.NormalDaBatida);
+                Vector3 lugar = sonda.PontoDaBatida + frenteDaParede * AfastamentoDaParede;
+                lugar.Z = AlturaDosPes;
+                if (InimigoDoOutroLado(lugar, frenteDaParede))
+                    lugares.Add(lugar);
             }
 
-            return maisPerto < float.MaxValue;
+            return lugares
+                .OrderBy(lugar => Geometria.Distancia2D(_jogador, lugar))
+                .Take(maximo)
+                .ToList();
         }
 
-        private Vector3 LugarColadoNa(Sonda sonda)
-        {
-            Vector3 frenteDaParede = sonda.PontoDaBatida + Geometria.DirecaoNoChao(sonda.NormalDaBatida) * AfastamentoDaParede;
-            return new Vector3(frenteDaParede.X, frenteDaParede.Y, _alturaDosPes);
-        }
-
-        /// <summary>A parede fica entre o lugar e o inimigo: ele está do lado de lá, pra onde a parede não está virada.</summary>
-        private bool Protege(Vector3 lugar, Vector3 frenteDaParede)
+        /// <summary>O inimigo está do lado pra onde a parede não está virada, e não colado nela.</summary>
+        private bool InimigoDoOutroLado(Vector3 lugar, Vector3 frenteDaParede)
         {
             Vector3 ateOInimigo = _inimigo - lugar;
             if (Geometria.SemAltura(ateOInimigo).Length() < AfastamentoDaParede + InimigoLongeDaParede)

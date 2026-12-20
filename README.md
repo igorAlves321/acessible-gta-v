@@ -161,7 +161,7 @@ No menu "Combate" você consulta os inimigos e liga ou desliga cada aviso. "Pren
 
 Com a mira presa, dê um puxão rápido no mouse (ou no analógico direito) pra trocar a parte do corpo mirada: pra esquerda sobe, pra direita desce, dando a volta. As partes são cabeça, peito, barriga e pernas, e o mod fala o nome com um bipe mais agudo quanto mais alto. Começa no peito, e a escolha vale pros próximos alvos. Se um carro esconde a parte escolhida, a mira vai pro peito ou pra cabeça até ela aparecer, e o mod diz onde está mirando ("Pernas, atrás de um veículo. Mirando: peito."). Dá pra desligar no menu com "Trocar a parte do corpo mirada".
 
-Numa luta a pé, o mod aponta onde se proteger: uma parede, mureta ou carro que deixe o inimigo mais perto do outro lado. Duas notas macias subindo tocam do lado da cobertura, mais graves se ela está atrás, e o mod diz "Cobertura, 6 metros, à esquerda". Ele só fala de novo quando a cobertura muda de lugar, e fica quieto quando você já está numa cobertura ou num veículo. No menu "Combate", "Cobertura mais próxima" repete onde ela está, e "Aviso de cobertura" liga e desliga.
+Numa luta a pé, o mod aponta onde se proteger: uma parede, mureta ou carro que deixe o inimigo mais perto do outro lado e esconda o corpo inteiro (poste e ponta de muro estreita não contam). Duas notas macias subindo tocam do lado da cobertura, mais graves se ela está atrás, e o mod diz "Cobertura, 6 metros, à esquerda". Ele só fala de novo quando a cobertura muda de lugar, e fica quieto quando você já está numa cobertura ou num veículo. No menu "Combate", "Cobertura mais próxima" repete onde ela está, e "Aviso de cobertura" liga e desliga.
 
 ### Avisos a pé
 

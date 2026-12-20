@@ -1,9 +1,14 @@
+using System.Collections.Generic;
 using GTA;
 using GTA.Math;
 
 namespace GtaAcessivel
 {
-    /// <summary>Numa luta a pé, aponta onde se proteger do inimigo mais perto: bipe do lado da cobertura e fala.</summary>
+    /// <summary>
+    /// Numa luta a pé, aponta onde se proteger do inimigo mais perto: bipe do
+    /// lado da cobertura e fala. A busca tem duas etapas, cada uma esperando as
+    /// sondas dela: a roda acha os candidatos e a confirmação vê se escondem.
+    /// </summary>
     public partial class ModPrincipal
     {
         private const int IntervaloDaCoberturaMs = 2500;
@@ -16,37 +21,61 @@ namespace GtaAcessivel
 
         private readonly Intervalo _procuraDeCobertura = new Intervalo(IntervaloDaCoberturaMs);
         private readonly BuscaDeCobertura _buscaDeCobertura = new BuscaDeCobertura();
+        private readonly ConfirmacaoDeCobertura _confirmacaoDeCobertura = new ConfirmacaoDeCobertura();
         private readonly VigiaDeCobertura _vigiaDeCobertura = new VigiaDeCobertura();
+        private Vector3 _inimigoDaCobertura;
         private bool _achouCobertura;
         private Vector3 _cobertura;
         private int _coberturaLidaEm;
 
+        /// <summary>Relogio.Agora de quando a cobertura achada ficou esperando a vez de bipar. Zero = nada esperando.</summary>
+        private int _bipeDaCoberturaDesde;
+
         /// <summary>A última varredura viu inimigo vivo.</summary>
-        private bool EmLuta => InimigosEmDia && InimigosVivos().Count > 0;
+        private bool EmLuta(List<Ped> inimigos) => InimigosEmDia && inimigos.Count > 0;
 
         private void TickCobertura()
         {
-            // Recolhe todo frame, mesmo que a busca não valha mais: senão o jogo perde as sondas.
-            if (_buscaDeCobertura.Ativa && _buscaDeCobertura.Terminou(Relogio.Agora))
-                ReceberCobertura();
+            List<Ped> inimigos = InimigosVivos();
+            int agora = Relogio.Agora;
 
-            if (!EmLuta)
+            // Recolhe todo frame, mesmo que a busca não valha mais: senão o jogo perde as sondas.
+            if (_buscaDeCobertura.Ativa && _buscaDeCobertura.Terminou(agora))
+                ConfirmarCandidatos(agora);
+            if (_confirmacaoDeCobertura.Ativa && _confirmacaoDeCobertura.Terminou(agora))
+                ReceberCobertura(inimigos, agora);
+
+            if (!EmLuta(inimigos))
             {
                 _vigiaDeCobertura.Esquecer();
                 _coberturaLidaEm = 0;
+                _bipeDaCoberturaDesde = 0;
                 return;
             }
 
-            if (PodeProcurarCobertura() && !_buscaDeCobertura.Ativa && _procuraDeCobertura.Passou(Game.GameTime))
-                _buscaDeCobertura.Lancar(Game.Player.Character, InimigosVivos()[0].Position, Relogio.Agora);
+            if (!PodeProcurarCobertura(inimigos))
+            {
+                _bipeDaCoberturaDesde = 0;
+                return;
+            }
+
+            if (_bipeDaCoberturaDesde != 0)
+                BiparCoberturaNaVez(agora);
+
+            bool buscando = _buscaDeCobertura.Ativa || _confirmacaoDeCobertura.Ativa;
+            if (!buscando && _procuraDeCobertura.Passou(Game.GameTime))
+            {
+                _inimigoDaCobertura = inimigos[0].Position;
+                _buscaDeCobertura.Lancar(Game.Player.Character, _inimigoDaCobertura, agora);
+            }
         }
 
         /// <summary>A pé, em terra e fora de uma cobertura. Já protegido, o bipe só atrapalharia.</summary>
-        private bool PodeProcurarCobertura()
+        private bool PodeProcurarCobertura(List<Ped> inimigos)
         {
             Ped eu = Game.Player.Character;
             return _config.Combate.AvisarCobertura
-                && EmLuta
+                && EmLuta(inimigos)
                 && !eu.IsInVehicle()
                 && !eu.IsInCover
                 && !eu.IsGoingIntoCover
@@ -54,19 +83,50 @@ namespace GtaAcessivel
                 && !Corpo.NoAr(eu);
         }
 
-        private void ReceberCobertura()
+        private void ConfirmarCandidatos(int agora)
         {
-            Ped eu = Game.Player.Character;
-            _coberturaLidaEm = Game.GameTime;
-            _achouCobertura = _buscaDeCobertura.TentarAchar(eu.Position, out _cobertura);
+            List<Vector3> candidatos = _buscaDeCobertura.Candidatos(ConfirmacaoDeCobertura.MaximoDeLugares);
+            if (candidatos.Count == 0)
+            {
+                GuardarCobertura(false, Vector3.Zero);
+                return;
+            }
+
+            _confirmacaoDeCobertura.Lancar(candidatos, _inimigoDaCobertura, _buscaDeCobertura.AlturaDosPes,
+                Game.Player.Character, agora);
+        }
+
+        private void ReceberCobertura(List<Ped> inimigos, int agora)
+        {
+            bool achou = _confirmacaoDeCobertura.TentarAchar(out Vector3 lugar);
+            GuardarCobertura(achou, lugar);
 
             // Enquanto as sondas voltavam, o jogador pode ter entrado num carro ou numa cobertura.
-            if (!_achouCobertura || !PodeProcurarCobertura())
+            if (!achou || !PodeProcurarCobertura(inimigos))
                 return;
 
-            TocarBipeDaCobertura(eu, _cobertura);
-            if (_vigiaDeCobertura.DeveFalar(_cobertura, Game.GameTime))
-                Fala.Pedir(Texto.De("Cobertura, {0}.", TextoDePosicao.NoChaoAte(_cobertura)));
+            _bipeDaCoberturaDesde = agora;
+            if (_vigiaDeCobertura.DeveFalar(lugar, Game.GameTime))
+                Fala.Pedir(Texto.De("Cobertura, {0}.", TextoDePosicao.NoChaoAte(lugar)));
+        }
+
+        private void GuardarCobertura(bool achou, Vector3 lugar)
+        {
+            _achouCobertura = achou;
+            _cobertura = lugar;
+            _coberturaLidaEm = Game.GameTime;
+        }
+
+        /// <summary>Espera o bipe do radar ou dos inimigos acabar, como eles esperam um pelo outro, mas não pra sempre.</summary>
+        private void BiparCoberturaNaVez(int agora)
+        {
+            bool alguemAcabouDeBipar = agora - _ultimoBipe < FolgaDepoisDoRadarMs;
+            if (alguemAcabouDeBipar && agora - _bipeDaCoberturaDesde < EsperaMaximaPeloRadarMs)
+                return;
+
+            _bipeDaCoberturaDesde = 0;
+            TocarBipeDaCobertura(Game.Player.Character, _cobertura);
+            _ultimoBipe = agora + (int)(SonsDoCombate.DuracaoDaCobertura * 1000f);
         }
 
         private void TocarBipeDaCobertura(Ped eu, Vector3 lugar)
@@ -79,11 +139,14 @@ namespace GtaAcessivel
         /// <summary>Pro menu do combate: onde está a cobertura da última busca, a partir de onde o jogador está agora.</summary>
         private string CoberturaMaisProxima()
         {
+            Ped eu = Game.Player.Character;
             if (!_config.Combate.AvisarCobertura)
                 return Texto.De("desligado");
-            if (!EmLuta)
+            if (eu.IsInVehicle())
+                return Texto.De("só a pé");
+            if (!EmLuta(InimigosVivos()))
                 return Texto.De("só durante um combate");
-            if (Game.Player.Character.IsInCover)
+            if (eu.IsInCover)
                 return Texto.De("você já está numa cobertura");
             if (_coberturaLidaEm == 0 || Game.GameTime - _coberturaLidaEm > ValidadeDaCoberturaMs)
                 return SemLeituraDeInimigos;

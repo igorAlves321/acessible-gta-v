@@ -201,6 +201,7 @@ Não vejo o alvo agora. A parte não mudou.=I cannot see the target right now. T
 Cobertura, {0}.=Cover, {0}.
 só durante um combate=only during a fight
 você já está numa cobertura=you are already in cover
+só a pé=only on foot
 
 # Combate/ParteDoCorpo
 cabeça=head
