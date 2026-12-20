@@ -7,9 +7,11 @@ using GTA.Native;
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Decide quem pode entrar no tumulto: só gente comum da rua, a pé. Ficam de
-    /// fora pessoas de missão ou de outro script, o grupo do jogador, quem já tem
-    /// algo com ele, e quem carrega arma de fogo, que traria bala perdida.
+    /// Decide quem pode entrar no tumulto: gente da rua, a pé, e, se o jogador
+    /// escolher, gangue e polícia. Ficam de fora pessoas de missão ou de outro
+    /// script, o grupo do jogador, quem já tem algo com ele, e a gente comum que
+    /// carrega arma de fogo, que traria bala perdida. Gangue e polícia andam
+    /// armadas: quem escolhe elas sabe disso, e os tiros são avisados.
     /// </summary>
     public static class EscolhaDeBrigoes
     {
@@ -24,14 +26,16 @@ namespace GtaAcessivel
         // Valores de GET_PED_TYPE.
         private const int TipoHomemComum = 4;
         private const int TipoMulherComum = 5;
+        private const int TipoPrimeiraGangue = 7;
+        private const int TipoUltimaGangue = 18;
 
         /// <summary>Quem pode brigar, do mais perto do jogador pro mais longe.</summary>
-        public static List<Ped> Disponiveis(Ped jogador)
+        public static List<Ped> Disponiveis(Ped jogador, QuemBriga quem)
         {
             var pessoas = new List<Ped>();
             foreach (Ped pessoa in World.GetNearbyPeds(jogador, RaioDeBusca))
             {
-                if (PodeBrigar(pessoa, jogador))
+                if (PodeBrigar(pessoa, jogador) && EntraNaEscolha(pessoa, quem))
                     pessoas.Add(pessoa);
             }
 
@@ -67,12 +71,17 @@ namespace GtaAcessivel
             Ped melhor = null;
             float menor = DistanciaMaximaDaDupla;
 
+            // Polícia não briga com polícia.
+            bool daLei = Pessoas.EhDaLei(pessoas[indice]);
+
             // Quem vem antes na lista já foi tentado e não achou par.
             for (int i = indice + 1; i < pessoas.Count; i++)
             {
                 Vector3 la = pessoas[i].Position;
                 float distancia = aqui.DistanceTo(la);
                 if (distancia >= menor || Math.Abs(aqui.Z - la.Z) > DesnivelMaximoDaDupla)
+                    continue;
+                if (daLei && Pessoas.EhDaLei(pessoas[i]))
                     continue;
 
                 menor = distancia;
@@ -89,20 +98,22 @@ namespace GtaAcessivel
                 && !pessoa.IsInjured
                 && pessoa.IsVisible
                 && pessoa.IsHuman
-                && EhGenteComum(pessoa)
                 && !pessoa.IsPersistent
                 && !pessoa.IsInGroup
                 && !pessoa.IsInVehicle()
                 && !Corpo.EmInterior(pessoa)
                 && pessoa.Position.DistanceTo(jogador.Position) >= DistanciaMinimaDoJogador
-                && !TemAlgoComOJogador(pessoa, jogador)
-                && !Armas.EhDeFogo(pessoa.Weapons.BestWeapon);
+                && !TemAlgoComOJogador(pessoa, jogador);
         }
 
-        private static bool EhGenteComum(Ped pessoa)
+        private static bool EntraNaEscolha(Ped pessoa, QuemBriga quem)
         {
             int tipo = Function.Call<int>(Hash.GET_PED_TYPE, pessoa);
-            return tipo == TipoHomemComum || tipo == TipoMulherComum;
+            if (tipo == TipoHomemComum || tipo == TipoMulherComum)
+                return !Armas.EhDeFogo(pessoa.Weapons.BestWeapon);
+            if (tipo >= TipoPrimeiraGangue && tipo <= TipoUltimaGangue)
+                return OpcoesDoTumulto.AceitaGangues(quem);
+            return Pessoas.EhDaLei(pessoa) && OpcoesDoTumulto.AceitaPolicia(quem);
         }
 
         private static bool TemAlgoComOJogador(Ped pessoa, Ped jogador)

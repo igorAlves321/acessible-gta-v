@@ -213,6 +213,20 @@ O radar bipa os seguranças como pessoas, porque eles ocupam espaço de verdade.
 
 **Tumulto:** as pessoas da rua brigam entre si, em quatro fases que sobem em cinco minutos. Você não é alvo. Se alguém se virar contra você, o mod avisa e tira essa pessoa da briga. Para sozinho se você morrer, for preso, trocar de personagem ou entrar numa cena ou missão.
 
+Durante o tumulto, tiro a até 60 metros toca dois estalos agudos do lado de onde veio, no volume dos sons do combate, e o mod diz quem atirou e onde ("Tiros: Policial, 20 metros, à esquerda").
+
+"Quem briga", no menu "Extras", escolhe quem entra nas brigas: só civis (o padrão), civis e gangues, civis e polícia, ou todos. Gente comum armada nunca entra; gangue e polícia podem estar armadas, e policial não briga com policial.
+
+"Intensidade do tumulto": mais calma (o padrão, como antes) ou multidão empenhada, com metade a mais de brigas em cada fase e cada um indo pra cima do outro, de perto. Em qualquer uma, quem está no tumulto não atira às cegas de trás de cobertura.
+
+"Polícia no tumulto": nenhuma (o padrão), vem ao local ou prende brigões. A partir da fase das primeiras brigas, o mod chama viaturas pelo despacho do próprio jogo, pra perto da briga mais próxima, mas sempre a pelo menos 30 metros de você, e diz pra onde elas vão e quando a primeira chega. Em "prende brigões", um policial a pé por perto prende um brigão de cada vez: o mod diz quem e onde, e depois se ele foi preso.
+
+Se você ganhar estrela durante o tumulto, a polícia é sua: as brigas contra policiais acabam, quem brigava com eles foge, nenhum policial entra em briga nova, e a chamada e as prisões do tumulto param. Se a polícia tem papel no tumulto, o mod avisa: "Você está procurado: a multidão recuou da polícia." Quando as estrelas somem, tudo volta.
+
+"Situação do tumulto" diz a fase, quantas pessoas estão brigando, quanto falta pra próxima fase e o que a polícia está fazendo: "fase 2 de 4, primeiras brigas, 4 pessoas brigando, próxima fase em cerca de 2 minutos, polícia a caminho".
+
+Proteção: o tumulto se desliga sozinho e diz por quê se gente dele atacar você 3 vezes em um minuto, se a sua vida cair pra 30% ou menos (e abaixo do que era no começo), ou se ele travar o jogo (3 engasgos em 30 segundos). Um erro no tumulto também desliga tudo e é falado.
+
 **Fogo:** o mod avisa fogo por perto, com lado e distância, e quando você ou o seu veículo está queimando. Três estalos graves tocam do lado do fogo. "Apagar fogo em volta" apaga tudo em 30 metros. O aviso pode ser desligado no menu.
 
 **Incêndios florestais:** vem desligado. Ligado no menu, de vez em quando começa um incêndio no mato, no campo e longe da cidade, e o mod diz onde: "Incêndio no mato, 250 metros a noroeste". Ele cresce aos poucos, nunca em cima de você, e se apaga sozinho depois de uns 4 minutos. "Incêndio mais perto" diz onde ele está. Perto dele, o aviso de fogo guia, e "Apagar fogo em volta" funciona nele. Some se você se afastar muito, morrer, for preso, trocar de personagem ou entrar numa cena ou missão.
@@ -518,6 +532,7 @@ O `gtaAcessivel.json` fica assim:
 - **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
 - **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1. `MinutosEntreIncendios` é a espera entre um incêndio no mato e o próximo, de 1 a 60.
 - **Voos:** `JogadorPilota` com `true` põe você no banco do piloto nos voos de avião.
+- **Extras, tumulto:** `QuemBrigaNoTumulto` é `SoCivis` (o padrão), `CivisEGangues`, `CivisEPolicia` ou `Todos`. Também está no menu "Extras". `IntensidadeDoTumulto` é `Calma` (o padrão) ou `Empenhada`. `PoliciaNoTumulto` é `Nenhuma` (o padrão), `VemAoLocal` ou `PrendeBrigoes`.
 - **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L` (no teclado numérico, `Add` é o Mais, `Subtract` é o Menos e `Decimal` é o ponto). Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
 
 Depois de mudar o arquivo, aperte Ctrl+Shift+NumPad 0 no jogo.

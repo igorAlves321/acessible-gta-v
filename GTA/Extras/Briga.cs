@@ -12,6 +12,14 @@ namespace GtaAcessivel
         // Atributo de combate 5 do jogo: briga em vez de fugir. Gente comum nasce sem ele.
         private const int SempreLutar = 5;
 
+        // Atributo 12: disparar escondido atrás de uma cobertura. O tumulto é briga de rua, não
+        // tiroteio: desligado, quem tem arma precisa aparecer pra usar, e a briga fica de frente.
+        private const int AtirarAsCegas = 12;
+
+        // Valores de SET_PED_COMBAT_RANGE e SET_PED_COMBAT_MOVEMENT: de perto, e indo pra cima.
+        private const int AlcancePerto = 0;
+        private const int MovimentoAvancar = 2;
+
         private const int TempoDaFugaMs = 10000;
 
         private struct Antes
@@ -19,15 +27,19 @@ namespace GtaAcessivel
             public Ped Pessoa;
             public RelationshipGroup GrupoDoMod;
             public RelationshipGroup GrupoOriginal;
+            public int AlcanceOriginal;
+            public int MovimentoOriginal;
         }
 
         private readonly Antes _um;
         private readonly Antes _outro;
+        private readonly bool _empenhada;
 
-        public Briga(Ped um, RelationshipGroup ladoDeUm, Ped outro, RelationshipGroup ladoDoOutro)
+        public Briga(Ped um, RelationshipGroup ladoDeUm, Ped outro, RelationshipGroup ladoDoOutro, bool empenhada)
         {
-            _um = new Antes { Pessoa = um, GrupoDoMod = ladoDeUm, GrupoOriginal = um.RelationshipGroup };
-            _outro = new Antes { Pessoa = outro, GrupoDoMod = ladoDoOutro, GrupoOriginal = outro.RelationshipGroup };
+            _um = Guardar(um, ladoDeUm);
+            _outro = Guardar(outro, ladoDoOutro);
+            _empenhada = empenhada;
         }
 
         public Ped Um => _um.Pessoa;
@@ -49,8 +61,8 @@ namespace GtaAcessivel
 
         public void Preparar()
         {
-            Preparar(_um);
-            Preparar(_outro);
+            Preparar(_um, _empenhada);
+            Preparar(_outro, _empenhada);
         }
 
         public void MandarBrigar(int agora)
@@ -63,30 +75,48 @@ namespace GtaAcessivel
 
         public void Desfazer()
         {
-            Devolver(_um);
-            Devolver(_outro);
+            Devolver(_um, _empenhada);
+            Devolver(_outro, _empenhada);
         }
 
-        /// <summary>Faz a pessoa largar tudo e se afastar do jogador. Chame depois de Desfazer.</summary>
-        public static void Afastar(Ped pessoa, Ped jogador)
+        /// <summary>Faz a pessoa largar tudo e se afastar de alguém. Chame depois de Desfazer.</summary>
+        public static void Afastar(Ped pessoa, Ped deQuem)
         {
             if (!pessoa.Exists() || pessoa.IsDead || pessoa.IsPersistent)
                 return;
 
             pessoa.Task.ClearAllImmediately();
-            pessoa.Task.FleeFrom(jogador, TempoDaFugaMs);
+            pessoa.Task.FleeFrom(deQuem, TempoDaFugaMs);
         }
 
-        private static void Preparar(Antes antes)
+        private static Antes Guardar(Ped pessoa, RelationshipGroup grupoDoMod)
+        {
+            return new Antes
+            {
+                Pessoa = pessoa,
+                GrupoDoMod = grupoDoMod,
+                GrupoOriginal = pessoa.RelationshipGroup,
+                AlcanceOriginal = Function.Call<int>(Hash.GET_PED_COMBAT_RANGE, pessoa),
+                MovimentoOriginal = Function.Call<int>(Hash.GET_PED_COMBAT_MOVEMENT, pessoa),
+            };
+        }
+
+        private static void Preparar(Antes antes, bool empenhada)
         {
             antes.Pessoa.RelationshipGroup = antes.GrupoDoMod;
             Function.Call(Hash.SET_PED_COMBAT_ATTRIBUTES, antes.Pessoa, SempreLutar, true);
+            Function.Call(Hash.SET_PED_COMBAT_ATTRIBUTES, antes.Pessoa, AtirarAsCegas, false);
+            if (empenhada)
+            {
+                Function.Call(Hash.SET_PED_COMBAT_RANGE, antes.Pessoa, AlcancePerto);
+                Function.Call(Hash.SET_PED_COMBAT_MOVEMENT, antes.Pessoa, MovimentoAvancar);
+            }
 
             // Sem isso, quem leva o primeiro soco foge, e o susto com outra coisa acaba com a briga.
             antes.Pessoa.BlockPermanentEvents = true;
         }
 
-        private static void Devolver(Antes antes)
+        private static void Devolver(Antes antes, bool empenhada)
         {
             Ped pessoa = antes.Pessoa;
 
@@ -98,8 +128,17 @@ namespace GtaAcessivel
             if (pessoa.IsDead)
                 return;
 
+            // O jogo não deixa ler os atributos de combate, então eles voltam pro que a gente comum
+            // tem de fábrica. Gangue e polícia podem sair diferentes de como nasceram (sem lutar
+            // sempre, e sem disparar escondido, que nunca é religado). Aceito: são da rua, logo somem
+            // do mundo, e o pior que fica é alguém fugindo de briga ou atirando menos às escondidas.
             Function.Call(Hash.SET_PED_COMBAT_ATTRIBUTES, pessoa, SempreLutar, false);
             pessoa.BlockPermanentEvents = false;
+            if (empenhada)
+            {
+                Function.Call(Hash.SET_PED_COMBAT_RANGE, pessoa, antes.AlcanceOriginal);
+                Function.Call(Hash.SET_PED_COMBAT_MOVEMENT, pessoa, antes.MovimentoOriginal);
+            }
 
             // Se uma missão pegou a pessoa no meio, a tarefa de agora é da missão.
             if (!pessoa.IsPersistent)

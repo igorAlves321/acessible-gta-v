@@ -53,6 +53,18 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 
 O menu "Jogador" diz quantas estrelas você tem e se a polícia perdeu você de vista. Enquanto você estiver procurado, o mod diz sozinho quantos policiais e helicópteros da polícia estão por perto quando o número muda: "4 policiais por perto. 1 helicóptero da polícia." Desliga em "Polícia por perto", no menu "Avisos a pé". Pra despistar, saia da área e fique longe dela até as estrelas sumirem. O piloto no estilo "corrida" ajuda a fugir. No menu "Funções", "Baixar nível de procurado" tira estrelas.
 
+## Tumulto
+
+No menu "Extras", "Começar tumulto" faz as pessoas da rua brigarem entre si. Você não é alvo. "Situação do tumulto" diz em que pé ele está, e "Parar tumulto" acaba com tudo.
+
+- **Quem briga:** só civis (o padrão), civis e gangues, civis e polícia, ou todos. Gangue e polícia andam armadas, então espere tiros.
+- **Intensidade do tumulto:** mais calma, ou multidão empenhada, com mais brigas ao mesmo tempo e todo mundo indo pra cima.
+- **Polícia no tumulto:** nenhuma, vem ao local ou prende brigões. A polícia nunca é chamada pra cima de você: o mod diz pra onde ela vai ("Ela vem pra 40 metros, à esquerda"), quando chega, e cada brigão que ela prende.
+- **Se você ganhar estrela:** a multidão para de brigar com a polícia e o mod avisa, pra você não ficar no meio de duas confusões. Sem estrelas, a polícia volta pro tumulto.
+- **Situação do tumulto:** a fase, quantos estão brigando, quanto falta pra próxima fase e o que a polícia está fazendo.
+- **Proteção:** se gente do tumulto atacar você várias vezes, se a sua vida ficar baixa ou se o jogo começar a travar, o tumulto se desliga sozinho e o mod diz por quê. Ele também para se você morrer, for preso, trocar de personagem ou entrar numa missão.
+- **Tiros:** se alguém por perto atirar, dois estalos agudos tocam do lado de onde veio o tiro, e o mod diz quem foi e onde: "Tiros: Policial, 20 metros, à esquerda". Afaste-se pro lado contrário.
+
 ## Trocar de personagem
 
 Segure o **Alt esquerdo**, ou o direcional pra baixo no controle. Seta esquerda é Michael, pra cima é Franklin e direita é Trevor. No controle, aponte com o analógico direito, nas mesmas direções. O mod diz quem está escolhido: solte pra trocar.

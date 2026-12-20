@@ -17,5 +17,14 @@ namespace GtaAcessivel
 
         /// <summary>Minutos entre o fim de um incêndio no mato e a procura do próximo, de 1 a 60.</summary>
         public int MinutosEntreIncendios { get; set; } = 5;
+
+        /// <summary>Quem entra nas brigas do tumulto. Gangue e polícia podem estar armadas.</summary>
+        public QuemBriga QuemBrigaNoTumulto { get; set; } = QuemBriga.SoCivis;
+
+        /// <summary>Empenhada: mais brigas ao mesmo tempo, e de perto.</summary>
+        public IntensidadeDoTumulto IntensidadeDoTumulto { get; set; } = IntensidadeDoTumulto.Calma;
+
+        /// <summary>Se a polícia vem às brigas, e se prende brigões.</summary>
+        public PoliciaNoTumulto PoliciaNoTumulto { get; set; } = PoliciaNoTumulto.Nenhuma;
     }
 }

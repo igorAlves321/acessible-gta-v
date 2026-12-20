@@ -499,6 +499,63 @@ Briga: {0}.=Pelea: {0}.
 Tumulto sem brigas: pouca gente na rua aqui.=Disturbio sin peleas: hay poca gente en la calle aquí.
 Tumulto sem brigas: as pessoas por perto não estão brigando.=Disturbio sin peleas: la gente cercana no está peleando.
 
+# Extras/TirosNoTumulto
+Tiros: {0}.=Disparos: {0}.
+
+# Extras/OpcoesDoTumulto
+só civis=solo civiles
+civis e gangues=civiles y pandillas
+civis e polícia=civiles y policía
+todos=todos
+Quem briga=Quién pelea
+Vale pras brigas que começarem daqui pra frente.=Vale para las peleas que empiecen a partir de ahora.
+
+multidão empenhada=multitud entregada
+mais calma=más tranquila
+Mais brigas ao mesmo tempo, e cada um vai pra cima do outro.=Más peleas a la vez, y cada uno va directo contra el otro.
+Menos brigas, cada um do seu jeito.=Menos peleas, cada uno a su manera.
+Intensidade do tumulto=Intensidad del disturbio
+
+vem ao local=viene al lugar
+prende brigões=arresta a los alborotadores
+Polícia no tumulto=Policía en el disturbio
+
+# Extras/PoliciaDoTumulto
+Polícia chamada pro tumulto. Ela vem pra {0}.=Policía llamada al disturbio. Viene hacia {0}.
+A polícia chegou ao tumulto: {0}.=La policía llegó al disturbio: {0}.
+
+# Extras/PrisaoDeBrigao
+Polícia prendendo um brigão: {0}.=Policía arrestando a un alborotador: {0}.
+O brigão que a polícia ia prender morreu.=El alborotador que la policía iba a arrestar murió.
+Brigão preso.=Alborotador arrestado.
+
+# Extras/Tumulto, procurado
+Você está procurado: a multidão recuou da polícia.=Te buscan: la multitud se apartó de la policía.
+Sem estrelas: a polícia volta pro tumulto.=Sin estrellas: la policía vuelve al disturbio.
+
+# Extras/Tumulto, situação
+última fase=última fase
+próxima fase em {0}=próxima fase en {0}
+a polícia está atrás de você, longe do tumulto=la policía va tras de ti, lejos del disturbio
+polícia não vem=la policía no viene
+polícia prendendo um brigão=policía arrestando a un alborotador
+polícia no local=policía en el lugar
+polícia a caminho=policía en camino
+polícia já veio, nova chamada em breve=la policía ya vino, otra llamada pronto
+polícia ainda não chamada=policía aún no llamada
+
+# Extras/GuardaDoTumulto
+gente do tumulto atacou você {0} vezes em um minuto=gente del disturbio te atacó {0} veces en un minuto
+sua vida caiu pra {0}=tu vida bajó a {0}
+ele estava travando o jogo=estaba congelando el juego
+O tumulto se desligou: {0}.=El disturbio se apagó solo: {0}.
+
+# Extras/PrisaoDeBrigao, desistência
+A polícia desistiu da prisão.=La policía desistió del arresto.
+
+# Extras/PoliciaDoTumulto, recusa
+A polícia não pôde ser chamada agora.=No se pudo llamar a la policía ahora.
+
 # Funcoes/CriadorDeVeiculos
 Espere, ainda estou criando {0}.=Espera, todavía estoy creando {0}.
 Criando {0}.=Creando {0}.

@@ -49,12 +49,12 @@ namespace GtaAcessivel
         }
 
         /// <summary>Encerra o que acabou, insiste no que não começou e abre brigas até o máximo.</summary>
-        public void Manter(Ped jogador, int maximo, int agora)
+        public void Manter(Ped jogador, QuemBriga quem, IntensidadeDoTumulto intensidade, int maximo, int agora)
         {
             foreach (Briga briga in _brigas.ToList())
                 Conferir(briga, jogador, agora);
 
-            Disponiveis = EscolhaDeBrigoes.Disponiveis(jogador);
+            Disponiveis = EscolhaDeBrigoes.Disponiveis(jogador, quem);
             Disponiveis.RemoveAll(p => _recusados.Contains(p.Handle) || EstaNumaBriga(p));
 
             int novas = Math.Min(BrigasNovasPorRodada, maximo - _brigas.Count);
@@ -63,7 +63,7 @@ namespace GtaAcessivel
                 if (!EscolhaDeBrigoes.TirarDupla(Disponiveis, out Ped um, out Ped outro))
                     return;
 
-                Abrir(um, outro, agora);
+                Abrir(um, outro, intensidade == IntensidadeDoTumulto.Empenhada, agora);
             }
         }
 
@@ -84,9 +84,36 @@ namespace GtaAcessivel
         /// <summary>Tira a pessoa de vez, acaba com a briga dela e a faz se afastar do jogador.</summary>
         public void Expulsar(Ped pessoa, Ped jogador)
         {
+            Tirar(pessoa);
+            Briga.Afastar(pessoa, jogador);
+        }
+
+        /// <summary>Acaba com as brigas contra a polícia, e quem brigava foge do policial. Devolve quantas acabaram.</summary>
+        public int SoltarPolicia()
+        {
+            int soltas = 0;
+            foreach (Briga briga in _brigas.ToList())
+            {
+                if (briga.Acabou)
+                    continue;
+
+                Ped policial = Pessoas.EhDaLei(briga.Um) ? briga.Um : Pessoas.EhDaLei(briga.Outro) ? briga.Outro : null;
+                if (policial == null)
+                    continue;
+
+                Fechar(briga);
+                Briga.Afastar(policial == briga.Um ? briga.Outro : briga.Um, policial);
+                soltas++;
+            }
+
+            return soltas;
+        }
+
+        /// <summary>Tira a pessoa de vez e acaba com a briga dela, devolvendo os dois ao que eram.</summary>
+        public void Tirar(Ped pessoa)
+        {
             _recusados.Add(pessoa.Handle);
             Fechar(_brigas.First(b => b.Um == pessoa || b.Outro == pessoa));
-            Briga.Afastar(pessoa, jogador);
         }
 
         public void Desfazer()
@@ -104,9 +131,9 @@ namespace GtaAcessivel
             _outroLado.Remove();
         }
 
-        private void Abrir(Ped um, Ped outro, int agora)
+        private void Abrir(Ped um, Ped outro, bool empenhada, int agora)
         {
-            var briga = new Briga(um, _umLado, outro, _outroLado);
+            var briga = new Briga(um, _umLado, outro, _outroLado, empenhada);
 
             // Entra na lista antes de mexer nas pessoas, pra ser desfeita mesmo se der erro no meio.
             _brigas.Add(briga);
@@ -156,7 +183,7 @@ namespace GtaAcessivel
             }
         }
 
-        private bool EstaNumaBriga(Ped pessoa) => _brigas.Any(b => b.Um == pessoa || b.Outro == pessoa);
+        public bool EstaNumaBriga(Ped pessoa) => _brigas.Any(b => b.Um == pessoa || b.Outro == pessoa);
 
         private static bool Ataca(Ped pessoa, Ped jogador) => !pessoa.IsDead && pessoa.IsInCombatAgainst(jogador);
 

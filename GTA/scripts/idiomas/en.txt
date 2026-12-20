@@ -499,6 +499,63 @@ Briga: {0}.=Fight: {0}.
 Tumulto sem brigas: pouca gente na rua aqui.=Riot with no fights: few people on the street here.
 Tumulto sem brigas: as pessoas por perto não estão brigando.=Riot with no fights: the people nearby are not fighting.
 
+# Extras/TirosNoTumulto
+Tiros: {0}.=Gunfire: {0}.
+
+# Extras/OpcoesDoTumulto
+só civis=civilians only
+civis e gangues=civilians and gangs
+civis e polícia=civilians and police
+todos=everyone
+Quem briga=Who fights
+Vale pras brigas que começarem daqui pra frente.=It applies to fights that start from now on.
+
+multidão empenhada=committed crowd
+mais calma=calmer
+Mais brigas ao mesmo tempo, e cada um vai pra cima do outro.=More fights at once, and everyone goes right at the other.
+Menos brigas, cada um do seu jeito.=Fewer fights, each in their own way.
+Intensidade do tumulto=Riot intensity
+
+vem ao local=comes to the scene
+prende brigões=arrests rioters
+Polícia no tumulto=Police at the riot
+
+# Extras/PoliciaDoTumulto
+Polícia chamada pro tumulto. Ela vem pra {0}.=Police called to the riot. They are heading to {0}.
+A polícia chegou ao tumulto: {0}.=The police arrived at the riot: {0}.
+
+# Extras/PrisaoDeBrigao
+Polícia prendendo um brigão: {0}.=Police arresting a rioter: {0}.
+O brigão que a polícia ia prender morreu.=The rioter the police were arresting died.
+Brigão preso.=Rioter arrested.
+
+# Extras/Tumulto, procurado
+Você está procurado: a multidão recuou da polícia.=You are wanted: the crowd backed off from the police.
+Sem estrelas: a polícia volta pro tumulto.=No stars: the police go back to the riot.
+
+# Extras/Tumulto, situação
+última fase=last phase
+próxima fase em {0}=next phase in {0}
+a polícia está atrás de você, longe do tumulto=the police are after you, away from the riot
+polícia não vem=police not coming
+polícia prendendo um brigão=police arresting a rioter
+polícia no local=police on the scene
+polícia a caminho=police on the way
+polícia já veio, nova chamada em breve=police already came, another call soon
+polícia ainda não chamada=police not called yet
+
+# Extras/GuardaDoTumulto
+gente do tumulto atacou você {0} vezes em um minuto=people in the riot attacked you {0} times in one minute
+sua vida caiu pra {0}=your health dropped to {0}
+ele estava travando o jogo=it was freezing the game
+O tumulto se desligou: {0}.=The riot shut itself off: {0}.
+
+# Extras/PrisaoDeBrigao, desistência
+A polícia desistiu da prisão.=The police gave up on the arrest.
+
+# Extras/PoliciaDoTumulto, recusa
+A polícia não pôde ser chamada agora.=The police could not be called right now.
+
 # Funcoes/CriadorDeVeiculos
 Espere, ainda estou criando {0}.=Wait, I'm still creating {0}.
 Criando {0}.=Creating {0}.
