@@ -26,7 +26,7 @@ namespace GtaAcessivel
             }),
             ItemDeMenu.Comando("Limite de seguranças", TrocarLimite, () => Opcoes.LimiteValido.ToString()),
             Escolha("Roupa dos seguranças", () => Opcoes.Modelo, valor => Opcoes.Modelo = valor,
-                EquipamentoDosSegurancas.Nome, Texto.De("Vale pra quem você chamar daqui pra frente.")),
+                EquipamentoDosSegurancas.Nome, "Vale pra quem você chamar daqui pra frente."),
             Escolha("Arma dos seguranças", () => Opcoes.Arma, valor =>
             {
                 Opcoes.Arma = valor;
@@ -94,6 +94,7 @@ namespace GtaAcessivel
         }
 
         /// <summary>Opção de lista: cada escolha passa pro valor seguinte e, depois do último, volta pro primeiro.</summary>
+        /// <param name="lembrete">Em português, dito depois do valor novo. É traduzido na hora de falar.</param>
         private static ItemDeMenu Escolha<T>(string nome, Func<T> ler, Action<T> mudar, Func<T, string> falar,
             string lembrete = null) where T : struct, Enum
         {
@@ -104,7 +105,7 @@ namespace GtaAcessivel
                 mudar(valores[Numeros.AndarEmCirculo(atual, 1, valores.Length)]);
                 Configuracao.Atual.Salvar();
                 string texto = Texto.De(nome) + ": " + falar(ler()) + ".";
-                Fala.Pedir(lembrete == null ? texto : texto + " " + lembrete);
+                Fala.Pedir(lembrete == null ? texto : texto + " " + Texto.De(lembrete));
             }, () => falar(ler()));
         }
 
