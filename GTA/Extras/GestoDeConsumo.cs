@@ -7,12 +7,15 @@ namespace GtaAcessivel
     /// Faz o personagem beber ou fumar com um cenário do próprio jogo, que já traz
     /// a garrafa ou o cigarro na mão. Só a pé e parado. Acaba sozinho depois de um
     /// tempo, ou quando o jogador mexe pra andar. O efeito no corpo não depende disto.
+    /// A cena de cada coisa fica no Consumivel.
     /// </summary>
     public sealed class GestoDeConsumo
     {
-        // Nomes de cenário do jogo. Conferidos no uso do gta11y-revo (só o nome, que é dado do jogo).
-        private const string CenaDeBeber = "WORLD_HUMAN_DRINKING";
-        private const string CenaDeFumar = "WORLD_HUMAN_SMOKING_POT";
+        // Nomes de cenário do jogo. Beber e fumar maconha foram conferidos no uso do
+        // gta11y-revo (só o nome, que é dado do jogo); o do cigarro ainda é palpite.
+        public const string CenaDeBeber = "WORLD_HUMAN_DRINKING";
+        public const string CenaDeFumarCigarro = "WORLD_HUMAN_SMOKING";
+        public const string CenaDeFumarMaconha = "WORLD_HUMAN_SMOKING_POT";
 
         /// <summary>Tempo pro jogo mostrar o gesto algumas vezes antes de devolver o personagem.</summary>
         private const int DuracaoMs = 8000;
@@ -25,25 +28,10 @@ namespace GtaAcessivel
         private int _comecouEm;
         private bool _visto;
 
-        /// <summary>O cenário de cada grupo, ou null se não tem.</summary>
-        public static string CenaDo(TipoDeConsumo tipo)
-        {
-            switch (tipo)
-            {
-                case TipoDeConsumo.BebidaSemAlcool:
-                case TipoDeConsumo.BebidaAlcoolica:
-                    return CenaDeBeber;
-                case TipoDeConsumo.Fumo:
-                    return CenaDeFumar;
-                default:
-                    return null;
-            }
-        }
-
         /// <summary>Começa o gesto, se der. Se o mesmo já está rodando, só estica o tempo.</summary>
-        public void Comecar(Ped pessoa, TipoDeConsumo tipo)
+        /// <param name="cena">Nome do cenário do jogo, ou null pra nenhum.</param>
+        public void Comecar(Ped pessoa, string cena)
         {
-            string cena = CenaDo(tipo);
             if (cena == null || !PodeGesticular(pessoa))
                 return;
 

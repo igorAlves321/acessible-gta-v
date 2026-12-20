@@ -8,10 +8,11 @@ namespace GtaAcessivel
     {
         private const int MsPorSegundo = 1000;
 
-        private Consumivel(string nome, TipoDeConsumo tipo, int vida, int alcoolSegundos, int cannabisSegundos = 0)
+        private Consumivel(string nome, TipoDeConsumo tipo, string cena, int vida, int alcoolSegundos, int cannabisSegundos = 0)
         {
             Nome = nome;
             Tipo = tipo;
+            Cena = cena;
             Vida = vida;
             AlcoolMs = alcoolSegundos * MsPorSegundo;
             CannabisMs = cannabisSegundos * MsPorSegundo;
@@ -21,6 +22,9 @@ namespace GtaAcessivel
         public string Nome { get; }
 
         public TipoDeConsumo Tipo { get; }
+
+        /// <summary>O cenário do jogo que mostra o personagem consumindo, ou null se não tem.</summary>
+        public string Cena { get; }
 
         /// <summary>Quanto de vida devolve, na escala do jogo (a barra cheia vale 100).</summary>
         public int Vida { get; }
@@ -35,19 +39,19 @@ namespace GtaAcessivel
         public bool SemEfeito => Vida == 0 && AlcoolMs == 0 && CannabisMs == 0;
 
         public static Consumivel Comida(string nome, int vida) =>
-            new Consumivel(nome, TipoDeConsumo.Comida, vida, 0);
+            new Consumivel(nome, TipoDeConsumo.Comida, null, vida, 0);
 
         public static Consumivel SemAlcool(string nome, int vida) =>
-            new Consumivel(nome, TipoDeConsumo.BebidaSemAlcool, vida, 0);
+            new Consumivel(nome, TipoDeConsumo.BebidaSemAlcool, GestoDeConsumo.CenaDeBeber, vida, 0);
 
         public static Consumivel ComAlcool(string nome, int segundosDeEfeito) =>
-            new Consumivel(nome, TipoDeConsumo.BebidaAlcoolica, 0, segundosDeEfeito);
+            new Consumivel(nome, TipoDeConsumo.BebidaAlcoolica, GestoDeConsumo.CenaDeBeber, 0, segundosDeEfeito);
 
         /// <summary>Tabaco: o jogo não tem efeito pra ele.</summary>
         public static Consumivel Tabaco(string nome) =>
-            new Consumivel(nome, TipoDeConsumo.Fumo, 0, 0);
+            new Consumivel(nome, TipoDeConsumo.Fumo, GestoDeConsumo.CenaDeFumarCigarro, 0, 0);
 
         public static Consumivel Cannabis(string nome, int segundosDeEfeito) =>
-            new Consumivel(nome, TipoDeConsumo.Fumo, 0, 0, segundosDeEfeito);
+            new Consumivel(nome, TipoDeConsumo.Fumo, GestoDeConsumo.CenaDeFumarMaconha, 0, 0, segundosDeEfeito);
     }
 }

@@ -59,7 +59,7 @@ namespace GtaAcessivel
                 return;
             }
 
-            _gesto.Comecar(Game.Player.Character, item.Tipo);
+            _gesto.Comecar(Game.Player.Character, item.Cena);
             if (item.AlcoolMs > 0)
                 Intoxicar(Alcool, item.AlcoolMs, item.Nome);
             else if (item.CannabisMs > 0)
