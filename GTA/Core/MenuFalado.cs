@@ -71,14 +71,51 @@ namespace GtaAcessivel
         public static ItemDeMenu Escolha<T>(string nome, Func<T> ler, Action<T> mudar, Func<T, string> falar,
             Func<string> lembrete = null) where T : struct, Enum
         {
-            return Comando(nome, () =>
+            return Escolher(nome, () =>
             {
                 var valores = (T[])Enum.GetValues(typeof(T));
                 int atual = Array.IndexOf(valores, ler());
                 mudar(valores[Numeros.AndarEmCirculo(atual, 1, valores.Length)]);
+            }, () => falar(ler()), lembrete);
+        }
+
+        /// <summary>
+        /// Opção de valores em passos ("Raio das listas: 25 metros"). Escolher passa pro
+        /// primeiro valor maior que o de agora; depois do maior, volta pro menor. Um valor
+        /// gravado fora da lista (mudado no arquivo) também anda pro passo seguinte.
+        /// </summary>
+        /// <param name="nome">Em português. É traduzido na hora de falar.</param>
+        /// <param name="passos">Do menor pro maior.</param>
+        /// <param name="falar">O valor em palavras, já traduzido.</param>
+        /// <param name="lembrete">Texto já traduzido dito depois do valor novo, ou vazio. Pode ser null.</param>
+        public static ItemDeMenu Escolha<T>(string nome, Func<T> ler, Action<T> mudar, T[] passos, Func<T, string> falar,
+            Func<string> lembrete = null) where T : struct, IComparable<T>
+        {
+            if (passos.Length == 0)
+                throw new ArgumentException("Opção sem valores.", nameof(passos));
+
+            return Escolher(nome, () => mudar(PassoSeguinte(passos, ler())), () => falar(ler()), lembrete);
+        }
+
+        private static ItemDeMenu Escolher(string nome, Action andar, Func<string> lerTexto, Func<string> lembrete)
+        {
+            return Comando(nome, () =>
+            {
+                andar();
                 string depois = lembrete?.Invoke();
-                Fala.Pedir(Texto.De(nome) + ": " + falar(ler()) + "." + (string.IsNullOrEmpty(depois) ? "" : " " + depois));
-            }, () => falar(ler()));
+                Fala.Pedir(Texto.De(nome) + ": " + lerTexto() + "." + (string.IsNullOrEmpty(depois) ? "" : " " + depois));
+            }, lerTexto);
+        }
+
+        private static T PassoSeguinte<T>(T[] passos, T atual) where T : IComparable<T>
+        {
+            foreach (T passo in passos)
+            {
+                if (passo.CompareTo(atual) > 0)
+                    return passo;
+            }
+
+            return passos[0];
         }
 
         public string Nome => _lerNome();

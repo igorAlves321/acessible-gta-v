@@ -1956,6 +1956,25 @@ Preso.=Busted.
 Missão concluída.=Mission passed.
 Missão falhou.=Mission failed.
 
+# Menu Configurações
+Leitor do menu de pausa e do celular=Pause menu and phone reader
+Sons dos menus=Menu sounds
+Anunciar ao carregar=Announce on load
+Voz do Windows sem leitor de tela=Windows voice without a screen reader
+Vale da próxima vez que o mod carregar.=Takes effect the next time the mod loads.
+Menu pelo controle=Menu on the controller
+Raio das listas=List radius
+Limite das listas=List limit
+Detalhes nas listas=Details in lists
+Detalhe do radar=Radar detail
+Alcance do radar a pé=Radar range on foot
+Volume do radar=Radar volume
+Curva a curva=Turn by turn
+O Esc volta a pausar o jogo, sem leitura.=Esc pauses the game again, without reading.
+só quase encostando=only when almost touching
+a coisa mais perto=the closest thing
+todas as zonas=all zones
+
 # Textos do próprio jogo, pra quem joga com ele em outro idioma. Nomes próprios ficam de fora.
 jogo:CELL_131=Emergency services
 jogo:CELL_180=Mechanic

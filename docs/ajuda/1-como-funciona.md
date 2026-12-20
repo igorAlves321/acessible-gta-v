@@ -96,17 +96,19 @@ Pra trocar os botões, mude `Atalho` em `Controle`, no arquivo de configuração
 - **Extras:** tumulto, fogo e incêndios florestais. Ligue "Incêndios florestais" pra, de vez em quando, começar um incêndio no mato longe da cidade; o mod diz onde ("Incêndio no mato, 250 metros a noroeste"), e "Incêndio mais perto" repete.
 - **Comer, beber e fumar:** comida, bebidas, fumo, o nível da bebedeira e da cannabis, e cortar os efeitos.
 - **Seguranças:** chamar seguranças e o mordomo.
+- **Legendas:** ler legendas, objetivos e ajudas, avisar fim de missão, morte e prisão, e repetir a última legenda.
+- **Configurações:** leitor do menu de pausa e do celular, sons dos menus, anunciar ao carregar, voz do Windows, menu pelo controle, raio, limite e detalhes das listas, detalhe, alcance e volume do radar, e curva a curva.
 - **Idioma:** português, inglês, espanhol ou o do Windows.
 
-Ao andar, o menu toca os mesmos sons dos menus do GTA. Pra tirar, ponha `"SonsDosMenus": false` na configuração.
+Ao andar, o menu toca os mesmos sons dos menus do GTA. Pra tirar, desligue "Sons dos menus" no menu **Configurações**.
 
 Item que é uma **ação**: escolher faz na hora. Item que é um **valor**, como Vida: escolher faz o mod acompanhar, e ele fala sozinho quando o valor muda. Escolha de novo pra parar.
 
-Item que é uma **opção**, como um aviso que liga e desliga ou o estilo do piloto, já diz o valor de agora quando você passa por ele: "Aviso de cobertura: ligado". Escolher troca e diz o valor novo.
+Item que é uma **opção**, como um aviso que liga e desliga ou o estilo do piloto, já diz o valor de agora quando você passa por ele: "Aviso de cobertura: ligado". Escolher troca e diz o valor novo. Numa opção de número, como "Raio das listas: 25 metros", escolher passa pro próximo valor e, depois do maior, volta pro menor.
 
 ## Configuração
 
-As opções principais mudam pelos menus e ficam guardadas. O resto está em `Documentos\Rockstar Games\GTA V\ModSettings\gtaAcessivel.json`, um arquivo de texto. O README explica cada linha. Depois de mudar, aperte Ctrl+Shift+NumPad 0 no jogo.
+As opções principais mudam pelos menus e ficam guardadas; as gerais estão no menu **Configurações**. O resto está em `Documentos\Rockstar Games\GTA V\ModSettings\gtaAcessivel.json`, um arquivo de texto. O README explica cada linha. Depois de mudar, aperte Ctrl+Shift+NumPad 0 no jogo.
 
 ## Quando algo dá errado
 

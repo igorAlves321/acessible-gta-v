@@ -70,7 +70,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Vibrar o controle, e saber se o jogador está no controle ou no teclado | `VibracaoDoControle`, `ControlesDoJogador.NoTecladoEMouse` |
 | Menu só na fala, com valor lido na hora | `MenuFalado` (menu novo é uma linha em `CriarMenus`) |
 | Opção de ligar e desligar que diz o estado no foco | `ItemDeMenu.Opcao` (todo item com estado passa `lerValor`) |
-| Opção de várias escolhas que diz o valor no foco | `ItemDeMenu.Escolha<T>` |
+| Opção de várias escolhas que diz o valor no foco | `ItemDeMenu.Escolha<T>` (de um enum, ou de uma lista de números em passos) |
 | Menu com grupos e "voltar" no fim | `MenuDeGrupos` |
 
 ## Como o trabalho anda
