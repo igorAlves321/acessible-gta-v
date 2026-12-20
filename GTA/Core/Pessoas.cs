@@ -15,6 +15,19 @@ namespace GtaAcessivel
         // No GTA V a pessoa morre com a vida em 100, não em 0.
         private const int VidaDeQuemMorreu = 100;
 
+        /// <summary>O grupo do jogador, pra passar a EhCompanheiro sem perguntar ao jogo a cada pessoa.</summary>
+        public static int GrupoDoJogador() => Function.Call<int>(Hash.GET_PLAYER_GROUP, Game.Player);
+
+        /// <summary>Está no grupo do jogador ou gosta dele, como o Lamar numa missão.</summary>
+        public static bool EhCompanheiro(Ped pessoa, Ped eu, int grupoDoJogador)
+        {
+            if (Function.Call<bool>(Hash.IS_PED_GROUP_MEMBER, pessoa, grupoDoJogador))
+                return true;
+
+            Relationship relacao = pessoa.GetRelationshipWithPed(eu);
+            return relacao == Relationship.Companion || relacao == Relationship.Respect || relacao == Relationship.Like;
+        }
+
         /// <summary>Policial, SWAT ou soldado: quem vem atrás do jogador procurado.</summary>
         public static bool EhDaLei(Ped pessoa)
         {

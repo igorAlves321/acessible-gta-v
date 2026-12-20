@@ -60,6 +60,9 @@ namespace GtaAcessivel
         /// <summary>Acelerando sem sair do lugar, diz o que está na frente.</summary>
         public bool AvisarCarroPreso { get; set; } = true;
 
+        /// <summary>Os avisos de batida também vibram o controle, se ele estiver em uso.</summary>
+        public bool VibracaoDoControle { get; set; }
+
         /// <summary>Modo Completo: multiplica a correção do volante. 1 = normal, 0,5 = metade. De 0 a 2.</summary>
         public float ForcaDoVolante
         {

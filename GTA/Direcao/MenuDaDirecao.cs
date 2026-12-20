@@ -14,7 +14,9 @@ namespace GtaAcessivel
             Aviso("Aviso de cruzamento", config, d => d.AvisoDeCruzamento, (d, forma) => d.AvisoDeCruzamento = forma),
             Aviso("Aviso de curva forte", config, d => d.AvisoDeCurvaForte, (d, forma) => d.AvisoDeCurvaForte = forma),
             ItemDeMenu.Opcao("Aviso de carro preso", () => config().Direcao.AvisarCarroPreso,
-                ligado => MudarCarroPreso(config(), ligado)));
+                ligado => MudarCarroPreso(config(), ligado)),
+            ItemDeMenu.Opcao("Vibração do controle", () => config().Direcao.VibracaoDoControle,
+                ligado => MudarVibracao(config(), ligado), () => LembreteDaVibracao(config())));
 
         /// <summary>Escolher passa de fala pra tom, de tom pra desligado, e de volta.</summary>
         private static ItemDeMenu Aviso(string nome, Func<Configuracao> config,
@@ -34,6 +36,18 @@ namespace GtaAcessivel
             config.Direcao.AvisarCarroPreso = ligado;
             config.Salvar();
         }
+
+        private static void MudarVibracao(Configuracao config, bool ligado)
+        {
+            config.Direcao.VibracaoDoControle = ligado;
+            config.Salvar();
+        }
+
+        /// <summary>Ligar pelo teclado não vibra nada até o controle ser usado: melhor dizer.</summary>
+        private static string LembreteDaVibracao(Configuracao config) =>
+            config.Direcao.VibracaoDoControle && ControlesDoJogador.NoTecladoEMouse()
+                ? Texto.De("Só vibra quando você joga no controle.")
+                : "";
 
         private static FormaDeAviso Seguinte(FormaDeAviso forma)
         {

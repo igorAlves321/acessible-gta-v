@@ -1,5 +1,6 @@
 using System;
 using GTA;
+using GTA.Native;
 
 namespace GtaAcessivel
 {
@@ -8,6 +9,12 @@ namespace GtaAcessivel
     {
         // Abaixo disso é folga do analógico, não vontade de andar.
         private const float AlavancaMexida = 0.3f;
+
+        // Grupo dos menus: o jogo diz por ele se a última entrada foi de teclado.
+        private const int GrupoDosMenus = 2;
+
+        /// <summary>A última coisa que o jogador mexeu foi o teclado ou o mouse, e não o controle.</summary>
+        public static bool NoTecladoEMouse() => Function.Call<bool>(Hash.IS_USING_KEYBOARD_AND_MOUSE, GrupoDosMenus);
 
         /// <summary>WASD ou o analógico esquerdo empurrado pra algum lado.</summary>
         public static bool MexeuPraAndar()

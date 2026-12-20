@@ -70,6 +70,9 @@ namespace GtaAcessivel
 
         public bool EhSeguranca(Ped pessoa) => _equipe.Contem(pessoa);
 
+        /// <summary>É o veículo guardado do mordomo, ou tem um segurança dentro.</summary>
+        public bool UsaOVeiculo(Vehicle veiculo) => veiculo == _veiculo.Atual || Array.Exists(veiculo.Occupants, EhSeguranca);
+
         /// <summary>O mordomo vivo, se o jogador não está no mesmo veículo que ele, ou null.</summary>
         public Ped MordomoPraAchar
         {

@@ -16,7 +16,11 @@ namespace GtaAcessivel
         public void Comecar() => _personagem = Game.Player.Character.Handle;
 
         /// <summary>O que aconteceu, pronto pro fim de uma frase ("você morreu"), ou null se nada mudou.</summary>
-        public string Motivo()
+        public string Motivo() =>
+            MotivoForaDeMissao() ?? (Game.IsMissionActive ? Texto.De("começou uma missão") : null);
+
+        /// <summary>Como Motivo, mas missão não conta: pra o que também tem que funcionar dentro dela.</summary>
+        public string MotivoForaDeMissao()
         {
             if (Game.IsLoading)
                 return Texto.De("o jogo está carregando");
@@ -30,7 +34,7 @@ namespace GtaAcessivel
                 return Texto.De("o personagem mudou");
             if (Function.Call<bool>(Hash.IS_CUTSCENE_PLAYING))
                 return Texto.De("começou uma cena");
-            return Game.IsMissionActive ? Texto.De("começou uma missão") : null;
+            return null;
         }
     }
 }

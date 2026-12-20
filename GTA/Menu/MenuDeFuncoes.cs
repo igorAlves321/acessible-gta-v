@@ -4,7 +4,7 @@ using GTA.Math;
 
 namespace GtaAcessivel
 {
-    /// <summary>Ajudas rápidas: consertar, desvirar, curar, polícia e waypoint.</summary>
+    /// <summary>Ajudas rápidas: consertar, desvirar, curar, polícia, waypoint e explodir veículos.</summary>
     public static class MenuDeFuncoes
     {
         // Acima disso do chão, em metros, o veículo está voando ou afundando, não capotado.
@@ -16,13 +16,16 @@ namespace GtaAcessivel
         // Parte vertical do "pra cima" do veículo: 1 é de pé, 0 é de lado, -1 é de cabeça pra baixo.
         private const float InclinacaoDePe = 0.7f;
 
-        public static MenuFalado Criar() => new MenuFalado("Funções",
+        /// <param name="veiculoDaEquipe">Diz se o veículo é dos seguranças ou do mordomo, que nunca explodem.</param>
+        /// <param name="ehSeguranca">Diz se a pessoa é segurança ou o mordomo, que nenhuma explosão pode pegar.</param>
+        public static MenuFalado Criar(Func<Vehicle, bool> veiculoDaEquipe, Func<Ped, bool> ehSeguranca) => new MenuFalado("Funções",
             ItemDeMenu.Comando("Reparar veículo", () => NoVeiculo(Reparar)),
             ItemDeMenu.Comando("Desvirar veículo", () => NoVeiculo(Desvirar)),
             ItemDeMenu.Comando("Encher vida e colete", () => SePuder(EncherVidaEColete)),
             ItemDeMenu.Comando("Subir nível de procurado", () => SePuder(() => MudarProcurado(1)), LerProcurado),
             ItemDeMenu.Comando("Baixar nível de procurado", () => SePuder(() => MudarProcurado(-1)), LerProcurado),
-            ItemDeMenu.Comando("Marcar waypoint aqui", () => SePuder(MarcarWaypointAqui)));
+            ItemDeMenu.Comando("Marcar waypoint aqui", () => SePuder(MarcarWaypointAqui)),
+            ItemDeMenu.Comando("Explodir veículos por perto", () => ExplodirVeiculos(veiculoDaEquipe, ehSeguranca)));
 
         private static void SePuder(Action acao)
         {
@@ -109,6 +112,45 @@ namespace GtaAcessivel
 
             Game.Player.WantedLevel = novo;
             Fala.Pedir(Texto.De("Procurado: {0}.", MenuDoJogador.Estrelas(novo)));
+        }
+
+        private static void ExplodirVeiculos(Func<Vehicle, bool> veiculoDaEquipe, Func<Ped, bool> ehSeguranca)
+        {
+            string motivo = MomentoDoJogo.MotivoPraNaoAgirForaDeMissao();
+            if (motivo != null)
+            {
+                Fala.Pedir(motivo);
+                return;
+            }
+
+            ExplosaoDeVeiculos.Resultado resultado = ExplosaoDeVeiculos.Explodir(Game.Player.Character, veiculoDaEquipe, ehSeguranca);
+            Log.Info("Explodir veículos: " + resultado.Explodidos + " explodidos, "
+                + resultado.PertoDemais + " perto demais.");
+            Fala.Pedir(DescreverExplosao(resultado));
+        }
+
+        private static string DescreverExplosao(ExplosaoDeVeiculos.Resultado resultado)
+        {
+            int explodidos = resultado.Explodidos;
+            int deFora = resultado.PertoDemais;
+            if (explodidos == 0 && deFora == 0)
+                return Texto.De("Nenhum veículo pra explodir a até {0}.", TextoDeDistancia.Metros(ExplosaoDeVeiculos.Raio));
+
+            // Nada explodiu: uma frase só, com o motivo.
+            if (explodidos == 0)
+                return deFora == 1
+                    ? Texto.De("Nenhum explodido: 1 está perto demais de você ou dos seus.")
+                    : Texto.De("Nenhum explodido: {0} estão perto demais de você ou dos seus.", deFora);
+
+            string frase = explodidos == 1
+                ? Texto.De("1 veículo explodido.")
+                : Texto.De("{0} veículos explodidos.", explodidos);
+            if (deFora == 0)
+                return frase;
+
+            return frase + " " + (deFora == 1
+                ? Texto.De("1 ficou de fora, perto demais de você ou dos seus.")
+                : Texto.De("{0} ficaram de fora, perto demais de você ou dos seus.", deFora));
         }
 
         private static void MarcarWaypointAqui()

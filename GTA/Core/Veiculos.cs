@@ -1,6 +1,7 @@
 using System;
 using GTA;
 using GTA.Math;
+using GTA.Native;
 
 namespace GtaAcessivel
 {
@@ -15,6 +16,16 @@ namespace GtaAcessivel
         {
             Vehicle veiculo = pessoa.CurrentVehicle;
             return veiculo != null && veiculo.Exists() ? veiculo : null;
+        }
+
+        /// <summary>O handle do reboque que o veículo puxa, ou 0 se ele não puxa nenhum.</summary>
+        public static int ReboqueDe(Vehicle veiculo)
+        {
+            if (!Function.Call<bool>(Hash.IS_VEHICLE_ATTACHED_TO_TRAILER, veiculo))
+                return 0;
+
+            var reboque = new OutputArgument();
+            return Function.Call<bool>(Hash.GET_VEHICLE_TRAILER_VEHICLE, veiculo, reboque) ? reboque.GetResult<int>() : 0;
         }
 
         /// <summary>

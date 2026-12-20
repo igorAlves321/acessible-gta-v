@@ -10,6 +10,7 @@ namespace GtaAcessivel
     /// - tom limpo que sobe: tem algo à frente; quanto mais agudo e rápido, mais perto da batida.
     /// - zumbido fixo: freia agora; mais rápido e mais alto quanto mais perto.
     /// - ronco grave: o caminho está bloqueado e o mod está segurando o carro.
+    /// Com a opção ligada, o controle vibra junto (DirecaoVibracao.cs).
     /// </summary>
     public partial class ModPrincipal
     {
@@ -102,26 +103,45 @@ namespace GtaAcessivel
             }
         }
 
-        private void TocarTonsDoAssistente(float tempo, float velocidadeFrente)
+        /// <summary>
+        /// Os tons e a vibração saem no mesmo momento. Cada um tem a sua opção, e
+        /// o ritmo é o mesmo com qualquer um dos dois desligado.
+        /// </summary>
+        private void AvisarPerigoAFrente(float tempo, float velocidadeFrente)
         {
-            if (!_config.TonsDoAssistenteDeDirecao)
-                return;
+            bool tons = _config.TonsDoAssistenteDeDirecao;
+            bool vibrar = PodeVibrarNaDirecao();
+            bool avisando = (tons || vibrar) && AvisarNoRitmo(tempo, velocidadeFrente, tons, vibrar);
 
+            // O pulso de agora já é curto, mas o aviso acabou: a mão não pode continuar tremendo.
+            if (!avisando || !vibrar)
+                PararVibracaoDaDirecao();
+        }
+
+        /// <summary>Toca o pulso da vez, se chegou a hora dele. False se não há aviso nenhum agora.</summary>
+        private bool AvisarNoRitmo(float tempo, float velocidadeFrente, bool tons, bool vibrar)
+        {
             float volume = _config.VolumeDosTonsDoAssistente;
             int agora = Game.GameTime;
 
             if (_segurando)
             {
-                if (JogadorAcelerando() && agora >= _proximoRonco)
+                if (!JogadorAcelerando())
+                    return false;
+
+                if (agora >= _proximoRonco)
                 {
                     _proximoRonco = agora + 700;
-                    Tons.Tocar(70f, 250, FormaDeOnda.DenteDeSerra, volume);
+                    if (tons)
+                        Tons.Tocar(70f, 250, FormaDeOnda.DenteDeSerra, volume);
+                    if (vibrar)
+                        VibrarBloqueio();
                 }
-                return;
+                return true;
             }
 
             if (velocidadeFrente < 1f)
-                return;
+                return false;
 
             if (tempo <= TempoParaZumbir)
             {
@@ -129,18 +149,29 @@ namespace GtaAcessivel
                 if (agora >= _proximoTomDeFreio)
                 {
                     _proximoTomDeFreio = agora + (int)(300 - 220 * urgencia);
-                    Tons.Tocar(280f, 60, FormaDeOnda.DenteDeSerra, volume * (0.5f + 0.5f * urgencia));
+                    if (tons)
+                        Tons.Tocar(280f, 60, FormaDeOnda.DenteDeSerra, volume * (0.5f + 0.5f * urgencia));
+                    if (vibrar)
+                        VibrarFreio(urgencia);
                 }
+                return true;
             }
-            else if (tempo <= TempoParaAvisar)
+
+            if (tempo <= TempoParaAvisar)
             {
                 float urgencia = Numeros.Limitar01((TempoParaAvisar - tempo) / (TempoParaAvisar - TempoParaZumbir));
                 if (agora >= _proximoTomDeAviso)
                 {
                     _proximoTomDeAviso = agora + (int)(450 - 250 * urgencia);
-                    Tons.Tocar(600f + 900f * urgencia, 70, FormaDeOnda.Seno, volume * 0.7f);
+                    if (tons)
+                        Tons.Tocar(600f + 900f * urgencia, 70, FormaDeOnda.Seno, volume * 0.7f);
+                    if (vibrar)
+                        VibrarPerigo(urgencia);
                 }
+                return true;
             }
+
+            return false;
         }
     }
 }

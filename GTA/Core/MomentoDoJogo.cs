@@ -30,5 +30,9 @@ namespace GtaAcessivel
 
             return Game.Player.CanControlCharacter ? null : Texto.De("Agora não dá, o jogo está no controle do personagem.");
         }
+
+        /// <summary>Como MotivoPraNaoAgir, e também recusa em missão, pra não estragar o que ela montou.</summary>
+        public static string MotivoPraNaoAgirForaDeMissao() =>
+            MotivoPraNaoAgir() ?? (Game.IsMissionActive ? Texto.De("Agora não dá, você está numa missão.") : null);
     }
 }

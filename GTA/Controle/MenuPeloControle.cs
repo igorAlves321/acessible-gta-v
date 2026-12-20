@@ -1,5 +1,3 @@
-using GTA.Native;
-
 namespace GtaAcessivel
 {
     /// <summary>
@@ -12,8 +10,6 @@ namespace GtaAcessivel
     /// </summary>
     public partial class ModPrincipal
     {
-        private const int GrupoDosMenus = 2;
-
         // Um esbarrão no mouse conta como teclado por um instante, e não é pra fechar.
         private const int TecladoDeVerdadeMs = 1500;
 
@@ -42,7 +38,7 @@ namespace GtaAcessivel
         private void TickMenuPeloControle()
         {
             // Os botões do controle têm par no teclado, que já tem as teclas dele.
-            bool noTeclado = Function.Call<bool>(Hash.IS_USING_KEYBOARD_AND_MOUSE, GrupoDosMenus);
+            bool noTeclado = ControlesDoJogador.NoTecladoEMouse();
             bool largou = _passouProTeclado.Durou(noTeclado, Relogio.Agora, TecladoDeVerdadeMs);
             if (_menuPeloControle && (largou || !_config.Controle.Ligado))
                 FecharMenuPeloControle(Texto.De(MenuFechado));

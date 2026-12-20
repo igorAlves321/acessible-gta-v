@@ -77,12 +77,12 @@ namespace GtaAcessivel
             var presos = new HashSet<int>();
             foreach (Vehicle veiculo in veiculos)
             {
-                if (!veiculo.Exists() || veiculo.IsTrailer || !TemReboque(veiculo))
+                if (!veiculo.Exists() || veiculo.IsTrailer)
                     continue;
 
-                var reboque = new OutputArgument();
-                if (Function.Call<bool>(Hash.GET_VEHICLE_TRAILER_VEHICLE, veiculo, reboque))
-                    presos.Add(reboque.GetResult<int>());
+                int reboque = Veiculos.ReboqueDe(veiculo);
+                if (reboque != 0)
+                    presos.Add(reboque);
             }
 
             return presos;
