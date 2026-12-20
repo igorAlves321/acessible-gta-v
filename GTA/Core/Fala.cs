@@ -288,19 +288,27 @@ namespace GtaAcessivel
         /// True se a fala saiu. Sem o Tolk o mod é mudo e o log é a única saída:
         /// aí conta como saída, senão um aviso que espera sair seria pedido e
         /// logado de novo a cada checagem.
+        /// Com o Tolk e sem leitor que aceite, a fala recusada não vai pro log:
+        /// os avisos que esperam sair pedem de novo, e o log cresceria a cada
+        /// checagem. Só a primeira recusa seguida é anotada, com o texto.
         /// </summary>
         private static bool Emitir(string texto, bool interromper)
         {
             if (string.IsNullOrWhiteSpace(texto))
                 return false;
 
-            Log.Info("Fala: " + texto);
             if (!Ativa)
+            {
+                Log.Info("Fala: " + texto);
                 return true;
+            }
 
             bool falou = TentarFalar(texto, interromper) || RecarregarETentar(texto, interromper);
             if (falou)
+            {
+                Log.Info("Fala: " + texto);
                 AnotarFalaNoAr(texto, interromper);
+            }
             return falou;
         }
 
@@ -316,7 +324,7 @@ namespace GtaAcessivel
             return TentarFalar(texto, interromper);
         }
 
-        /// <summary>False se o leitor não aceitou. Loga só a primeira falha seguida e a volta.</summary>
+        /// <summary>False se o leitor não aceitou. Loga só a primeira falha seguida, com o texto, e a volta.</summary>
         private static bool TentarFalar(string texto, bool interromper)
         {
             bool falou;
@@ -334,7 +342,7 @@ namespace GtaAcessivel
             if (falou && _falhando)
                 Log.Info("Fala: o leitor voltou a aceitar a fala.");
             else if (!falou && !_falhando)
-                Log.Erro("Fala: o leitor não aceitou a fala. Vou recarregar o Tolk.", erro);
+                Log.Erro("Fala: o leitor não aceitou \"" + texto + "\". Vou recarregar o Tolk.", erro);
 
             _falhando = !falou;
             if (falou)
