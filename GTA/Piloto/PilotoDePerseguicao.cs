@@ -111,6 +111,16 @@ namespace GtaAcessivel
         {
         }
 
+        /// <summary>
+        /// O jeito de corrida fica gravado no jogador: sem isso, a próxima tarefa de
+        /// dirigir dada a ele (outro piloto, uma missão) sairia agressiva.
+        /// </summary>
+        public override void Encerrar()
+        {
+            if (Jogador.Exists())
+                RotaDeCarro.PrepararMotorista(Jogador);
+        }
+
         public override FimDoPiloto Conferir()
         {
             Vehicle escolhido = _lerAlvo();

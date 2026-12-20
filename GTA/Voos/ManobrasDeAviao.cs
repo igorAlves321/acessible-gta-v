@@ -49,7 +49,24 @@ namespace GtaAcessivel
         {
             Vector3 inicio = pouso.Inicio;
             Vector3 fim = pouso.Fim;
+            RegistrarEntrada(aviao, pouso);
             Function.Call(Hash.TASK_PLANE_LAND, piloto, aviao, inicio.X, inicio.Y, inicio.Z, fim.X, fim.Y, fim.Z);
+        }
+
+        /// <summary>
+        /// Uma linha por pouso: o quanto o avião chegou fora do eixo da pista. O voo até
+        /// a aproximação não pede precisão ao jogo; se o avião chegar torto com
+        /// frequência, é sinal de que deveria pedir.
+        /// </summary>
+        private static void RegistrarEntrada(Vehicle aviao, Pista pouso)
+        {
+            Vector3 posicao = aviao.Position;
+            float deLado = Vector3.Dot(Geometria.SemAltura(posicao - pouso.Inicio), Geometria.ADireitaDe(pouso.Rumo));
+            float graus = Geometria.GrausPraDireita(pouso.Rumo, Geometria.DirecaoNoChao(aviao.ForwardVector));
+            Log.Info("Pouso em " + pouso.Nome + ": a " + Geometria.Distancia2D(posicao, PontoDeAproximacao(pouso)).ToString("F0")
+                + " m da aproximação, " + deLado.ToString("F0") + " m do eixo (positivo = à direita), "
+                + graus.ToString("F0") + " graus do rumo da pista (positivo = à direita), "
+                + (posicao.Z - pouso.Inicio.Z).ToString("F0") + " m acima da cabeceira.");
         }
     }
 }

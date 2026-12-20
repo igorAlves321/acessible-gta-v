@@ -34,6 +34,11 @@ namespace GtaAcessivel
         /// <summary>Acima disso (cosseno de uns 45 graus) o rumo do nó tem lado certo.</summary>
         private const float AlinhamentoDoNo = 0.7f;
 
+        /// <summary>A leitura da beira vai pro log no máximo uma vez nesse tempo, pra não encher o arquivo.</summary>
+        private const int IntervaloDoRegistroDaBeiraMs = 15000;
+
+        private static readonly Intervalo RegistroDaBeira = new Intervalo(IntervaloDoRegistroDaBeiraMs);
+
         /// <summary>
         /// O jogo já carregou as ruas em volta? Se não, nenhum aviso de pista vale,
         /// nem o de que o carro saiu dela.
@@ -143,12 +148,35 @@ namespace GtaAcessivel
         private static bool TentarBeiraDireita(TrechoDePista trecho, out float beira)
         {
             Vector3 meio = trecho.Meio;
+            float heading = Geometria.HeadingDe(trecho.Direita);
             var ponto = new OutputArgument();
             bool achou = Function.Call<bool>(Hash.GET_ROAD_BOUNDARY_USING_HEADING,
-                meio.X, meio.Y, meio.Z, Geometria.HeadingDe(trecho.Direita), ponto);
+                meio.X, meio.Y, meio.Z, heading, ponto);
 
-            beira = achou ? trecho.Lateral(ponto.GetResult<Vector3>()) : 0f;
+            Vector3 lido = achou ? ponto.GetResult<Vector3>() : Vector3.Zero;
+            beira = achou ? trecho.Lateral(lido) : 0f;
+            if (RegistroDaBeira.Passou(Relogio.Agora))
+                RegistrarBeira(trecho, heading, achou, lido, beira);
             return achou && beira > 0f;
+        }
+
+        /// <summary>
+        /// Não está confirmado se o heading desse native é o da rua ou o do lado
+        /// procurado. Com o certo, o ponto cai à direita e quase sem avanço; com o
+        /// errado, cai à esquerda, adiante ou atrás. O log mostra qual dos dois acontece.
+        /// </summary>
+        private static void RegistrarBeira(TrechoDePista trecho, float heading, bool achou, Vector3 lido, float lateral)
+        {
+            if (!achou)
+            {
+                Log.Info("Beira da rua: o jogo não achou. Heading pedido " + heading.ToString("F0") + ".");
+                return;
+            }
+
+            float adiante = trecho.Avanco(lido) - trecho.Comprimento / 2f;
+            Log.Info("Beira da rua: " + lateral.ToString("F1") + " m pro lado (positivo = à direita), "
+                + adiante.ToString("F1") + " m adiante do meio do trecho. Heading pedido " + heading.ToString("F0")
+                + ", rumo do trecho " + Geometria.HeadingDe(trecho.Rumo).ToString("F0") + ", " + trecho + ".");
         }
     }
 }

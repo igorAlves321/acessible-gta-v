@@ -6,7 +6,7 @@ using GTA.Native;
 
 namespace GtaAcessivel
 {
-    /// <summary>Perguntas sobre chão e rua num ponto do mapa. Só respondem onde o jogo já carregou.</summary>
+    /// <summary>Perguntas sobre chão e rua num ponto do mapa. Quase todas só respondem onde o jogo já carregou.</summary>
     public static class Terreno
     {
         private const float AlturaMaximaDoMapa = 850f;
@@ -29,13 +29,18 @@ namespace GtaAcessivel
         }
 
         /// <summary>
-        /// O ponto com a altura do chão, se ele veio sem altura (Z = 0), como o
-        /// waypoint. As rotas do jogo querem uma altura.
+        /// O ponto com uma altura, se ele veio sem (Z = 0), como o waypoint longe.
+        /// As rotas do jogo querem uma altura. Com o cenário carregado, é o chão
+        /// exato; longe, onde o jogo não sabe o chão, é o mais baixo do mapa de
+        /// alturas ali. Esse é grosseiro (numa encosta fica uns metros abaixo do
+        /// chão, e no mar pode ser o fundo), mas fica muito mais perto do que o zero.
         /// </summary>
         public static Vector3 ComAlturaSeFaltar(Vector3 ponto)
         {
-            if (ponto.Z == 0f)
-                ponto.Z = World.GetGroundHeight(new Vector2(ponto.X, ponto.Y));
+            if (ponto.Z != 0f)
+                return ponto;
+
+            ponto.Z = Relevo.TentarChao(ponto, out float chao) ? chao : Relevo.MaisBaixoEm(ponto);
             return ponto;
         }
 

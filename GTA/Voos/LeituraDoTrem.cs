@@ -9,6 +9,13 @@ namespace GtaAcessivel
     /// <summary>Lê o trem de pouso do jogo num valor só, pra quem decide não precisar de native.</summary>
     internal static class LeituraDoTrem
     {
+        /// <summary>
+        /// O estado 2 do GET_LANDING_GEAR_STATE, que o SHVDN não nomeia: o trem subindo
+        /// de uma vez, sem animação. A documentação do citizenfx diz que o jogo não usa,
+        /// mas, se aparecer, o trem está indo pra cima, e é isso que quem decide precisa saber.
+        /// </summary>
+        private const VehicleLandingGearState RecolhendoNaHora = (VehicleLandingGearState)2;
+
         public static EstadoDoTrem De(Vehicle aviao)
         {
             if (!Function.Call<bool>(Hash.GET_VEHICLE_HAS_LANDING_GEAR, aviao))
@@ -22,6 +29,7 @@ namespace GtaAcessivel
                 case VehicleLandingGearState.Deploying: return EstadoDoTrem.Descendo;
                 case VehicleLandingGearState.Retracted: return EstadoDoTrem.EmCima;
                 case VehicleLandingGearState.Retracting: return EstadoDoTrem.Subindo;
+                case RecolhendoNaHora: return EstadoDoTrem.Subindo;
                 case VehicleLandingGearState.Broken: return EstadoDoTrem.Quebrado;
                 default: return EstadoDoTrem.Desconhecido;
             }
