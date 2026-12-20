@@ -50,13 +50,14 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Policial ou não, linha de visão | `Pessoas` |
 | Chão exato, rua mais perto | `Terreno` |
 | Altura do terreno longe do jogador | `Relevo` |
-| Altura da água | `Agua` |
+| Altura da água, ou se um ponto do mapa é água | `Agua` (`CobreOChao`) |
 | Saber se uma tarefa do jogo ainda está ativa | `TarefaDoJogo` |
 | Saber se um espaço está livre | `TesteDeEspaco` |
 | Saber se dá pra agir agora, ou o motivo falado | `MomentoDoJogo` |
 | "12 metros, à direita, acima", ou sem a altura | `TextoDePosicao` |
 | Carregar um modelo sem travar | `CargaDeModelo` |
 | Apagar várias coisas sem um erro parar o resto | `Limpeza.Tentar` |
+| Apagar um veículo criado pelo mod, ou devolver ao jogo se o jogador está nele | `Descarte` |
 | Fazer uma pessoa dirigir até um ponto | `RotaDeCarro` (em `GTA/Piloto/`) |
 | Casa, loja de armas, hospital e outros lugares fixos | `LugaresUteis` |
 | Saber quando desfazer o que o mod mudou (morte, prisão, troca, cena, missão) | `Interrupcao` |
@@ -102,6 +103,7 @@ dotnet build -c Release
 - O resto do `GTA/Core/` está na tabela de "Como o código é escrito".
 - `GTA/Radar/`: `Radar.cs` (ciclo), `RadarVarredura.cs`, `RadarBipes.cs` e `RadarConsulta.cs`, mais as classes que só o radar usa.
 - `GTA/Piloto/`: `PilotoAutomatico.cs` (ligar, desligar, destino, motivo) e uma classe por jeito de ir, filhas de `JeitoDeIr`. Jeito novo é uma classe e uma linha em `_jeitosDeIr`. Manobra (estacionar, engatar reboque) é uma filha de `JeitoDeVeiculo` com `Destino => DestinoDoJeito.Proprio` e `Serve => false`, ligada por `LigarManobra` (`Manobras.cs`) e um item no `MenuDoPiloto`.
+- `GTA/Voos/`: voos de avião entre pistas e até o waypoint, e táxi de helicóptero. Pista nova é uma linha em `PistasConhecidas` (conferida no mapa de alturas ao carregar). O voo de helicóptero e o pouso comuns ficam em `GTA/Piloto/` (`VooDeHelicoptero`, `PousoDeHelicoptero`).
 - `GTA/Direcao/`: assistente de direção, um arquivo por assunto (a lista está no topo do `AssistenteDeDirecao.cs`).
 - `GTA/Segurancas/`: seguranças e mordomo. `CentralDeSegurancas` recebe as ordens; serviço novo do mordomo é uma classe filha de `ServicoDoMordomo`.
 - `GTA/MenuDePausa/`: `LeitorDeMenu.cs` (abrir, fechar, conferir), `LeituraDoMenuDePausa` (do aviso do jogo pro texto da linha), `AbasDoMenuDePausa`, `ValoresDoMenu` e as tabelas: `TelasDoMenu`, `ConfiguracoesDoJogo` e `TeclasDoJogo`. Opção nova é uma linha na tabela. O conteúdo de cada categoria é uma classe filha de `ConteudoDoMenu` e uma linha em `ConteudosDoMenu`; o mapa é o `MapaDoMenu`.
