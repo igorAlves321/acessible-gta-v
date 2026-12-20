@@ -30,6 +30,13 @@ namespace GtaAcessivel
             return TextoDoJogo.Ler(() => Game.GetLocalizedString(Vehicle.GetModelDisplayName(modelo)));
         }
 
+        /// <summary>De um lado ao outro do modelo, em metros.</summary>
+        public static float Largura(Vehicle veiculo)
+        {
+            var (minimo, maximo) = veiculo.Model.Dimensions;
+            return maximo.X - minimo.X;
+        }
+
         /// <summary>O primeiro banco livre sem ser o do motorista, ou None.</summary>
         public static VehicleSeat BancoDePassageiroLivre(Vehicle veiculo)
         {

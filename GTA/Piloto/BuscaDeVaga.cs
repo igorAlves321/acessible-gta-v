@@ -20,9 +20,6 @@ namespace GtaAcessivel
         /// <summary>Metros entre a vaga e um cruzamento: parado ali, o carro atrapalha quem vira.</summary>
         private const float LongeDoCruzamento = 20f;
 
-        /// <summary>Espaço entre o carro parado e a beira da pista, em metros.</summary>
-        private const float EspacoAteABeira = 0.5f;
-
         /// <summary>Folga em volta do carro, em metros, sem outro veículo, pra caber e pra sair.</summary>
         private const float FolgaEmVolta = 1.5f;
 
@@ -72,7 +69,7 @@ namespace GtaAcessivel
             if (trecho.Sentido != SentidoDaVia.AFavor || !LongeDosCruzamentos(trecho, avanco))
                 return null;
 
-            Vector3 vaga = trecho.Ponto(avanco, trecho.AteABeiraDireita - MeiaLargura(veiculo) - EspacoAteABeira);
+            Vector3 vaga = trecho.Ponto(avanco, trecho.LateralDaBeiraPara(Veiculos.Largura(veiculo)));
             return Livre(vaga, veiculo) ? vaga : (Vector3?)null;
         }
 
@@ -89,12 +86,6 @@ namespace GtaAcessivel
             bool pertoDoFim = trecho.NoFim.HasFlag(PropriedadesDoNo.Cruzamento)
                 && trecho.Comprimento - avanco < LongeDoCruzamento;
             return !pertoDoInicio && !pertoDoFim;
-        }
-
-        private static float MeiaLargura(Vehicle veiculo)
-        {
-            (Vector3 minimo, Vector3 maximo) = veiculo.Model.Dimensions;
-            return (maximo.X - minimo.X) / 2f;
         }
 
         /// <summary>Nenhum outro veículo, nem carro estacionado, onde o carro vai ficar.</summary>

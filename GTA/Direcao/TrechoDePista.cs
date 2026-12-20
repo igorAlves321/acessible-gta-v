@@ -31,6 +31,9 @@ namespace GtaAcessivel
         private const float DiferencaMaximaDeAltura = 4f; // pra não confundir viaduto com a rua de baixo
         private const float AlinhamentoMinimo = 0.64f;    // cosseno de uns 50 graus
 
+        /// <summary>Espaço entre um carro parado na beira e a beira da pista, em metros.</summary>
+        private const float EspacoAteABeira = 0.5f;
+
         public TrechoDePista(Vector3 inicio, Vector3 fim, int faixasNoSentido, int faixasContrarias, float canteiro)
         {
             Inicio = inicio;
@@ -72,6 +75,14 @@ namespace GtaAcessivel
         private float AteABeiraEsquerda => MaoDupla
             ? Canteiro / 2f + FaixasContrarias * LarguraDaFaixa
             : MetadeDaMaoUnica;
+
+        /// <summary>Lateral do centro de um carro dessa largura parado junto à beira direita.</summary>
+        public float LateralDaBeiraPara(float larguraDoCarro) =>
+            AteABeiraDireita - larguraDoCarro / 2f - EspacoAteABeira;
+
+        /// <summary>Metros de lado até parar na beira. Positivo = ainda tem que ir pra direita.</summary>
+        public float FaltaAteABeira(Vector3 posicao, float larguraDoCarro) =>
+            LateralDaBeiraPara(larguraDoCarro) - Lateral(posicao);
 
         /// <summary>O quanto a pista montada se afasta da linha do meio, pro lado mais largo.</summary>
         public float AteABeiraMaisLonge => Math.Max(AteABeiraDireita, AteABeiraEsquerda);
