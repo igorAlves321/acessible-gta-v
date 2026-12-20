@@ -1,14 +1,16 @@
 using System.Collections.Generic;
+using GTA.Math;
 
 namespace GtaAcessivel
 {
-    /// <summary>Menu "Voos": as rotas entre as pistas, quem pilota, a situação e cancelar.</summary>
+    /// <summary>Menu "Voos": voar até o waypoint, as rotas entre as pistas, quem pilota, a situação e cancelar.</summary>
     public partial class ModPrincipal
     {
         private MenuFalado CriarMenuDeVoos()
         {
             var itens = new List<ItemDeMenu>
             {
+                ItemDeMenu.Comando("Voar até o waypoint", PedirVooAteOWaypoint, DescreverVooAteOWaypoint),
                 new ItemDeMenu("Situação do voo", SituacaoDoVoo),
                 ItemDeMenu.Comando("Cancelar voo", CancelarVoo),
                 ItemDeMenu.Comando("Quem pilota o avião", TrocarQuemPilota, LerQuemPilota),
@@ -46,6 +48,24 @@ namespace GtaAcessivel
                 return Texto.De("indisponível");
 
             return TextoDeDistancia.MetrosOuQuilometros(Geometria.Distancia2D(de.Meio, ate.Meio));
+        }
+
+        /// <summary>De qual pista pra qual o voo iria agora, ou por que não iria.</summary>
+        private string DescreverVooAteOWaypoint()
+        {
+            Vector3? waypoint = LerWaypoint();
+            if (waypoint == null)
+                return Texto.De("sem waypoint");
+            if (!_pistas.Pronto)
+                return Texto.De("conferindo as pistas");
+
+            (Pista origem, Pista destino) = PistasDoVooAte(waypoint.Value);
+            if (origem == null)
+                return Texto.De("indisponível");
+
+            return origem.Nome == destino.Nome
+                ? Texto.De("mesma pista nas duas pontas")
+                : Texto.De("de {0} pra {1}", origem.NomeFalado, destino.NomeFalado);
         }
 
         private string LerQuemPilota() => _config.Voos.JogadorPilota ? Texto.De("você") : Texto.De("piloto do jogo");

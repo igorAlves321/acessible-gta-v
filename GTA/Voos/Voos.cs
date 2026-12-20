@@ -1,4 +1,5 @@
 using GTA;
+using GTA.Math;
 
 namespace GtaAcessivel
 {
@@ -9,6 +10,7 @@ namespace GtaAcessivel
     /// - Pista: uma pista com sentido.
     /// - TripulacaoDoVoo: a aeronave e o piloto criados, e o fim deles.
     /// - VooDeAviao: o voo de uma pista pra outra.
+    /// - VooAteOWaypoint e CarroNaPista: o voo até a pista mais perto do waypoint, e o carro pro resto.
     /// O menu fica em GTA/Menu/MenuDeVoos.cs.
     /// </summary>
     public partial class ModPrincipal
@@ -30,8 +32,13 @@ namespace GtaAcessivel
             if (!_pistas.Pronto)
                 Proteger("ao conferir as pistas", _pistas.Continuar, _pistas.Desistir);
 
-            if (VooEmAndamento && _checagemDoVoo.Passou(Game.GameTime))
+            if (!_checagemDoVoo.Passou(Game.GameTime))
+                return;
+
+            if (VooEmAndamento)
                 Proteger("no voo", ConferirVoo, LargarVooPorErro);
+            else
+                Proteger("no carro do voo", ConferirCarroDoVoo, SoltarCarroDoVoo);
         }
 
         private void ConferirVoo()
@@ -42,6 +49,9 @@ namespace GtaAcessivel
                 InterromperVoo(motivo);
                 return;
             }
+
+            if (ConduzirCarroNaPista())
+                return;
 
             if (_voo.Tripulacao.JogadorPilota && _pilotoLigado)
             {
@@ -54,7 +64,7 @@ namespace GtaAcessivel
             switch (_voo.Conferir())
             {
                 case AndamentoDoVoo.Pousou:
-                    _voo.Desembarcar();
+                    AoPousar();
                     break;
                 case AndamentoDoVoo.Acabou:
                     _voo = null;
@@ -79,8 +89,11 @@ namespace GtaAcessivel
                 () => TeleporteDoJogador.EmAndamento));
         }
 
-        private void ComecarVoo(VooDeAviao voo)
+        /// <param name="destinoPorTerra">Onde ir de carro depois do pouso, ou null pra descer na pista.</param>
+        private void ComecarVoo(VooDeAviao voo, Vector3? destinoPorTerra = null)
         {
+            SoltarCarroDoVoo();
+            _destinoPorTerra = destinoPorTerra;
             _interrupcaoDoVoo.Comecar();
             _checagemDoVoo.Reiniciar(Game.GameTime);
             _voo = voo;
@@ -137,8 +150,7 @@ namespace GtaAcessivel
             TripulacaoDoVoo tripulacao = _voo.Tripulacao;
             bool noAr = tripulacao.NoAr && tripulacao.JogadorABordo;
             bool jogadorPilota = tripulacao.JogadorPilota;
-            _voo.Largar();
-            _voo = null;
+            LargarVooPorErro();
 
             string aviso = Texto.De("Voo encerrado: {0}.", motivo);
             if (noAr)
@@ -149,10 +161,15 @@ namespace GtaAcessivel
 
         private void LargarVooPorErro()
         {
+            LargarCarroNaPista();
             _voo?.Largar();
             _voo = null;
         }
 
-        private void EncerrarVoos() => Limpeza.Tentar("o voo", LargarVooPorErro);
+        private void EncerrarVoos()
+        {
+            Limpeza.Tentar("o voo", LargarVooPorErro);
+            Limpeza.Tentar("o carro do voo", SoltarCarroDoVoo);
+        }
     }
 }

@@ -1140,6 +1140,23 @@ Começando o pouso em {0}.=Comenzando el aterrizaje en {0}.
 O pouso não deu certo. Tentando de novo.=El aterrizaje no funcionó. Intentando de nuevo.
 Não consegui pousar em {0}. Circulando sobre a pista. Cancele o voo pra tentar outra pista.=No pude aterrizar en {0}. Dando vueltas sobre la pista. Cancela el vuelo para probar otra pista.
 Pousamos em {0}.=Aterrizamos en {0}.
+Voar até o waypoint=Volar al waypoint
+no carro do voo=en el coche del vuelo
+sem waypoint=sin waypoint
+mesma pista nas duas pontas=la misma pista en los dos extremos
+de {0} pra {1}=de {0} a {1}
+Nenhuma pista confere com o mapa do jogo. Não dá pra voar agora.=Ninguna pista coincide con el mapa del juego. No se puede volar ahora.
+A pista mais perto do waypoint é a mesma que a mais perto de você, {0}. Vá de carro.=La pista más cercana al waypoint es la misma que la más cercana a ti, {0}. Ve en coche.
+Voo até o waypoint: de {0} pra {1}, e de lá de carro.=Vuelo al waypoint: de {0} a {1}, y de ahí en coche.
+O waypoint está na água. Marque um lugar em terra.=El waypoint está en el agua. Marca un lugar en tierra.
+O waypoint fica a {0}, dá pra ir a pé.=El waypoint está a {0}, se puede ir a pie.
+Faltam {0} até o waypoint. Preparando um carro.=Faltan {0} hasta el waypoint. Preparando un coche.
+Você desce aqui.=Bajas aquí.
+Você está ao volante. Marque um waypoint e ligue o piloto automático.=Estás al volante. Marca un waypoint y enciende el piloto automático.
+Você está ao volante. O piloto automático leva você até o waypoint.=Estás al volante. El piloto automático te lleva hasta el waypoint.
+Não achei lugar pro carro do lado do avião.=No encontré sitio para el coche junto al avión.
+O jogo não carregou o carro.=El juego no cargó el coche.
+O jogo não deixou criar o carro.=El juego no dejó crear el coche.
 
 # Iniciador/Programa
 O GTA V já está aberto.=GTA V ya está abierto.

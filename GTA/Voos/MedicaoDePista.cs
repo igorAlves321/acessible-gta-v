@@ -24,9 +24,6 @@ namespace GtaAcessivel
         /// <summary>O mapa de alturas com prédios passa do chão mais que isso: tem algo construído ali.</summary>
         private const float ObstaculoQueConta = 4f;
 
-        /// <summary>Água até esta altura abaixo do chão já conta, pela imprecisão do mapa de alturas.</summary>
-        private const float MargemDaAgua = 0.5f;
-
         // Quanto mexer na estimativa, em metros pro lado e em graus. O primeiro de cada é ela mesma.
         private static readonly float[] Deslocamentos = { 0f, 20f, -20f, 40f, -40f, 60f, -60f };
         private static readonly float[] Giros = { 0f, 3f, -3f, 6f, -6f, 10f, -10f };
@@ -125,11 +122,7 @@ namespace GtaAcessivel
             float chao = Relevo.MaisBaixoEm(ponto);
             if (Math.Abs(chao - alturaDaPista) > DesnivelMaximo)
                 return false;
-            if (Relevo.MaisAltoEm(ponto) - chao > ObstaculoQueConta)
-                return false;
-
-            return !(Agua.TentarNivelSemOndas(new Vector3(ponto.X, ponto.Y, chao), out float agua)
-                && agua > chao - MargemDaAgua);
+            return Relevo.MaisAltoEm(ponto) - chao <= ObstaculoQueConta && !Agua.CobreOChao(ponto);
         }
     }
 }

@@ -241,7 +241,9 @@ No helicóptero e no avião, as setas pra cima e pra baixo mudam a altitude; nes
 
 ### Voos
 
-No menu "Voos", escolha uma rota, como "De Sandy Shores pra Aeroporto de Los Santos". As pistas são o Aeroporto de Los Santos, Sandy Shores e a Pista McKenzie, em Grapeseed. Cada rota diz a distância, ou "indisponível". Peça a pé, fora de missão.
+No menu "Voos", "Voar até o waypoint" leva você da pista mais perto até a pista mais perto do waypoint (o item diz quais). Depois do pouso, se o waypoint estiver a mais de 300 metros, o mod cria um carro do lado do avião, põe você ao volante e o piloto automático leva você até lá. Mais perto que isso, ele diz onde fica o waypoint e você desce a pé. Waypoint na água é recusado.
+
+Ou escolha uma rota fixa, como "De Sandy Shores pra Aeroporto de Los Santos". As pistas são o Aeroporto de Los Santos, Sandy Shores e a Pista McKenzie, em Grapeseed. Cada rota diz a distância, ou "indisponível". Peça a pé, fora de missão.
 
 - Longe da pista de saída, o mod leva você até ela, como no teleporte. Lá ele cria um avião pequeno com um piloto do jogo e põe você no banco do passageiro.
 - O piloto decola, voa bem acima dos morros do caminho e pousa. O mod fala cada fase: "Decolamos", "Começando o pouso", "Pousamos em...". Na chegada, você desce sozinho e o avião some.
@@ -526,7 +528,7 @@ GTA/                      o projeto do mod
   Segurancas/             recurso: seguranças e mordomo
   Extras/                 recurso: tumulto, aviso de fogo e bebidas
   Funcoes/                recurso: teleporte e criação de veículos
-  Voos/                   recurso: voos de avião entre pistas
+  Voos/                   recurso: voos de avião entre pistas e até o waypoint
   Menu/                   recurso: menu do mod
     MenuDoMod.cs          navegar e acompanhar itens
     MenuDoJogador.cs, MenuDoVeiculo.cs, MenuDoMundo.cs   os itens de cada menu
