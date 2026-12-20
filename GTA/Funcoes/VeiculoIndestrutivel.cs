@@ -1,12 +1,12 @@
 using GTA;
-using GTA.Native;
 
 namespace GtaAcessivel
 {
     /// <summary>
     /// Com a opção ligada, o veículo em que o jogador está não leva dano: nem
-    /// lataria amassada, nem pneu furado, nem explosão. Vale só pra ele: ao
-    /// trocar de veículo ou descer, o anterior volta ao normal. Morte, prisão,
+    /// tiro, nem fogo, nem explosão, nem pneu furado ou roda quebrada. Vale só
+    /// pra ele: ao trocar de veículo ou descer, o anterior volta a ser como era
+    /// antes (se uma missão já tinha deixado ele à prova de algo, continua). Morte, prisão,
     /// troca de personagem, cena e missão também devolvem o veículo ao normal,
     /// porque um carro de missão que não explode pode travar a missão; quando
     /// passam, ele volta a ser protegido.
@@ -15,7 +15,7 @@ namespace GtaAcessivel
     {
         private readonly Interrupcao _interrupcao = new Interrupcao();
         private Vehicle _protegido;
-        private bool _eraInvencivel;
+        private ProtecoesDoVeiculo _antes;
         private bool _estavaLigado;
         private bool _avisouPausa;
 
@@ -59,8 +59,7 @@ namespace GtaAcessivel
             if (veiculo == null || !veiculo.Exists())
                 return;
 
-            veiculo.IsInvincible = _eraInvencivel;
-            MudarDanos(veiculo, true);
+            _antes.Aplicar(veiculo);
             Log.Info("Veículo indestrutível: devolvido ao normal.");
         }
 
@@ -82,23 +81,57 @@ namespace GtaAcessivel
         private void Proteger(Vehicle veiculo)
         {
             _protegido = veiculo;
-            _eraInvencivel = veiculo.IsInvincible;
-            veiculo.IsInvincible = true;
-            MudarDanos(veiculo, false);
+            _antes = ProtecoesDoVeiculo.Ler(veiculo);
+            ProtecoesDoVeiculo.Todas.Aplicar(veiculo);
             Log.Info("Veículo indestrutível: protegendo " + veiculo.Handle + ".");
-        }
-
-        /// <summary>Invencível ainda amassa, fura pneu e explode com dano grande: cada um tem a sua chave no jogo.</summary>
-        private static void MudarDanos(Vehicle veiculo, bool podeEstragar)
-        {
-            Function.Call(Hash.SET_VEHICLE_CAN_BE_VISIBLY_DAMAGED, veiculo, podeEstragar);
-            Function.Call(Hash.SET_VEHICLE_TYRES_CAN_BURST, veiculo, podeEstragar);
-            Function.Call(Hash.SET_VEHICLE_WHEELS_CAN_BREAK, veiculo, podeEstragar);
-            Function.Call(Hash.SET_VEHICLE_ENGINE_CAN_DEGRADE, veiculo, podeEstragar);
-            Function.Call(Hash.SET_VEHICLE_EXPLODES_ON_HIGH_EXPLOSION_DAMAGE, veiculo, podeEstragar);
         }
 
         private static bool MesmoVeiculo(Vehicle a, Vehicle b) =>
             a == null ? b == null : b != null && a.Handle == b.Handle;
+    }
+
+    /// <summary>
+    /// As chaves de dano do veículo que o jogo deixa ler, pra devolver cada uma
+    /// como estava. As que o jogo não deixa ler (amassar, desgaste do motor) o
+    /// mod não toca: não teria como desfazer sem chutar o valor de antes.
+    /// </summary>
+    internal struct ProtecoesDoVeiculo
+    {
+        public bool Invencivel;
+        public bool ContraTiro;
+        public bool ContraFogo;
+        public bool ContraExplosao;
+        public bool PneuFura;
+        public bool RodaQuebra;
+
+        public static ProtecoesDoVeiculo Todas => new ProtecoesDoVeiculo
+        {
+            Invencivel = true,
+            ContraTiro = true,
+            ContraFogo = true,
+            ContraExplosao = true,
+            PneuFura = false,
+            RodaQuebra = false,
+        };
+
+        public static ProtecoesDoVeiculo Ler(Vehicle veiculo) => new ProtecoesDoVeiculo
+        {
+            Invencivel = veiculo.IsInvincible,
+            ContraTiro = veiculo.IsBulletProof,
+            ContraFogo = veiculo.IsFireProof,
+            ContraExplosao = veiculo.IsExplosionProof,
+            PneuFura = veiculo.CanTiresBurst,
+            RodaQuebra = veiculo.CanWheelsBreak,
+        };
+
+        public void Aplicar(Vehicle veiculo)
+        {
+            veiculo.IsInvincible = Invencivel;
+            veiculo.IsBulletProof = ContraTiro;
+            veiculo.IsFireProof = ContraFogo;
+            veiculo.IsExplosionProof = ContraExplosao;
+            veiculo.CanTiresBurst = PneuFura;
+            veiculo.CanWheelsBreak = RodaQuebra;
+        }
     }
 }
