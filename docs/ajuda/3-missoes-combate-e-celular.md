@@ -96,7 +96,7 @@ Embaixo fica o GTA Online. Não solte ali, e não aperte F8.
 
 ## Menu de pausa
 
-**Esc** abre, ou Start no controle. O tempo do jogo para.
+**Esc** abre, ou Start no controle. O tempo do jogo quase para. Com o celular na mão, guarde ele antes.
 
 - Esquerda e direita passam pelas abas. Enter entra, e Esc volta.
 - **Mapa:** marcadores e destino.

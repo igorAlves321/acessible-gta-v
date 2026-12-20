@@ -87,18 +87,12 @@ namespace GtaAcessivel
             }
         }
 
+        /// <summary>Uma função que falha ao encerrar não impede as outras.</summary>
         private static void EncerrarFuncoes()
         {
-            try
-            {
-                TeleporteDoJogador.Encerrar();
-                Criador.Encerrar();
-                Indestrutivel.Soltar();
-            }
-            catch (Exception ex)
-            {
-                Log.Erro("Erro ao encerrar as funções.", ex);
-            }
+            Limpeza.Tentar("o teleporte", TeleporteDoJogador.Encerrar);
+            Limpeza.Tentar("o veículo criado", Criador.Encerrar);
+            Limpeza.Tentar("a proteção do veículo indestrutível", Indestrutivel.Soltar);
         }
     }
 }

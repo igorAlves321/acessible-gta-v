@@ -4,14 +4,20 @@ using GTA.Native;
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Para o tempo do jogo enquanto o menu está aberto, como o pause de verdade
-    /// faz, só que sem congelar os scripts. Assim ninguém ataca o jogador nem o
-    /// carro anda sozinho enquanto ele mexe nas configurações.
+    /// Deixa o tempo do jogo quase parado enquanto o menu está aberto, perto do
+    /// que o pause de verdade faz, só que sem congelar os scripts. Assim ninguém
+    /// ataca o jogador nem o carro anda sozinho enquanto ele mexe nas configurações.
     /// </summary>
     internal sealed class MundoParado
     {
+        // O jogo não aceita escala zero: ele põe a menor que tem, e o mundo anda bem devagar.
         private const float Parado = 0f;
         private const float Normal = 1f;
+
+        // Uma câmera lenta de missão fica bem acima disso. Abaixo, é o próprio "quase parado"
+        // (de um menu anterior, ou de um script que não soltou), e devolver deixaria o mundo
+        // se arrastando depois de fechar o menu.
+        private const float MenorEscalaDeVerdade = 0.05f;
 
         private bool _parou;
         private float _antes;
@@ -41,8 +47,11 @@ namespace GtaAcessivel
                 return;
 
             _parou = false;
-            Game.TimeScale = _antes;
+            Game.TimeScale = EscalaValida(_antes) ? _antes : Normal;
         }
+
+        // O jogo só aceita escala até 1, e uma escala perto de zero é a do mundo quase parado.
+        private static bool EscalaValida(float escala) => escala >= MenorEscalaDeVerdade && escala <= Normal;
 
         // Cena e troca de personagem têm tempo próprio, e o jogo se perde se ele parar.
         private static bool NoMeioDeUmaCena() =>

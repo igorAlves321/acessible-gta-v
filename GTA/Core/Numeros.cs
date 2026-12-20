@@ -24,8 +24,12 @@ namespace GtaAcessivel
         }
 
         /// <summary>Anda numa lista que dá a volta: depois do último vem o primeiro, e vice-versa.</summary>
+        /// <param name="total">Pelo menos 1: numa lista vazia não há pra onde andar, e isso é erro de quem chama.</param>
         public static int AndarEmCirculo(int indice, int passo, int total)
         {
+            if (total <= 0)
+                throw new ArgumentOutOfRangeException(nameof(total), total, "Lista vazia: não dá pra andar em círculo.");
+
             return ((indice + passo) % total + total) % total;
         }
     }

@@ -27,7 +27,8 @@ namespace GtaAcessivel
             if (Game.IsMissionActive)
                 return Texto.De("Durante uma missão não dá pra repetir outra.");
 
-            if (MemoriaDoCelular.OQueOJogadorFaz != MemoriaDoCelular.FazendoNada)
+            // As duas memórias são conferidas por versão cada uma: sem a do celular, quem decide é o jogo.
+            if (MemoriaDoCelular.VersaoConhecidaDoJogo && MemoriaDoCelular.OQueOJogadorFaz != MemoriaDoCelular.FazendoNada)
                 return Texto.De("O jogo não deixa repetir missões agora.");
 
             return MemoriaDasMissoes.TemPraRepetir(_tipo) ? null : Texto.De("Ainda não há nenhuma pra repetir.");

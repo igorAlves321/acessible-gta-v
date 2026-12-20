@@ -116,7 +116,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | NumPad ponto, um toque | Fala pra onde você está virado (norte, nordeste...) |
 | NumPad ponto, dois toques | Liga ou desliga o bipe que guia até o waypoint. Sem waypoint, guia até o marcador mais perto |
 | Ctrl+NumPad asterisco | Troca o modo do assistente de direção: Desligado, Assistivo, Completo |
-| Esc, P ou Start do controle | Abre o menu de pausa, com o tempo do jogo parado e o mod lendo |
+| Esc, P ou Start do controle | Abre o menu de pausa, com o tempo do jogo quase parado e o mod lendo (com o celular na mão, não abre) |
 | NumPad Barra (/) | Um toque: o que tem em volta. Dois toques: o que tem à frente. Segurar: onde estou |
 | Ctrl+NumPad Barra | Liga e desliga o radar de bipes |
 | NumPad 7 / 9 | Menu do mod: menu anterior ou próximo |
@@ -350,7 +350,7 @@ O pause de verdade do GTA V congela o mod, e aí ele não fala nada. Por isso o 
 - Dentro dos apps ele diz o nome de cada linha: o contato, quem mandou a mensagem, o remetente e o assunto do e-mail, o ajuste com o valor ("Ringtone: Ringtone 2") e os itens da checklist. Abrir uma mensagem ou um e-mail lê o texto inteiro. Os nomes de pessoas e empresas vêm do jogo, no idioma dele.
 - Numa ligação, ele diz com quem é e lê as opções que aparecem. No serviço de emergência: "Qual serviço? Bombeiros", e as setas andam por ambulância e polícia. Nas perguntas de sim ou não, diz qual tecla responde o quê. Quando alguém liga, diz quem é. Também lê o menu que alguns contatos abrem: ligar, sair juntos ou cancelar o encontro.
 - No celular, o mod ainda não lê as páginas da Internet, a câmera e os números do progresso na checklist. Numa versão do jogo que não seja a 3889, ele avisa e diz só os números.
-- Com o menu de pausa aberto, o celular fica quieto. Com o celular na mão, o Esc é dele.
+- Com o menu de pausa aberto, o celular fica quieto. Com o celular na mão, o Esc é dele, e P e Start não abrem o menu de pausa.
 
 Desligue tudo com `LeitorDeMenuECelular: false`. Aí o Esc volta a pausar normalmente. Ctrl+NumPad 2 (teclas do mod desligadas) também devolve o Esc pro jogo.
 

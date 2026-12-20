@@ -136,8 +136,12 @@ namespace GtaAcessivel
         private int _indice;
 
         /// <param name="titulo">Em português. É traduzido na hora de falar.</param>
+        /// <param name="itens">Pelo menos um: menu vazio não tem o que falar no foco.</param>
         public MenuFalado(string titulo, params ItemDeMenu[] itens)
         {
+            if (itens == null || itens.Length == 0)
+                throw new ArgumentException("O menu \"" + titulo + "\" foi criado sem itens.", nameof(itens));
+
             _titulo = titulo;
             _itens = itens;
         }

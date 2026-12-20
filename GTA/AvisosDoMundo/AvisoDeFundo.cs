@@ -4,6 +4,7 @@ namespace GtaAcessivel
     /// Um aviso de fundo que não pode se perder. A fala de ambiente só sai com o
     /// leitor quieto e, se não sair, é descartada; aqui ela é pedida de novo a cada
     /// tentativa até sair, até ser trocada por uma mais nova ou até ficar velha.
+    /// A validade só corre com o leitor quieto: uma fala longa não faz o aviso sumir.
     /// </summary>
     internal sealed class AvisoDeFundo
     {
@@ -29,6 +30,12 @@ namespace GtaAcessivel
         {
             if (_texto == null)
                 return;
+
+            if (Fala.Ocupada)
+            {
+                _desde = agora;
+                return;
+            }
 
             if (agora - _desde > _validadeMs)
             {

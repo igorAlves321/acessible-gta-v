@@ -41,8 +41,11 @@ namespace GtaAcessivel
         }
 
         // Nem todo leitor diz se terminou, então o tempo de leitura é estimado pelo texto.
-        private const int LeituraPorLetraMs = 60;
-        private const int LeituraMaximaMs = 4000;
+        // A conta é a de uma voz rápida, como a de quem usa NVDA no dia a dia: errar pra
+        // mais segura os avisos de fundo depois que a fala já acabou. O teto fica abaixo
+        // da validade do aviso de rumo (3 s), senão uma resposta longa faria ele sumir.
+        private const int LeituraPorLetraMs = 25;
+        private const int LeituraMaximaMs = 2000;
 
         // Primeira recarga na hora; depois a espera dobra até 1 minuto, pra não travar o jogo sem leitor nenhum.
         private const int PrimeiraEsperaDaRecargaMs = 2000;
@@ -63,6 +66,7 @@ namespace GtaAcessivel
 
         private static readonly List<Pedido> Pendentes = new List<Pedido>();
         private static int _criticaAte;
+        private static int _falaAte;
         private static bool _respondendoTecla;
         private static bool _usarSapi;
         private static bool _teveLeitorDeTela;
@@ -75,7 +79,11 @@ namespace GtaAcessivel
 
         public static string LeitorDetectado { get; private set; }
 
-        /// <summary>O leitor está falando. Nem todo leitor informa isso; na dúvida, false.</summary>
+        /// <summary>
+        /// O leitor está falando. Só a voz do Windows informa isso de verdade; com
+        /// os leitores de tela (o NVDA sempre responde que não), é uma estimativa
+        /// pelo tamanho do que o mod mandou falar.
+        /// </summary>
         public static bool Ocupada => LeitorOcupado();
 
         public static void Iniciar(bool usarSapiSeNaoHouverLeitor)
@@ -189,7 +197,7 @@ namespace GtaAcessivel
                         Emitir(pedido, primeira);
                         primeira = false;
                         if (nivel == PrioridadeDaFala.Critica)
-                            _criticaAte = Relogio.Agora + Math.Min(LeituraMaximaMs, pedido.Texto.Length * LeituraPorLetraMs);
+                            _criticaAte = Relogio.Agora + TempoDeLeitura(pedido.Texto);
                     }
                 }
             }
@@ -206,6 +214,7 @@ namespace GtaAcessivel
         public static void Silenciar()
         {
             Pendentes.Clear();
+            _falaAte = 0;
             if (!Ativa)
                 return;
 
@@ -244,42 +253,78 @@ namespace GtaAcessivel
             if (!Ativa)
                 return false;
 
+            // O Tolk só sabe perguntar à voz do Windows; os leitores de tela respondem sempre "quieto".
+            if (LeitorDetectado != VozDoWindows)
+                return Relogio.Agora < _falaAte;
+
             try
             {
                 return Tolk.EstaFalando();
             }
             catch
             {
-                // Nem todo leitor informa isso; na dúvida, considera livre.
+                // Na dúvida, considera livre.
                 return false;
             }
         }
 
-        private static void Emitir(Pedido pedido, bool interromper)
+        private static int TempoDeLeitura(string texto) => Math.Min(LeituraMaximaMs, texto.Length * LeituraPorLetraMs);
+
+        /// <summary>Guarda até quando o leitor deve ficar falando: a fala que interrompe começa agora, a da fila vai pro fim.</summary>
+        private static void AnotarFalaNoAr(string texto, bool interromper)
         {
-            Emitir(pedido.Texto, interromper);
-            pedido.AoSair?.Invoke();
+            int agora = Relogio.Agora;
+            int comeco = interromper || _falaAte < agora ? agora : _falaAte;
+            _falaAte = comeco + TempoDeLeitura(texto);
         }
 
-        private static void Emitir(string texto, bool interromper)
+        private static void Emitir(Pedido pedido, bool interromper)
+        {
+            if (Emitir(pedido.Texto, interromper))
+                pedido.AoSair?.Invoke();
+        }
+
+        /// <summary>
+        /// True se a fala saiu. Sem o Tolk o mod é mudo e o log é a única saída:
+        /// aí conta como saída, senão um aviso que espera sair seria pedido e
+        /// logado de novo a cada checagem.
+        /// Com o Tolk e sem leitor que aceite, a fala recusada não vai pro log:
+        /// os avisos que esperam sair pedem de novo, e o log cresceria a cada
+        /// checagem. Só a primeira recusa seguida é anotada, com o texto.
+        /// </summary>
+        private static bool Emitir(string texto, bool interromper)
         {
             if (string.IsNullOrWhiteSpace(texto))
-                return;
+                return false;
 
-            Log.Info("Fala: " + texto);
-            if (!Ativa || TentarFalar(texto, interromper))
-                return;
+            if (!Ativa)
+            {
+                Log.Info("Fala: " + texto);
+                return true;
+            }
 
+            bool falou = TentarFalar(texto, interromper) || RecarregarETentar(texto, interromper);
+            if (falou)
+            {
+                Log.Info("Fala: " + texto);
+                AnotarFalaNoAr(texto, interromper);
+            }
+            return falou;
+        }
+
+        /// <summary>O leitor recusou a fala: recarrega o Tolk, se já deu a espera, e tenta mais uma vez.</summary>
+        private static bool RecarregarETentar(string texto, bool interromper)
+        {
             int agora = Relogio.Agora;
             if (!Recarga.PodeTentar(agora))
-                return;
+                return false;
 
             Recarga.Falhou(agora);
             Recarregar("o leitor não aceitou a fala");
-            TentarFalar(texto, interromper);
+            return TentarFalar(texto, interromper);
         }
 
-        /// <summary>False se o leitor não aceitou. Loga só a primeira falha seguida e a volta.</summary>
+        /// <summary>False se o leitor não aceitou. Loga só a primeira falha seguida, com o texto, e a volta.</summary>
         private static bool TentarFalar(string texto, bool interromper)
         {
             bool falou;
@@ -297,7 +342,7 @@ namespace GtaAcessivel
             if (falou && _falhando)
                 Log.Info("Fala: o leitor voltou a aceitar a fala.");
             else if (!falou && !_falhando)
-                Log.Erro("Fala: o leitor não aceitou a fala. Vou recarregar o Tolk.", erro);
+                Log.Erro("Fala: o leitor não aceitou \"" + texto + "\". Vou recarregar o Tolk.", erro);
 
             _falhando = !falou;
             if (falou)

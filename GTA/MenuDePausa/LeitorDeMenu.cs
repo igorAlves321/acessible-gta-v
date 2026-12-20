@@ -251,7 +251,8 @@ namespace GtaAcessivel
         {
             Function.Call(Hash.DISABLE_CONTROL_ACTION, 0, ControleEscPausa, true);
             Function.Call(Hash.DISABLE_CONTROL_ACTION, 0, ControlePausa, true);
-            if (Function.Call<bool>(Hash.IS_DISABLED_CONTROL_JUST_PRESSED, 0, ControlePausa))
+            // Com o celular na mão, P e Start não abrem nada, como o Esc.
+            if (!_celularAberto && Function.Call<bool>(Hash.IS_DISABLED_CONTROL_JUST_PRESSED, 0, ControlePausa))
                 AbrirMenuDePausaSemPausar();
         }
 
