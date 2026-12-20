@@ -173,6 +173,9 @@ Porta {0}=Door {0}
 Item pra pegar=Item to pick up
 {0} pra pegar={0} to pick up
 
+# Arredores/ItensNoChao
+Pacote=Package
+
 # Arredores/AvisoDeVeiculoVindo
 {0} vindo, {1}.={0} coming, {1}.
 Moto=Motorcycle

@@ -173,6 +173,9 @@ Porta {0}=Puerta {0}
 Item pra pegar=Objeto para recoger
 {0} pra pegar={0} para recoger
 
+# Arredores/ItensNoChao
+Pacote=Paquete
+
 # Arredores/AvisoDeVeiculoVindo
 {0} vindo, {1}.=Viene {0}, {1}.
 Moto=Moto

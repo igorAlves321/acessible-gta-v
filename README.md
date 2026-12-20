@@ -180,7 +180,7 @@ Andando a pé, o mod avisa sozinho:
 - **Lugar fechado e escada de mão**, quando você entra e sai.
 - **Profundidade**, mergulhando: "4 metros de profundidade" a cada 2 metros, e "Na superfície" quando você volta.
 - **Ladeira**, andando: "Subida", "Descida", "Subida íngreme", "Descida íngreme" e "Chão plano" quando volta ao plano. Escada também conta.
-- **Portas e itens de pegar por perto**, desligados de fábrica. Arma no chão é dita pelo nome; os outros itens, só como "Item pra pegar".
+- **Portas e itens de pegar por perto**, desligados de fábrica. Arma no chão é dita pelo nome; vida, colete, dinheiro, munição e pacote, pelo tipo ("Colete pra pegar, 4 metros, à esquerda"). Item que o mod não reconhece é "Item pra pegar".
 - **Lugares úteis**, ao passar a 40 metros: casa, loja de armas, hospital, delegacia, lojas, oficina, garagem e os outros do menu "Teleporte". Fala o nome, a distância e o lado, uma vez cada, sem interromper o leitor.
 
 No veículo, ele avisa quando a lataria, o motor ou o tanque cai abaixo de 75%, 50%, 25% e 10% ("Motor, 48%."). E, a pé ou no veículo, com estrela de procurado, diz quantos policiais e helicópteros da polícia estão por perto quando o número muda ("4 policiais por perto. 1 helicóptero da polícia.").

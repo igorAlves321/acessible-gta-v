@@ -56,11 +56,11 @@ namespace GtaAcessivel
                 FalarCoisaPerto(_itensAvisados, item, DescreverItem(item));
         }
 
-        /// <summary>O jogo diz que é um item de pegar, mas não diz qual. Só a arma dá pra reconhecer.</summary>
+        /// <summary>O jogo diz que é um item de pegar, mas não diz qual: o tipo vem do modelo.</summary>
         private static string DescreverItem(Prop item)
         {
-            string arma = ArmasNoChao.Nome(item);
-            return arma == null ? Texto.De("Item pra pegar") : Texto.De("{0} pra pegar", arma);
+            string nome = ArmasNoChao.Nome(item) ?? ItensNoChao.Nome(item);
+            return nome == null ? Texto.De("Item pra pegar") : Texto.De("{0} pra pegar", nome);
         }
 
         private static void FalarCoisaPerto(CoisasAvisadas avisadas, Prop coisa, string descricao)
