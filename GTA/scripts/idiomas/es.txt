@@ -1266,6 +1266,7 @@ Chamando {0}.=Llamando a {0}.
 Os seguranças seguem você.=Los guardaespaldas te siguen.
 Cessar fogo. Os seguranças seguem você e voltam a defender quando o perigo passar.=Alto el fuego. Los guardaespaldas te siguen y volverán a defenderte cuando pase el peligro.
 Cessar fogo. Os seguranças seguem você.=Alto el fuego. Los guardaespaldas te siguen.
+Cessar fogo.=Alto el fuego.
 O perigo passou. Os seguranças voltam a defender.=Pasó el peligro. Los guardaespaldas vuelven a defenderte.
 Os seguranças ficam aqui.=Los guardaespaldas se quedan aquí.
 Você está no ar. Desça primeiro.=Estás en el aire. Baja primero.
@@ -1287,6 +1288,7 @@ O mordomo está ocupado: {0}.=El mayordomo está ocupado: {0}.
 O mordomo está em serviço e não há outro segurança.=El mayordomo está en servicio y no hay otro guardaespaldas.
 Pare o veículo primeiro.=Para el vehículo primero.
 Você já está no limite, {0}.=Ya estás en el límite, {0}.
+Seu grupo está cheio: não cabe mais um segurança.=Tu grupo está lleno: no cabe otro guardaespaldas.
 Em missão os seguranças não vêm. Dá pra mudar na opção Ficar em missões.=En misión los guardaespaldas no vienen. Se cambia en la opción Quedarse en misiones.
 Saia da água pra chamar um segurança.=Sal del agua para llamar a un guardaespaldas.
 Você está no ar. Desça pra chamar um segurança.=Estás en el aire. Baja para llamar a un guardaespaldas.
@@ -1376,6 +1378,8 @@ Sem espaço pra trazer {0} aqui.=No hay espacio para traer a {0} aquí.
 {0}, um quarto da vida.={0}, un cuarto de vida.
 
 # Segurancas/Seguranca
+{0} ficou parado: seu grupo está cheio.={0} se quedó quieto: tu grupo está lleno.
+{0} não conseguiu seguir você e ficou parado.={0} no pudo seguirte y se quedó quieto.
 Segurança {0}=Guardaespaldas {0}
 parado no posto=quieto en su puesto
 a caminho do posto=en camino al puesto

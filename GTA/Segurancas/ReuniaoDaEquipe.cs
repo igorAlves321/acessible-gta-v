@@ -10,6 +10,15 @@ namespace GtaAcessivel
     /// </summary>
     internal sealed class ReuniaoDaEquipe
     {
+        private enum NoVeiculo
+        {
+            SemLugar,
+            Entrou,
+
+            /// <summary>O jogo não deixou ele entrar no grupo: ele já avisou e ficou onde estava.</summary>
+            ForaDoGrupo,
+        }
+
         private readonly Queue<Seguranca> _faltam = new Queue<Seguranca>();
         private VagaPraVeiculo _vaga;
         private int _trazidos;
@@ -43,10 +52,8 @@ namespace GtaAcessivel
             }
 
             Ped eu = Game.Player.Character;
-            if (_vaga == null && !EntrarNoVeiculoDe(eu, vez))
-                _vaga = new VagaPraVeiculo(eu, vez.Pessoa.Model);
-            else if (_vaga == null)
-                Chegou();
+            if (_vaga == null)
+                Embarcar(eu, vez);
             else if (_vaga.Continuar(out Vector3 lugar))
                 Colocar(vez, lugar);
             else if (_vaga.Acabou)
@@ -56,29 +63,55 @@ namespace GtaAcessivel
             }
         }
 
-        private static bool EntrarNoVeiculoDe(Ped eu, Seguranca quem)
+        /// <summary>Num banco livre do veículo do jogador; sem banco, procura um lugar em volta.</summary>
+        private void Embarcar(Ped eu, Seguranca quem)
+        {
+            switch (EntrarNoVeiculoDe(eu, quem))
+            {
+                case NoVeiculo.SemLugar:
+                    _vaga = new VagaPraVeiculo(eu, quem.Pessoa.Model);
+                    break;
+                case NoVeiculo.Entrou:
+                    Chegou();
+                    break;
+                default:
+                    Proximo();
+                    break;
+            }
+        }
+
+        private static NoVeiculo EntrarNoVeiculoDe(Ped eu, Seguranca quem)
         {
             Vehicle veiculo = Veiculos.AtualDe(eu);
             if (veiculo == null)
-                return false;
+                return NoVeiculo.SemLugar;
             if (quem.Pessoa.IsInVehicle(veiculo))
-                return true;
+                return NoVeiculo.Entrou;
 
             VehicleSeat banco = Veiculos.BancoDePassageiroLivre(veiculo);
             if (banco == VehicleSeat.None)
-                return false;
+                return NoVeiculo.SemLugar;
 
-            quem.Seguir();
+            // Fora do grupo, ele ficaria no carro sem seguir: ao descer, você o deixaria lá dentro.
+            if (!quem.Seguir())
+                return NoVeiculo.ForaDoGrupo;
+
             quem.Pessoa.SetIntoVehicle(veiculo, banco);
-            return true;
+            return NoVeiculo.Entrou;
         }
 
         private void Colocar(Seguranca quem, Vector3 lugar)
         {
+            // Fora do grupo, ele fica onde estava e não conta entre os trazidos.
+            if (!quem.Seguir())
+            {
+                Proximo();
+                return;
+            }
+
             // Também tira a pessoa do veículo em que ela estiver.
             quem.Pessoa.Task.ClearAllImmediately();
             quem.Pessoa.Position = lugar;
-            quem.Seguir();
             Chegou();
         }
 

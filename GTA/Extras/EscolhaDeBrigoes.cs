@@ -121,8 +121,7 @@ namespace GtaAcessivel
             if (pessoa.IsInCombatAgainst(jogador))
                 return true;
 
-            Relationship relacao = pessoa.GetRelationshipWithPed(jogador);
-            return relacao == Relationship.Companion || relacao == Relationship.Hate;
+            return Pessoas.GostaDe(pessoa, jogador) || pessoa.GetRelationshipWithPed(jogador) == Relationship.Hate;
         }
     }
 }

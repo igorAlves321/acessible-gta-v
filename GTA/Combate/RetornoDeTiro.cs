@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using GTA;
-using GTA.Native;
 
 namespace GtaAcessivel
 {
@@ -24,28 +22,50 @@ namespace GtaAcessivel
         // O jogo pode levar uns frames pra dizer quem matou.
         private const int EsperaPeloCulpadoMs = 500;
 
+        // O tiro na cabeça fica registrado num dos dois: SKEL_Head (31086), o osso, ou
+        // IK_Head (12844), o ponto em que a cabeça é mirada.
+        private const Bone OssoDaCabeca = Bone.SkelHead;
+        private const Bone PontoDaCabeca = Bone.IKHead;
+
+        // Quem não aparece na varredura de perto (a cada meio segundo) nem na mira há
+        // esse tempo saiu do alcance do jogador: deixa de ser vigiado, senão a lista
+        // só cresce. Folga bem maior que a espera pelo culpado, pra uma morte de longe
+        // logo depois de sair da mira ainda contar.
+        private const int EsquecerSemVerMs = 5000;
+
         private sealed class Alvo
         {
             public Ped Pessoa;
             public int UltimoDanoEm;
             public int Saude;
             public int? MorreuEm;
+            public int VistoEm;
+            public bool Encerrado;
         }
 
         private readonly Dictionary<int, Alvo> _alvos = new Dictionary<int, Alvo>();
+
+        // Reaproveitada a cada conferência, pra não alocar uma lista a cada 100 ms.
+        private readonly List<int> _saem = new List<int>();
         private int _jogador;
 
-        public void Acompanhar(IEnumerable<Ped> pessoas, Ped jogador)
+        public void Acompanhar(Ped[] pessoas, Ped jogador, int agora)
         {
             foreach (Ped pessoa in pessoas)
-                Acompanhar(pessoa, jogador);
+                Acompanhar(pessoa, jogador, agora);
         }
 
         /// <summary>Passa a vigiar quem está vivo. Dano de antes disso não conta como acerto.</summary>
-        public void Acompanhar(Ped pessoa, Ped jogador)
+        public void Acompanhar(Ped pessoa, Ped jogador, int agora)
         {
             EsquecerSeTrocou(jogador);
-            if (_alvos.ContainsKey(pessoa.Handle) || pessoa.IsDead)
+            if (_alvos.TryGetValue(pessoa.Handle, out Alvo conhecido))
+            {
+                conhecido.VistoEm = agora;
+                return;
+            }
+
+            if (pessoa.IsDead)
                 return;
 
             _alvos[pessoa.Handle] = new Alvo
@@ -53,6 +73,7 @@ namespace GtaAcessivel
                 Pessoa = pessoa,
                 UltimoDanoEm = UltimoDanoDe(jogador, pessoa, out _),
                 Saude = Saude(pessoa),
+                VistoEm = agora,
             };
         }
 
@@ -61,19 +82,25 @@ namespace GtaAcessivel
         {
             EsquecerSeTrocou(jogador);
             ResultadoDoTiro total = ResultadoDoTiro.Nada;
-            foreach (Alvo alvo in _alvos.Values.ToList())
+            foreach (KeyValuePair<int, Alvo> par in _alvos)
             {
-                if (!alvo.Pessoa.Exists())
+                Alvo alvo = par.Value;
+                if (!alvo.Pessoa.Exists() || agora - alvo.VistoEm > EsquecerSemVerMs)
                 {
-                    _alvos.Remove(alvo.Pessoa.Handle);
+                    _saem.Add(par.Key);
                     continue;
                 }
 
                 total |= ConferirDano(alvo, jogador);
                 if (alvo.Pessoa.IsDead)
                     total |= ConferirMorte(alvo, jogador, agora);
+                if (alvo.Encerrado)
+                    _saem.Add(par.Key);
             }
 
+            foreach (int handle in _saem)
+                _alvos.Remove(handle);
+            _saem.Clear();
             return total;
         }
 
@@ -109,7 +136,7 @@ namespace GtaAcessivel
                 : ResultadoDoTiro.Acerto;
         }
 
-        private ResultadoDoTiro ConferirMorte(Alvo alvo, Ped jogador, int agora)
+        private static ResultadoDoTiro ConferirMorte(Alvo alvo, Ped jogador, int agora)
         {
             int morreuEm = alvo.MorreuEm ?? agora;
             alvo.MorreuEm = morreuEm;
@@ -118,7 +145,7 @@ namespace GtaAcessivel
             if (culpado == null && agora - morreuEm < EsperaPeloCulpadoMs)
                 return ResultadoDoTiro.Nada;
 
-            _alvos.Remove(alvo.Pessoa.Handle);
+            alvo.Encerrado = true;
             return FoiOJogador(culpado, jogador) ? ResultadoDoTiro.Morte : ResultadoDoTiro.Nada;
         }
 
@@ -154,9 +181,11 @@ namespace GtaAcessivel
 
         private static bool FoiNaCabeca(Ped pessoa)
         {
-            var osso = new OutputArgument();
-            return Function.Call<bool>(Hash.GET_PED_LAST_DAMAGE_BONE, pessoa, osso)
-                && osso.GetResult<int>() == (int)Bone.SkelHead;
+            PedBone osso = pessoa.Bones.LastDamaged;
+
+            // A comparação é pelo índice do osso no corpo, que é -1 quando ele não existe:
+            // num bicho sem um dos dois, -1 igual a -1 viraria tiro na cabeça.
+            return osso.IsValid && (osso == OssoDaCabeca || osso == PontoDaCabeca);
         }
     }
 }

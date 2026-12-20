@@ -18,21 +18,42 @@ namespace GtaAcessivel
         // No GTA V a pessoa morre com a vida em 100, não em 0.
         private const int VidaDeQuemMorreu = 100;
 
+        /// <summary>Lugares de seguidor num grupo do jogo; o líder fica fora da conta.</summary>
+        public const int MaximoDeSeguidores = 7;
+
         /// <summary>O grupo do jogador, pra passar a EhCompanheiro sem perguntar ao jogo a cada pessoa.</summary>
         public static int GrupoDoJogador() => Function.Call<int>(Hash.GET_PLAYER_GROUP, Game.Player);
 
         /// <summary>Está no grupo do jogador ou gosta dele, como o Lamar numa missão.</summary>
         public static bool EhCompanheiro(Ped pessoa, Ped eu, int grupoDoJogador)
         {
-            if (Function.Call<bool>(Hash.IS_PED_GROUP_MEMBER, pessoa, grupoDoJogador))
-                return true;
+            return EstaNoGrupo(pessoa, grupoDoJogador) || GostaDe(pessoa, eu);
+        }
 
+        /// <summary>A pessoa respeita ou gosta da outra. Quem só ignora não conta.</summary>
+        public static bool GostaDe(Ped pessoa, Ped outro)
+        {
             // No Script Hook V .NET os nomes estão deslocados: Companion é "respeita",
-            // Respect é "gosta" e Like é "ignora" (veja Relationship.cs dele). Quem só
-            // ignora o jogador não é companheiro.
-            Relationship relacao = pessoa.GetRelationshipWithPed(eu);
+            // Respect é "gosta" e Like é "ignora" (veja Relationship.cs dele).
+            Relationship relacao = pessoa.GetRelationshipWithPed(outro);
             return relacao == Relationship.Companion || relacao == Relationship.Respect;
         }
+
+        /// <summary>O grupo tem os 7 seguidores que o jogo aceita, fora o líder.</summary>
+        public static bool GrupoCheio(int grupo) => SeguidoresDoGrupo(grupo) >= MaximoDeSeguidores;
+
+        /// <summary>Quantos seguem o líder do grupo (o líder não conta).</summary>
+        public static int SeguidoresDoGrupo(int grupo)
+        {
+            var existe = new OutputArgument();
+            var seguidores = new OutputArgument();
+            Function.Call(Hash.GET_GROUP_SIZE, grupo, existe, seguidores);
+            return seguidores.GetResult<int>();
+        }
+
+        /// <summary>A pessoa é membro do grupo (líder ou seguidor).</summary>
+        public static bool EstaNoGrupo(Ped pessoa, int grupo) =>
+            Function.Call<bool>(Hash.IS_PED_GROUP_MEMBER, pessoa, grupo);
 
         /// <summary>Policial, SWAT ou soldado: quem vem atrás do jogador procurado.</summary>
         public static bool EhDaLei(Ped pessoa)

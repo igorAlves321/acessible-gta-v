@@ -53,7 +53,7 @@ namespace GtaAcessivel
             Ped[] pessoas = Array.FindAll(
                 World.GetNearbyPeds(jogador, RaioDosInimigos), p => !Segurancas.EhSeguranca(p));
             _inimigos = DetectorDeInimigos.Filtrar(pessoas, jogador);
-            _retornoDeTiro.Acompanhar(pessoas, jogador);
+            _retornoDeTiro.Acompanhar(pessoas, jogador, Game.GameTime);
 
             _procurouInimigos = true;
             _procurouInimigosEm = Game.GameTime;
