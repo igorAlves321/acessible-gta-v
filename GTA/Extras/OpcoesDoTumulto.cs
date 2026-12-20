@@ -13,6 +13,17 @@ namespace GtaAcessivel
         Todos,
     }
 
+    /// <summary>O quanto cada um se empenha na briga.</summary>
+    [JsonConverter(typeof(StringEnumConverter))]
+    public enum IntensidadeDoTumulto
+    {
+        /// <summary>Como o jogo faz: cada um briga do jeito dele, e às vezes fica só no empurra-empurra.</summary>
+        Calma,
+
+        /// <summary>Mais brigas ao mesmo tempo, e cada um vai pra cima do outro.</summary>
+        Empenhada,
+    }
+
     /// <summary>As escolhas do tumulto em palavras, e o que cada uma deixa entrar.</summary>
     public static class OpcoesDoTumulto
     {
@@ -25,6 +36,18 @@ namespace GtaAcessivel
                 case QuemBriga.Todos: return Texto.De("todos");
                 default: return Texto.De("só civis");
             }
+        }
+
+        public static string Nome(IntensidadeDoTumulto intensidade)
+        {
+            return intensidade == IntensidadeDoTumulto.Empenhada ? Texto.De("multidão empenhada") : Texto.De("mais calma");
+        }
+
+        public static string Explicacao(IntensidadeDoTumulto intensidade)
+        {
+            return intensidade == IntensidadeDoTumulto.Empenhada
+                ? Texto.De("Mais brigas ao mesmo tempo, e cada um vai pra cima do outro.")
+                : Texto.De("Menos brigas, cada um do seu jeito.");
         }
 
         public static bool AceitaGangues(QuemBriga quem) => quem == QuemBriga.CivisEGangues || quem == QuemBriga.Todos;

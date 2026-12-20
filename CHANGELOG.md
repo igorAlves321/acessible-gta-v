@@ -97,6 +97,7 @@
 - Menu do mod: toda opção de ligar e desligar diz o estado assim que você passa por ela ("Aviso de cobertura: ligado. 3 de 8."), e escolher inverte e diz o estado novo. No menu "Avisos a pé", as opções passam a dizer "ligado" e "desligado" no lugar de "sim" e "não", como nos outros menus.
 - Tumulto: com ele ligado, quem atira a até 60 metros faz tocar dois estalos agudos do lado do tiro, e o mod diz quem é e onde ("Tiros: Policial, 20 metros, à esquerda"), no máximo a cada 4 segundos. A até 25 metros, o aviso corta outra fala. Você e o seu grupo não contam.
 - Tumulto: opção "Quem briga" no menu "Extras": só civis (como antes, o padrão), civis e gangues, civis e polícia, ou todos. Gente comum armada continua de fora; gangue e polícia podem entrar armadas, e policial nunca briga com policial. Com o tumulto acontecendo, a escolha vale pras brigas novas. Configuração nova: `QuemBrigaNoTumulto`.
+- Tumulto: opção "Intensidade do tumulto" no menu "Extras": mais calma (como antes, o padrão) ou multidão empenhada, com metade a mais de brigas em cada fase e cada um avançando pra brigar de perto. Quem entra no tumulto não atira mais às cegas de trás de cobertura, em nenhuma das duas. Configuração nova: `IntensidadeDoTumulto`.
 
 ## 0.1.0 (não testada no jogo)
 

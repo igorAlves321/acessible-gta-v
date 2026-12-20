@@ -21,6 +21,9 @@ namespace GtaAcessivel
         private const int SemBrigaAteAvisarMs = 25000;
 
         private const float BrigaPertoDoJogador = 10f;
+
+        /// <summary>Na intensidade empenhada cabem mais brigas em cada fase, em porcentagem.</summary>
+        private const int BrigasNaEmpenhadaPorcento = 150;
         private const float AlcanceDosXingamentos = 25f;
 
         // Falas que o próprio jogo tem, na voz de cada pessoa.
@@ -73,7 +76,7 @@ namespace GtaAcessivel
             _interrupcao.Comecar();
             _brigas.Comecar(Eu);
             _ativo = true;
-            _brigas.Manter(Eu, Opcoes.QuemBrigaNoTumulto, Fase.MaximoDeBrigas, Game.GameTime);
+            ManterBrigas(Game.GameTime);
 
             string gente = _brigas.Disponiveis.Count == 0 ? " " + Texto.De("Ninguém por perto ainda.") : "";
             Fala.Pedir(Texto.De("Tumulto começou, {0}.", DescreverFase()) + gente);
@@ -104,7 +107,7 @@ namespace GtaAcessivel
 
             if (_manutencao.Passou(agora))
             {
-                _brigas.Manter(Eu, Opcoes.QuemBrigaNoTumulto, Fase.MaximoDeBrigas, agora);
+                ManterBrigas(agora);
                 if (!calado)
                     Narrar(agora);
             }
@@ -152,6 +155,19 @@ namespace GtaAcessivel
         private string DescreverFase()
         {
             return Texto.De("fase {0} de {1}, {2}", _fase + 1, FaseDoTumulto.Todas.Length, Fase.Nome);
+        }
+
+        private void ManterBrigas(int agora)
+        {
+            _brigas.Manter(Eu, Opcoes.QuemBrigaNoTumulto, Opcoes.IntensidadeDoTumulto, MaximoDeBrigas(), agora);
+        }
+
+        private int MaximoDeBrigas()
+        {
+            int maximo = Fase.MaximoDeBrigas;
+            return Opcoes.IntensidadeDoTumulto == IntensidadeDoTumulto.Empenhada
+                ? maximo * BrigasNaEmpenhadaPorcento / 100
+                : maximo;
         }
 
         private string MotivoPraNaoComecar()

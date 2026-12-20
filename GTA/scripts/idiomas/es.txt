@@ -496,6 +496,12 @@ todos=todos
 Quem briga=Quién pelea
 Vale pras brigas que começarem daqui pra frente.=Vale para las peleas que empiecen a partir de ahora.
 
+multidão empenhada=multitud entregada
+mais calma=más tranquila
+Mais brigas ao mesmo tempo, e cada um vai pra cima do outro.=Más peleas a la vez, y cada uno va directo contra el otro.
+Menos brigas, cada um do seu jeito.=Menos peleas, cada uno a su manera.
+Intensidade do tumulto=Intensidad del disturbio
+
 # Funcoes/CriadorDeVeiculos
 Espere, ainda estou criando {0}.=Espera, todavía estoy creando {0}.
 Criando {0}.=Creando {0}.

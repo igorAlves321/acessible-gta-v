@@ -49,7 +49,7 @@ namespace GtaAcessivel
         }
 
         /// <summary>Encerra o que acabou, insiste no que não começou e abre brigas até o máximo.</summary>
-        public void Manter(Ped jogador, QuemBriga quem, int maximo, int agora)
+        public void Manter(Ped jogador, QuemBriga quem, IntensidadeDoTumulto intensidade, int maximo, int agora)
         {
             foreach (Briga briga in _brigas.ToList())
                 Conferir(briga, jogador, agora);
@@ -63,7 +63,7 @@ namespace GtaAcessivel
                 if (!EscolhaDeBrigoes.TirarDupla(Disponiveis, out Ped um, out Ped outro))
                     return;
 
-                Abrir(um, outro, agora);
+                Abrir(um, outro, intensidade == IntensidadeDoTumulto.Empenhada, agora);
             }
         }
 
@@ -104,9 +104,9 @@ namespace GtaAcessivel
             _outroLado.Remove();
         }
 
-        private void Abrir(Ped um, Ped outro, int agora)
+        private void Abrir(Ped um, Ped outro, bool empenhada, int agora)
         {
-            var briga = new Briga(um, _umLado, outro, _outroLado);
+            var briga = new Briga(um, _umLado, outro, _outroLado, empenhada);
 
             // Entra na lista antes de mexer nas pessoas, pra ser desfeita mesmo se der erro no meio.
             _brigas.Add(briga);

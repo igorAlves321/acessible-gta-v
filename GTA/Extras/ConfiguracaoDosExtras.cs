@@ -14,5 +14,8 @@ namespace GtaAcessivel
 
         /// <summary>Quem entra nas brigas do tumulto. Gangue e polícia podem estar armadas.</summary>
         public QuemBriga QuemBrigaNoTumulto { get; set; } = QuemBriga.SoCivis;
+
+        /// <summary>Empenhada: mais brigas ao mesmo tempo, e de perto.</summary>
+        public IntensidadeDoTumulto IntensidadeDoTumulto { get; set; } = IntensidadeDoTumulto.Calma;
     }
 }

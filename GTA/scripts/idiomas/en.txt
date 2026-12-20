@@ -496,6 +496,12 @@ todos=everyone
 Quem briga=Who fights
 Vale pras brigas que começarem daqui pra frente.=It applies to fights that start from now on.
 
+multidão empenhada=committed crowd
+mais calma=calmer
+Mais brigas ao mesmo tempo, e cada um vai pra cima do outro.=More fights at once, and everyone goes right at the other.
+Menos brigas, cada um do seu jeito.=Fewer fights, each in their own way.
+Intensidade do tumulto=Riot intensity
+
 # Funcoes/CriadorDeVeiculos
 Espere, ainda estou criando {0}.=Wait, I'm still creating {0}.
 Criando {0}.=Creating {0}.
