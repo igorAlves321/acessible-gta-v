@@ -42,6 +42,7 @@ namespace GtaAcessivel
             MenuDosExtras.Criar(_tumulto, _apagador, _incendios),
             new MenuDeConsumo(_consumo).Menu,
             MenuDosSegurancas.Criar(Segurancas),
+            CriarMenuDasLegendas(),
             CriarMenuDoIdioma(),
         };
 

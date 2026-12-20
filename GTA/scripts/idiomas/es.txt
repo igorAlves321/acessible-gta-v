@@ -53,6 +53,7 @@ no assistente de direção=en el asistente de conducción
 na navegação curva a curva=en la navegación giro a giro
 no leitor de menu=en el lector de menús
 ao guardar os textos do Resumo=al guardar los textos del Resumen
+na leitura das legendas=en la lectura de subtítulos
 na roda de personagens=en la rueda de personajes
 no leitor de celular=en el lector del teléfono
 no radar=en el radar
@@ -1931,10 +1932,20 @@ Portas por perto=Puertas cercanas
 Objetos por perto=Objetos cercanos
 Radar de bipes=Radar de pitidos
 Hora e data=Hora y fecha
+Ler legendas=Leer subtítulos
 O piloto automático está desligado.=El piloto automático está apagado.
 Só muda a altura voando.=La altura solo cambia volando.
 Você foi preso. Espere voltar.=Te han detenido. Espera a volver.
 Recarregar configuração=Recargar configuración
+
+# Legendas
+Ler objetivos=Leer objetivos
+Repetir a última legenda=Repetir el último subtítulo
+Leitura das legendas ligada.=Lectura de subtítulos activada.
+Leitura das legendas desligada.=Lectura de subtítulos desactivada.
+Nenhuma legenda lida ainda.=Todavía no se leyó ningún subtítulo.
+Não dá pra ler as legendas: o Script Hook V .NET é antigo.=No se pueden leer los subtítulos: el Script Hook V .NET es antiguo.
+As legendas do jogo estão desligadas, então os diálogos não são lidos. Ligue em Configurações, Tela, Legendas.=Los subtítulos del juego están desactivados, así que los diálogos no se leen. Actívalos en Ajustes, Pantalla, Subtítulos.
 
 # Textos do próprio jogo, pra quem joga com ele em outro idioma. Nomes próprios ficam de fora.
 jogo:CELL_131=Servicio de emergencias

@@ -1,0 +1,12 @@
+namespace GtaAcessivel
+{
+    /// <summary>Leitura das legendas do jogo, dentro do gtaAcessivel.json.</summary>
+    public class ConfiguracaoDasLegendas
+    {
+        /// <summary>Fala as legendas do jogo assim que aparecem: diálogos, cenas e ligações.</summary>
+        public bool Ler { get; set; } = true;
+
+        /// <summary>Fala também os objetivos da missão, que saem no mesmo lugar da tela.</summary>
+        public bool LerObjetivos { get; set; } = true;
+    }
+}

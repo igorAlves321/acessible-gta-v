@@ -114,6 +114,7 @@ dotnet build -c Release
 - `GTA/Personagens/`: `TrocaDePersonagem.cs` (fala) e `RodaDePersonagens` (lê a memória do script da roda). Versão nova do jogo é uma linha em `InicioPorVersao`.
 - `GTA/Controle/`: o menu do mod pelo controle (R3 e R1). Ação nova com tecla ganha também uma linha no `GTA/Menu/MenuDeComandos.cs`, senão quem joga no controle não chega nela.
 - `docs/ajuda/`: ensina a jogar com o mod, em linguagem simples. Mudou uma tecla ou um menu, atualize lá.
+- `GTA/Legendas/`: lê as legendas do jogo na hora em que aparecem. `NovaLegenda` decide se a linha é nova; `TextoCruDoJogo` (no `Core`) limpa e separa objetivo de diálogo.
 - `GTA/Extras/`: tumulto (opções em `OpcoesDoTumulto`), aviso de fogo, incêndios florestais e comer, beber e fumar (item novo do cardápio é uma linha em `Cardapio.cs`).
 - `GTA/Combate/`, `GTA/Arredores/` (avisos a pé), `GTA/Funcoes/` (teleporte e criar veículo) e `GTA/Menu/` (menu do mod): um recurso por pasta.
 - `GTA/ProtecaoOnline.cs`: percebe a troca pro GTA Online, fala o aviso e grava `ModSettings\gtaAcessivel-online.txt`.

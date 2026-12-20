@@ -8,16 +8,17 @@ Como jogar a história, lutar, usar o celular e mexer no menu de pausa. Leia ant
 2. Vá até lá com o piloto automático ou seguindo o bipe.
 3. Entre no marcador. A missão começa sozinha, muitas vezes com uma cena.
 
-Durante a cena, só ouça. O mod volta a falar o que importa quando ela acaba.
+Durante a cena, só ouça. O mod lê as legendas dela e volta a falar o resto quando ela acaba.
 
 ## Durante a missão
 
+- **Ouvir os diálogos:** o mod lê as legendas assim que aparecem, e também o objetivo novo. Pra isso, as legendas do jogo têm que estar ligadas: Esc, Configurações, Tela, Legendas. Ctrl+NumPad 5 liga e desliga a leitura. Perdeu uma linha? No menu **Legendas** do mod tem "Repetir a última legenda".
 - **Saber o objetivo:** aperte Esc e vá até a aba **Resumo**. Ela lê o objetivo, os últimos diálogos e as ajudas.
 - **Ir até o próximo ponto:** NumPad Mais escolhe o marcador, e NumPad asterisco leva você.
 - **Seguir alguém de carro:** escolha o marcador da pessoa e ligue o piloto. Ele persegue o carro e diz se ela está escapando. Em corrida, escolha antes o estilo "corrida" no menu "Piloto".
 - **Falhou:** o jogo oferece tentar de novo do último ponto.
 
-As legendas e os diálogos saem no idioma do jogo.
+As legendas saem no idioma do jogo. Com o jogo em português, você ouve as vozes em inglês e o mod lê a legenda em português.
 
 ## Combate
 

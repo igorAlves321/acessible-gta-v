@@ -26,6 +26,7 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Portas por perto", ListarPortasProximas),
             ItemDeMenu.Comando("Objetos por perto", ListarObjetosProximos),
             ItemDeMenu.Comando("Radar de bipes", LigarDesligarRadar, () => TextoDeEstado.LigadoOuDesligado(_config.Radar.Ligado)),
+            ItemDeMenu.Comando("Ler legendas", AlternarLeituraDeLegendas, () => TextoDeEstado.LigadoOuDesligado(Legendas.Ler)),
             ItemDeMenu.Comando("Hora e data", FalarDataEHora),
             ItemDeMenu.Comando("Recarregar configuração", RecarregarConfiguracao));
 

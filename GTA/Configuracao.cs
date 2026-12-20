@@ -58,6 +58,9 @@ namespace GtaAcessivel
         /// </summary>
         public bool LeitorDeMenuECelular { get; set; } = true;
 
+        /// <summary>Leitura das legendas do jogo.</summary>
+        public ConfiguracaoDasLegendas Legendas { get; set; } = new ConfiguracaoDasLegendas();
+
         /// <summary>Toca os sons de navegar do jogo ao andar no menu do mod.</summary>
         public bool SonsDosMenus { get; set; } = true;
 
@@ -114,6 +117,7 @@ namespace GtaAcessivel
             [Acoes.ItemAnterior] = "NumPad1",
             [Acoes.ProximoItem] = "NumPad3",
             [Acoes.EscolherItem] = "NumPad2",
+            [Acoes.AlternarLeituraDeLegendas] = "Ctrl+NumPad5",
         };
 
         /// <param name="erro">
@@ -150,6 +154,8 @@ namespace GtaAcessivel
                     lida.Segurancas = new ConfiguracaoDosSegurancas();
                 if (lida.Voos == null)
                     lida.Voos = new ConfiguracaoDosVoos();
+                if (lida.Legendas == null)
+                    lida.Legendas = new ConfiguracaoDasLegendas();
 
                 if (lida.Controle == null)
                     lida.Controle = new ConfiguracaoDoControle();
@@ -236,5 +242,6 @@ namespace GtaAcessivel
         public const string ItemAnterior = "ItemAnterior";
         public const string ProximoItem = "ProximoItem";
         public const string EscolherItem = "EscolherItem";
+        public const string AlternarLeituraDeLegendas = "AlternarLeituraDeLegendas";
     }
 }

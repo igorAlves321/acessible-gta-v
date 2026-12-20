@@ -53,6 +53,7 @@ no assistente de direção=in the driving assistant
 na navegação curva a curva=in turn-by-turn navigation
 no leitor de menu=in the menu reader
 ao guardar os textos do Resumo=while saving the texts for the Brief tab
+na leitura das legendas=in subtitle reading
 na roda de personagens=in the character wheel
 no leitor de celular=in the phone reader
 no radar=in the radar
@@ -1931,10 +1932,20 @@ Portas por perto=Nearby doors
 Objetos por perto=Nearby objects
 Radar de bipes=Beep radar
 Hora e data=Time and date
+Ler legendas=Read subtitles
 O piloto automático está desligado.=The autopilot is off.
 Só muda a altura voando.=Altitude only changes while flying.
 Você foi preso. Espere voltar.=You were arrested. Wait to come back.
 Recarregar configuração=Reload settings
+
+# Legendas
+Ler objetivos=Read objectives
+Repetir a última legenda=Repeat the last subtitle
+Leitura das legendas ligada.=Subtitle reading on.
+Leitura das legendas desligada.=Subtitle reading off.
+Nenhuma legenda lida ainda.=No subtitle read yet.
+Não dá pra ler as legendas: o Script Hook V .NET é antigo.=Can't read subtitles: Script Hook V .NET is too old.
+As legendas do jogo estão desligadas, então os diálogos não são lidos. Ligue em Configurações, Tela, Legendas.=The game's subtitles are off, so dialogue is not read. Turn them on in Settings, Display, Subtitles.
 
 # Textos do próprio jogo, pra quem joga com ele em outro idioma. Nomes próprios ficam de fora.
 jogo:CELL_131=Emergency services
