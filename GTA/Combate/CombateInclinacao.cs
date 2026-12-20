@@ -20,8 +20,18 @@ namespace GtaAcessivel
                 return;
             }
 
-            if (_leituraDaInclinacao.Passou(Game.GameTime) && _faixaDaMira.Mudou(InclinacaoDaCamera()))
-                SonsDoCombate.Inclinacao(_faixaDaMira.Faixa, Numeros.Limitar01(_config.Combate.Volume));
+            int agora = Game.GameTime;
+            if (!_leituraDaInclinacao.Passou(agora) || agora - _ultimoBipe < IntervaloMinimoEntreBipes)
+                return;
+
+            // Lida só quando pode bipar: uma mudança de faixa nunca fica sem som.
+            if (!_faixaDaMira.Mudou(InclinacaoDaCamera()))
+                return;
+
+            SonsDoCombate.Inclinacao(_faixaDaMira.Faixa, Numeros.Limitar01(_config.Combate.Volume));
+
+            // O radar e os outros bipes esperam o fim deste.
+            _ultimoBipe = agora + (int)(SonsDoCombate.DuracaoDaInclinacao * 1000f);
         }
 
         private static bool MirandoAPe() => GameplayCamera.IsAimCamActive && !Game.Player.Character.IsInVehicle();

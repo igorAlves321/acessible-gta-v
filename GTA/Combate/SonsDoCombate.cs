@@ -33,7 +33,7 @@ namespace GtaAcessivel
         private const float NotaDoHorizonte = 700f; // Hz
         private const float SemitonsPorFaixa = 2f;
         private const int FaixaMaisLonge = 9; // 90 graus, olhando reto pra cima ou pra baixo
-        private const float DuracaoDaInclinacao = 0.035f;
+        public const float DuracaoDaInclinacao = 0.035f; // segundos
         private const float VolumeDaInclinacao = 0.5f; // a nota quadrada soa mais forte que as outras
 
         private const float DuracaoDoAcerto = 0.03f;
