@@ -128,6 +128,10 @@ namespace GtaAcessivel
             if (pessoa.IsDead)
                 return;
 
+            // O jogo não deixa ler os atributos de combate, então eles voltam pro que a gente comum
+            // tem de fábrica. Gangue e polícia podem sair diferentes de como nasceram (sem lutar
+            // sempre, e sem disparar escondido, que nunca é religado). Aceito: são da rua, logo somem
+            // do mundo, e o pior que fica é alguém fugindo de briga ou atirando menos às escondidas.
             Function.Call(Hash.SET_PED_COMBAT_ATTRIBUTES, pessoa, SempreLutar, false);
             pessoa.BlockPermanentEvents = false;
             if (empenhada)
