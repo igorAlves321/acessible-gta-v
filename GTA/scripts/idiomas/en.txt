@@ -444,6 +444,13 @@ O jogo não carregou o efeito da bebida.=The game did not load the drink effect.
 alegre=tipsy
 bêbado=drunk
 muito bêbado=very drunk
+{0}. Sem efeito no jogo.={0}. No effect in the game.
+A cannabis está passando. Você está {0}.=The cannabis is wearing off. You are {0}.
+O efeito da cannabis passou.=The cannabis has worn off.
+O jogo não carregou o efeito da cannabis.=The game did not load the cannabis effect.
+relaxado=relaxed
+chapado=high
+muito chapado=very high
 
 # Extras/Extras
 no aviso de fogo=in the fire alert
@@ -695,6 +702,9 @@ Aviso de fogo=Fire alert
 # Menu/MenuDeConsumo
 Comer, beber e fumar=Eat, drink and smoke
 Embriaguez=Drunkenness
+Efeito da cannabis=Cannabis effect
+cannabis=cannabis
+sem efeito no jogo=no effect in the game
 Cortar os efeitos=Remove the effects
 Voltar aos grupos=Back to groups
 Grupos.=Groups.
@@ -724,6 +734,11 @@ Champanhe=Champagne
 Uísque=Whiskey
 Vodca=Vodka
 Tequila=Tequila
+Fumo=Smoking
+Cigarro=Cigarette
+Charuto=Cigar
+Baseado=Joint
+Bong=Bong
 
 # Personagens/TrocaDePersonagem
 GTA Online. Não solte aqui, volte pra um personagem.=GTA Online. Don't release here, go back to a character.

@@ -5,13 +5,17 @@ namespace GtaAcessivel
 {
     /// <summary>
     /// Comer, beber e fumar. Comida e bebida sem álcool devolvem um pouco da vida.
-    /// Bebida alcoólica sobe o medidor de álcool, que desce sozinho com o tempo.
+    /// Bebida alcoólica e cannabis sobem cada uma o seu medidor, que desce sozinho
+    /// com o tempo. Tabaco não tem efeito no jogo.
     /// O que mudou no personagem é desfeito na morte, prisão, troca, cena ou missão.
     /// </summary>
     public sealed class Consumo
     {
         /// <summary>Tempo de efeito que vale cada estágio de bebedeira.</summary>
         private const int MsPorEstagioDeAlcool = 120000;
+
+        /// <summary>Tempo de efeito que vale cada estágio da cannabis.</summary>
+        private const int MsPorEstagioDeCannabis = 120000;
 
         private const int IntervaloMs = 250;
 
@@ -28,11 +32,22 @@ namespace GtaAcessivel
                 Passou = "O efeito da bebida passou.",
                 Falhou = "O jogo não carregou o efeito da bebida.",
             });
+
+            Cannabis = new Intoxicacao(MsPorEstagioDeCannabis, new EfeitoDaCannabis(), new FalasDaIntoxicacao
+            {
+                Estagios = new[] { "relaxado", "chapado", "muito chapado" },
+                Nenhum = "nenhum",
+                Passando = "A cannabis está passando. Você está {0}.",
+                Passou = "O efeito da cannabis passou.",
+                Falhou = "O jogo não carregou o efeito da cannabis.",
+            });
         }
 
         public Intoxicacao Alcool { get; }
 
-        private bool AlgumEfeito => Alcool.Ativa;
+        public Intoxicacao Cannabis { get; }
+
+        private bool AlgumEfeito => Alcool.Ativa || Cannabis.Ativa;
 
         public void Consumir(Consumivel item)
         {
@@ -45,6 +60,10 @@ namespace GtaAcessivel
 
             if (item.AlcoolMs > 0)
                 Intoxicar(Alcool, item.AlcoolMs, item.Nome);
+            else if (item.CannabisMs > 0)
+                Intoxicar(Cannabis, item.CannabisMs, item.Nome);
+            else if (item.SemEfeito)
+                Fala.Pedir(Texto.De("{0}. Sem efeito no jogo.", Texto.De(item.Nome)));
             else
                 Recuperar(item);
         }
@@ -65,22 +84,26 @@ namespace GtaAcessivel
             if (_interrupcao.Motivo() != null)
             {
                 Alcool.Encerrar();
+                Cannabis.Encerrar();
                 return;
             }
 
             Alcool.Tick();
+            Cannabis.Tick();
         }
 
         /// <summary>Tira todos os efeitos sem falar.</summary>
         public void Desfazer()
         {
-            Alcool.Desfazer();
+            // Um erro no primeiro não pode deixar o segundo ligado.
+            Limpeza.Tentar("o efeito do álcool", Alcool.Desfazer);
+            Limpeza.Tentar("o efeito da cannabis", Cannabis.Desfazer);
         }
 
         private static string MotivoPraNaoConsumir(Consumivel item)
         {
-            // Bebedeira numa missão atrapalharia o que o jogo pede, e a missão desfaria tudo na hora.
-            if (item.AlcoolMs > 0 && Game.IsMissionActive)
+            // Intoxicar numa missão atrapalharia o que o jogo pede, e a missão desfaria tudo na hora.
+            if ((item.AlcoolMs > 0 || item.CannabisMs > 0) && Game.IsMissionActive)
                 return Texto.De("Agora não dá, você está numa missão.");
 
             return MomentoDoJogo.MotivoPraNaoAgir();

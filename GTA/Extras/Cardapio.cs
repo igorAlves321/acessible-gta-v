@@ -11,7 +11,7 @@ namespace GtaAcessivel
     public static class Cardapio
     {
         // Vida na escala do jogo: a barra cheia vale 100, então 25 é um quarto dela.
-        // Álcool em segundos de efeito: cada estágio de bebedeira vale dois minutos (Consumo).
+        // Álcool e cannabis em segundos de efeito: cada estágio vale dois minutos (Consumo).
         private static readonly Consumivel[] Itens =
         {
             Consumivel.Comida("Hambúrguer", 40),
@@ -34,6 +34,11 @@ namespace GtaAcessivel
             Consumivel.ComAlcool("Uísque", 120),
             Consumivel.ComAlcool("Vodca", 120),
             Consumivel.ComAlcool("Tequila", 120),
+
+            Consumivel.Tabaco("Cigarro"),
+            Consumivel.Tabaco("Charuto"),
+            Consumivel.Cannabis("Baseado", 120),
+            Consumivel.Cannabis("Bong", 240),
         };
 
         public static IEnumerable<TipoDeConsumo> Grupos => Itens.Select(item => item.Tipo).Distinct();
@@ -47,7 +52,8 @@ namespace GtaAcessivel
             {
                 case TipoDeConsumo.Comida: return "Comida";
                 case TipoDeConsumo.BebidaSemAlcool: return "Bebidas sem álcool";
-                default: return "Bebidas alcoólicas";
+                case TipoDeConsumo.BebidaAlcoolica: return "Bebidas alcoólicas";
+                default: return "Fumo";
             }
         }
     }

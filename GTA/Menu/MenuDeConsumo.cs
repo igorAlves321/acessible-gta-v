@@ -28,6 +28,7 @@ namespace GtaAcessivel
             }
 
             _itensDoTopo.Add(new ItemDeMenu("Embriaguez", consumo.Alcool.Descrever));
+            _itensDoTopo.Add(new ItemDeMenu("Efeito da cannabis", consumo.Cannabis.Descrever));
             _itensDoTopo.Add(ItemDeMenu.Comando("Cortar os efeitos", consumo.CortarEfeitos));
 
             Menu = new MenuFalado("Comer, beber e fumar", _itensDoTopo.ToArray());
@@ -56,7 +57,13 @@ namespace GtaAcessivel
         private static string QuantosItens(int quantos) =>
             quantos == 1 ? Texto.De("1 item") : Texto.De("{0} itens", quantos);
 
-        private static string DescreverEfeito(Consumivel coisa) =>
-            coisa.AlcoolMs > 0 ? Texto.De("álcool") : Texto.De("recupera vida");
+        private static string DescreverEfeito(Consumivel coisa)
+        {
+            if (coisa.AlcoolMs > 0)
+                return Texto.De("álcool");
+            if (coisa.CannabisMs > 0)
+                return Texto.De("cannabis");
+            return coisa.SemEfeito ? Texto.De("sem efeito no jogo") : Texto.De("recupera vida");
+        }
     }
 }
