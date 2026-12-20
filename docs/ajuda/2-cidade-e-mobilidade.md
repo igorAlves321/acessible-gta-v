@@ -78,6 +78,8 @@ Os sons: um tom limpo que sobe quer dizer que tem algo à frente. Um zumbido que
 
 Pra parar com segurança, use "Encostar o carro" no menu "Direção", se você está dirigindo, ou "Estacionar na vaga mais perto" no menu "Piloto", que deixa o jogo levar o carro até a beira da rua, à frente, e parar lá. NumPad asterisco cancela.
 
+De caminhão, "Engatar o reboque mais perto", no menu "Piloto", leva você até o reboque parado mais perto e engata. Se não der, o mod diz onde está o engate do reboque.
+
 ## Se algo der errado
 
 - **Carro preso:** dê ré. Se não sair, use "Desvirar veículo" ou "Reparar veículo" no menu "Funções".

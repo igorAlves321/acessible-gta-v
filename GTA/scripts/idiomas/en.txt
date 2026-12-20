@@ -660,6 +660,17 @@ O jogo ainda não carregou as ruas daqui. Tente de novo em instantes.=The game h
 Na rodovia não estaciono. Saia dela e tente de novo.=I don't park on the highway. Leave it and try again.
 Não achei vaga segura à frente. Ande mais um pouco e tente de novo.=I found no safe spot ahead. Drive a bit more and try again.
 
+# Piloto/EngatarReboque
+O caminhão quebrou.=The truck broke down.
+Este veículo não puxa reboque.=This vehicle can't tow a trailer.
+Já tem um reboque engatado.=A trailer is already hitched.
+Não achei reboque parado por perto.=I found no parked trailer nearby.
+Engatando {0}.=Hitching {0}.
+Indo até {0}, {1}.=Going to {0}, {1}.
+O reboque sumiu. Você está no controle.=The trailer is gone. You are in control.
+Reboque engatado. Você está no controle.=Trailer hitched. You are in control.
+Não consegui engatar. O engate do reboque está a {0}. Você está no controle.=I couldn't hitch. The trailer hitch is {0}. You are in control.
+
 # Piloto/EstacionarNaVaga
 Só dá pra estacionar carro, moto ou caminhão.=Only cars, motorcycles and trucks can park.
 Estacionando na beira da rua, {0}.=Parking at the side of the road, {0}.
@@ -678,6 +689,7 @@ Sente no banco do motorista primeiro.=Get in the driver's seat first.
 # Piloto/MenuDoPiloto
 Piloto=Autopilot
 Estacionar na vaga mais perto=Park at the nearest spot
+Engatar o reboque mais perto=Hitch the nearest trailer
 Evitar rodovias=Avoid highways
 Estradas de terra e estacionamentos=Dirt roads and parking lots
 

@@ -10,6 +10,7 @@ namespace GtaAcessivel
     {
         private MenuFalado CriarMenuDoPiloto() => new MenuFalado("Piloto",
             ItemDeMenu.Comando("Estacionar na vaga mais perto", EstacionarNaVagaMaisPerto),
+            ItemDeMenu.Comando("Engatar o reboque mais perto", EngatarReboqueMaisPerto),
             ItemDeMenu.Comando("Estilo do piloto de carro", TrocarEstiloDoPiloto,
                 () => EstilosDoPiloto.Nome(_config.Direcao.EstiloDoPiloto)),
             OpcaoDoPiloto("Evitar rodovias", d => d.EvitarRodovias, (d, ligado) => d.EvitarRodovias = ligado),

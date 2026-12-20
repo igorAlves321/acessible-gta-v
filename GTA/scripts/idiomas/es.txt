@@ -660,6 +660,17 @@ O jogo ainda não carregou as ruas daqui. Tente de novo em instantes.=El juego t
 Na rodovia não estaciono. Saia dela e tente de novo.=En la autopista no aparco. Sal de ella e inténtalo de nuevo.
 Não achei vaga segura à frente. Ande mais um pouco e tente de novo.=No encontré un sitio seguro adelante. Avanza un poco más e inténtalo de nuevo.
 
+# Piloto/EngatarReboque
+O caminhão quebrou.=El camión se rompió.
+Este veículo não puxa reboque.=Este vehículo no puede llevar remolque.
+Já tem um reboque engatado.=Ya hay un remolque enganchado.
+Não achei reboque parado por perto.=No encontré ningún remolque parado cerca.
+Engatando {0}.=Enganchando {0}.
+Indo até {0}, {1}.=Yendo hacia {0}, {1}.
+O reboque sumiu. Você está no controle.=El remolque desapareció. Tienes el control.
+Reboque engatado. Você está no controle.=Remolque enganchado. Tienes el control.
+Não consegui engatar. O engate do reboque está a {0}. Você está no controle.=No pude enganchar. El enganche del remolque está a {0}. Tienes el control.
+
 # Piloto/EstacionarNaVaga
 Só dá pra estacionar carro, moto ou caminhão.=Solo se pueden aparcar coches, motos o camiones.
 Estacionando na beira da rua, {0}.=Aparcando al lado de la calle, {0}.
@@ -678,6 +689,7 @@ Sente no banco do motorista primeiro.=Siéntate primero en el asiento del conduc
 # Piloto/MenuDoPiloto
 Piloto=Piloto
 Estacionar na vaga mais perto=Aparcar en el sitio más cercano
+Engatar o reboque mais perto=Enganchar el remolque más cercano
 Evitar rodovias=Evitar autopistas
 Estradas de terra e estacionamentos=Caminos de tierra y aparcamientos
 
