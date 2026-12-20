@@ -28,7 +28,7 @@ namespace GtaAcessivel
 
             // Alvo fora do raio da varredura (tiro de longe) também precisa do som de acerto.
             if (naMira != null)
-                _retornoDeTiro.Acompanhar(naMira, Game.Player.Character);
+                _retornoDeTiro.Acompanhar(naMira, Game.Player.Character, Game.GameTime);
 
             if (_config.Combate.FalarNaMira)
                 FalarDaMira(naMira);
