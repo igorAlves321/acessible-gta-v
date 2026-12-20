@@ -6,8 +6,10 @@ using GTA.Native;
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Percebe quem está com arma de fogo na mão por perto, antes de atirar. Quem
-    /// já luta contra o jogador fica de fora: esse o combate já avisa como inimigo.
+    /// Percebe quem está com arma de fogo na mão por perto, antes de atirar. Ficam de
+    /// fora quem já luta contra o jogador (o combate avisa como inimigo), os
+    /// companheiros (o grupo dele e quem gosta dele, como o Lamar numa missão) e, com
+    /// estrela, a polícia, que o aviso de inimigos já cobre.
     /// Cada pessoa é avisada uma vez enquanto segura a arma; guardou e sacou de
     /// novo, é avisada de novo.
     /// </summary>
@@ -23,11 +25,14 @@ namespace GtaAcessivel
         /// <param name="ignorar">Quem nunca conta, como os seguranças.</param>
         public List<Ped> NaoAvisados(IEnumerable<Ped> pessoas, Ped eu, Func<Ped, bool> ignorar)
         {
+            int grupoDoJogador = Function.Call<int>(Hash.GET_PLAYER_GROUP, Game.Player);
+            bool procurado = Game.Player.WantedLevel > 0;
             _armados.Clear();
             var novos = new List<Ped>();
             foreach (Ped pessoa in pessoas)
             {
-                if (!Armado(pessoa, eu) || ignorar(pessoa))
+                if (!Armado(pessoa, eu) || ignorar(pessoa) || Companheiro(pessoa, eu, grupoDoJogador)
+                    || (procurado && Pessoas.EhDaLei(pessoa)))
                     continue;
 
                 _armados.Add(pessoa.Handle);
@@ -53,6 +58,15 @@ namespace GtaAcessivel
         {
             _armados.Clear();
             _avisados.Clear();
+        }
+
+        private static bool Companheiro(Ped pessoa, Ped eu, int grupoDoJogador)
+        {
+            if (Function.Call<bool>(Hash.IS_PED_GROUP_MEMBER, pessoa, grupoDoJogador))
+                return true;
+
+            Relationship relacao = pessoa.GetRelationshipWithPed(eu);
+            return relacao == Relationship.Companion || relacao == Relationship.Respect || relacao == Relationship.Like;
         }
 
         private static bool Armado(Ped pessoa, Ped eu)
