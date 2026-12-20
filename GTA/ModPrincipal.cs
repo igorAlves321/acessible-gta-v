@@ -219,6 +219,7 @@ namespace GtaAcessivel
             EncerrarFuncoes();
             EncerrarExtras();
             EncerrarSegurancas();
+            Limpeza.Tentar("as ajudas do combate", EncerrarAjudas);
             EncerrarVoos();
             Limpeza.Tentar("a vibração do controle", PararVibracaoDaDirecao);
             Sons.PararTodos();

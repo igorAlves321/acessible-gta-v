@@ -63,6 +63,8 @@ nos avisos a pé=en los avisos a pie
 no acompanhamento do menu=en el seguimiento del menú
 no teleporte ou ao criar veículo=en el teletransporte o al crear un vehículo
 nos seguranças=en los guardaespaldas
+as ajudas do combate=las ayudas de combate
+nas ajudas do combate=en las ayudas de combate
 no bipe do mordomo=en el pitido del mayordomo
 no aviso de pessoa armada=en el aviso de persona armada
 Erro ao executar {0}.=Error al ejecutar {0}.
@@ -263,6 +265,9 @@ Aviso de cobertura=Aviso de cobertura
 Som de acerto=Sonido de impacto
 Aviso de munição=Aviso de munición
 Tom da inclinação da mira=Tono de inclinación de la mira
+Munição infinita=Munición infinita
+Jogador invencível=Jugador invencible
+Polícia ignora você=La policía te ignora
 sem leitura agora=sin lectura ahora
 nenhum=ninguno
 
@@ -733,6 +738,7 @@ Não deu pra desvirar o veículo aqui.=No se pudo enderezar el vehículo aquí.
 Vida e colete cheios.=Vida y chaleco llenos.
 Você já está sem estrelas.=Ya estás sin estrellas.
 O jogo não deixa passar de {0} agora.=El juego no deja pasar de {0} ahora.
+A polícia ignora você. Desligue isso no menu Combate pra subir o procurado.=La policía te ignora. Desactívalo en el menú Combate para subir el nivel de búsqueda.
 Procurado: {0}.=Búsqueda: {0}.
 Waypoint marcado aqui. {0}.=Punto de ruta marcado aquí. {0}.
 

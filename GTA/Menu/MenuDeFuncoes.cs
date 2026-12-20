@@ -95,6 +95,12 @@ namespace GtaAcessivel
 
         private static void MudarProcurado(int passo)
         {
+            if (passo > 0 && Configuracao.Atual.Combate.PoliciaIgnora)
+            {
+                Fala.Pedir(Texto.De("A polícia ignora você. Desligue isso no menu Combate pra subir o procurado."));
+                return;
+            }
+
             int atual = Game.Player.WantedLevel;
             int novo = atual + passo;
             if (novo < 0)

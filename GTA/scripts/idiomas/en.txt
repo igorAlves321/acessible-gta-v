@@ -63,6 +63,8 @@ nos avisos a pé=in the on-foot alerts
 no acompanhamento do menu=while tracking a menu item
 no teleporte ou ao criar veículo=while teleporting or creating a vehicle
 nos seguranças=in the bodyguards
+as ajudas do combate=the combat helpers
+nas ajudas do combate=in the combat helpers
 no bipe do mordomo=in the butler beacon
 no aviso de pessoa armada=in the armed person warning
 Erro ao executar {0}.=Error running {0}.
@@ -263,6 +265,9 @@ Aviso de cobertura=Cover alert
 Som de acerto=Hit sound
 Aviso de munição=Ammo alert
 Tom da inclinação da mira=Aim tilt tone
+Munição infinita=Infinite ammo
+Jogador invencível=Invincible player
+Polícia ignora você=Police ignore you
 sem leitura agora=no reading right now
 nenhum=none
 
@@ -733,6 +738,7 @@ Não deu pra desvirar o veículo aqui.=Could not flip the vehicle here.
 Vida e colete cheios.=Health and armor full.
 Você já está sem estrelas.=You already have no stars.
 O jogo não deixa passar de {0} agora.=The game won't go above {0} right now.
+A polícia ignora você. Desligue isso no menu Combate pra subir o procurado.=The police ignore you. Turn that off in the Combat menu to raise your wanted level.
 Procurado: {0}.=Wanted: {0}.
 Waypoint marcado aqui. {0}.=Waypoint set here. {0}.
 

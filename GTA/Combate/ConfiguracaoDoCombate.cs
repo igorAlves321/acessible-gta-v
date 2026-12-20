@@ -42,6 +42,15 @@ namespace GtaAcessivel
         /// </summary>
         public bool TomDaInclinacao { get; set; } = false;
 
+        /// <summary>Ajuda: o pente nunca esvazia. Vem desligado.</summary>
+        public bool MunicaoInfinita { get; set; } = false;
+
+        /// <summary>Ajuda: nada fere o jogador. Vem desligado.</summary>
+        public bool JogadorInvencivel { get; set; } = false;
+
+        /// <summary>Ajuda: a polícia ignora o jogador e a estrela de procurado some assim que aparece. Vem desligado.</summary>
+        public bool PoliciaIgnora { get; set; } = false;
+
         /// <summary>Volume dos sons do combate, de 0 a 1.</summary>
         public float Volume { get; set; } = 0.5f;
     }

@@ -39,6 +39,8 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 
 **Onde se proteger:** numa luta a pé, duas notas macias subindo tocam do lado de uma parede, mureta ou carro que te esconde do inimigo mais perto, e o mod diz a distância. Ande até lá e aperte Q (ou RB). No menu "Combate", "Cobertura mais próxima" repete onde ela está.
 
+**Ajudas:** no fim do menu "Combate", "Munição infinita", "Jogador invencível" e "Polícia ignora você" deixam a luta mais fácil enquanto você aprende. Vêm desligadas, continuam ligadas depois de morrer ou trocar de personagem, e escolher de novo desliga.
+
 - Q no teclado, ou RB no controle, encosta numa proteção.
 - R, ou B, recarrega. O mod avisa pente baixo.
 - No menu "Jogador", escolha Vida e Colete pra ele avisar sozinho quando mudarem.
@@ -58,7 +60,7 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 
 ## Polícia
 
-O menu "Jogador" diz quantas estrelas você tem e se a polícia perdeu você de vista. Enquanto você estiver procurado, o mod diz sozinho quantos policiais e helicópteros da polícia estão por perto quando o número muda: "4 policiais por perto. 1 helicóptero da polícia." Desliga em "Polícia por perto", no menu "Avisos a pé". Pra despistar, saia da área e fique longe dela até as estrelas sumirem. O piloto no estilo "corrida" ajuda a fugir. No menu "Funções", "Baixar nível de procurado" tira estrelas.
+O menu "Jogador" diz quantas estrelas você tem e se a polícia perdeu você de vista. Enquanto você estiver procurado, o mod diz sozinho quantos policiais e helicópteros da polícia estão por perto quando o número muda: "4 policiais por perto. 1 helicóptero da polícia." Desliga em "Polícia por perto", no menu "Avisos a pé". Pra despistar, saia da área e fique longe dela até as estrelas sumirem. O piloto no estilo "corrida" ajuda a fugir. No menu "Funções", "Baixar nível de procurado" tira estrelas. Pra polícia nem vir, ligue "Polícia ignora você" no menu "Combate".
 
 ## Tumulto
 

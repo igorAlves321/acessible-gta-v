@@ -9,6 +9,7 @@ namespace GtaAcessivel
     /// - CombateCobertura.cs: onde se proteger do inimigo mais perto.
     /// - CombateTiros.cs: os sons de acerto e os avisos de munição.
     /// - CombateInclinacao.cs: o bipe da inclinação da mira.
+    /// - CombateAjudas.cs: munição infinita, invencível e polícia que ignora.
     /// - MenuDoCombate.cs: o estado do combate e as opções.
     /// </summary>
     public partial class ModPrincipal
@@ -24,6 +25,7 @@ namespace GtaAcessivel
             new ParteDoTick("no combate: som de acerto", TickRetornoDeTiro),
             new ParteDoTick("no combate: munição", TickMunicao),
             new ParteDoTick("no combate: inclinação da mira", TickInclinacaoDaMira),
+            new ParteDoTick("nas ajudas do combate", TickAjudas),
         };
 
         /// <summary>Chamado a cada tick pelo ModPrincipal, depois do radar.</summary>
