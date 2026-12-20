@@ -67,13 +67,37 @@ namespace GtaAcessivel
                         continue;
                 }
 
-                if (!Enum.TryParse(nome, true, out Keys parteTecla))
+                if (!NomeDeTecla(nome, out Keys parteTecla))
                     return false;
 
                 tecla |= parteTecla;
             }
 
             return (tecla & Keys.KeyCode) != Keys.None;
+        }
+
+        /// <summary>
+        /// Só aceita o nome de uma tecla ("NumPad5", "F2"). O Enum.TryParse também
+        /// aceita número ("5") e lista ("A, B") e devolve uma tecla que ninguém escreveu.
+        /// </summary>
+        private static bool NomeDeTecla(string nome, out Keys tecla)
+        {
+            tecla = Keys.None;
+            if (nome.Length == 0 || nome.Contains(",") || SoDigitos(nome))
+                return false;
+
+            return Enum.TryParse(nome, true, out tecla) && Enum.IsDefined(typeof(Keys), tecla);
+        }
+
+        private static bool SoDigitos(string texto)
+        {
+            foreach (char letra in texto)
+            {
+                if (!char.IsDigit(letra))
+                    return false;
+            }
+
+            return true;
         }
     }
 }

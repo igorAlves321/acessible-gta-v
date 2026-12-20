@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Teclas no `gtaAcessivel.json`: um número solto ("5") ou uma lista com vírgula agora é recusado como tecla inválida e anotado no log, como um nome errado. Antes virava uma tecla que ninguém escolheu.
 - Sons `.wav` do mod: se um arquivo falta na pasta `sons` ou o som não toca, o mod diz uma vez ("Falta o som alvo na pasta do mod. Veja o log." ou "Os sons do mod não vão tocar. Veja o log."), em vez de só anotar no log. Hoje nenhum recurso toca `.wav`, então isso ainda não é ouvido.
 - Marcadores escondidos: os lugares úteis (o aviso a pé e o menu de teleporte) e o "Marcador perto" do mapa do menu de pausa deixam de falar marcadores que o jogo não mostra. O mapa também deixa de falar os que só aparecem no minimapa. Por dentro, a conferência foi pro `Core` (`ExibicaoDoMarcador`).
 - Falas de fundo com o NVDA (e outros leitores de tela): o NVDA não diz ao mod se ainda está falando, então os avisos que esperam o leitor ficar quieto (rua, bairro, rumo, portas, itens, lugares úteis, comentários do tumulto) podiam cortar ou atropelar a última fala. Agora o mod estima pelo tamanho do texto até quando a última fala dura e espera esse tempo. Com a voz do Windows, continua perguntando a ela. As falas comuns e as críticas não esperam nada a mais. E um aviso de fundo que o leitor recusou não é mais dado como dito: ele é pedido de novo.
