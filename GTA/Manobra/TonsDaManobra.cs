@@ -8,6 +8,8 @@ namespace GtaAcessivel
     /// - agudo com o alvo à frente, grave com ele atrás;
     /// - mais rápido quanto mais perto;
     /// - centrado, ganha uma segunda nota mais alta logo depois;
+    /// - com um veículo alvo andando, a nota sobe se você precisa acelerar pra
+    ///   acompanhar ele e desce se precisa frear;
     /// - no ponto, um acorde calmo de vez em quando, pra saber que é só parar.
     ///
     /// Onda triangular, diferente do bipe do alvo (seno), pra não confundir os dois.
@@ -20,6 +22,10 @@ namespace GtaAcessivel
         private const float DuracaoS = 0.05f;
         private const float AtrasoDaSegundaNotaS = 0.07f;
         private const float Volume = 0.3f;
+
+        // Nota que desliza precisa durar mais pra ser ouvida subindo ou descendo.
+        private const float DuracaoDeslizandoS = 0.1f;
+        private const float DeslizeDeVelocidade = 1.25f;
 
         // Lado do fone no máximo a partir desses metros de lado.
         private const float LadoCheioM = 3f;
@@ -50,7 +56,11 @@ namespace GtaAcessivel
 
             float nota = medida.Frente >= 0f ? NotaAFrenteHz : NotaAtrasHz;
             float lado = Numeros.Limitar(medida.Lado / LadoCheioM, -1f, 1f);
-            Tons.Tocar(new Tom { Frequencia = nota, Duracao = DuracaoS, Volume = Volume, Lado = lado, Onda = FormaDeOnda.Triangulo });
+            Tons.Tocar(new Tom
+            {
+                Frequencia = nota, FrequenciaFinal = nota * Deslize(medida), Duracao = Deslizando(medida) ? DuracaoDeslizandoS : DuracaoS,
+                Volume = Volume, Lado = lado, Onda = FormaDeOnda.Triangulo,
+            });
 
             if (Math.Abs(medida.Lado) < FalaDaManobra.CentradoM)
                 Tons.Tocar(new Tom
@@ -61,6 +71,17 @@ namespace GtaAcessivel
 
             int intervalo = (int)(IntervaloMinimoMs + medida.Distancia * MsPorMetro);
             _proximoEm = agora + Numeros.Limitar(intervalo, IntervaloMinimoMs, IntervaloMaximoMs);
+        }
+
+        private static bool Deslizando(MedidaDaManobra medida) =>
+            medida.AlvoAndando && Math.Abs(medida.VelocidadeRelativa) >= FalaDaManobra.MesmaVelocidadeMs;
+
+        /// <summary>Mais lento que o alvo: sobe (acelere). Mais rápido: desce (freie).</summary>
+        private static float Deslize(MedidaDaManobra medida)
+        {
+            if (!Deslizando(medida))
+                return 1f;
+            return medida.VelocidadeRelativa < 0f ? DeslizeDeVelocidade : 1f / DeslizeDeVelocidade;
         }
 
         private static void TocarNoPonto()

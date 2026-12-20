@@ -46,8 +46,22 @@ namespace GtaAcessivel
 
         public TipoDoAlvoDaManobra Tipo { get; }
 
-        /// <summary>O veículo do alvo, ou null se ele não é um veículo.</summary>
-        public Vehicle Veiculo => _entidade as Vehicle;
+        /// <summary>
+        /// O veículo a medir, ou null se o alvo não é um veículo. Se ele puxa um reboque,
+        /// é o reboque: a rampa do caminhão-cegonha e a porta do baú ficam atrás dele.
+        /// </summary>
+        public Vehicle VeiculoDaMedida()
+        {
+            if (!(_entidade is Vehicle veiculo))
+                return null;
+
+            int reboque = Veiculos.ReboqueDe(veiculo);
+            if (reboque == 0)
+                return veiculo;
+
+            var doReboque = Entity.FromHandle(reboque) as Vehicle;
+            return doReboque != null && doReboque.Exists() ? doReboque : veiculo;
+        }
 
         /// <summary>Alvo de um marcador do mapa: segue a pessoa ou o veículo dele, se tiver.</summary>
         public static AlvoDaManobra DoMarcador(Blip marcador, string nome)

@@ -887,6 +887,13 @@ No ponto. Pare.=En el punto. Frena.
 No ponto.=En el punto.
 Dê ré com {0}.=Da marcha atrás con {0}.
 Dê ré com {0}, virando com {1}.=Da marcha atrás con {0}, girando con {1}.
+virado ao contrário=al revés
+torto {0} graus pra direita=torcido {0} grados a la derecha
+torto {0} graus pra esquerda=torcido {0} grados a la izquierda
+mesma velocidade=misma velocidad
+{0} mais rápido={0} más rápido
+{0} mais devagar={0} más lento
+Chegou: {0}.=Llegaste: {0}.
 
 # Menu/Acompanhamento
 Erro ao ler {0}. Parei de acompanhar=Error al leer {0}. Dejé de seguirlo

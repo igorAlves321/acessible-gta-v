@@ -887,6 +887,13 @@ No ponto. Pare.=On the spot. Stop.
 No ponto.=On the spot.
 Dê ré com {0}.=Reverse with {0}.
 Dê ré com {0}, virando com {1}.=Reverse with {0}, turning with {1}.
+virado ao contrário=facing the other way
+torto {0} graus pra direita={0} degrees off to the right
+torto {0} graus pra esquerda={0} degrees off to the left
+mesma velocidade=same speed
+{0} mais rápido={0} faster
+{0} mais devagar={0} slower
+Chegou: {0}.=Arrived: {0}.
 
 # Menu/Acompanhamento
 Erro ao ler {0}. Parei de acompanhar=Error reading {0}. I stopped tracking it
