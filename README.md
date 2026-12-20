@@ -143,7 +143,8 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.
 - **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo.
 - **Seguranças:** chamar e comandar seguranças, e o mordomo, que traz um veículo ou dirige pra você (veja a parte deles abaixo).
-- **Extras:** começar e parar um tumulto, ver a situação dele, achar e apagar fogo, e tomar refrigerante ou cerveja (veja a parte deles abaixo).
+- **Extras:** começar e parar um tumulto, ver a situação dele, e achar e apagar fogo (veja a parte deles abaixo).
+- **Comer, beber e fumar:** um cardápio por grupo, o nível da bebedeira e da cannabis, e cortar os efeitos (veja a parte dele abaixo).
 - **Funções:** reparar e desvirar o veículo, encher vida e colete, subir e baixar o nível de procurado, marcar waypoint onde você está.
 
 Andar e escolher tocam os sons dos menus do jogo. Desligue com `SonsDosMenus: false`.
@@ -213,7 +214,16 @@ O radar bipa os seguranças como pessoas, porque eles ocupam espaço de verdade.
 
 **Fogo:** o mod avisa fogo por perto, com lado e distância, e quando você ou o seu veículo está queimando. Três estalos graves tocam do lado do fogo. "Apagar fogo em volta" apaga tudo em 30 metros. O aviso pode ser desligado no menu.
 
-**Bebidas:** refrigerante recupera um pouco da vida. Cerveja faz o personagem cambalear por um minuto cada, até três. "Cortar efeito da bebida" acaba na hora.
+### Comer, beber e fumar
+
+Menu próprio, logo depois do Extras. Os primeiros itens são os grupos: comida, bebidas sem álcool, bebidas alcoólicas e fumo. NumPad 2 abre o grupo, NumPad 1 e 3 andam nas coisas dele, NumPad 2 consome. "Voltar aos grupos" é o último item. Cada coisa diz o que faz: "Cerveja: álcool", "Hambúrguer: recupera vida".
+
+- **Comida e bebida sem álcool** devolvem um pouco da vida e dizem quanto ficou: "Hambúrguer. Vida: 85%". Com a vida cheia, o mod avisa e não consome.
+- **Bebida alcoólica** sobe o medidor de álcool, que desce sozinho com o tempo. Ele tem os três estágios de bebedeira do próprio jogo: alegre, bêbado e muito bêbado, cada um com o andar cambaleante do jogo e a câmera balançando. Cada estágio vale 2 minutos: uma cerveja soma 1 minuto, vinho e champanhe 1 minuto e meio, e uísque, vodca e tequila 2 minutos. O máximo é 6 minutos. O mod fala ao beber ("Cerveja. Você está alegre"), a cada estágio que cai e quando passa. Não dá pra beber numa missão.
+- **Fumo:** baseado e bong sobem o medidor de cannabis, separado do de álcool, com três estágios: relaxado, chapado e muito chapado. Cada estágio vale 2 minutos; o baseado soma 2 e o bong 4. Liga um efeito de tela de droga do jogo e fala igual ao álcool: ao fumar, a cada estágio que cai e quando passa. Não dá numa missão. Cigarro e charuto não têm efeito no jogo, e o mod diz isso.
+- **Animação:** a pé e parado, bebidas e fumo fazem o personagem beber ou fumar com a animação do próprio jogo, por uns 8 segundos: cigarro e charuto com a de fumar cigarro, baseado e bong com a de fumar maconha. Andar corta na hora. Comida, e tudo dentro de veículo, nadando ou mirando, vai sem animação. O efeito vale do mesmo jeito.
+- **Embriaguez** e **Efeito da cannabis** dizem o estágio de cada medidor e quanto falta pra passar. Escolha pra acompanhar.
+- **Cortar os efeitos** acaba com tudo na hora. Morte, prisão, troca de personagem, cena e missão também cortam.
 
 ### Piloto automático
 
@@ -507,7 +517,7 @@ GTA/                      o projeto do mod
   Combate/                recurso: inimigos, mira, acertos e munição
   Arredores/              recurso: avisos a pé (queda, água, veículo vindo, portas)
   Segurancas/             recurso: seguranças e mordomo
-  Extras/                 recurso: tumulto, aviso de fogo e bebidas
+  Extras/                 recurso: tumulto, aviso de fogo, e comer, beber e fumar
   Funcoes/                recurso: teleporte e criação de veículos
   Menu/                   recurso: menu do mod
     MenuDoMod.cs          navegar e acompanhar itens

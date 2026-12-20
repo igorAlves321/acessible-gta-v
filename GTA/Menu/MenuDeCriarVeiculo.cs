@@ -38,23 +38,23 @@ namespace GtaAcessivel
 
         private readonly CriadorDeVeiculos _criador;
         private readonly ListaDeModelos _modelos = new ListaDeModelos();
-        private readonly ItemDeMenu[] _itensDasCategorias;
+        private readonly MenuDeGrupos _grupos;
         private int _categoriaAberta;
 
         public MenuDeCriarVeiculo(CriadorDeVeiculos criador)
         {
             _criador = criador;
-            _itensDasCategorias = new ItemDeMenu[Categorias.Length];
+            var itensDasCategorias = new ItemDeMenu[Categorias.Length];
             for (int i = 0; i < Categorias.Length; i++)
             {
                 int indice = i;
-                _itensDasCategorias[i] = ItemDeMenu.Comando(Categorias[i].Value, () => Abrir(indice));
+                itensDasCategorias[i] = ItemDeMenu.Comando(Categorias[i].Value, () => Abrir(indice));
             }
 
-            Menu = new MenuFalado("Criar veículo", _itensDasCategorias);
+            _grupos = new MenuDeGrupos("Criar veículo", itensDasCategorias, "Voltar às categorias", "Categorias.");
         }
 
-        public MenuFalado Menu { get; }
+        public MenuFalado Menu => _grupos.Menu;
 
         /// <summary>Continua a montar a lista da categoria escolhida, se houver uma.</summary>
         public void Tick()
@@ -86,17 +86,8 @@ namespace GtaAcessivel
 
             List<ItemDeMenu> itens = modelos.ConvertAll(
                 modelo => ItemDeMenu.Comando(() => modelo.Nome, () => _criador.Criar(modelo)));
-            itens.Add(ItemDeMenu.Comando("Voltar às categorias", VoltarAsCategorias));
-
-            Menu.TrocarItens(itens);
             string quantos = modelos.Count == 1 ? Texto.De("1 modelo") : Texto.De("{0} modelos", modelos.Count);
-            Fala.Pedir(nome + ", " + quantos + ". " + Menu.DescreverItemAtual());
-        }
-
-        private void VoltarAsCategorias()
-        {
-            Menu.TrocarItens(_itensDasCategorias, _categoriaAberta);
-            Fala.Pedir(Texto.De("Categorias.") + " " + Menu.DescreverItemAtual());
+            _grupos.Mostrar(_categoriaAberta, itens, nome + ", " + quantos);
         }
 
         private static KeyValuePair<VehicleClass, string> Categoria(VehicleClass classe, string nome)

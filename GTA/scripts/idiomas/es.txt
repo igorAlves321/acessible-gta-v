@@ -429,13 +429,13 @@ Você não está mais no fogo.=Ya no estás en el fuego.
 Você está pegando fogo!=¡Estás en llamas!
 Seu veículo está pegando fogo e pode explodir!=¡Tu vehículo está en llamas y puede explotar!
 
-# Extras/Bebida
+# Extras/Consumo
+{0}. Você está {1}.={0}. Estás {1}.
+{0}. Vida: {1}.={0}. Vida: {1}.
+Efeitos cortados.=Efectos quitados.
+Nada fazendo efeito agora.=Nada está haciendo efecto ahora.
 Sua vida já está cheia.=Tu vida ya está llena.
-Refrigerante. Vida: {0}.=Refresco. Vida: {0}.
 Agora não dá, você está numa missão.=Ahora no se puede, estás en una misión.
-Cerveja. Você está {0}.=Cerveza. Estás {0}.
-Efeito da bebida cortado.=Efecto de la bebida quitado.
-Você já está sóbrio.=Ya estás sobrio.
 sóbrio=sobrio
 {0}, passa em {1} segundos={0}, pasa en {1} segundos
 O efeito da bebida passou.=Pasó el efecto de la bebida.
@@ -444,11 +444,18 @@ O jogo não carregou o efeito da bebida.=El juego no cargó el efecto de la bebi
 alegre=alegre
 bêbado=borracho
 muito bêbado=muy borracho
+{0}. Sem efeito no jogo.={0}. Sin efecto en el juego.
+A cannabis está passando. Você está {0}.=El cannabis está pasando. Estás {0}.
+O efeito da cannabis passou.=Pasó el efecto del cannabis.
+O jogo não carregou o efeito da cannabis.=El juego no cargó el efecto del cannabis.
+relaxado=relajado
+chapado=colocado
+muito chapado=muy colocado
 
 # Extras/Extras
 no aviso de fogo=en el aviso de fuego
 no tumulto=en el disturbio
-no efeito da bebida=en el efecto de la bebida
+no efeito do que você consumiu=en el efecto de lo que consumiste
 ao apagar o fogo=al apagar el fuego
 
 # Extras/FaseDoTumulto
@@ -748,10 +755,47 @@ Briga mais perto=Pelea más cercana
 Fogo mais perto=Fuego más cercano
 Apagar fogo em volta=Apagar el fuego alrededor
 Aviso de fogo=Aviso de fuego
-Tomar refrigerante=Tomar refresco
-Tomar cerveja=Tomar cerveza
+
+# Menu/MenuDeConsumo
+Comer, beber e fumar=Comer, beber y fumar
 Embriaguez=Embriaguez
-Cortar efeito da bebida=Quitar el efecto de la bebida
+Efeito da cannabis=Efecto del cannabis
+cannabis=cannabis
+sem efeito no jogo=sin efecto en el juego
+Cortar os efeitos=Quitar los efectos
+Voltar aos grupos=Volver a los grupos
+Grupos.=Grupos.
+1 item=1 artículo
+{0} itens={0} artículos
+álcool=alcohol
+recupera vida=recupera vida
+
+# Extras/Cardapio
+Comida=Comida
+Bebidas sem álcool=Bebidas sin alcohol
+Bebidas alcoólicas=Bebidas alcohólicas
+Hambúrguer=Hamburguesa
+Cachorro-quente=Perrito caliente
+Fatia de pizza=Porción de pizza
+Taco=Taco
+Batata frita=Papas fritas
+Rosquinha=Dona
+Barra de chocolate=Barra de chocolate
+Refrigerante=Refresco
+Energético=Bebida energética
+Suco de laranja=Jugo de naranja
+Café=Café
+Cerveja=Cerveza
+Vinho=Vino
+Champanhe=Champán
+Uísque=Whisky
+Vodca=Vodka
+Tequila=Tequila
+Fumo=Fumar
+Cigarro=Cigarrillo
+Charuto=Puro
+Baseado=Porro
+Bong=Bong
 
 # Personagens/TrocaDePersonagem
 GTA Online. Não solte aqui, volte pra um personagem.=GTA Online. No sueltes aquí, vuelve a un personaje.

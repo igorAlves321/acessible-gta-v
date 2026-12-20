@@ -46,8 +46,6 @@ namespace GtaAcessivel
         private const int TempoSemChegarMaisPertoMs = 180000;
         private const float AvancoMinimo = 10f;
 
-        private const float AlavancaMexida = 0.3f;
-
         private readonly DetectorDeParado _parado = new DetectorDeParado(TempoParadoMs);
         private readonly Tentativas _tentativas = new Tentativas(TentativasNoMesmoLugar);
         private readonly VigiaDeAvanco _avanco = new VigiaDeAvanco(TempoSemChegarMaisPertoMs, AvancoMinimo);
@@ -239,8 +237,7 @@ namespace GtaAcessivel
 
         private static bool JogadorQuerAndar()
         {
-            return Math.Abs(Game.GetControlValueNormalized(Control.MoveLeftRight)) > AlavancaMexida
-                || Math.Abs(Game.GetControlValueNormalized(Control.MoveUpDown)) > AlavancaMexida
+            return ControlesDoJogador.MexeuPraAndar()
                 || Game.IsControlPressed(Control.Jump)
                 || Game.IsControlPressed(Control.Enter);
         }

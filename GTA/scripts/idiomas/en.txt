@@ -429,13 +429,13 @@ Você não está mais no fogo.=You are no longer on fire.
 Você está pegando fogo!=You are on fire!
 Seu veículo está pegando fogo e pode explodir!=Your vehicle is on fire and may explode!
 
-# Extras/Bebida
+# Extras/Consumo
+{0}. Você está {1}.={0}. You are {1}.
+{0}. Vida: {1}.={0}. Health: {1}.
+Efeitos cortados.=Effects removed.
+Nada fazendo efeito agora.=Nothing is taking effect right now.
 Sua vida já está cheia.=Your health is already full.
-Refrigerante. Vida: {0}.=Soda. Health: {0}.
 Agora não dá, você está numa missão.=Not now, you are on a mission.
-Cerveja. Você está {0}.=Beer. You are {0}.
-Efeito da bebida cortado.=Drink effect removed.
-Você já está sóbrio.=You are already sober.
 sóbrio=sober
 {0}, passa em {1} segundos={0}, wears off in {1} seconds
 O efeito da bebida passou.=The drink has worn off.
@@ -444,11 +444,18 @@ O jogo não carregou o efeito da bebida.=The game did not load the drink effect.
 alegre=tipsy
 bêbado=drunk
 muito bêbado=very drunk
+{0}. Sem efeito no jogo.={0}. No effect in the game.
+A cannabis está passando. Você está {0}.=The cannabis is wearing off. You are {0}.
+O efeito da cannabis passou.=The cannabis has worn off.
+O jogo não carregou o efeito da cannabis.=The game did not load the cannabis effect.
+relaxado=relaxed
+chapado=high
+muito chapado=very high
 
 # Extras/Extras
 no aviso de fogo=in the fire alert
 no tumulto=in the riot
-no efeito da bebida=in the drink effect
+no efeito do que você consumiu=in the effect of what you consumed
 ao apagar o fogo=while putting out the fire
 
 # Extras/FaseDoTumulto
@@ -748,10 +755,47 @@ Briga mais perto=Nearest fight
 Fogo mais perto=Nearest fire
 Apagar fogo em volta=Put out nearby fire
 Aviso de fogo=Fire alert
-Tomar refrigerante=Drink soda
-Tomar cerveja=Drink beer
+
+# Menu/MenuDeConsumo
+Comer, beber e fumar=Eat, drink and smoke
 Embriaguez=Drunkenness
-Cortar efeito da bebida=Remove drink effect
+Efeito da cannabis=Cannabis effect
+cannabis=cannabis
+sem efeito no jogo=no effect in the game
+Cortar os efeitos=Remove the effects
+Voltar aos grupos=Back to groups
+Grupos.=Groups.
+1 item=1 item
+{0} itens={0} items
+álcool=alcohol
+recupera vida=restores health
+
+# Extras/Cardapio
+Comida=Food
+Bebidas sem álcool=Soft drinks
+Bebidas alcoólicas=Alcoholic drinks
+Hambúrguer=Burger
+Cachorro-quente=Hot dog
+Fatia de pizza=Slice of pizza
+Taco=Taco
+Batata frita=Fries
+Rosquinha=Donut
+Barra de chocolate=Chocolate bar
+Refrigerante=Soda
+Energético=Energy drink
+Suco de laranja=Orange juice
+Café=Coffee
+Cerveja=Beer
+Vinho=Wine
+Champanhe=Champagne
+Uísque=Whiskey
+Vodca=Vodka
+Tequila=Tequila
+Fumo=Smoking
+Cigarro=Cigarette
+Charuto=Cigar
+Baseado=Joint
+Bong=Bong
 
 # Personagens/TrocaDePersonagem
 GTA Online. Não solte aqui, volte pra um personagem.=GTA Online. Don't release here, go back to a character.

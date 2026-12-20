@@ -93,7 +93,8 @@ Pra trocar os botões, mude `Atalho` em `Controle`, no arquivo de configuração
 - **Teleporte:** waypoint, marcador, casa, loja de armas, oficina, hospital e outros.
 - **Criar veículo:** escolha a categoria e depois o modelo.
 - **Funções:** reparar e desvirar o veículo, encher vida e colete, nível de procurado, marcar waypoint aqui.
-- **Extras:** tumulto, fogo e bebidas.
+- **Extras:** tumulto e fogo.
+- **Comer, beber e fumar:** comida, bebidas, fumo, o nível da bebedeira e da cannabis, e cortar os efeitos.
 - **Seguranças:** chamar seguranças e o mordomo.
 - **Idioma:** português, inglês, espanhol ou o do Windows.
 
