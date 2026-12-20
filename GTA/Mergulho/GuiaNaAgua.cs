@@ -9,9 +9,9 @@ namespace GtaAcessivel
     /// <summary>
     /// Guia debaixo d'água, nadando ou de submarino.
     ///
-    /// - Ctrl+NumPad 9, um toque: profundidade, distância do fundo, ar que sobra e
+    /// - Ctrl+NumPad 8 debaixo d'água (TeclasPorSituacao), um toque: profundidade, distância do fundo, ar que sobra e
     ///   onde fica o alvo (marcador seguido, waypoint ou objetivo), com a altura.
-    /// - Ctrl+NumPad 9, dois toques: liga ou desliga o bipe que guia até o alvo.
+    /// - Ctrl+NumPad 8, dois toques: liga ou desliga o bipe que guia até o alvo.
     /// - Sozinho: avisa o ar (metade, um quarto, acabando), o fundo chegando perto e,
     ///   no submarino, a profundidade de 5 em 5 metros e quando passa do limite dele.
     /// </summary>
@@ -138,7 +138,7 @@ namespace GtaAcessivel
                 _avisouFundoPerto = false;
         }
 
-        /// <summary>Ctrl+NumPad 9. Um toque: como está o mergulho. Dois toques: bipe até o alvo.</summary>
+        /// <summary>Ctrl+NumPad 8 debaixo d'água. Um toque: como está o mergulho. Dois toques: bipe até o alvo.</summary>
         private void GuiaNaAguaNaTecla()
         {
             if (_toqueNaAgua.Apertou(Relogio.Agora))

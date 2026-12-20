@@ -136,19 +136,13 @@ namespace GtaAcessivel
             [Acoes.LevarCarroPraRua] = "Ctrl+NumPad4",
             [Acoes.OndeFicaOObjetivo] = "Ctrl+Decimal",
             [Acoes.RepetirTelaDeFalha] = "Ctrl+NumPad1",
-            [Acoes.OQueEstaNaVista] = "Ctrl+NumPad8",
-            [Acoes.TrocarAlvoDaMira] = "Ctrl+NumPad8",
-            [Acoes.SituacaoOuTonsDeVoo] = "Ctrl+NumPad8",
-            [Acoes.ManobraDeVooDePrecisao] = "Ctrl+NumPad9",
+            [Acoes.VistaOuSituacao] = "Ctrl+NumPad8",
+            [Acoes.ManobraDeVooOuAlvoDaMira] = "Ctrl+NumPad9",
+            [Acoes.MenuDaLojaOuAlvoDaManobra] = "Ctrl+Subtract",
             [Acoes.QuemTeVe] = "Ctrl+NumPad6",
-            [Acoes.GuiaNaAgua] = "Ctrl+NumPad9",
             [Acoes.TempoQueFalta] = "Ctrl+NumPad3",
             [Acoes.SeguirDeLonge] = "Ctrl+NumPad7",
-            [Acoes.RepetirMenuDaLoja] = "Ctrl+Subtract",
             [Acoes.GuiaDeManobra] = "Ctrl+Add",
-            [Acoes.TrocarAlvoDaManobra] = "Ctrl+Subtract",
-            [Acoes.AlternarEcoDosAnalogicos] = "Ctrl+NumPad9",
-            [Acoes.ExplicarMinigame] = "Ctrl+NumPad7",
         };
 
         /// <param name="erro">
@@ -282,19 +276,28 @@ namespace GtaAcessivel
         public const string AlternarLeituraDeLegendas = "AlternarLeituraDeLegendas";
         public const string LevarCarroPraRua = "LevarCarroPraRua";
         public const string OndeFicaOObjetivo = "OndeFicaOObjetivo";
+        /// <summary>Repete a tela de falha; numa missão com minigame, explica o minigame (TeclasPorSituacao).</summary>
         public const string RepetirTelaDeFalha = "RepetirTelaDeFalha";
-        public const string OQueEstaNaVista = "OQueEstaNaVista";
-        public const string TrocarAlvoDaMira = "TrocarAlvoDaMira";
-        public const string SituacaoOuTonsDeVoo = "SituacaoOuTonsDeVoo";
-        public const string ManobraDeVooDePrecisao = "ManobraDeVooDePrecisao";
         public const string QuemTeVe = "QuemTeVe";
-        public const string GuiaNaAgua = "GuiaNaAgua";
         public const string TempoQueFalta = "TempoQueFalta";
         public const string SeguirDeLonge = "SeguirDeLonge";
-        public const string RepetirMenuDaLoja = "RepetirMenuDaLoja";
         public const string GuiaDeManobra = "GuiaDeManobra";
+
+        // Teclas que mudam com a situação (TeclasPorSituacao).
+        public const string VistaOuSituacao = "VistaOuSituacao";
+        public const string ManobraDeVooOuAlvoDaMira = "ManobraDeVooOuAlvoDaMira";
+        public const string MenuDaLojaOuAlvoDaManobra = "MenuDaLojaOuAlvoDaManobra";
+
+        // Sem tecla padrão: cada uma já está numa tecla que muda com a situação.
+        // Servem pra quem quiser uma tecla só pra ela.
+        public const string OQueEstaNaVista = "OQueEstaNaVista";
+        public const string SituacaoOuTonsDeVoo = "SituacaoOuTonsDeVoo";
+        public const string GuiaNaAgua = "GuiaNaAgua";
+        public const string ManobraDeVooDePrecisao = "ManobraDeVooDePrecisao";
+        public const string TrocarAlvoDaMira = "TrocarAlvoDaMira";
+        public const string RepetirMenuDaLoja = "RepetirMenuDaLoja";
         public const string TrocarAlvoDaManobra = "TrocarAlvoDaManobra";
-        public const string AlternarEcoDosAnalogicos = "AlternarEcoDosAnalogicos";
         public const string ExplicarMinigame = "ExplicarMinigame";
+        public const string AlternarEcoDosAnalogicos = "AlternarEcoDosAnalogicos";
     }
 }

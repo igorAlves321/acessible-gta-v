@@ -20,6 +20,7 @@ namespace GtaAcessivel
         private readonly Intervalo _conferirMinigames = new Intervalo(IntervaloDosMinigamesMs);
         private readonly MudancaEstavel<MinigameDaHistoria> _minigameDaMissao = new MudancaEstavel<MinigameDaHistoria>(MissaoFirmeMs);
         private MinigameDaHistoria _minigameAtual;
+        private readonly ToqueDuplo _toqueDoMinigame = new ToqueDuplo();
         private bool _minigamesConferidos;
 
         private void TickMinigames()
@@ -49,7 +50,7 @@ namespace GtaAcessivel
                 return;
 
             Log.Info("Minigames: missão com minigame de " + rodando.Nome + ".");
-            string tecla = NomeDaTeclaDoMod(Acoes.ExplicarMinigame);
+            string tecla = NomeDaTeclaDoMod(Acoes.ExplicarMinigame) ?? NomeDaTeclaDoMod(Acoes.RepetirTelaDeFalha);
             Fala.Pedir(tecla == null
                 ? Texto.De("Esta missão tem minigame: {0}. O menu Comandos explica.", Texto.De(rodando.Nome))
                 : Texto.De("Esta missão tem minigame: {0}. {1} explica.", Texto.De(rodando.Nome), tecla));
@@ -57,6 +58,15 @@ namespace GtaAcessivel
 
         private static MinigameDaHistoria MinigameRodando() =>
             MinigamesConhecidos.Todos.FirstOrDefault(minigame => minigame.MissaoRodando);
+
+        /// <summary>Ctrl+NumPad 1 numa missão com minigame. Um toque: explica. Dois toques: eco dos analógicos.</summary>
+        private void MinigameNaTecla()
+        {
+            if (_toqueDoMinigame.Apertou(Relogio.Agora))
+                AlternarEcoDosAnalogicos();
+            else
+                ExplicarMinigame();
+        }
 
         /// <summary>Explica o minigame da missão de agora. Conferido na hora: o aviso pode ter vindo há um segundo.</summary>
         private void ExplicarMinigame()

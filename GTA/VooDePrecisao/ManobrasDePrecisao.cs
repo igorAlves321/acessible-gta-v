@@ -48,9 +48,11 @@ namespace GtaAcessivel
                 () => LigarManobra(_encostarNoAviao)),
         };
 
+        private bool ManobraDeVooLigada => _pilotoLigado && Array.IndexOf(ManobrasDePrecisao, _jeitoDoPiloto) >= 0;
+
         private void ManobraDeVooDePrecisao()
         {
-            if (_pilotoLigado && Array.IndexOf(ManobrasDePrecisao, _jeitoDoPiloto) >= 0)
+            if (ManobraDeVooLigada)
             {
                 LigarManobra(_jeitoDoPiloto);
                 return;
