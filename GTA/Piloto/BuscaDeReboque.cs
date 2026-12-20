@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using GTA;
 using GTA.Math;
 using GTA.Native;
@@ -15,6 +16,9 @@ namespace GtaAcessivel
         private const string OssoDoReboque = "attach_male";
 
         private const float RaioDeBusca = 50f; // metros
+
+        /// <summary>Metros a mais pra achar quem puxa um reboque da borda da busca: o reboque é comprido.</summary>
+        private const float AlcanceDoPuxador = 30f;
 
         /// <summary>Mais rápido que isso, em m/s, o reboque está sendo puxado por alguém.</summary>
         private const float ReboqueParado = 0.5f;
@@ -40,14 +44,17 @@ namespace GtaAcessivel
         public static bool TemReboque(Vehicle caminhao) =>
             Function.Call<bool>(Hash.IS_VEHICLE_ATTACHED_TO_TRAILER, caminhao);
 
-        /// <summary>O reboque parado com o engate mais perto do engate do caminhão, ou null.</summary>
+        /// <summary>O reboque parado e solto com o engate mais perto do engate do caminhão, ou null.</summary>
         public static Vehicle MaisPerto(Vehicle caminhao, Vector3 engate)
         {
+            Vehicle[] perto = World.GetNearbyVehicles(caminhao.Position, RaioDeBusca + AlcanceDoPuxador);
+            HashSet<int> presos = ReboquesPresos(perto);
             Vehicle escolhido = null;
             float menor = float.MaxValue;
-            foreach (Vehicle outro in World.GetNearbyVehicles(caminhao.Position, RaioDeBusca))
+            foreach (Vehicle outro in perto)
             {
-                if (outro == caminhao || !outro.Exists() || !outro.IsTrailer || outro.Speed > ReboqueParado)
+                if (outro == caminhao || !outro.Exists() || !outro.IsTrailer || outro.Speed > ReboqueParado
+                    || presos.Contains(outro.Handle) || caminhao.Position.DistanceTo(outro.Position) > RaioDeBusca)
                     continue;
 
                 float distancia = engate.DistanceTo(EngateDoReboque(outro));
@@ -59,6 +66,26 @@ namespace GtaAcessivel
             }
 
             return escolhido;
+        }
+
+        /// <summary>
+        /// Os reboques que algum veículo da lista já puxa. Parado num posto, o
+        /// reboque de outro caminhão não anda, mas não é pra levar.
+        /// </summary>
+        private static HashSet<int> ReboquesPresos(Vehicle[] veiculos)
+        {
+            var presos = new HashSet<int>();
+            foreach (Vehicle veiculo in veiculos)
+            {
+                if (!veiculo.Exists() || veiculo.IsTrailer || !TemReboque(veiculo))
+                    continue;
+
+                var reboque = new OutputArgument();
+                if (Function.Call<bool>(Hash.GET_VEHICLE_TRAILER_VEHICLE, veiculo, reboque))
+                    presos.Add(reboque.GetResult<int>());
+            }
+
+            return presos;
         }
 
         /// <param name="raio">Distância máxima entre os dois engates que o jogo aceita.</param>
