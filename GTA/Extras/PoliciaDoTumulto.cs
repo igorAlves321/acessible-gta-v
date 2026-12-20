@@ -55,7 +55,7 @@ namespace GtaAcessivel
             }
 
             Chamar(jogador, brigas, fase, calado, agora);
-            AvisarChegada(jogador, calado);
+            AvisarChegada(jogador, brigas, calado);
 
             if (modo == PoliciaNoTumulto.PrendeBrigoes)
                 Prender(jogador, brigas, calado, agora);
@@ -118,13 +118,14 @@ namespace GtaAcessivel
                     TextoDePosicao.NoChaoAte(_chamada.Ponto)));
         }
 
-        private void AvisarChegada(Ped jogador, bool calado)
+        private void AvisarChegada(Ped jogador, BrigasDeRua brigas, bool calado)
         {
             if (_chegou || !_chamada.Ativa)
                 return;
 
+            // Policial que já está brigando no tumulto estava lá antes: não é a polícia chamada.
             Ped policial = World.GetNearbyPeds(jogador, AlcanceDaProcura).FirstOrDefault(p =>
-                p.Exists() && !p.IsDead && !p.IsInVehicle() && Pessoas.EhDaLei(p)
+                p.Exists() && !p.IsDead && !p.IsInVehicle() && Pessoas.EhDaLei(p) && !brigas.EstaNumaBriga(p)
                 && p.Position.DistanceTo(_chamada.Ponto) <= ChegouAoPonto);
             if (policial == null)
                 return;
