@@ -41,14 +41,14 @@ namespace GtaAcessivel
             bool praDireita = graus > 0;
 
             if (absoluto <= 22.5)
-                return "à frente";
+                return Texto.De("à frente");
             if (absoluto <= 67.5)
                 return praDireita ? Texto.De("à frente pela direita") : Texto.De("à frente pela esquerda");
             if (absoluto <= 112.5)
                 return praDireita ? Texto.De("à direita") : Texto.De("à esquerda");
             if (absoluto <= 157.5)
                 return praDireita ? Texto.De("atrás pela direita") : Texto.De("atrás pela esquerda");
-            return "atrás";
+            return Texto.De("atrás");
         }
 
         /// <summary>Graus no sentido do relógio a partir do norte (90 = leste).</summary>
