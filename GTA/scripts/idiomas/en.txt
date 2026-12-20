@@ -549,7 +549,8 @@ cerca de {0}=about {0}
 cerca de {0} e 1 minuto=about {0} and 1 minute
 cerca de {0} e {1} minutos=about {0} and {1} minutes
 
-# Menu/MenuDoJogador e Menu/MenuDoMundo, itens novos
+# Menu/MenuDoJogador, Menu/MenuDoMundo e Menu/MenuDoVeiculo, itens novos
+{0} acima da água={0} above the water
 indisponível agora=unavailable right now
 em uso=in use
 cheia=full

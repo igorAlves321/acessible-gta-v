@@ -21,7 +21,7 @@ namespace GtaAcessivel
             Item("Posição", Posicao),
             Item("Faróis", v => v.AreLightsOn ? Texto.De("ligados") : Texto.De("desligados")),
             Item("Passageiros", Passageiros),
-            Item("Altura do chão", v => TextoDeDistancia.Metros(Math.Max(0f, v.HeightAboveGround))),
+            Item("Altura do chão", AlturaDoChao),
             Item("Trem de pouso", TremDePouso));
 
         private static ItemDeMenu Item(string nome, Func<Vehicle, string> ler)
@@ -31,6 +31,13 @@ namespace GtaAcessivel
                 Vehicle veiculo = Veiculos.AtualDe(Game.Player.Character);
                 return veiculo == null ? Texto.De("sem veículo") : ler(veiculo);
             });
+        }
+
+        /// <summary>"12 metros" ou, sobre a água, "12 metros acima da água".</summary>
+        internal static string AlturaDoChao(Vehicle veiculo)
+        {
+            string altura = TextoDeDistancia.Metros(Veiculos.AlturaDoQueEstaEmbaixo(veiculo, out bool sobreAgua));
+            return sobreAgua ? Texto.De("{0} acima da água", altura) : altura;
         }
 
         internal static string Motor(Vehicle veiculo)

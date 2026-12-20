@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- "Altura do chão", nos menus "Veículo" e "Aeronave", agora mede da parte de baixo do veículo, e não do meio dele: parado no chão, fala "menos de 1 metro". Sobre o mar ou um lago, mede até a água, e não até o fundo, e diz "acima da água".
 - Menu "Jogador": item novo "Habilidade especial" (em uso, cheia, ainda não está cheia ou indisponível agora; o jogo não diz quanto a barra tem). Em "Procurado", com a polícia sem ver você, o mod agora também diz quando as estrelas estão quase sumindo. Menu "Mundo": item novo "Quadros por segundo".
 - Menu "Aeronave" novo, depois do "Navegação": altitude acima do mar, altura do chão, velocidade, subida ou descida em metros por segundo, rumo em graus, nariz (graus pra cima ou pra baixo), inclinação lateral (graus pra direita ou pra esquerda, ou de cabeça pra baixo), trem de pouso, motor, rotores do helicóptero, destino com o rumo até ele e tempo até lá. Todos podem ser acompanhados. Fora de avião ou helicóptero, cada item diz isso.
 - Menu "Navegação" novo, logo depois do "Mundo": destino (o marcador seguido ou o waypoint, com distância e direção), distância pela rua, tempo até o destino na velocidade de agora, próxima curva do GPS, rua, rumo em graus com o ponto cardeal e altitude acima do mar. Como os outros, cada item pode ser acompanhado com NumPad 2. Sem destino, os itens dele dizem "nenhum destino marcado".

@@ -21,7 +21,7 @@ namespace GtaAcessivel
         /// <param name="destino">O destino que o bipe segue, ou null sem destino.</param>
         public static MenuFalado Criar(Func<Vector3?> destino) => new MenuFalado("Aeronave",
             Item("Altitude", v => MenuDaNavegacao.AcimaDoMar(v.Position.Z)),
-            Item("Altura do chão", v => TextoDeDistancia.Metros(Math.Max(0f, v.HeightAboveGround))),
+            Item("Altura do chão", MenuDoVeiculo.AlturaDoChao),
             Item("Velocidade", v => TextoDeVelocidade.Kmh(v.Speed)),
             Item("Subida", v => Subida(v.Velocity.Z)),
             Item("Rumo", MenuDaNavegacao.RumoDe),

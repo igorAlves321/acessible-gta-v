@@ -549,7 +549,8 @@ cerca de {0}=alrededor de {0}
 cerca de {0} e 1 minuto=alrededor de {0} y 1 minuto
 cerca de {0} e {1} minutos=alrededor de {0} y {1} minutos
 
-# Menu/MenuDoJogador e Menu/MenuDoMundo, itens novos
+# Menu/MenuDoJogador, Menu/MenuDoMundo e Menu/MenuDoVeiculo, itens novos
+{0} acima da água={0} sobre el agua
 indisponível agora=no disponible ahora
 em uso=en uso
 cheia=llena

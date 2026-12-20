@@ -1,4 +1,6 @@
+using System;
 using GTA;
+using GTA.Math;
 
 namespace GtaAcessivel
 {
@@ -31,6 +33,25 @@ namespace GtaAcessivel
         public static string NomeDoModelo(Model modelo)
         {
             return TextoDoJogo.Ler(() => Game.GetLocalizedString(Vehicle.GetModelDisplayName(modelo)));
+        }
+
+        /// <summary>
+        /// Do ponto mais baixo do veículo até o que está embaixo dele: o chão ou,
+        /// se estiver mais alta, a água. A altura do jogo conta do centro do modelo
+        /// e, sobre o mar, vai até o fundo; as duas coisas são descontadas aqui.
+        /// </summary>
+        public static float AlturaDoQueEstaEmbaixo(Vehicle veiculo, out bool sobreAgua)
+        {
+            Vector3 centro = veiculo.Position;
+            var (minimo, _) = veiculo.Model.Dimensions;
+            float baseDoVeiculo = centro.Z + minimo.Z;
+
+            float embaixo = centro.Z - veiculo.HeightAboveGround;
+            sobreAgua = Agua.TentarSuperficie(centro, out float agua) && agua > embaixo;
+            if (sobreAgua)
+                embaixo = agua;
+
+            return Math.Max(0f, baseDoVeiculo - embaixo);
         }
 
         /// <summary>De um lado ao outro do modelo, em metros.</summary>
