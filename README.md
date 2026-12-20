@@ -218,7 +218,9 @@ O radar bipa os seguranças como pessoas, porque eles ocupam espaço de verdade.
 
 **Tumulto:** as pessoas da rua brigam entre si, em quatro fases que sobem em cinco minutos. Você não é alvo. Se alguém se virar contra você, o mod avisa e tira essa pessoa da briga. Para sozinho se você morrer, for preso, trocar de personagem ou entrar numa cena ou missão.
 
-Durante o tumulto, tiro a até 60 metros toca dois estalos agudos do lado de onde veio, no volume dos sons do combate, e o mod diz quem atirou e onde ("Tiros: Policial, 20 metros, à esquerda").
+Durante o tumulto, tiro a até 60 metros toca dois estalos agudos do lado de onde veio, no volume dos sons do combate, e o mod diz quem atirou e onde ("Tiros: Policial, 20 metros, à esquerda"). Antes do primeiro tiro, quem saca arma de fogo a até 25 metros também é avisado: "Alguém sacou arma: Homem, 12 metros, à esquerda."
+
+"Comentário do tumulto": desligado, breve (o padrão) ou detalhado. Desligado, o mod só fala o que é perigo pra você (tiros, arma sacada, quem se vira contra você e a proteção). Breve fala as fases, as brigas novas e, quando os números mudam, uma novidade curta com o leitor quieto, com pelo menos 40 segundos entre uma e outra: "Novidade no tumulto: 2 pessoas no chão, 3 brigas em andamento." Detalhado põe na novidade quantos têm arma de fogo e onde está a briga mais próxima: "Novidade no tumulto: 2 pessoas no chão, 3 brigas em andamento, 1 com arma de fogo, a mais próxima: Homem, 12 metros, à esquerda."
 
 "Quem briga", no menu "Extras", escolhe quem entra nas brigas: só civis (o padrão), civis e gangues, civis e polícia, ou todos. Gente comum armada nunca entra; gangue e polícia podem estar armadas, e policial não briga com policial.
 
@@ -529,7 +531,8 @@ O `gtaAcessivel.json` fica assim:
     "MinutosEntreIncendios": 5,
     "QuemBrigaNoTumulto": "SoCivis",
     "IntensidadeDoTumulto": "Calma",
-    "PoliciaNoTumulto": "Nenhuma"
+    "PoliciaNoTumulto": "Nenhuma",
+    "ComentarioDoTumulto": "Breve"
   },
   "Voos": {
     "JogadorPilota": false
@@ -559,7 +562,7 @@ O `gtaAcessivel.json` fica assim:
 - **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
 - **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1. `MinutosEntreIncendios` é a espera entre um incêndio no mato e o próximo, de 1 a 60.
 - **Voos:** `JogadorPilota` com `true` põe você no banco do piloto nos voos de avião.
-- **Extras, tumulto:** `QuemBrigaNoTumulto` é `SoCivis` (o padrão), `CivisEGangues`, `CivisEPolicia` ou `Todos`. Também está no menu "Extras". `IntensidadeDoTumulto` é `Calma` (o padrão) ou `Empenhada`. `PoliciaNoTumulto` é `Nenhuma` (o padrão), `VemAoLocal` ou `PrendeBrigoes`.
+- **Extras, tumulto:** `QuemBrigaNoTumulto` é `SoCivis` (o padrão), `CivisEGangues`, `CivisEPolicia` ou `Todos`. Também está no menu "Extras". `IntensidadeDoTumulto` é `Calma` (o padrão) ou `Empenhada`. `PoliciaNoTumulto` é `Nenhuma` (o padrão), `VemAoLocal` ou `PrendeBrigoes`. `ComentarioDoTumulto` é `Desligado`, `Breve` (o padrão) ou `Detalhado`.
 - **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L` (no teclado numérico, `Add` é o Mais, `Subtract` é o Menos e `Decimal` é o ponto). Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
 
 Depois de mudar o arquivo, aperte Ctrl+Shift+NumPad 0 no jogo.

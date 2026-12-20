@@ -510,6 +510,7 @@ Tumulto sem brigas: pouca gente na rua aqui.=Disturbio sin peleas: hay poca gent
 Tumulto sem brigas: as pessoas por perto não estão brigando.=Disturbio sin peleas: la gente cercana no está peleando.
 
 # Extras/TirosNoTumulto
+Alguém sacou arma: {0}.=Alguien sacó un arma: {0}.
 Tiros: {0}.=Disparos: {0}.
 
 # Extras/OpcoesDoTumulto
@@ -528,6 +529,10 @@ Intensidade do tumulto=Intensidad del disturbio
 
 vem ao local=viene al lugar
 prende brigões=arresta a los alborotadores
+
+breve=breve
+detalhado=detallado
+Comentário do tumulto=Comentarios del disturbio
 Polícia no tumulto=Policía en el disturbio
 
 # Extras/PoliciaDoTumulto
@@ -553,6 +558,16 @@ polícia no local=policía en el lugar
 polícia a caminho=policía en camino
 polícia já veio, nova chamada em breve=la policía ya vino, otra llamada pronto
 polícia ainda não chamada=policía aún no llamada
+
+# Extras/BoletimDoTumulto
+1 pessoa no chão=1 persona en el suelo
+{0} pessoas no chão={0} personas en el suelo
+nenhuma briga agora=ninguna pelea ahora
+1 briga em andamento=1 pelea en marcha
+{0} brigas em andamento={0} peleas en marcha
+{0} com arma de fogo={0} con arma de fuego
+a mais próxima: {0}=la más cercana: {0}
+Novidade no tumulto: {0}.=Novedades del disturbio: {0}.
 
 # Extras/GuardaDoTumulto
 gente do tumulto atacou você {0} vezes em um minuto=gente del disturbio te atacó {0} veces en un minuto

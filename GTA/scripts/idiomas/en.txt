@@ -510,6 +510,7 @@ Tumulto sem brigas: pouca gente na rua aqui.=Riot with no fights: few people on 
 Tumulto sem brigas: as pessoas por perto não estão brigando.=Riot with no fights: the people nearby are not fighting.
 
 # Extras/TirosNoTumulto
+Alguém sacou arma: {0}.=Someone drew a gun: {0}.
 Tiros: {0}.=Gunfire: {0}.
 
 # Extras/OpcoesDoTumulto
@@ -528,6 +529,10 @@ Intensidade do tumulto=Riot intensity
 
 vem ao local=comes to the scene
 prende brigões=arrests rioters
+
+breve=brief
+detalhado=detailed
+Comentário do tumulto=Riot commentary
 Polícia no tumulto=Police at the riot
 
 # Extras/PoliciaDoTumulto
@@ -553,6 +558,16 @@ polícia no local=police on the scene
 polícia a caminho=police on the way
 polícia já veio, nova chamada em breve=police already came, another call soon
 polícia ainda não chamada=police not called yet
+
+# Extras/BoletimDoTumulto
+1 pessoa no chão=1 person on the ground
+{0} pessoas no chão={0} people on the ground
+nenhuma briga agora=no fights right now
+1 briga em andamento=1 fight going on
+{0} brigas em andamento={0} fights going on
+{0} com arma de fogo={0} holding a gun
+a mais próxima: {0}=closest one: {0}
+Novidade no tumulto: {0}.=Crowd update: {0}.
 
 # Extras/GuardaDoTumulto
 gente do tumulto atacou você {0} vezes em um minuto=people in the riot attacked you {0} times in one minute

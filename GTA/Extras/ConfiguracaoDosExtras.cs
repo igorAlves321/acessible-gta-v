@@ -26,5 +26,8 @@ namespace GtaAcessivel
 
         /// <summary>Se a polícia vem às brigas, e se prende brigões.</summary>
         public PoliciaNoTumulto PoliciaNoTumulto { get; set; } = PoliciaNoTumulto.Nenhuma;
+
+        /// <summary>O quanto o mod comenta o tumulto: fases, brigas e o boletim quando a situação muda.</summary>
+        public ComentarioDoTumulto ComentarioDoTumulto { get; set; } = ComentarioDoTumulto.Breve;
     }
 }
