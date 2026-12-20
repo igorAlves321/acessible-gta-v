@@ -184,6 +184,7 @@ namespace GtaAcessivel
             [Acoes.LevarCarroPraRua] = LevarCarroPraRua,
             [Acoes.OndeFicaOObjetivo] = FalarOndeFicaOObjetivo,
             [Acoes.RepetirTelaDeFalha] = RepetirTelaDeFalha,
+            [Acoes.TrocarAlvoDaMira] = TrocarAlvoDaMira,
         };
 
         private void LigarDesligarTeclas()

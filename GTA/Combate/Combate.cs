@@ -43,7 +43,7 @@ namespace GtaAcessivel
 
         private void PausarCombate()
         {
-            _miraPresa.Soltar();
+            SoltarAsMiras();
             _faixaDaMira.Esquecer();
 
             // Depois de morrer, o jogador renasce longe: aquele perigo não existe mais.

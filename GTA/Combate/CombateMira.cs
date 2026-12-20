@@ -39,10 +39,24 @@ namespace GtaAcessivel
         {
             if (!PodePrenderMira())
             {
-                _miraPresa.Soltar();
+                SoltarAsMiras();
                 return;
             }
 
+            if (AlvoDaMiraAtual != AlvoDaMira.Pessoas)
+            {
+                _miraPresa.Soltar();
+                SegurarMiraEmCoisa();
+                return;
+            }
+
+            _miraEmCoisa.Soltar();
+            SegurarMiraEmPessoa();
+            LembrarDosVeiculos(Game.GameTime);
+        }
+
+        private void SegurarMiraEmPessoa()
+        {
             switch (_miraPresa.Atualizar(Game.Player.Character, InimigosVivos(), Game.GameTime))
             {
                 case MudancaDaMira.Prendeu:

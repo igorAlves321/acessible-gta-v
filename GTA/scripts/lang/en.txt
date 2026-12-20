@@ -288,6 +288,26 @@ pernas=legs
 # Combate/MiraEmVeiculosEObjetos
 Esta arma usa uma câmera própria. A mira presa não funciona nela.=This weapon has its own camera. Aim lock does not work on it.
 Prender a mira de dentro do veículo=Lock aim from inside a vehicle
+Alvo da mira presa=Aim lock target
+pessoas=people
+veículos=vehicles
+Mira presa em {0}.=Aim lock on {0}.
+A mira presa está desligada no menu Combate.=Aim lock is off in the Combat menu.
+Veículo destruído.=Vehicle destroyed.
+Nenhum veículo inimigo à vista.=No enemy vehicle in sight.
+1 veículo inimigo=1 enemy vehicle
+{0} veículos inimigos={0} enemy vehicles
+Nenhuma pessoa à vista, mas tem {0}. Troque o alvo da mira pra veículos.=No people in sight, but there is {0}. Switch the aim target to vehicles.
+Este alvo só tem uma parte pra mirar agora.=This target has only one part to aim at right now.
+Essa parte não aparece agora. A parte não mudou.=That part is not visible right now. The part did not change.
+Não tem outro alvo à vista.=No other target in sight.
+{0}, fora de vista.={0}, out of sight.
+piloto=pilot
+motorista=driver
+rotor de trás=tail rotor
+meio do veículo=middle of the vehicle
+motor=engine
+pneus=tires
 
 # Combate/CombateTiros
 Pente baixo, {0}.=Magazine low, {0}.

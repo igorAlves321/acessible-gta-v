@@ -288,6 +288,26 @@ pernas=piernas
 # Combate/MiraEmVeiculosEObjetos
 Esta arma usa uma câmera própria. A mira presa não funciona nela.=Esta arma usa una cámara propia. La mira fija no funciona en ella.
 Prender a mira de dentro do veículo=Fijar la mira desde dentro del vehículo
+Alvo da mira presa=Objetivo de la mira fija
+pessoas=personas
+veículos=vehículos
+Mira presa em {0}.=Mira fija en {0}.
+A mira presa está desligada no menu Combate.=La mira fija está desactivada en el menú Combate.
+Veículo destruído.=Vehículo destruido.
+Nenhum veículo inimigo à vista.=Ningún vehículo enemigo a la vista.
+1 veículo inimigo=1 vehículo enemigo
+{0} veículos inimigos={0} vehículos enemigos
+Nenhuma pessoa à vista, mas tem {0}. Troque o alvo da mira pra veículos.=Ninguna persona a la vista, pero hay {0}. Cambia el objetivo de la mira a vehículos.
+Este alvo só tem uma parte pra mirar agora.=Este objetivo solo tiene una parte para apuntar ahora.
+Essa parte não aparece agora. A parte não mudou.=Esa parte no se ve ahora. La parte no cambió.
+Não tem outro alvo à vista.=No hay otro objetivo a la vista.
+{0}, fora de vista.={0}, fuera de vista.
+piloto=piloto
+motorista=conductor
+rotor de trás=rotor de cola
+meio do veículo=centro del vehículo
+motor=motor
+pneus=neumáticos
 
 # Combate/CombateTiros
 Pente baixo, {0}.=Cargador bajo, {0}.

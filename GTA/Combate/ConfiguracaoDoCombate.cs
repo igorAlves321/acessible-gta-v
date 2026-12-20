@@ -1,3 +1,6 @@
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+
 namespace GtaAcessivel
 {
     /// <summary>Ajustes do combate, dentro do gtaAcessivel.json.</summary>
@@ -21,6 +24,13 @@ namespace GtaAcessivel
         /// </summary>
         public bool PrenderMira { get; set; } = false;
 
+        /// <summary>No que a mira presa segura: "Pessoas" (inimigos) ou "Veiculos" (com inimigo dentro ou marcados de vermelho).</summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public AlvoDaMira AlvoDaMira { get; set; } = AlvoDaMira.Pessoas;
+
+        /// <summary>Até onde a mira presa procura veículos, em metros. Helicóptero costuma estar longe.</summary>
+        public float RaioDosVeiculosNaMira { get; set; } = 250f;
+
         /// <summary>
         /// Com a mira presa ligada, ela também vale sentado num veículo: arma pela
         /// janela (segurando o botão de mirar do veículo) ou arma fixa, como a de um helicóptero.
@@ -30,6 +40,7 @@ namespace GtaAcessivel
         /// <summary>
         /// Com a mira presa, um puxão rápido do mouse ou do analógico direito pra
         /// esquerda sobe pelo corpo do alvo (até a cabeça) e pra direita desce (até as pernas).
+        /// Num veículo, o mesmo puxão troca entre motorista, meio, motor e pneus.
         /// </summary>
         public bool TrocarParteDoCorpo { get; set; } = true;
 
