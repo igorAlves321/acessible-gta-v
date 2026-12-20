@@ -119,7 +119,11 @@ namespace GtaAcessivel
             }
 
             if (calado || Game.IsCutsceneActive)
+            {
+                // A espera pelo fim do perigo não pode contar o tempo em que ninguém olhou.
+                _semPerigo.Zerar();
                 return;
+            }
 
             _criador.Tick();
             _reuniao.Tick();
