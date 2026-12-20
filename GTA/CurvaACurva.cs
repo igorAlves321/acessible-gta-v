@@ -21,17 +21,35 @@ namespace GtaAcessivel
 
         // O aviso de longe vem uns 8 segundos antes da curva e o "agora", uns 2,5:
         // a 120 km/h, 150 metros passam em menos de 5 segundos. Devagar, valem os
-        // mínimos, que são as distâncias de antes; o máximo do aviso de longe é
-        // pra ele não falar de uma curva que ainda nem dá pra imaginar.
+        // mínimos; o máximo do aviso de longe é pra ele não falar de uma curva
+        // que ainda nem dá pra imaginar. Tudo em metros de verdade (veja
+        // UnidadesDoGpsPorMetro).
         private const float SegundosAteOAvisoDeCurva = 8f;
         private const float SegundosAteOAgoraDaCurva = 2.5f;
-        private const float DistanciaMinimaDoAvisoDeCurva = 150f;
-        private const float DistanciaMaximaDoAvisoDeCurva = 400f;
-        private const float DistanciaMinimaDoAgoraDaCurva = 30f;
-        private const float DistanciaMaximaDoAgoraDaCurva = 100f;
+        private const float DistanciaMinimaDoAvisoDeCurvaM = 150f;
+        private const float DistanciaMaximaDoAvisoDeCurvaM = 400f;
+        private const float DistanciaMinimaDoAgoraDaCurvaM = 30f;
+        private const float DistanciaMaximaDoAgoraDaCurvaM = 100f;
 
-        // Passou da curva, a distância salta pra da próxima. Crescer mais que isso é outra curva.
-        private const float SaltoQueIndicaOutraCurvaM = 30f;
+        // Passou da curva, a distância salta pra da próxima. Crescer mais que isso
+        // é outra curva. Tem que ser pequeno: duas curvas pro mesmo lado a uns
+        // 40 metros uma da outra saltam pouco, e um salto grande deixaria a
+        // segunda calada. A leitura vem a cada 750 ms, e com o carro andando a
+        // distância só diminui; só o GPS recalculando faz ela oscilar um pouco.
+        private const float SaltoQueIndicaOutraCurvaM = 10f;
+
+        // Depois do "agora" o carro está em cima da curva: qualquer aumento maior
+        // que o tremor do GPS já é a próxima, por mais perto que ela venha.
+        private const float SaltoDepoisDoAgoraM = 5f;
+
+        // O NativeDB (alloc8or) diz que a distância de GENERATE_DIRECTIONS_TO_COORD
+        // "parece ser metros vezes 10". A conversão é feita num lugar só, ao ler,
+        // e o log guarda o valor cru e o convertido, pra conferir no jogo.
+        private const float UnidadesDoGpsPorMetro = 10f;
+
+        // O único script do jogo que usa o native (trevor3) passa falso aqui, e o
+        // NativeDB não viu diferença com verdadeiro: ficamos com o do jogo.
+        private const bool TerceiroParametroDoGps = false;
 
         // O código 1 também aparece enquanto o GPS calcula a rota, por um instante.
         // Durando isso com o carro andando, é contramão da rota.
@@ -53,8 +71,9 @@ namespace GtaAcessivel
         private const int CodigoVireFechadoAEsquerda = 6;
         private const int CodigoVireFechadoADireita = 7;
 
-        // Distância negativa ou maior que isso: o jogo não tem resposta agora.
-        internal const float DistanciaMaximaDaCurva = 5000f;
+        // O mapa tem uns 12 km de ponta a ponta: uma curva mais longe que isso
+        // não existe, é o GPS sem resposta. Negativa também.
+        internal const float DistanciaMaximaDaCurvaM = 12000f;
 
         private readonly Intervalo _checagemDaCurva = new Intervalo(750);
         private int _codigoDaCurva;
@@ -99,13 +118,13 @@ namespace GtaAcessivel
 
             try
             {
-                LerProximaDirecao(destino, out int codigo, out float distancia);
+                LerProximaDirecao(destino, out int codigo, out float distancia, out float distanciaCrua);
 
-                LogarCodigoNovo(codigo, distancia);
+                LogarCodigoNovo(codigo, distancia, distanciaCrua);
 
                 // Contra a rota, a distância pode vir sem sentido: o código basta.
                 AnunciarMeiaVolta(codigo == CodigoContraARota && PodeDarMeiaVolta(veiculo));
-                if (distancia < 0f || distancia > DistanciaMaximaDaCurva)
+                if (!DistanciaDaCurvaValida(distancia))
                     return;
 
                 AnunciarCurva(codigo, distancia, veiculo.Speed);
@@ -120,8 +139,11 @@ namespace GtaAcessivel
             }
         }
 
-        /// <summary>Pergunta ao GPS do jogo qual é a próxima direção e a quantos metros ela está.</summary>
-        internal static void LerProximaDirecao(Vector3 destino, out int codigo, out float distancia)
+        /// <summary>
+        /// Pergunta ao GPS do jogo qual é a próxima direção e a quantos metros ela
+        /// está. A distância crua, na unidade do jogo, serve só pro log.
+        /// </summary>
+        internal static void LerProximaDirecao(Vector3 destino, out int codigo, out float metros, out float distanciaCrua)
         {
             destino = Terreno.ComAlturaSeFaltar(destino);
 
@@ -129,11 +151,16 @@ namespace GtaAcessivel
             var naoUsado = new OutputArgument();
             var distanciaAteACurva = new OutputArgument();
             Function.Call<int>(Hash.GENERATE_DIRECTIONS_TO_COORD,
-                destino.X, destino.Y, destino.Z, true, codigoDaDirecao, naoUsado, distanciaAteACurva);
+                destino.X, destino.Y, destino.Z, TerceiroParametroDoGps, codigoDaDirecao, naoUsado, distanciaAteACurva);
 
             codigo = codigoDaDirecao.GetResult<int>();
-            distancia = distanciaAteACurva.GetResult<float>();
+            distanciaCrua = distanciaAteACurva.GetResult<float>();
+            metros = distanciaCrua / UnidadesDoGpsPorMetro;
         }
+
+        /// <summary>O GPS deu uma distância de verdade (não negativa, nem maior que o mapa)?</summary>
+        internal static bool DistanciaDaCurvaValida(float metros) =>
+            metros >= 0f && metros <= DistanciaMaximaDaCurvaM;
 
         /// <summary>O código de direção do jogo é uma curva à esquerda (fechada ou não)?</summary>
         internal static bool CurvaAEsquerda(int codigo) =>
@@ -143,14 +170,18 @@ namespace GtaAcessivel
         internal static bool CurvaADireita(int codigo) =>
             codigo == CodigoVireADireita || codigo == CodigoVireFechadoADireita;
 
-        /// <summary>O código cru vai pro log a cada troca, pra conferir a numeração no jogo.</summary>
-        private void LogarCodigoNovo(int codigo, float distancia)
+        /// <summary>
+        /// O código e a distância crua vão pro log a cada troca, pra conferir no
+        /// jogo a numeração e a conversão pra metros.
+        /// </summary>
+        private void LogarCodigoNovo(int codigo, float metros, float distanciaCrua)
         {
             if (codigo == _codigoLogado)
                 return;
 
             _codigoLogado = codigo;
-            Log.Info("GPS do jogo: código de direção " + codigo + ", distância " + distancia.ToString("0.0") + ".");
+            Log.Info("GPS do jogo: código de direção " + codigo + ", distância crua " + distanciaCrua.ToString("0.0")
+                + ", convertida " + metros.ToString("0.0") + " metros.");
         }
 
         /// <summary>A curva é fechada (o GPS distingue das comuns)?</summary>
@@ -193,7 +224,8 @@ namespace GtaAcessivel
             }
 
             // Outra direção, ou a distância cresceu (passou da curva e já é a próxima).
-            if (codigo != _codigoDaCurva || distancia > _distanciaDaCurva + SaltoQueIndicaOutraCurvaM)
+            float salto = _avisosDaCurva == 2 ? SaltoDepoisDoAgoraM : SaltoQueIndicaOutraCurvaM;
+            if (codigo != _codigoDaCurva || distancia > _distanciaDaCurva + salto)
             {
                 _codigoDaCurva = codigo;
                 _avisosDaCurva = 0;
@@ -209,15 +241,15 @@ namespace GtaAcessivel
             else if (distancia <= DistanciaDoAviso(velocidade) && _avisosDaCurva < 1)
             {
                 _avisosDaCurva = 1;
-                Fala.Pedir(FraseDeLonge(praEsquerda, fechada, (int)(Math.Round(distancia / 10f) * 10)));
+                Fala.Pedir(FraseDeLonge(praEsquerda, fechada, TextoDeDistancia.MetrosParaAviso(distancia)));
             }
         }
 
         private static float DistanciaDoAviso(float velocidade) => Numeros.Limitar(
-            velocidade * SegundosAteOAvisoDeCurva, DistanciaMinimaDoAvisoDeCurva, DistanciaMaximaDoAvisoDeCurva);
+            velocidade * SegundosAteOAvisoDeCurva, DistanciaMinimaDoAvisoDeCurvaM, DistanciaMaximaDoAvisoDeCurvaM);
 
         private static float DistanciaDoAgora(float velocidade) => Numeros.Limitar(
-            velocidade * SegundosAteOAgoraDaCurva, DistanciaMinimaDoAgoraDaCurva, DistanciaMaximaDoAgoraDaCurva);
+            velocidade * SegundosAteOAgoraDaCurva, DistanciaMinimaDoAgoraDaCurvaM, DistanciaMaximaDoAgoraDaCurvaM);
 
         private static string FraseDoAgora(bool praEsquerda, bool fechada)
         {

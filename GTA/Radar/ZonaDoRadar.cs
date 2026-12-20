@@ -15,6 +15,7 @@ namespace GtaAcessivel
     internal struct CandidatoDoRadar
     {
         public TipoDeObstaculo Tipo;
+        /// <summary>Null em veículo: o nome dele só é pedido ao jogo se ele ficar com a zona.</summary>
         public string Nome;
         public float Distancia;
         public float Lado;

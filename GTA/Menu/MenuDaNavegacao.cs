@@ -17,6 +17,9 @@ namespace GtaAcessivel
         // O jogo devolve 100000 quando não acha rota (ruas daquela parte do mapa não carregadas).
         private const float DistanciaQueIndicaFalhaDaRota = 99999f;
 
+        // Daí pra cima, a próxima curva é dita em quilômetros.
+        private const float MetrosNumQuilometro = 1000f;
+
         /// <param name="destino">O destino que o bipe segue, ou null sem destino.</param>
         public static MenuFalado Criar(Func<Vector3?> destino) => new MenuFalado("Navegação",
             ComDestino("Destino", destino, ModPrincipal.DescreverRumo),
@@ -88,15 +91,19 @@ namespace GtaAcessivel
         /// <summary>A mesma curva que a navegação curva a curva fala, mas na hora que você pede.</summary>
         private static string ProximaCurva(Vector3 destino)
         {
-            ModPrincipal.LerProximaDirecao(destino, out int codigo, out float distancia);
+            ModPrincipal.LerProximaDirecao(destino, out int codigo, out float metros, out _);
 
             // Contra a rota, a distância pode vir sem sentido. O mesmo código aparece com a rota sendo calculada.
             if (codigo == ModPrincipal.CodigoContraARota)
                 return Texto.De("dê meia-volta, ou o jogo ainda está calculando a rota");
-            if (distancia < 0f || distancia > ModPrincipal.DistanciaMaximaDaCurva)
+            if (!ModPrincipal.DistanciaDaCurvaValida(metros))
                 return Texto.De("o jogo não achou a rota agora");
 
-            string ate = TextoDeDistancia.MetrosRedondos(distancia);
+            // Número redondo, como nos avisos ("350 metros", não "347"); na
+            // estrada a curva pode estar a quilômetros.
+            string ate = metros < MetrosNumQuilometro
+                ? TextoDeDistancia.MetrosRedondos(metros)
+                : TextoDeDistancia.MetrosOuQuilometros(metros);
             bool fechada = ModPrincipal.CurvaFechada(codigo);
             if (ModPrincipal.CurvaAEsquerda(codigo))
                 return fechada ? Texto.De("curva fechada à esquerda em {0}", ate) : Texto.De("à esquerda em {0}", ate);

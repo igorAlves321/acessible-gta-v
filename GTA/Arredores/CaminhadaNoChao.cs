@@ -54,9 +54,6 @@ namespace GtaAcessivel
         /// <summary>Superfície mais alta que isso em relação aos pés é mar por cima de túnel, não água à frente.</summary>
         private const float AguaAcimaDosPes = 1f;
 
-        /// <summary>O ponto central da pessoa em pé fica uns 1 metro acima dos pés.</summary>
-        private const float DoCentroAosPes = 1f;
-
         private static readonly Vector3 PraBaixo = new Vector3(0f, 0f, -1f);
 
         private readonly Sonda _passagem = new Sonda();
@@ -83,7 +80,10 @@ namespace GtaAcessivel
             _direcao = direcao;
             _alcance = alcance;
             _quedaMinima = quedaMinima;
-            _alturaDosPes = centro.Z - DoCentroAosPes;
+            // O primeiro passo mede a descida a partir dos pés. Pelo chão medido
+            // pelo jogo, e não por uma altura fixa do corpo, o erro fica bem
+            // abaixo da queda mínima e da subida que bloqueia.
+            _alturaDosPes = Corpo.AlturaDosPes(quem);
             _alturaAnterior = _alturaDosPes;
             _aqui = new Vector3(centro.X, centro.Y, _alturaDosPes);
             _andado = 0f;
