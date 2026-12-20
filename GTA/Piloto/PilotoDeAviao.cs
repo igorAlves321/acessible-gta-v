@@ -66,6 +66,9 @@ namespace GtaAcessivel
 
         public override DestinoDoJeito Destino => _soPousar ? DestinoDoJeito.Proprio : DestinoDoJeito.Waypoint;
 
+        /// <summary>Já tocou a pista no pouso: daqui, só parar.</summary>
+        private bool RodandoNaPistaDoPouso => _fase == Fase.Pousando && !EstaNoAr;
+
         public override bool Serve(Vehicle veiculo) => veiculo != null && veiculo.Type == VehicleType.Plane;
 
         /// <summary>A fase e a saída da vez anterior não valem pra esta.</summary>
@@ -100,6 +103,10 @@ namespace GtaAcessivel
                 return null;
             if (destino == null)
                 return Texto.De("Marque um waypoint: o piloto voa até a pista mais perto dele e pousa.");
+
+            // Mandar voar agora faria o avião decolar de novo no meio da corrida de pouso.
+            if (RodandoNaPistaDoPouso)
+                return Texto.De("O avião já tocou a pista e está parando.");
 
             bool aindaNoChao = _fase == Fase.IndoPraCabeceira || _fase == Fase.Decolando || !EstaNoAr;
             Pista praPousar = _pistas.MaisPerto(destino.Value);
@@ -155,6 +162,9 @@ namespace GtaAcessivel
         public override void IrPara(Vector3 destino)
         {
             _waypoint = destino;
+            if (RodandoNaPistaDoPouso)
+                return;
+
             Pista nova = _pistas.MaisPerto(destino);
             if (nova.Nome == _destino.Nome)
             {

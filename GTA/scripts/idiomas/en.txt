@@ -984,6 +984,7 @@ O motor está parado. O piloto não consegue voar assim.=The engine is off. The 
 O avião já está no chão.=The plane is already on the ground.
 O avião está longe das pistas. A mais perto é {0}, a {1}. Leve o avião até lá e ligue de novo.=The plane is far from the runways. The nearest is {0}, {1}. Take the plane there and turn it on again.
 Marque um waypoint: o piloto voa até a pista mais perto dele e pousa.=Set a waypoint: the autopilot flies to the runway nearest it and lands.
+O avião já tocou a pista e está parando.=The plane has already touched the runway and is stopping.
 A pista mais perto do waypoint é esta mesma, {0}. Marque um waypoint mais longe.=The runway nearest the waypoint is this same one, {0}. Set a waypoint farther away.
 Pousando na pista mais perto, {0}, a {1}.=Landing at the nearest runway, {0}, {1}.
 Piloto de avião, pouso em {0}. {1}. Voando a {2}.=Plane autopilot, landing at {0}. {1}. Flying at {2}.

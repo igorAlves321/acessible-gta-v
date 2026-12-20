@@ -984,6 +984,7 @@ O motor está parado. O piloto não consegue voar assim.=El motor está parado. 
 O avião já está no chão.=El avión ya está en el suelo.
 O avião está longe das pistas. A mais perto é {0}, a {1}. Leve o avião até lá e ligue de novo.=El avión está lejos de las pistas. La más cercana es {0}, a {1}. Lleva el avión hasta allí y actívalo de nuevo.
 Marque um waypoint: o piloto voa até a pista mais perto dele e pousa.=Marca un punto de ruta: el piloto vuela hasta la pista más cercana a él y aterriza.
+O avião já tocou a pista e está parando.=El avión ya tocó la pista y está frenando.
 A pista mais perto do waypoint é esta mesma, {0}. Marque um waypoint mais longe.=La pista más cercana al punto de ruta es esta misma, {0}. Marca un punto de ruta más lejos.
 Pousando na pista mais perto, {0}, a {1}.=Aterrizando en la pista más cercana, {0}, a {1}.
 Piloto de avião, pouso em {0}. {1}. Voando a {2}.=Piloto de avión, aterrizaje en {0}. {1}. Volando a {2}.
