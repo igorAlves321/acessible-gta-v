@@ -96,7 +96,7 @@ Pra trocar os botões, mude `Atalho` em `Controle`, no arquivo de configuração
 - **Extras:** tumulto, fogo e incêndios florestais. Ligue "Incêndios florestais" pra, de vez em quando, começar um incêndio no mato longe da cidade; o mod diz onde ("Incêndio no mato, 250 metros a noroeste"), e "Incêndio mais perto" repete. Ligue "Fogo perto vira incêndio" pra um molotov, um carro em chamas ou uma explosão perto de você, no campo, pegar no mato e virar incêndio ("O fogo pegou no mato, 80 metros a norte").
 - **Comer, beber e fumar:** comida, bebidas, fumo, o nível da bebedeira e da cannabis, e cortar os efeitos.
 - **Seguranças:** chamar seguranças e o mordomo.
-- **Legendas:** ler legendas, objetivos e ajudas, avisar fim de missão, morte e prisão, e repetir a última legenda.
+- **Legendas:** ler legendas, objetivos e ajudas, dizer onde fica o objetivo, avisar fim de missão, morte e prisão, e repetir a última legenda.
 - **Configurações:** leitor do menu de pausa e do celular, posição no menu de pausa, sons dos menus, anunciar ao carregar, voz do Windows, menu pelo controle, raio, limite e detalhes das listas, detalhe, alcance e volume do radar, e curva a curva.
 - **Idioma:** português, inglês, espanhol ou o do Windows.
 

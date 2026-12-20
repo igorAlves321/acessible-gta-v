@@ -1,6 +1,6 @@
 namespace GtaAcessivel
 {
-    /// <summary>Menu "Legendas": ligar a leitura, os objetivos, as ajudas, os avisos de fim e a descrição das cenas, e repetir a última linha.</summary>
+    /// <summary>Menu "Legendas": ligar a leitura, os objetivos, as ajudas, os avisos de fim e a descrição das cenas, repetir a última linha e dizer onde fica o objetivo.</summary>
     public partial class ModPrincipal
     {
         private MenuFalado CriarMenuDasLegendas() => new MenuFalado("Legendas",
@@ -12,6 +12,11 @@ namespace GtaAcessivel
             ItemDeMenu.Opcao("Ler objetivos", () => Legendas.LerObjetivos, ligado =>
             {
                 Legendas.LerObjetivos = ligado;
+                _config.Salvar();
+            }),
+            ItemDeMenu.Opcao("Dizer onde fica o objetivo", () => Legendas.FalarOndeFicaOObjetivo, ligado =>
+            {
+                Legendas.FalarOndeFicaOObjetivo = ligado;
                 _config.Salvar();
             }),
             ItemDeMenu.Opcao("Ler ajuda", () => Legendas.LerAjudas, ligado =>
@@ -29,6 +34,7 @@ namespace GtaAcessivel
                 Legendas.DescreverCenas = ligado;
                 _config.Salvar();
             }),
-            ItemDeMenu.Comando("Repetir a última legenda", RepetirUltimaLegenda));
+            ItemDeMenu.Comando("Repetir a última legenda", RepetirUltimaLegenda),
+            ItemDeMenu.Comando("Onde fica o objetivo", FalarOndeFicaOObjetivo));
     }
 }

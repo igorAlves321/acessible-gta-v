@@ -89,6 +89,7 @@ namespace GtaAcessivel
             new ParteDoTick("na descrição das cenas", TickDescricaoDeCena),
             new ParteDoTick("na leitura das legendas", TickLeitorDeLegendas),
             new ParteDoTick("na leitura das ajudas", TickLeitorDeAjudas),
+            new ParteDoTick("ao dizer onde fica o objetivo", TickRumoDoObjetivo),
             new ParteDoTick("nos avisos de fim de missão", TickAvisosDeFim),
             new ParteDoTick("na roda de personagens", TickTrocaDePersonagem),
             new ParteDoTick("no leitor de celular", TickLeitorDeCelular),
@@ -180,6 +181,7 @@ namespace GtaAcessivel
             [Acoes.RecarregarConfiguracao] = RecarregarConfiguracao,
             [Acoes.AlternarLeituraDeLegendas] = AlternarLeituraDeLegendas,
             [Acoes.LevarCarroPraRua] = LevarCarroPraRua,
+            [Acoes.OndeFicaOObjetivo] = FalarOndeFicaOObjetivo,
         };
 
         private void LigarDesligarTeclas()

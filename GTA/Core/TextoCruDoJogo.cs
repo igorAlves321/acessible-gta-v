@@ -11,6 +11,9 @@ namespace GtaAcessivel
     /// desligadas); objetivo vem com uma cor no meio, no nome do alvo ou do lugar.
     /// Sem marca nenhuma, é diálogo.
     /// </summary>
+    /// <summary>A cor do nome do alvo num objetivo, que é a cor do marcador dele no mapa.</summary>
+    internal enum CorDoObjetivo { Nenhuma, Amarelo, Azul, Vermelho, Verde }
+
     internal static class TextoCruDoJogo
     {
         private const string MarcaDeDialogo = "~z~";
@@ -24,7 +27,28 @@ namespace GtaAcessivel
         private static readonly Regex Codigo = new Regex("~[^~]*~|<[^>]*>", RegexOptions.Compiled);
         private static readonly Regex Espacos = new Regex("\\s+", RegexOptions.Compiled);
 
+        // A primeira cor do texto: nos objetivos, é a do alvo ("Vá até ~y~Lamar~s~").
+        private static readonly Regex CorDoAlvo =
+            new Regex("~([ybrg])~|~HUD_COLOUR_(YELLOW|BLUE|RED|GREEN)[^~]*~", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
         public static bool EhObjetivo(string cru) => !cru.Contains(MarcaDeDialogo) && Cor.IsMatch(cru);
+
+        /// <summary>A cor do alvo de um objetivo, ou Nenhuma se o texto não pinta nada com as cores dos marcadores.</summary>
+        public static CorDoObjetivo CorDoAlvoDoObjetivo(string cru)
+        {
+            Match cor = CorDoAlvo.Match(cru ?? "");
+            if (!cor.Success)
+                return CorDoObjetivo.Nenhuma;
+
+            string nome = (cor.Groups[1].Success ? cor.Groups[1].Value : cor.Groups[2].Value).ToLowerInvariant();
+            switch (nome[0])
+            {
+                case 'y': return CorDoObjetivo.Amarelo;
+                case 'b': return CorDoObjetivo.Azul;
+                case 'r': return CorDoObjetivo.Vermelho;
+                default: return CorDoObjetivo.Verde;
+            }
+        }
 
         /// <summary>
         /// Sem códigos, pronto pra falar. Cada botão vira a tecla que está nele ("Aperte E"),

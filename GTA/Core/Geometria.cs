@@ -58,9 +58,16 @@ namespace GtaAcessivel
         /// Quanto o alvo está à frente e à direita de uma entidade, de -1 a 1.
         /// No carro, a frente do jogador é a frente do carro.
         /// </summary>
-        public static void LadoDoAlvo(Entity quem, Vector3 alvo, out float frente, out float direita)
+        public static void LadoDoAlvo(Entity quem, Vector3 alvo, out float frente, out float direita) =>
+            LadoDoAlvo(quem.Position, quem.ForwardVector, alvo, out frente, out direita);
+
+        /// <summary>
+        /// Quanto o alvo está à frente e à direita de quem está em "de" olhando pra "adiante",
+        /// de -1 a 1. Serve pra câmera, que a pé decide pra onde as teclas de andar levam.
+        /// </summary>
+        public static void LadoDoAlvo(Vector3 de, Vector3 adiante, Vector3 alvo, out float frente, out float direita)
         {
-            Vector3 ateOAlvo = SemAltura(alvo - quem.Position);
+            Vector3 ateOAlvo = SemAltura(alvo - de);
             if (ateOAlvo.Length() < 0.001f)
             {
                 // Em cima do alvo: não há lado.
@@ -70,9 +77,9 @@ namespace GtaAcessivel
             }
 
             Vector3 rumo = DirecaoNoChao(ateOAlvo);
-            Vector3 adiante = DirecaoNoChao(quem.ForwardVector);
-            frente = Vector3.Dot(adiante, rumo);
-            direita = Vector3.Dot(ADireitaDe(adiante), rumo);
+            Vector3 olhando = DirecaoNoChao(adiante);
+            frente = Vector3.Dot(olhando, rumo);
+            direita = Vector3.Dot(ADireitaDe(olhando), rumo);
         }
 
         /// <summary>O próprio centro e, depois, anéis cada vez maiores em volta dele, na mesma altura.</summary>

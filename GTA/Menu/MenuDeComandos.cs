@@ -15,6 +15,7 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Pra onde estou virado", FalarDirecao),
             ItemDeMenu.Comando("Próximo marcador do mapa", () => PercorrerMarcadores(1)),
             ItemDeMenu.Comando("Marcador anterior do mapa", () => PercorrerMarcadores(-1)),
+            ItemDeMenu.Comando("Onde fica o objetivo", FalarOndeFicaOObjetivo),
             ItemDeMenu.Comando("Bipe até o destino", AlternarRastreamento, () => TextoDeEstado.LigadoOuDesligado(_alvo != TipoDeAlvo.Nenhum)),
             ItemDeMenu.Comando("Piloto automático", AlternarPilotoAutomatico, () => TextoDeEstado.LigadoOuDesligado(_pilotoLigado)),
             ItemDeMenu.Comando("Piloto mais rápido", () => ComPilotoLigado(AumentarVelocidadeDoPiloto)),

@@ -2169,6 +2169,18 @@ Morto.=Wasted.
 Preso.=Busted.
 Missão concluída.=Mission passed.
 Missão falhou.=Mission failed.
+Dizer onde fica o objetivo=Say where the objective is
+Onde fica o objetivo=Where the objective is
+Nenhum marcador de objetivo no mapa.=No objective marker on the map.
+{0} marcadores {1}. O mais perto: {2}={0} {1} markers. The closest: {2}
+amarelos=yellow
+azuis=blue
+vermelhos=red
+verdes=green
+Ande com {0}.=Walk with {0}.
+Vire com {0}.=Turn with {0}.
+Acelere com {0}.=Accelerate with {0}.
+Pra entrar, chegue perto e aperte {0}.=To get in, go close and press {0}.
 
 # Menu Configurações
 Leitor do menu de pausa e do celular=Pause menu and phone reader

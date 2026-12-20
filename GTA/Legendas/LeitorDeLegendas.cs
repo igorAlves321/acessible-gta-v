@@ -59,7 +59,10 @@ namespace GtaAcessivel
 
         private void FalarLegenda(string cru)
         {
-            if (TextoCruDoJogo.EhObjetivo(cru) && !Legendas.LerObjetivos)
+            bool objetivo = TextoCruDoJogo.EhObjetivo(cru);
+            if (objetivo)
+                AnotarObjetivo(cru);
+            if (objetivo && !Legendas.LerObjetivos)
                 return;
 
             string texto = TextoCruDoJogo.Limpar(cru);

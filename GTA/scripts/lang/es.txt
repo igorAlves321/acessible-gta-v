@@ -2169,6 +2169,18 @@ Morto.=Muerto.
 Preso.=Arrestado.
 Missão concluída.=Misión cumplida.
 Missão falhou.=Misión fallida.
+Dizer onde fica o objetivo=Decir dónde está el objetivo
+Onde fica o objetivo=Dónde está el objetivo
+Nenhum marcador de objetivo no mapa.=Ningún marcador de objetivo en el mapa.
+{0} marcadores {1}. O mais perto: {2}={0} marcadores {1}. El más cercano: {2}
+amarelos=amarillos
+azuis=azules
+vermelhos=rojos
+verdes=verdes
+Ande com {0}.=Camina con {0}.
+Vire com {0}.=Gira con {0}.
+Acelere com {0}.=Acelera con {0}.
+Pra entrar, chegue perto e aperte {0}.=Para subir, acércate y pulsa {0}.
 
 # Menu Configurações
 Leitor do menu de pausa e do celular=Lector del menú de pausa y del teléfono
