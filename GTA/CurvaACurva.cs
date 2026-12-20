@@ -104,7 +104,7 @@ namespace GtaAcessivel
                 LogarCodigoNovo(codigo, distancia);
 
                 // Contra a rota, a distância pode vir sem sentido: o código basta.
-                AnunciarMeiaVolta(codigo);
+                AnunciarMeiaVolta(codigo == CodigoContraARota && PodeDarMeiaVolta(veiculo));
                 if (distancia < 0f || distancia > DistanciaMaximaDaCurva)
                     return;
 
@@ -157,11 +157,18 @@ namespace GtaAcessivel
         internal static bool CurvaFechada(int codigo) =>
             codigo == CodigoVireFechadoAEsquerda || codigo == CodigoVireFechadoADireita;
 
+        /// <summary>
+        /// Só veículo de rua andando pra frente: de ré, o carro já está voltando, e
+        /// barco ou aeronave não seguem a rota das ruas.
+        /// </summary>
+        private static bool PodeDarMeiaVolta(Vehicle veiculo) =>
+            Veiculos.EhDeRua(veiculo) && Vector3.Dot(veiculo.Velocity, veiculo.ForwardVector) > 0f;
+
         /// <summary>Contra a rota por um tempo, com o carro andando: fala, e repete se continuar.</summary>
-        private void AnunciarMeiaVolta(int codigo)
+        private void AnunciarMeiaVolta(bool contraARota)
         {
             int agora = Game.GameTime;
-            if (!_contraARota.Durou(codigo == CodigoContraARota, agora, DuracaoContraARotaMs))
+            if (!_contraARota.Durou(contraARota, agora, DuracaoContraARotaMs))
             {
                 _meiaVoltaFalada = false;
                 return;
