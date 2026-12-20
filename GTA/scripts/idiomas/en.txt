@@ -882,6 +882,7 @@ Mordomo, traga um carro novo=Butler, bring a new car
 Buzinar o veículo do mordomo=Honk the butler's vehicle
 Bipe do mordomo=Butler beacon
 Mordomo, dirija até o waypoint=Butler, drive to the waypoint
+Mordomo, venha me buscar de carro=Butler, pick me up by car
 Velocidade do mordomo=Butler's speed
 Parar o serviço do mordomo=Stop the butler's job
 Mandar um embora=Send one away
@@ -950,6 +951,30 @@ Não tem banco livre pra você. Mande um segurança embora.=There is no free sea
 Mordomo dirigindo pro waypoint. {0}.=Butler driving to the waypoint. {0}.
 Chegamos ao destino.=We reached the destination.
 O mordomo não consegue passar daqui. Faltam {0}.=The butler can't get past here. {0} to go.
+
+# Segurancas/ResgateDoMordomo
+buscando o veículo=getting the vehicle
+vindo buscar você, {0}=coming to pick you up, {0}
+esperando você embarcar, {0}=waiting for you to board, {0}
+esperando um waypoint=waiting for a waypoint
+levando você, faltam {0}=taking you, {0} to go
+O mordomo vem buscar você {0}.=The butler is coming to pick you up {0}.
+O mordomo não consegue chegar mais perto. Esperando você embarcar, {0}.=The butler can't get any closer. Waiting for you to board, {0}.
+O mordomo perdeu o controle do veículo.=The butler lost control of the vehicle.
+O jogo não carregou o veículo do mordomo.=The game did not load the butler's vehicle.
+Não achei de onde o mordomo pode sair pra chegar aqui.=I found no place for the butler to start from to get here.
+O jogo não deixou criar o veículo do mordomo.=The game did not allow creating the butler's vehicle.
+Mordomo chegou, {0}. Chegue perto que você embarca.=The butler has arrived, {0}. Get close and you'll board.
+O mordomo cansou de esperar.=The butler got tired of waiting.
+Você está a bordo.=You are on board.
+Você está a bordo. Marque um waypoint que o mordomo leva você.=You are on board. Set a waypoint and the butler will take you.
+Indo pro destino. {0}, {1}.=Heading to the destination. {0}, {1}.
+Você desceu. O mordomo encerrou o resgate.=You got off. The butler ended the pickup.
+
+# Segurancas/ResgateDeCarro
+de carro=by car
+Saia da água pro mordomo buscar você de carro.=Get out of the water so the butler can pick you up by car.
+Vá pra rua pro mordomo buscar você.=Go outside so the butler can pick you up.
 
 # Iniciador/Programa
 O GTA V já está aberto.=GTA V is already open.

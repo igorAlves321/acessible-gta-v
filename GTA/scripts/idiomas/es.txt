@@ -816,10 +816,10 @@ Os seguranças ficam aqui.=Los guardaespaldas se quedan aquí.
 Você está no ar. Desça primeiro.=Estás en el aire. Baja primero.
 Vida e colete dos seguranças cheios.=Vida y chaleco de los guardaespaldas llenos.
 Vida dos seguranças cheia. Eles estão sem colete.=Vida de los guardaespaldas llena. No llevan chaleco.
-O waypoint está longe demais pros seguranças irem a pé. Até {0}.=El waypoint está demasiado lejos para que los guardaespaldas vayan a pie. Hasta {0}.
-{0} indo pro waypoint, {1}.={0} va hacia el waypoint, {1}.
-{0} seguranças indo pro waypoint, {1}.={0} guardaespaldas van hacia el waypoint, {1}.
-{0} chegou ao waypoint.={0} llegó al waypoint.
+O waypoint está longe demais pros seguranças irem a pé. Até {0}.=El punto de ruta está demasiado lejos para que los guardaespaldas vayan a pie. Hasta {0}.
+{0} indo pro waypoint, {1}.={0} va hacia el punto de ruta, {1}.
+{0} seguranças indo pro waypoint, {1}.={0} guardaespaldas van hacia el punto de ruta, {1}.
+{0} chegou ao waypoint.={0} llegó al punto de ruta.
 Nenhum alvo. Mire em alguém e escolha de novo.=Ningún objetivo. Apunta a alguien y elige de nuevo.
 {0} atacando: {1}.={0} atacando: {1}.
 {0} seguranças atacando: {1}.={0} guardaespaldas atacando: {1}.
@@ -871,7 +871,7 @@ Chamar segurança=Llamar guardaespaldas
 Equipe=Equipo
 Me sigam=Síganme
 Fiquem aqui=Quédense aquí
-Vão até o waypoint=Vayan al waypoint
+Vão até o waypoint=Vayan al punto de ruta
 Ataquem o alvo=Ataquen al objetivo
 Trazer todos pra perto=Traer a todos cerca
 Curar todos=Curar a todos
@@ -882,6 +882,7 @@ Mordomo, traga um carro novo=Mayordomo, trae un coche nuevo
 Buzinar o veículo do mordomo=Tocar el claxon del vehículo del mayordomo
 Bipe do mordomo=Pitido del mayordomo
 Mordomo, dirija até o waypoint=Mayordomo, conduce hasta el punto de ruta
+Mordomo, venha me buscar de carro=Mayordomo, ven a buscarme en coche
 Velocidade do mordomo=Velocidad del mayordomo
 Parar o serviço do mordomo=Parar el servicio del mayordomo
 Mandar um embora=Despedir a uno
@@ -950,6 +951,30 @@ Não tem banco livre pra você. Mande um segurança embora.=No hay asiento libre
 Mordomo dirigindo pro waypoint. {0}.=Mayordomo conduciendo hacia el punto de ruta. {0}.
 Chegamos ao destino.=Llegamos al destino.
 O mordomo não consegue passar daqui. Faltam {0}.=El mayordomo no puede pasar de aquí. Faltan {0}.
+
+# Segurancas/ResgateDoMordomo
+buscando o veículo=buscando el vehículo
+vindo buscar você, {0}=viene a buscarte, {0}
+esperando você embarcar, {0}=esperando a que subas, {0}
+esperando um waypoint=esperando un punto de ruta
+levando você, faltam {0}=llevándote, faltan {0}
+O mordomo vem buscar você {0}.=El mayordomo viene a buscarte {0}.
+O mordomo não consegue chegar mais perto. Esperando você embarcar, {0}.=El mayordomo no puede acercarse más. Esperando a que subas, {0}.
+O mordomo perdeu o controle do veículo.=El mayordomo perdió el control del vehículo.
+O jogo não carregou o veículo do mordomo.=El juego no cargó el vehículo del mayordomo.
+Não achei de onde o mordomo pode sair pra chegar aqui.=No encontré desde dónde puede salir el mayordomo para llegar aquí.
+O jogo não deixou criar o veículo do mordomo.=El juego no permitió crear el vehículo del mayordomo.
+Mordomo chegou, {0}. Chegue perto que você embarca.=Llegó el mayordomo, {0}. Acércate y subirás.
+O mordomo cansou de esperar.=El mayordomo se cansó de esperar.
+Você está a bordo.=Estás a bordo.
+Você está a bordo. Marque um waypoint que o mordomo leva você.=Estás a bordo. Marca un punto de ruta y el mayordomo te llevará.
+Indo pro destino. {0}, {1}.=Rumbo al destino. {0}, {1}.
+Você desceu. O mordomo encerrou o resgate.=Te bajaste. El mayordomo terminó el rescate.
+
+# Segurancas/ResgateDeCarro
+de carro=en coche
+Saia da água pro mordomo buscar você de carro.=Sal del agua para que el mayordomo te busque en coche.
+Vá pra rua pro mordomo buscar você.=Sal a la calle para que el mayordomo te busque.
 
 # Iniciador/Programa
 O GTA V já está aberto.=GTA V ya está abierto.

@@ -32,6 +32,7 @@ namespace GtaAcessivel
         private readonly CriadorDeSegurancas _criador;
         private readonly EntregaDeVeiculo _entrega;
         private readonly ViagemComMordomo _viagem;
+        private readonly ResgateDeCarro _resgateDeCarro;
         private readonly ServicoDoMordomo[] _servicos;
         private readonly Func<Vector3?> _waypoint;
         private readonly AlvoDoJogador _alvo;
@@ -49,7 +50,8 @@ namespace GtaAcessivel
             _criador = new CriadorDeSegurancas(_equipe, _formacao);
             _entrega = new EntregaDeVeiculo(_veiculo);
             _viagem = new ViagemComMordomo(waypoint);
-            _servicos = new ServicoDoMordomo[] { _entrega, _viagem };
+            _resgateDeCarro = new ResgateDeCarro(_veiculo, waypoint);
+            _servicos = new ServicoDoMordomo[] { _entrega, _viagem, _resgateDeCarro };
         }
 
         private static ConfiguracaoDosSegurancas Opcoes => Configuracao.Atual.Segurancas;
@@ -389,6 +391,8 @@ namespace GtaAcessivel
         public void TrazerCarroNovo() => ComMordomoLivre(_entrega.TrazerNovo);
 
         public void LevarAoWaypoint() => ComMordomoLivre(_viagem.Partir);
+
+        public void ResgatarDeCarro() => ComMordomoLivre(_resgateDeCarro.Pedir);
 
         public void PararServico()
         {
