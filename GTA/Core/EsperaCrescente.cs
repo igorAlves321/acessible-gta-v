@@ -3,8 +3,10 @@ using System;
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Pra tentar de novo algo que falhou sem insistir todo frame: a primeira
-    /// tentativa sai na hora, e a espera até a seguinte dobra a cada falha, até um teto.
+    /// Pra tentar de novo algo que falhou sem insistir todo frame: a espera até a
+    /// próxima tentativa dobra a cada falha, até um teto. Um sucesso (Zerar) volta a
+    /// espera pra primeira, mas não libera tentar antes de ela passar: entre duas
+    /// tentativas sempre passa pelo menos a primeira espera.
     /// Uso: if (espera.PodeTentar(agora)) { espera.Falhou(agora); tentar(); } e Zerar() quando der certo.
     /// </summary>
     public sealed class EsperaCrescente
@@ -21,7 +23,8 @@ namespace GtaAcessivel
             _maiorMs = maiorMs;
         }
 
-        public bool PodeTentar(int agora) => !_falhando || agora >= _proximaEm;
+        /// <summary>A primeira tentativa de todas sai na hora; as outras, depois da espera.</summary>
+        public bool PodeTentar(int agora) => agora >= _proximaEm;
 
         public void Falhou(int agora)
         {
@@ -30,6 +33,7 @@ namespace GtaAcessivel
             _proximaEm = agora + _esperaMs;
         }
 
+        /// <summary>Deu certo: a próxima falha volta a esperar só a primeira espera.</summary>
         public void Zerar() => _falhando = false;
     }
 }

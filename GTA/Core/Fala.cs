@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 
 namespace GtaAcessivel
 {
@@ -26,8 +27,8 @@ namespace GtaAcessivel
     ///
     /// Se o leitor de tela cai ou reinicia, o Tolk pode parar de falar: a fala
     /// que falhou recarrega o Tolk e tenta de novo, com espera crescente entre as
-    /// recargas. Se o leitor caiu e a voz do Windows assumiu, de tempos em tempos
-    /// recarrega o Tolk pra ver se ele voltou.
+    /// recargas. Se o leitor caiu e a voz do Windows assumiu, o Tolk só é
+    /// recarregado quando o programa de um leitor de tela aparece aberto de novo.
     /// </summary>
     public static class Fala
     {
@@ -47,12 +48,15 @@ namespace GtaAcessivel
         private const int PrimeiraEsperaDaRecargaMs = 2000;
         private const int MaiorEsperaDaRecargaMs = 60000;
 
-        // Perguntar se o leitor de agora está aberto é barato, mas não precisa ser todo frame.
-        private const int ConferirLeitorMs = 10000;
+        // Conferir o leitor de agora e procurar os programas dos leitores: no máximo a cada 15 s.
+        private const int ConferirLeitorMs = 15000;
 
-        // Recarregar pra procurar o leitor que caiu custa mais: começa em 15 s e vai até 2 minutos.
+        // Se o leitor aparece aberto mas o Tolk continua sem achar, as recargas se espaçam até 2 minutos.
         private const int PrimeiraProcuraDoLeitorMs = 15000;
         private const int MaiorProcuraDoLeitorMs = 120000;
+
+        // Os programas dos leitores que o Tolk sabe usar: NVDA, JAWS, Window-Eyes e ZDSR.
+        private static readonly string[] ProgramasDeLeitores = { "nvda", "jfw", "wineyes", "zdsrv" };
 
         // O nome que o Tolk dá à voz do Windows.
         private const string VozDoWindows = "SAPI";
@@ -321,7 +325,8 @@ namespace GtaAcessivel
         /// <summary>
         /// Com a voz do Windows ligada, o Tolk passa pra ela quando o leitor cai, e
         /// fica nela mesmo depois que o leitor volta. Só recarregando ele escolhe o
-        /// leitor de novo. Só vale pra quem começou com um leitor de tela.
+        /// leitor de novo, e só recarrega quando o programa de um leitor está aberto.
+        /// Só vale pra quem começou com um leitor de tela.
         /// </summary>
         private static void ConferirLeitor()
         {
@@ -346,12 +351,33 @@ namespace GtaAcessivel
                 return;
             }
 
+            // Recarregar no meio de uma fala corta ela, e sem leitor aberto não adianta nada.
             int agora = Relogio.Agora;
-            if (!ProcuraDoLeitor.PodeTentar(agora))
+            if (!ProcuraDoLeitor.PodeTentar(agora) || LeitorOcupado())
+                return;
+
+            string aberto = LeitorAberto();
+            if (aberto == null)
                 return;
 
             ProcuraDoLeitor.Falhou(agora);
-            Recarregar("procurando o leitor de tela, que caiu");
+            Recarregar("o programa " + aberto + " está aberto de novo");
+        }
+
+        /// <summary>O nome do programa de um leitor de tela aberto agora, ou null.</summary>
+        private static string LeitorAberto()
+        {
+            foreach (string programa in ProgramasDeLeitores)
+            {
+                Process[] processos = Process.GetProcessesByName(programa);
+                bool aberto = processos.Length > 0;
+                foreach (Process processo in processos)
+                    processo.Dispose();
+                if (aberto)
+                    return programa;
+            }
+
+            return null;
         }
 
         private static void AnotarLeitor(string leitor)
