@@ -148,6 +148,7 @@ namespace GtaAcessivel
             [Acoes.GuiaDeManobra] = "Ctrl+Add",
             [Acoes.TrocarAlvoDaManobra] = "Ctrl+Subtract",
             [Acoes.AlternarEcoDosAnalogicos] = "Ctrl+NumPad9",
+            [Acoes.ExplicarMinigame] = "Ctrl+NumPad7",
         };
 
         /// <param name="erro">
@@ -294,5 +295,6 @@ namespace GtaAcessivel
         public const string GuiaDeManobra = "GuiaDeManobra";
         public const string TrocarAlvoDaManobra = "TrocarAlvoDaManobra";
         public const string AlternarEcoDosAnalogicos = "AlternarEcoDosAnalogicos";
+        public const string ExplicarMinigame = "ExplicarMinigame";
     }
 }

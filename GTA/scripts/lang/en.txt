@@ -2452,7 +2452,27 @@ Vire com {0}.=Turn with {0}.
 Acelere com {0}.=Accelerate with {0}.
 Pra entrar, chegue perto e aperte {0}.=To get in, go close and press {0}.
 
-# Minigames: eco dos analógicos
+# Minigames
+Esta missão tem minigame: {0}. O menu Comandos explica.=This mission has a minigame: {0}. The Commands menu explains it.
+Esta missão tem minigame: {0}. {1} explica.=This mission has a minigame: {0}. {1} explains it.
+Nenhuma missão com minigame conhecido agora.=No mission with a known minigame right now.
+NumPad ponto=NumPad decimal
+NumPad mais=NumPad plus
+NumPad menos=NumPad minus
+NumPad asterisco=NumPad asterisk
+NumPad barra=NumPad slash
+ioga=yoga
+tortura=torture
+estúdio de tatuagem=tattoo parlor
+janelas do computador=computer pop-ups
+hacking=hacking
+controle dos semáforos=traffic light control
+Ioga: são três posturas, cada uma em vários passos. Em cada passo, segure os dois analógicos nas direções que a tela mostra. Depois segure os dois gatilhos pra inspirar até o círculo encher, e solte só os gatilhos pra expirar, mantendo os analógicos. As direções são só desenhadas na tela e o mod não consegue ler. O eco dos analógicos diz pra onde cada um aponta, pra você procurar.=Yoga: there are three poses, each in several steps. In each step, hold both sticks in the directions shown on screen. Then hold both triggers to breathe in until the circle fills, and release only the triggers to breathe out, keeping the sticks. The directions are only drawn on screen and the mod cannot read them. The stick echo says where each stick points, so you can search.
+Tortura: em cada sessão o Trevor escolhe uma ferramenta, e a caixa de ajuda diz o que fazer. No alicate, gire o analógico pra arrancar o dente, rápido, pra não forçar o coração. Na água e no choque, pare assim que o Steve Haines falar, senão o coração para. O eco dos analógicos ajuda a saber se o giro está andando.=Torture: in each session Trevor picks a tool, and the help box says what to do. With the pliers, rotate the stick to pull the tooth, quickly, so the heart is not strained. With the water and the shocks, stop as soon as Steve Haines speaks, or the heart stops. The stick echo helps you tell whether the rotation is moving.
+Estúdio de tatuagem: os guias só dizem pra seguir o que a tela pede. O mod lê as caixas de ajuda com a tecla de cada uma. Se aparecer um pedido de analógico, o eco dos analógicos ajuda.=Tattoo parlor: the guides only say to follow what the screen asks. The mod reads the help boxes with the key for each. If a stick prompt shows up, the stick echo helps.
+Janelas do computador: a área de trabalho enche de janelas de propaganda. Leve o cursor até o X no canto de cima, à direita, de cada janela e aperte confirmar. Aparecem janelas novas enquanto você fecha. Com todas fechadas, abra o antivírus da área de trabalho e siga os botões dele até o fim. As janelas são só desenhadas na tela e o mod não sabe onde estão.=Computer pop-ups: the desktop fills with ad windows. Move the cursor to the X in the top right corner of each window and press confirm. New windows appear while you close them. With all of them closed, open the antivirus on the desktop and follow its buttons to the end. The windows are only drawn on screen and the mod does not know where they are.
+Hacking: são dois programas, os dois com tempo. No primeiro, ache um endereço de quatro números numa grade que rola sem parar. No segundo, as letras rolam em colunas: pare cada coluna quando a letra marcada em vermelho passar, até formar a senha. Os dois são só na tela e o mod não consegue ler.=Hacking: there are two programs, both timed. In the first, find an address of four numbers in a grid that keeps scrolling. In the second, letters scroll in columns: stop each column when the letter marked in red goes by, until the password is complete. Both are only on screen and the mod cannot read them.
+Controle dos semáforos: o Franklin troca os sinais dos cruzamentos num mapa, pra abrir caminho pros carros-fortes e segurar a Merryweather. Escolha o cruzamento e aperte confirmar pra trocar o sinal. O mapa é só desenhado na tela e o mod não sabe qual cruzamento está marcado.=Traffic light control: Franklin switches the lights at intersections on a map, to clear the way for the armored trucks and hold back Merryweather. Pick the intersection and press confirm to switch the light. The map is only drawn on screen and the mod does not know which intersection is selected.
 Eco dos analógicos ligado. {0}=Stick echo on. {0}
 Eco dos analógicos desligado.=Stick echo off.
 Esquerdo: {0}=Left: {0}
@@ -2469,6 +2489,7 @@ baixo e esquerda=down and left
 esquerda=left
 cima e esquerda=up and left
 centro=center
+Explicar o minigame=Explain the minigame
 Eco dos analógicos=Stick echo
 
 # Menu Configurações

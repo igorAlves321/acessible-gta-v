@@ -2452,7 +2452,27 @@ Vire com {0}.=Gira con {0}.
 Acelere com {0}.=Acelera con {0}.
 Pra entrar, chegue perto e aperte {0}.=Para subir, acércate y pulsa {0}.
 
-# Minigames: eco dos analógicos
+# Minigames
+Esta missão tem minigame: {0}. O menu Comandos explica.=Esta misión tiene minijuego: {0}. El menú Comandos lo explica.
+Esta missão tem minigame: {0}. {1} explica.=Esta misión tiene minijuego: {0}. {1} lo explica.
+Nenhuma missão com minigame conhecido agora.=Ninguna misión con minijuego conocido ahora.
+NumPad ponto=NumPad punto
+NumPad mais=NumPad más
+NumPad menos=NumPad menos
+NumPad asterisco=NumPad asterisco
+NumPad barra=NumPad barra
+ioga=yoga
+tortura=tortura
+estúdio de tatuagem=estudio de tatuajes
+janelas do computador=ventanas del ordenador
+hacking=hackeo
+controle dos semáforos=control de semáforos
+Ioga: são três posturas, cada uma em vários passos. Em cada passo, segure os dois analógicos nas direções que a tela mostra. Depois segure os dois gatilhos pra inspirar até o círculo encher, e solte só os gatilhos pra expirar, mantendo os analógicos. As direções são só desenhadas na tela e o mod não consegue ler. O eco dos analógicos diz pra onde cada um aponta, pra você procurar.=Yoga: son tres posturas, cada una en varios pasos. En cada paso, mantén los dos sticks en las direcciones que muestra la pantalla. Después mantén los dos gatillos para inspirar hasta que el círculo se llene, y suelta solo los gatillos para espirar, sin soltar los sticks. Las direcciones solo se dibujan en la pantalla y el mod no puede leerlas. El eco de los sticks dice hacia dónde apunta cada uno, para que busques.
+Tortura: em cada sessão o Trevor escolhe uma ferramenta, e a caixa de ajuda diz o que fazer. No alicate, gire o analógico pra arrancar o dente, rápido, pra não forçar o coração. Na água e no choque, pare assim que o Steve Haines falar, senão o coração para. O eco dos analógicos ajuda a saber se o giro está andando.=Tortura: en cada sesión Trevor elige una herramienta, y el cuadro de ayuda dice qué hacer. Con los alicates, gira el stick para arrancar el diente, rápido, para no forzar el corazón. Con el agua y las descargas, para en cuanto Steve Haines hable, o el corazón se detiene. El eco de los sticks ayuda a saber si el giro avanza.
+Estúdio de tatuagem: os guias só dizem pra seguir o que a tela pede. O mod lê as caixas de ajuda com a tecla de cada uma. Se aparecer um pedido de analógico, o eco dos analógicos ajuda.=Estudio de tatuajes: las guías solo dicen que sigas lo que pide la pantalla. El mod lee los cuadros de ayuda con la tecla de cada uno. Si aparece una petición de stick, el eco de los sticks ayuda.
+Janelas do computador: a área de trabalho enche de janelas de propaganda. Leve o cursor até o X no canto de cima, à direita, de cada janela e aperte confirmar. Aparecem janelas novas enquanto você fecha. Com todas fechadas, abra o antivírus da área de trabalho e siga os botões dele até o fim. As janelas são só desenhadas na tela e o mod não sabe onde estão.=Ventanas del ordenador: el escritorio se llena de ventanas de publicidad. Lleva el cursor hasta la X de la esquina superior derecha de cada ventana y pulsa confirmar. Aparecen ventanas nuevas mientras cierras. Con todas cerradas, abre el antivirus del escritorio y sigue sus botones hasta el final. Las ventanas solo se dibujan en la pantalla y el mod no sabe dónde están.
+Hacking: são dois programas, os dois com tempo. No primeiro, ache um endereço de quatro números numa grade que rola sem parar. No segundo, as letras rolam em colunas: pare cada coluna quando a letra marcada em vermelho passar, até formar a senha. Os dois são só na tela e o mod não consegue ler.=Hackeo: son dos programas, los dos con tiempo. En el primero, encuentra una dirección de cuatro números en una cuadrícula que no deja de moverse. En el segundo, las letras pasan en columnas: para cada columna cuando pase la letra marcada en rojo, hasta formar la contraseña. Los dos son solo en pantalla y el mod no puede leerlos.
+Controle dos semáforos: o Franklin troca os sinais dos cruzamentos num mapa, pra abrir caminho pros carros-fortes e segurar a Merryweather. Escolha o cruzamento e aperte confirmar pra trocar o sinal. O mapa é só desenhado na tela e o mod não sabe qual cruzamento está marcado.=Control de semáforos: Franklin cambia las luces de los cruces en un mapa, para abrir paso a los furgones blindados y frenar a Merryweather. Elige el cruce y pulsa confirmar para cambiar la luz. El mapa solo se dibuja en la pantalla y el mod no sabe qué cruce está marcado.
 Eco dos analógicos ligado. {0}=Eco de los sticks activado. {0}
 Eco dos analógicos desligado.=Eco de los sticks desactivado.
 Esquerdo: {0}=Izquierdo: {0}
@@ -2469,6 +2489,7 @@ baixo e esquerda=abajo e izquierda
 esquerda=izquierda
 cima e esquerda=arriba e izquierda
 centro=centro
+Explicar o minigame=Explicar el minijuego
 Eco dos analógicos=Eco de los sticks
 
 # Menu Configurações
