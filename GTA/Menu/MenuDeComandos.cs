@@ -28,6 +28,7 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Pessoas por perto", ListarPessoasProximas),
             ItemDeMenu.Comando("Portas por perto", ListarPortasProximas),
             ItemDeMenu.Comando("Objetos por perto", ListarObjetosProximos),
+            ItemDeMenu.Comando("O que está no centro da tela", FalarCentroDaCamera),
             ItemDeMenu.Comando("Radar de bipes", LigarDesligarRadar, () => TextoDeEstado.LigadoOuDesligado(_config.Radar.Ligado)),
             ItemDeMenu.Comando("Ler legendas", AlternarLeituraDeLegendas, () => TextoDeEstado.LigadoOuDesligado(Legendas.Ler)),
             ItemDeMenu.Comando("Hora e data", FalarDataEHora),

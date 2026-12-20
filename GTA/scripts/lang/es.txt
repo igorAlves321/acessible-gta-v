@@ -82,6 +82,7 @@ nos avisos de fim de missão=en los avisos de fin de misión
 na roda de personagens=en la rueda de personajes
 no leitor de celular=en el lector del teléfono
 no radar=en el radar
+na vista da câmera=en la vista de la cámara
 nos extras=en los extras
 no combate=en el combate
 nos avisos a pé=en los avisos a pie
@@ -102,6 +103,24 @@ Continuo com a configuração de antes.=Sigo con la configuración anterior.
 
 # ProtecaoOnline
 Atenção: não é possível jogar online com o mod ligado. O Script Hook V vai fechar o jogo.=Atención: no se puede jugar online con el mod activado. Script Hook V va a cerrar el juego.
+
+# Vista/CentroDaCamera e Vista/DescricaoNaVista
+O que está no centro da tela=Qué hay en el centro de la pantalla
+Algo=Algo
+morta=muerta
+Alvo amarelo=Objetivo amarillo
+Alvo azul=Objetivo azul
+Alvo vermelho=Objetivo rojo
+Alvo verde=Objetivo verde
+um pouco à direita=un poco a la derecha
+um pouco à esquerda=un poco a la izquierda
+um pouco acima=un poco arriba
+um pouco abaixo=un poco abajo
+Nada no centro até {0}.=Nada en el centro hasta {0}.
+Água, {0}.=Agua, {0}.
+Chão, {0}.=Suelo, {0}.
+Teto, {0}.=Techo, {0}.
+Parede, {0}.=Pared, {0}.
 
 # Proximidades
 Veículos=Vehículos
