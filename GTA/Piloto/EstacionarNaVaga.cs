@@ -20,6 +20,9 @@ namespace GtaAcessivel
         private readonly Tentativas _tentativas = new Tentativas(TentativasNaVaga);
         private VagaNaRua _vaga;
 
+        /// <summary>Achada ao conferir se dá pra ligar; só vira a vaga de verdade ao partir.</summary>
+        private VagaNaRua _vagaAchada;
+
         public EstacionarNaVaga() : base(minimaKmh: 10, inicialKmh: 20, maximaKmh: 40)
         {
         }
@@ -40,12 +43,13 @@ namespace GtaAcessivel
             if (vaga == null)
                 return motivo;
 
-            _vaga = vaga;
+            _vagaAchada = vaga;
             return null;
         }
 
         public override void Partir(Vector3? destino)
         {
+            _vaga = _vagaAchada;
             _rota.Preparar(Jogador, Veiculo);
             _tentativas.Reiniciar(Veiculo.Position);
             _rota.IrPara(_vaga.Ponto, VelocidadeMs);

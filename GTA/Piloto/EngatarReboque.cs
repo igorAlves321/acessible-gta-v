@@ -46,6 +46,9 @@ namespace GtaAcessivel
             DistanciaDeParada, RaioDeChegada, ParadoAteRefazerMs, EstilosDoPiloto.Manobrando);
         private readonly Tentativas _tentativas = new Tentativas(TentativasDeChegar);
         private Vehicle _reboque;
+
+        /// <summary>Achado ao conferir se dá pra ligar; só vira o reboque de verdade ao partir.</summary>
+        private Vehicle _reboqueAchado;
         private Fase _fase;
         private int _engatesPedidos;
 
@@ -67,12 +70,13 @@ namespace GtaAcessivel
             if (BuscaDeReboque.TemReboque(Veiculo))
                 return Texto.De("Já tem um reboque engatado.");
 
-            _reboque = BuscaDeReboque.MaisPerto(Veiculo, engate.Value);
-            return _reboque == null ? Texto.De("Não achei reboque parado por perto.") : null;
+            _reboqueAchado = BuscaDeReboque.MaisPerto(Veiculo, engate.Value);
+            return _reboqueAchado == null ? Texto.De("Não achei reboque parado por perto.") : null;
         }
 
         public override void Partir(Vector3? destino)
         {
+            _reboque = _reboqueAchado;
             _rota.Preparar(Jogador, Veiculo);
             _engatesPedidos = 0;
             Vector3 engateDoReboque = BuscaDeReboque.EngateDoReboque(_reboque);

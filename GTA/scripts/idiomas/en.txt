@@ -686,6 +686,7 @@ Respeita sinal e espera os outros carros.=Obeys lights and waits for other cars.
 
 # Piloto/Manobras
 Sente no banco do motorista primeiro.=Get in the driver's seat first.
+Manobra cancelada. Você está no controle.=Maneuver canceled. You are in control.
 
 # Piloto/MenuDoPiloto
 Piloto=Autopilot

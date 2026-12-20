@@ -6,7 +6,8 @@ namespace GtaAcessivel
     /// Manobras do menu Piloto: o piloto leva o carro até um ponto que ele mesmo
     /// acha (uma vaga, um reboque) e devolve o controle. Usam o mesmo ciclo do piloto
     /// automático, então NumPad asterisco cancela e os motivos pra parar são os
-    /// mesmos. Com o piloto já ligado, a manobra toma o lugar dele.
+    /// mesmos. Com o piloto já ligado, a manobra toma o lugar dele; escolher de
+    /// novo a manobra que está em andamento cancela ela.
     /// </summary>
     public partial class ModPrincipal
     {
@@ -19,6 +20,13 @@ namespace GtaAcessivel
 
         private void LigarManobra(JeitoDeIr manobra)
         {
+            if (_jeitoDoPiloto == manobra)
+            {
+                DesligarPiloto(new FimDoPiloto(Texto.De("Manobra cancelada. Você está no controle."),
+                    PrioridadeDaFala.Informativa), false);
+                return;
+            }
+
             Ped jogador = Game.Player.Character;
             Vehicle veiculo = jogador.IsInVehicle() ? jogador.CurrentVehicle : null;
             if (veiculo == null || veiculo.Driver != jogador)

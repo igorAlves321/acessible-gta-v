@@ -686,6 +686,7 @@ Respeita sinal e espera os outros carros.=Respeta los semáforos y espera a los 
 
 # Piloto/Manobras
 Sente no banco do motorista primeiro.=Siéntate primero en el asiento del conductor.
+Manobra cancelada. Você está no controle.=Maniobra cancelada. Tienes el control.
 
 # Piloto/MenuDoPiloto
 Piloto=Piloto
