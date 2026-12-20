@@ -5,7 +5,7 @@ namespace GtaAcessivel
 {
     /// <summary>
     /// Achar coisas pela vista, na tecla Ctrl+NumPad 8: um toque diz o que está
-    /// no centro da tela. A tecla só desce aqui; o gesto é decidido no tick,
+    /// no centro da tela, dois toques dizem o que aparece nela. A tecla só desce aqui; o gesto é decidido no tick,
     /// quando ela sobe, como a consulta do radar.
     /// </summary>
     public partial class ModPrincipal
@@ -23,6 +23,9 @@ namespace GtaAcessivel
             {
                 case Gesto.Toque:
                     FalarCentroDaCamera();
+                    break;
+                case Gesto.ToqueDuplo:
+                    FalarQuadroDaCamera();
                     break;
             }
         }
