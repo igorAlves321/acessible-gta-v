@@ -20,7 +20,7 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Cessar fogo", central.CessarFogo),
             ItemDeMenu.Comando("Trazer todos pra perto", central.TrazerPraPerto),
             ItemDeMenu.Comando("Curar todos", central.Curar),
-            Opcao("Defender", () => Opcoes.Defender, valor =>
+            OpcaoSalva.Criar("Defender", () => Opcoes.Defender, valor =>
             {
                 Opcoes.Defender = valor;
                 central.AplicarDefesa();
@@ -31,7 +31,7 @@ namespace GtaAcessivel
                 Configuracao.Atual.Salvar();
                 central.AplicarEstilo();
             }, EstilosDeCombate.Nome, () => EstilosDeCombate.Explicar(Opcoes.Estilo)),
-            Opcao("Seguranças invencíveis", () => Opcoes.Invenciveis, valor =>
+            OpcaoSalva.Criar("Seguranças invencíveis", () => Opcoes.Invenciveis, valor =>
             {
                 Opcoes.Invenciveis = valor;
                 central.AplicarInvencibilidade();
@@ -54,7 +54,7 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Mordomo, traga meu último veículo", central.TrazerUltimoVeiculo),
             ItemDeMenu.Comando("Mordomo, traga um carro novo", central.TrazerCarroNovo),
             ItemDeMenu.Comando("Buzinar o veículo do mordomo", central.Buzinar, central.LerVeiculo),
-            Opcao("Bipe do mordomo", () => Opcoes.BipeDoMordomo, valor =>
+            OpcaoSalva.Criar("Bipe do mordomo", () => Opcoes.BipeDoMordomo, valor =>
             {
                 Opcoes.BipeDoMordomo = valor;
                 if (valor)
@@ -68,11 +68,11 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Parar o serviço do mordomo", central.PararServico),
             ItemDeMenu.Comando("Mandar um embora", central.MandarUmEmbora),
             ItemDeMenu.Comando("Mandar todos embora", central.MandarTodosEmbora),
-            Opcao("Avisar pessoa armada", () => Opcoes.AvisarArmados, valor => Opcoes.AvisarArmados = valor),
-            Opcao("Avisar vida dos seguranças", () => Opcoes.AvisarVida, valor => Opcoes.AvisarVida = valor),
-            Opcao("Avisar quem fica pra trás", () => Opcoes.AvisarDistancia, valor => Opcoes.AvisarDistancia = valor),
-            Opcao("Voltar sozinhos", () => Opcoes.VoltarSozinhos, valor => Opcoes.VoltarSozinhos = valor),
-            Opcao("Ficar em missões", () => Opcoes.FicarEmMissoes, valor => Opcoes.FicarEmMissoes = valor));
+            OpcaoSalva.Criar("Avisar pessoa armada", () => Opcoes.AvisarArmados, valor => Opcoes.AvisarArmados = valor),
+            OpcaoSalva.Criar("Avisar vida dos seguranças", () => Opcoes.AvisarVida, valor => Opcoes.AvisarVida = valor),
+            OpcaoSalva.Criar("Avisar quem fica pra trás", () => Opcoes.AvisarDistancia, valor => Opcoes.AvisarDistancia = valor),
+            OpcaoSalva.Criar("Voltar sozinhos", () => Opcoes.VoltarSozinhos, valor => Opcoes.VoltarSozinhos = valor),
+            OpcaoSalva.Criar("Ficar em missões", () => Opcoes.FicarEmMissoes, valor => Opcoes.FicarEmMissoes = valor));
 
         private static string LerVelocidade() => Texto.De("{0} quilômetros por hora", Opcoes.VelocidadeDoMordomoKmh);
 
@@ -120,15 +120,6 @@ namespace GtaAcessivel
                 mudar(valor);
                 Configuracao.Atual.Salvar();
             }, falar, lembrete == null ? (Func<string>)null : () => Texto.De(lembrete));
-        }
-
-        private static ItemDeMenu Opcao(string nome, Func<bool> ler, Action<bool> mudar)
-        {
-            return ItemDeMenu.Opcao(nome, ler, ligado =>
-            {
-                mudar(ligado);
-                Configuracao.Atual.Salvar();
-            });
         }
     }
 }
