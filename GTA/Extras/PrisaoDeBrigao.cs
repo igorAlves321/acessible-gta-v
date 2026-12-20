@@ -5,8 +5,10 @@ using GTA.Native;
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Um policial da rua prendendo um brigão do tumulto, um de cada vez. O brigão
-    /// sai da briga antes, pra a ordem do policial não disputar com a do mod.
+    /// Um policial da rua tentando prender um brigão do tumulto, um de cada vez. O
+    /// brigão sai da briga antes, pra a ordem do policial não disputar com a do mod.
+    /// A ordem de prender, dada a quem não é o jogador, pode nunca chegar às algemas:
+    /// por isso o começo só diz que a polícia abordou, e "preso" só vem com algema.
     /// </summary>
     public sealed class PrisaoDeBrigao
     {
@@ -41,14 +43,19 @@ namespace GtaAcessivel
             _brigao = brigao;
             _comecouEm = agora;
 
-            // Sem isso, o policial larga a prisão no primeiro susto, e o jogador ouviria uma prisão que não houve.
+            // Tiro, grito e briga ao lado fariam o policial largar a ordem pra reagir; bloqueado,
+            // ele segue até o fim ou até o tempo acabar. Soltar devolve.
+            policial.BlockPermanentEvents = true;
+
+            // Segura a ordem de prender no policial enquanto o mod acompanha a prisão; Soltar desliga.
+            // Quem impede a reação a tiro e briga é a linha de cima.
             Function.Call(Hash.SET_PED_KEEP_TASK, policial, true);
             Function.Call(Hash.TASK_ARREST_PED, policial, brigao);
             return true;
         }
 
-        /// <summary>"Polícia prendendo um brigão: Homem, 20 metros, à direita."</summary>
-        public string Descrever() => Texto.De("Polícia prendendo um brigão: {0}.", _descrever(_brigao));
+        /// <summary>"Polícia abordando um brigão: Homem, 20 metros, à direita."</summary>
+        public string Descrever() => Texto.De("Polícia abordando um brigão: {0}.", _descrever(_brigao));
 
         /// <summary>Confere como a prisão está. Devolve o que falar quando ela acaba, ou null.</summary>
         public string Acompanhar(int agora)
@@ -82,7 +89,7 @@ namespace GtaAcessivel
             return Desistiu();
         }
 
-        /// <summary>Quem ouviu "prendendo um brigão" precisa saber que não deu.</summary>
+        /// <summary>Quem ouviu "abordando um brigão" precisa saber que não deu.</summary>
         private static string Desistiu() => Texto.De("A polícia desistiu da prisão.");
 
         /// <summary>Tira a ordem do policial e esquece a prisão, sem falar.</summary>
@@ -97,7 +104,10 @@ namespace GtaAcessivel
         private void Soltar()
         {
             if (_policial != null && _policial.Exists())
+            {
+                _policial.BlockPermanentEvents = false;
                 Function.Call(Hash.SET_PED_KEEP_TASK, _policial, false);
+            }
             _policial = null;
             _brigao = null;
         }

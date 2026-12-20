@@ -597,7 +597,7 @@ Polícia chamada pro tumulto. Ela vem pra {0}.=Police called to the riot. They a
 A polícia chegou ao tumulto: {0}.=The police arrived at the riot: {0}.
 
 # Extras/PrisaoDeBrigao
-Polícia prendendo um brigão: {0}.=Police arresting a rioter: {0}.
+Polícia abordando um brigão: {0}.=Police approaching a rioter: {0}.
 O brigão que a polícia ia prender morreu.=The rioter the police were arresting died.
 Brigão preso.=Rioter arrested.
 
@@ -610,7 +610,7 @@ Sem estrelas: a polícia volta pro tumulto.=No stars: the police go back to the 
 próxima fase em {0}=next phase in {0}
 a polícia está atrás de você, longe do tumulto=the police are after you, away from the riot
 polícia não vem=police not coming
-polícia prendendo um brigão=police arresting a rioter
+polícia abordando um brigão=police approaching a rioter
 polícia no local=police on the scene
 polícia a caminho=police on the way
 polícia já veio, nova chamada em breve=police already came, another call soon

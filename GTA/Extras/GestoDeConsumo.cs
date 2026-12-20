@@ -11,8 +11,9 @@ namespace GtaAcessivel
     /// </summary>
     public sealed class GestoDeConsumo
     {
-        // Nomes de cenário do jogo. Beber e fumar maconha foram conferidos no uso do
-        // gta11y-revo (só o nome, que é dado do jogo); o do cigarro ainda é palpite.
+        // Nomes de cenário do próprio GTA V, que dá pra conferir nos arquivos do jogo com o
+        // CodeWalker ou o OpenIV. Se o jogo não começar um deles, o log avisa com o nome
+        // (Tick, abaixo), e o efeito vale do mesmo jeito.
         public const string CenaDeBeber = "WORLD_HUMAN_DRINKING";
         public const string CenaDeFumarCigarro = "WORLD_HUMAN_SMOKING";
         public const string CenaDeFumarMaconha = "WORLD_HUMAN_SMOKING_POT";

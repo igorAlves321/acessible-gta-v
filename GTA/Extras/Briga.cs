@@ -12,6 +12,10 @@ namespace GtaAcessivel
         // Atributo de combate 5 do jogo: briga em vez de fugir. Gente comum nasce sem ele.
         private const int SempreLutar = 5;
 
+        // Atributo 46: encarar quem tem arma mesmo de mãos vazias. Sem ele, o desarmado que
+        // briga com alguém armado foge, e a briga que o mod anunciou some na hora.
+        private const int EncararArmado = 46;
+
         // Atributo 12: disparar escondido atrás de uma cobertura. O tumulto é briga de rua, não
         // tiroteio: desligado, quem tem arma precisa aparecer pra usar, e a briga fica de frente.
         private const int AtirarAsCegas = 12;
@@ -105,6 +109,7 @@ namespace GtaAcessivel
         {
             antes.Pessoa.RelationshipGroup = antes.GrupoDoMod;
             Function.Call(Hash.SET_PED_COMBAT_ATTRIBUTES, antes.Pessoa, SempreLutar, true);
+            Function.Call(Hash.SET_PED_COMBAT_ATTRIBUTES, antes.Pessoa, EncararArmado, true);
             Function.Call(Hash.SET_PED_COMBAT_ATTRIBUTES, antes.Pessoa, AtirarAsCegas, false);
             if (empenhada)
             {
@@ -129,10 +134,13 @@ namespace GtaAcessivel
                 return;
 
             // O jogo não deixa ler os atributos de combate, então eles voltam pro que a gente comum
-            // tem de fábrica. Gangue e polícia podem sair diferentes de como nasceram (sem lutar
-            // sempre, e sem disparar escondido, que nunca é religado). Aceito: são da rua, logo somem
-            // do mundo, e o pior que fica é alguém fugindo de briga ou atirando menos às escondidas.
+            // tem de fábrica (encarar armado também sai desligado, que é o que o mod supõe ser o
+            // comum). Gangue e polícia podem sair diferentes de como nasceram (sem lutar sempre,
+            // sem encarar armado, e sem disparar escondido, que nunca é religado). Aceito: são da
+            // rua, logo somem do mundo, e o pior que fica é alguém fugindo de briga ou atirando
+            // menos às escondidas.
             Function.Call(Hash.SET_PED_COMBAT_ATTRIBUTES, pessoa, SempreLutar, false);
+            Function.Call(Hash.SET_PED_COMBAT_ATTRIBUTES, pessoa, EncararArmado, false);
             pessoa.BlockPermanentEvents = false;
             if (empenhada)
             {

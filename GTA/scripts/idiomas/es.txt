@@ -597,7 +597,7 @@ Polícia chamada pro tumulto. Ela vem pra {0}.=Policía llamada al disturbio. Vi
 A polícia chegou ao tumulto: {0}.=La policía llegó al disturbio: {0}.
 
 # Extras/PrisaoDeBrigao
-Polícia prendendo um brigão: {0}.=Policía arrestando a un alborotador: {0}.
+Polícia abordando um brigão: {0}.=Policía abordando a un alborotador: {0}.
 O brigão que a polícia ia prender morreu.=El alborotador que la policía iba a arrestar murió.
 Brigão preso.=Alborotador arrestado.
 
@@ -610,7 +610,7 @@ Sem estrelas: a polícia volta pro tumulto.=Sin estrellas: la policía vuelve al
 próxima fase em {0}=próxima fase en {0}
 a polícia está atrás de você, longe do tumulto=la policía va tras de ti, lejos del disturbio
 polícia não vem=la policía no viene
-polícia prendendo um brigão=policía arrestando a un alborotador
+polícia abordando um brigão=policía abordando a un alborotador
 polícia no local=policía en el lugar
 polícia a caminho=policía en camino
 polícia já veio, nova chamada em breve=la policía ya vino, otra llamada pronto
