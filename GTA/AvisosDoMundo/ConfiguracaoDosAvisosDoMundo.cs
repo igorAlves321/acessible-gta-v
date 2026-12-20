@@ -14,5 +14,8 @@ namespace GtaAcessivel
 
         /// <summary>Avisa quando o aeroporto, Fort Zancudo ou a penitenciária aparecem perto, e quando você entra ou sai deles.</summary>
         public bool AvisarAreaRestrita { get; set; } = true;
+
+        /// <summary>Fala quando o nível de procurado muda ("Procurado: 2 estrelas") e quando você despista a polícia.</summary>
+        public bool AvisarProcurado { get; set; } = true;
     }
 }

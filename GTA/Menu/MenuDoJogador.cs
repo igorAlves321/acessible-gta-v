@@ -12,6 +12,8 @@ namespace GtaAcessivel
             new ItemDeMenu("Vida", () => Pessoas.Vida(Eu)),
             new ItemDeMenu("Colete", Colete),
             new ItemDeMenu("Procurado", Procurado),
+            OpcaoSalva.Criar("Avisar procurado", () => Configuracao.Atual.AvisosDoMundo.AvisarProcurado,
+                valor => Configuracao.Atual.AvisosDoMundo.AvisarProcurado = valor),
             new ItemDeMenu("Arma", () => Armas.Nome(Eu.Weapons.Current)),
             new ItemDeMenu("Munição", () => Armas.Municao(Eu.Weapons.Current)),
             new ItemDeMenu("Situação", Situacao),
@@ -27,7 +29,8 @@ namespace GtaAcessivel
             return Eu.Armor <= 0 ? Texto.De("sem colete") : Numeros.Porcentagem(Eu.Armor, Game.Player.MaxArmor);
         }
 
-        private static string Procurado()
+        /// <summary>"não", "2 estrelas" ou "2 estrelas, a polícia perdeu você de vista". O aviso de procurado fala o mesmo.</summary>
+        internal static string Procurado()
         {
             int estrelas = Game.Player.WantedLevel;
             if (estrelas <= 0)

@@ -52,7 +52,7 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 
 ## Polícia
 
-O menu "Jogador" diz quantas estrelas você tem e se a polícia perdeu você de vista. Enquanto você estiver procurado, o mod diz sozinho quantos policiais e helicópteros da polícia estão por perto quando o número muda: "4 policiais por perto. 1 helicóptero da polícia." Desliga em "Polícia por perto", no menu "Avisos a pé". Pra despistar, saia da área e fique longe dela até as estrelas sumirem. O piloto no estilo "corrida" ajuda a fugir. No menu "Funções", "Baixar nível de procurado" tira estrelas.
+O menu "Jogador" diz quantas estrelas você tem e se a polícia perdeu você de vista. O mod também fala isso sozinho quando muda ("Procurado: 2 estrelas.") e quando as estrelas acabam ("A polícia parou de procurar você."). Desliga em "Avisar procurado", no menu "Jogador". Enquanto você estiver procurado, o mod diz sozinho quantos policiais e helicópteros da polícia estão por perto quando o número muda: "4 policiais por perto. 1 helicóptero da polícia." Desliga em "Polícia por perto", no menu "Avisos a pé". Pra despistar, saia da área e fique longe dela até as estrelas sumirem. O piloto no estilo "corrida" ajuda a fugir. No menu "Funções", "Baixar nível de procurado" tira estrelas.
 
 ## Tumulto
 

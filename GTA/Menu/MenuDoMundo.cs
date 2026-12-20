@@ -14,22 +14,13 @@ namespace GtaAcessivel
             new ItemDeMenu("Clima", () => NomeDoClima(World.Weather)),
             new ItemDeMenu("Próximo clima", () => NomeDoClima(World.NextWeather)),
             new ItemDeMenu("Quadros por segundo", QuadrosPorSegundo),
-            Opcao("Avisar rua nova", () => Avisos.AvisarRuaNova, valor => Avisos.AvisarRuaNova = valor),
-            Opcao("Avisar bairro novo", () => Avisos.AvisarBairroNovo, valor => Avisos.AvisarBairroNovo = valor),
-            Opcao("Avisar rumo novo", () => Avisos.AvisarRumoNovo, valor => Avisos.AvisarRumoNovo = valor),
-            Opcao("Avisar área restrita", () => Avisos.AvisarAreaRestrita, valor => Avisos.AvisarAreaRestrita = valor));
+            OpcaoSalva.Criar("Avisar rua nova", () => Avisos.AvisarRuaNova, valor => Avisos.AvisarRuaNova = valor),
+            OpcaoSalva.Criar("Avisar bairro novo", () => Avisos.AvisarBairroNovo, valor => Avisos.AvisarBairroNovo = valor),
+            OpcaoSalva.Criar("Avisar rumo novo", () => Avisos.AvisarRumoNovo, valor => Avisos.AvisarRumoNovo = valor),
+            OpcaoSalva.Criar("Avisar área restrita", () => Avisos.AvisarAreaRestrita, valor => Avisos.AvisarAreaRestrita = valor));
 
         private static ConfiguracaoDosAvisosDoMundo Avisos => Configuracao.Atual.AvisosDoMundo;
 
-        /// <summary>Opção que fica salva no gtaAcessivel.json.</summary>
-        private static ItemDeMenu Opcao(string nome, Func<bool> ler, Action<bool> mudar)
-        {
-            return ItemDeMenu.Opcao(nome, ler, ligado =>
-            {
-                mudar(ligado);
-                Configuracao.Atual.Salvar();
-            });
-        }
 
         // De 5 em 5: acompanhado, o número exato mudaria a cada leitura sem dizer nada de útil.
         private const int PassoDosQuadros = 5;

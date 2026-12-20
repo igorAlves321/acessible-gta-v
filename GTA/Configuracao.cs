@@ -76,7 +76,7 @@ namespace GtaAcessivel
         /// <summary>Avisos de perigos e coisas úteis a pé.</summary>
         public ConfiguracaoDosArredores Arredores { get; set; } = new ConfiguracaoDosArredores();
 
-        /// <summary>Avisos de rua, bairro e rumo novos, e de área restrita.</summary>
+        /// <summary>Avisos de rua, bairro e rumo novos, de área restrita e de procurado.</summary>
         public ConfiguracaoDosAvisosDoMundo AvisosDoMundo { get; set; } = new ConfiguracaoDosAvisosDoMundo();
 
         /// <summary>Aviso de fogo.</summary>

@@ -29,6 +29,9 @@ Avisar área restrita=Announce restricted areas
 Entrou em área restrita: {0}.=Entered a restricted area: {0}.
 Saiu da área restrita.=Left the restricted area.
 Área restrita {0}, a menos de {1}: {2}.=Restricted area {0}, less than {1} away: {2}.
+no aviso de procurado=in the wanted level alert
+Avisar procurado=Announce wanted level
+A polícia parou de procurar você.=The police stopped looking for you.
 
 # Marcadores
 Nenhum marcador no mapa.=No markers on the map.
