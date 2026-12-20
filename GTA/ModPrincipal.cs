@@ -91,6 +91,7 @@ namespace GtaAcessivel
             new ParteDoTick("na leitura das ajudas", TickLeitorDeAjudas),
             new ParteDoTick("ao dizer onde fica o objetivo", TickRumoDoObjetivo),
             new ParteDoTick("nos avisos de fim de missão", TickAvisosDeFim),
+            new ParteDoTick("no tempo que falta", TickCronometro),
             new ParteDoTick("na tela de falha", TickTelaDeFalha),
             new ParteDoTick("na roda de personagens", TickTrocaDePersonagem),
             new ParteDoTick("no leitor de celular", TickLeitorDeCelular),
@@ -194,6 +195,7 @@ namespace GtaAcessivel
             [Acoes.ManobraDeVooDePrecisao] = ManobraDeVooDePrecisao,
             [Acoes.QuemTeVe] = FurtividadeNaTecla,
             [Acoes.GuiaNaAgua] = GuiaNaAguaNaTecla,
+            [Acoes.TempoQueFalta] = FalarTempoQueFalta,
         };
 
         private void LigarDesligarTeclas()

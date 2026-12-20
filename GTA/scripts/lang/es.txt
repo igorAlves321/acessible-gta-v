@@ -135,6 +135,19 @@ Você chegou em {0}. Bipe na água desligado.=Llegaste a {0}. Pitido en el agua 
 Como está o mergulho=Cómo va el buceo
 Bipe na água=Pitido en el agua
 
+# Cronometro/Cronometro
+Faltam cerca de {0}.=Quedan unos {0}.
+Acabou o tempo que o jogo deu.=Se acabó el tiempo que dio el juego.
+Faltam cerca de {0}, pelo prazo escrito na missão.=Quedan unos {0}, según el plazo escrito en la misión.
+O prazo escrito na missão já acabou.=El plazo escrito en la misión ya se acabó.
+Nenhum prazo escrito que eu consiga ler.=Ningún plazo escrito que pueda leer.
+O objetivo de agora apareceu há {0}.=El objetivo actual apareció hace {0}.
+1 minuto=1 minuto
+{0} minutos={0} minutos
+{0} e {1} segundos={0} y {1} segundos
+Tempo que falta=Tiempo que queda
+
+
 # ProtecaoOnline
 Atenção: não é possível jogar online com o mod ligado. O Script Hook V vai fechar o jogo.=Atención: no se puede jugar online con el mod activado. Script Hook V va a cerrar el juego.
 
