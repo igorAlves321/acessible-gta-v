@@ -99,6 +99,7 @@ namespace GtaAcessivel
             new ParteDoTick("no leitor de celular", TickLeitorDeCelular),
             new ParteDoTick("no radar", TickRadar),
             new ParteDoTick("na vista da câmera", TickVista),
+            new ParteDoTick("no eco dos analógicos", TickEcoDosAnalogicos),
 
             // Antes do combate: quem virou contra o jogador sai do tumulto antes de contar como inimigo.
             new ParteDoTick("nos extras", TickExtras),
@@ -202,6 +203,7 @@ namespace GtaAcessivel
             [Acoes.RepetirMenuDaLoja] = RepetirMenuDaLoja,
             [Acoes.GuiaDeManobra] = AlternarGuiaDeManobra,
             [Acoes.TrocarAlvoDaManobra] = TrocarAlvoDaManobra,
+            [Acoes.AlternarEcoDosAnalogicos] = AlternarEcoDosAnalogicos,
         };
 
         private void LigarDesligarTeclas()

@@ -116,6 +116,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | Ctrl+NumPad 7 | Liga e desliga o piloto que segue de longe quem você escolheu com NumPad Mais (carro, a pé ou helicóptero) |
 | Ctrl+NumPad 9 | Debaixo d'água: um toque diz profundidade, fundo, ar e onde fica o alvo; dois toques ligam o bipe até o alvo |
 | Ctrl+NumPad menos | Num menu de loja (armas, roupas, máscaras, barbeiro, tatuagem, oficina), repete o título, a linha escolhida, a descrição e os botões |
+| Ctrl+NumPad 9 | Liga e desliga o eco dos analógicos: diz pra onde cada analógico aponta e quando os dois gatilhos são apertados |
 | Ctrl+NumPad 4 | Leva o veículo em que você dirige pra rua mais perto, na faixa da direita, virado no sentido do trânsito e parado |
 | Ctrl+NumPad 8, um toque | Voo de precisão: fala a altura do chão e onde está o alvo (distância, direção, lado, se está acima ou abaixo e, se ele anda, se você chega perto) |
 | Ctrl+NumPad 8, dois toques | Liga e desliga os tons de voo: tom de altura e bipe do alvo, voando ou de paraquedas |
@@ -446,6 +447,10 @@ Os textos do próprio jogo seguem o idioma do jogo. Se o jogo está em outro idi
 
 Cada idioma é um arquivo de texto em `scripts\GtaAcessivel\lang\`, com uma linha `texto em português=tradução` por fala. Pra fazer um novo, copie o `en.txt` com o código do idioma no nome (`fr.txt`) e traduza o lado direito. O que faltar sai em português e fica anotado no log.
 
+### Eco dos analógicos
+
+**Ctrl+NumPad 9** liga e desliga. Ligado, diz pra onde cada analógico aponta sempre que a posição muda e fica parada um instante ("Esquerdo: cima e direita", ou os dois juntos), em oito direções ou "centro", e quando os dois gatilhos são apertados juntos ou soltos. Serve pros minigames que pedem posição dos analógicos, como a ioga. Lê os controles que os scripts das missões usam, mesmo com os controles do jogador desligados pela missão; no teclado, segue as teclas que o jogo liga a esses controles. Vem desligado, porque fala a cada mexida. Com o menu de pausa aberto, fica quieto. Também no menu **Comandos**.
+
 ### Trocar de personagem
 
 Segure o **Alt esquerdo** (no controle, o direcional pra baixo) pra abrir a roda. O mod diz quem está destacado, quem é o atual e quem mais já está liberado na história.
@@ -570,6 +575,7 @@ O `gtaAcessivel.json` fica assim:
     "RepetirMenuDaLoja": "Ctrl+Subtract"
     "GuiaDeManobra": "Ctrl+Add",
     "TrocarAlvoDaManobra": "Ctrl+Subtract"
+    "AlternarEcoDosAnalogicos": "Ctrl+NumPad9"
   },
   "Radar": {
     "Ligado": true,

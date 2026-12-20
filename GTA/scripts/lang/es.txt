@@ -2452,6 +2452,25 @@ Vire com {0}.=Gira con {0}.
 Acelere com {0}.=Acelera con {0}.
 Pra entrar, chegue perto e aperte {0}.=Para subir, acércate y pulsa {0}.
 
+# Minigames: eco dos analógicos
+Eco dos analógicos ligado. {0}=Eco de los sticks activado. {0}
+Eco dos analógicos desligado.=Eco de los sticks desactivado.
+Esquerdo: {0}=Izquierdo: {0}
+Direito: {0}=Derecho: {0}
+Esquerdo: {0}. Direito: {1}.=Izquierdo: {0}. Derecho: {1}.
+Gatilhos apertados.=Gatillos pulsados.
+Gatilhos soltos.=Gatillos sueltos.
+cima=arriba
+cima e direita=arriba y derecha
+direita=derecha
+baixo e direita=abajo y derecha
+baixo=abajo
+baixo e esquerda=abajo e izquierda
+esquerda=izquierda
+cima e esquerda=arriba e izquierda
+centro=centro
+Eco dos analógicos=Eco de los sticks
+
 # Menu Configurações
 Leitor do menu de pausa e do celular=Lector del menú de pausa y del teléfono
 Posição no menu de pausa=Posición en el menú de pausa

@@ -147,6 +147,7 @@ namespace GtaAcessivel
             [Acoes.RepetirMenuDaLoja] = "Ctrl+Subtract",
             [Acoes.GuiaDeManobra] = "Ctrl+Add",
             [Acoes.TrocarAlvoDaManobra] = "Ctrl+Subtract",
+            [Acoes.AlternarEcoDosAnalogicos] = "Ctrl+NumPad9",
         };
 
         /// <param name="erro">
@@ -292,5 +293,6 @@ namespace GtaAcessivel
         public const string RepetirMenuDaLoja = "RepetirMenuDaLoja";
         public const string GuiaDeManobra = "GuiaDeManobra";
         public const string TrocarAlvoDaManobra = "TrocarAlvoDaManobra";
+        public const string AlternarEcoDosAnalogicos = "AlternarEcoDosAnalogicos";
     }
 }

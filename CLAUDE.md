@@ -81,6 +81,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Opção de ligar e desligar gravada no `gtaAcessivel.json` | `OpcaoSalva.Criar` (em `GTA/Menu/`) |
 | Opção de várias escolhas que diz o valor no foco | `ItemDeMenu.Escolha<T>` (de um enum, ou de uma lista de números em passos) |
 | Menu com grupos e "voltar" no fim | `MenuDeGrupos` |
+| Pra onde um analógico aponta, ou os dois gatilhos apertados, como os scripts das missões leem | `AlavancaDoJogo` |
 
 ## Como o trabalho anda
 

@@ -24,6 +24,7 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Como está o mergulho", FalarGuiaNaAgua),
             ItemDeMenu.Comando("Bipe na água", AlternarBipeNaAgua, () => TextoDeEstado.LigadoOuDesligado(_bipeNaAgua)),
             ItemDeMenu.Comando("Repetir o menu da loja", RepetirMenuDaLoja),
+            ItemDeMenu.Comando("Eco dos analógicos", AlternarEcoDosAnalogicos, () => TextoDeEstado.LigadoOuDesligado(_ecoLigado)),
             ItemDeMenu.Comando("Bipe até o destino", AlternarRastreamento, () => TextoDeEstado.LigadoOuDesligado(_alvo != TipoDeAlvo.Nenhum)),
             ItemDeMenu.Comando("Guia de manobra", LigarOuDesligarGuiaDeManobra, () => TextoDeEstado.LigadoOuDesligado(GuiaDeManobraLigado)),
             ItemDeMenu.Comando("Próximo alvo da manobra", TrocarAlvoDaManobra),

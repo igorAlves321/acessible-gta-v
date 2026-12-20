@@ -2452,6 +2452,25 @@ Vire com {0}.=Turn with {0}.
 Acelere com {0}.=Accelerate with {0}.
 Pra entrar, chegue perto e aperte {0}.=To get in, go close and press {0}.
 
+# Minigames: eco dos analógicos
+Eco dos analógicos ligado. {0}=Stick echo on. {0}
+Eco dos analógicos desligado.=Stick echo off.
+Esquerdo: {0}=Left: {0}
+Direito: {0}=Right: {0}
+Esquerdo: {0}. Direito: {1}.=Left: {0}. Right: {1}.
+Gatilhos apertados.=Triggers held.
+Gatilhos soltos.=Triggers released.
+cima=up
+cima e direita=up and right
+direita=right
+baixo e direita=down and right
+baixo=down
+baixo e esquerda=down and left
+esquerda=left
+cima e esquerda=up and left
+centro=center
+Eco dos analógicos=Stick echo
+
 # Menu Configurações
 Leitor do menu de pausa e do celular=Pause menu and phone reader
 Posição no menu de pausa=Position in the pause menu
