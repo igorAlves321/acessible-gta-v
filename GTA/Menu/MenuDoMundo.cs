@@ -3,7 +3,7 @@ using GTA;
 
 namespace GtaAcessivel
 {
-    /// <summary>O que está em volta: lugar, hora e clima.</summary>
+    /// <summary>O que está em volta: lugar, hora e clima, e as opções dos avisos de rua, bairro e rumo.</summary>
     public static class MenuDoMundo
     {
         public static MenuFalado Criar() => new MenuFalado("Mundo",
@@ -13,7 +13,22 @@ namespace GtaAcessivel
             new ItemDeMenu("Data", ModPrincipal.DataDoJogo),
             new ItemDeMenu("Clima", () => NomeDoClima(World.Weather)),
             new ItemDeMenu("Próximo clima", () => NomeDoClima(World.NextWeather)),
-            new ItemDeMenu("Quadros por segundo", QuadrosPorSegundo));
+            new ItemDeMenu("Quadros por segundo", QuadrosPorSegundo),
+            Opcao("Avisar rua nova", () => Avisos.AvisarRuaNova, valor => Avisos.AvisarRuaNova = valor),
+            Opcao("Avisar bairro novo", () => Avisos.AvisarBairroNovo, valor => Avisos.AvisarBairroNovo = valor),
+            Opcao("Avisar rumo novo", () => Avisos.AvisarRumoNovo, valor => Avisos.AvisarRumoNovo = valor));
+
+        private static ConfiguracaoDosAvisosDoMundo Avisos => Configuracao.Atual.AvisosDoMundo;
+
+        /// <summary>Opção que fica salva no gtaAcessivel.json.</summary>
+        private static ItemDeMenu Opcao(string nome, Func<bool> ler, Action<bool> mudar)
+        {
+            return ItemDeMenu.Opcao(nome, ler, ligado =>
+            {
+                mudar(ligado);
+                Configuracao.Atual.Salvar();
+            });
+        }
 
         // De 5 em 5: acompanhado, o número exato mudaria a cada leitura sem dizer nada de útil.
         private const int PassoDosQuadros = 5;

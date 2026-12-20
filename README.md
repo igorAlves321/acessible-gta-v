@@ -516,6 +516,11 @@ O `gtaAcessivel.json` fica assim:
     "BipeDoMordomo": false,
     "VelocidadeDoMordomoKmh": 60
   },
+  "AvisosDoMundo": {
+    "AvisarRuaNova": true,
+    "AvisarBairroNovo": true,
+    "AvisarRumoNovo": false
+  },
   "Extras": {
     "AvisarFogo": true,
     "RaioDoFogo": 20.0,
@@ -551,6 +556,7 @@ O `gtaAcessivel.json` fica assim:
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
 - **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. O resto liga e desliga cada aviso, e também está no menu.
 - **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `VolumeDosTons` vai de 0 a 1. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
+- **AvisosDoMundo:** `AvisarRuaNova` e `AvisarBairroNovo` falam sozinhos a rua e o bairro novos. `AvisarRumoNovo` fala o ponto cardeal quando você vira. Também estão no fim do menu "Mundo".
 - **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
 - **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1. `MinutosEntreIncendios` é a espera entre um incêndio no mato e o próximo, de 1 a 60.
 - **Voos:** `JogadorPilota` com `true` põe você no banco do piloto nos voos de avião.
@@ -583,6 +589,7 @@ GTA/                      o projeto do mod
   Direcao/                recurso: assistente de direção (freio, avisos, faixa, encostar)
   Combate/                recurso: inimigos, mira, acertos e munição
   Arredores/              recurso: avisos a pé (queda, água, veículo vindo, portas)
+  AvisosDoMundo/          recurso: avisos sozinhos de rua, bairro e rumo novos
   Segurancas/             recurso: seguranças e mordomo
   Extras/                 recurso: tumulto, aviso de fogo, incêndios florestais, e comer, beber e fumar
   Legendas/               recurso: lê as legendas do jogo na hora

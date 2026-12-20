@@ -41,6 +41,12 @@ namespace GtaAcessivel
         /// <summary>"45 graus, nordeste". Os graus vêm de GrausDoHeading ou GrausDaDirecao.</summary>
         public static string RumoEmGraus(int graus) => Texto.De("{0} graus, {1}", graus, Texto.De(Pontos[Setor(graus)]));
 
+        /// <summary>Em qual das 8 fatias da bússola caem os graus de GrausDoHeading ou GrausDaDirecao. 0 é o norte, 2 o leste.</summary>
+        public static int Fatia(int graus) => Setor(graus);
+
+        /// <summary>Nome de uma fatia de Fatia, sem preposição ("nordeste").</summary>
+        public static string NomeDaFatia(int fatia) => Texto.De(Pontos[(fatia % Pontos.Length + Pontos.Length) % Pontos.Length]);
+
         /// <summary>Onde o alvo está em relação a quem anda: à frente, à direita, atrás...</summary>
         public static string LadoRelativo(float frente, float direita)
         {

@@ -76,6 +76,9 @@ namespace GtaAcessivel
         /// <summary>Avisos de perigos e coisas úteis a pé.</summary>
         public ConfiguracaoDosArredores Arredores { get; set; } = new ConfiguracaoDosArredores();
 
+        /// <summary>Avisos de rua, bairro e rumo novos.</summary>
+        public ConfiguracaoDosAvisosDoMundo AvisosDoMundo { get; set; } = new ConfiguracaoDosAvisosDoMundo();
+
         /// <summary>Aviso de fogo.</summary>
         public ConfiguracaoDosExtras Extras { get; set; } = new ConfiguracaoDosExtras();
 
@@ -146,6 +149,8 @@ namespace GtaAcessivel
                     lida.Combate = new ConfiguracaoDoCombate();
                 if (lida.Arredores == null)
                     lida.Arredores = new ConfiguracaoDosArredores();
+                if (lida.AvisosDoMundo == null)
+                    lida.AvisosDoMundo = new ConfiguracaoDosAvisosDoMundo();
                 if (lida.Extras == null)
                     lida.Extras = new ConfiguracaoDosExtras();
                 if (lida.Direcao == null)

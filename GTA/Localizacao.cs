@@ -61,12 +61,19 @@ namespace GtaAcessivel
                 : Function.Call<string>(Hash.GET_STREET_NAME_FROM_HASH_KEY, idRua);
         }
 
-        public static string NomeDoBairro(Vector3 posicao)
+        public static string NomeDoBairro(Vector3 posicao) => NomeDaZona(CodigoDaZona(posicao));
+
+        /// <summary>Código curto da zona do jogo naquele ponto ("DOWNT", "AIRP"), ou null.</summary>
+        public static string CodigoDaZona(Vector3 posicao)
         {
-            // GET_NAME_OF_ZONE devolve um código curto (ex.: "DOWNT");
-            // o nome traduzido vem da tabela de textos do jogo.
             string codigo = Function.Call<string>(Hash.GET_NAME_OF_ZONE, posicao.X, posicao.Y, posicao.Z);
-            if (string.IsNullOrEmpty(codigo))
+            return string.IsNullOrEmpty(codigo) ? null : codigo;
+        }
+
+        /// <summary>Nome da zona no idioma do jogo, que vem da tabela de textos dele. Null se o código é null.</summary>
+        public static string NomeDaZona(string codigo)
+        {
+            if (codigo == null)
                 return null;
 
             string nome = Game.GetLocalizedString(codigo);

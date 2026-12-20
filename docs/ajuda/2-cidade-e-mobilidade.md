@@ -9,6 +9,8 @@ Como andar, dirigir e achar lugares em Los Santos. As teclas são do mod, a não
 - **NumPad Barra**, um toque, diz o que tem na frente, à direita, atrás e à esquerda.
 - **NumPad Barra**, dois toques, varre a frente e diz onde tem passagem. Bom pra achar porta, beco ou vão.
 
+O mod também fala sozinho a rua quando você entra numa rua nova e o bairro quando entra num bairro novo. Se quiser ouvir o ponto cardeal toda vez que virar ("nordeste"), ligue "Avisar rumo novo" no fim do menu "Mundo". Lá também dá pra desligar os outros dois.
+
 ## O radar de bipes
 
 Ele fica ligado e bipa a coisa mais perto.

@@ -17,6 +17,14 @@ dddd, d 'de' MMMM=dddd, MMMM d
 Rua desconhecida=Unknown street
 {0}, esquina com {1}={0}, corner of {1}
 
+# AvisosDoMundo
+nos avisos de rua, bairro e rumo=in the street, district and heading alerts
+no aviso de rua e bairro=in the street and district alert
+no aviso de rumo=in the heading alert
+Avisar rua nova=Announce new street
+Avisar bairro novo=Announce new district
+Avisar rumo novo=Announce new heading
+
 # Marcadores
 Nenhum marcador no mapa.=No markers on the map.
 {0} de {1}, waypoint marcado.={0} of {1}, waypoint set.

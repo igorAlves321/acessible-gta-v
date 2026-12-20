@@ -17,6 +17,14 @@ dddd, d 'de' MMMM=dddd, d 'de' MMMM
 Rua desconhecida=Calle desconocida
 {0}, esquina com {1}={0}, esquina con {1}
 
+# AvisosDoMundo
+nos avisos de rua, bairro e rumo=en los avisos de calle, barrio y rumbo
+no aviso de rua e bairro=en el aviso de calle y barrio
+no aviso de rumo=en el aviso de rumbo
+Avisar rua nova=Avisar calle nueva
+Avisar bairro novo=Avisar barrio nuevo
+Avisar rumo novo=Avisar rumbo nuevo
+
 # Marcadores
 Nenhum marcador no mapa.=No hay marcadores en el mapa.
 {0} de {1}, waypoint marcado.={0} de {1}, punto de ruta marcado.

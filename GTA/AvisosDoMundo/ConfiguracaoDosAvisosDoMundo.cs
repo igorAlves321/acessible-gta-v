@@ -1,0 +1,15 @@
+namespace GtaAcessivel
+{
+    /// <summary>Avisos sobre onde você está e pra onde vai, dentro do gtaAcessivel.json.</summary>
+    public class ConfiguracaoDosAvisosDoMundo
+    {
+        /// <summary>Fala o nome da rua quando você entra numa rua nova, a pé ou no veículo.</summary>
+        public bool AvisarRuaNova { get; set; } = true;
+
+        /// <summary>Fala o nome do bairro quando você entra num bairro novo.</summary>
+        public bool AvisarBairroNovo { get; set; } = true;
+
+        /// <summary>Fala o ponto cardeal (8 direções) quando você vira pra outro lado.</summary>
+        public bool AvisarRumoNovo { get; set; } = false;
+    }
+}

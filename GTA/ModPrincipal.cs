@@ -91,6 +91,7 @@ namespace GtaAcessivel
             new ParteDoTick("nos extras", TickExtras),
             new ParteDoTick("no combate", TickCombate),
             new ParteDoTick("nos avisos a pé", TickArredores),
+            new ParteDoTick("nos avisos de rua, bairro e rumo", TickAvisosDoMundo),
             new ParteDoTick("no acompanhamento do menu", TickAcompanhamento),
             new ParteDoTick("no teleporte ou ao criar veículo", TickFuncoes),
             new ParteDoTick("nos seguranças", TickSegurancas),
