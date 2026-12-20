@@ -240,8 +240,7 @@ namespace GtaAcessivel
                 return;
 
             _avisouSemMato = true;
-            Fala.Pedir(Texto.De("Incêndios florestais: nenhum mato por perto. O próximo espera você ir pro campo."),
-                PrioridadeDaFala.Ambiente);
+            Fala.Pedir(Texto.De("Incêndios florestais: nenhum mato por perto. O próximo espera você ir pro campo."));
         }
 
         /// <summary>O fogo não pegou nenhuma vez seguida: avisa, porque a opção ficaria muda pra sempre.</summary>
