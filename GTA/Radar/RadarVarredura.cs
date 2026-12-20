@@ -117,7 +117,8 @@ namespace GtaAcessivel
                 if (veiculo == null || !veiculo.Exists() || (postura.NoCarro && veiculo == postura.Carro))
                     continue;
 
-                ConsiderarEntidade(achados, postura, veiculo, TipoDeObstaculo.Veiculo, Veiculos.Nome(veiculo));
+                // O nome só é pedido ao jogo pro mais perto de cada zona, em NomeDoAchado.
+                ConsiderarEntidade(achados, postura, veiculo, TipoDeObstaculo.Veiculo, null);
             }
         }
 
@@ -281,7 +282,7 @@ namespace GtaAcessivel
                 && achado.Entidade.Velocity.Length() > 1f;
             zona.VeiculoAndando = zona.Movendo && achado.Tipo == TipoDeObstaculo.Veiculo;
 
-            zona.NomeDaCoisa = achado.Nome;
+            zona.NomeDaCoisa = NomeDoAchado(achado);
             zona.Distancia = achado.Distancia;
             zona.DistanciaRelativa = Numeros.Limitar01(achado.Distancia / _alcanceDoRadar);
             zona.Lado = achado.Lado;
@@ -295,6 +296,17 @@ namespace GtaAcessivel
                 zona.BipesIguais = 0;
                 zona.ProximoBipe = 0;
             }
+        }
+
+        /// <summary>
+        /// O nome de quem ficou com a zona. O de veículo vem do jogo agora, só pro
+        /// vencedor: pedir o de todos os carros em volta a cada varredura pesa à toa.
+        /// </summary>
+        private static string NomeDoAchado(CandidatoDoRadar achado)
+        {
+            if (achado.Tipo != TipoDeObstaculo.Veiculo)
+                return achado.Nome;
+            return achado.Entidade is Vehicle veiculo && veiculo.Exists() ? Veiculos.Nome(veiculo) : Texto.De("Veículo");
         }
 
         private int FaixaDaDistancia(float distancia, float relativa)
