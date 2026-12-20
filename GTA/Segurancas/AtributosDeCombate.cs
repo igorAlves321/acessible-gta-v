@@ -5,7 +5,7 @@ namespace GtaAcessivel
 {
     /// <summary>
     /// Os números que SET_PED_COMBAT_ATTRIBUTES, SET_PED_COMBAT_MOVEMENT e
-    /// SET_PED_COMBAT_RANGE entendem, com nome, e o jeito de mudar cada um.
+    /// SET_PED_COMBAT_RANGE entendem, com nome, e o jeito de ler e mudar cada um.
     /// </summary>
     internal static class AtributosDeCombate
     {
@@ -14,10 +14,7 @@ namespace GtaAcessivel
         public const int PodeAtirarDoVeiculo = 2;
         public const int PodeSairDoVeiculo = 3;
         public const int SempreLuta = 5;
-        public const int Agressivo = 13;
-        public const int CorreAtrasDoAlvo = 21;
         public const int LutaDesarmadoContraArmado = 46;
-        public const int PodeAvancarDeVez = 50;
 
         // Movimento na luta (SET_PED_COMBAT_MOVEMENT).
         public const int MovimentoDefensivo = 1;
@@ -31,8 +28,12 @@ namespace GtaAcessivel
         public static void Mudar(Ped pessoa, int atributo, bool ligado) =>
             Function.Call(Hash.SET_PED_COMBAT_ATTRIBUTES, pessoa, atributo, ligado);
 
+        public static int LerMovimento(Ped pessoa) => Function.Call<int>(Hash.GET_PED_COMBAT_MOVEMENT, pessoa);
+
         public static void MudarMovimento(Ped pessoa, int movimento) =>
             Function.Call(Hash.SET_PED_COMBAT_MOVEMENT, pessoa, movimento);
+
+        public static int LerAlcance(Ped pessoa) => Function.Call<int>(Hash.GET_PED_COMBAT_RANGE, pessoa);
 
         public static void MudarAlcance(Ped pessoa, int alcance) =>
             Function.Call(Hash.SET_PED_COMBAT_RANGE, pessoa, alcance);

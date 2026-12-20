@@ -79,6 +79,7 @@ namespace GtaAcessivel
             Preparar(pessoa);
             novo.Curar(Opcoes.ColeteValido);
             novo.Defender(Opcoes.Defender);
+            novo.MudarEstilo(Opcoes.Estilo);
             novo.Seguir();
             _formacao.Aplicar(Opcoes.Formacao);
             Fala.Pedir(Texto.De("{0} com você, {1}.", novo.Nome, TextoDePosicao.NoChaoAte(pessoa.Position)));
@@ -100,7 +101,6 @@ namespace GtaAcessivel
             AtributosDeCombate.Mudar(pessoa, AtributosDeCombate.PodeSairDoVeiculo, false);
             AtributosDeCombate.Mudar(pessoa, AtributosDeCombate.SempreLuta, true);
             AtributosDeCombate.Mudar(pessoa, AtributosDeCombate.LutaDesarmadoContraArmado, true);
-            EstilosDeCombate.Aplicar(pessoa, Opcoes.Estilo);
 
             // A mira automática do jogo não gruda nele.
             Function.Call(Hash.SET_PED_CAN_BE_TARGETTED_BY_PLAYER, pessoa, Game.Player, false);

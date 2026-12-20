@@ -1,30 +1,35 @@
-using GTA;
-using GTA.Native;
-using static GtaAcessivel.AtributosDeCombate;
-
 namespace GtaAcessivel
 {
-    /// <summary>Traduz o estilo de combate escolhido pro que o jogo entende, e diz o nome e o jeito de cada um.</summary>
+    /// <summary>
+    /// O que cada estilo de combate pede ao jogo (movimento e distância do alvo),
+    /// e o nome e o jeito de cada um. Quem aplica numa pessoa é o JeitoDeLutar.
+    /// </summary>
     internal static class EstilosDeCombate
     {
-        // Raio, em metros, da área em volta do jogador de onde o segurança "colado" não sai pra lutar.
-        private const float RaioColadoEmMim = 8f;
+        /// <summary>O equilibrado é o do próprio jogo: não muda nada.</summary>
+        public static bool MudaOJogo(EstiloDeCombate estilo) => estilo != EstiloDeCombate.Equilibrado;
 
-        /// <summary>Serve pra quem acabou de chegar e pra trocar o estilo de quem já está na equipe.</summary>
-        public static void Aplicar(Ped pessoa, EstiloDeCombate estilo)
+        /// <summary>Correr pra cima só no agressivo. Os outros ficam na cobertura ou na área deles.</summary>
+        public static int Movimento(EstiloDeCombate estilo) => estilo == EstiloDeCombate.Agressivo
+            ? AtributosDeCombate.MovimentoAvanca
+            : AtributosDeCombate.MovimentoDefensivo;
+
+        public static int Alcance(EstiloDeCombate estilo)
         {
-            bool agressivo = estilo == EstiloDeCombate.Agressivo;
-
-            // Correr atrás do alvo tira o segurança de perto: só quem avança faz isso.
-            bool correAtras = agressivo || estilo == EstiloDeCombate.Equilibrado;
-
-            Mudar(pessoa, Agressivo, agressivo);
-            Mudar(pessoa, PodeAvancarDeVez, agressivo);
-            Mudar(pessoa, CorreAtrasDoAlvo, correAtras);
-            MudarMovimento(pessoa, correAtras ? MovimentoAvanca : MovimentoDefensivo);
-            MudarAlcance(pessoa, Alcance(estilo));
-            Prender(pessoa, estilo == EstiloDeCombate.ColadoEmMim);
+            switch (estilo)
+            {
+                case EstiloDeCombate.Agressivo:
+                case EstiloDeCombate.ColadoEmMim:
+                    return AtributosDeCombate.AlcancePerto;
+                case EstiloDeCombate.DeLonge:
+                    return AtributosDeCombate.AlcanceLonge;
+                default:
+                    return AtributosDeCombate.AlcanceMedio;
+            }
         }
+
+        /// <summary>Luta sem sair de perto do jogador, enquanto o segue.</summary>
+        public static bool PrendeAoJogador(EstiloDeCombate estilo) => estilo == EstiloDeCombate.ColadoEmMim;
 
         public static string Nome(EstiloDeCombate estilo)
         {
@@ -49,30 +54,6 @@ namespace GtaAcessivel
                 case EstiloDeCombate.ColadoEmMim: return Texto.De("Lutam sem se afastar de você.");
                 default: return Texto.De("Avançam quando dá e usam cobertura.");
             }
-        }
-
-        private static int Alcance(EstiloDeCombate estilo)
-        {
-            switch (estilo)
-            {
-                case EstiloDeCombate.Agressivo:
-                case EstiloDeCombate.ColadoEmMim:
-                    return AlcancePerto;
-                case EstiloDeCombate.DeLonge:
-                    return AlcanceLonge;
-                default:
-                    return AlcanceMedio;
-            }
-        }
-
-        /// <summary>Uma área presa ao jogador, que anda com ele: o segurança luta sem sair dela.</summary>
-        private static void Prender(Ped pessoa, bool colado)
-        {
-            if (colado)
-                Function.Call(Hash.SET_PED_DEFENSIVE_SPHERE_ATTACHED_TO_PED, pessoa, Game.Player.Character,
-                    0f, 0f, 0f, RaioColadoEmMim, false);
-            else
-                Function.Call(Hash.REMOVE_PED_DEFENSIVE_AREA, pessoa, false);
         }
     }
 }

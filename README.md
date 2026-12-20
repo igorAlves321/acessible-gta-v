@@ -199,7 +199,7 @@ Com "Vão até o waypoint", eles correm até o waypoint, se ele estiver a até 3
 
 No mesmo menu você escolhe a roupa, a arma, a formação em que eles andam atrás de você (solta, em círculo ou em linha) e o colete com que eles chegam. A arma e a formação mudam na hora; a roupa vale pra quem você chamar depois.
 
-"Estilo de combate" muda o jeito de lutar, na hora: agressivo (avançam e chegam perto do inimigo), equilibrado (o de fábrica), defensivo (ficam na cobertura), de longe (atiram sem se aproximar) ou colado em mim (lutam sem sair de perto de você). "Seguranças invencíveis", desligada de fábrica, faz nada ferir nenhum deles.
+"Estilo de combate" muda o jeito de lutar, na hora: equilibrado (o de fábrica, o do próprio jogo), agressivo (avançam e chegam perto do inimigo), defensivo (ficam na cobertura), de longe (atiram sem se aproximar) ou colado em mim (lutam sem sair de perto de você, enquanto seguem você). "Seguranças invencíveis", desligada de fábrica, faz nada ferir nenhum deles.
 
 Longe de um carro, escolha "Mordomo, venha me buscar de carro": ele vem com um carro novo até a rua mais perto de você, buzina e diz onde parou. Chegue a uns 6 metros e você entra sozinho, de passageiro. Com um waypoint marcado, ele leva você até lá.
 
