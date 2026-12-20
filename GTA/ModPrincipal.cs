@@ -101,6 +101,7 @@ namespace GtaAcessivel
             new ParteDoTick("nos extras", TickExtras),
             new ParteDoTick("no combate", TickCombate),
             new ParteDoTick("no aviso de quem te vê", TickFurtividade),
+            new ParteDoTick("no guia debaixo d'água", TickGuiaNaAgua),
             new ParteDoTick("nos avisos a pé", TickArredores),
             new ParteDoTick("nos avisos de rua, bairro e rumo", TickAvisosDoMundo),
             new ParteDoTick("no acompanhamento do menu", TickAcompanhamento),
@@ -192,6 +193,7 @@ namespace GtaAcessivel
             [Acoes.SituacaoOuTonsDeVoo] = SituacaoOuTonsDeVoo,
             [Acoes.ManobraDeVooDePrecisao] = ManobraDeVooDePrecisao,
             [Acoes.QuemTeVe] = FurtividadeNaTecla,
+            [Acoes.GuiaNaAgua] = GuiaNaAguaNaTecla,
         };
 
         private void LigarDesligarTeclas()

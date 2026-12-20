@@ -116,6 +116,25 @@ Ninguém te vendo. {0} por perto.=Nobody sees you. {0} nearby.
 Quem está te vendo=Who sees you
 Aviso de quem te vê também de pé=Who sees you warning while standing too
 
+# Mergulho/GuiaNaAgua
+{0} do ar={0} of air left
+Metade do ar.=Half your air left.
+Um quarto do ar. Pense em subir.=A quarter of your air left. Think about surfacing.
+Ar acabando. Suba agora.=Air running out. Surface now.
+Fundo demais pro submarino. Suba.=Too deep for the submarine. Go up.
+Profundidade segura de novo.=Safe depth again.
+Fundo a {0}.=Bottom {0} below.
+Bipe na água desligado.=Underwater beep off.
+Bipe na água ligado, até {0}.=Underwater beep on, to {0}.
+Bipe na água ligado. Escolha um marcador com NumPad Mais ou marque um waypoint.=Underwater beep on. Pick a marker with NumPad Plus or set a waypoint.
+Você não está debaixo d'água.=You are not underwater.
+Fundo demais pro submarino.=Too deep for the submarine.
+Sem alvo. Escolha um marcador com NumPad Mais.=No target. Pick a marker with NumPad Plus.
+Waypoint=Waypoint
+Você chegou em {0}. Bipe na água desligado.=You reached {0}. Underwater beep off.
+Como está o mergulho=Dive status
+Bipe na água=Underwater beep
+
 # ProtecaoOnline
 Atenção: não é possível jogar online com o mod ligado. O Script Hook V vai fechar o jogo.=Warning: you cannot play online with the mod on. Script Hook V will close the game.
 
