@@ -374,7 +374,7 @@ O mod fala em português, inglês ou espanhol. No automático, ele segue o idiom
 
 Os textos do próprio jogo seguem o idioma do jogo. Se o jogo está em outro idioma, o mod traduz as opções do celular e os marcadores comuns do mapa, e os nomes de pessoas e empresas ficam como são.
 
-Cada idioma é um arquivo de texto em `scripts\GtaAcessivel\idiomas\`, com uma linha `texto em português=tradução` por fala. Pra fazer um novo, copie o `en.txt` com o código do idioma no nome (`fr.txt`) e traduza o lado direito. O que faltar sai em português e fica anotado no log.
+Cada idioma é um arquivo de texto em `scripts\GtaAcessivel\lang\`, com uma linha `texto em português=tradução` por fala. Pra fazer um novo, copie o `en.txt` com o código do idioma no nome (`fr.txt`) e traduza o lado direito. O que faltar sai em português e fica anotado no log.
 
 ### Trocar de personagem
 
@@ -590,7 +590,7 @@ O `gtaAcessivel.json` fica assim:
 }
 ```
 
-- **Idioma:** `Automatico` usa o do jogo (ou o do Windows, se o mod não tem o do jogo). Ou `pt`, `en`, `es`, ou o nome de outro arquivo da pasta de idiomas.
+- **Idioma:** `Automatico` usa o do jogo (ou o do Windows, se o mod não tem o do jogo). Ou `pt`, `en`, `es`, ou o nome de outro arquivo da pasta `lang`.
 - **UsarSapiSeNaoHouverLeitor:** se nenhum leitor de tela estiver aberto, fala com a voz do Windows. Também no menu "Configurações". Se o leitor cair no meio do jogo, o mod tenta achar ele de novo sozinho.
 - **AnunciarAoCarregar:** fala "GTA Acessível carregado" quando o jogo termina de carregar.
 - **RaioDasListasDeProximidade:** até quantos metros as listas procuram.
@@ -699,7 +699,7 @@ GTA/                      o projeto do mod
     Teclas.cs             converte "Ctrl+NumPad0" em tecla e acha a ação
     Log.cs                gtaAcessivel.log
     Caminhos.cs           pastas do mod
-  scripts/                dados do mod (as traduções em idiomas/), vão pra scripts\GtaAcessivel\
+  scripts/                dados do mod (as traduções em lang/), vão pra scripts\GtaAcessivel\
 Iniciador/                IniciadorGtaAcessivel.exe, fala ao abrir e ao fechar o jogo
 Extrator/                 ExtratorGtaAcessivel.exe, tira o pausemenu.xml dos .rpf do jogo
 RecursosExternos/

@@ -30,7 +30,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Preciso de... | Use |
 |---|---|
 | Falar | `Fala.Pedir` |
-| Escrever um texto que vai ser falado | `Texto.De("...")`, ou `Texto.De("... {0}", x)`, na hora de falar (tradução em `GTA/scripts/idiomas/`) |
+| Escrever um texto que vai ser falado | `Texto.De("...")`, ou `Texto.De("... {0}", x)`, na hora de falar (tradução em `GTA/scripts/lang/`) |
 | Tocar um bipe gerado / um `.wav` | `Tons.Tocar` / `Sons.Tocar` |
 | Tocar o som de navegar dos menus do jogo | `SonsDoJogo` |
 | Distância, lado, direção no chão | `Geometria` |
@@ -105,7 +105,7 @@ dotnet build -c Release
 - `GTA/ModPrincipal.cs`: o script. O Script Hook V .NET cria essa classe ao carregar `scripts\GtaAcessivel.dll`. Tem o ciclo de vida: construtor (log, config, teclas, Tolk), `AoTick` (a cada frame), `CriarPartesDoTick` (a lista do que roda no tick), `AoApertarTecla`, `LigarAcoes` (a tabela que liga cada ação ao método do recurso) e `AoEncerrar`.
 - `ModPrincipal` é `partial`. **Cada recurso é um arquivo em `GTA/`** que continua a mesma classe (ex.: `Localizacao.cs`), ou uma pasta quando ele é grande (`Radar/`). Não aumente o `ModPrincipal.cs` com lógica de recurso.
 - `GTA/Configuracao.cs`: `gtaAcessivel.json` em `Documentos\Rockstar Games\GTA V\ModSettings`, e a classe `Acoes` com o nome de cada ação.
-- `GTA/Idiomas/`: `Idioma.cs` (escolhe o idioma e lê `scripts/idiomas/xx.txt`), `Texto.cs` (traduz uma fala) e a troca pelo menu. O código é escrito em português, que é a chave da tradução: mudou um texto, mude a chave em `en.txt` e `es.txt`. Linha `jogo:CHAVE=texto` traduz um rótulo do jogo quando ele está em outro idioma, e `marcador:Nome=texto`, um marcador do mapa.
+- `GTA/Idiomas/`: `Idioma.cs` (escolhe o idioma e lê `scripts/lang/xx.txt`), `Texto.cs` (traduz uma fala) e a troca pelo menu. O código é escrito em português, que é a chave da tradução: mudou um texto, mude a chave em `en.txt` e `es.txt`. Linha `jogo:CHAVE=texto` traduz um rótulo do jogo quando ele está em outro idioma, e `marcador:Nome=texto`, um marcador do mapa.
 - `GTA/Tolk.cs`: P/Invoke do `Tolk.dll`. Só a `Fala` usa.
 - `GTA/Core/Fala.cs`: toda fala passa por `Fala.Pedir(texto, prioridade)`. O `ModPrincipal` chama `Fala.Despachar()` uma vez no fim de cada tick: a maior prioridade interrompe, o resto entra na fila, e `Ambiente` só fala com o leitor quieto.
 - `GTA/Core/Sons.cs`: toca `.wav` de `scripts\GtaAcessivel\sons\` com NAudio.

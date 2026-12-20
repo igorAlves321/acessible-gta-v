@@ -9,7 +9,7 @@ namespace GtaAcessivel
 {
     /// <summary>
     /// O idioma em que o mod fala. O código é escrito em português; os outros
-    /// idiomas vêm de scripts\GtaAcessivel\idiomas\, um arquivo por idioma, com
+    /// idiomas vêm de scripts\GtaAcessivel\lang\, um arquivo por idioma, com
     /// uma linha "texto em português=tradução" por texto. Idioma novo é um
     /// arquivo novo, com o código dele no nome ("fr.txt").
     /// </summary>

@@ -13,8 +13,19 @@ namespace GtaAcessivel
         /// <summary>Dados e sons do mod: scripts\GtaAcessivel.</summary>
         public static string PastaDoMod => Path.Combine(PastaScripts, "GtaAcessivel");
 
-        /// <summary>As traduções do mod, um arquivo por idioma.</summary>
-        public static string PastaDeIdiomas => Path.Combine(PastaDoMod, "idiomas");
+        /// <summary>
+        /// As traduções do mod, um arquivo por idioma: scripts\GtaAcessivel\lang. Quem
+        /// atualizou só a DLL ainda tem a pasta antiga, "idiomas", e ela vale até a nova chegar.
+        /// </summary>
+        public static string PastaDeIdiomas
+        {
+            get
+            {
+                string nova = Path.Combine(PastaDoMod, "lang");
+                string antiga = Path.Combine(PastaDoMod, "idiomas");
+                return !Directory.Exists(nova) && Directory.Exists(antiga) ? antiga : nova;
+            }
+        }
 
         /// <summary>
         /// Configuração e log ficam em Documentos\Rockstar Games\GTA V\ModSettings,

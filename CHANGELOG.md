@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- A pasta das traduções mudou de nome: agora é `scripts\GtaAcessivel\lang\` (antes `idiomas`). O build já copia a nova. Quem tem a pasta antiga pode apagar; enquanto a nova não existir, o mod e o iniciador ainda leem a antiga.
 - Idioma automático: agora segue o idioma do jogo, e não mais o do Windows. Com o jogo em português e o Windows em inglês, o mod falava os textos dele em inglês (pontos cardeais, "Friend" nos marcadores) no meio das falas do jogo em português. Se o mod não tem o idioma do jogo, usa o do Windows, como antes. O iniciador continua com o do Windows, porque fala antes do jogo abrir. O log diz de onde veio o idioma.
 - Piloto automático, seguranças e ações que esperam o jogo: quando a polícia começa a prender você (já de mãos pra cima), o motivo agora é "A polícia está prendendo você", em vez de "Você foi preso", que vinha antes da prisão acontecer.
 - Tumulto: quem está de mãos vazias numa briga contra alguém armado agora encara em vez de fugir, então a briga anunciada continua. Ao fim da briga, a pessoa volta a poder fugir de armado.

@@ -646,7 +646,7 @@ O Revo não lê troca de personagem, legendas, ajudas, objetivos, fim de missão
 |---|---|---|---|
 | Aviso e explicação do GTA Online | TEM | `GTA/ProtecaoOnline.cs`, `Iniciador/Programa.cs` | alta |
 | Iniciador que fala ao abrir e ao fechar o jogo | TEM | `Iniciador/` | alta |
-| Idiomas (pt, en, es) e tradução de textos do jogo | TEM | `GTA/Idiomas/`, `GTA/scripts/idiomas/` | alta |
+| Idiomas (pt, en, es) e tradução de textos do jogo | TEM | `GTA/Idiomas/`, `GTA/scripts/lang/` | alta |
 | Menu do mod pelo controle | TEM | `GTA/Controle/` | alta |
 | Recarregar a configuração sem fechar | TEM | Ctrl+Shift+NumPad 0 | média |
 | Roda de personagens e F5 a F7 | TEM | `GTA/Personagens/` (só na 3889; nas outras avisa) | alta |
