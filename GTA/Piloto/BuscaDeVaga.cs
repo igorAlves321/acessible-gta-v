@@ -71,6 +71,10 @@ namespace GtaAcessivel
             if (trecho == null)
                 return null;
 
+            // A rua mais perto do ponto pode ser uma transversal: lá o carro pararia virando a esquina.
+            if (Vector3.Dot(trecho.Rumo, frente) < TrechoDePista.AlinhamentoMinimo)
+                return null;
+
             LeitorDePista.Detalhar(trecho);
             if (EhRodovia(trecho))
             {

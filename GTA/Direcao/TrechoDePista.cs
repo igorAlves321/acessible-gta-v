@@ -29,7 +29,8 @@ namespace GtaAcessivel
         private const float FolgaNasPontas = 5f;
         private const float FolgaNoLado = 1.5f;
         private const float DiferencaMaximaDeAltura = 4f; // pra não confundir viaduto com a rua de baixo
-        private const float AlinhamentoMinimo = 0.64f;    // cosseno de uns 50 graus
+        /// <summary>Cosseno de uns 50 graus: mais torto que isso, o carro não anda neste trecho.</summary>
+        public const float AlinhamentoMinimo = 0.64f;
 
         /// <summary>Espaço entre um carro parado na beira e a beira da pista, em metros.</summary>
         private const float EspacoAteABeira = 0.5f;
