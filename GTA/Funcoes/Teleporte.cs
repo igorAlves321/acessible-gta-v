@@ -45,6 +45,9 @@ namespace GtaAcessivel
         private Vector3 _rotacaoDeOrigem;
         private Pouso _pouso;
 
+        /// <summary>O que falar ao voltar pra origem. Null é a volta por não achar lugar seguro.</summary>
+        private string _avisoDaVolta;
+
         public bool EmAndamento => _etapa != Etapa.Parado;
 
         private int TempoNaEtapa => Game.GameTime - _etapaDesde;
@@ -62,6 +65,7 @@ namespace GtaAcessivel
             }
 
             _destino = destino;
+            _avisoDaVolta = null;
             _corpo = Corpo.De(Game.Player.Character);
             _origem = _corpo.Position;
             _rotacaoDeOrigem = _corpo.Rotation;
@@ -128,6 +132,16 @@ namespace GtaAcessivel
         /// O lugar começou uma missão ou uma cena, e agora quem põe o jogador no
         /// lugar é o jogo. Só volta pra origem se ele ainda espera no alto.
         /// </summary>
+        /// <summary>Quem pediu o teleporte desistiu: volta pra origem e avisa ao chegar.</summary>
+        public void DesistirAPedido()
+        {
+            if (!EmAndamento)
+                return;
+
+            _avisoDaVolta = Texto.De("Você voltou pra onde estava.");
+            Desistir();
+        }
+
         private void LargarPraCena()
         {
             if (_etapa == Etapa.Carregando && !_destino.AlturaConhecida)
@@ -246,7 +260,7 @@ namespace GtaAcessivel
 
             Soltar();
             _etapa = Etapa.Parado;
-            Fala.Pedir(Texto.De("Não achei lugar seguro em {0}. Você voltou pra onde estava.", _destino.Nome),
+            Fala.Pedir(_avisoDaVolta ?? Texto.De("Não achei lugar seguro em {0}. Você voltou pra onde estava.", _destino.Nome),
                 PrioridadeDaFala.Critica);
         }
 

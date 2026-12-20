@@ -42,13 +42,12 @@ namespace GtaAcessivel
         public void Soltar()
         {
             Vehicle veiculo = Atual;
-            bool apagar = VaiSumir;
             _veiculo = null;
             if (veiculo == null)
                 return;
 
-            if (apagar)
-                veiculo.Delete();
+            if (_criado)
+                Descarte.VeiculoCriado(veiculo);
             else if (!_eraPersistente)
                 veiculo.MarkAsNoLongerNeeded();
         }

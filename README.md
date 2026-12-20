@@ -140,6 +140,7 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Aeronave:** os instrumentos de voo. Altitude acima do mar, altura do chão, velocidade, subida ou descida por segundo, rumo em graus, nariz pra cima ou pra baixo, inclinação lateral, trem de pouso, motor, rotores (helicóptero), destino com o rumo até ele ("rumo 45 graus", pra comparar com o seu) e tempo até lá. Acompanhe a altura do chão na hora de pousar. Fora de avião ou helicóptero, cada item diz isso.
 - **Combate**, **Avisos a pé** e **Direção:** consulta e liga ou desliga cada aviso (veja as partes deles abaixo).
 - **Piloto:** estacionar na vaga mais perto, engatar o reboque mais perto, estilo do piloto de carro e por onde ele passa (veja a parte do piloto automático abaixo).
+- **Voos:** voo de avião até o waypoint ou entre as pistas, táxi de helicóptero, quem pilota, situação do voo e cancelar (veja a parte dos voos abaixo).
 - **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.
 - **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo.
 - **Seguranças:** chamar e comandar seguranças, e o mordomo, que traz um veículo ou dirige pra você (veja a parte deles abaixo).
@@ -249,6 +250,24 @@ O mesmo NumPad asterisco serve pros outros jeitos de ir:
 - **Barco:** vai até a água mais perto do destino e diz quanto falta por terra.
 
 No helicóptero e no avião, as setas pra cima e pra baixo mudam a altitude; nessa hora a seta pra cima não abre o celular. No ar, aperte a tecla do piloto duas vezes pra assumir o controle. Em qualquer jeito, o piloto desliga e avisa se você morrer, for preso ou o jogo assumir o controle.
+
+### Voos
+
+No menu "Voos", "Voar até o waypoint" leva você da pista mais perto até a pista mais perto do waypoint (o item diz quais). Depois do pouso, se o waypoint estiver a mais de 300 metros, o mod cria um carro do lado do avião, põe você ao volante e o piloto automático leva você até lá. Mais perto que isso, ele diz onde fica o waypoint e você desce a pé. Waypoint na água é recusado.
+
+"Táxi de helicóptero até o waypoint" não depende de pista: um helicóptero com piloto aparece pousado num lugar livre perto de você, já com você a bordo, voa até o waypoint e pousa perto dele. Você desce sozinho e ele vai embora. Marcar outro waypoint no caminho muda o destino; "Cancelar voo" no ar faz ele pousar ali perto. Peça num lugar aberto, a pé. Não precisa do mordomo.
+
+Ou escolha uma rota fixa, como "De Sandy Shores pra Aeroporto de Los Santos". As pistas são o Aeroporto de Los Santos, Sandy Shores e a Pista McKenzie, em Grapeseed. Cada rota diz a distância, ou "indisponível". Peça a pé, fora de missão.
+
+- Longe da pista de saída, o mod leva você até ela, como no teleporte. Lá ele cria um avião pequeno com um piloto do jogo e põe você no banco do passageiro.
+- O piloto decola, voa bem acima dos morros do caminho e pousa. O mod fala cada fase: "Decolamos", "Começando o pouso", "Pousamos em...". Na chegada, você desce sozinho e o avião some.
+- Se o pouso não terminar, o piloto tenta de novo, até 3 vezes. Depois, fica circulando sobre a pista.
+- "Quem pilota o avião" troca entre o piloto do jogo e você. Com você, o mod põe você no banco do piloto e o avião decola e voa sozinho, com as mesmas tarefas. Vale pro próximo voo.
+- "Cancelar voo": no chão, para na hora. No ar, se você pilota, o controle passa a ser seu; se não, o piloto não para no ar e vai pousar na pista mais perto.
+- "Situação do voo" diz a fase e quanto falta.
+- Se você morrer, for preso, trocar de personagem ou começar uma cena ou missão, o voo acaba e o avião e o piloto somem. Com você a bordo no ar, nada some: o piloto continua voando.
+
+As posições das pistas são uma estimativa nossa, ainda não medidas no jogo. Ao carregar, o mod confere cada pista no mapa de alturas do jogo (plana, seca e sem prédio) e, se não achar, a rota fica "indisponível". O log grava a linha que ele escolheu pra cada pista e onde o avião parou.
 
 ### Assistente de direção
 
@@ -464,6 +483,9 @@ O `gtaAcessivel.json` fica assim:
     "AvisarFogo": true,
     "RaioDoFogo": 20.0,
     "VolumeDoTomDeFogo": 0.5
+  },
+  "Voos": {
+    "JogadorPilota": false
   }
 }
 ```
@@ -488,6 +510,7 @@ O `gtaAcessivel.json` fica assim:
 - **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `VolumeDosTons` vai de 0 a 1. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
 - **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
 - **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1.
+- **Voos:** `JogadorPilota` com `true` põe você no banco do piloto nos voos de avião.
 - **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L` (no teclado numérico, `Add` é o Mais, `Subtract` é o Menos e `Decimal` é o ponto). Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.
 
 Depois de mudar o arquivo, aperte Ctrl+Shift+NumPad 0 no jogo.
@@ -519,6 +542,7 @@ GTA/                      o projeto do mod
   Segurancas/             recurso: seguranças e mordomo
   Extras/                 recurso: tumulto, aviso de fogo, e comer, beber e fumar
   Funcoes/                recurso: teleporte e criação de veículos
+  Voos/                   recurso: voos de avião entre pistas e até o waypoint, e táxi de helicóptero
   Menu/                   recurso: menu do mod
     MenuDoMod.cs          navegar e acompanhar itens
     MenuDoJogador.cs, MenuDoVeiculo.cs, MenuDoMundo.cs   os itens de cada menu
