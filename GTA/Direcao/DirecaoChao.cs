@@ -65,6 +65,9 @@ namespace GtaAcessivel
         private int _proximoTomDoChao;
         private bool _avisouSegurarNoChao;
 
+        /// <summary>No último frame, o aviso de água ou queda segurou o carro: ele não está preso, é o mod.</summary>
+        private bool _chaoSegurando;
+
         private float _rumoAnteriorDoChao;
         private int _rumoLidoEm;
         private float _curvaDoCarro;
@@ -221,6 +224,7 @@ namespace GtaAcessivel
         /// </summary>
         private void SegurarAntesDoChao(float velocidade, bool deRe)
         {
+            _chaoSegurando = false;
             bool vale = _perigoConfirmado != PerigoDoChao.Nenhum && deRe == _chaoLidoDeRe
                 && _config.ModoDoAssistenteDeDirecao != ModoDoAssistente.Desligado;
             float rapidez = Math.Abs(velocidade);
@@ -228,6 +232,7 @@ namespace GtaAcessivel
             if (!vale || _perigoDoChao.Distancia > parada)
                 return;
 
+            _chaoSegurando = true;
             bool andando = rapidez > VelocidadeParaFrearNoChao;
             if (deRe)
             {
@@ -277,6 +282,7 @@ namespace GtaAcessivel
             _perigoConfirmado = PerigoDoChao.Nenhum;
             _perigoAvisado = PerigoDoChao.Nenhum;
             _avisouSegurarNoChao = false;
+            _chaoSegurando = false;
             _curvaDoCarro = 0f;
             _rumoLidoEm = 0;
         }

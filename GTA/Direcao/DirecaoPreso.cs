@@ -31,7 +31,7 @@ namespace GtaAcessivel
             if (_segurando)
                 _proximoAvisoDePreso = Game.GameTime + IntervaloEntreAvisosDePresoMs;
 
-            bool modSegurando = _segurando || _modLimitou;
+            bool modSegurando = _segurando || _modLimitou || _chaoSegurando;
             bool vigiando = _config.Direcao.AvisarCarroPreso
                 && _config.ModoDoAssistenteDeDirecao != ModoDoAssistente.Desligado
                 && !_encostando && !MenuDePausaAberto;
