@@ -65,8 +65,11 @@ namespace GtaAcessivel
             if (Function.Call<bool>(Hash.IS_PED_GROUP_MEMBER, pessoa, grupoDoJogador))
                 return true;
 
+            // No Script Hook V .NET os nomes estão deslocados: Companion é "respeita",
+            // Respect é "gosta" e Like é "ignora" (veja Relationship.cs dele). Quem só
+            // ignora o jogador não é companheiro e continua sendo avisado.
             Relationship relacao = pessoa.GetRelationshipWithPed(eu);
-            return relacao == Relationship.Companion || relacao == Relationship.Respect || relacao == Relationship.Like;
+            return relacao == Relationship.Companion || relacao == Relationship.Respect;
         }
 
         private static bool Armado(Ped pessoa, Ped eu)
