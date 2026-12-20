@@ -11,7 +11,7 @@ namespace GtaAcessivel
     public partial class ModPrincipal
     {
         // A caixa fica na tela por segundos: 100 ms pega todas sem pesar o tick.
-        private const int IntervaloDasAjudasMs = 100;
+        private const int IntervaloDasCaixasDeAjudaMs = 100;
 
         // Ao abrir a caixa, o texto novo pode chegar um pouco depois dela: esperar evita dizer a anterior.
         private const int CaixaFirmeMs = 200;
@@ -19,7 +19,7 @@ namespace GtaAcessivel
         // Fora da tela por menos que isso, a mesma ajuda conta como a mesma vez.
         private const int AjudaForaDaTelaMs = 10000;
 
-        private readonly Intervalo _lerAjudas = new Intervalo(IntervaloDasAjudasMs);
+        private readonly Intervalo _lerAjudas = new Intervalo(IntervaloDasCaixasDeAjudaMs);
         private readonly NovaLegenda _novaAjuda = new NovaLegenda(AjudaForaDaTelaMs);
         private readonly Persistencia _caixaDeAjuda = new Persistencia();
 

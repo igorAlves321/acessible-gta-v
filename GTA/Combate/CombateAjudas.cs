@@ -6,9 +6,9 @@ namespace GtaAcessivel
     public partial class ModPrincipal
     {
         // Curto pra estrela de procurado sumir antes de a polícia vir, e barato: são poucas chamadas ao jogo.
-        private const int IntervaloDasAjudasMs = 250;
+        private const int IntervaloDasAjudasDeCombateMs = 250;
 
-        private readonly Intervalo _reaplicarAjudas = new Intervalo(IntervaloDasAjudasMs);
+        private readonly Intervalo _reaplicarAjudas = new Intervalo(IntervaloDasAjudasDeCombateMs);
         private readonly AjudasDoJogador _ajudas = new AjudasDoJogador();
 
         private void TickAjudas()
