@@ -142,8 +142,8 @@ namespace GtaAcessivel
 
             _policia.Tick(Eu, _brigas, _fase, Opcoes.PoliciaNoTumulto, _procurado, calado, agora);
 
-            // Mesmo calado: tiro por perto é perigo.
-            _tiros.Tick(Eu, agora);
+            // Mesmo calado: tiro por perto é perigo. Os estalos são som de combate, no volume dele.
+            _tiros.Tick(Eu, Numeros.Limitar01(Configuracao.Atual.Combate.Volume), agora);
         }
 
         /// <summary>Para sem falar e devolve todo mundo ao que era.</summary>

@@ -24,7 +24,11 @@ namespace GtaAcessivel
 
         private const int EstalosPorTiro = 2;
         private const float SegundosEntreEstalos = 0.07f;
-        private const float VolumeDosEstalos = 0.45f;
+
+        // Agudo e caindo rápido, pra não ser confundido com os estalos graves do fogo.
+        private const float NotaDoEstaloHz = 1800f;
+        private const float NotaFinalDoEstaloHz = 700f;
+        private const float DuracaoDoEstaloSegundos = 0.025f;
 
         private readonly Func<Ped, string> _descrever;
         private readonly Intervalo _lista = new Intervalo(IntervaloDaListaMs);
@@ -39,7 +43,8 @@ namespace GtaAcessivel
         }
 
         /// <summary>Chamado a cada tick com o tumulto ligado: um tiro dura poucos frames.</summary>
-        public void Tick(Ped jogador, int agora)
+        /// <param name="volume">Dos estalos, de 0 a 1. Zero deixa só a fala.</param>
+        public void Tick(Ped jogador, float volume, int agora)
         {
             if (_lista.Passou(agora))
                 _armados = Armados(jogador);
@@ -48,8 +53,8 @@ namespace GtaAcessivel
             if (atirador == null)
                 return;
 
-            if (_estalo.Passou(agora))
-                TocarEstalos(jogador, atirador);
+            if (volume > 0f && _estalo.Passou(agora))
+                TocarEstalos(jogador, atirador, volume);
 
             if (_fala.Passou(agora))
                 Avisar(jogador, atirador);
@@ -65,17 +70,17 @@ namespace GtaAcessivel
         }
 
         /// <summary>Estalos agudos e secos, diferentes dos graves do fogo.</summary>
-        private static void TocarEstalos(Ped jogador, Ped atirador)
+        private static void TocarEstalos(Ped jogador, Ped atirador, float volume)
         {
             Geometria.LadoDoAlvo(Corpo.De(jogador), atirador.Position, out _, out float direita);
             for (int i = 0; i < EstalosPorTiro; i++)
             {
                 Tons.Tocar(new Tom
                 {
-                    Frequencia = 1800f,
-                    FrequenciaFinal = 700f,
-                    Duracao = 0.025f,
-                    Volume = VolumeDosEstalos,
+                    Frequencia = NotaDoEstaloHz,
+                    FrequenciaFinal = NotaFinalDoEstaloHz,
+                    Duracao = DuracaoDoEstaloSegundos,
+                    Volume = volume,
                     Lado = direita,
                     Atraso = i * SegundosEntreEstalos,
                     Onda = FormaDeOnda.DenteDeSerra,

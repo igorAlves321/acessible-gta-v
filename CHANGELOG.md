@@ -104,6 +104,7 @@
 - Tumulto: proteção. Ele se desliga sozinho e fala o motivo ("O tumulto se desligou: sua vida caiu pra 25%.") se gente do tumulto atacar você 3 vezes em um minuto, se a sua vida cair pra 30% ou menos e abaixo do que era ao começar, ou se um frame do tumulto passar de 50 milissegundos 3 vezes em 30 segundos (cada engasgo vai pro log).
 - Tumulto, "prende brigões": quando a prisão não acontece (o policial ou o brigão some, ou passam 30 segundos), o mod diz "A polícia desistiu da prisão." O policial agora segura a ordem de prender até o fim.
 - Tumulto, polícia: se o jogo recusar a chamada das viaturas, o mod diz uma vez "A polícia não pôde ser chamada agora." e tenta de novo um minuto depois, em vez de tentar a cada segundo.
+- Tumulto: os estalos do aviso de tiros seguem o volume do combate (`Combate.Volume`, 0,5 de fábrica, antes fixo em 0,45). Com volume zero, fica só a fala.
 
 ## 0.1.0 (não testada no jogo)
 
