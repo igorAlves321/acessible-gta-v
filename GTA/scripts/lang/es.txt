@@ -1664,6 +1664,22 @@ Você saiu do helicóptero. Táxi encerrado.=Saliste del helicóptero. Taxi term
 O piloto não está mais no controle. Táxi encerrado.=El piloto ya no tiene el control. Taxi terminado.
 Pousamos. Táxi encerrado.=Aterrizamos. Taxi terminado.
 
+# VooDePrecisao
+{0} do chão={0} sobre el suelo
+fora do ar=fuera del aire
+sem alvo=sin objetivo
+na mesma altura=a la misma altura
+na mesma velocidade dele=a su misma velocidad
+aproximando a {0}=acercándote a {0}
+afastando a {0}=alejándote a {0}
+Tons de voo=Tonos de vuelo
+Tons de voo desligados.=Tonos de vuelo desactivados.
+nos tons de voo=en los tonos de vuelo
+no voo de precisão=en el vuelo de precisión
+Voo de precisão=Vuelo de precisión
+Volume dos tons de voo=Volumen de los tonos de vuelo
+Situação do voo de precisão=Situación del vuelo de precisión
+
 # Iniciador/Programa
 O GTA V já está aberto.=GTA V ya está abierto.
 Abrindo o GTA V. A fala do mod começa quando o modo história terminar de carregar. Escolha sempre o modo história.=Abriendo GTA V. El mod empieza a hablar cuando el modo historia termina de cargar. Elige siempre el modo historia.

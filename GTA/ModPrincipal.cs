@@ -106,6 +106,7 @@ namespace GtaAcessivel
             new ParteDoTick("no teleporte ou ao criar veículo", TickFuncoes),
             new ParteDoTick("nos seguranças", TickSegurancas),
             new ParteDoTick("nos voos", TickVoos),
+            new ParteDoTick("no voo de precisão", TickVooDePrecisao),
         };
 
         private void AoSoltarTecla(object sender, KeyEventArgs e)
@@ -187,6 +188,7 @@ namespace GtaAcessivel
             [Acoes.RepetirTelaDeFalha] = RepetirTelaDeFalha,
             [Acoes.OQueEstaNaVista] = ApertouTeclaDaVista,
             [Acoes.TrocarAlvoDaMira] = TrocarAlvoDaMira,
+            [Acoes.SituacaoOuTonsDeVoo] = SituacaoOuTonsDeVoo,
         };
 
         private void LigarDesligarTeclas()
