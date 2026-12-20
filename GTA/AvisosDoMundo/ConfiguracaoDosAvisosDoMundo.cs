@@ -12,7 +12,7 @@ namespace GtaAcessivel
         /// <summary>Fala o ponto cardeal (8 direções) quando você vira pra outro lado.</summary>
         public bool AvisarRumoNovo { get; set; } = false;
 
-        /// <summary>Avisa quando o aeroporto, Fort Zancudo ou a penitenciária aparecem perto, e quando você entra ou sai deles.</summary>
+        /// <summary>Avisa quando Fort Zancudo ou a penitenciária aparecem perto, e quando você entra ou sai deles.</summary>
         public bool AvisarAreaRestrita { get; set; } = true;
 
         /// <summary>Fala quando o nível de procurado muda ("Procurado: 2 estrelas") e quando você despista a polícia.</summary>
