@@ -466,6 +466,7 @@ pancadaria=brawl
 tumulto geral=full riot
 
 # Extras/IncendiosFlorestais
+Incêndios florestais desligados.=Wildfires turned off.
 Incêndio no mato, {0}.=Brush fire, {0}.
 Incêndio no mato apagado: {0}.=Brush fire put out: {0}.
 O incêndio no mato apagou.=The brush fire has burned out.

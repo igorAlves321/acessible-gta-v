@@ -466,6 +466,7 @@ pancadaria=pelea general
 tumulto geral=disturbio general
 
 # Extras/IncendiosFlorestais
+Incêndios florestais desligados.=Incendios forestales desactivados.
 Incêndio no mato, {0}.=Incendio en el monte, {0}.
 Incêndio no mato apagado: {0}.=Incendio en el monte apagado: {0}.
 O incêndio no mato apagou.=El incendio en el monte se apagó.

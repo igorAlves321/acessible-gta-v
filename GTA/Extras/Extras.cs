@@ -47,6 +47,7 @@ namespace GtaAcessivel
         {
             _config.Extras.IncendiosFlorestais = false;
             _incendios.Desfazer();
+            Fala.Pedir(Texto.De("Incêndios florestais desligados."));
         }
     }
 }
