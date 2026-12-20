@@ -17,6 +17,7 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Marcador anterior do mapa", () => PercorrerMarcadores(-1)),
             ItemDeMenu.Comando("Onde fica o objetivo", FalarOndeFicaOObjetivo),
             ItemDeMenu.Comando("Repetir a tela de falha", RepetirTelaDeFalha),
+            ItemDeMenu.Comando("Tempo que falta", FalarTempoQueFalta),
             ItemDeMenu.Comando("Quem está te vendo", FalarQuemTeVe),
             ItemDeMenu.Comando("Aviso de quem te vê também de pé", AlternarFurtividadeSempre, () => TextoDeEstado.LigadoOuDesligado(_furtividadeSempre)),
             ItemDeMenu.Comando("Como está o mergulho", FalarGuiaNaAgua),

@@ -134,6 +134,19 @@ Você chegou em {0}. Bipe na água desligado.=You reached {0}. Underwater beep o
 Como está o mergulho=Dive status
 Bipe na água=Underwater beep
 
+# Cronometro/Cronometro
+Faltam cerca de {0}.=About {0} left.
+Acabou o tempo que o jogo deu.=The time the game gave is up.
+Faltam cerca de {0}, pelo prazo escrito na missão.=About {0} left, by the time written in the mission.
+O prazo escrito na missão já acabou.=The time written in the mission is already up.
+Nenhum prazo escrito que eu consiga ler.=No written time limit I can read.
+O objetivo de agora apareceu há {0}.=The current objective appeared {0} ago.
+1 minuto=1 minute
+{0} minutos={0} minutes
+{0} e {1} segundos={0} and {1} seconds
+Tempo que falta=Time left
+
+
 # ProtecaoOnline
 Atenção: não é possível jogar online com o mod ligado. O Script Hook V vai fechar o jogo.=Warning: you cannot play online with the mod on. Script Hook V will close the game.
 
