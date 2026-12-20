@@ -519,6 +519,17 @@ Brigão preso.=Rioter arrested.
 Você está procurado: a multidão recuou da polícia.=You are wanted: the crowd backed off from the police.
 Sem estrelas: a polícia volta pro tumulto.=No stars: the police go back to the riot.
 
+# Extras/Tumulto, situação
+última fase=last phase
+próxima fase em {0}=next phase in {0}
+a polícia está atrás de você, longe do tumulto=the police are after you, away from the riot
+polícia não vem=police not coming
+polícia prendendo um brigão=police arresting a rioter
+polícia no local=police on the scene
+polícia a caminho=police on the way
+polícia já veio, nova chamada em breve=police already came, another call soon
+polícia ainda não chamada=police not called yet
+
 # Funcoes/CriadorDeVeiculos
 Espere, ainda estou criando {0}.=Wait, I'm still creating {0}.
 Criando {0}.=Creating {0}.

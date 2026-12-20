@@ -138,7 +138,10 @@ namespace GtaAcessivel
             _tiros.Zerar();
         }
 
-        /// <summary>"fase 2 de 4, primeiras brigas, 4 pessoas brigando", ou "parado".</summary>
+        /// <summary>
+        /// "fase 2 de 4, primeiras brigas, 4 pessoas brigando, próxima fase em cerca
+        /// de 40 segundos, polícia a caminho", ou "parado".
+        /// </summary>
         public string Situacao()
         {
             if (!_ativo)
@@ -148,7 +151,9 @@ namespace GtaAcessivel
             int brigando = _brigas.Acontecendo.Count() * 2;
             return DescreverFase() + ", " + (brigando == 0
                 ? Texto.De("ninguém brigando")
-                : Texto.De("{0} pessoas brigando", brigando));
+                : Texto.De("{0} pessoas brigando", brigando))
+                + ", " + ProximaFase()
+                + ", " + _policia.Situacao(Opcoes.PoliciaNoTumulto, _procurado);
         }
 
         /// <summary>Dito depois de mudar uma escolha do tumulto: quem já briga continua como estava.</summary>
@@ -161,6 +166,16 @@ namespace GtaAcessivel
         {
             Ped pessoa = MaisPerto(_brigas.Acontecendo);
             return pessoa == null ? Texto.De("nenhuma") : _descrever(pessoa);
+        }
+
+        /// <summary>A fase que o jogador já ouviu: a seguinte é contada a partir do começo do tumulto.</summary>
+        private string ProximaFase()
+        {
+            if (_fase + 1 >= FaseDoTumulto.Todas.Length)
+                return Texto.De("última fase");
+
+            int faltaMs = Math.Max(0, FaseDoTumulto.Todas[_fase + 1].ComecaEmMs - (Game.GameTime - _comecouEm));
+            return Texto.De("próxima fase em {0}", TextoDeTempo.Aproximado(faltaMs / 1000f));
         }
 
         private string DescreverFase()

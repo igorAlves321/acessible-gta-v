@@ -222,6 +222,8 @@ Durante o tumulto, tiro a até 60 metros toca dois estalos agudos do lado de ond
 
 Se você ganhar estrela durante o tumulto, a polícia é sua: as brigas contra policiais acabam, quem brigava com eles foge, nenhum policial entra em briga nova, e a chamada e as prisões do tumulto param. O mod avisa: "Você está procurado: a multidão recuou da polícia." Quando as estrelas somem, tudo volta.
 
+"Situação do tumulto" diz a fase, quantas pessoas estão brigando, quanto falta pra próxima fase e o que a polícia está fazendo: "fase 2 de 4, primeiras brigas, 4 pessoas brigando, próxima fase em cerca de 2 minutos, polícia a caminho".
+
 **Fogo:** o mod avisa fogo por perto, com lado e distância, e quando você ou o seu veículo está queimando. Três estalos graves tocam do lado do fogo. "Apagar fogo em volta" apaga tudo em 30 metros. O aviso pode ser desligado no menu.
 
 ### Comer, beber e fumar

@@ -519,6 +519,17 @@ Brigão preso.=Alborotador arrestado.
 Você está procurado: a multidão recuou da polícia.=Te buscan: la multitud se apartó de la policía.
 Sem estrelas: a polícia volta pro tumulto.=Sin estrellas: la policía vuelve al disturbio.
 
+# Extras/Tumulto, situação
+última fase=última fase
+próxima fase em {0}=próxima fase en {0}
+a polícia está atrás de você, longe do tumulto=la policía va tras de ti, lejos del disturbio
+polícia não vem=la policía no viene
+polícia prendendo um brigão=policía arrestando a un alborotador
+polícia no local=policía en el lugar
+polícia a caminho=policía en camino
+polícia já veio, nova chamada em breve=la policía ya vino, otra llamada pronto
+polícia ainda não chamada=policía aún no llamada
+
 # Funcoes/CriadorDeVeiculos
 Espere, ainda estou criando {0}.=Espera, todavía estoy creando {0}.
 Criando {0}.=Creando {0}.

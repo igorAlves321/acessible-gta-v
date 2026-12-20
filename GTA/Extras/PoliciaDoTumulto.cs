@@ -62,6 +62,20 @@ namespace GtaAcessivel
                 _prisao.Cancelar();
         }
 
+        /// <summary>"polícia a caminho", "polícia prendendo um brigão" e assim por diante.</summary>
+        public string Situacao(PoliciaNoTumulto modo, bool procurado)
+        {
+            if (procurado)
+                return Texto.De("a polícia está atrás de você, longe do tumulto");
+            if (modo == PoliciaNoTumulto.Nenhuma)
+                return Texto.De("polícia não vem");
+            if (_prisao.Acontecendo)
+                return Texto.De("polícia prendendo um brigão");
+            if (_chamada.Ativa)
+                return _chegou ? Texto.De("polícia no local") : Texto.De("polícia a caminho");
+            return _avisouChamada ? Texto.De("polícia já veio, nova chamada em breve") : Texto.De("polícia ainda não chamada");
+        }
+
         /// <summary>Cancela a chamada e a prisão em andamento.</summary>
         public void Desfazer()
         {
