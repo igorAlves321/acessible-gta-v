@@ -982,11 +982,12 @@ Vá pra rua pro mordomo buscar você.=Go outside so the butler can pick you up.
 
 # Segurancas/ResgateDeHelicoptero
 de helicóptero=by helicopter
-O mordomo parou o serviço e voltou pra perto de você.=The butler stopped the job and came back to you.
+O mordomo voltou pra perto de você.=The butler came back to you.
+O mordomo já está pousando.=The butler is already landing.
 O mordomo vai pousar aqui perto.=The butler will land nearby.
 Saia da água pro helicóptero pousar perto de você.=Get out of the water so the helicopter can land near you.
 Saia pra um lugar aberto pro helicóptero pousar.=Go to an open place so the helicopter can land.
-Não achei onde pousar perto de você. O mordomo voltou. Vá pra um lugar aberto e peça de novo.=I found no place to land near you. The butler came back. Go to an open place and ask again.
+Não achei onde pousar perto de você. Vá pra um lugar aberto e peça de novo.=I found no place to land near you. Go to an open place and ask again.
 Pousamos. Waypoint a {0}.=We landed. Waypoint {0} away.
 Não achei onde pousar perto do waypoint. Parado no ar. Marque outro waypoint.=I found no place to land near the waypoint. Hovering. Set another waypoint.
 O mordomo pousou e parou o serviço.=The butler landed and stopped the job.

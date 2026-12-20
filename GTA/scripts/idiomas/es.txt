@@ -982,11 +982,12 @@ Vá pra rua pro mordomo buscar você.=Sal a la calle para que el mayordomo te bu
 
 # Segurancas/ResgateDeHelicoptero
 de helicóptero=en helicóptero
-O mordomo parou o serviço e voltou pra perto de você.=El mayordomo paró el servicio y volvió contigo.
+O mordomo voltou pra perto de você.=El mayordomo volvió contigo.
+O mordomo já está pousando.=El mayordomo ya está aterrizando.
 O mordomo vai pousar aqui perto.=El mayordomo va a aterrizar aquí cerca.
 Saia da água pro helicóptero pousar perto de você.=Sal del agua para que el helicóptero aterrice cerca de ti.
 Saia pra um lugar aberto pro helicóptero pousar.=Ve a un lugar abierto para que el helicóptero aterrice.
-Não achei onde pousar perto de você. O mordomo voltou. Vá pra um lugar aberto e peça de novo.=No encontré dónde aterrizar cerca de ti. El mayordomo volvió. Ve a un lugar abierto y pídelo de nuevo.
+Não achei onde pousar perto de você. Vá pra um lugar aberto e peça de novo.=No encontré dónde aterrizar cerca de ti. Ve a un lugar abierto y pídelo de nuevo.
 Pousamos. Waypoint a {0}.=Aterrizamos. Punto de ruta a {0}.
 Não achei onde pousar perto do waypoint. Parado no ar. Marque outro waypoint.=No encontré dónde aterrizar cerca del punto de ruta. Quieto en el aire. Marca otro punto de ruta.
 O mordomo pousou e parou o serviço.=El mayordomo aterrizó y paró el servicio.

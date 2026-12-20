@@ -7,7 +7,7 @@ namespace GtaAcessivel
 {
     /// <summary>
     /// O mordomo chega de helicóptero, pousa num lugar livre perto do jogador e voa
-    /// com ele até o waypoint. No ar ele nunca desce do helicóptero: pra parar, pousa antes.
+    /// com ele até o waypoint. No ar ele nunca desce do helicóptero: pra terminar, pousa antes.
     /// </summary>
     internal sealed class ResgateDeHelicoptero : ResgateDoMordomo
     {
@@ -34,25 +34,6 @@ namespace GtaAcessivel
 
         // As hélices são largas: o jogador para mais longe e o jogo leva ele até a porta.
         protected override float DistanciaPraEmbarcar => 12f;
-
-        public override void Parar()
-        {
-            if (!EmAndamento || Veiculo == null || !Veiculo.Exists() || !Veiculo.IsInAir)
-            {
-                base.Parar();
-                return;
-            }
-
-            if (!JogadorABordo)
-            {
-                DesistirEVoltar(Texto.De("O mordomo parou o serviço e voltou pra perto de você."));
-                return;
-            }
-
-            _pousandoPraParar = true;
-            _voo.PousarPerto(Veiculo.Position);
-            Fala.Pedir(Texto.De("O mordomo vai pousar aqui perto."));
-        }
 
         protected override string MotivoPraNaoVir(Ped jogador)
         {
@@ -97,7 +78,7 @@ namespace GtaAcessivel
 
         protected override void AoDesistirDaBusca()
         {
-            DesistirEVoltar(Texto.De("Não achei onde pousar perto de você. O mordomo voltou. Vá pra um lugar aberto e peça de novo."));
+            DesistirEVoltar(Texto.De("Não achei onde pousar perto de você. Vá pra um lugar aberto e peça de novo."));
         }
 
         protected override void Levar(Vector3 destino) => _voo.IrPara(destino);
@@ -116,6 +97,19 @@ namespace GtaAcessivel
             Fala.Pedir(Texto.De("Não achei onde pousar perto do waypoint. Parado no ar. Marque outro waypoint."),
                 PrioridadeDaFala.Critica);
             EsperarOutroWaypoint();
+        }
+
+        protected override void PousarAntesDeEncerrar(string aviso)
+        {
+            if (_pousandoPraParar)
+            {
+                Fala.Pedir(Texto.De("O mordomo já está pousando."));
+                return;
+            }
+
+            _pousandoPraParar = true;
+            _voo.PousarPerto(Veiculo.Position);
+            Fala.Pedir(aviso + " " + Texto.De("O mordomo vai pousar aqui perto."));
         }
 
         protected override bool ContinuarEtapaPropria()

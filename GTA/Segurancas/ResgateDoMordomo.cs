@@ -147,6 +147,32 @@ namespace GtaAcessivel
         /// </summary>
         protected virtual bool ContinuarEtapaPropria() => false;
 
+        /// <summary>O jogador mandou parar. No ar, como em qualquer fim, ele pousa antes.</summary>
+        public override void Parar() => Encerrar(Texto.De("O mordomo parou o serviço."));
+
+        /// <summary>
+        /// Termina o serviço sem deixar ninguém cair. No ar e sem o jogador, o veículo some
+        /// e o mordomo volta; com o jogador a bordo, pousa antes.
+        /// </summary>
+        protected void Encerrar(string aviso, PrioridadeDaFala prioridade = PrioridadeDaFala.Informativa)
+        {
+            if (!Voando)
+                Terminar(aviso, prioridade);
+            else if (!JogadorABordo)
+                DesistirEVoltar(aviso);
+            else if (Veiculo.IsDead || !AoVolante)
+                Terminar(aviso, prioridade); // sem piloto, não há como pousar
+            else
+                PousarAntesDeEncerrar(aviso);
+        }
+
+        /// <summary>Só quem voa sabe pousar. Quem anda no chão nunca chega aqui.</summary>
+        protected virtual void PousarAntesDeEncerrar(string aviso) => Terminar(aviso);
+
+        /// <summary>Helicóptero ou avião no ar. Carro saltando uma rampa não conta.</summary>
+        private bool Voando => Veiculo != null && Veiculo.Exists() && Veiculo.IsInAir
+            && (Veiculo.Model.IsHelicopter || Veiculo.Model.IsPlane);
+
         /// <summary>
         /// Larga o serviço sem descer do veículo (no ar ele cairia): o veículo some e o
         /// mordomo volta pra junto do jogador.
@@ -167,7 +193,7 @@ namespace GtaAcessivel
 
             _guardado.Soltar();
 
-            Fala.Pedir(aviso, PrioridadeDaFala.Critica);
+            Fala.Pedir(aviso + " " + Texto.De("O mordomo voltou pra perto de você."), PrioridadeDaFala.Critica);
         }
 
         /// <summary>Fica parado onde está até o jogador marcar outro waypoint.</summary>
@@ -196,9 +222,9 @@ namespace GtaAcessivel
             }
 
             if (!Veiculo.Exists() || Veiculo.IsDead)
-                Terminar(Texto.De("O veículo do mordomo quebrou."), PrioridadeDaFala.Critica);
+                Encerrar(Texto.De("O veículo do mordomo quebrou."), PrioridadeDaFala.Critica);
             else if (!AoVolante)
-                Terminar(Texto.De("O mordomo perdeu o controle do veículo."), PrioridadeDaFala.Critica);
+                Encerrar(Texto.De("O mordomo perdeu o controle do veículo."), PrioridadeDaFala.Critica);
             else if (!ContinuarEtapaPropria())
                 ContinuarEtapa();
         }
@@ -287,7 +313,7 @@ namespace GtaAcessivel
             if (JogadorABordo)
                 Embarcou();
             else if (PassouNaEtapa(EsperaPeloEmbarqueMs))
-                Terminar(Texto.De("O mordomo cansou de esperar."));
+                Encerrar(Texto.De("O mordomo cansou de esperar."));
             else if (PertoPraEmbarcar())
                 MandarEmbarcar();
         }
@@ -305,7 +331,7 @@ namespace GtaAcessivel
             VehicleSeat banco = Veiculos.BancoDePassageiroLivre(Veiculo);
             if (banco == VehicleSeat.None)
             {
-                Terminar(Texto.De("Não tem banco livre pra você. Mande um segurança embora."));
+                Encerrar(Texto.De("Não tem banco livre pra você. Mande um segurança embora."));
                 return;
             }
 
@@ -373,7 +399,7 @@ namespace GtaAcessivel
         private void EsperarDestino()
         {
             if (!JogadorABordo)
-                Terminar(Texto.De("Você desceu. O mordomo encerrou o resgate."));
+                Encerrar(Texto.De("Você desceu. O mordomo encerrou o resgate."));
             else if (TentarDestino(out Vector3 destino))
                 Partir(destino);
         }
@@ -382,7 +408,7 @@ namespace GtaAcessivel
         {
             if (!JogadorABordo)
             {
-                Terminar(Texto.De("Você desceu. O mordomo encerrou o resgate."));
+                Encerrar(Texto.De("Você desceu. O mordomo encerrou o resgate."));
                 return;
             }
 
