@@ -203,6 +203,7 @@ Queda de {0} à frente.=Caída de {0} delante.
 # Combate/Combate
 no combate: inimigos=en el combate: enemigos
 no combate: mira=en el combate: puntería
+no combate: cobertura=en el combate: cobertura
 no combate: som de acerto=en el combate: sonido de impacto
 no combate: munição=en el combate: munición
 
@@ -221,6 +222,21 @@ Inimigo.=Enemigo.
 Alvo morto.=Objetivo muerto.
 {0} no veículo={0} en un vehículo
 sem vida=sin vida
+{0}, atrás de um veículo.={0}, detrás de un vehículo.
+Mirando: {0}.=Apuntando a: {0}.
+Não vejo o alvo agora. A parte não mudou.=No veo el objetivo ahora. La parte no cambió.
+
+# Combate/CombateCobertura
+Cobertura, {0}.=Cobertura, {0}.
+só durante um combate=solo durante un combate
+você já está numa cobertura=ya estás en una cobertura
+só a pé=solo a pie
+
+# Combate/ParteDoCorpo
+cabeça=cabeza
+peito=pecho
+barriga=barriga
+pernas=piernas
 
 # Combate/CombateTiros
 Pente baixo, {0}.=Cargador bajo, {0}.
@@ -233,10 +249,13 @@ desligado=apagado
 Combate=Combate
 Inimigos=Enemigos
 Inimigo mais próximo=Enemigo más cercano
+Cobertura mais próxima=Cobertura más cercana
 Aviso de inimigos=Aviso de enemigos
 Bipe dos inimigos=Pitido de los enemigos
 Falar quem está na mira=Decir quién está en la mira
 Prender a mira no inimigo=Fijar la mira en el enemigo
+Trocar a parte do corpo mirada=Cambiar la parte del cuerpo apuntada
+Aviso de cobertura=Aviso de cobertura
 Som de acerto=Sonido de impacto
 Aviso de munição=Aviso de munición
 sem leitura agora=sin lectura ahora

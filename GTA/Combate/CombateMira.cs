@@ -13,6 +13,7 @@ namespace GtaAcessivel
         private readonly Intervalo _leituraDaMira = new Intervalo(IntervaloDaMiraMs);
         private readonly VigiaDaMira _vigiaDaMira = new VigiaDaMira();
         private readonly MiraPresa _miraPresa = new MiraPresa();
+        private readonly PuxaoDaCamera _puxaoDaCamera = new PuxaoDaCamera();
         private Ped _alvoDescrito;
         private int _alvoDescritoEm;
 
@@ -44,6 +45,8 @@ namespace GtaAcessivel
             switch (_miraPresa.Atualizar(Game.Player.Character, InimigosVivos(), Game.GameTime))
             {
                 case MudancaDaMira.Prendeu:
+                    // O mouse ainda pode estar andando de quando o jogador procurava o alvo.
+                    _puxaoDaCamera.Desarmar();
                     _vigiaDaMira.JaFalou(_miraPresa.Alvo, Game.GameTime);
                     FalarAlvoPreso(_miraPresa.Alvo, Game.GameTime);
                     break;
@@ -54,6 +57,42 @@ namespace GtaAcessivel
                     Fala.Pedir(Texto.De("Mira solta."));
                     break;
             }
+
+            if (_miraPresa.Alvo != null && _config.Combate.TrocarParteDoCorpo)
+                TrocarParteDaMira();
+        }
+
+        /// <summary>Puxão pra esquerda sobe pelo corpo do alvo, pra direita desce.</summary>
+        private void TrocarParteDaMira()
+        {
+            int sentido = _puxaoDaCamera.Ler(Game.GameTime);
+            if (sentido == 0)
+                return;
+
+            string texto;
+            if (_miraPresa.TrocarParte(sentido, Game.Player.Character))
+            {
+                SonsDoCombate.ParteDoCorpo(_miraPresa.ParteEscolhida.Altura, Numeros.Limitar01(_config.Combate.Volume));
+                texto = DescreverParteMirada();
+            }
+            else
+            {
+                texto = Texto.De("Não vejo o alvo agora. A parte não mudou.");
+            }
+
+            // Foi o jogador que pediu: corta o que estiver sendo lido, como uma tecla.
+            Fala.ResponderTecla(() => Fala.Pedir(texto));
+        }
+
+        /// <summary>"Cabeça." ou, com ela escondida, "Cabeça, atrás de um veículo. Mirando: peito."</summary>
+        private string DescreverParteMirada()
+        {
+            string escolhida = Texto.De(_miraPresa.ParteEscolhida.Nome);
+            if (!_miraPresa.EscolhidaEscondida)
+                return escolhida + ".";
+
+            return Texto.De("{0}, atrás de um veículo.", escolhida) + " "
+                + Texto.De("Mirando: {0}.", Texto.De(_miraPresa.ParteMirada.Nome));
         }
 
         private void FalarAlvoPreso(Ped alvo, int agora)
@@ -61,7 +100,17 @@ namespace GtaAcessivel
             bool descritoHaPouco = alvo == _alvoDescrito && agora - _alvoDescritoEm < LembrancaDoAlvoPresoMs;
             _alvoDescrito = alvo;
             _alvoDescritoEm = agora;
-            Fala.Pedir(descritoHaPouco ? Texto.De("Presa de novo.") : Texto.De("Mira presa. {0}.", DescreverAlvo(alvo)));
+            if (descritoHaPouco)
+            {
+                Fala.Pedir(Texto.De("Presa de novo."));
+                return;
+            }
+
+            // Mirando no peito, como sempre foi, a parte não precisa ser dita.
+            bool noPeitoNormal = !_miraPresa.EscolhidaEscondida
+                && _miraPresa.ParteEscolhida == ParteDoCorpo.Todas[ParteDoCorpo.Peito];
+            string onde = noPeitoNormal ? "" : " " + DescreverParteMirada();
+            Fala.Pedir(Texto.De("Mira presa. {0}.", DescreverAlvo(alvo)) + onde);
         }
 
         private bool PodePrenderMira()

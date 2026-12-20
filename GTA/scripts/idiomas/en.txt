@@ -203,6 +203,7 @@ Queda de {0} à frente.=Drop of {0} ahead.
 # Combate/Combate
 no combate: inimigos=in combat: enemies
 no combate: mira=in combat: aim
+no combate: cobertura=in combat: cover
 no combate: som de acerto=in combat: hit sound
 no combate: munição=in combat: ammo
 
@@ -221,6 +222,21 @@ Inimigo.=Enemy.
 Alvo morto.=Target dead.
 {0} no veículo={0} in a vehicle
 sem vida=dead
+{0}, atrás de um veículo.={0}, behind a vehicle.
+Mirando: {0}.=Aiming at: {0}.
+Não vejo o alvo agora. A parte não mudou.=I cannot see the target right now. The body part did not change.
+
+# Combate/CombateCobertura
+Cobertura, {0}.=Cover, {0}.
+só durante um combate=only during a fight
+você já está numa cobertura=you are already in cover
+só a pé=only on foot
+
+# Combate/ParteDoCorpo
+cabeça=head
+peito=chest
+barriga=belly
+pernas=legs
 
 # Combate/CombateTiros
 Pente baixo, {0}.=Magazine low, {0}.
@@ -233,10 +249,13 @@ desligado=off
 Combate=Combat
 Inimigos=Enemies
 Inimigo mais próximo=Nearest enemy
+Cobertura mais próxima=Nearest cover
 Aviso de inimigos=Enemy alert
 Bipe dos inimigos=Enemy beep
 Falar quem está na mira=Say who is in the crosshairs
 Prender a mira no inimigo=Lock aim on the enemy
+Trocar a parte do corpo mirada=Change the body part aimed at
+Aviso de cobertura=Cover alert
 Som de acerto=Hit sound
 Aviso de munição=Ammo alert
 sem leitura agora=no reading right now
