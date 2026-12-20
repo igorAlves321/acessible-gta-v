@@ -23,6 +23,11 @@ namespace GtaAcessivel
     /// Nos ticks seguintes, um aviso crítico ainda sendo lido só é cortado por
     /// outro crítico ou pela resposta a uma tecla.
     /// Só é usada pela thread do script, então não precisa de trava.
+    ///
+    /// Se o leitor de tela cai ou reinicia, o Tolk pode parar de falar: a fala
+    /// que falhou recarrega o Tolk e tenta de novo, com espera crescente entre as
+    /// recargas. Se o leitor caiu e a voz do Windows assumiu, de tempos em tempos
+    /// recarrega o Tolk pra ver se ele voltou.
     /// </summary>
     public static class Fala
     {
@@ -38,9 +43,29 @@ namespace GtaAcessivel
         private const int LeituraPorLetraMs = 60;
         private const int LeituraMaximaMs = 4000;
 
+        // Primeira recarga na hora; depois a espera dobra até 1 minuto, pra não travar o jogo sem leitor nenhum.
+        private const int PrimeiraEsperaDaRecargaMs = 2000;
+        private const int MaiorEsperaDaRecargaMs = 60000;
+
+        // Perguntar se o leitor de agora está aberto é barato, mas não precisa ser todo frame.
+        private const int ConferirLeitorMs = 10000;
+
+        // Recarregar pra procurar o leitor que caiu custa mais: começa em 15 s e vai até 2 minutos.
+        private const int PrimeiraProcuraDoLeitorMs = 15000;
+        private const int MaiorProcuraDoLeitorMs = 120000;
+
+        // O nome que o Tolk dá à voz do Windows.
+        private const string VozDoWindows = "SAPI";
+
         private static readonly List<Pedido> Pendentes = new List<Pedido>();
         private static int _criticaAte;
         private static bool _respondendoTecla;
+        private static bool _usarSapi;
+        private static bool _teveLeitorDeTela;
+        private static bool _falhando;
+        private static readonly EsperaCrescente Recarga = new EsperaCrescente(PrimeiraEsperaDaRecargaMs, MaiorEsperaDaRecargaMs);
+        private static readonly Intervalo ConferirLeitorEm = new Intervalo(ConferirLeitorMs);
+        private static readonly EsperaCrescente ProcuraDoLeitor = new EsperaCrescente(PrimeiraProcuraDoLeitorMs, MaiorProcuraDoLeitorMs);
 
         public static bool Ativa { get; private set; }
 
@@ -54,11 +79,12 @@ namespace GtaAcessivel
             if (Ativa)
                 return;
 
+            _usarSapi = usarSapiSeNaoHouverLeitor;
             try
             {
                 Tolk.TentarSapi(usarSapiSeNaoHouverLeitor);
                 Tolk.Carregar();
-                LeitorDetectado = Tolk.DetectarLeitor();
+                AnotarLeitor(Tolk.DetectarLeitor());
                 Ativa = true;
                 Log.Info("Tolk carregado. Leitor detectado: " + (LeitorDetectado ?? "nenhum"));
             }
@@ -70,6 +96,14 @@ namespace GtaAcessivel
             {
                 Log.Erro("Falha ao iniciar o Tolk.", ex);
             }
+        }
+
+        /// <summary>Liga ou desliga a voz do Windows pra quando não há leitor de tela, já valendo.</summary>
+        public static void UsarVozDoWindows(bool usar)
+        {
+            _usarSapi = usar;
+            if (Ativa)
+                Recarregar(usar ? "voz do Windows ligada" : "voz do Windows desligada");
         }
 
         /// <summary>Roda a ação de uma tecla. O que ela falar interrompe qualquer fala: quem apertou quer ouvir.</summary>
@@ -108,6 +142,7 @@ namespace GtaAcessivel
         /// <summary>Chamado uma vez por tick pelo ModPrincipal.</summary>
         public static void Despachar()
         {
+            ConferirLeitor();
             if (Pendentes.Count == 0)
                 return;
 
@@ -228,17 +263,102 @@ namespace GtaAcessivel
                 return;
 
             Log.Info("Fala: " + texto);
-            if (!Ativa)
+            if (!Ativa || TentarFalar(texto, interromper))
+                return;
+
+            int agora = Relogio.Agora;
+            if (!Recarga.PodeTentar(agora))
+                return;
+
+            Recarga.Falhou(agora);
+            Recarregar("o leitor não aceitou a fala");
+            TentarFalar(texto, interromper);
+        }
+
+        /// <summary>False se o leitor não aceitou. Loga só a primeira falha seguida e a volta.</summary>
+        private static bool TentarFalar(string texto, bool interromper)
+        {
+            bool falou;
+            Exception erro = null;
+            try
+            {
+                falou = Tolk.Falar(texto, interromper);
+            }
+            catch (Exception ex)
+            {
+                falou = false;
+                erro = ex;
+            }
+
+            if (falou && _falhando)
+                Log.Info("Fala: o leitor voltou a aceitar a fala.");
+            else if (!falou && !_falhando)
+                Log.Erro("Fala: o leitor não aceitou a fala. Vou recarregar o Tolk.", erro);
+
+            _falhando = !falou;
+            if (falou)
+                Recarga.Zerar();
+            return falou;
+        }
+
+        /// <summary>Descarrega e carrega o Tolk de novo: é o que faz ele achar um leitor que reiniciou.</summary>
+        private static void Recarregar(string motivo)
+        {
+            try
+            {
+                Tolk.Descarregar();
+                Tolk.TentarSapi(_usarSapi);
+                Tolk.Carregar();
+                AnotarLeitor(Tolk.DetectarLeitor());
+                Log.Info("Fala: Tolk recarregado (" + motivo + "). Leitor detectado: " + (LeitorDetectado ?? "nenhum"));
+            }
+            catch (Exception ex)
+            {
+                Log.Erro("Fala: não deu pra recarregar o Tolk (" + motivo + ").", ex);
+            }
+        }
+
+        /// <summary>
+        /// Com a voz do Windows ligada, o Tolk passa pra ela quando o leitor cai, e
+        /// fica nela mesmo depois que o leitor volta. Só recarregando ele escolhe o
+        /// leitor de novo. Só vale pra quem começou com um leitor de tela.
+        /// </summary>
+        private static void ConferirLeitor()
+        {
+            if (!Ativa || !_teveLeitorDeTela || !ConferirLeitorEm.Passou(Relogio.Agora))
                 return;
 
             try
             {
-                Tolk.Falar(texto, interromper);
+                string antes = LeitorDetectado;
+                AnotarLeitor(Tolk.DetectarLeitor());
+                if (LeitorDetectado != antes)
+                    Log.Info("Fala: o leitor mudou de " + (antes ?? "nenhum") + " pra " + (LeitorDetectado ?? "nenhum") + ".");
             }
             catch (Exception ex)
             {
-                Log.Erro("Falha ao falar.", ex);
+                Log.Erro("Fala: não deu pra conferir o leitor de tela.", ex);
             }
+
+            if (LeitorDetectado != VozDoWindows)
+            {
+                ProcuraDoLeitor.Zerar();
+                return;
+            }
+
+            int agora = Relogio.Agora;
+            if (!ProcuraDoLeitor.PodeTentar(agora))
+                return;
+
+            ProcuraDoLeitor.Falhou(agora);
+            Recarregar("procurando o leitor de tela, que caiu");
+        }
+
+        private static void AnotarLeitor(string leitor)
+        {
+            LeitorDetectado = leitor;
+            if (leitor != null && leitor != VozDoWindows)
+                _teveLeitorDeTela = true;
         }
     }
 }

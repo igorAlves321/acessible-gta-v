@@ -1961,7 +1961,6 @@ Leitor do menu de pausa e do celular=Pause menu and phone reader
 Sons dos menus=Menu sounds
 Anunciar ao carregar=Announce on load
 Voz do Windows sem leitor de tela=Windows voice without a screen reader
-Vale da próxima vez que o mod carregar.=Takes effect the next time the mod loads.
 Menu pelo controle=Menu on the controller
 Raio das listas=List radius
 Limite das listas=List limit

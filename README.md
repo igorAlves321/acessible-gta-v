@@ -145,7 +145,7 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.
 - **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo.
 - **Legendas:** liga e desliga a leitura das legendas, dos objetivos e das caixas de ajuda, e os avisos de fim de missão, morte e prisão, e repete a última legenda lida (veja a parte dela abaixo).
-- **Configurações:** as opções gerais, que antes só mudavam no arquivo: leitor do menu de pausa e do celular, sons dos menus, anunciar ao carregar, voz do Windows sem leitor de tela (vale na próxima carga do mod), menu pelo controle, raio das listas (10 a 100 metros), limite das listas (5 a 30 itens), detalhes nas listas, detalhe do radar (1 a 3), alcance do radar a pé (4 a 15 metros), volume do radar (10 a 100%) e curva a curva. Numa opção de número, NumPad 2 passa pro próximo valor e, depois do maior, volta pro menor. Tudo é gravado na hora.
+- **Configurações:** as opções gerais, que antes só mudavam no arquivo: leitor do menu de pausa e do celular, sons dos menus, anunciar ao carregar, voz do Windows sem leitor de tela, menu pelo controle, raio das listas (10 a 100 metros), limite das listas (5 a 30 itens), detalhes nas listas, detalhe do radar (1 a 3), alcance do radar a pé (4 a 15 metros), volume do radar (10 a 100%) e curva a curva. Numa opção de número, NumPad 2 passa pro próximo valor e, depois do maior, volta pro menor. Tudo é gravado na hora.
 - **Seguranças:** chamar e comandar seguranças, e o mordomo, que traz um veículo ou dirige pra você (veja a parte deles abaixo).
 - **Extras:** começar e parar um tumulto, ver a situação dele, achar e apagar fogo, e ligar os incêndios florestais (veja a parte deles abaixo).
 - **Comer, beber e fumar:** um cardápio por grupo, o nível da bebedeira e da cannabis, e cortar os efeitos (veja a parte dele abaixo).
@@ -538,7 +538,7 @@ O `gtaAcessivel.json` fica assim:
 ```
 
 - **Idioma:** `Automatico` usa o do Windows. Ou `pt`, `en`, `es`, ou o nome de outro arquivo da pasta de idiomas.
-- **UsarSapiSeNaoHouverLeitor:** se nenhum leitor de tela estiver aberto, fala com a voz do Windows.
+- **UsarSapiSeNaoHouverLeitor:** se nenhum leitor de tela estiver aberto, fala com a voz do Windows. Também no menu "Configurações". Se o leitor cair no meio do jogo, o mod tenta achar ele de novo sozinho.
 - **AnunciarAoCarregar:** fala "GTA Acessível carregado" quando o jogo termina de carregar.
 - **RaioDasListasDeProximidade:** até quantos metros as listas procuram.
 - **LimiteDeItensNasListas:** quantos itens cada lista lê no máximo.
@@ -602,7 +602,7 @@ GTA/                      o projeto do mod
   Tolk.cs                 ponte direta pro Tolk.dll
   Idiomas/                idioma da fala: Idioma.cs (qual é e as traduções), Texto.cs (traduz uma fala) e a troca pelo menu
   Core/                   peças que todo recurso usa
-    Fala.cs               fala com prioridade (Ambiente, Informativa, Crítica)
+    Fala.cs               fala com prioridade (Ambiente, Informativa, Crítica), e recarrega o Tolk se o leitor cair
     Sons.cs               toca os .wav com o NAudio
     SonsDoJogo.cs         os sons de navegar dos menus do jogo
     Tons.cs               gera tons na hora (avisos que mudam de altura, nota que desliza, lado do fone)
@@ -614,6 +614,7 @@ GTA/                      o projeto do mod
     Veiculos.cs           veículo atual, nome dele, se é de rua
     Corpo.cs              o jogador ou o carro dele, altura dos pés e do peito
     Intervalo.cs          roda algo só a cada N milissegundos
+    EsperaCrescente.cs    tenta de novo com espera que dobra a cada falha
     Relogio.cs            tempo real desde que o mod carregou
     GestoDeTecla.cs       toque, toque duplo e segurar
     Numeros.cs            limitar valor, porcentagem, dar a volta numa lista

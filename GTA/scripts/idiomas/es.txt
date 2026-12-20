@@ -1961,7 +1961,6 @@ Leitor do menu de pausa e do celular=Lector del menú de pausa y del teléfono
 Sons dos menus=Sonidos de los menús
 Anunciar ao carregar=Anunciar al cargar
 Voz do Windows sem leitor de tela=Voz de Windows sin lector de pantalla
-Vale da próxima vez que o mod carregar.=Se aplica la próxima vez que cargue el mod.
 Menu pelo controle=Menú con el mando
 Raio das listas=Radio de las listas
 Limite das listas=Límite de las listas

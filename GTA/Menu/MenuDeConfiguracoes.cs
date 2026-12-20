@@ -25,9 +25,11 @@ namespace GtaAcessivel
                 ligado => Opcoes.LeitorDeMenuECelular = ligado, LembreteDoLeitorDeMenu),
             Ligar("Sons dos menus", () => Opcoes.SonsDosMenus, ligado => Opcoes.SonsDosMenus = ligado),
             Ligar("Anunciar ao carregar", () => Opcoes.AnunciarAoCarregar, ligado => Opcoes.AnunciarAoCarregar = ligado),
-            Ligar("Voz do Windows sem leitor de tela", () => Opcoes.UsarSapiSeNaoHouverLeitor,
-                ligado => Opcoes.UsarSapiSeNaoHouverLeitor = ligado,
-                () => Texto.De("Vale da próxima vez que o mod carregar.")),
+            Ligar("Voz do Windows sem leitor de tela", () => Opcoes.UsarSapiSeNaoHouverLeitor, ligado =>
+            {
+                Opcoes.UsarSapiSeNaoHouverLeitor = ligado;
+                Fala.UsarVozDoWindows(ligado);
+            }),
             Ligar("Menu pelo controle", () => Opcoes.Controle.Ligado, ligado => Opcoes.Controle.Ligado = ligado),
             Passos("Raio das listas", () => Opcoes.RaioDasListasDeProximidade,
                 valor => Opcoes.RaioDasListasDeProximidade = valor, RaiosDasListasEmMetros, TextoDeDistancia.Metros),

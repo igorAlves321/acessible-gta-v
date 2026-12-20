@@ -44,6 +44,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Limpar a legenda ou a ajuda crua do jogo, saber se a legenda é objetivo | `TextoCruDoJogo` |
 | Ler a memória dos scripts do jogo, saber a versão dele | `MemoriaDoJogo` |
 | Rodar só a cada N ms no tick | `Intervalo` |
+| Tentar de novo algo que falhou, com espera que dobra até um teto | `EsperaCrescente` |
 | Tempo real (nunca `Environment.TickCount`) | `Relogio.Agora` |
 | Toque, toque duplo, segurar | `GestoDeTecla` |
 | Achar parede | `Sonda` |
