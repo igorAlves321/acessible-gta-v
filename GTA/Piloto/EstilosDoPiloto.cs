@@ -85,7 +85,7 @@ namespace GtaAcessivel
             }
         }
 
-        /// <summary>As escolhas de caminho do menu Direção, somadas ao estilo.</summary>
+        /// <summary>As escolhas de caminho do menu Piloto, somadas ao estilo.</summary>
         public static VehicleDrivingFlags OpcoesDeCaminho(ConfiguracaoDaDirecao direcao)
         {
             VehicleDrivingFlags opcoes = 0;
