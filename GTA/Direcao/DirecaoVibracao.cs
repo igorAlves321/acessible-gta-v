@@ -18,9 +18,10 @@ namespace GtaAcessivel
         private const float ForcaDoFreioMaxima = 1f;
         private const float ForcaDoBloqueio = 0.35f;
 
-        // Duração de cada pulso. Menor que o intervalo entre pulsos, pra o ritmo ser sentido.
+        // Duração de cada pulso. Menor que o menor intervalo entre pulsos, pra o ritmo ser sentido:
+        // o perigo repete a cada 200 ms no mínimo, o freio a cada 80 ms, e o bloqueio a cada 700 ms.
         private const int PulsoDoPerigoMs = 60;
-        private const int PulsoDoFreioMs = 90;
+        private const int PulsoDoFreioMs = 60;
         private const int PulsoDoBloqueioMs = 250;
 
         private readonly Interrupcao _interrupcaoDaVibracao = new Interrupcao();
