@@ -17,6 +17,8 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Marcador anterior do mapa", () => PercorrerMarcadores(-1)),
             ItemDeMenu.Comando("Onde fica o objetivo", FalarOndeFicaOObjetivo),
             ItemDeMenu.Comando("Repetir a tela de falha", RepetirTelaDeFalha),
+            ItemDeMenu.Comando("Quem está te vendo", FalarQuemTeVe),
+            ItemDeMenu.Comando("Aviso de quem te vê também de pé", AlternarFurtividadeSempre, () => TextoDeEstado.LigadoOuDesligado(_furtividadeSempre)),
             ItemDeMenu.Comando("Bipe até o destino", AlternarRastreamento, () => TextoDeEstado.LigadoOuDesligado(_alvo != TipoDeAlvo.Nenhum)),
             ItemDeMenu.Comando("Piloto automático", AlternarPilotoAutomatico, () => TextoDeEstado.LigadoOuDesligado(_pilotoLigado)),
             ItemDeMenu.Comando("Piloto mais rápido", () => ComPilotoLigado(AumentarVelocidadeDoPiloto)),
