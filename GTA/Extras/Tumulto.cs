@@ -7,8 +7,13 @@ namespace GtaAcessivel
 {
     /// <summary>
     /// As pessoas da rua brigam entre si, em fases que sobem com o tempo. Aqui
-    /// ficam o começo, o fim, as fases e o que é falado; as brigas em si estão em
-    /// BrigasDeRua. O jogador nunca é alvo.
+    /// ficam o começo, o fim, as fases e o que é falado. O jogador nunca é alvo.
+    /// As outras partes:
+    /// - BrigasDeRua, Briga e EscolhaDeBrigoes: as brigas e quem entra nelas.
+    /// - OpcoesDoTumulto: quem briga, a intensidade e o que a polícia faz.
+    /// - PoliciaDoTumulto, ChamadaDaPolicia e PrisaoDeBrigao: a polícia do tumulto.
+    /// - TirosNoTumulto: de onde vêm os tiros.
+    /// - GuardaDoTumulto: quando ele se desliga sozinho pra proteger o jogador.
     /// </summary>
     public sealed class Tumulto
     {
@@ -21,10 +26,10 @@ namespace GtaAcessivel
         private const int SemBrigaAteAvisarMs = 25000;
 
         private const float BrigaPertoDoJogador = 10f;
+        private const float AlcanceDosXingamentos = 25f;
 
         /// <summary>Na intensidade empenhada cabem mais brigas em cada fase, em porcentagem.</summary>
         private const int BrigasNaEmpenhadaPorcento = 150;
-        private const float AlcanceDosXingamentos = 25f;
 
         // Falas que o próprio jogo tem, na voz de cada pessoa.
         private static readonly string[] Xingamentos = { "GENERIC_INSULT_MED", "GENERIC_INSULT_HIGH" };
