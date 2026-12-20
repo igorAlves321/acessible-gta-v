@@ -42,13 +42,6 @@ namespace GtaAcessivel
         // que o tremor do GPS já é a próxima, por mais perto que ela venha.
         private const float SaltoDepoisDoAgoraM = 5f;
 
-        // O aviso de longe diz a distância redonda. Perto, de 10 em 10 metros; a
-        // partir de 100, de 50 em 50: lá longe a dezena muda a cada segundo, só
-        // alonga a fala e não muda o que o jogador faz.
-        private const float PassoCurtoDoAvisoM = 10f;
-        private const float PassoLongoDoAvisoM = 50f;
-        private const float InicioDoPassoLongoM = 100f;
-
         // O NativeDB (alloc8or) diz que a distância de GENERATE_DIRECTIONS_TO_COORD
         // "parece ser metros vezes 10". A conversão é feita num lugar só, ao ler,
         // e o log guarda o valor cru e o convertido, pra conferir no jogo.
@@ -248,7 +241,7 @@ namespace GtaAcessivel
             else if (distancia <= DistanciaDoAviso(velocidade) && _avisosDaCurva < 1)
             {
                 _avisosDaCurva = 1;
-                Fala.Pedir(FraseDeLonge(praEsquerda, fechada, MetrosDoAviso(distancia)));
+                Fala.Pedir(FraseDeLonge(praEsquerda, fechada, TextoDeDistancia.MetrosParaAviso(distancia)));
             }
         }
 
@@ -257,14 +250,6 @@ namespace GtaAcessivel
 
         private static float DistanciaDoAgora(float velocidade) => Numeros.Limitar(
             velocidade * SegundosAteOAgoraDaCurva, DistanciaMinimaDoAgoraDaCurvaM, DistanciaMaximaDoAgoraDaCurvaM);
-
-        /// <summary>A distância do aviso de longe, redonda: de 10 em 10 metros perto, de 50 em 50 longe.</summary>
-        private static int MetrosDoAviso(float metros)
-        {
-            float passo = metros < InicioDoPassoLongoM ? PassoCurtoDoAvisoM : PassoLongoDoAvisoM;
-            double redondo = Math.Round(metros / passo, MidpointRounding.AwayFromZero) * passo;
-            return (int)Math.Max(passo, redondo);
-        }
 
         private static string FraseDoAgora(bool praEsquerda, bool fechada)
         {
