@@ -109,6 +109,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | Ctrl+NumPad 5 | Liga e desliga a leitura das legendas do jogo |
 | Ctrl+NumPad ponto | Diz onde fica o alvo do objetivo da missão, pra que lado e com que tecla andar |
 | Ctrl+NumPad 1 | Na tela de falha de missão, repete o motivo e as opções com a tecla de cada uma |
+| Ctrl+NumPad 7 | Numa missão com minigame (ioga, tortura, hacking...), explica como ele funciona |
 | Ctrl+NumPad 9 | Liga e desliga o eco dos analógicos: diz pra onde cada analógico aponta e quando os dois gatilhos são apertados |
 | Ctrl+NumPad 4 | Leva o veículo em que você dirige pra rua mais perto, na faixa da direita, virado no sentido do trânsito e parado |
 | NumPad asterisco | Liga e desliga o piloto automático: a pé, de carro, helicóptero, avião ou barco |
@@ -381,9 +382,14 @@ Os textos do próprio jogo seguem o idioma do jogo. Se o jogo está em outro idi
 
 Cada idioma é um arquivo de texto em `scripts\GtaAcessivel\lang\`, com uma linha `texto em português=tradução` por fala. Pra fazer um novo, copie o `en.txt` com o código do idioma no nome (`fr.txt`) e traduza o lado direito. O que faltar sai em português e fica anotado no log.
 
-### Eco dos analógicos
+### Minigames
 
-**Ctrl+NumPad 9** liga e desliga. Ligado, diz pra onde cada analógico aponta sempre que a posição muda e fica parada um instante ("Esquerdo: cima e direita", ou os dois juntos), em oito direções ou "centro", e quando os dois gatilhos são apertados juntos ou soltos. Serve pros minigames que pedem posição dos analógicos, como a ioga. Lê os controles que os scripts das missões usam, mesmo com os controles do jogador desligados pela missão; no teclado, segue as teclas que o jogo liga a esses controles. Vem desligado, porque fala a cada mexida. Com o menu de pausa aberto, fica quieto. Também no menu **Comandos**.
+Alguns trechos de missão são minigames só desenhados na tela, que o mod não consegue ler: ioga (Did Somebody Say Yoga?), tortura (By the Book), estúdio de tatuagem (Reuniting the Family), as janelas do computador (Friend Request), o hacking (The Bureau Raid, pelo telhado) e o controle dos semáforos (The Big Score, jeito sutil).
+
+- **Aviso:** quando uma dessas missões começa, ou quando o jogo carrega no meio dela, o mod diz "Esta missão tem minigame: ioga. Ctrl+NumPad 7 explica." O jogo não diz quando o minigame começa, só que a missão está rodando, então o aviso vem no começo da missão.
+- **Ctrl+NumPad 7** explica o minigame da missão de agora em poucas frases, contadas pelo mod a partir dos guias: o que fazer e o que o mod não consegue ler. As teclas de cada passo continuam vindo da caixa de ajuda do jogo, que o mod já lê. Fora dessas missões: "Nenhuma missão com minigame conhecido agora."
+- **Eco dos analógicos (Ctrl+NumPad 9):** ligado, diz pra onde cada analógico aponta sempre que a posição muda e fica parada um instante ("Esquerdo: cima e direita", ou os dois juntos), em oito direções ou "centro", e quando os dois gatilhos são apertados juntos ou soltos. Ajuda a procurar as posições da ioga e a girar o analógico no alicate da tortura. Lê os controles que os scripts das missões usam, mesmo com os controles do jogador desligados pela missão; no teclado, segue as teclas que o jogo liga a esses controles. Vem desligado e não liga sozinho, porque fala a cada mexida. Com o menu de pausa aberto, fica quieto.
+- Os dois também estão no menu **Comandos** ("Explicar o minigame" e "Eco dos analógicos").
 
 ### Trocar de personagem
 
@@ -492,7 +498,8 @@ O `gtaAcessivel.json` fica assim:
     "LevarCarroPraRua": "Ctrl+NumPad4",
     "OndeFicaOObjetivo": "Ctrl+Decimal",
     "RepetirTelaDeFalha": "Ctrl+NumPad1",
-    "AlternarEcoDosAnalogicos": "Ctrl+NumPad9"
+    "AlternarEcoDosAnalogicos": "Ctrl+NumPad9",
+    "ExplicarMinigame": "Ctrl+NumPad7"
   },
   "Radar": {
     "Ligado": true,

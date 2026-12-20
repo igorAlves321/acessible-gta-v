@@ -21,6 +21,7 @@ Durante a cena, só ouça. O mod diz quem aparece, onde e a hora, avisa quando a
 - **Fim da missão:** o mod diz "Missão concluída". Ao morrer, ele diz "Morto"; ao ser preso, "Preso"; no meio de uma missão, junto vem "Missão falhou". No menu **Legendas**, "Avisar fim de missão, morte e prisão" liga e desliga.
 - **Quando a missão falha:** o mod diz o motivo ("Lamar morreu") e as opções com a tecla de cada uma: "Tentar de novo: Enter. Sair: Backspace." Depois de falhar algumas vezes, vem também "Pular este trecho" com a tecla. Se escolher sair ou pular, o jogo pergunta se tem certeza, e o mod lê com o sim e o não. Perdeu? Aperte **Ctrl+NumPad 1**. Nessa tela, o Esc é do jogo e não abre o menu de pausa.
 - **Falhou:** o jogo oferece tentar de novo do último ponto.
+- **Minigames:** em algumas missões tem um minigame só desenhado na tela, como a ioga, a tortura e o hacking. No começo da missão o mod avisa: "Esta missão tem minigame: ioga. Ctrl+NumPad 7 explica." Aperte **Ctrl+NumPad 7** pra ouvir como ele funciona. Nos que pedem posição dos analógicos, ligue o eco com **Ctrl+NumPad 9**: ele diz pra onde cada analógico aponta ("Esquerdo: cima e direita") e quando você aperta os dois gatilhos. Se travar mesmo assim, depois de falhar algumas vezes o jogo costuma oferecer pular o trecho.
 
 As legendas saem no idioma do jogo. Com o jogo em português, você ouve as vozes em inglês e o mod lê a legenda em português.
 
