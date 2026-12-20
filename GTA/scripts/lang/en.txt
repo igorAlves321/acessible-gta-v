@@ -330,6 +330,10 @@ peito=chest
 barriga=belly
 pernas=legs
 
+# Combate/MiraEmVeiculosEObjetos
+Esta arma usa uma câmera própria. A mira presa não funciona nela.=This weapon has its own camera. Aim lock does not work on it.
+Prender a mira de dentro do veículo=Lock aim from inside a vehicle
+
 # Combate/CombateTiros
 Pente baixo, {0}.=Magazine low, {0}.
 Pente vazio.=Magazine empty.

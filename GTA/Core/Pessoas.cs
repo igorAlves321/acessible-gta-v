@@ -80,10 +80,11 @@ namespace GtaAcessivel
                 : Numeros.Porcentagem(pessoa.Health - VidaDeQuemMorreu, pessoa.MaxHealth - VidaDeQuemMorreu);
         }
 
-        /// <summary>Se há um veículo entre o ponto e uma parte do corpo da pessoa. O veículo em que ela está não conta.</summary>
+        /// <summary>Se há um veículo entre o ponto e uma parte do corpo da pessoa. O veículo em que cada uma está não conta.</summary>
         public static bool TemVeiculoNoMeio(Ped de, Vector3 parte, Ped ate)
         {
-            RaycastResult raio = World.Raycast(de.Bones[Bone.SkelHead].Position, parte, IntersectFlags.Vehicles, de);
+            // De dentro de um veículo, o raio sairia batendo nele mesmo.
+            RaycastResult raio = World.Raycast(de.Bones[Bone.SkelHead].Position, parte, IntersectFlags.Vehicles, Corpo.De(de));
             return raio.DidHit && raio.HitEntity != null && raio.HitEntity != Veiculos.AtualDe(ate);
         }
 

@@ -22,6 +22,12 @@ namespace GtaAcessivel
         public bool PrenderMira { get; set; } = false;
 
         /// <summary>
+        /// Com a mira presa ligada, ela também vale sentado num veículo: arma pela
+        /// janela (segurando o botão de mirar do veículo) ou arma fixa, como a de um helicóptero.
+        /// </summary>
+        public bool PrenderMiraNoVeiculo { get; set; } = true;
+
+        /// <summary>
         /// Com a mira presa, um puxão rápido do mouse ou do analógico direito pra
         /// esquerda sobe pelo corpo do alvo (até a cabeça) e pra direita desce (até as pernas).
         /// </summary>
