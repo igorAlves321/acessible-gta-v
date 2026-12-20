@@ -197,7 +197,7 @@ Com "Vão até o waypoint", eles correm até o waypoint, se ele estiver a até 3
 
 No mesmo menu você escolhe a roupa, a arma, a formação em que eles andam atrás de você (solta, em círculo ou em linha) e o colete com que eles chegam. A arma e a formação mudam na hora; a roupa vale pra quem você chamar depois.
 
-"Estilo de combate" muda o jeito de lutar, na hora: agressivo (avançam e chegam perto do inimigo), equilibrado (o de fábrica), defensivo (ficam na cobertura), de longe (atiram sem se aproximar) ou colado em mim (lutam sem sair de perto de você).
+"Estilo de combate" muda o jeito de lutar, na hora: agressivo (avançam e chegam perto do inimigo), equilibrado (o de fábrica), defensivo (ficam na cobertura), de longe (atiram sem se aproximar) ou colado em mim (lutam sem sair de perto de você). "Seguranças invencíveis", desligada de fábrica, faz nada ferir nenhum deles.
 
 Longe de um carro, escolha "Mordomo, venha me buscar de carro": ele vem com um carro novo até a rua mais perto de você, buzina e diz onde parou. Chegue a uns 6 metros e você entra sozinho, de passageiro. Com um waypoint marcado, ele leva você até lá.
 
@@ -512,6 +512,7 @@ O `gtaAcessivel.json` fica assim:
     "Colete": 100,
     "Defender": true,
     "Estilo": "Equilibrado",
+    "Invenciveis": false,
     "AvisarDistancia": true,
     "VoltarSozinhos": false,
     "FicarEmMissoes": false,
@@ -554,7 +555,7 @@ O `gtaAcessivel.json` fica assim:
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
 - **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. O resto liga e desliga cada aviso, e também está no menu.
 - **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `VolumeDosTons` vai de 0 a 1. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
-- **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `Estilo` é o jeito de lutar: `Equilibrado`, `Agressivo`, `Defensivo`, `DeLonge` ou `ColadoEmMim`. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
+- **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `Estilo` é o jeito de lutar: `Equilibrado`, `Agressivo`, `Defensivo`, `DeLonge` ou `ColadoEmMim`. `Invenciveis` faz nada ferir os seguranças. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
 - **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1. `MinutosEntreIncendios` é a espera entre um incêndio no mato e o próximo, de 1 a 60.
 - **Voos:** `JogadorPilota` com `true` põe você no banco do piloto nos voos de avião.
 - **Extras, tumulto:** `QuemBrigaNoTumulto` é `SoCivis` (o padrão), `CivisEGangues`, `CivisEPolicia` ou `Todos`. Também está no menu "Extras". `IntensidadeDoTumulto` é `Calma` (o padrão) ou `Empenhada`. `PoliciaNoTumulto` é `Nenhuma` (o padrão), `VemAoLocal` ou `PrendeBrigoes`.

@@ -1153,6 +1153,7 @@ Trazer todos pra perto=Traer a todos cerca
 Curar todos=Curar a todos
 Defender=Defender
 Estilo de combate=Estilo de combate
+Seguranças invencíveis=Guardaespaldas invencibles
 Mordomo=Mayordomo
 Mordomo, traga meu último veículo=Mayordomo, trae mi último vehículo
 Mordomo, traga um carro novo=Mayordomo, trae un coche nuevo

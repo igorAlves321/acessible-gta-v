@@ -81,6 +81,9 @@ namespace GtaAcessivel
         /// <summary>Como eles lutam. Vale pra quem já está na equipe e pra quem chegar.</summary>
         public EstiloDeCombate Estilo { get; set; } = EstiloDeCombate.Equilibrado;
 
+        /// <summary>Nada fere os seguranças. Desligado, eles podem morrer como qualquer um.</summary>
+        public bool Invenciveis { get; set; } = false;
+
         /// <summary>Fala quando um segurança fica pra trás e quando alcança você. Morte é sempre falada.</summary>
         public bool AvisarDistancia { get; set; } = true;
 

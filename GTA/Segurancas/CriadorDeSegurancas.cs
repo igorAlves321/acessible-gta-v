@@ -92,6 +92,7 @@ namespace GtaAcessivel
             pessoa.CanSufferCriticalHits = false;
             pessoa.DropsEquippedWeaponOnDeath = false;
             pessoa.CanBeDraggedOutOfVehicle = false;
+            pessoa.IsInvincible = Opcoes.Invenciveis;
 
             Function.Call(Hash.SET_PED_FLEE_ATTRIBUTES, pessoa, 0, false);
             AtributosDeCombate.Mudar(pessoa, AtributosDeCombate.PodeUsarCobertura, true);

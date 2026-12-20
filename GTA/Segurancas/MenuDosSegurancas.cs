@@ -30,6 +30,11 @@ namespace GtaAcessivel
                 Configuracao.Atual.Salvar();
                 central.AplicarEstilo();
             }, EstilosDeCombate.Nome, () => EstilosDeCombate.Explicar(Opcoes.Estilo)),
+            Opcao("Seguranças invencíveis", () => Opcoes.Invenciveis, valor =>
+            {
+                Opcoes.Invenciveis = valor;
+                central.AplicarInvencibilidade();
+            }),
             ItemDeMenu.Comando("Limite de seguranças", TrocarLimite, () => Opcoes.LimiteValido.ToString()),
             Escolha("Roupa dos seguranças", () => Opcoes.Modelo, valor => Opcoes.Modelo = valor,
                 EquipamentoDosSegurancas.Nome, "Vale pra quem você chamar daqui pra frente."),

@@ -1153,6 +1153,7 @@ Trazer todos pra perto=Bring everyone close
 Curar todos=Heal everyone
 Defender=Defend me
 Estilo de combate=Combat style
+Seguranças invencíveis=Invincible bodyguards
 Mordomo=Butler
 Mordomo, traga meu último veículo=Butler, bring my last vehicle
 Mordomo, traga um carro novo=Butler, bring a new car

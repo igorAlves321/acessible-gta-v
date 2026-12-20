@@ -412,6 +412,13 @@ namespace GtaAcessivel
                 EstilosDeCombate.Aplicar(seguranca.Pessoa, Opcoes.Estilo);
         }
 
+        /// <summary>Liga ou desliga a opção "Seguranças invencíveis" em quem já está na equipe.</summary>
+        public void AplicarInvencibilidade()
+        {
+            foreach (Seguranca seguranca in _equipe.Todos.Where(s => s.Vivo))
+                seguranca.Pessoa.IsInvincible = Opcoes.Invenciveis;
+        }
+
         /// <summary>Passa a opção "Defender" pra quem já está na equipe.</summary>
         public void AplicarDefesa()
         {

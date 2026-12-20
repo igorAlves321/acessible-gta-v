@@ -50,6 +50,7 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 - "Bipe do mordomo" toca um bipe do lado em que o mordomo está. Siga o som: mais rápido é mais perto, mais grave é atrás.
 - No mesmo menu você escolhe quantos seguranças pode ter (até 7, ou 6 se eles ficam em missões), a roupa, a arma, a formação e o colete deles.
 - "Estilo de combate": "colado em mim" mantém os seguranças do seu lado na luta, bom pra quem não enxerga onde eles estão. "Agressivo" manda eles pra cima do inimigo.
+- Perdendo seguranças demais? Ligue "Seguranças invencíveis" no mesmo menu.
 
 ## Polícia
 
