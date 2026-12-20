@@ -20,7 +20,8 @@ namespace GtaAcessivel
     {
         private const int IntervaloDosVoosMs = 500;
 
-        private readonly PistasDoMapa _pistas = new PistasDoMapa();
+        // Estática pra o piloto de avião, criado junto com a lista de jeitos de ir, usar as mesmas pistas.
+        private static readonly PistasDoMapa _pistas = new PistasDoMapa();
         private readonly Intervalo _checagemDoVoo = new Intervalo(IntervaloDosVoosMs);
         private readonly Interrupcao _interrupcaoDoVoo = new Interrupcao();
         private ViagemAerea _voo;
@@ -142,6 +143,18 @@ namespace GtaAcessivel
             return Corpo.NoAr(eu) ? Texto.De("Você está no ar. Desça pra pedir o voo.") : null;
         }
 
+        /// <summary>
+        /// O voo do menu ainda no chão é dono do avião: dois pilotos dando tarefa
+        /// ao mesmo avião brigam. No ar, o piloto automático pode assumir (ConferirVoo).
+        /// </summary>
+        private string MotivoDoVooDoMenu(Vehicle veiculo)
+        {
+            bool aviaoDoVoo = VooEmAndamento && veiculo != null && _voo.Tripulacao.Aeronave == veiculo;
+            return aviaoDoVoo && !_voo.Tripulacao.NoAr
+                ? Texto.De("O voo do menu ainda está no chão. Cancele o voo pra usar o piloto automático.")
+                : null;
+        }
+
         /// <summary>Por que não dá pra ir até o waypoint, pronto pra falar, ou null.</summary>
         private static string MotivoDoWaypoint(Vector3? waypoint)
         {
@@ -151,29 +164,16 @@ namespace GtaAcessivel
             return Agua.CobreOChao(waypoint.Value) ? Texto.De("O waypoint está na água. Marque um lugar em terra.") : null;
         }
 
-        private string MotivoDasPistas()
-        {
-            return _pistas.Pronto
-                ? null
-                : Texto.De("Ainda estou conferindo as pistas no mapa do jogo. Tente de novo daqui a pouco.");
-        }
-
-        /// <summary>Depois de um erro na conferência, a pista que falta não foi reprovada: o motivo é o erro.</summary>
-        private string MotivoDoErroNasPistas()
-        {
-            return _pistas.DeuErro ? Texto.De("Erro ao conferir as pistas. Veja o log.") : null;
-        }
-
         private string MotivoDaPista(int indice)
         {
-            string motivo = MotivoDasPistas();
+            string motivo = _pistas.MotivoSeNaoPronto();
             if (motivo != null)
                 return motivo;
 
             if (_pistas.Conferida(indice) != null)
                 return null;
 
-            return MotivoDoErroNasPistas()
+            return _pistas.MotivoDoErro()
                 ?? Texto.De("{0} não confere com o mapa do jogo. Esse voo não está disponível.", Texto.De(_pistas.Nome(indice)));
         }
 

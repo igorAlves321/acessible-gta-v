@@ -979,11 +979,32 @@ Piloto automático desligado. O mod está encerrando.=Autopilot off. The mod is 
 
 # Piloto/PilotoDeAviao
 O avião quebrou.=The plane broke down.
-O piloto não decola nem pousa avião. Suba a mais de {0} do chão e ligue de novo.=The autopilot can't take off or land a plane. Climb more than {0} above the ground and turn it on again.
 O motor está parado. O piloto não consegue voar assim.=The engine is off. The autopilot can't fly like this.
-Piloto de avião sem waypoint. Circulando aqui a {0}.=Plane autopilot with no waypoint. Circling here at {0}.
-Piloto de avião. {0}. Voando a {1}.=Plane autopilot. {0}. Flying at {1}.
-Chegou. Circulando sobre o destino a {0}. O piloto não pousa avião: marque outro waypoint, ou aperte a tecla do piloto duas vezes pra assumir.=Arrived. Circling over the destination at {0}. The autopilot can't land a plane: set another waypoint, or press the autopilot key twice to take over.
+O avião já está no chão.=The plane is already on the ground.
+O avião está longe das pistas. A mais perto é {0}, a {1}. Leve o avião até lá e ligue de novo.=The plane is far from the runways. The nearest is {0}, {1}. Take the plane there and turn it on again.
+Marque um waypoint: o piloto voa até a pista mais perto dele e pousa.=Set a waypoint: the autopilot flies to the runway nearest it and lands.
+A pista mais perto do waypoint é esta mesma, {0}. Marque um waypoint mais longe.=The runway nearest the waypoint is this same one, {0}. Set a waypoint farther away.
+Pousando na pista mais perto, {0}, a {1}.=Landing at the nearest runway, {0}, {1}.
+Piloto de avião, pouso em {0}. {1}. Voando a {2}.=Plane autopilot, landing at {0}. {1}. Flying at {2}.
+Piloto de avião, pouso em {0}. Indo pelo chão até a cabeceira, {1}.=Plane autopilot, landing at {0}. Taxiing to the runway threshold, {1}.
+Piloto de avião, pouso em {0}. Decolando.=Plane autopilot, landing at {0}. Taking off.
+Pouso agora em {0}.=Now landing at {0}.
+Já estou indo pousar em {0}.=Already on the way to land at {0}.
+Não há outra pista conferida. Continuo circulando.=There is no other checked runway. I keep circling.
+Tentando outra pista, {0}, a {1}.=Trying another runway, {0}, {1}.
+Tentando de novo o pouso em {0}.=Trying the landing at {0} again.
+Na cabeceira. Decolando.=At the threshold. Taking off.
+Não consegui levar o avião até a cabeceira. Você está no controle.=I could not take the plane to the threshold. You are in control.
+Decolou. Pouso em {0}, {1}. Voando a {2}.=Took off. Landing at {0}, {1}. Flying at {2}.
+O avião não decolou. Você está no controle.=The plane did not take off. You are in control.
+Aproximação de {0}. Começando o pouso.=Approach to {0}. Starting the landing.
+Aproximação de {0}. Tentativa {1} de {2}.=Approach to {0}. Attempt {1} of {2}.
+O pouso não deu certo. Arremetendo pra tentar de novo.=The landing did not work. Going around to try again.
+Pousou em {0}. Você está no controle.=Landed at {0}. You are in control.
+Pousou em {0}. Waypoint a {1}. Você está no controle.=Landed at {0}. Waypoint {1}. You are in control.
+Não consegui pousar em {0}. Circulando sobre a pista.=I could not land at {0}. Circling over the runway.
+Marque outro waypoint, ou aperte a tecla do piloto duas vezes pra assumir.=Set another waypoint, or press the autopilot key twice to take over.
+Escolha Pousar o avião de novo pra tentar outra pista, ou aperte a tecla do piloto duas vezes pra assumir.=Choose Land the plane again to try another runway, or press the autopilot key twice to take over.
 
 # Piloto/PilotoDeBarco
 O barco quebrou.=The boat broke down.
@@ -1304,6 +1325,7 @@ erro ao conferir as pistas=error while checking the runways
 Voo encerrado: {0}.=Flight ended: {0}.
 O piloto continua voando.=The pilot keeps flying.
 O piloto automático assumiu. O voo do menu terminou.=The autopilot took over. The menu flight is over.
+O voo do menu ainda está no chão. Cancele o voo pra usar o piloto automático.=The menu flight is still on the ground. Cancel the flight to use the autopilot.
 preparando o avião em {0}=preparing the plane at {0}
 decolando de {0}=taking off from {0}
 voando pra {0}, faltam {1}=flying to {0}, {1} to go

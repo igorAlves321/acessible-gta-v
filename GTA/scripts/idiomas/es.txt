@@ -979,11 +979,32 @@ Piloto automático desligado. O mod está encerrando.=Piloto automático desacti
 
 # Piloto/PilotoDeAviao
 O avião quebrou.=El avión se rompió.
-O piloto não decola nem pousa avião. Suba a mais de {0} do chão e ligue de novo.=El piloto no despega ni aterriza aviones. Sube a más de {0} del suelo y actívalo de nuevo.
 O motor está parado. O piloto não consegue voar assim.=El motor está parado. El piloto no puede volar así.
-Piloto de avião sem waypoint. Circulando aqui a {0}.=Piloto de avión sin punto de ruta. Volando en círculos aquí a {0}.
-Piloto de avião. {0}. Voando a {1}.=Piloto de avión. {0}. Volando a {1}.
-Chegou. Circulando sobre o destino a {0}. O piloto não pousa avião: marque outro waypoint, ou aperte a tecla do piloto duas vezes pra assumir.=Llegaste. Volando en círculos sobre el destino a {0}. El piloto no aterriza aviones: marca otro punto de ruta, o pulsa la tecla del piloto dos veces para tomar el control.
+O avião já está no chão.=El avión ya está en el suelo.
+O avião está longe das pistas. A mais perto é {0}, a {1}. Leve o avião até lá e ligue de novo.=El avión está lejos de las pistas. La más cercana es {0}, a {1}. Lleva el avión hasta allí y actívalo de nuevo.
+Marque um waypoint: o piloto voa até a pista mais perto dele e pousa.=Marca un punto de ruta: el piloto vuela hasta la pista más cercana a él y aterriza.
+A pista mais perto do waypoint é esta mesma, {0}. Marque um waypoint mais longe.=La pista más cercana al punto de ruta es esta misma, {0}. Marca un punto de ruta más lejos.
+Pousando na pista mais perto, {0}, a {1}.=Aterrizando en la pista más cercana, {0}, a {1}.
+Piloto de avião, pouso em {0}. {1}. Voando a {2}.=Piloto de avión, aterrizaje en {0}. {1}. Volando a {2}.
+Piloto de avião, pouso em {0}. Indo pelo chão até a cabeceira, {1}.=Piloto de avión, aterrizaje en {0}. Rodando hasta la cabecera de la pista, {1}.
+Piloto de avião, pouso em {0}. Decolando.=Piloto de avión, aterrizaje en {0}. Despegando.
+Pouso agora em {0}.=Ahora aterrizaje en {0}.
+Já estou indo pousar em {0}.=Ya voy a aterrizar en {0}.
+Não há outra pista conferida. Continuo circulando.=No hay otra pista comprobada. Sigo dando vueltas.
+Tentando outra pista, {0}, a {1}.=Probando otra pista, {0}, a {1}.
+Tentando de novo o pouso em {0}.=Intentando de nuevo el aterrizaje en {0}.
+Na cabeceira. Decolando.=En la cabecera. Despegando.
+Não consegui levar o avião até a cabeceira. Você está no controle.=No pude llevar el avión hasta la cabecera. Tienes el control.
+Decolou. Pouso em {0}, {1}. Voando a {2}.=Despegó. Aterrizaje en {0}, {1}. Volando a {2}.
+O avião não decolou. Você está no controle.=El avión no despegó. Tienes el control.
+Aproximação de {0}. Começando o pouso.=Aproximación a {0}. Comenzando el aterrizaje.
+Aproximação de {0}. Tentativa {1} de {2}.=Aproximación a {0}. Intento {1} de {2}.
+O pouso não deu certo. Arremetendo pra tentar de novo.=El aterrizaje no salió bien. Abortando para intentarlo de nuevo.
+Pousou em {0}. Você está no controle.=Aterrizó en {0}. Tienes el control.
+Pousou em {0}. Waypoint a {1}. Você está no controle.=Aterrizó en {0}. Punto de ruta a {1}. Tienes el control.
+Não consegui pousar em {0}. Circulando sobre a pista.=No pude aterrizar en {0}. Dando vueltas sobre la pista.
+Marque outro waypoint, ou aperte a tecla do piloto duas vezes pra assumir.=Marca otro punto de ruta, o pulsa la tecla del piloto dos veces para tomar el control.
+Escolha Pousar o avião de novo pra tentar outra pista, ou aperte a tecla do piloto duas vezes pra assumir.=Elige Aterrizar el avión de nuevo para probar otra pista, o pulsa la tecla del piloto dos veces para tomar el control.
 
 # Piloto/PilotoDeBarco
 O barco quebrou.=El barco se rompió.
@@ -1304,6 +1325,7 @@ erro ao conferir as pistas=error al revisar las pistas
 Voo encerrado: {0}.=Vuelo terminado: {0}.
 O piloto continua voando.=El piloto sigue volando.
 O piloto automático assumiu. O voo do menu terminou.=El piloto automático tomó el control. El vuelo del menú terminó.
+O voo do menu ainda está no chão. Cancele o voo pra usar o piloto automático.=El vuelo del menú todavía está en el suelo. Cancela el vuelo para usar el piloto automático.
 preparando o avião em {0}=preparando el avión en {0}
 decolando de {0}=despegando de {0}
 voando pra {0}, faltam {1}=volando a {0}, faltan {1}

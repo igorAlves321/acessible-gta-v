@@ -29,7 +29,7 @@ namespace GtaAcessivel
             new PilotoDeCarro(EstiloDoPiloto.Agil, SeguindoMarcador),
             new PilotoAPe(),
             new PilotoDeHelicoptero(),
-            new PilotoDeAviao(),
+            new PilotoDeAviao(_pistas, soPousar: false),
             new PilotoDeBarco(),
         };
 
@@ -86,7 +86,7 @@ namespace GtaAcessivel
             jeito.Preparar(jogador, veiculo);
             string recusa = MotivoDoJogo(jogador) != null
                 ? Texto.De("Agora não dá pra ligar o piloto automático.")
-                : jeito.RecusaParaLigar() ?? jeito.RecusaDoDestino(destino);
+                : MotivoDoVooDoMenu(veiculo) ?? jeito.RecusaParaLigar() ?? jeito.RecusaDoDestino(destino);
             if (recusa != null)
             {
                 Fala.Pedir(recusa);
