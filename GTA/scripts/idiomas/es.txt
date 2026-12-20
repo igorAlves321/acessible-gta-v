@@ -1376,6 +1376,7 @@ Sem espaço pra trazer {0} aqui.=No hay espacio para traer a {0} aquí.
 
 # Segurancas/Seguranca
 {0} ficou parado: seu grupo está cheio.={0} se quedó quieto: tu grupo está lleno.
+{0} não conseguiu seguir você e ficou parado.={0} no pudo seguirte y se quedó quieto.
 Segurança {0}=Guardaespaldas {0}
 parado no posto=quieto en su puesto
 a caminho do posto=en camino al puesto

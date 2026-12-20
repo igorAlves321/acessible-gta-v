@@ -86,7 +86,7 @@ namespace GtaAcessivel
             Function.Call(Hash.SET_PED_AS_GROUP_MEMBER, Pessoa, grupoDoJogador);
             if (!Pessoas.EstaNoGrupo(Pessoa, grupoDoJogador))
             {
-                FicarForaDoGrupo();
+                FicarForaDoGrupo(grupoDoJogador);
                 return false;
             }
 
@@ -102,15 +102,18 @@ namespace GtaAcessivel
         }
 
         /// <summary>
-        /// O jogo não avisa quando recusa alguém no grupo. O motivo quase sempre é o
-        /// grupo cheio: ele tem lugar pra 7 seguidores, e o Chop ou um companheiro
-        /// de missão também ocupam lugar.
+        /// O jogo não avisa quando recusa alguém no grupo. O motivo comum é o grupo
+        /// cheio (o Chop ou um companheiro de missão também ocupam lugar), mas só é
+        /// dito quando a contagem confirma.
         /// </summary>
-        private void FicarForaDoGrupo()
+        private void FicarForaDoGrupo(int grupoDoJogador)
         {
-            Log.Info(Nome + " não entrou no grupo do jogador (grupo cheio?). Ficou parado.");
+            int seguidores = Pessoas.SeguidoresDoGrupo(grupoDoJogador);
+            Log.Info(Nome + " não entrou no grupo do jogador, que tem " + seguidores + " seguidores. Ficou parado.");
             Ficar();
-            Fala.Pedir(Texto.De("{0} ficou parado: seu grupo está cheio.", Nome), PrioridadeDaFala.Critica);
+            Fala.Pedir(seguidores >= Pessoas.MaximoDeSeguidores
+                ? Texto.De("{0} ficou parado: seu grupo está cheio.", Nome)
+                : Texto.De("{0} não conseguiu seguir você e ficou parado.", Nome), PrioridadeDaFala.Critica);
         }
 
         /// <summary>Fica onde está. Se estiver num veículo, desce primeiro.</summary>

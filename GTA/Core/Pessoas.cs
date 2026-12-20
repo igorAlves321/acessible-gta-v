@@ -18,6 +18,9 @@ namespace GtaAcessivel
         // No GTA V a pessoa morre com a vida em 100, não em 0.
         private const int VidaDeQuemMorreu = 100;
 
+        /// <summary>Lugares de seguidor num grupo do jogo; o líder fica fora da conta.</summary>
+        public const int MaximoDeSeguidores = 7;
+
         /// <summary>O grupo do jogador, pra passar a EhCompanheiro sem perguntar ao jogo a cada pessoa.</summary>
         public static int GrupoDoJogador() => Function.Call<int>(Hash.GET_PLAYER_GROUP, Game.Player);
 
@@ -32,6 +35,18 @@ namespace GtaAcessivel
             // ignora o jogador não é companheiro.
             Relationship relacao = pessoa.GetRelationshipWithPed(eu);
             return relacao == Relationship.Companion || relacao == Relationship.Respect;
+        }
+
+        /// <summary>O grupo tem os 7 seguidores que o jogo aceita, fora o líder.</summary>
+        public static bool GrupoCheio(int grupo) => SeguidoresDoGrupo(grupo) >= MaximoDeSeguidores;
+
+        /// <summary>Quantos seguem o líder do grupo (o líder não conta).</summary>
+        public static int SeguidoresDoGrupo(int grupo)
+        {
+            var existe = new OutputArgument();
+            var seguidores = new OutputArgument();
+            Function.Call(Hash.GET_GROUP_SIZE, grupo, existe, seguidores);
+            return seguidores.GetResult<int>();
         }
 
         /// <summary>A pessoa é membro do grupo (líder ou seguidor).</summary>

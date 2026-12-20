@@ -1376,6 +1376,7 @@ Sem espaço pra trazer {0} aqui.=No space to bring {0} here.
 
 # Segurancas/Seguranca
 {0} ficou parado: seu grupo está cheio.={0} stayed put: your group is full.
+{0} não conseguiu seguir você e ficou parado.={0} couldn't follow you and stayed put.
 Segurança {0}=Bodyguard {0}
 parado no posto=standing guard
 a caminho do posto=on the way to the post
