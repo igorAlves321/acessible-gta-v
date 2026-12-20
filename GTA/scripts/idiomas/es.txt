@@ -549,6 +549,14 @@ cerca de {0}=alrededor de {0}
 cerca de {0} e 1 minuto=alrededor de {0} y 1 minuto
 cerca de {0} e {1} minutos=alrededor de {0} y {1} minutos
 
+# Menu/MenuDoJogador e Menu/MenuDoMundo, itens novos
+indisponível agora=no disponible ahora
+em uso=en uso
+cheia=llena
+ainda não está cheia=todavía no está llena
+as estrelas estão quase sumindo=las estrellas están a punto de desaparecer
+Quadros por segundo=Fotogramas por segundo
+
 # Menu/MenuDaAeronave
 Aeronave=Aeronave
 Subida=Ascenso

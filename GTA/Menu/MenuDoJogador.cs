@@ -15,6 +15,7 @@ namespace GtaAcessivel
             new ItemDeMenu("Arma", () => Armas.Nome(Eu.Weapons.Current)),
             new ItemDeMenu("Munição", () => Armas.Municao(Eu.Weapons.Current)),
             new ItemDeMenu("Situação", Situacao),
+            new ItemDeMenu("Habilidade especial", HabilidadeEspecial),
             new ItemDeMenu("Dinheiro", Dinheiro));
 
         /// <summary>"12.500 dólares".</summary>
@@ -34,7 +35,26 @@ namespace GtaAcessivel
 
             string texto = Estrelas(estrelas);
             bool despistou = Function.Call<bool>(Hash.ARE_PLAYER_STARS_GREYED_OUT, Game.Player);
-            return despistou ? texto + ", " + Texto.De("a polícia perdeu você de vista") : texto;
+            if (!despistou)
+                return texto;
+
+            texto += ", " + Texto.De("a polícia perdeu você de vista");
+            bool quaseSumindo = Function.Call<bool>(Hash.ARE_PLAYER_FLASHING_STARS_ABOUT_TO_DROP, Game.Player);
+            return quaseSumindo ? texto + ", " + Texto.De("as estrelas estão quase sumindo") : texto;
+        }
+
+        /// <summary>O jogo não diz quanto a barra tem, só se está cheia ou em uso.</summary>
+        private static string HabilidadeEspecial()
+        {
+            Player jogador = Game.Player;
+            if (!jogador.IsSpecialAbilityEnabled)
+                return Texto.De("indisponível agora");
+            if (jogador.IsSpecialAbilityActive)
+                return Texto.De("em uso");
+
+            // O segundo argumento é sempre 0 no modo história.
+            bool cheia = Function.Call<bool>(Hash.IS_SPECIAL_ABILITY_METER_FULL, jogador, 0);
+            return cheia ? Texto.De("cheia") : Texto.De("ainda não está cheia");
         }
 
         /// <summary>"nenhuma estrela", "1 estrela", "3 estrelas".</summary>

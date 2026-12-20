@@ -1,3 +1,4 @@
+using System;
 using GTA;
 
 namespace GtaAcessivel
@@ -11,7 +12,8 @@ namespace GtaAcessivel
             new ItemDeMenu("Hora", ModPrincipal.HoraDoJogo),
             new ItemDeMenu("Data", ModPrincipal.DataDoJogo),
             new ItemDeMenu("Clima", () => NomeDoClima(World.Weather)),
-            new ItemDeMenu("Próximo clima", () => NomeDoClima(World.NextWeather)));
+            new ItemDeMenu("Próximo clima", () => NomeDoClima(World.NextWeather)),
+            new ItemDeMenu("Quadros por segundo", () => ((int)Math.Round(Game.FPS)).ToString()));
 
         private static string NomeDoClima(Weather clima)
         {
