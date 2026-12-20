@@ -47,6 +47,9 @@ namespace GtaAcessivel
 
         private IncendioNoMato _atual;
         private bool _anunciado;
+
+        // O fim do incêndio dito com o menu de pausa aberto se perderia: espera o menu fechar.
+        private string _falaDoFim;
         private bool _ligado;
         private int _proximoEm;
         private int _tentativasSemMato;
@@ -63,7 +66,12 @@ namespace GtaAcessivel
         public void Tick(bool ligado, int minutosEntre, bool calado)
         {
             int agora = Game.GameTime;
-            if (!AcompanharOpcao(ligado, agora) || Game.IsPaused || !_conferencia.Passou(agora))
+            if (!AcompanharOpcao(ligado, agora))
+                return;
+
+            if (!calado)
+                DizerFim();
+            if (Game.IsPaused || !_conferencia.Passou(agora))
                 return;
 
             if (_atual == null)
@@ -76,6 +84,7 @@ namespace GtaAcessivel
         public void Desfazer()
         {
             _ligado = false;
+            _falaDoFim = null;
             ApagarAtual();
         }
 
@@ -157,7 +166,7 @@ namespace GtaAcessivel
             if (motivo != null)
             {
                 if (_anunciado)
-                    Fala.Pedir(Texto.De("Incêndio no mato apagado: {0}.", motivo));
+                    _falaDoFim = Texto.De("Incêndio no mato apagado: {0}.", motivo);
                 ApagarAtual();
                 AdiarProximo(agora, minutosEntre);
                 return;
@@ -174,8 +183,8 @@ namespace GtaAcessivel
             _atual.ConferirApagados(agora);
             if (_atual.Acabou)
             {
-                if (_anunciado && !calado)
-                    Fala.Pedir(Texto.De("O incêndio no mato apagou."));
+                if (_anunciado)
+                    _falaDoFim = Texto.De("O incêndio no mato apagou.");
                 Terminar(agora, minutosEntre);
                 return;
             }
@@ -197,6 +206,15 @@ namespace GtaAcessivel
             {
                 _atual.ApagarUmFoco();
             }
+        }
+
+        private void DizerFim()
+        {
+            if (_falaDoFim == null)
+                return;
+
+            Fala.Pedir(_falaDoFim);
+            _falaDoFim = null;
         }
 
         private void AnunciarSeAcendeu()
