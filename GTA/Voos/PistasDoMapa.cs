@@ -64,8 +64,14 @@ namespace GtaAcessivel
         /// <summary>A pista conferida mais perto do ponto, ou null se nenhuma passou.</summary>
         public Pista MaisPerto(Vector3 ponto, Pista fora = null)
         {
+            return MaisPertoFora(ponto, fora == null ? new string[0] : new[] { fora.Nome });
+        }
+
+        /// <summary>A pista conferida mais perto do ponto cujo nome não está na lista, ou null se não sobra nenhuma.</summary>
+        public Pista MaisPertoFora(Vector3 ponto, ICollection<string> nomesFora)
+        {
             IEnumerable<Pista> boas = _medicoes.Select(m => m.Resultado)
-                .Where(p => p != null && (fora == null || p.Nome != fora.Nome));
+                .Where(p => p != null && !nomesFora.Contains(p.Nome));
             return boas.OrderBy(p => p.DistanciaAte(ponto)).FirstOrDefault();
         }
     }

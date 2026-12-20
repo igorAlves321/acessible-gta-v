@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using GTA;
 using GTA.Math;
 using GTA.Native;
@@ -56,6 +57,9 @@ namespace GtaAcessivel
         /// o avião ainda está ali perto, e um pouso novo na hora repetiria o mesmo erro.
         /// </summary>
         private bool _arremetendo;
+
+        /// <summary>As pistas escolhidas desde que o piloto ligou: "tentar outra" não volta pra nenhuma delas.</summary>
+        private readonly HashSet<string> _pistasTentadas = new HashSet<string>();
 
         /// <param name="pistas">As pistas conferidas no mapa, as mesmas dos voos.</param>
         /// <param name="soPousar">True: pousa na pista mais perto do avião, sem olhar o waypoint.</param>
@@ -131,19 +135,20 @@ namespace GtaAcessivel
         public override void Partir(Vector3? destino)
         {
             _pousosTentados = 0;
+            _pistasTentadas.Clear();
             _trem.Comecar(Veiculo);
 
             if (_soPousar)
             {
                 _waypoint = null;
-                _destino = _pistas.MaisPerto(Veiculo.Position);
+                MirarEm(_pistas.MaisPerto(Veiculo.Position));
                 Voar();
                 Fala.Pedir(Texto.De("Pousando na pista mais perto, {0}, a {1}.", _destino.NomeFalado, AteLa(_destino.Meio)));
                 return;
             }
 
             _waypoint = destino;
-            _destino = _pistas.MaisPerto(destino.Value);
+            MirarEm(_pistas.MaisPerto(destino.Value));
             if (EstaNoAr)
             {
                 Voar();
@@ -185,7 +190,7 @@ namespace GtaAcessivel
                 return;
             }
 
-            _destino = nova;
+            MirarEm(nova);
             _pousosTentados = 0;
             Log.Info("Piloto de avião: pista de pouso agora é " + nova.Nome + ".");
             if (_fase == Fase.Voando || _fase == Fase.Pousando || _fase == Fase.Circulando)
@@ -205,17 +210,23 @@ namespace GtaAcessivel
                 return;
             }
 
-            Pista outra = _pistas.MaisPerto(Veiculo.Position, _destino);
+            Pista outra = _pistas.MaisPertoFora(Veiculo.Position, _pistasTentadas);
             if (outra == null)
             {
                 Fala.Pedir(Texto.De("Não há outra pista conferida. Continuo circulando."));
                 return;
             }
 
-            _destino = outra;
+            MirarEm(outra);
             _pousosTentados = 0;
             Voar();
             Fala.Pedir(Texto.De("Tentando outra pista, {0}, a {1}.", outra.NomeFalado, AteLa(outra.Meio)));
+        }
+
+        private void MirarEm(Pista pista)
+        {
+            _destino = pista;
+            _pistasTentadas.Add(pista.Nome);
         }
 
         private void TentarDeNovo()
