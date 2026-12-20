@@ -63,6 +63,9 @@ namespace GtaAcessivel
         /// <summary>Dirigindo, avisa água no caminho do carro. Nos modos Assistivo e Completo, também freia.</summary>
         public bool AvisarAguaAFrente { get; set; } = true;
 
+        /// <summary>Dirigindo, avisa queda ou barranco no caminho do carro. Nos modos Assistivo e Completo, também freia.</summary>
+        public bool AvisarQuedaAFrente { get; set; } = true;
+
         /// <summary>Os avisos de batida também vibram o controle, se ele estiver em uso.</summary>
         public bool VibracaoDoControle { get; set; }
 

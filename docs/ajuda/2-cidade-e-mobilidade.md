@@ -76,7 +76,7 @@ O piloto também funciona a pé, de helicóptero, de avião já voando e de barc
 
 Os sons: um tom limpo que sobe quer dizer que tem algo à frente. Um zumbido quer dizer freie agora. Um ronco grave quer dizer que você está colado num obstáculo: dê ré.
 
-Se o carro vai pra água, o mod fala "Água à frente" e toca uma nota grave, mesmo com o assistente desligado. Com o assistente ligado, ele também freia antes. De ré, ele diz "Água atrás".
+Se o carro vai pra água, o mod fala "Água à frente" e toca uma nota grave, mesmo com o assistente desligado. Com o assistente ligado, ele também freia antes. De ré, ele diz "Água atrás". Com barranco, beira de viaduto ou penhasco no caminho, é igual, com "Queda à frente" e uma nota que despenca. Os dois desligam no menu "Direção".
 
 Jogando no controle, ligue "Vibração do controle" no menu "Direção" pra sentir os mesmos avisos na mão: um toque leve quer dizer algo à frente, um toque firme quer dizer freie, e um tremor longo quer dizer que você está colado num obstáculo. Quanto mais perto da batida, mais forte.
 

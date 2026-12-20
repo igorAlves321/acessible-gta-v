@@ -6,11 +6,11 @@ using GTA.Native;
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Água no caminho do carro: olha à frente (ou atrás, de ré) pelo chão que o
-    /// ChaoNoCaminho lê, avisa com fala e tom e, nos modos Assistivo e Completo,
-    /// freia antes de chegar lá. Parado na beira, não deixa acelerar pra dentro.
+    /// Água e queda no caminho do carro: olha à frente (ou atrás, de ré) pelo
+    /// chão que o ChaoNoCaminho lê, avisa com fala e tom e, nos modos Assistivo e
+    /// Completo, freia antes de chegar lá. Parado na beira, não deixa ir pra lá.
     /// O aviso vale em qualquer modo e velocidade; só o freio depende do modo.
-    /// Barco e veículo anfíbio ficam de fora: pra eles água é caminho.
+    /// Barco e veículo anfíbio ficam de fora da água: pra eles água é caminho.
     /// </summary>
     public partial class ModPrincipal
     {
@@ -23,6 +23,12 @@ namespace GtaAcessivel
 
         /// <summary>Uma leitura solta da água não vira aviso: tem que durar isso.</summary>
         private const int AguaConfirmadaMs = 300;
+
+        /// <summary>
+        /// A queda precisa durar mais: no começo de uma curva de serra ou de uma
+        /// ponte torta, a reta à frente sai da pista por um instante.
+        /// </summary>
+        private const int QuedaConfirmadaMs = 600;
 
         /// <summary>Sem perigo por esse tempo, o próximo é falado de novo.</summary>
         private const int EsquecerPerigoDoChaoMs = 3000;
@@ -45,6 +51,7 @@ namespace GtaAcessivel
 
         private readonly Intervalo _leituraDoChao = new Intervalo(IntervaloDoChaoMs);
         private readonly Persistencia _aguaNoCaminho = new Persistencia();
+        private readonly Persistencia _quedaNoCaminho = new Persistencia();
         private PerigoNoCaminho _perigoDoChao;
         private PerigoDoChao _perigoConfirmado;
         private bool _chaoLidoDeRe;
@@ -60,8 +67,10 @@ namespace GtaAcessivel
 
         private void TickChaoNoCaminho()
         {
-            bool ligado = _config.Direcao.AvisarAguaAFrente && !_pilotoLigado && !Game.IsPaused && !MenuDePausaAberto;
-            Vehicle veiculo = ligado ? CarroQuePrecisaDeChao() : null;
+            ConfiguracaoDaDirecao opcoes = _config.Direcao;
+            bool ligado = (opcoes.AvisarAguaAFrente || opcoes.AvisarQuedaAFrente)
+                && !_pilotoLigado && !Game.IsPaused && !MenuDePausaAberto;
+            Vehicle veiculo = ligado ? CarroQueOJogadorDirige() : null;
             if (veiculo == null)
             {
                 EsquecerChaoNoCaminho();
@@ -79,13 +88,8 @@ namespace GtaAcessivel
             SegurarAntesDoChao(velocidade, deRe);
         }
 
-        /// <summary>O carro do jogador ao volante, se água for perigo pra ele.</summary>
-        private static Vehicle CarroQuePrecisaDeChao()
-        {
-            Vehicle veiculo = CarroQueOJogadorDirige();
-            bool andaNaAgua = veiculo != null && (veiculo.IsAmphibious || veiculo.IsSubmarineCar);
-            return andaNaAgua ? null : veiculo;
-        }
+        /// <summary>Pro anfíbio, água é caminho.</summary>
+        private static bool AndaNaAgua(Vehicle veiculo) => veiculo.IsAmphibious || veiculo.IsSubmarineCar;
 
         /// <summary>Andando pra trás ou, parado, pedindo ré (o freio parado vira ré).</summary>
         private static bool IndoDeRe(float velocidade)
@@ -104,7 +108,11 @@ namespace GtaAcessivel
         private void LerChaoNoCaminho(Vehicle veiculo, float velocidade, bool deRe)
         {
             if (deRe != _chaoLidoDeRe)
-                _aguaNoCaminho.Zerar(); // o perigo da frente não vale pra trás
+            {
+                // O perigo da frente não vale pra trás.
+                _aguaNoCaminho.Zerar();
+                _quedaNoCaminho.Zerar();
+            }
 
             var (minimo, maximo) = veiculo.Model.Dimensions;
             Vector3 partida = veiculo.GetOffsetPosition(new Vector3(0f, deRe ? minimo.Y : maximo.Y, minimo.Z));
@@ -116,12 +124,15 @@ namespace GtaAcessivel
             if (!deRe && Game.GameTime <= _resultadoValidoAte)
                 alcance = Math.Min(alcance, _distanciaAoObstaculo + 1f);
 
-            _perigoDoChao = ChaoNoCaminho.Olhar(partida, rumo, CurvaDoCarro(veiculo, velocidade), alcance);
+            bool procurarAgua = _config.Direcao.AvisarAguaAFrente && !AndaNaAgua(veiculo);
+            _perigoDoChao = ChaoNoCaminho.Olhar(partida, rumo, CurvaDoCarro(veiculo, velocidade), alcance,
+                procurarAgua, _config.Direcao.AvisarQuedaAFrente);
             _chaoLidoDeRe = deRe;
 
             int agora = Game.GameTime;
             bool agua = _aguaNoCaminho.Durou(_perigoDoChao.Tipo == PerigoDoChao.Agua, agora, AguaConfirmadaMs);
-            _perigoConfirmado = agua ? PerigoDoChao.Agua : PerigoDoChao.Nenhum;
+            bool queda = _quedaNoCaminho.Durou(_perigoDoChao.Tipo == PerigoDoChao.Queda, agora, QuedaConfirmadaMs);
+            _perigoConfirmado = queda ? PerigoDoChao.Queda : agua ? PerigoDoChao.Agua : PerigoDoChao.Nenhum;
         }
 
         /// <summary>
@@ -170,7 +181,8 @@ namespace GtaAcessivel
                 _perigoAvisado = _perigoConfirmado;
                 _avisadoDeRe = deRe;
                 Log.Info("Chão no caminho: " + _perigoConfirmado + (deRe ? " atrás" : " à frente") + ", a "
-                    + _perigoDoChao.Distancia.ToString("F1") + " m, " + velocidade.ToString("F1") + " m/s.");
+                    + _perigoDoChao.Distancia.ToString("F1") + " m, altura " + _perigoDoChao.Altura.ToString("F1")
+                    + " m, " + velocidade.ToString("F1") + " m/s.");
                 Fala.Pedir(DescreverPerigoDoChao(_perigoConfirmado, deRe), PrioridadeDaFala.Critica);
                 TocarTomDoChao(_perigoConfirmado);
                 _proximoTomDoChao = agora + IntervaloDoTomDoChaoMs;
@@ -184,8 +196,19 @@ namespace GtaAcessivel
             }
         }
 
-        private static string DescreverPerigoDoChao(PerigoDoChao perigo, bool deRe) =>
-            deRe ? Texto.De("Água atrás.") : Texto.De("Água à frente.");
+        private static string DescreverPerigoDoChao(PerigoDoChao perigo, bool deRe)
+        {
+            if (perigo == PerigoDoChao.Queda)
+                return deRe ? Texto.De("Queda atrás.") : Texto.De("Queda à frente.");
+            return deRe ? Texto.De("Água atrás.") : Texto.De("Água à frente.");
+        }
+
+        private static string PedirOutroLado(PerigoDoChao perigo, bool deRe)
+        {
+            if (perigo == PerigoDoChao.Queda)
+                return deRe ? Texto.De("Queda atrás. Vá pra frente.") : Texto.De("Queda à frente. Dê ré.");
+            return deRe ? Texto.De("Água atrás. Vá pra frente.") : Texto.De("Água à frente. Dê ré.");
+        }
 
         /// <summary>
         /// Roda todo frame: controle desabilitado só vale no frame em que foi
@@ -222,29 +245,30 @@ namespace GtaAcessivel
             if (!andando && insistindo && !_avisouSegurarNoChao)
             {
                 _avisouSegurarNoChao = true;
-                Fala.Pedir(deRe ? Texto.De("Água atrás. Vá pra frente.") : Texto.De("Água à frente. Dê ré."),
-                    PrioridadeDaFala.Critica);
+                Fala.Pedir(PedirOutroLado(_perigoConfirmado, deRe), PrioridadeDaFala.Critica);
             }
         }
 
-        /// <summary>Uma nota grave e longa, a mesma ideia do aviso de água a pé.</summary>
+        /// <summary>
+        /// A mesma ideia dos avisos a pé: água é uma nota grave e longa; queda, uma
+        /// nota que despenca. Os dois são longos, pra não se confundirem com os bipes curtos da batida.
+        /// </summary>
         private void TocarTomDoChao(PerigoDoChao perigo)
         {
             if (!_config.TonsDoAssistenteDeDirecao)
                 return;
 
-            Tons.Tocar(new Tom
-            {
-                Frequencia = 140f,
-                Duracao = 0.45f,
-                Onda = FormaDeOnda.Triangulo,
-                Volume = Numeros.Limitar01(_config.VolumeDosTonsDoAssistente),
-            });
+            var tom = perigo == PerigoDoChao.Queda
+                ? new Tom { Frequencia = 900f, FrequenciaFinal = 220f, Duracao = 0.4f, Onda = FormaDeOnda.Seno }
+                : new Tom { Frequencia = 140f, Duracao = 0.45f, Onda = FormaDeOnda.Triangulo };
+            tom.Volume = Numeros.Limitar01(_config.VolumeDosTonsDoAssistente);
+            Tons.Tocar(tom);
         }
 
         private void EsquecerChaoNoCaminho()
         {
             _aguaNoCaminho.Zerar();
+            _quedaNoCaminho.Zerar();
             _perigoConfirmado = PerigoDoChao.Nenhum;
             _perigoAvisado = PerigoDoChao.Nenhum;
             _avisouSegurarNoChao = false;

@@ -17,6 +17,8 @@ namespace GtaAcessivel
                 ligado => MudarCarroPreso(config(), ligado)),
             ItemDeMenu.Opcao("Aviso de água à frente", () => config().Direcao.AvisarAguaAFrente,
                 ligado => Gravar(config(), d => d.AvisarAguaAFrente = ligado)),
+            ItemDeMenu.Opcao("Aviso de queda à frente", () => config().Direcao.AvisarQuedaAFrente,
+                ligado => Gravar(config(), d => d.AvisarQuedaAFrente = ligado)),
             ItemDeMenu.Opcao("Vibração do controle", () => config().Direcao.VibracaoDoControle,
                 ligado => MudarVibracao(config(), ligado), () => LembreteDaVibracao(config())));
 

@@ -50,7 +50,7 @@ no aviso do Online=en el aviso de Online
 no piloto automático=en el piloto automático
 no bipe do alvo=en el pitido del objetivo
 no assistente de direção=en el asistente de conducción
-no aviso de água dirigindo=en el aviso de agua al conducir
+no aviso de água e queda dirigindo=en el aviso de agua y caída al conducir
 na navegação curva a curva=en la navegación giro a giro
 no leitor de menu=en el lector de menús
 ao guardar os textos do Resumo=al guardar los textos del Resumen
@@ -406,6 +406,10 @@ O carro está indo pra trás.=El coche va hacia atrás.
 Água atrás.=Agua detrás.
 Água à frente. Dê ré.=Agua delante. Da marcha atrás.
 Água atrás. Vá pra frente.=Agua detrás. Avanza.
+Queda à frente.=Caída delante.
+Queda atrás.=Caída detrás.
+Queda à frente. Dê ré.=Caída delante. Da marcha atrás.
+Queda atrás. Vá pra frente.=Caída detrás. Avanza.
 
 # Direcao/MenuDaDirecao
 Direção=Conducción
@@ -420,6 +424,7 @@ Aviso de cruzamento=Aviso de cruce
 Aviso de curva forte=Aviso de curva cerrada
 Aviso de carro preso=Aviso de coche atascado
 Aviso de água à frente=Aviso de agua delante
+Aviso de queda à frente=Aviso de caída delante
 Vibração do controle=Vibración del mando
 Só vibra quando você joga no controle.=Solo vibra cuando juegas con mando.
 fala=voz
