@@ -21,6 +21,7 @@ namespace GtaAcessivel
 
         private readonly Intervalo _conferencia = new Intervalo(IntervaloMs);
         private readonly Interrupcao _interrupcao = new Interrupcao();
+        private readonly GestoDeConsumo _gesto = new GestoDeConsumo();
 
         public Consumo()
         {
@@ -58,6 +59,7 @@ namespace GtaAcessivel
                 return;
             }
 
+            _gesto.Comecar(Game.Player.Character, item.Tipo);
             if (item.AlcoolMs > 0)
                 Intoxicar(Alcool, item.AlcoolMs, item.Nome);
             else if (item.CannabisMs > 0)
@@ -78,6 +80,7 @@ namespace GtaAcessivel
         /// <summary>Chamado a cada tick.</summary>
         public void Tick()
         {
+            _gesto.Tick();
             if (!AlgumEfeito || Game.IsPaused || !_conferencia.Passou(Game.GameTime))
                 return;
 
@@ -95,7 +98,8 @@ namespace GtaAcessivel
         /// <summary>Tira todos os efeitos sem falar.</summary>
         public void Desfazer()
         {
-            // Um erro no primeiro não pode deixar o segundo ligado.
+            // Um erro num não pode deixar os outros ligados.
+            Limpeza.Tentar("o gesto de beber ou fumar", _gesto.Parar);
             Limpeza.Tentar("o efeito do álcool", Alcool.Desfazer);
             Limpeza.Tentar("o efeito da cannabis", Cannabis.Desfazer);
         }
@@ -106,7 +110,12 @@ namespace GtaAcessivel
             if ((item.AlcoolMs > 0 || item.CannabisMs > 0) && Game.IsMissionActive)
                 return Texto.De("Agora não dá, você está numa missão.");
 
-            return MomentoDoJogo.MotivoPraNaoAgir();
+            string motivo = MomentoDoJogo.MotivoPraNaoAgir();
+            if (motivo != null)
+                return motivo;
+
+            Ped eu = Game.Player.Character;
+            return item.Vida > 0 && eu.Health >= eu.MaxHealth ? Texto.De("Sua vida já está cheia.") : null;
         }
 
         private void Intoxicar(Intoxicacao intoxicacao, int efeitoMs, string nome)
@@ -121,12 +130,6 @@ namespace GtaAcessivel
         private static void Recuperar(Consumivel item)
         {
             Ped eu = Game.Player.Character;
-            if (eu.Health >= eu.MaxHealth)
-            {
-                Fala.Pedir(Texto.De("Sua vida já está cheia."));
-                return;
-            }
-
             eu.Health = Math.Min(eu.MaxHealth, eu.Health + item.Vida);
             Fala.Pedir(Texto.De("{0}. Vida: {1}.", Texto.De(item.Nome), Pessoas.Vida(eu)));
         }

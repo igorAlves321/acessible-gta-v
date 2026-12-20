@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Menu "Comer, beber e fumar": a pé e parado, bebidas e fumo tocam a animação do jogo de beber ou de fumar por uns 8 segundos. Andar corta. Se o jogo não começar a animação, fica uma linha no log e o efeito vale igual.
 - Menu "Comer, beber e fumar": grupo "Fumo" com cigarro, charuto, baseado e bong, e o medidor de cannabis, separado do de álcool, com três estágios (relaxado, chapado, muito chapado) e um efeito de tela do jogo. Fala ao fumar, quando cai um estágio e quando passa. Item novo "Efeito da cannabis". Cigarro e charuto dizem "Sem efeito no jogo".
 - Menu novo "Comer, beber e fumar", logo depois do "Extras": 18 coisas em três grupos (comida, bebidas sem álcool, bebidas alcoólicas). Comida e bebida sem álcool devolvem vida; bebida alcoólica sobe o medidor de álcool, com os três estágios de bebedeira do jogo, andar cambaleante e câmera balançando. Cada estágio vale 2 minutos e a cerveja soma 1 (antes cada cerveja era um estágio de 1 minuto). "Tomar refrigerante", "Tomar cerveja", "Embriaguez" e "Cortar efeito da bebida" saíram do "Extras" e estão lá (o último virou "Cortar os efeitos").
 - Menu "Piloto": escolher de novo "Estacionar na vaga mais perto" ou "Engatar o reboque mais perto" com a manobra em andamento cancela ela e diz "Manobra cancelada". Antes, ele começava tudo de novo e, no reboque, podia dar erro.
