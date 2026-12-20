@@ -86,8 +86,9 @@ namespace GtaAcessivel
             }
             else if (passou > EsperaPeloJogoMs)
             {
-                Log.Info("O jogo não começou o cenário " + _cena + ". Ficou sem animação.");
-                Esquecer();
+                // Pedido que chega atrasado prenderia o personagem na cena sem ninguém pra tirar.
+                Log.Erro("O jogo não começou o cenário " + _cena + ". Ficou sem animação.");
+                Parar();
                 return;
             }
 
@@ -95,10 +96,10 @@ namespace GtaAcessivel
                 Parar();
         }
 
-        /// <summary>Devolve o personagem, se ele ainda está no gesto que o mod pediu.</summary>
+        /// <summary>Devolve o personagem, se ele está no gesto que o mod pediu ou se o pedido ainda não chegou.</summary>
         public void Parar()
         {
-            if (_cena != null && _pessoa.Exists() && Usando())
+            if (_cena != null && _pessoa.Exists() && (!_visto || Usando()))
                 _pessoa.Task.ClearAll();
 
             Esquecer();
@@ -114,8 +115,9 @@ namespace GtaAcessivel
 
         private static bool PodeGesticular(Ped pessoa)
         {
-            return pessoa.IsOnFoot && !pessoa.IsSwimming && !pessoa.IsRagdoll && !pessoa.IsFalling
-                && !pessoa.IsClimbing && !pessoa.IsJumping && !pessoa.IsGettingUp && !pessoa.IsAiming;
+            // Andando, o cenário pode começar depois e prender o personagem parado.
+            return pessoa.IsOnFoot && pessoa.IsStopped && !ControlesDoJogador.MexeuPraAndar()
+                && !pessoa.IsSwimming && !pessoa.IsRagdoll && !pessoa.IsFalling && !pessoa.IsClimbing && !pessoa.IsJumping && !pessoa.IsGettingUp && !pessoa.IsAiming;
         }
     }
 }
