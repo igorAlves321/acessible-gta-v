@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Descrição das cenas: quando uma cena começa, o mod diz quem aparece, onde e a hora ("Cena: Michael e Amanda. Rockford Hills, num lugar fechado. Noite."), e quando a câmera corta pra outro lugar, diz "Corta pra..." com quem está lá. Vem ligada; "Descrever cenas" no menu "Legendas" desliga. Configuração nova: `Legendas.DescreverCenas`.
 - NumPad 6: os personagens da história são ditos pelo nome (Lamar, Amanda, Lester, Simeon e outros), e não mais como "Homem" ou "Mulher". O Chop é "Chop", e não "Animal".
 - Leitura das legendas: o mod fala as legendas do jogo assim que aparecem (diálogos de missão, cenas e ligações) e os objetivos da missão. Ctrl+NumPad 5 liga e desliga, e vem ligada. Menu novo "Legendas", antes do "Idioma", com "Ler legendas", "Ler objetivos" e "Repetir a última legenda", e "Ler legendas" também no menu "Comandos". Com as legendas desligadas no jogo, avisa na primeira conversa. Precisa do Script Hook V .NET 3.7.0-nightly de dezembro de 2026 ou mais novo. Configuração nova: `Legendas.Ler` e `Legendas.LerObjetivos`.
 - "Altura do chão", nos menus "Veículo" e "Aeronave", agora mede da parte de baixo do veículo, e não do meio dele: parado no chão, fala "menos de 1 metro". Sobre o mar ou um lago, mede até a água, e não até o fundo, e diz "acima da água".

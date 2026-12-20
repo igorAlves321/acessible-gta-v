@@ -339,7 +339,8 @@ O mod fala as legendas do jogo assim que elas aparecem: os diálogos das missõe
 - Os diálogos só aparecem com as legendas ligadas no próprio jogo: Esc, Configurações, Tela, Legendas. Se estiverem desligadas, o mod avisa na primeira conversa.
 - A mesma linha não é lida duas vezes seguidas, a não ser que ela suma da tela e volte.
 - Com o menu de pausa aberto, a leitura espera. Ao fechar, a legenda que estiver na tela é lida.
-- O menu **Legendas** do mod liga e desliga os objetivos e repete a última legenda lida.
+- O menu **Legendas** do mod liga e desliga os objetivos e a descrição das cenas, e repete a última legenda lida.
+- **Descrição das cenas:** quando uma cena começa, o mod diz quem aparece, onde e a hora: "Cena: Michael e Amanda. Rockford Hills, num lugar fechado. Noite." Quando a câmera corta pra outro bairro, ou de dentro pra fora, diz "Corta pra Vinewood, ao ar livre. Franklin e Lamar." Os personagens da história são ditos pelo nome, e os outros são contados ("mais 2 pessoas"). Isso vem dos dados do jogo: ele não diz o que acontece na cena.
 - Precisa do Script Hook V .NET 3.7.0-nightly de dezembro de 2026 ou mais novo, o mesmo do Resumo. Sem ele, o mod avisa.
 
 ### Idioma
@@ -414,7 +415,8 @@ O `gtaAcessivel.json` fica assim:
   "LeitorDeMenuECelular": true,
   "Legendas": {
     "Ler": true,
-    "LerObjetivos": true
+    "LerObjetivos": true,
+    "DescreverCenas": true
   },
   "SonsDosMenus": true,
   "Controle": {
@@ -545,7 +547,7 @@ O `gtaAcessivel.json` fica assim:
 - **SegurarAceleradorColadoEmObstaculo:** com `false`, o assistente não segura o carro parado perto de um obstáculo.
 - **NavegacaoCurvaACurva:** dirigindo com o bipe do alvo ligado, fala as curvas da rota do GPS do jogo ("Vire à esquerda em 120 metros", depois "Vire à esquerda agora"). Com `false`, fica só o bipe.
 - **LeitorDeMenuECelular:** com `false`, o mod não lê o menu de pausa nem o celular, e o Esc, o P e o Start voltam a pausar o jogo.
-- **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos.
+- **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos. `DescreverCenas` com `false` para a descrição das cenas.
 - **SonsDosMenus:** com `false`, o menu do mod não toca os sons do jogo.
 - **Controle:** `Ligado: false` desliga o menu pelo controle. `Atalho` são os botões que abrem o menu do mod. Segure o primeiro e aperte o outro. Valem R1, R2, R3, L1, L2, L3, A, B, X, Y e os nomes do Xbox (RB, RT, RS, LB, LT, LS).
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
@@ -586,6 +588,7 @@ GTA/                      o projeto do mod
   Segurancas/             recurso: seguranças e mordomo
   Extras/                 recurso: tumulto, aviso de fogo, incêndios florestais, e comer, beber e fumar
   Legendas/               recurso: lê as legendas do jogo na hora
+  Cenas/                  recurso: descreve as cenas com os dados do jogo
   Funcoes/                recurso: teleporte e criação de veículos
   Voos/                   recurso: voos de avião entre pistas e até o waypoint, e táxi de helicóptero
   Menu/                   recurso: menu do mod

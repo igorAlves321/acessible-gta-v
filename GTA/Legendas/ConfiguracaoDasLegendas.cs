@@ -8,5 +8,8 @@ namespace GtaAcessivel
 
         /// <summary>Fala também os objetivos da missão, que saem no mesmo lugar da tela.</summary>
         public bool LerObjetivos { get; set; } = true;
+
+        /// <summary>Nas cenas, diz quem aparece, onde e a hora, e o lugar novo quando a câmera corta.</summary>
+        public bool DescreverCenas { get; set; } = true;
     }
 }
