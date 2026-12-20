@@ -109,6 +109,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | Ctrl+NumPad 5 | Liga e desliga a leitura das legendas do jogo |
 | Ctrl+NumPad ponto | Diz onde fica o alvo do objetivo da missão, pra que lado e com que tecla andar |
 | Ctrl+NumPad 1 | Na tela de falha de missão, repete o motivo e as opções com a tecla de cada uma |
+| Ctrl+NumPad 9 | Liga e desliga o eco dos analógicos: diz pra onde cada analógico aponta e quando os dois gatilhos são apertados |
 | Ctrl+NumPad 4 | Leva o veículo em que você dirige pra rua mais perto, na faixa da direita, virado no sentido do trânsito e parado |
 | NumPad asterisco | Liga e desliga o piloto automático: a pé, de carro, helicóptero, avião ou barco |
 | Seta direita / esquerda | Com o piloto ligado: mais rápido ou mais devagar (a pé, correr ou andar) |
@@ -380,6 +381,10 @@ Os textos do próprio jogo seguem o idioma do jogo. Se o jogo está em outro idi
 
 Cada idioma é um arquivo de texto em `scripts\GtaAcessivel\lang\`, com uma linha `texto em português=tradução` por fala. Pra fazer um novo, copie o `en.txt` com o código do idioma no nome (`fr.txt`) e traduza o lado direito. O que faltar sai em português e fica anotado no log.
 
+### Eco dos analógicos
+
+**Ctrl+NumPad 9** liga e desliga. Ligado, diz pra onde cada analógico aponta sempre que a posição muda e fica parada um instante ("Esquerdo: cima e direita", ou os dois juntos), em oito direções ou "centro", e quando os dois gatilhos são apertados juntos ou soltos. Serve pros minigames que pedem posição dos analógicos, como a ioga. Lê os controles que os scripts das missões usam, mesmo com os controles do jogador desligados pela missão; no teclado, segue as teclas que o jogo liga a esses controles. Vem desligado, porque fala a cada mexida. Com o menu de pausa aberto, fica quieto. Também no menu **Comandos**.
+
 ### Trocar de personagem
 
 Segure o **Alt esquerdo** (no controle, o direcional pra baixo) pra abrir a roda. O mod diz quem está destacado, quem é o atual e quem mais já está liberado na história.
@@ -486,7 +491,8 @@ O `gtaAcessivel.json` fica assim:
     "AlternarLeituraDeLegendas": "Ctrl+NumPad5",
     "LevarCarroPraRua": "Ctrl+NumPad4",
     "OndeFicaOObjetivo": "Ctrl+Decimal",
-    "RepetirTelaDeFalha": "Ctrl+NumPad1"
+    "RepetirTelaDeFalha": "Ctrl+NumPad1",
+    "AlternarEcoDosAnalogicos": "Ctrl+NumPad9"
   },
   "Radar": {
     "Ligado": true,
