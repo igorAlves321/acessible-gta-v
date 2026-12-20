@@ -122,6 +122,13 @@ Chão, {0}.=Ground, {0}.
 Teto, {0}.=Ceiling, {0}.
 Parede, {0}.=Wall, {0}.
 
+# Vista/QuadroDaCamera
+O que aparece na tela=What is on the screen
+no centro=at the center
+escondido=hidden
+Ninguém nem nenhum veículo no quadro.=No people or vehicles on screen.
+No quadro=On screen
+
 # Proximidades
 Veículos=Vehicles
 Nenhum veículo por perto.=No vehicles nearby.

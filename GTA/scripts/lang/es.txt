@@ -122,6 +122,13 @@ Chão, {0}.=Suelo, {0}.
 Teto, {0}.=Techo, {0}.
 Parede, {0}.=Pared, {0}.
 
+# Vista/QuadroDaCamera
+O que aparece na tela=Qué aparece en la pantalla
+no centro=en el centro
+escondido=oculto
+Ninguém nem nenhum veículo no quadro.=Ninguna persona ni vehículo en la pantalla.
+No quadro=En pantalla
+
 # Proximidades
 Veículos=Vehículos
 Nenhum veículo por perto.=Ningún vehículo cerca.
