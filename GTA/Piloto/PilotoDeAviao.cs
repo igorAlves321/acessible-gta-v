@@ -62,7 +62,13 @@ namespace GtaAcessivel
 
         protected override string AvisoDeQuebra => Texto.De("O avião quebrou.");
 
-        protected override bool PodeMudarAltitude => _fase == Fase.Voando || _fase == Fase.Circulando;
+        protected override bool PodeMudarAltitude => NoCruzeiro;
+
+        /// <summary>
+        /// Só no voo e no círculo a velocidade e a altitude são do jogador; no chão,
+        /// na decolagem e no pouso, quem manda é a manobra.
+        /// </summary>
+        private bool NoCruzeiro => _fase == Fase.Voando || _fase == Fase.Circulando;
 
         public override DestinoDoJeito Destino => _soPousar ? DestinoDoJeito.Proprio : DestinoDoJeito.Waypoint;
 
@@ -244,6 +250,15 @@ namespace GtaAcessivel
             float naRota = Math.Max(Relevo.MaisAltoNaRota(aqui, alvo, LarguraDaRota),
                 Relevo.MaisAltoNaRota(alvo, _destino.Meio, LarguraDaRota));
             return Math.Max(nasPontas, naRota);
+        }
+
+        /// <summary>Fora do cruzeiro a velocidade nova não seria usada, e dizer o número enganaria.</summary>
+        public override void MudarVelocidade(int sentido)
+        {
+            if (NoCruzeiro)
+                base.MudarVelocidade(sentido);
+            else
+                Fala.Pedir(Texto.De("Agora não dá pra mudar a velocidade."));
         }
 
         protected override void AplicarVelocidade() => RefazerMissaoNoAr();

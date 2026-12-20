@@ -981,6 +981,7 @@ Piloto automático desligado. O mod está encerrando.=Piloto automático desacti
 # Piloto/PilotoDeAviao
 O avião quebrou.=El avión se rompió.
 O motor está parado. O piloto não consegue voar assim.=El motor está parado. El piloto no puede volar así.
+Agora não dá pra mudar a velocidade.=Ahora no se puede cambiar la velocidad.
 O avião já está no chão.=El avión ya está en el suelo.
 O avião está longe das pistas. A mais perto é {0}, a {1}. Leve o avião até lá e ligue de novo.=El avión está lejos de las pistas. La más cercana es {0}, a {1}. Lleva el avión hasta allí y actívalo de nuevo.
 Marque um waypoint: o piloto voa até a pista mais perto dele e pousa.=Marca un punto de ruta: el piloto vuela hasta la pista más cercana a él y aterriza.

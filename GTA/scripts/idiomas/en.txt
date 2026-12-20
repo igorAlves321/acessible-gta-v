@@ -981,6 +981,7 @@ Piloto automático desligado. O mod está encerrando.=Autopilot off. The mod is 
 # Piloto/PilotoDeAviao
 O avião quebrou.=The plane broke down.
 O motor está parado. O piloto não consegue voar assim.=The engine is off. The autopilot can't fly like this.
+Agora não dá pra mudar a velocidade.=You can't change the speed right now.
 O avião já está no chão.=The plane is already on the ground.
 O avião está longe das pistas. A mais perto é {0}, a {1}. Leve o avião até lá e ligue de novo.=The plane is far from the runways. The nearest is {0}, {1}. Take the plane there and turn it on again.
 Marque um waypoint: o piloto voa até a pista mais perto dele e pousa.=Set a waypoint: the autopilot flies to the runway nearest it and lands.
