@@ -12,6 +12,10 @@ namespace GtaAcessivel
     {
         private readonly Dictionary<Keys, string> _acaoPorTecla = new Dictionary<Keys, string>();
         private readonly Dictionary<string, Keys> _teclaPorAcao = new Dictionary<string, Keys>();
+        private readonly List<string> _recusadas = new List<string>();
+
+        /// <summary>As ações cuja tecla na configuração não é uma tecla válida. Elas ficam sem tecla.</summary>
+        public IReadOnlyList<string> Recusadas => _recusadas;
 
         public Teclas(Configuracao config)
         {
@@ -20,6 +24,7 @@ namespace GtaAcessivel
                 if (!TentarLer(par.Value, out Keys tecla))
                 {
                     Log.Erro($"Tecla inválida para {par.Key}: \"{par.Value}\".");
+                    _recusadas.Add(par.Key);
                     continue;
                 }
 

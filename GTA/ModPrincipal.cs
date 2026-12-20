@@ -210,6 +210,7 @@ namespace GtaAcessivel
                 if (!AplicarIdioma(_config.Idioma))
                     Fala.Pedir(Texto.De("Idioma {0} não encontrado.", _config.Idioma), PrioridadeDaFala.Critica);
                 _teclas = new Teclas(_config);
+                AvisarTeclasInvalidas();
                 LerAtalhoDoControle();
             }
 
@@ -218,6 +219,14 @@ namespace GtaAcessivel
                     ? Texto.De("Usando os valores padrão.")
                     : Texto.De("Continuo com a configuração de antes.")), PrioridadeDaFala.Critica);
             return erro == null;
+        }
+
+        /// <summary>Uma ação sem tecla por erro no arquivo some calada: o jogador precisa saber.</summary>
+        private void AvisarTeclasInvalidas()
+        {
+            if (_teclas.Recusadas.Count > 0)
+                Fala.Pedir(Texto.De("Tecla inválida no gtaAcessivel.json: {0}. Veja o log.", string.Join(", ", _teclas.Recusadas)),
+                    PrioridadeDaFala.Critica);
         }
 
         private void AoEncerrar(object sender, EventArgs e)

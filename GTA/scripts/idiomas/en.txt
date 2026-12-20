@@ -377,6 +377,9 @@ morto=dead
 Falta o som {0} na pasta do mod. Veja o log.=The sound {0} is missing from the mod folder. See the log.
 Os sons do mod não vão tocar. Veja o log.=The mod's sounds will not play. See the log.
 
+# Core/Teclas
+Tecla inválida no gtaAcessivel.json: {0}. Veja o log.=Invalid key in gtaAcessivel.json: {0}. See the log.
+
 # Core/TextoDeDistancia
 menos de 1 metro=less than 1 meter
 1 metro=1 meter
