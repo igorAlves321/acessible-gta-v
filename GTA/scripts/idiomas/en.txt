@@ -151,6 +151,11 @@ Objeto de 1 metro=1 meter object
 Objeto de {0} metros={0} meter object
 armada=armed
 armada com {0}=armed with {0}
+ferido=injured
+caído no chão=down on the ground
+protegido=in cover
+armado=armed
+armado com {0}=armed with {0}
 
 # Arredores/Arredores
 no aviso de queda e água=in the drop and water alert
