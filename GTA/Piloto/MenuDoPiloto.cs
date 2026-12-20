@@ -24,7 +24,7 @@ namespace GtaAcessivel
             _config.Direcao.EstiloDoPiloto = novo;
             _config.Salvar();
             Fala.Pedir(Texto.De("Estilo do piloto de carro") + ": " + EstilosDoPiloto.Nome(novo) + ". "
-                + EstilosDoPiloto.Explicacao(novo) + AvisoDeValerSoDepois());
+                + EstilosDoPiloto.Explicacao(novo) + (_jeitoDoPiloto is PilotoDeCarro ? AvisoDeValerSoDepois() : ""));
         }
 
         /// <summary>Escolher liga ou desliga, salva e fala o estado novo.</summary>
@@ -36,16 +36,16 @@ namespace GtaAcessivel
                 bool ligado = !ler(_config.Direcao);
                 gravar(_config.Direcao, ligado);
                 _config.Salvar();
-                Fala.Pedir(Texto.De(nome) + ": " + LigadoOuDesligado(ligado) + "." + AvisoDeValerSoDepois());
+                // O caminho só é lido quando um piloto de carro começa, então nenhum piloto ligado muda agora.
+                Fala.Pedir(Texto.De(nome) + ": " + LigadoOuDesligado(ligado) + "."
+                    + (_pilotoLigado ? AvisoDeValerSoDepois() : ""));
             }, () => LigadoOuDesligado(ler(_config.Direcao)));
         }
 
         /// <summary>
-        /// O piloto de carro lê o estilo e o caminho só ao ligar. A perseguição lê
-        /// o estilo o tempo todo, então nela a escolha já vale.
+        /// O piloto de carro lê o estilo só ao ligar; a perseguição lê o tempo todo,
+        /// então nela a escolha do estilo já vale. Quem chama decide quando avisar.
         /// </summary>
-        private string AvisoDeValerSoDepois() => _jeitoDoPiloto is PilotoDeCarro
-            ? " " + Texto.De("Vale quando você ligar o piloto de novo.")
-            : "";
+        private static string AvisoDeValerSoDepois() => " " + Texto.De("Vale quando você ligar o piloto de novo.");
     }
 }
