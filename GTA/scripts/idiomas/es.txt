@@ -674,7 +674,8 @@ Não consegui engatar. O engate do reboque está a {0}. Você está no controle.
 # Piloto/EstacionarNaVaga
 Só dá pra estacionar carro, moto ou caminhão.=Solo se pueden aparcar coches, motos o camiones.
 Estacionando na beira da rua, {0}.=Aparcando al lado de la calle, {0}.
-Carro estacionado na beira da rua. Você está no controle.=Coche aparcado al lado de la calle. Tienes el control.
+Carro estacionado na beira da rua.=Coche aparcado al lado de la calle.
+Você está no controle.=Tienes el control.
 Não consegui chegar na vaga. Ela está a {0}. Você está no controle.=No pude llegar al sitio. Está a {0}. Tienes el control.
 
 # Piloto/EstilosDoPiloto

@@ -3,6 +3,20 @@ using GTA.Math;
 
 namespace GtaAcessivel
 {
+    /// <summary>Um lugar pra parar e o trecho de rua em que ele fica, pra medir a beira na chegada.</summary>
+    internal sealed class VagaNaRua
+    {
+        public VagaNaRua(Vector3 ponto, TrechoDePista trecho)
+        {
+            Ponto = ponto;
+            Trecho = trecho;
+        }
+
+        public Vector3 Ponto { get; }
+
+        public TrechoDePista Trecho { get; }
+    }
+
     /// <summary>
     /// Procura, à frente do carro, um lugar pra parar na beira direita da rua:
     /// na mão em que ele já anda (sem cruzar a contramão), longe de cruzamento,
@@ -24,7 +38,7 @@ namespace GtaAcessivel
         private const float FolgaEmVolta = 1.5f;
 
         /// <summary>A vaga mais perto, já com a altura da rua, ou null com o motivo pronto pra falar.</summary>
-        public static Vector3? Procurar(Vehicle veiculo, out string motivo)
+        public static VagaNaRua Procurar(Vehicle veiculo, out string motivo)
         {
             motivo = null;
             if (!LeitorDePista.TemDados(veiculo.Position))
@@ -38,7 +52,7 @@ namespace GtaAcessivel
             int ruas = 0;
             foreach (float distancia in DistanciasAFrente)
             {
-                Vector3? vaga = TentarEm(veiculo, veiculo.Position + frente * distancia, frente, ref rodovias, ref ruas);
+                VagaNaRua vaga = TentarEm(veiculo, veiculo.Position + frente * distancia, frente, ref rodovias, ref ruas);
                 if (vaga != null)
                     return vaga;
             }
@@ -51,7 +65,7 @@ namespace GtaAcessivel
 
         /// <param name="rodovias">Quantos pontos caíram em rodovia, pra explicar a recusa.</param>
         /// <param name="ruas">Quantos pontos caíram em rua comum.</param>
-        private static Vector3? TentarEm(Vehicle veiculo, Vector3 ponto, Vector3 frente, ref int rodovias, ref int ruas)
+        private static VagaNaRua TentarEm(Vehicle veiculo, Vector3 ponto, Vector3 frente, ref int rodovias, ref int ruas)
         {
             TrechoDePista trecho = LeitorDePista.TrechoMaisPerto(ponto, frente, false);
             if (trecho == null)
@@ -70,7 +84,7 @@ namespace GtaAcessivel
                 return null;
 
             Vector3 vaga = trecho.Ponto(avanco, trecho.LateralDaBeiraPara(Veiculos.Largura(veiculo)));
-            return Livre(vaga, veiculo) ? vaga : (Vector3?)null;
+            return Livre(vaga, veiculo) ? new VagaNaRua(vaga, trecho) : null;
         }
 
         private static bool EhRodovia(TrechoDePista trecho) =>

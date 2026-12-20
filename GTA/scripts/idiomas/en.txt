@@ -674,7 +674,8 @@ Não consegui engatar. O engate do reboque está a {0}. Você está no controle.
 # Piloto/EstacionarNaVaga
 Só dá pra estacionar carro, moto ou caminhão.=Only cars, motorcycles and trucks can park.
 Estacionando na beira da rua, {0}.=Parking at the side of the road, {0}.
-Carro estacionado na beira da rua. Você está no controle.=Car parked at the side of the road. You are in control.
+Carro estacionado na beira da rua.=Car parked at the side of the road.
+Você está no controle.=You are in control.
 Não consegui chegar na vaga. Ela está a {0}. Você está no controle.=I couldn't reach the spot. It is {0}. You are in control.
 
 # Piloto/EstilosDoPiloto

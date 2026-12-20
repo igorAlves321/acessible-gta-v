@@ -18,7 +18,7 @@ namespace GtaAcessivel
         private readonly RotaDeCarro _rota = new RotaDeCarro(
             DistanciaDeParada, RaioDeChegada, ParadoAteRefazerMs, EstilosDoPiloto.Manobrando);
         private readonly Tentativas _tentativas = new Tentativas(TentativasNaVaga);
-        private Vector3 _vaga;
+        private VagaNaRua _vaga;
 
         public EstacionarNaVaga() : base(minimaKmh: 10, inicialKmh: 20, maximaKmh: 40)
         {
@@ -36,27 +36,26 @@ namespace GtaAcessivel
             if (!Veiculos.EhDeRua(Veiculo))
                 return Texto.De("Só dá pra estacionar carro, moto ou caminhão.");
 
-            Vector3? vaga = BuscaDeVaga.Procurar(Veiculo, out string motivo);
+            VagaNaRua vaga = BuscaDeVaga.Procurar(Veiculo, out string motivo);
             if (vaga == null)
                 return motivo;
 
-            _vaga = vaga.Value;
+            _vaga = vaga;
             return null;
         }
 
         public override void Partir(Vector3? destino)
         {
             _rota.Preparar(Jogador, Veiculo);
-            IrPara(_vaga);
-            Fala.Pedir(Texto.De("Estacionando na beira da rua, {0}.", TextoDePosicao.NoChaoAte(_vaga)));
-            Log.Info("Estacionando: vaga em " + _vaga + ".");
+            _tentativas.Reiniciar(Veiculo.Position);
+            _rota.IrPara(_vaga.Ponto, VelocidadeMs);
+            Fala.Pedir(Texto.De("Estacionando na beira da rua, {0}.", TextoDePosicao.NoChaoAte(_vaga.Ponto)));
+            Log.Info("Estacionando: vaga em " + _vaga.Ponto + ".");
         }
 
+        /// <summary>O destino é a vaga, não o mapa.</summary>
         public override void IrPara(Vector3 destino)
         {
-            _vaga = destino;
-            _tentativas.Reiniciar(Veiculo.Position);
-            _rota.IrPara(destino, VelocidadeMs);
         }
 
         public override FimDoPiloto Conferir()
@@ -64,15 +63,29 @@ namespace GtaAcessivel
             switch (_rota.Conferir())
             {
                 case AndamentoDaRota.Chegou:
-                    return new FimDoPiloto(Texto.De("Carro estacionado na beira da rua. Você está no controle."));
+                    return Chegou();
                 case AndamentoDaRota.Refeita:
                     return _tentativas.PodeTentar(Veiculo.Position)
                         ? null
                         : new FimDoPiloto(Texto.De("Não consegui chegar na vaga. Ela está a {0}. Você está no controle.",
-                            TextoDePosicao.NoChaoAte(_vaga)));
+                            TextoDePosicao.NoChaoAte(_vaga.Ponto)));
                 default:
                     return null;
             }
+        }
+
+        /// <summary>O piloto do jogo aceita parar a uns metros da vaga: mede a beira antes de dizer que encostou.</summary>
+        private FimDoPiloto Chegou()
+        {
+            float falta = _vaga.Trecho.FaltaAteABeira(Veiculo.Position, Veiculos.Largura(Veiculo));
+            Log.Info("Estacionei. Falta de lado: " + falta.ToString("F1") + " m.");
+
+            string texto = Texto.De("Carro estacionado na beira da rua.");
+            if (falta > ParadaNaBeira.Encostado)
+                texto = Texto.De("Carro parado, mas a {0} da beira da pista.", TextoDeDistancia.Metros(falta));
+            else if (falta < -ParadaNaBeira.Encostado)
+                texto = Texto.De("Carro parado.");
+            return new FimDoPiloto(texto + " " + Texto.De("Você está no controle."));
         }
 
         public override bool TarefaAindaEhMinha() =>
