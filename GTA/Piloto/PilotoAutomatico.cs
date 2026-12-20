@@ -73,6 +73,15 @@ namespace GtaAcessivel
                 return;
             }
 
+            LigarPilotoCom(jeito, jogador, veiculo);
+        }
+
+        /// <summary>
+        /// Dá a direção ao jeito escolhido, se ele aceitar. Se outro jeito estava
+        /// ligado, este toma o lugar dele; se recusar, o de antes continua.
+        /// </summary>
+        private void LigarPilotoCom(JeitoDeIr jeito, Ped jogador, Vehicle veiculo)
+        {
             Vector3? destino = LerDestino();
             jeito.Preparar(jogador, veiculo);
             string recusa = MotivoDoJogo(jogador) != null
@@ -84,6 +93,8 @@ namespace GtaAcessivel
                 return;
             }
 
+            // A tarefa nova toma o lugar da antiga; só o que o jeito antigo mudou além dela precisa ser desfeito.
+            _jeitoDoPiloto?.Encerrar();
             _jeitoDoPiloto = jeito;
             _pilotoDestino = destino;
             _marcadorAoLigar = _marcadorSeguido;
@@ -167,12 +178,23 @@ namespace GtaAcessivel
                 return;
             }
 
-            if (_jeitoDoPiloto.SegueWaypoint ? TrocouDeDestino() : LargouOAlvo())
+            if (MudouODestino())
                 return;
 
             FimDoPiloto fim = _jeitoDoPiloto.Conferir();
             if (fim != null)
                 DesligarPiloto(fim, false);
+        }
+
+        /// <summary>O jogador mexeu no mapa e o jeito de agora segue o mapa: o piloto já tratou disso.</summary>
+        private bool MudouODestino()
+        {
+            switch (_jeitoDoPiloto.Destino)
+            {
+                case DestinoDoJeito.Waypoint: return TrocouDeDestino();
+                case DestinoDoJeito.Alvo: return LargouOAlvo();
+                default: return false;
+            }
         }
 
         /// <summary>Waypoint novo no meio do caminho: troca de destino.</summary>

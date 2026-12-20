@@ -92,7 +92,7 @@ namespace GtaAcessivel
 
         protected override string AvisoDeQuebra => Texto.De("O carro quebrou.");
 
-        public override bool SegueWaypoint => false;
+        public override DestinoDoJeito Destino => DestinoDoJeito.Alvo;
 
         public override bool Serve(Vehicle veiculo) =>
             veiculo != null && Veiculos.EhDeRua(veiculo) && _lerAlvo() != null;

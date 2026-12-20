@@ -20,6 +20,14 @@ namespace GtaAcessivel
             | VehicleDrivingFlags.SteerAroundStationaryVehicles
             | VehicleDrivingFlags.SteerAroundPeds;
 
+        /// <summary>
+        /// Pros últimos metros: esperando os outros, e por fora da rua se for preciso
+        /// (beira da pista, garagem, estacionamento). Não é um estilo do menu.
+        /// </summary>
+        public const VehicleDrivingFlags Manobrando = VehicleDrivingFlags.DrivingModeStopForVehicles
+            | VehicleDrivingFlags.UseSwitchedOffNodes
+            | VehicleDrivingFlags.PreferNavmeshRoute;
+
         // Começa devagar quem para no sinal; a corrida começa perto da velocidade de rodovia.
         private const int InicialCalmoKmh = 50;
         private const int InicialAgilKmh = 70;

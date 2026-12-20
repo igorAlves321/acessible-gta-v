@@ -655,14 +655,29 @@ Também: {0}.=Also: {0}.
 {0} e {1}={0} and {1}
 Nesta versão do jogo não consigo ler a roda de personagens. F5 é Michael, F6 é Franklin, F7 é Trevor.=I can't read the character wheel in this version of the game. F5 is Michael, F6 is Franklin, F7 is Trevor.
 
+# Piloto/BuscaDeVaga
+O jogo ainda não carregou as ruas daqui. Tente de novo em instantes.=The game hasn't loaded the roads here yet. Try again in a moment.
+Na rodovia não estaciono. Saia dela e tente de novo.=I don't park on the highway. Leave it and try again.
+Não achei vaga segura à frente. Ande mais um pouco e tente de novo.=I found no safe spot ahead. Drive a bit more and try again.
+
+# Piloto/EstacionarNaVaga
+Só dá pra estacionar carro, moto ou caminhão.=Only cars, motorcycles and trucks can park.
+Estacionando na beira da rua, {0}.=Parking at the side of the road, {0}.
+Carro estacionado na beira da rua. Você está no controle.=Car parked at the side of the road. You are in control.
+Não consegui chegar na vaga. Ela está a {0}. Você está no controle.=I couldn't reach the spot. It is {0}. You are in control.
+
 # Piloto/EstilosDoPiloto
 ágil=agile
 Desvia do trânsito, mas para no sinal e pra pedestre.=Goes around traffic, but stops at lights and for pedestrians.
 Não espera sinal e ultrapassa.=Runs red lights and overtakes.
 Respeita sinal e espera os outros carros.=Obeys lights and waits for other cars.
 
+# Piloto/Manobras
+Sente no banco do motorista primeiro.=Get in the driver's seat first.
+
 # Piloto/MenuDoPiloto
 Piloto=Autopilot
+Estacionar na vaga mais perto=Park at the nearest spot
 Evitar rodovias=Avoid highways
 Estradas de terra e estacionamentos=Dirt roads and parking lots
 

@@ -25,16 +25,11 @@ namespace GtaAcessivel
         private const float VelocidadeNoMarcadorMs = 7f;
         private const int TentativasNoMarcador = 3;
 
-        /// <summary>Devagar, esperando os outros, e por fora da rua se for preciso (garagem, estacionamento).</summary>
-        private const VehicleDrivingFlags Encostando = VehicleDrivingFlags.DrivingModeStopForVehicles
-            | VehicleDrivingFlags.UseSwitchedOffNodes
-            | VehicleDrivingFlags.PreferNavmeshRoute;
-
         private readonly EstiloDoPiloto _estilo;
         private readonly Func<bool> _destinoEhMarcador;
         private readonly RotaDeCarro _rota;
         private readonly RotaDeCarro _rotaFinal = new RotaDeCarro(
-            ParadaNoMarcador, RaioNoMarcador, ParadoNoMarcadorMs, Encostando);
+            ParadaNoMarcador, RaioNoMarcador, ParadoNoMarcadorMs, EstilosDoPiloto.Manobrando);
         private readonly Tentativas _tentativas = new Tentativas(TentativasNoMarcador);
         private Vector3? _destino;
         private bool _ateOMarcador;

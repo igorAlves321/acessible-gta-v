@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- "Estacionar na vaga mais perto", no menu "Piloto": procura à frente um lugar na beira direita da rua, na sua mão, longe de cruzamento, fora de rodovia e sem outro veículo, e o piloto leva o carro devagar até lá e para. Fala a distância e o lado da vaga ao sair, e "Carro estacionado na beira da rua" ao chegar. NumPad asterisco cancela.
 - Menu "Piloto" novo, logo depois do "Direção". O "Estilo do piloto de carro" saiu do menu "Direção" e foi pra lá, e ganhou um terceiro estilo, **ágil**: desvia do trânsito em vez de esperar, mas para no sinal e pra pedestre, e começa a 70 km/h. Ao escolher, o mod explica o estilo em uma frase. Opções novas no mesmo menu: "Evitar rodovias" e "Estradas de terra e estacionamentos" (configuração `EvitarRodovias` e `UsarEstradasDeTerra`, em `Direcao`).
 - NumPad 4, 5, 6 e 8: listas de veículos, portas e portões, pessoas e objetos por perto, do mais perto pro mais longe, com distância, direção e altura. Nome do veículo vindo do jogo; nada sai da lista por falta de nome.
 - Configuração nova: raio das listas, limite de itens lidos (o resto é contado) e a opção de dizer o que pessoas e veículos estão fazendo.

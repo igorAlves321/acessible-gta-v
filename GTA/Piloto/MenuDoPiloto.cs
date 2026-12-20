@@ -3,12 +3,13 @@ using System;
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Menu "Piloto": como o piloto de carro dirige e por onde ele passa. As
-    /// escolhas ficam na configuração, em Direcao.
+    /// Menu "Piloto": manobras que o piloto faz sozinho, como dirige e por onde
+    /// passa. As escolhas ficam na configuração, em Direcao.
     /// </summary>
     public partial class ModPrincipal
     {
         private MenuFalado CriarMenuDoPiloto() => new MenuFalado("Piloto",
+            ItemDeMenu.Comando("Estacionar na vaga mais perto", EstacionarNaVagaMaisPerto),
             ItemDeMenu.Comando("Estilo do piloto de carro", TrocarEstiloDoPiloto,
                 () => EstilosDoPiloto.Nome(_config.Direcao.EstiloDoPiloto)),
             OpcaoDoPiloto("Evitar rodovias", d => d.EvitarRodovias, (d, ligado) => d.EvitarRodovias = ligado),

@@ -87,7 +87,7 @@ Pra trocar os botões, mude `Atalho` em `Controle`, no arquivo de configuração
 - **Combate:** inimigos por perto e os avisos de luta.
 - **Avisos a pé:** queda, água, veículo vindo, portas e itens.
 - **Direção:** assistente, encostar o carro e avisos de rua.
-- **Piloto:** estilo do piloto de carro e por onde ele passa.
+- **Piloto:** estacionar na vaga mais perto, estilo do piloto de carro e por onde ele passa.
 - **Teleporte:** waypoint, marcador, casa, loja de armas, oficina, hospital e outros.
 - **Criar veículo:** escolha a categoria e depois o modelo.
 - **Funções:** reparar e desvirar o veículo, encher vida e colete, nível de procurado, marcar waypoint aqui.

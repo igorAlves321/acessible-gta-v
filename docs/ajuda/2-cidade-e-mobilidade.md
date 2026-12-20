@@ -76,7 +76,7 @@ O piloto também funciona a pé, de helicóptero, de avião já voando e de barc
 
 Os sons: um tom limpo que sobe quer dizer que tem algo à frente. Um zumbido quer dizer freie agora. Um ronco grave quer dizer que você está colado num obstáculo: dê ré.
 
-Pra parar com segurança, use "Encostar o carro" no menu "Direção".
+Pra parar com segurança, use "Encostar o carro" no menu "Direção", se você está dirigindo, ou "Estacionar na vaga mais perto" no menu "Piloto", que deixa o jogo levar o carro até a beira da rua, à frente, e parar lá. NumPad asterisco cancela.
 
 ## Se algo der errado
 
