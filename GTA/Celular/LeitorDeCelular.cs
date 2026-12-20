@@ -57,6 +57,10 @@ namespace GtaAcessivel
         // Curto, pra já saber a linha certa quando o Enter vem logo depois da seta.
         private const int IntervaloDaSelecaoMs = 50;
         private const int TempoMaximoDaRespostaMs = 1000;
+
+        // Algumas perguntas sem resposta são normais na troca de tela; tantas seguidas, o celular parou.
+        private const int RespostasPerdidasAteDesistir = 5;
+        private const int EsperaDepoisDeRespostaPerdidaMs = 500;
         private const int EsperaDepoisDeTrocarDeTelaMs = 400;
 
         private enum EtapaDaSelecao { Parada, CarregandoTela, ProntaPraPedir, EsperandoResposta, Desistiu }
@@ -495,13 +499,13 @@ namespace GtaAcessivel
         {
             _respostaDaSelecao = 0;
             _respostasPerdidas++;
-            if (_respostasPerdidas >= 5)
+            if (_respostasPerdidas >= RespostasPerdidasAteDesistir)
             {
                 DesistirDaSelecao("o celular parou de responder");
             }
             else
             {
-                _proximaSelecaoEm = agora + 500;
+                _proximaSelecaoEm = agora + EsperaDepoisDeRespostaPerdidaMs;
                 _etapaDaSelecao = EtapaDaSelecao.ProntaPraPedir;
             }
         }
