@@ -122,9 +122,13 @@ namespace GtaAcessivel
                 Vigiar(inimigos);
         }
 
-        /// <summary>Apaga tudo que o mod criou aqui, sem falar. Serve também pra erro e pro fim do script.</summary>
+        /// <summary>
+        /// Apaga tudo que o mod criou aqui. Serve também pra erro, missão e fim do script.
+        /// Só fala se o mordomo estava dirigindo o jogador: aí o volante passa pra ele.
+        /// </summary>
         public void DispensarTudo()
         {
+            Vehicle levando = VeiculoDoMordomoComJogador();
             _paraRepor.Clear();
             _alvo.Esquecer();
             Limpeza.Tentar("o pedido de segurança", _criador.Cancelar);
@@ -132,8 +136,45 @@ namespace GtaAcessivel
             foreach (ServicoDoMordomo servico in _servicos)
                 Limpeza.Tentar("o serviço do mordomo", servico.Largar);
             _equipe.DispensarTodos();
+            Limpeza.Tentar("o volante pro jogador", () => PassarOVolante(levando));
             Limpeza.Tentar("a formação dos seguranças", _formacao.Desfazer);
             Limpeza.Tentar("o veículo do mordomo", _veiculo.Soltar);
+        }
+
+        /// <summary>O veículo que o mordomo dirige com o jogador dentro, ou null.</summary>
+        private Vehicle VeiculoDoMordomoComJogador()
+        {
+            Seguranca mordomo = _equipe.Mordomo;
+            if (mordomo == null || !mordomo.Vivo)
+                return null;
+
+            Vehicle veiculo = Veiculos.AtualDe(mordomo.Pessoa);
+            return veiculo != null && veiculo.Driver == mordomo.Pessoa && Game.Player.Character.IsInVehicle(veiculo)
+                ? veiculo
+                : null;
+        }
+
+        /// <summary>Sem o mordomo, o jogador vai pro banco dele. No ar, é isso ou cair sem piloto.</summary>
+        private static void PassarOVolante(Vehicle veiculo)
+        {
+            Ped eu = Game.Player.Character;
+            if (veiculo == null || !veiculo.Exists() || veiculo.IsDead || !eu.IsInVehicle(veiculo)
+                || !veiculo.IsSeatFree(VehicleSeat.Driver))
+                return;
+
+            bool noAr = veiculo.IsInAir;
+            eu.SetIntoVehicle(veiculo, VehicleSeat.Driver);
+            Fala.Pedir(noAr ? Texto.De("O mordomo saiu. Você está pilotando.") : Texto.De("O volante é seu."),
+                PrioridadeDaFala.Critica);
+        }
+
+        /// <summary>Por ordem do jogador, o mordomo não sai com ele a bordo no ar.</summary>
+        private string MotivoPraNaoDispensarOMordomo()
+        {
+            Vehicle veiculo = VeiculoDoMordomoComJogador();
+            return veiculo != null && veiculo.IsInAir
+                ? Texto.De("O mordomo está pilotando com você no ar. Pouse primeiro: escolha Parar o serviço do mordomo.")
+                : null;
         }
 
         /// <summary>Devolve a frase do que sumiu, ou null se nada que o jogador note.</summary>
@@ -366,6 +407,13 @@ namespace GtaAcessivel
 
         public void MandarUmEmbora()
         {
+            string motivo = _equipe.Quantos <= 1 ? MotivoPraNaoDispensarOMordomo() : null;
+            if (motivo != null)
+            {
+                Fala.Pedir(motivo);
+                return;
+            }
+
             if (_equipe.Quantos <= 1)
             {
                 MandarTodosEmbora();
@@ -379,7 +427,7 @@ namespace GtaAcessivel
             Fala.Pedir(Texto.De("{0} foi embora.", ultimo.Nome));
         }
 
-        public void MandarTodosEmbora() => Fala.Pedir(DispensarTudoEDizer() ?? SemEquipe);
+        public void MandarTodosEmbora() => Fala.Pedir(MotivoPraNaoDispensarOMordomo() ?? DispensarTudoEDizer() ?? SemEquipe);
 
         // ------------------------------------------------------------------
         // Ordens pro mordomo
