@@ -357,6 +357,15 @@ Pneu furado.=Tire burst.
 Piloto sem vida.=Pilot dead.
 Motorista sem vida.=Driver dead.
 Veículo com {0} de saúde.=Vehicle at {0} health.
+objetos=objects
+Ponto marcado=Marked spot
+meio do objeto=middle of the object
+ponto no chão=spot on the ground
+Objeto marcado=Marked object
+Vitrine=Display case
+Nenhum objeto marcado à vista.=No marked object in sight.
+O marcador do alvo sumiu.=The target's marker is gone.
+Acertou o objeto.=Object hit.
 
 # Combate/CombateTiros
 Pente baixo, {0}.=Magazine low, {0}.
