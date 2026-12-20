@@ -115,6 +115,8 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | Seta pra cima / pra baixo | Com o piloto de helicóptero ou avião ligado: mais alto ou mais baixo, 20 metros por toque |
 | NumPad Mais | Vai pro próximo marcador do mapa (do mais perto pro mais longe): fala nome, distância e direção, marca o waypoint nele e liga o bipe até ele |
 | NumPad Menos | Mesmo que o NumPad Mais, mas volta pro marcador anterior |
+| Ctrl+NumPad Mais | Guia de manobra: liga no alvo da missão e diz onde ele está. Ligado, um toque repete onde ele está com a tecla do que fazer, e dois toques desligam |
+| Ctrl+NumPad Menos | Guia de manobra: passa pro próximo alvo (marcador, waypoint, trem, veículo andando à frente) |
 | NumPad ponto, um toque | Fala pra onde você está virado (norte, nordeste...) |
 | NumPad ponto, dois toques | Liga ou desliga o bipe que guia até o waypoint. Sem waypoint, guia até o marcador mais perto |
 | Ctrl+NumPad asterisco | Troca o modo do assistente de direção: Desligado, Assistivo, Completo |
@@ -486,7 +488,9 @@ O `gtaAcessivel.json` fica assim:
     "AlternarLeituraDeLegendas": "Ctrl+NumPad5",
     "LevarCarroPraRua": "Ctrl+NumPad4",
     "OndeFicaOObjetivo": "Ctrl+Decimal",
-    "RepetirTelaDeFalha": "Ctrl+NumPad1"
+    "RepetirTelaDeFalha": "Ctrl+NumPad1",
+    "GuiaDeManobra": "Ctrl+Add",
+    "TrocarAlvoDaManobra": "Ctrl+Subtract"
   },
   "Radar": {
     "Ligado": true,

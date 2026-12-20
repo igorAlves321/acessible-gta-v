@@ -42,6 +42,7 @@ Não precisa ligar mais nada: ele já começa ativo. Ctrl+NumPad 2 desliga e lig
 **Ir pros lugares**
 
 - NumPad Mais e NumPad Menos: próximo marcador do mapa e o anterior.
+- Ctrl+NumPad Mais: liga o guia de manobra, pra chegar num ponto exato. Ctrl+NumPad Menos troca o alvo dele.
 - NumPad asterisco: liga e desliga o piloto automático.
 - Ctrl+NumPad asterisco: troca o modo do assistente de direção.
 - Ctrl+NumPad Barra: liga e desliga o radar de bipes.
