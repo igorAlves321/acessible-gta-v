@@ -63,6 +63,20 @@ namespace GtaAcessivel
 
         public bool EhSeguranca(Ped pessoa) => _equipe.Contem(pessoa);
 
+        /// <summary>O mordomo vivo, se o jogador não está no mesmo veículo que ele, ou null.</summary>
+        public Ped MordomoPraAchar
+        {
+            get
+            {
+                Seguranca mordomo = _equipe.Mordomo;
+                if (mordomo == null || !mordomo.Vivo)
+                    return null;
+
+                Vehicle veiculo = Veiculos.AtualDe(mordomo.Pessoa);
+                return veiculo != null && Game.Player.Character.IsInVehicle(veiculo) ? null : mordomo.Pessoa;
+            }
+        }
+
         /// <summary>O nome falado, ou null se a pessoa não é segurança.</summary>
         public string NomeDe(Ped pessoa) => _equipe.NomeDe(pessoa);
 

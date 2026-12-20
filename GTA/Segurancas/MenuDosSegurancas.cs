@@ -42,6 +42,12 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Mordomo, traga meu último veículo", central.TrazerUltimoVeiculo),
             ItemDeMenu.Comando("Mordomo, traga um carro novo", central.TrazerCarroNovo),
             ItemDeMenu.Comando("Buzinar o veículo do mordomo", central.Buzinar, central.LerVeiculo),
+            Opcao("Bipe do mordomo", () => Opcoes.BipeDoMordomo, valor =>
+            {
+                Opcoes.BipeDoMordomo = valor;
+                if (valor)
+                    Tons.TentarDeNovo();
+            }),
             ItemDeMenu.Comando("Mordomo, dirija até o waypoint", central.LevarAoWaypoint),
             ItemDeMenu.Comando("Velocidade do mordomo", () => TrocarVelocidade(central), LerVelocidade),
             ItemDeMenu.Comando("Parar o serviço do mordomo", central.PararServico),

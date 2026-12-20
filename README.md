@@ -181,6 +181,8 @@ Com "Vão até o waypoint", eles correm até o waypoint, se ele estiver a até 3
 
 No mesmo menu você escolhe a roupa, a arma, a formação em que eles andam atrás de você (solta, em círculo ou em linha) e o colete com que eles chegam. A arma e a formação mudam na hora; a roupa vale pra quem você chamar depois.
 
+Pra achar o mordomo, ligue "Bipe do mordomo": um bipe curto, que sobe de nota, sai do lado em que ele está. Quanto mais perto, mais rápido; atrás de você, mais grave. Com você no mesmo veículo que ele, o bipe fica quieto.
+
 O item "Equipe" diz onde cada um está e quanta vida tem. Os seguranças vão embora se você morre, é preso, troca de personagem ou começa uma missão. A opção "Ficar em missões" muda o caso das missões. O carro novo que o mordomo trouxe some junto com ele, a não ser que você esteja dentro.
 
 O radar bipa os seguranças como pessoas, porque eles ocupam espaço de verdade.
@@ -412,6 +414,7 @@ O `gtaAcessivel.json` fica assim:
     "AvisarDistancia": true,
     "VoltarSozinhos": false,
     "FicarEmMissoes": false,
+    "BipeDoMordomo": false,
     "VelocidadeDoMordomoKmh": 60
   },
   "Extras": {
