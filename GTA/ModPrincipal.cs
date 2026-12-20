@@ -83,6 +83,8 @@ namespace GtaAcessivel
             new ParteDoTick("na navegação curva a curva", TickCurvaACurva),
             new ParteDoTick("no leitor de menu", TickLeitorDeMenu),
             new ParteDoTick("ao guardar os textos do Resumo", TickHistoricoDoResumo),
+            // Antes das legendas: a descrição da cena sai antes da primeira fala dela.
+            new ParteDoTick("na descrição das cenas", TickDescricaoDeCena),
             new ParteDoTick("na leitura das legendas", TickLeitorDeLegendas),
             new ParteDoTick("na leitura das ajudas", TickLeitorDeAjudas),
             new ParteDoTick("nos avisos de fim de missão", TickAvisosDeFim),

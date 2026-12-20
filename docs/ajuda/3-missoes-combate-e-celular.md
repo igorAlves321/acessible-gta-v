@@ -8,7 +8,7 @@ Como jogar a história, lutar, usar o celular e mexer no menu de pausa. Leia ant
 2. Vá até lá com o piloto automático ou seguindo o bipe.
 3. Entre no marcador. A missão começa sozinha, muitas vezes com uma cena.
 
-Durante a cena, só ouça. O mod lê as legendas dela e volta a falar o resto quando ela acaba.
+Durante a cena, só ouça. O mod diz quem aparece, onde e a hora, avisa quando a câmera corta pra outro lugar e lê as legendas. O resto ele volta a falar quando a cena acaba.
 
 ## Durante a missão
 

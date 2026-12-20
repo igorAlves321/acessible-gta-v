@@ -126,7 +126,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 
 Pra usar o F11, abra o `ScriptHookVDotNet.ini`, na pasta do GTA V, e troque `ReloadKeyBinding=None` por `ReloadKeyBinding=F11`. Serve pra testar uma versão nova do mod: copie o `GtaAcessivel.dll` pra pasta `scripts` com o jogo aberto, aperte F11 e espere o "GTA Acessível carregado".
 
-As listas vão do mais perto pro mais longe. Cada item diz o que é, a distância em metros e a direção na bússola, e a altura quando está 2 metros ou mais acima ou abaixo de você. O nome do veículo vem do próprio jogo. Pessoas são ditas pelo tipo (Homem, Mulher, Policial, Michael...). Objetos ainda não têm nome, só o tamanho. Se tiver mais itens que o limite, a lista termina com "e mais 3".
+As listas vão do mais perto pro mais longe. Cada item diz o que é, a distância em metros e a direção na bússola, e a altura quando está 2 metros ou mais acima ou abaixo de você. O nome do veículo vem do próprio jogo. Pessoas da história são ditas pelo nome (Michael, Lamar, Amanda...), e as outras pelo tipo (Homem, Mulher, Policial...). Objetos ainda não têm nome, só o tamanho. Se tiver mais itens que o limite, a lista termina com "e mais 3".
 
 O bipe sai do lado em que o alvo está, fica mais rápido quanto mais perto e mais grave quando o alvo está atrás de você. São sempre dois toques curtos e iguais: agudos e lisos no waypoint, mais graves no marcador. A uns 10 metros do waypoint, ou 4 do marcador, ele fala que você chegou e desliga. Dirigindo, ele também fala as curvas da rota do GPS do jogo.
 
@@ -362,7 +362,8 @@ O mod fala as legendas do jogo assim que elas aparecem: os diálogos das missõe
 - Os diálogos só aparecem com as legendas ligadas no próprio jogo: Esc, Configurações, Tela, Legendas. Se estiverem desligadas, o mod avisa na primeira conversa.
 - A mesma linha não é lida duas vezes seguidas, a não ser que ela suma da tela e volte.
 - Com o menu de pausa aberto, a leitura espera. Ao fechar, a legenda que estiver na tela é lida.
-- O menu **Legendas** do mod liga e desliga os objetivos e repete a última legenda lida.
+- O menu **Legendas** do mod liga e desliga os objetivos, as ajudas, os avisos de fim de missão e a descrição das cenas, e repete a última legenda lida.
+- **Descrição das cenas:** quando uma cena começa, o mod diz quem aparece, onde e a hora: "Cena: Michael e Amanda. Rockford Hills, num lugar fechado. Noite." Quando a câmera corta pra outro bairro, ou de dentro pra fora, diz "Corta pra Vinewood, ao ar livre. Franklin e Lamar." Os personagens da história são ditos pelo nome, e os outros são contados ("mais 2 pessoas"). Isso vem dos dados do jogo: ele não diz o que acontece na cena.
 - No fim de uma missão, o mod diz "Missão concluída". Ao morrer, diz "Morto"; ao ser preso, "Preso"; se foi no meio de uma missão, diz junto "Missão falhou". As outras falhas ("Lamar morreu") só aparecem desenhadas na tela, e o mod ainda não lê: aí ele fica quieto, e o jogo oferece tentar de novo. "Avisar fim de missão, morte e prisão", no menu **Legendas**, liga e desliga.
 - A caixa de ajuda do jogo ("Aperte E pra entrar") também é lida assim que aparece, uma vez só enquanto ela fica voltando. O botão do jogo vira "uma tecla". "Ler ajuda", no mesmo menu, liga e desliga.
 - Precisa do Script Hook V .NET 3.7.0-nightly de dezembro de 2026 ou mais novo, o mesmo do Resumo. Sem ele, o mod avisa.
@@ -442,7 +443,8 @@ O `gtaAcessivel.json` fica assim:
     "Ler": true,
     "LerObjetivos": true,
     "LerAjudas": true,
-    "AvisarFimDeMissao": true
+    "AvisarFimDeMissao": true,
+    "DescreverCenas": true
   },
   "SonsDosMenus": true,
   "Controle": {
@@ -602,7 +604,7 @@ O `gtaAcessivel.json` fica assim:
 - **NavegacaoCurvaACurva:** dirigindo com o bipe do alvo ligado, fala as curvas da rota do GPS do jogo ("Vire à esquerda em 120 metros", depois "Vire à esquerda agora"), mais cedo quanto mais rápido, e "Dê meia-volta" contra a rota. Com `false`, fica só o bipe.
 - **LeitorDeMenuECelular:** com `false`, o mod não lê o menu de pausa nem o celular, e o Esc, o P e o Start voltam a pausar o jogo.
 - **PosicaoNoMenuDePausa:** com `false`, o leitor do menu de pausa não diz a posição das categorias ("4 de 12").
-- **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos. `LerAjudas` com `false` para a leitura das caixas de ajuda. `AvisarFimDeMissao` com `false` cala "Missão concluída", "Morto", "Preso" e "Missão falhou".
+- **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos. `LerAjudas` com `false` para a leitura das caixas de ajuda. `AvisarFimDeMissao` com `false` cala "Missão concluída", "Morto", "Preso" e "Missão falhou". `DescreverCenas` com `false` para a descrição das cenas.
 - **SonsDosMenus:** com `false`, o menu do mod não toca os sons do jogo.
 - **Controle:** `Ligado: false` desliga o menu pelo controle. `Atalho` são os botões que abrem o menu do mod. Segure o primeiro e aperte o outro. Valem R1, R2, R3, L1, L2, L3, A, B, X, Y e os nomes do Xbox (RB, RT, RS, LB, LT, LS).
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
@@ -645,6 +647,7 @@ GTA/                      o projeto do mod
   Segurancas/             recurso: seguranças e mordomo
   Extras/                 recurso: tumulto, aviso de fogo, incêndios florestais, e comer, beber e fumar
   Legendas/               recurso: lê as legendas e as ajudas do jogo na hora, e avisa o fim da missão, a morte e a prisão
+  Cenas/                  recurso: descreve as cenas com os dados do jogo
   Funcoes/                recurso: teleporte e criação de veículos
   Voos/                   recurso: voos de avião entre pistas e até o waypoint, e táxi de helicóptero
   Menu/                   recurso: menu do mod
@@ -675,6 +678,8 @@ GTA/                      o projeto do mod
     MenuFalado.cs         menu que só existe na fala
     Armas.cs              nome e munição da arma
     Pessoas.cs            policial ou não, linha de visão
+    NomeDePessoa.cs       nome de quem é da história, ou o tipo da pessoa
+    TextoDoClima.cs       o clima em palavras
     Terreno.cs            chão e rua mais perto
     Relevo.cs             altura do terreno no mapa todo, pra voar
     Agua.cs               altura da água num ponto

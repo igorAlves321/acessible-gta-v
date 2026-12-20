@@ -75,6 +75,7 @@ no aviso de água e queda dirigindo=en el aviso de agua y caída al conducir
 na navegação curva a curva=en la navegación giro a giro
 no leitor de menu=en el lector de menús
 ao guardar os textos do Resumo=al guardar los textos del Resumen
+na descrição das cenas=en la descripción de escenas
 na leitura das legendas=en la lectura de subtítulos
 na leitura das ajudas=en la lectura de ayudas
 nos avisos de fim de missão=en los avisos de fin de misión
@@ -2176,6 +2177,19 @@ a coisa mais perto=lo más cercano
 todas as zonas=todas las zonas
 Pelo controle não desligo, senão ele não abre mais o menu. Desligue pelo teclado.=No lo desactivo desde el mando, porque después no podría abrir el menú. Desactívalo desde el teclado.
 Pra ligar de novo, use o menu do mod pelo teclado, em Configurações.=Para activarlo de nuevo, usa el menú del mod con el teclado, en Ajustes.
+Descrever cenas=Describir escenas
+Cena.=Escena.
+Cena: {0}.=Escena: {0}.
+Corta pra {0}.=Corte a {0}.
+{0}, num lugar fechado={0}, en un lugar cerrado
+{0}, ao ar livre={0}, al aire libre
+Lugar desconhecido=Lugar desconocido
+mais 1 pessoa=1 persona más
+mais {0} pessoas={0} personas más
+Madrugada=Madrugada
+Manhã=Mañana
+Tarde=Tarde
+Noite=Noche
 
 # Textos do próprio jogo, pra quem joga com ele em outro idioma. Nomes próprios ficam de fora.
 jogo:CELL_131=Servicio de emergencias

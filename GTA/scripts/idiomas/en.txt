@@ -75,6 +75,7 @@ no aviso de água e queda dirigindo=in the water and drop warning while driving
 na navegação curva a curva=in turn-by-turn navigation
 no leitor de menu=in the menu reader
 ao guardar os textos do Resumo=while saving the texts for the Brief tab
+na descrição das cenas=in scene description
 na leitura das legendas=in subtitle reading
 na leitura das ajudas=in help text reading
 nos avisos de fim de missão=in the mission end alerts
@@ -2176,6 +2177,19 @@ a coisa mais perto=the closest thing
 todas as zonas=all zones
 Pelo controle não desligo, senão ele não abre mais o menu. Desligue pelo teclado.=I won't turn it off from the controller, or it couldn't open the menu again. Turn it off from the keyboard.
 Pra ligar de novo, use o menu do mod pelo teclado, em Configurações.=To turn it back on, use the mod menu from the keyboard, in Settings.
+Descrever cenas=Describe scenes
+Cena.=Scene.
+Cena: {0}.=Scene: {0}.
+Corta pra {0}.=Cut to {0}.
+{0}, num lugar fechado={0}, indoors
+{0}, ao ar livre={0}, outdoors
+Lugar desconhecido=Unknown place
+mais 1 pessoa=1 more person
+mais {0} pessoas={0} more people
+Madrugada=Late night
+Manhã=Morning
+Tarde=Afternoon
+Noite=Night
 
 # Textos do próprio jogo, pra quem joga com ele em outro idioma. Nomes próprios ficam de fora.
 jogo:CELL_131=Emergency services

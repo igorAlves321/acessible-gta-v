@@ -37,6 +37,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Ponto cardeal, "à direita", "a nordeste" | `Bussola` |
 | "12 metros", "2,4 quilômetros" | `TextoDeDistancia` |
 | "50 km/h", "cerca de 3 minutos" | `TextoDeVelocidade`, `TextoDeTempo` |
+| "chuva", "céu limpo" | `TextoDoClima` |
 | Veículo atual, nome dele, se é de rua | `Veiculos` |
 | Jogador ou carro, altura dos pés e do peito | `Corpo` |
 | Texto do jogo já conferido | `TextoDoJogo` |
@@ -51,6 +52,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Limitar valor, porcentagem, andar em círculo numa lista | `Numeros` |
 | Nome e munição de uma arma | `Armas` |
 | Policial ou não, companheiro de missão, linha de visão, vida em fração | `Pessoas` |
+| Como chamar uma pessoa: nome de quem é da história ("Lamar") ou o tipo ("Mulher") | `NomeDePessoa` |
 | Chão exato, rua mais perto | `Terreno` |
 | Altura do terreno longe do jogador | `Relevo` |
 | Altura da água, ou se um ponto do mapa é água | `Agua` (`CobreOChao`) |
@@ -121,6 +123,7 @@ dotnet build -c Release
 - `GTA/Controle/`: o menu do mod pelo controle (R3 e R1). Ação nova com tecla ganha também uma linha no `GTA/Menu/MenuDeComandos.cs`, senão quem joga no controle não chega nela.
 - `docs/ajuda/`: ensina a jogar com o mod, em linguagem simples. Mudou uma tecla ou um menu, atualize lá.
 - `GTA/AvisosDoMundo/`: falas sozinhas de rua, bairro e rumo novos, área restrita e nível de procurado.
+- `GTA/Cenas/`: descreve as cenas pelos dados do jogo. `RetratoDaCena` lê o lugar da câmera e quem aparece; `DescricaoDeCena` fala no começo e em cada corte.
 - `GTA/Legendas/`: lê as legendas e a caixa de ajuda do jogo na hora em que aparecem, e avisa morte, prisão e missão concluída. `NovaLegenda` decide se a linha é nova; `TextoCruDoJogo` (no `Core`) limpa e separa objetivo de diálogo.
 - `GTA/Extras/`: tumulto (opções em `OpcoesDoTumulto`), aviso de fogo, incêndios florestais e comer, beber e fumar (item novo do cardápio é uma linha em `Cardapio.cs`).
 - `GTA/Combate/`, `GTA/Arredores/` (avisos a pé), `GTA/Funcoes/` (teleporte, criar veículo, levar o carro pra rua, rádio desligado e veículo indestrutível) e `GTA/Menu/` (menu do mod): um recurso por pasta.
