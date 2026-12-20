@@ -155,15 +155,23 @@ namespace GtaAcessivel
                 : Texto.De("Ainda estou conferindo as pistas no mapa do jogo. Tente de novo daqui a pouco.");
         }
 
+        /// <summary>Depois de um erro na conferência, a pista que falta não foi reprovada: o motivo é o erro.</summary>
+        private string MotivoDoErroNasPistas()
+        {
+            return _pistas.DeuErro ? Texto.De("Erro ao conferir as pistas. Veja o log.") : null;
+        }
+
         private string MotivoDaPista(int indice)
         {
             string motivo = MotivoDasPistas();
             if (motivo != null)
                 return motivo;
 
-            return _pistas.Conferida(indice) == null
-                ? Texto.De("{0} não confere com o mapa do jogo. Esse voo não está disponível.", Texto.De(_pistas.Nome(indice)))
-                : null;
+            if (_pistas.Conferida(indice) != null)
+                return null;
+
+            return MotivoDoErroNasPistas()
+                ?? Texto.De("{0} não confere com o mapa do jogo. Esse voo não está disponível.", Texto.De(_pistas.Nome(indice)));
         }
 
         private void CancelarVoo()

@@ -33,7 +33,8 @@ namespace GtaAcessivel
             (Pista origem, Pista destino) = PistasDoVooAte(waypoint.Value);
             if (origem == null)
             {
-                Fala.Pedir(Texto.De("Nenhuma pista confere com o mapa do jogo. Não dá pra voar agora."));
+                Fala.Pedir(MotivoDoErroNasPistas()
+                    ?? Texto.De("Nenhuma pista confere com o mapa do jogo. Não dá pra voar agora."));
                 return;
             }
 

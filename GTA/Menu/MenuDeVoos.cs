@@ -46,7 +46,7 @@ namespace GtaAcessivel
             Pista de = _pistas.Conferida(origem);
             Pista ate = _pistas.Conferida(destino);
             if (de == null || ate == null)
-                return Texto.De("indisponível");
+                return _pistas.DeuErro ? Texto.De("erro ao conferir as pistas") : Texto.De("indisponível");
 
             return TextoDeDistancia.MetrosOuQuilometros(Geometria.Distancia2D(de.Meio, ate.Meio));
         }
@@ -62,7 +62,7 @@ namespace GtaAcessivel
 
             (Pista origem, Pista destino) = PistasDoVooAte(waypoint.Value);
             if (origem == null)
-                return Texto.De("indisponível");
+                return _pistas.DeuErro ? Texto.De("erro ao conferir as pistas") : Texto.De("indisponível");
 
             return origem.Nome == destino.Nome
                 ? Texto.De("mesma pista nas duas pontas")

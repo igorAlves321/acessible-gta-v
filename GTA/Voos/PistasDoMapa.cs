@@ -16,6 +16,9 @@ namespace GtaAcessivel
 
         public bool Pronto => Array.TrueForAll(_medicoes, m => m.Terminou);
 
+        /// <summary>A conferência parou por erro: a pista que falta não foi reprovada, só não foi conferida.</summary>
+        public bool DeuErro { get; private set; }
+
         public int Quantas => _medicoes.Length;
 
         /// <summary>Um passo da conferência. Chame no tick até ficar pronto.</summary>
@@ -26,7 +29,11 @@ namespace GtaAcessivel
         }
 
         /// <summary>Deu erro na conferência: as que faltam ficam indisponíveis, sem tentar de novo a cada tick.</summary>
-        public void Desistir() => Array.ForEach(_medicoes, m => m.Desistir());
+        public void Desistir()
+        {
+            DeuErro = true;
+            Array.ForEach(_medicoes, m => m.Desistir());
+        }
 
         /// <summary>Nome em português da pista de número tal, na ordem de PistasConhecidas.</summary>
         public string Nome(int indice) => _medicoes[indice].Nome;
