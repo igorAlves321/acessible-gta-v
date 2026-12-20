@@ -40,6 +40,8 @@ namespace GtaAcessivel
                 () => TextoDeEstado.LigadoOuDesligado(_jeitoDoPiloto == _engatarComGancho)),
             ItemDeMenu.Comando("Soltar a carga", SoltarCarga),
             ItemDeMenu.Comando("Baixar ou recolher o gancho", BaixarOuRecolherGancho),
+            ItemDeMenu.Comando("Encostar no avião alvo", EncostarNoAviaoAlvo,
+                () => TextoDeEstado.LigadoOuDesligado(_jeitoDoPiloto == _encostarNoAviao)),
             ItemDeMenu.Comando("Pouso guiado de paraquedas", AlternarPousoGuiado,
                 () => TextoDeEstado.LigadoOuDesligado(_pousoGuiado.Ativo)),
             OpcaoSalva.Criar("Avisar pra abrir o paraquedas", () => Precisao.AvisarPraAbrirOParaquedas,

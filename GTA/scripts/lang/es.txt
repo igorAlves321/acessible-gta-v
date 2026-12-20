@@ -1731,6 +1731,17 @@ pouso guiado ligado=aterrizaje guiado activado
 Pouso guiado de paraquedas=Aterrizaje guiado en paracaídas
 Avisar pra abrir o paraquedas=Avisar cuándo abrir el paracaídas
 Altura pra abrir o paraquedas=Altura para abrir el paracaídas
+Encostar no avião só funciona de avião.=Acercarse al avión solo funciona en avión.
+Decole primeiro.=Despega primero.
+Nenhum avião voando por perto. Siga com o bipe o marcador do avião.=Ningún avión volando cerca. Sigue con el pitido el marcador del avión.
+Indo pra trás de {0}. {1}.=Colocándome detrás de {0}. {1}.
+O avião alvo sumiu. Você está no controle.=El avión objetivo desapareció. Tienes el control.
+Dentro de {0}. Você está no controle.=Dentro de {0}. Tienes el control.
+A velocidade segue a do avião alvo.=La velocidad sigue la del avión objetivo.
+{0} atrás de {1}.={0} detrás de {1}.
+Alinhado. Entrando em {0}.=Alineado. Entrando en {0}.
+Está difícil alinhar com {0}. Continuo atrás dele.=Cuesta alinearse con {0}. Sigo detrás de él.
+Encostar no avião alvo=Acercarse al avión objetivo
 
 # Iniciador/Programa
 O GTA V já está aberto.=GTA V ya está abierto.
