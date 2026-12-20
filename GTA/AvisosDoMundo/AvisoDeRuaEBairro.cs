@@ -26,6 +26,9 @@ namespace GtaAcessivel
         private readonly AvisoDeFundo _avisoDaRua = new AvisoDeFundo(ValidadeDoAvisoMs);
         private readonly AvisoDeFundo _avisoDoBairro = new AvisoDeFundo(ValidadeDoAvisoMs);
 
+        /// <summary>A rua que já valeu como a de agora, ou null antes da primeira leitura.</summary>
+        private string _ruaConfirmada;
+
         /// <summary>
         /// Lê rua e bairro mesmo com os avisos desligados, pra que ligar um
         /// deles não fale o lugar de onde você já estava.
@@ -41,13 +44,33 @@ namespace GtaAcessivel
         private void AtualizarRua(Vector3 posicao, int agora, bool avisar)
         {
             // Fora da rua (no mato, no mar) não há nome: a rua de antes continua valendo.
-            string rua = ModPrincipal.NomeDaRua(posicao, out _);
-            if (rua != null && _rua.Mudou(rua, agora) && avisar)
-                _avisoDaRua.Trocar(rua, agora);
+            string rua = ModPrincipal.NomeDaRua(posicao, out string cruzamento);
+            if (rua != null)
+            {
+                string leitura = RuaQueVale(rua, cruzamento);
+                if (_rua.Mudou(leitura, agora))
+                {
+                    _ruaConfirmada = leitura;
+                    if (avisar)
+                        _avisoDaRua.Trocar(leitura, agora);
+                }
+            }
 
             if (!avisar)
                 _avisoDaRua.Largar();
             _avisoDaRua.Tentar(agora);
+        }
+
+        /// <summary>
+        /// Parado no sinal, ou andando a pé numa esquina, o jogo pode dar a rua de
+        /// lado como a principal e a sua como cruzamento. Enquanto a rua confirmada
+        /// for uma das duas, ela continua valendo e não há rua nova.
+        /// </summary>
+        private string RuaQueVale(string rua, string cruzamento)
+        {
+            if (_ruaConfirmada == null)
+                _ruaConfirmada = rua;
+            return cruzamento == _ruaConfirmada ? _ruaConfirmada : rua;
         }
 
         private void AtualizarBairro(Vector3 posicao, int agora, bool avisar)
