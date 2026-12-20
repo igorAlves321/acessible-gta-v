@@ -19,7 +19,7 @@ namespace GtaAcessivel
 
         private ScreenEffect? _emUso;
 
-        public static int EstagioMaximo => TelaPorEstagio.Length;
+        public int Estagios => TelaPorEstagio.Length;
 
         public void Aplicar(Ped pessoa, int estagio)
         {

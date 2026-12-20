@@ -1,3 +1,4 @@
+using System;
 using GTA;
 
 namespace GtaAcessivel
@@ -14,7 +15,7 @@ namespace GtaAcessivel
         private readonly AndarDeBebado _andar = new AndarDeBebado();
         private float _balanco;
 
-        public static int EstagioMaximo => AndarDeBebado.NivelMaximo;
+        public int Estagios => Math.Min(AndarDeBebado.NivelMaximo, BalancoPorEstagio.Length);
 
         public void Aplicar(Ped pessoa, int estagio)
         {

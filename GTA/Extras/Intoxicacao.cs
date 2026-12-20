@@ -1,3 +1,4 @@
+using System;
 using GTA;
 
 namespace GtaAcessivel
@@ -5,6 +6,9 @@ namespace GtaAcessivel
     /// <summary>O que o corpo do personagem faz em cada estágio de uma intoxicação.</summary>
     public interface IEfeitoNoCorpo
     {
+        /// <summary>Quantos estágios o efeito sabe mostrar.</summary>
+        int Estagios { get; }
+
         /// <param name="estagio">De 1 até o estágio mais alto.</param>
         void Aplicar(Ped pessoa, int estagio);
 
@@ -48,7 +52,12 @@ namespace GtaAcessivel
 
         public Intoxicacao(int msPorEstagio, IEfeitoNoCorpo efeito, FalasDaIntoxicacao falas)
         {
-            _medidor = new Medidor(msPorEstagio, falas.Estagios.Length);
+            // Fica com o menor, pra nunca pedir um nome ou um efeito que não existe.
+            int estagios = Math.Min(falas.Estagios.Length, efeito.Estagios);
+            if (falas.Estagios.Length != efeito.Estagios)
+                Log.Erro("Intoxicação com " + falas.Estagios.Length + " nomes e " + efeito.Estagios + " estágios: " + falas.Passou);
+
+            _medidor = new Medidor(msPorEstagio, estagios);
             _efeito = efeito;
             _falas = falas;
         }
