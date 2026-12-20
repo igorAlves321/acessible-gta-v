@@ -42,6 +42,9 @@ namespace GtaAcessivel
         // Os filhos do jogo podem passar um pouco do raio.
         private const float MargemDaLimpeza = 15f;
 
+        // O que START_SCRIPT_FIRE devolve quando não acende, por exemplo sem vaga de fogo no jogo.
+        private const int FogoNaoCriado = 0;
+
         private sealed class Foco
         {
             public int Fogo;
@@ -125,7 +128,8 @@ namespace GtaAcessivel
                     Limpeza.Tentar("um foco do incêndio", () => Apagar(foco));
             }
 
-            // Também apaga outro fogo que esteja ali, mas só assim os filhos somem com certeza.
+            // STOP_FIRE_IN_RANGE apaga todo fogo no raio, inclusive o que não é do mod (carro em chamas,
+            // molotov). É o preço de garantir que os filhos que o jogo espalhou também sumam.
             Function.Call(Hash.STOP_FIRE_IN_RANGE, Centro.X, Centro.Y, Centro.Z, RaioMaximo + MargemDaLimpeza);
         }
 
@@ -139,6 +143,12 @@ namespace GtaAcessivel
         private void Acender(Vector3 chao, int agora)
         {
             int fogo = Function.Call<int>(Hash.START_SCRIPT_FIRE, chao.X, chao.Y, chao.Z, FilhosPorFoco, false);
+            if (fogo == FogoNaoCriado)
+            {
+                Log.Info("O jogo não criou o foco de incêndio em " + chao + ".");
+                return;
+            }
+
             _focos.Add(new Foco { Fogo = fogo, Posicao = chao, AcesoEm = agora });
         }
 
@@ -146,6 +156,8 @@ namespace GtaAcessivel
         {
             foco.Apagado = true;
             Function.Call(Hash.REMOVE_SCRIPT_FIRE, foco.Fogo);
+
+            // Leva junto os filhos do foco e, como todo STOP_FIRE_IN_RANGE, qualquer outro fogo nesses metros.
             Function.Call(Hash.STOP_FIRE_IN_RANGE, foco.Posicao.X, foco.Posicao.Y, foco.Posicao.Z, RaioDoFoco);
         }
 
