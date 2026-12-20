@@ -88,15 +88,16 @@ namespace GtaAcessivel
         /// <summary>A mesma curva que a navegação curva a curva fala, mas na hora que você pede.</summary>
         private static string ProximaCurva(Vector3 destino)
         {
-            ModPrincipal.LerProximaDirecao(destino, out int codigo, out float distancia);
+            ModPrincipal.LerProximaDirecao(destino, out int codigo, out float metros, out _);
 
             // Contra a rota, a distância pode vir sem sentido. O mesmo código aparece com a rota sendo calculada.
             if (codigo == ModPrincipal.CodigoContraARota)
                 return Texto.De("dê meia-volta, ou o jogo ainda está calculando a rota");
-            if (distancia < 0f || distancia > ModPrincipal.DistanciaMaximaDaCurva)
+            if (!ModPrincipal.DistanciaDaCurvaValida(metros))
                 return Texto.De("o jogo não achou a rota agora");
 
-            string ate = TextoDeDistancia.MetrosRedondos(distancia);
+            // Pedida na hora, a curva pode estar a quilômetros, na estrada.
+            string ate = TextoDeDistancia.MetrosOuQuilometros(metros);
             bool fechada = ModPrincipal.CurvaFechada(codigo);
             if (ModPrincipal.CurvaAEsquerda(codigo))
                 return fechada ? Texto.De("curva fechada à esquerda em {0}", ate) : Texto.De("à esquerda em {0}", ate);
