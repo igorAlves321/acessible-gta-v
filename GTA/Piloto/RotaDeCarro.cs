@@ -64,7 +64,10 @@ namespace GtaAcessivel
             Function.Call(Hash.SET_DRIVER_RACING_MODIFIER, motorista, 0f);
         }
 
-        /// <summary>Dirige como numa corrida: agressivo e sem frear tanto nas curvas.</summary>
+        /// <summary>
+        /// Dirige como numa corrida: agressivo e sem frear tanto nas curvas. Fica na
+        /// pessoa depois da tarefa: ao terminar, volte com PrepararMotorista.
+        /// </summary>
         public static void PrepararPiloto(Ped motorista)
         {
             Function.Call(Hash.SET_DRIVER_ABILITY, motorista, 1f);
