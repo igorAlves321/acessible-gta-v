@@ -148,8 +148,11 @@ namespace GtaAcessivel
             if (_xingamento.Passou(agora))
                 AlguemXinga();
 
+            // Desligar a opção no meio do tumulto cala na hora o que já está tocando.
             if (Opcoes.AlarmesNoTumulto)
                 _alarmes.Tick(Eu, _fase, agora);
+            else
+                _alarmes.Desfazer();
 
             _policia.Tick(Eu, _brigas, _fase, Opcoes.PoliciaNoTumulto, _procurado, calado, agora);
 

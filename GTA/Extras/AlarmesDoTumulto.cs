@@ -53,10 +53,7 @@ namespace GtaAcessivel
                 + (int)carro.Position.DistanceTo(jogador.Position) + " m. Tocando: " + carro.IsAlarmSounding + ".");
         }
 
-        /// <summary>
-        /// Devolve cada alarme como estava. Desarma antes, que é o jeito que o jogo
-        /// dá de calar um alarme tocando (não há um native só pra parar).
-        /// </summary>
+        /// <summary>Cala o que o mod fez tocar e devolve cada alarme armado ou desarmado, como estava.</summary>
         public void Desfazer()
         {
             foreach ((Vehicle carro, bool armadoAntes) in _disparados.Values)
@@ -64,7 +61,7 @@ namespace GtaAcessivel
                 if (!carro.Exists())
                     continue;
 
-                carro.IsAlarmSet = false;
+                carro.AlarmTimeLeft = 0;
                 carro.IsAlarmSet = armadoAntes;
             }
 
