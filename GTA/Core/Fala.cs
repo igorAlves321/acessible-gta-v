@@ -41,8 +41,11 @@ namespace GtaAcessivel
         }
 
         // Nem todo leitor diz se terminou, então o tempo de leitura é estimado pelo texto.
-        private const int LeituraPorLetraMs = 60;
-        private const int LeituraMaximaMs = 4000;
+        // A conta é a de uma voz rápida, como a de quem usa NVDA no dia a dia: errar pra
+        // mais segura os avisos de fundo depois que a fala já acabou. O teto fica abaixo
+        // da validade do aviso de rumo (3 s), senão uma resposta longa faria ele sumir.
+        private const int LeituraPorLetraMs = 25;
+        private const int LeituraMaximaMs = 2000;
 
         // Primeira recarga na hora; depois a espera dobra até 1 minuto, pra não travar o jogo sem leitor nenhum.
         private const int PrimeiraEsperaDaRecargaMs = 2000;
