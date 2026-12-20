@@ -1048,6 +1048,7 @@ Seu último veículo não existe mais. Peça um carro novo.=Tu último vehículo
 Seu último veículo está destruído. Peça um carro novo.=Tu último vehículo está destruido. Pide un coche nuevo.
 O mordomo só traz carro, moto ou caminhão.=El mayordomo solo trae coches, motos o camiones.
 Tem gente no seu último veículo.=Hay gente en tu último vehículo.
+Seu último veículo é da missão. Peça um carro novo.=Tu último vehículo es de la misión. Pide un coche nuevo.
 Seu último veículo já está perto: {0}.=Tu último vehículo ya está cerca: {0}.
 O jogo não carregou o carro do mordomo.=El juego no cargó el coche del mayordomo.
 O jogo não deixou criar o carro do mordomo.=El juego no dejó crear el coche del mayordomo.

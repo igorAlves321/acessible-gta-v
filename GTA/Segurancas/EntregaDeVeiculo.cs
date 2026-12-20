@@ -137,6 +137,9 @@ namespace GtaAcessivel
                 return Texto.De("O mordomo só traz carro, moto ou caminhão.");
             if (!veiculo.IsSeatFree(VehicleSeat.Driver) || veiculo.PassengerCount > 0)
                 return Texto.De("Tem gente no seu último veículo.");
+            // Veículo de script durante uma missão é da missão: levar ele embora pode quebrá-la.
+            if (veiculo.IsPersistent && Game.IsMissionActive)
+                return Texto.De("Seu último veículo é da missão. Peça um carro novo.");
 
             Ped eu = Game.Player.Character;
             return Geometria.Distancia2D(eu.Position, veiculo.Position) <= JaEstaPerto
