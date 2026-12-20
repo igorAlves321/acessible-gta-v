@@ -220,7 +220,9 @@ namespace GtaAcessivel
 
         /// <summary>
         /// Roda todo frame: controle desabilitado só vale no frame em que foi
-        /// desabilitado. Freia andando; parado, só não deixa ir pro lado do perigo.
+        /// desabilitado. Freia andando e, andando ou parado, puxa o freio de mão:
+        /// sem ele, numa rampa de barco o carro parado desceria sozinho, o mod
+        /// frearia de novo, e o carro ficaria indo e voltando até a água.
         /// </summary>
         private void SegurarAntesDoChao(float velocidade, bool deRe)
         {
@@ -232,14 +234,14 @@ namespace GtaAcessivel
             if (!vale || _perigoDoChao.Distancia > parada)
                 return;
 
+            // Aqui o carro só pode estar indo pro perigo ou parado: indo pro outro lado, a leitura é do outro lado.
             _chaoSegurando = true;
             bool andando = rapidez > VelocidadeParaFrearNoChao;
+            Game.SetControlValueNormalized(Control.VehicleHandbrake, 1f);
             if (deRe)
             {
-                // De ré, o freio é a ré: tirar ele corta a força, e o freio de mão para o carro.
+                // De ré, o freio é a ré: tirar ele corta a força.
                 Game.DisableControlThisFrame(Control.VehicleBrake);
-                if (andando)
-                    Game.SetControlValueNormalized(Control.VehicleHandbrake, 1f);
             }
             else
             {
