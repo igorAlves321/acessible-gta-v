@@ -133,7 +133,7 @@ namespace GtaAcessivel
                 return null;
 
             Vector3 vaga = trecho.Ponto(avanco, trecho.LateralDaBeiraPara(Veiculos.Largura(veiculo)));
-            return Livre(vaga, veiculo) ? new VagaNaRua(vaga, trecho) : null;
+            return EspacoParaVeiculo.Livre(vaga, veiculo, FolgaEmVolta, false) ? new VagaNaRua(vaga, trecho) : null;
         }
 
         private static bool EhRodovia(TrechoDePista trecho) =>
@@ -149,20 +149,6 @@ namespace GtaAcessivel
             bool pertoDoFim = trecho.NoFim.HasFlag(PropriedadesDoNo.Cruzamento)
                 && trecho.Comprimento - avanco < LongeDoCruzamento;
             return !pertoDoInicio && !pertoDoFim;
-        }
-
-        /// <summary>Nenhum outro veículo, nem carro estacionado, onde o carro vai ficar.</summary>
-        private static bool Livre(Vector3 vaga, Vehicle veiculo)
-        {
-            (Vector3 minimo, Vector3 maximo) = veiculo.Model.Dimensions;
-            float raio = (maximo.Y - minimo.Y) / 2f + FolgaEmVolta;
-            foreach (Vehicle outro in World.GetNearbyVehicles(vaga, raio))
-            {
-                if (outro != veiculo)
-                    return false;
-            }
-
-            return true;
         }
     }
 }

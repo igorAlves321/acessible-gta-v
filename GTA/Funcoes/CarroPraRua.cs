@@ -100,7 +100,7 @@ namespace GtaAcessivel
                     continue;
 
                 lugar = NoAsfalto(trecho.Ponto(tentativa, lateral));
-                if (Livre(lugar, veiculo))
+                if (EspacoParaVeiculo.Livre(lugar, veiculo, FolgaEmVolta, true))
                     return true;
             }
 
@@ -121,27 +121,6 @@ namespace GtaAcessivel
             if (Terreno.TentarChao(new Vector3(ponto.X, ponto.Y, ponto.Z + BuscaDoAsfalto), out float chao))
                 ponto.Z = chao;
             return ponto;
-        }
-
-        /// <summary>Nenhum outro veículo nem pessoa onde o carro vai aparecer: ele cairia em cima.</summary>
-        private static bool Livre(Vector3 lugar, Vehicle veiculo)
-        {
-            (Vector3 minimo, Vector3 maximo) = veiculo.Model.Dimensions;
-            float raio = (maximo.Y - minimo.Y) / 2f + FolgaEmVolta;
-
-            foreach (Vehicle outro in World.GetNearbyVehicles(lugar, raio))
-            {
-                if (outro != veiculo)
-                    return false;
-            }
-
-            foreach (Ped pessoa in World.GetNearbyPeds(lugar, raio))
-            {
-                if (!pessoa.IsInVehicle(veiculo))
-                    return false;
-            }
-
-            return true;
         }
 
         private static void Por(Vehicle veiculo, Vector3 lugar, float rumo)
