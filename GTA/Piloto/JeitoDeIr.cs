@@ -3,6 +3,19 @@ using GTA.Math;
 
 namespace GtaAcessivel
 {
+    /// <summary>De onde vem o destino de um jeito de ir, e o que faz ele mudar.</summary>
+    internal enum DestinoDoJeito
+    {
+        /// <summary>O waypoint do mapa: marcar outro troca o destino.</summary>
+        Waypoint,
+
+        /// <summary>Alguém que anda: escolher um marcador parado larga o alvo e vai até o marcador.</summary>
+        Alvo,
+
+        /// <summary>Um ponto que o próprio jeito achou, como uma vaga: o mapa não muda nada.</summary>
+        Proprio,
+    }
+
     /// <summary>
     /// Um jeito de o piloto automático levar o jogador: de carro, a pé, voando...
     /// O PilotoAutomatico.cs cuida do que é igual em todos (tecla, waypoint, motivo
@@ -17,8 +30,7 @@ namespace GtaAcessivel
         /// <summary>Se este jeito serve pro veículo. Null quer dizer a pé.</summary>
         public abstract bool Serve(Vehicle veiculo);
 
-        /// <summary>False se este jeito não vai pro waypoint: marcar outro não troca o destino.</summary>
-        public virtual bool SegueWaypoint => true;
+        public virtual DestinoDoJeito Destino => DestinoDoJeito.Waypoint;
 
         /// <summary>Guarda quem vai. É chamado antes das recusas e não dá tarefa nenhuma.</summary>
         public virtual void Preparar(Ped jogador, Vehicle veiculo) => Jogador = jogador;

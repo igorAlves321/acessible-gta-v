@@ -26,6 +26,7 @@ namespace GtaAcessivel
             new PilotoDePerseguicao(CarroDoMarcadorSeguido),
             new PilotoDeCarro(EstiloDoPiloto.Calmo, SeguindoMarcador),
             new PilotoDeCarro(EstiloDoPiloto.Corrida, SeguindoMarcador),
+            new PilotoDeCarro(EstiloDoPiloto.Agil, SeguindoMarcador),
             new PilotoAPe(),
             new PilotoDeHelicoptero(),
             new PilotoDeAviao(),
@@ -72,6 +73,15 @@ namespace GtaAcessivel
                 return;
             }
 
+            LigarPilotoCom(jeito, jogador, veiculo);
+        }
+
+        /// <summary>
+        /// Dá a direção ao jeito escolhido, se ele aceitar. Se outro jeito estava
+        /// ligado, este toma o lugar dele; se recusar, o de antes continua.
+        /// </summary>
+        private void LigarPilotoCom(JeitoDeIr jeito, Ped jogador, Vehicle veiculo)
+        {
             Vector3? destino = LerDestino();
             jeito.Preparar(jogador, veiculo);
             string recusa = MotivoDoJogo(jogador) != null
@@ -83,6 +93,8 @@ namespace GtaAcessivel
                 return;
             }
 
+            // A tarefa nova toma o lugar da antiga; só o que o jeito antigo mudou além dela precisa ser desfeito.
+            _jeitoDoPiloto?.Encerrar();
             _jeitoDoPiloto = jeito;
             _pilotoDestino = destino;
             _marcadorAoLigar = _marcadorSeguido;
@@ -105,20 +117,6 @@ namespace GtaAcessivel
 
             DesligarPiloto(new FimDoPiloto(Texto.De("Piloto automático desligado. Você está no controle."),
                 PrioridadeDaFala.Informativa), false);
-        }
-
-        /// <summary>Menu Direção: troca entre calmo e corrida.</summary>
-        private void TrocarEstiloDoPiloto()
-        {
-            bool corrida = _config.Direcao.EstiloDoPiloto == EstiloDoPiloto.Calmo;
-            _config.Direcao.EstiloDoPiloto = corrida ? EstiloDoPiloto.Corrida : EstiloDoPiloto.Calmo;
-            _config.Salvar();
-
-            // A perseguição lê o estilo o tempo todo. O resto só ao ligar.
-            bool valeSoDepois = _jeitoDoPiloto is PilotoDeCarro;
-            Fala.Pedir(Texto.De("Estilo do piloto de carro") + ": "
-                + (corrida ? Texto.De("corrida") : Texto.De("calmo")) + "."
-                + (valeSoDepois ? " " + Texto.De("Vale quando você ligar o piloto de novo.") : ""));
         }
 
         // As setas também mexem no celular do jogo: fora do piloto, o mod fica quieto.
@@ -180,12 +178,23 @@ namespace GtaAcessivel
                 return;
             }
 
-            if (_jeitoDoPiloto.SegueWaypoint ? TrocouDeDestino() : LargouOAlvo())
+            if (MudouODestino())
                 return;
 
             FimDoPiloto fim = _jeitoDoPiloto.Conferir();
             if (fim != null)
                 DesligarPiloto(fim, false);
+        }
+
+        /// <summary>O jogador mexeu no mapa e o jeito de agora segue o mapa: o piloto já tratou disso.</summary>
+        private bool MudouODestino()
+        {
+            switch (_jeitoDoPiloto.Destino)
+            {
+                case DestinoDoJeito.Waypoint: return TrocouDeDestino();
+                case DestinoDoJeito.Alvo: return LargouOAlvo();
+                default: return false;
+            }
         }
 
         /// <summary>Waypoint novo no meio do caminho: troca de destino.</summary>

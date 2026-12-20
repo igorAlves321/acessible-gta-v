@@ -16,7 +16,6 @@ namespace GtaAcessivel
         private const int TempoSemSairDoLugarMs = 4000;
 
         private const int TempoSemPistaPraDesistirMs = 1000;
-        private const float EspacoAteABeira = 0.5f; // metros
 
         /// <summary>O quanto do acelerador o mod usa pra chegar na beira, de 0 a 1.</summary>
         private const float AceleradorLeve = 0.35f;
@@ -128,20 +127,13 @@ namespace GtaAcessivel
         {
             return _parada.Reduzindo
                 ? pista.CentroDaFaixaMaisPerto(pista.Lateral(veiculo.Position))
-                : LateralDaBeira(veiculo, pista);
-        }
-
-        private static float LateralDaBeira(Vehicle veiculo, TrechoDePista pista)
-        {
-            var (tras, frente) = veiculo.Model.Dimensions;
-            float meiaLargura = (frente.X - tras.X) / 2f;
-            return pista.AteABeiraDireita - meiaLargura - EspacoAteABeira;
+                : pista.LateralDaBeiraPara(Veiculos.Largura(veiculo));
         }
 
         /// <summary>Metros de lado até a beira. Positivo = ainda tem que ir pra direita.</summary>
         private float FaltaDeLado(Vehicle veiculo)
         {
-            return LateralDaBeira(veiculo, _caminho.Atual) - _caminho.Atual.Lateral(veiculo.Position);
+            return _caminho.Atual.FaltaAteABeira(veiculo.Position, Veiculos.Largura(veiculo));
         }
 
         private void AtualizarQuantoFalta(Vehicle veiculo, float velocidade)

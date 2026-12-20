@@ -1,0 +1,51 @@
+using System;
+
+namespace GtaAcessivel
+{
+    /// <summary>
+    /// Menu "Piloto": manobras que o piloto faz sozinho, como dirige e por onde
+    /// passa. As escolhas ficam na configuração, em Direcao.
+    /// </summary>
+    public partial class ModPrincipal
+    {
+        private MenuFalado CriarMenuDoPiloto() => new MenuFalado("Piloto",
+            ItemDeMenu.Comando("Estacionar na vaga mais perto", EstacionarNaVagaMaisPerto),
+            ItemDeMenu.Comando("Engatar o reboque mais perto", EngatarReboqueMaisPerto),
+            ItemDeMenu.Comando("Estilo do piloto de carro", TrocarEstiloDoPiloto,
+                () => EstilosDoPiloto.Nome(_config.Direcao.EstiloDoPiloto)),
+            OpcaoDoPiloto("Evitar rodovias", d => d.EvitarRodovias, (d, ligado) => d.EvitarRodovias = ligado),
+            OpcaoDoPiloto("Estradas de terra e estacionamentos",
+                d => d.UsarEstradasDeTerra, (d, ligado) => d.UsarEstradasDeTerra = ligado));
+
+        /// <summary>Calmo, ágil, corrida, e de volta ao calmo.</summary>
+        private void TrocarEstiloDoPiloto()
+        {
+            EstiloDoPiloto novo = EstilosDoPiloto.Seguinte(_config.Direcao.EstiloDoPiloto);
+            _config.Direcao.EstiloDoPiloto = novo;
+            _config.Salvar();
+            Fala.Pedir(Texto.De("Estilo do piloto de carro") + ": " + EstilosDoPiloto.Nome(novo) + ". "
+                + EstilosDoPiloto.Explicacao(novo) + (_jeitoDoPiloto is PilotoDeCarro ? AvisoDeValerSoDepois() : ""));
+        }
+
+        /// <summary>Escolher liga ou desliga, salva e fala o estado novo.</summary>
+        private ItemDeMenu OpcaoDoPiloto(string nome, Func<ConfiguracaoDaDirecao, bool> ler,
+            Action<ConfiguracaoDaDirecao, bool> gravar)
+        {
+            return ItemDeMenu.Comando(nome, () =>
+            {
+                bool ligado = !ler(_config.Direcao);
+                gravar(_config.Direcao, ligado);
+                _config.Salvar();
+                // O caminho só é lido quando um piloto de carro começa, então nenhum piloto ligado muda agora.
+                Fala.Pedir(Texto.De(nome) + ": " + LigadoOuDesligado(ligado) + "."
+                    + (_pilotoLigado ? AvisoDeValerSoDepois() : ""));
+            }, () => LigadoOuDesligado(ler(_config.Direcao)));
+        }
+
+        /// <summary>
+        /// O piloto de carro lê o estilo só ao ligar; a perseguição lê o tempo todo,
+        /// então nela a escolha do estilo já vale. Quem chama decide quando avisar.
+        /// </summary>
+        private static string AvisoDeValerSoDepois() => " " + Texto.De("Vale quando você ligar o piloto de novo.");
+    }
+}

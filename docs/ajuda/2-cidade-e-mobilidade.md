@@ -62,7 +62,8 @@ Marque um destino, entre no carro e aperte **NumPad asterisco**. O piloto leva v
 
 - As setas esquerda e direita mudam a velocidade. No controle, use "Piloto mais rápido" e "Piloto mais devagar", no menu Comandos.
 - Sem destino, ele passeia pela cidade.
-- No menu "Direção", o estilo **calmo** respeita o sinal, e **corrida** vai rápido e não espera.
+- No menu "Piloto", o estilo **calmo** respeita o sinal e espera os outros carros, **ágil** desvia do trânsito mas para no sinal, e **corrida** vai rápido e não espera.
+- No mesmo menu dá pra evitar rodovias e deixar o piloto passar por estrada de terra e estacionamento. Vale da próxima vez que você ligar o piloto.
 
 O piloto também funciona a pé, de helicóptero, de avião já voando e de barco. A pé, ele não espera os carros pra atravessar.
 
@@ -75,7 +76,9 @@ O piloto também funciona a pé, de helicóptero, de avião já voando e de barc
 
 Os sons: um tom limpo que sobe quer dizer que tem algo à frente. Um zumbido quer dizer freie agora. Um ronco grave quer dizer que você está colado num obstáculo: dê ré.
 
-Pra parar com segurança, use "Encostar o carro" no menu "Direção".
+Pra parar com segurança, use "Encostar o carro" no menu "Direção", se você está dirigindo, ou "Estacionar na vaga mais perto" no menu "Piloto", que deixa o jogo levar o carro até a beira da rua, à frente, e parar lá. NumPad asterisco cancela.
+
+De caminhão, "Engatar o reboque mais perto", no menu "Piloto", leva você até o reboque parado mais perto e engata. Se não der, o mod diz onde está o engate do reboque.
 
 Quando o carro apanha, o mod diz a parte e quanto resta: "Motor, 48%." Ele avisa abaixo de 75%, 50%, 25% e 10%, pra lataria, motor e tanque. Desliga em "Dano do veículo", no menu "Avisos a pé".
 

@@ -86,7 +86,8 @@ Pra trocar os botões, mude `Atalho` em `Controle`, no arquivo de configuração
 - **Mundo:** lugar, direção, hora, data e clima.
 - **Combate:** inimigos por perto e os avisos de luta.
 - **Avisos a pé:** queda, água, veículo vindo, portas, itens, lugares úteis, ladeira, profundidade, dano do veículo e polícia por perto.
-- **Direção:** assistente, encostar o carro, estilo do piloto e avisos de rua.
+- **Direção:** assistente, encostar o carro e avisos de rua.
+- **Piloto:** estacionar na vaga mais perto, engatar o reboque mais perto, estilo do piloto de carro e por onde ele passa.
 - **Teleporte:** waypoint, marcador, casa, loja de armas, oficina, hospital e outros.
 - **Criar veículo:** escolha a categoria e depois o modelo.
 - **Funções:** reparar e desvirar o veículo, encher vida e colete, nível de procurado, marcar waypoint aqui.

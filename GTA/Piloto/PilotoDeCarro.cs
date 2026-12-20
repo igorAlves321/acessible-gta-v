@@ -25,27 +25,11 @@ namespace GtaAcessivel
         private const float VelocidadeNoMarcadorMs = 7f;
         private const int TentativasNoMarcador = 3;
 
-        /// <summary>Devagar, esperando os outros, e por fora da rua se for preciso (garagem, estacionamento).</summary>
-        private const VehicleDrivingFlags Encostando = VehicleDrivingFlags.DrivingModeStopForVehicles
-            | VehicleDrivingFlags.UseSwitchedOffNodes
-            | VehicleDrivingFlags.PreferNavmeshRoute;
-
-        private const int InicialCalmoKmh = 50;
-        private const int InicialNaCorridaKmh = 130;
-
-        /// <summary>Respeita sinal, para pra carros e pedestres e contorna obstáculos.</summary>
-        private const VehicleDrivingFlags Calmo = VehicleDrivingFlags.DrivingModeStopForVehicles;
-
-        /// <summary>Passa sinal fechado e ultrapassa, mas ainda desvia de carro e de gente.</summary>
-        private const VehicleDrivingFlags Corrida = VehicleDrivingFlags.DrivingModeAvoidVehicles
-            | VehicleDrivingFlags.SteerAroundStationaryVehicles
-            | VehicleDrivingFlags.SteerAroundPeds;
-
         private readonly EstiloDoPiloto _estilo;
         private readonly Func<bool> _destinoEhMarcador;
         private readonly RotaDeCarro _rota;
         private readonly RotaDeCarro _rotaFinal = new RotaDeCarro(
-            ParadaNoMarcador, RaioNoMarcador, ParadoNoMarcadorMs, Encostando);
+            ParadaNoMarcador, RaioNoMarcador, ParadoNoMarcadorMs, EstilosDoPiloto.Manobrando);
         private readonly Tentativas _tentativas = new Tentativas(TentativasNoMarcador);
         private Vector3? _destino;
         private bool _ateOMarcador;
@@ -53,12 +37,12 @@ namespace GtaAcessivel
 
         /// <param name="destinoEhMarcador">Se o destino de agora é um marcador do mapa, e não um waypoint solto.</param>
         public PilotoDeCarro(EstiloDoPiloto estilo, Func<bool> destinoEhMarcador)
-            : base(minimaKmh: 10, inicialKmh: estilo == EstiloDoPiloto.Corrida ? InicialNaCorridaKmh : InicialCalmoKmh, maximaKmh: 200)
+            : base(minimaKmh: 10, inicialKmh: EstilosDoPiloto.VelocidadeInicialKmh(estilo), maximaKmh: 200)
         {
             _estilo = estilo;
             _destinoEhMarcador = destinoEhMarcador;
             _rota = new RotaDeCarro(DistanciaDeParadaDaTarefa, RaioDeChegada, TempoParadoAteReplanejarMs,
-                estilo == EstiloDoPiloto.Corrida ? Corrida : Calmo);
+                EstilosDoPiloto.Bandeiras(estilo));
         }
 
         protected override string AvisoDeQuebra => Texto.De("O carro quebrou.");
@@ -70,6 +54,8 @@ namespace GtaAcessivel
         {
             _rotaFinal.Preparar(Jogador, Veiculo);
             _rota.Preparar(Jogador, Veiculo);
+            _rota.MudarEstilo(EstilosDoPiloto.Bandeiras(_estilo)
+                | EstilosDoPiloto.OpcoesDeCaminho(Configuracao.Atual.Direcao));
 
             if (destino == null)
             {
