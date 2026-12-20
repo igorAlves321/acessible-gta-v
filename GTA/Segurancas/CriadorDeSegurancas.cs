@@ -80,9 +80,10 @@ namespace GtaAcessivel
             novo.Curar(Opcoes.ColeteValido);
             novo.Defender(Opcoes.Defender);
             novo.MudarEstilo(Opcoes.Estilo);
-            novo.Seguir();
+            bool noGrupo = novo.Seguir();
             _formacao.Aplicar(Opcoes.Formacao);
-            Fala.Pedir(Texto.De("{0} com você, {1}.", novo.Nome, TextoDePosicao.NoChaoAte(pessoa.Position)));
+            if (noGrupo)
+                Fala.Pedir(Texto.De("{0} com você, {1}.", novo.Nome, TextoDePosicao.NoChaoAte(pessoa.Position)));
         }
 
         private static void Preparar(Ped pessoa)

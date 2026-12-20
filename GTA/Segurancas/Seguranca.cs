@@ -68,7 +68,11 @@ namespace GtaAcessivel
             ? Texto.De("Mordomo")
             : Texto.De("Segurança {0}", numero);
 
-        public void Seguir()
+        /// <summary>
+        /// Entra no grupo do jogador. False se o jogo não deixou: aí ele fica parado
+        /// onde está, e o aviso já foi falado.
+        /// </summary>
+        public bool Seguir()
         {
             Ordem = OrdemDoSeguranca.Seguir;
             _posto = null;
@@ -78,9 +82,35 @@ namespace GtaAcessivel
             AplicarEstilo();
             Pessoa.Task.ClearAll();
 
-            int grupoDoJogador = Function.Call<int>(Hash.GET_PLAYER_GROUP, Game.Player);
+            int grupoDoJogador = Pessoas.GrupoDoJogador();
             Function.Call(Hash.SET_PED_AS_GROUP_MEMBER, Pessoa, grupoDoJogador);
+            if (!Pessoas.EstaNoGrupo(Pessoa, grupoDoJogador))
+            {
+                FicarForaDoGrupo();
+                return false;
+            }
+
             Pessoa.NeverLeavesGroup = true;
+            return true;
+        }
+
+        /// <summary>Param de atirar e voltam a seguir, sem reagir a tiro até VoltarADefender. False como em Seguir.</summary>
+        public bool CessarFogo()
+        {
+            SegurandoFogo = true;
+            return Seguir();
+        }
+
+        /// <summary>
+        /// O jogo não avisa quando recusa alguém no grupo. O motivo quase sempre é o
+        /// grupo cheio: ele tem lugar pra 7 seguidores, e o Chop ou um companheiro
+        /// de missão também ocupam lugar.
+        /// </summary>
+        private void FicarForaDoGrupo()
+        {
+            Log.Info(Nome + " não entrou no grupo do jogador (grupo cheio?). Ficou parado.");
+            Ficar();
+            Fala.Pedir(Texto.De("{0} ficou parado: seu grupo está cheio.", Nome), PrioridadeDaFala.Critica);
         }
 
         /// <summary>Fica onde está. Se estiver num veículo, desce primeiro.</summary>
@@ -124,13 +154,6 @@ namespace GtaAcessivel
             Pessoa.LeaveGroup();
             Pessoa.BlockPermanentEvents = true;
             AplicarEstilo();
-        }
-
-        /// <summary>Para de lutar e volta a seguir o jogador, sem reagir a tiro até VoltarADefender.</summary>
-        public void CessarFogo()
-        {
-            SegurandoFogo = true;
-            Seguir();
         }
 
         /// <summary>Desfaz o cessar-fogo: volta a reagir como a opção "Defender" manda.</summary>

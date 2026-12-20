@@ -351,8 +351,8 @@ namespace GtaAcessivel
         public void MandarSeguir() => ComEquipe(false, () =>
         {
             VoltarTodosADefender();
-            Livres().ForEach(s => s.Seguir());
-            Fala.Pedir(Texto.De("Os seguranças seguem você."));
+            if (TodosNoGrupo(s => s.Seguir()))
+                Fala.Pedir(Texto.De("Os seguranças seguem você."));
         });
 
         /// <summary>Param de atirar e voltam a seguir. A opção "Defender" fica como está.</summary>
@@ -360,10 +360,12 @@ namespace GtaAcessivel
         {
             _reuniao.Cancelar();
             _semPerigo.Zerar();
-            Livres().ForEach(s => s.CessarFogo());
-            Fala.Pedir(Opcoes.Defender
-                ? Texto.De("Cessar fogo. Os seguranças seguem você e voltam a defender quando o perigo passar.")
-                : Texto.De("Cessar fogo. Os seguranças seguem você."));
+            if (!TodosNoGrupo(s => s.CessarFogo()))
+                Fala.Pedir(Texto.De("Cessar fogo."));
+            else
+                Fala.Pedir(Opcoes.Defender
+                    ? Texto.De("Cessar fogo. Os seguranças seguem você e voltam a defender quando o perigo passar.")
+                    : Texto.De("Cessar fogo. Os seguranças seguem você."));
         });
 
         public void MandarFicar() => ComEquipe(true, () =>
@@ -566,6 +568,18 @@ namespace GtaAcessivel
                 ordem();
             else
                 Fala.Pedir(motivo);
+        }
+
+        /// <summary>
+        /// Dá a ordem de seguir a cada um dos livres. False se algum ficou fora do grupo:
+        /// ele já avisou, e "seguem você" seria mentira.
+        /// </summary>
+        private bool TodosNoGrupo(Func<Seguranca, bool> seguir)
+        {
+            bool todos = true;
+            foreach (Seguranca seguranca in Livres())
+                todos &= seguir(seguranca);
+            return todos;
         }
 
         /// <summary>Os vivos que não estão a serviço.</summary>

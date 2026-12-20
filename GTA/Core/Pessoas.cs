@@ -24,7 +24,7 @@ namespace GtaAcessivel
         /// <summary>Está no grupo do jogador ou gosta dele, como o Lamar numa missão.</summary>
         public static bool EhCompanheiro(Ped pessoa, Ped eu, int grupoDoJogador)
         {
-            if (Function.Call<bool>(Hash.IS_PED_GROUP_MEMBER, pessoa, grupoDoJogador))
+            if (EstaNoGrupo(pessoa, grupoDoJogador))
                 return true;
 
             // No Script Hook V .NET os nomes estão deslocados: Companion é "respeita",
@@ -33,6 +33,10 @@ namespace GtaAcessivel
             Relationship relacao = pessoa.GetRelationshipWithPed(eu);
             return relacao == Relationship.Companion || relacao == Relationship.Respect;
         }
+
+        /// <summary>A pessoa é membro do grupo (líder ou seguidor).</summary>
+        public static bool EstaNoGrupo(Ped pessoa, int grupo) =>
+            Function.Call<bool>(Hash.IS_PED_GROUP_MEMBER, pessoa, grupo);
 
         /// <summary>Policial, SWAT ou soldado: quem vem atrás do jogador procurado.</summary>
         public static bool EhDaLei(Ped pessoa)

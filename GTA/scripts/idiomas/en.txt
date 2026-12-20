@@ -1264,6 +1264,7 @@ Chamando {0}.=Calling {0}.
 Os seguranças seguem você.=The bodyguards are following you.
 Cessar fogo. Os seguranças seguem você e voltam a defender quando o perigo passar.=Cease fire. The bodyguards follow you and will defend again once the danger is over.
 Cessar fogo. Os seguranças seguem você.=Cease fire. The bodyguards follow you.
+Cessar fogo.=Cease fire.
 O perigo passou. Os seguranças voltam a defender.=The danger is over. The bodyguards are defending again.
 Os seguranças ficam aqui.=The bodyguards are staying here.
 Você está no ar. Desça primeiro.=You are in the air. Come down first.
@@ -1374,6 +1375,7 @@ Sem espaço pra trazer {0} aqui.=No space to bring {0} here.
 {0}, um quarto da vida.={0}, a quarter health.
 
 # Segurancas/Seguranca
+{0} ficou parado: seu grupo está cheio.={0} stayed put: your group is full.
 Segurança {0}=Bodyguard {0}
 parado no posto=standing guard
 a caminho do posto=on the way to the post
