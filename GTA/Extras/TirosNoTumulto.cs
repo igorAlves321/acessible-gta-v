@@ -150,9 +150,10 @@ namespace GtaAcessivel
         private static List<Ped> Armados(Ped jogador)
         {
             var armados = new List<Ped>();
+            PedGroup grupoDoJogador = jogador.PedGroup;
             foreach (Ped pessoa in World.GetNearbyPeds(jogador, Alcance))
             {
-                if (pessoa.Exists() && !pessoa.IsDead && pessoa != jogador && !EhDoGrupo(pessoa, jogador)
+                if (pessoa.Exists() && !pessoa.IsDead && pessoa != jogador && !EhDoGrupo(pessoa, grupoDoJogador)
                     && Armas.EhDeFogo(pessoa.Weapons.Current))
                     armados.Add(pessoa);
             }
@@ -160,10 +161,14 @@ namespace GtaAcessivel
             return armados;
         }
 
-        private static bool EhDoGrupo(Ped pessoa, Ped jogador)
+        /// <param name="grupoDoJogador">Null quando o jogo não deu grupo ao jogador: aí ninguém é do grupo dele.</param>
+        private static bool EhDoGrupo(Ped pessoa, PedGroup grupoDoJogador)
         {
-            // O jogador é o líder do próprio grupo, então ele sempre tem um.
-            return pessoa.IsInGroup && pessoa.PedGroup.Handle == jogador.PedGroup.Handle;
+            if (grupoDoJogador == null || !pessoa.IsInGroup)
+                return false;
+
+            PedGroup grupoDaPessoa = pessoa.PedGroup;
+            return grupoDaPessoa != null && grupoDaPessoa.Handle == grupoDoJogador.Handle;
         }
     }
 }
