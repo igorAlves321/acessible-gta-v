@@ -17,5 +17,8 @@ namespace GtaAcessivel
 
         /// <summary>Empenhada: mais brigas ao mesmo tempo, e de perto.</summary>
         public IntensidadeDoTumulto IntensidadeDoTumulto { get; set; } = IntensidadeDoTumulto.Calma;
+
+        /// <summary>Se a polícia vem às brigas, e se prende brigões.</summary>
+        public PoliciaNoTumulto PoliciaNoTumulto { get; set; } = PoliciaNoTumulto.Nenhuma;
     }
 }

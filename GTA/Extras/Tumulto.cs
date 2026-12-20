@@ -39,6 +39,7 @@ namespace GtaAcessivel
         private readonly Persistencia _semBriga = new Persistencia();
         private readonly Random _sorte = new Random();
         private readonly TirosNoTumulto _tiros;
+        private readonly PoliciaDoTumulto _policia;
 
         private bool _ativo;
         private int _comecouEm;
@@ -50,6 +51,7 @@ namespace GtaAcessivel
         {
             _descrever = descrever;
             _tiros = new TirosNoTumulto(descrever);
+            _policia = new PoliciaDoTumulto(descrever);
         }
 
         private static Ped Eu => Game.Player.Character;
@@ -115,6 +117,8 @@ namespace GtaAcessivel
             if (_xingamento.Passou(agora))
                 AlguemXinga();
 
+            _policia.Tick(Eu, _brigas, _fase, Opcoes.PoliciaNoTumulto, calado, agora);
+
             // Mesmo calado: tiro por perto é perigo.
             _tiros.Tick(Eu, agora);
         }
@@ -123,6 +127,7 @@ namespace GtaAcessivel
         public void Desfazer()
         {
             _ativo = false;
+            _policia.Desfazer();
             _brigas.Desfazer();
             _tiros.Zerar();
         }

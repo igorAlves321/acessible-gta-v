@@ -84,9 +84,15 @@ namespace GtaAcessivel
         /// <summary>Tira a pessoa de vez, acaba com a briga dela e a faz se afastar do jogador.</summary>
         public void Expulsar(Ped pessoa, Ped jogador)
         {
+            Tirar(pessoa);
+            Briga.Afastar(pessoa, jogador);
+        }
+
+        /// <summary>Tira a pessoa de vez e acaba com a briga dela, devolvendo os dois ao que eram.</summary>
+        public void Tirar(Ped pessoa)
+        {
             _recusados.Add(pessoa.Handle);
             Fechar(_brigas.First(b => b.Um == pessoa || b.Outro == pessoa));
-            Briga.Afastar(pessoa, jogador);
         }
 
         public void Desfazer()
@@ -156,7 +162,7 @@ namespace GtaAcessivel
             }
         }
 
-        private bool EstaNumaBriga(Ped pessoa) => _brigas.Any(b => b.Um == pessoa || b.Outro == pessoa);
+        public bool EstaNumaBriga(Ped pessoa) => _brigas.Any(b => b.Um == pessoa || b.Outro == pessoa);
 
         private static bool Ataca(Ped pessoa, Ped jogador) => !pessoa.IsDead && pessoa.IsInCombatAgainst(jogador);
 

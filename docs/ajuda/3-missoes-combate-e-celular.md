@@ -59,6 +59,7 @@ No menu "Extras", "Começar tumulto" faz as pessoas da rua brigarem entre si. Vo
 
 - **Quem briga:** só civis (o padrão), civis e gangues, civis e polícia, ou todos. Gangue e polícia andam armadas, então espere tiros.
 - **Intensidade do tumulto:** mais calma, ou multidão empenhada, com mais brigas ao mesmo tempo e todo mundo indo pra cima.
+- **Polícia no tumulto:** nenhuma, vem ao local ou prende brigões. A polícia nunca é chamada pra cima de você: o mod diz pra onde ela vai ("Ela vem pra 40 metros, à esquerda"), quando chega, e cada brigão que ela prende.
 - **Tiros:** se alguém por perto atirar, dois estalos agudos tocam do lado de onde veio o tiro, e o mod diz quem foi e onde: "Tiros: Policial, 20 metros, à esquerda". Afaste-se pro lado contrário.
 
 ## Trocar de personagem

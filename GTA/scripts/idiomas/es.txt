@@ -502,6 +502,19 @@ Mais brigas ao mesmo tempo, e cada um vai pra cima do outro.=Más peleas a la ve
 Menos brigas, cada um do seu jeito.=Menos peleas, cada uno a su manera.
 Intensidade do tumulto=Intensidad del disturbio
 
+vem ao local=viene al lugar
+prende brigões=arresta a los alborotadores
+Polícia no tumulto=Policía en el disturbio
+
+# Extras/PoliciaDoTumulto
+Polícia chamada pro tumulto. Ela vem pra {0}.=Policía llamada al disturbio. Viene hacia {0}.
+A polícia chegou ao tumulto: {0}.=La policía llegó al disturbio: {0}.
+
+# Extras/PrisaoDeBrigao
+Polícia prendendo um brigão: {0}.=Policía arrestando a un alborotador: {0}.
+O brigão que a polícia ia prender morreu.=El alborotador que la policía iba a arrestar murió.
+Brigão preso.=Alborotador arrestado.
+
 # Funcoes/CriadorDeVeiculos
 Espere, ainda estou criando {0}.=Espera, todavía estoy creando {0}.
 Criando {0}.=Creando {0}.

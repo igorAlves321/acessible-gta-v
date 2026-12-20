@@ -1,0 +1,128 @@
+using System;
+using System.Linq;
+using GTA;
+using GTA.Math;
+
+namespace GtaAcessivel
+{
+    /// <summary>
+    /// O que a polícia faz no tumulto, pela escolha do jogador: nada, vir ao local
+    /// (ChamadaDaPolicia), ou vir e prender brigões (PrisaoDeBrigao). Fala quando
+    /// ela é chamada, quando chega e cada prisão.
+    /// </summary>
+    public sealed class PoliciaDoTumulto
+    {
+        private const int IntervaloMs = 1000;
+
+        /// <summary>No bate-boca ainda não tem o que a polícia fazer.</summary>
+        private const int FaseDaPrimeiraChamada = 1;
+
+        /// <summary>Policial a pé até essa distância do ponto da chamada já chegou.</summary>
+        private const float ChegouAoPonto = 40f;
+
+        private const float AlcanceDaProcura = 90f;
+        private const int EsperaEntrePrisoesMs = 10000;
+
+        private readonly Func<Ped, string> _descrever;
+        private readonly ChamadaDaPolicia _chamada = new ChamadaDaPolicia();
+        private readonly PrisaoDeBrigao _prisao;
+        private readonly Intervalo _intervalo = new Intervalo(IntervaloMs);
+
+        private bool _avisouChamada;
+        private bool _chegou;
+        private int _prisaoAcabouEm;
+
+        /// <param name="descrever">Quem é a pessoa e onde está.</param>
+        public PoliciaDoTumulto(Func<Ped, string> descrever)
+        {
+            _descrever = descrever;
+            _prisao = new PrisaoDeBrigao(descrever);
+        }
+
+        /// <param name="calado">Não anuncia agora; o que acontece continua acontecendo.</param>
+        public void Tick(Ped jogador, BrigasDeRua brigas, int fase, PoliciaNoTumulto modo, bool calado, int agora)
+        {
+            if (!_intervalo.Passou(agora))
+                return;
+
+            if (modo == PoliciaNoTumulto.Nenhuma)
+            {
+                Desfazer();
+                return;
+            }
+
+            Chamar(jogador, brigas, fase, calado, agora);
+            AvisarChegada(jogador, calado);
+
+            if (modo == PoliciaNoTumulto.PrendeBrigoes)
+                Prender(jogador, brigas, calado, agora);
+            else
+                _prisao.Cancelar();
+        }
+
+        /// <summary>Cancela a chamada e a prisão em andamento.</summary>
+        public void Desfazer()
+        {
+            _chamada.Cancelar();
+            _prisao.Cancelar();
+            _avisouChamada = false;
+            _chegou = false;
+        }
+
+        private void Chamar(Ped jogador, BrigasDeRua brigas, int fase, bool calado, int agora)
+        {
+            if (fase < FaseDaPrimeiraChamada || !_chamada.PodeChamar(agora))
+                return;
+
+            Briga maisPerto = brigas.Acontecendo
+                .OrderBy(b => b.Um.Position.DistanceToSquared(jogador.Position))
+                .FirstOrDefault();
+            if (maisPerto == null || !_chamada.Chamar(jogador, Meio(maisPerto), fase))
+                return;
+
+            _chegou = false;
+            if (_avisouChamada)
+                return;
+
+            // Só a primeira chamada é falada; as seguintes são a mesma polícia de sempre.
+            _avisouChamada = true;
+            if (!calado)
+                Fala.Pedir(Texto.De("Polícia chamada pro tumulto. Ela vem pra {0}.",
+                    TextoDePosicao.NoChaoAte(_chamada.Ponto)));
+        }
+
+        private void AvisarChegada(Ped jogador, bool calado)
+        {
+            if (_chegou || !_chamada.Ativa)
+                return;
+
+            Ped policial = World.GetNearbyPeds(jogador, AlcanceDaProcura).FirstOrDefault(p =>
+                p.Exists() && !p.IsDead && !p.IsInVehicle() && Pessoas.EhDaLei(p)
+                && p.Position.DistanceTo(_chamada.Ponto) <= ChegouAoPonto);
+            if (policial == null)
+                return;
+
+            _chegou = true;
+            if (!calado)
+                Fala.Pedir(Texto.De("A polícia chegou ao tumulto: {0}.", _descrever(policial)));
+        }
+
+        private void Prender(Ped jogador, BrigasDeRua brigas, bool calado, int agora)
+        {
+            bool estava = _prisao.Acontecendo;
+            string resultado = _prisao.Acompanhar(agora);
+            if (estava && !_prisao.Acontecendo)
+                _prisaoAcabouEm = agora;
+            if (resultado != null && !calado)
+                Fala.Pedir(resultado);
+
+            if (_prisao.Acontecendo || agora - _prisaoAcabouEm < EsperaEntrePrisoesMs)
+                return;
+
+            if (_prisao.Comecar(jogador, brigas, agora) && !calado)
+                Fala.Pedir(_prisao.Descrever());
+        }
+
+        private static Vector3 Meio(Briga briga) => (briga.Um.Position + briga.Outro.Position) / 2f;
+    }
+}

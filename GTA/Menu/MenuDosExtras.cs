@@ -21,6 +21,11 @@ namespace GtaAcessivel
                 Configuracao.Atual.Salvar();
             }, OpcoesDoTumulto.Nome, () => (OpcoesDoTumulto.Explicacao(Opcoes.IntensidadeDoTumulto)
                 + " " + tumulto.LembreteDeEscolha()).Trim()),
+            ItemDeMenu.Escolha("Polícia no tumulto", () => Opcoes.PoliciaNoTumulto, valor =>
+            {
+                Opcoes.PoliciaNoTumulto = valor;
+                Configuracao.Atual.Salvar();
+            }, OpcoesDoTumulto.Nome),
             new ItemDeMenu("Fogo mais perto", ApagadorDeFogo.MaisPerto),
             ItemDeMenu.Comando("Apagar fogo em volta", apagador.Apagar),
             ItemDeMenu.Opcao("Aviso de fogo", () => Opcoes.AvisarFogo, MudarAvisoDeFogo));

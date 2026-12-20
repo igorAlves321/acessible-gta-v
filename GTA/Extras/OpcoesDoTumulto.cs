@@ -24,6 +24,19 @@ namespace GtaAcessivel
         Empenhada,
     }
 
+    /// <summary>O que a polícia faz com o tumulto. A que vem atrás de você, se tiver estrela, é outra história.</summary>
+    [JsonConverter(typeof(StringEnumConverter))]
+    public enum PoliciaNoTumulto
+    {
+        Nenhuma,
+
+        /// <summary>Viaturas chamadas pra perto das brigas, nunca em cima do jogador.</summary>
+        VemAoLocal,
+
+        /// <summary>Vem ao local, e os policiais a pé prendem brigões, um de cada vez.</summary>
+        PrendeBrigoes,
+    }
+
     /// <summary>As escolhas do tumulto em palavras, e o que cada uma deixa entrar.</summary>
     public static class OpcoesDoTumulto
     {
@@ -48,6 +61,16 @@ namespace GtaAcessivel
             return intensidade == IntensidadeDoTumulto.Empenhada
                 ? Texto.De("Mais brigas ao mesmo tempo, e cada um vai pra cima do outro.")
                 : Texto.De("Menos brigas, cada um do seu jeito.");
+        }
+
+        public static string Nome(PoliciaNoTumulto policia)
+        {
+            switch (policia)
+            {
+                case PoliciaNoTumulto.VemAoLocal: return Texto.De("vem ao local");
+                case PoliciaNoTumulto.PrendeBrigoes: return Texto.De("prende brigões");
+                default: return Texto.De("nenhuma");
+            }
         }
 
         public static bool AceitaGangues(QuemBriga quem) => quem == QuemBriga.CivisEGangues || quem == QuemBriga.Todos;

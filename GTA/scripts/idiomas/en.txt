@@ -502,6 +502,19 @@ Mais brigas ao mesmo tempo, e cada um vai pra cima do outro.=More fights at once
 Menos brigas, cada um do seu jeito.=Fewer fights, each in their own way.
 Intensidade do tumulto=Riot intensity
 
+vem ao local=comes to the scene
+prende brigões=arrests rioters
+Polícia no tumulto=Police at the riot
+
+# Extras/PoliciaDoTumulto
+Polícia chamada pro tumulto. Ela vem pra {0}.=Police called to the riot. They are heading to {0}.
+A polícia chegou ao tumulto: {0}.=The police arrived at the riot: {0}.
+
+# Extras/PrisaoDeBrigao
+Polícia prendendo um brigão: {0}.=Police arresting a rioter: {0}.
+O brigão que a polícia ia prender morreu.=The rioter the police were arresting died.
+Brigão preso.=Rioter arrested.
+
 # Funcoes/CriadorDeVeiculos
 Espere, ainda estou criando {0}.=Wait, I'm still creating {0}.
 Criando {0}.=Creating {0}.
