@@ -95,6 +95,13 @@ namespace GtaAcessivel
             ACaminho = true;
         }
 
+        /// <summary>Luta contra a pessoa, mesmo com "Defender" desligado. Depois volta pra ordem que tinha.</summary>
+        public void Atacar(Ped alvo)
+        {
+            ACaminho = false;
+            Pessoa.Task.FightAgainst(alvo);
+        }
+
         /// <summary>Sai do grupo e ignora tiro e susto, pra não largar o volante.</summary>
         public void EntrarEmServico()
         {

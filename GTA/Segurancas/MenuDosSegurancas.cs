@@ -16,6 +16,7 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Me sigam", central.MandarSeguir),
             ItemDeMenu.Comando("Fiquem aqui", central.MandarFicar),
             ItemDeMenu.Comando("Vão até o waypoint", central.MandarAoWaypoint),
+            ItemDeMenu.Comando("Ataquem o alvo", central.AtacarOAlvo),
             ItemDeMenu.Comando("Trazer todos pra perto", central.TrazerPraPerto),
             ItemDeMenu.Comando("Curar todos", central.Curar),
             Opcao("Defender", () => Opcoes.Defender, valor =>

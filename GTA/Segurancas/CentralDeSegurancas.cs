@@ -34,11 +34,18 @@ namespace GtaAcessivel
         private readonly ViagemComMordomo _viagem;
         private readonly ServicoDoMordomo[] _servicos;
         private readonly Func<Vector3?> _waypoint;
+        private readonly AlvoDoJogador _alvo;
+        private readonly Func<Ped, string> _quemE;
+        private Func<IReadOnlyList<Ped>> _inimigos = () => new Ped[0];
         private Ped _dono;
 
-        public CentralDeSegurancas(Func<Vector3?> waypoint)
+        /// <param name="naMira">Quem está na mira do jogador agora, ou null.</param>
+        /// <param name="quemE">"Homem", "Policial": como falar de uma pessoa.</param>
+        public CentralDeSegurancas(Func<Vector3?> waypoint, Func<Ped> naMira, Func<Ped, string> quemE)
         {
             _waypoint = waypoint;
+            _alvo = new AlvoDoJogador(naMira);
+            _quemE = quemE;
             _criador = new CriadorDeSegurancas(_equipe, _formacao);
             _entrega = new EntregaDeVeiculo(_veiculo);
             _viagem = new ViagemComMordomo(waypoint);
@@ -70,6 +77,9 @@ namespace GtaAcessivel
             if (!TemOQueApagar)
                 return;
 
+            _inimigos = inimigos;
+            _alvo.Observar(Game.GameTime);
+
             string motivo = MotivoPraIremEmbora();
             if (motivo != null)
             {
@@ -95,6 +105,7 @@ namespace GtaAcessivel
         public void DispensarTudo()
         {
             _paraRepor.Clear();
+            _alvo.Esquecer();
             Limpeza.Tentar("o pedido de segurança", _criador.Cancelar);
             Limpeza.Tentar("a reunião dos seguranças", _reuniao.Cancelar);
             foreach (ServicoDoMordomo servico in _servicos)
@@ -267,6 +278,31 @@ namespace GtaAcessivel
                 ? Texto.De("{0} indo pro waypoint, {1}.", livres[0].Nome, posicao)
                 : Texto.De("{0} seguranças indo pro waypoint, {1}.", livres.Count, posicao));
         });
+
+        public void AtacarOAlvo() => ComEquipe(false, () =>
+        {
+            Ped alvo = _alvo.Escolher(PodeSerAtacado, _inimigos(), Game.GameTime);
+            if (alvo == null)
+            {
+                Fala.Pedir(Texto.De("Nenhum alvo. Mire em alguém e escolha de novo."));
+                return;
+            }
+
+            _reuniao.Cancelar();
+            List<Seguranca> livres = Livres();
+            livres.ForEach(s => s.Atacar(alvo));
+            string quem = _quemE(alvo) + ", " + TextoDePosicao.DoJogadorAte(alvo.Position);
+            Fala.Pedir(livres.Count == 1
+                ? Texto.De("{0} atacando: {1}.", livres[0].Nome, quem)
+                : Texto.De("{0} seguranças atacando: {1}.", livres.Count, quem));
+        });
+
+        /// <summary>Nem um segurança, nem quem está no veículo do jogador.</summary>
+        private bool PodeSerAtacado(Ped pessoa)
+        {
+            Vehicle meu = Veiculos.AtualDe(Game.Player.Character);
+            return !_equipe.Contem(pessoa) && (meu == null || !pessoa.IsInVehicle(meu));
+        }
 
         public void TrazerPraPerto() => ComEquipe(true, () =>
         {

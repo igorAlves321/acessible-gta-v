@@ -12,7 +12,8 @@ namespace GtaAcessivel
         private static readonly Ped[] NenhumInimigo = new Ped[0];
 
         // Estática porque QuemEPessoa, que é estático, pergunta o nome a ela.
-        private static readonly CentralDeSegurancas Segurancas = new CentralDeSegurancas(LerWaypoint);
+        private static readonly CentralDeSegurancas Segurancas =
+            new CentralDeSegurancas(LerWaypoint, PessoaNaMira, QuemEPessoa);
 
         private void TickSegurancas()
         {

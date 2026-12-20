@@ -37,6 +37,7 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 - No menu "Jogador", escolha Vida e Colete pra ele avisar sozinho quando mudarem.
 - No menu "Seguranças" você chama ajuda. Eles vão embora quando uma missão começa, a não ser que você ligue "Ficar em missões".
 - "Vão até o waypoint" manda os seguranças na frente, até 300 metros. Eles ficam lá até você dizer "Me sigam".
+- "Ataquem o alvo": mire em alguém, solte e escolha o item em até 15 segundos. Sem ninguém mirado, eles vão no inimigo mais perto.
 - No mesmo menu você escolhe quantos seguranças pode ter (até 7), a roupa, a arma, a formação e o colete deles.
 
 ## Polícia

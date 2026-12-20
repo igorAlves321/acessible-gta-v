@@ -177,6 +177,8 @@ No menu "Seguranças" você chama até 3 seguranças (dá pra mudar no item "Lim
 
 Com "Vão até o waypoint", eles correm até o waypoint, se ele estiver a até 300 metros, e ficam de guarda lá; cada um avisa quando chega. "Me sigam" chama de volta.
 
+"Ataquem o alvo" manda todos atacarem quem você mirou por último (vale por 15 segundos depois de soltar a mira) ou, sem ninguém mirado, o inimigo mais perto. Policial só é atacado se você mirou nele.
+
 No mesmo menu você escolhe a roupa, a arma, a formação em que eles andam atrás de você (solta, em círculo ou em linha) e o colete com que eles chegam. A arma e a formação mudam na hora; a roupa vale pra quem você chamar depois.
 
 O item "Equipe" diz onde cada um está e quanta vida tem. Os seguranças vão embora se você morre, é preso, troca de personagem ou começa uma missão. A opção "Ficar em missões" muda o caso das missões. O carro novo que o mordomo trouxe some junto com ele, a não ser que você esteja dentro.
