@@ -29,7 +29,8 @@ namespace GtaAcessivel
         /// <summary>-1 = puxou pra esquerda, 1 = pra direita, 0 = nada. Chame todo frame.</summary>
         public int Ler(int agora)
         {
-            // O valor desligado também vale com a câmera ligada, e o menu pelo controle desliga ela.
+            // Com a câmera ligada o valor é o mesmo; a leitura "desligada" só garante
+            // que o puxão continua sendo lido se uma cena ou missão desligar a câmera neste frame.
             float valor = Game.GetDisabledControlValueNormalized(Control.LookLeftRight);
             float forca = Math.Abs(valor);
             if (forca < Parado)

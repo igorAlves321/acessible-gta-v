@@ -38,6 +38,7 @@ namespace GtaAcessivel
         private readonly Intervalo _checagemDaVisao = new Intervalo(IntervaloDaVisaoMs);
         private Bone _osso = Bone.SkelSpine3;
         private int _escolhida = ParteDoCorpo.Peito;
+        private int _mirada = ParteDoCorpo.Peito;
         private int _vistoEm;
         private int _podeProcurarEm;
 
@@ -50,14 +51,24 @@ namespace GtaAcessivel
         /// <summary>A parte escolhida está atrás de um veículo, e a mira foi pra outra até ela aparecer.</summary>
         public bool EscolhidaEscondida { get; private set; }
 
+        /// <summary>Onde a mira está agora: a escolhida ou, com ela escondida, a de reserva.</summary>
+        public ParteDoCorpo ParteMirada => ParteDoCorpo.Todas[_mirada];
+
         public void Soltar() => Alvo = null;
 
-        /// <summary>Sobe (-1) ou desce (1) pelo corpo, dando a volta. Com alvo, a mira já vai pra parte nova.</summary>
-        public void TrocarParte(int sentido, Ped jogador)
+        /// <summary>
+        /// Sobe (-1) ou desce (1) pelo corpo, dando a volta, e a mira já vai pra parte nova.
+        /// False se o alvo não aparece agora: aí nada muda, nem a escolha.
+        /// </summary>
+        public bool TrocarParte(int sentido, Ped jogador)
         {
+            int antes = _escolhida;
             _escolhida = Numeros.AndarEmCirculo(_escolhida, sentido, ParteDoCorpo.Todas.Length);
-            if (Alvo != null)
-                AcharParteVisivel(jogador, Alvo);
+            if (Alvo == null || AcharParteVisivel(jogador, Alvo))
+                return true;
+
+            _escolhida = antes;
+            return false;
         }
 
         /// <summary>Chame a cada frame enquanto o jogador mira: a câmera precisa do ajuste em todos.</summary>
@@ -123,7 +134,7 @@ namespace GtaAcessivel
             if (!Pessoas.TemLinhaDeVisao(jogador, pessoa))
                 return false;
 
-            if (AcharOssoVisivel(jogador, pessoa, ParteEscolhida))
+            if (AcharOssoVisivel(jogador, pessoa, _escolhida))
             {
                 EscolhidaEscondida = false;
                 return true;
@@ -131,7 +142,7 @@ namespace GtaAcessivel
 
             foreach (int reserva in PartesDeReserva)
             {
-                if (reserva != _escolhida && AcharOssoVisivel(jogador, pessoa, ParteDoCorpo.Todas[reserva]))
+                if (reserva != _escolhida && AcharOssoVisivel(jogador, pessoa, reserva))
                 {
                     EscolhidaEscondida = true;
                     return true;
@@ -141,14 +152,15 @@ namespace GtaAcessivel
             return false;
         }
 
-        private bool AcharOssoVisivel(Ped jogador, Ped pessoa, ParteDoCorpo parte)
+        private bool AcharOssoVisivel(Ped jogador, Ped pessoa, int parte)
         {
-            foreach (Bone osso in parte.Ossos)
+            foreach (Bone osso in ParteDoCorpo.Todas[parte].Ossos)
             {
                 if (Pessoas.TemVeiculoNoMeio(jogador, pessoa.Bones[osso].Position, pessoa))
                     continue;
 
                 _osso = osso;
+                _mirada = parte;
                 return true;
             }
 

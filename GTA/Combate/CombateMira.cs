@@ -69,16 +69,30 @@ namespace GtaAcessivel
             if (sentido == 0)
                 return;
 
-            _miraPresa.TrocarParte(sentido, Game.Player.Character);
-            ParteDoCorpo parte = _miraPresa.ParteEscolhida;
-            SonsDoCombate.ParteDoCorpo(parte.Altura, Numeros.Limitar01(_config.Combate.Volume));
-
-            string texto = _miraPresa.EscolhidaEscondida
-                ? Texto.De("{0}, atrás de um veículo.", Texto.De(parte.Nome))
-                : Texto.De(parte.Nome) + ".";
+            string texto;
+            if (_miraPresa.TrocarParte(sentido, Game.Player.Character))
+            {
+                SonsDoCombate.ParteDoCorpo(_miraPresa.ParteEscolhida.Altura, Numeros.Limitar01(_config.Combate.Volume));
+                texto = DescreverParteMirada();
+            }
+            else
+            {
+                texto = Texto.De("Não vejo o alvo agora. A parte não mudou.");
+            }
 
             // Foi o jogador que pediu: corta o que estiver sendo lido, como uma tecla.
             Fala.ResponderTecla(() => Fala.Pedir(texto));
+        }
+
+        /// <summary>"Cabeça." ou, com ela escondida, "Cabeça, atrás de um veículo. Mirando: peito."</summary>
+        private string DescreverParteMirada()
+        {
+            string escolhida = Texto.De(_miraPresa.ParteEscolhida.Nome);
+            if (!_miraPresa.EscolhidaEscondida)
+                return escolhida + ".";
+
+            return Texto.De("{0}, atrás de um veículo.", escolhida) + " "
+                + Texto.De("Mirando: {0}.", Texto.De(_miraPresa.ParteMirada.Nome));
         }
 
         private void FalarAlvoPreso(Ped alvo, int agora)
@@ -92,9 +106,10 @@ namespace GtaAcessivel
                 return;
             }
 
-            // A parte só é dita quando o jogador trocou: o peito é o normal.
-            ParteDoCorpo parte = _miraPresa.ParteEscolhida;
-            string onde = parte == ParteDoCorpo.Todas[ParteDoCorpo.Peito] ? "" : " " + Texto.De(parte.Nome) + ".";
+            // Mirando no peito, como sempre foi, a parte não precisa ser dita.
+            bool noPeitoNormal = !_miraPresa.EscolhidaEscondida
+                && _miraPresa.ParteEscolhida == ParteDoCorpo.Todas[ParteDoCorpo.Peito];
+            string onde = noPeitoNormal ? "" : " " + DescreverParteMirada();
             Fala.Pedir(Texto.De("Mira presa. {0}.", DescreverAlvo(alvo)) + onde);
         }
 

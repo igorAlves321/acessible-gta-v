@@ -194,6 +194,8 @@ Alvo morto.=Objetivo muerto.
 {0} no veículo={0} en un vehículo
 sem vida=sin vida
 {0}, atrás de um veículo.={0}, detrás de un vehículo.
+Mirando: {0}.=Apuntando a: {0}.
+Não vejo o alvo agora. A parte não mudou.=No veo el objetivo ahora. La parte no cambió.
 
 # Combate/CombateCobertura
 Cobertura, {0}.=Cobertura, {0}.

@@ -194,6 +194,8 @@ Alvo morto.=Target dead.
 {0} no veículo={0} in a vehicle
 sem vida=dead
 {0}, atrás de um veículo.={0}, behind a vehicle.
+Mirando: {0}.=Aiming at: {0}.
+Não vejo o alvo agora. A parte não mudou.=I cannot see the target right now. The body part did not change.
 
 # Combate/CombateCobertura
 Cobertura, {0}.=Cover, {0}.
