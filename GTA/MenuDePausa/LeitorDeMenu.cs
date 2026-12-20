@@ -53,6 +53,7 @@ namespace GtaAcessivel
         private readonly LeituraDoMenuDePausa _leituraDoMenu = new LeituraDoMenuDePausa(TextosDoJogoNaTela);
         private readonly AvisoDoJogo _avisoDoJogo = new AvisoDoJogo();
         private readonly MundoParado _mundo = new MundoParado();
+        private readonly MudancasNoPerfil _mudancasNoPerfil = new MudancasNoPerfil();
         private bool _faltaConferirMenu;
         private int _conferirMenuEm;
 
@@ -160,6 +161,7 @@ namespace GtaAcessivel
             {
                 ZerarEstadoDoMenu();
                 _leituraDoMenu.Reiniciar();
+                _mudancasNoPerfil.AnotarAoAbrir();
                 _faltaConferirMenu = false;
                 _menuVisto = true;
                 _menuAbertoEm = agora;
@@ -234,6 +236,9 @@ namespace GtaAcessivel
                 return;
 
             _faltaConferirMenu = false;
+            foreach (string mudanca in _mudancasNoPerfil.Comparar())
+                Log.Info("Perfil do jogo: o número " + mudanca + ".");
+
             foreach (string certa in _leituraDoMenu.Conferir())
             {
                 Log.Erro("Leitor de menu: o valor falado não bateu com o gravado. " + certa + ".");
