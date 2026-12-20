@@ -1,5 +1,4 @@
 using GTA;
-using GTA.Math;
 
 namespace GtaAcessivel
 {
@@ -12,20 +11,19 @@ namespace GtaAcessivel
     {
         private const int IntervaloDoTransitoMs = 200;
 
-        // Rápido de verdade: uns 30 km/h, dele e da aproximação, pra fila que anda junto não contar.
+        // Rápido de verdade: uns 30 km/h, pra quem anda devagar do lado não contar.
         private const float VelocidadeDeQuemVemNoTransito = 8f; // m/s
-        private const float AproximacaoRapida = 8f; // m/s
 
         // Menos tempo que a pé: no trânsito, quase tudo chega em 3 segundos e quase nada bate.
         private const float SegundosAteBaterNoTransito = 2f;
         private const float FolgaDoTransito = 0.3f;
 
-        /// <summary>Cosseno de 45 graus: de frente até 45 graus pra cada lado é com o assistente.</summary>
-        private const float FrenteDoCarro = 0.7f;
-
         private readonly Intervalo _buscaDoTransito = new Intervalo(IntervaloDoTransitoMs);
-        private readonly DetectorDeVeiculoVindo _detectorDoTransito = new DetectorDeVeiculoVindo(
-            VelocidadeDeQuemVemNoTransito, SegundosAteBaterNoTransito, FolgaDoTransito, VemDeLadoOuDeTras);
+        private readonly FiltroDoTransito _filtroDoTransito = new FiltroDoTransito();
+        private DetectorDeVeiculoVindo _detectorDoTransito;
+
+        private DetectorDeVeiculoVindo DetectorDoTransito => _detectorDoTransito ??= new DetectorDeVeiculoVindo(
+            VelocidadeDeQuemVemNoTransito, SegundosAteBaterNoTransito, FolgaDoTransito, _filtroDoTransito.Importa);
 
         private void TickTransito()
         {
@@ -37,7 +35,8 @@ namespace GtaAcessivel
             if (meu == null || meu.Driver != eu || !Veiculos.EhDeRua(meu))
                 return;
 
-            Vehicle outro = _detectorDoTransito.AcharNovo(meu, Game.GameTime);
+            _filtroDoTransito.EsquecerAntigos(Game.GameTime);
+            Vehicle outro = DetectorDoTransito.AcharNovo(meu, Game.GameTime);
             if (outro == null)
                 return;
 
@@ -45,17 +44,6 @@ namespace GtaAcessivel
             TocarTomDeVeiculoVindo(direita);
             Fala.Pedir(Texto.De("{0} vindo, {1}.", NomeCurto(outro), Bussola.LadoRelativo(frente, direita)),
                 PrioridadeDaFala.Critica);
-        }
-
-        private static bool VemDeLadoOuDeTras(Entity meu, Vehicle outro)
-        {
-            Geometria.LadoDoAlvo(meu, outro.Position, out float frente, out _);
-            if (frente >= FrenteDoCarro)
-                return false;
-
-            Vector3 ateMim = Geometria.DirecaoNoChao(meu.Position - outro.Position);
-            Vector3 velocidade = Geometria.SemAltura(outro.Velocity - meu.Velocity);
-            return Vector3.Dot(velocidade, ateMim) >= AproximacaoRapida;
         }
     }
 }

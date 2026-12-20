@@ -25,15 +25,15 @@ namespace GtaAcessivel
         private readonly float _velocidadeMinima;
         private readonly float _segundosAteBater;
         private readonly float _folga;
-        private readonly Func<Entity, Vehicle, bool> _importa;
+        private readonly Func<Entity, Vehicle, int, bool> _importa;
         private readonly Dictionary<int, int> _ultimaAmeacaPorVeiculo = new Dictionary<int, int>();
 
         /// <param name="velocidadeMinima">Veículo mais lento que isso, em m/s, não é avisado.</param>
         /// <param name="segundosAteBater">Só avisa o que chega em até tantos segundos.</param>
         /// <param name="folga">Metros somados às larguras, pra um raspão também contar.</param>
-        /// <param name="importa">Filtro extra de quem usa (por exemplo, só de lado ou de trás). Pode ser null.</param>
+        /// <param name="importa">Filtro extra de quem usa (por exemplo, só de lado ou de trás), com a hora. Pode ser null.</param>
         public DetectorDeVeiculoVindo(float velocidadeMinima, float segundosAteBater, float folga,
-            Func<Entity, Vehicle, bool> importa = null)
+            Func<Entity, Vehicle, int, bool> importa = null)
         {
             _velocidadeMinima = velocidadeMinima;
             _segundosAteBater = segundosAteBater;
@@ -51,7 +51,7 @@ namespace GtaAcessivel
             float menorTempo = float.MaxValue;
             foreach (Vehicle veiculo in World.GetNearbyVehicles(eu.Position, RaioDeBusca))
             {
-                if (veiculo == null || !veiculo.Exists() || veiculo == eu || !VaiBater(veiculo, eu, out float segundos))
+                if (veiculo == null || !veiculo.Exists() || veiculo == eu || !VaiBater(veiculo, eu, agora, out float segundos))
                     continue;
 
                 if (_ultimaAmeacaPorVeiculo.ContainsKey(veiculo.Handle))
@@ -83,33 +83,47 @@ namespace GtaAcessivel
                 _ultimaAmeacaPorVeiculo.Remove(veiculo);
         }
 
-        private bool VaiBater(Vehicle veiculo, Entity eu, out float segundos)
+        private bool VaiBater(Vehicle veiculo, Entity eu, int agora, out float segundos)
         {
             segundos = 0f;
             if (veiculo.Speed < _velocidadeMinima
                 || Math.Abs(veiculo.Position.Z - eu.Position.Z) > DiferencaDeAlturaMaxima
-                || (_importa != null && !_importa(eu, veiculo)))
+                || (_importa != null && !_importa(eu, veiculo, agora)))
                 return false;
 
             // Velocidade do veículo vista por você: pega também quem atravessa na sua frente.
             Vector3 velocidade = Geometria.SemAltura(veiculo.Velocity - eu.Velocity);
-            Vector3 ateMim = Geometria.SemAltura(eu.Position - veiculo.Position);
             float quadrado = Vector3.Dot(velocidade, velocidade);
             if (quadrado < AproximacaoMinima * AproximacaoMinima)
                 return false;
+
+            if (eu is Vehicle meu)
+                return BateNoVeiculo(veiculo, meu, velocidade, out segundos);
+
+            Vector3 ateMim = Geometria.SemAltura(eu.Position - veiculo.Position);
 
             // O momento em que ele passa mais perto, e a que distância passa.
             segundos = Vector3.Dot(ateMim, velocidade) / quadrado;
             if (segundos <= 0f || segundos > _segundosAteBater)
                 return false;
 
+            // A pé, o corpo cabe na folga.
             float distanciaDaPassagem = (ateMim - velocidade * segundos).Length();
-            return distanciaDaPassagem <= MeiaLargura(veiculo) + MeiaLarguraDe(eu) + _folga;
+            return distanciaDaPassagem <= MeiaLargura(veiculo) + _folga;
+        }
+
+        /// <summary>
+        /// No veículo, o que bate é o para-choque da frente de quem vem, e ele pode
+        /// pegar qualquer ponto da caixa do seu carro, não só o meio.
+        /// </summary>
+        private bool BateNoVeiculo(Vehicle veiculo, Vehicle meu, Vector3 velocidade, out float segundos)
+        {
+            Vector3 paraChoque = veiculo.Position
+                + Geometria.DirecaoNoChao(veiculo.Velocity) * (Veiculos.Comprimento(veiculo) / 2f);
+            return EncontroComACaixa.Entra(meu, paraChoque, velocidade, MeiaLargura(veiculo) + _folga, out segundos)
+                && segundos <= _segundosAteBater;
         }
 
         private static float MeiaLargura(Vehicle veiculo) => Veiculos.Largura(veiculo) / 2f;
-
-        /// <summary>A pé, o corpo cabe na folga; no veículo, conta a largura dele.</summary>
-        private static float MeiaLarguraDe(Entity eu) => eu is Vehicle meu ? MeiaLargura(meu) : 0f;
     }
 }

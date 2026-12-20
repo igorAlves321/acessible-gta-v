@@ -80,6 +80,13 @@ namespace GtaAcessivel
             return maximo.X - minimo.X;
         }
 
+        /// <summary>Da frente à traseira do modelo, em metros.</summary>
+        public static float Comprimento(Vehicle veiculo)
+        {
+            var (minimo, maximo) = veiculo.Model.Dimensions;
+            return maximo.Y - minimo.Y;
+        }
+
         /// <summary>O primeiro banco livre sem ser o do motorista, ou None.</summary>
         public static VehicleSeat BancoDePassageiroLivre(Vehicle veiculo)
         {
