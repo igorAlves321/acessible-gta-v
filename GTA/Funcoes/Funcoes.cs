@@ -12,7 +12,8 @@ namespace GtaAcessivel
         // Estáticos porque a lista _menus é montada antes do construtor.
         private static readonly Teleporte TeleporteDoJogador = new Teleporte();
         private static readonly CriadorDeVeiculos Criador = new CriadorDeVeiculos();
-        private static readonly MenuDeCriarVeiculo CriarVeiculo = new MenuDeCriarVeiculo(Criador);
+        private static readonly MenuDeCriarVeiculo CriarVeiculo = new MenuDeCriarVeiculo(Criador,
+            modelo => Segurancas.TrazerModelo(modelo.Modelo, modelo.Nome));
 
         private void TickFuncoes()
         {

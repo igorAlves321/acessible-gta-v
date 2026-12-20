@@ -582,6 +582,7 @@ O jogo não deixou criar {0}.=El juego no dejó crear {0}.
 Apaguei o mais antigo que você criou, {0}.=Borré el más antiguo que creaste, {0}.
 {0} criado {1}, a {2}.={0} creado {1}, a {2}.
 O jogo apagou {0}.=El juego borró {0}.
+{0} criado. Você está no banco do motorista.={0} creado. Estás en el asiento del conductor.
 
 # Funcoes/Funcoes
 no teleporte=en el teletransporte
@@ -704,6 +705,9 @@ Compactos=Compactos
 Sedãs=Sedanes
 Utilitários esportivos=Todocaminos
 Cupês=Cupés
+Entrar no veículo criado=Entrar en el vehículo creado
+Mordomo traz o veículo=El mayordomo trae el vehículo
+Precisa do mordomo, no menu Seguranças. Ele só traz carro, moto ou caminhão.=Necesitas al mayordomo, en el menú Guardaespaldas. Solo trae coches, motos o camiones.
 Carros potentes=Coches potentes
 Esportivos clássicos=Deportivos clásicos
 Esportivos=Deportivos
@@ -1148,6 +1152,7 @@ O jogo não deixou criar o segurança.=El juego no dejó crear al guardaespaldas
 buscando um carro=buscando un coche
 trazendo {0}=trayendo {0}
 O mordomo foi buscar um carro.=El mayordomo fue a buscar un coche.
+O mordomo foi buscar {0}.=El mayordomo fue a buscar {0}.
 Não achei rua livre pro mordomo chegar aqui.=No encontré calle libre para que el mayordomo llegue aquí.
 O veículo do mordomo quebrou.=El vehículo del mayordomo se rompió.
 Você entrou no veículo. O mordomo vai descer.=Entraste en el vehículo. El mayordomo va a bajar.

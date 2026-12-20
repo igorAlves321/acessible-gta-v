@@ -1,0 +1,12 @@
+namespace GtaAcessivel
+{
+    /// <summary>Opções do criar veículo e do veículo em que você está, dentro do gtaAcessivel.json.</summary>
+    public class ConfiguracaoDosVeiculos
+    {
+        /// <summary>Criar veículo: põe você no banco do motorista assim que ele aparece.</summary>
+        public bool EntrarNoVeiculoCriado { get; set; }
+
+        /// <summary>Criar veículo: em vez de aparecer perto de você, o mordomo traz o modelo escolhido.</summary>
+        public bool MordomoTrazOVeiculoCriado { get; set; }
+    }
+}

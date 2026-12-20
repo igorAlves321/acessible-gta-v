@@ -582,6 +582,7 @@ O jogo não deixou criar {0}.=The game did not allow creating {0}.
 Apaguei o mais antigo que você criou, {0}.=I deleted the oldest one you created, {0}.
 {0} criado {1}, a {2}.={0} created {1}, {2} away.
 O jogo apagou {0}.=The game deleted {0}.
+{0} criado. Você está no banco do motorista.={0} created. You are in the driver's seat.
 
 # Funcoes/Funcoes
 no teleporte=while teleporting
@@ -704,6 +705,9 @@ Compactos=Compacts
 Sedãs=Sedans
 Utilitários esportivos=SUVs
 Cupês=Coupes
+Entrar no veículo criado=Get in the created vehicle
+Mordomo traz o veículo=Butler brings the vehicle
+Precisa do mordomo, no menu Seguranças. Ele só traz carro, moto ou caminhão.=You need the butler, from the Bodyguards menu. He only brings cars, motorcycles or trucks.
 Carros potentes=Muscle cars
 Esportivos clássicos=Sports classics
 Esportivos=Sports cars
@@ -1148,6 +1152,7 @@ O jogo não deixou criar o segurança.=The game did not allow creating the bodyg
 buscando um carro=getting a car
 trazendo {0}=bringing {0}
 O mordomo foi buscar um carro.=The butler went to get a car.
+O mordomo foi buscar {0}.=The butler went to get the {0}.
 Não achei rua livre pro mordomo chegar aqui.=I found no clear street for the butler to get here.
 O veículo do mordomo quebrou.=The butler's vehicle broke down.
 Você entrou no veículo. O mordomo vai descer.=You got into the vehicle. The butler will get out.

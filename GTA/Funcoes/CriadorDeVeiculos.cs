@@ -122,11 +122,21 @@ namespace GtaAcessivel
             if (!BuscaDePouso.AndaNaAgua(_pedido.Modelo))
                 veiculo.PlaceOnGround();
 
-            string texto = DescreverCriado(eu, veiculo);
+            string texto = Configuracao.Atual.Veiculo.EntrarNoVeiculoCriado
+                ? Entrar(eu, veiculo)
+                : DescreverCriado(eu, veiculo);
             if (apagado != null)
                 texto += " " + Texto.De("Apaguei o mais antigo que você criou, {0}.", apagado);
             Cancelar();
             Fala.Pedir(texto);
+        }
+
+        /// <summary>No banco do motorista, o lado e a distância não servem mais: diz só que você está nele.</summary>
+        private string Entrar(Ped eu, Vehicle veiculo)
+        {
+            veiculo.NeedsToBeHotwired = false;
+            eu.SetIntoVehicle(veiculo, VehicleSeat.Driver);
+            return Texto.De("{0} criado. Você está no banco do motorista.", _pedido.Nome);
         }
 
         private string DescreverCriado(Ped eu, Vehicle veiculo)

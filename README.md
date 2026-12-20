@@ -144,7 +144,7 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Piloto:** estacionar na vaga mais perto, engatar o reboque mais perto, estilo do piloto de carro e por onde ele passa (veja a parte do piloto automático abaixo).
 - **Voos:** voo de avião até o waypoint ou entre as pistas, táxi de helicóptero, quem pilota, situação do voo e cancelar (veja a parte dos voos abaixo).
 - **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.
-- **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo.
+- **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo. Depois das categorias vêm duas opções, que vêm desligadas: "Entrar no veículo criado" põe você no banco do motorista assim que ele aparece ("Adder criado. Você está no banco do motorista."), e "Mordomo traz o veículo" faz o modelo escolhido vir dirigido pelo mordomo até a rua mais perto, como no "Mordomo, traga um carro novo" (precisa do mordomo; só carro, moto ou caminhão).
 - **Legendas:** liga e desliga a leitura das legendas e dos objetivos, e repete a última legenda lida (veja a parte dela abaixo).
 - **Seguranças:** chamar e comandar seguranças, e o mordomo, que traz um veículo ou dirige pra você (veja a parte deles abaixo).
 - **Extras:** começar e parar um tumulto, ver a situação dele, achar e apagar fogo, e ligar os incêndios florestais (veja a parte deles abaixo).
@@ -492,6 +492,10 @@ O `gtaAcessivel.json` fica assim:
     "VibracaoDoControle": false,
     "ForcaDoVolante": 1.0,
     "SegundosAteOCarroDaFrente": 1.6
+  },
+  "Veiculo": {
+    "EntrarNoVeiculoCriado": false,
+    "MordomoTrazOVeiculoCriado": false
   },
   "Arredores": {
     "AvisarQueda": true,

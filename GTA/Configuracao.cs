@@ -49,6 +49,9 @@ namespace GtaAcessivel
         /// <summary>Avisos sobre a rua e ajustes do modo Completo do assistente.</summary>
         public ConfiguracaoDaDirecao Direcao { get; set; } = new ConfiguracaoDaDirecao();
 
+        /// <summary>Criar veículo e o veículo em que você está.</summary>
+        public ConfiguracaoDosVeiculos Veiculo { get; set; } = new ConfiguracaoDosVeiculos();
+
         /// <summary>Dirigindo com o bipe do alvo ligado, fala as curvas da rota do GPS do jogo.</summary>
         public bool NavegacaoCurvaACurva { get; set; } = true;
 
@@ -151,6 +154,8 @@ namespace GtaAcessivel
                     lida.Extras = new ConfiguracaoDosExtras();
                 if (lida.Direcao == null)
                     lida.Direcao = new ConfiguracaoDaDirecao();
+                if (lida.Veiculo == null)
+                    lida.Veiculo = new ConfiguracaoDosVeiculos();
                 if (lida.Segurancas == null)
                     lida.Segurancas = new ConfiguracaoDosSegurancas();
                 if (lida.Voos == null)
