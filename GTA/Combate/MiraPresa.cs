@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using GTA;
@@ -27,9 +26,6 @@ namespace GtaAcessivel
         // Quem está atrás da câmera não é alvo: virar de costas sozinho desorienta.
         private const float AnguloMaximo = 90f; // graus
         private const int CandidatosPorBusca = 5;
-
-        // Vetor mais curto que isso não tem direção: a pessoa está dentro da câmera.
-        private const float TamanhoMinimo = 0.0001f;
 
         /// <summary>Com a parte escolhida atrás de um carro, a primeira destas que aparecer: o peito é mais fácil de acertar.</summary>
         private static readonly int[] PartesDeReserva = { ParteDoCorpo.Peito, ParteDoCorpo.Cabeca };
@@ -172,47 +168,8 @@ namespace GtaAcessivel
 
         private static Vector3 Peito(Ped pessoa) => pessoa.Bones[Bone.SkelSpine3].Position;
 
-        /// <summary>
-        /// Graus entre o centro da tela e o peito da pessoa. A conta é feita aqui, com o
-        /// cosseno limitado a [-1, 1]: com a mira bem em cima, o arredondamento passa
-        /// de 1, o arco-cosseno dá NaN, e quem está na mira sairia da lista.
-        /// </summary>
-        private static float AnguloDoCentro(Ped pessoa)
-        {
-            Vector3 centro = GameplayCamera.Direction;
-            Vector3 ateOPeito = Peito(pessoa) - GameplayCamera.Position;
-            float tamanhos = centro.Length() * ateOPeito.Length();
-            if (tamanhos < TamanhoMinimo)
-                return 0f;
+        private static float AnguloDoCentro(Ped pessoa) => CameraDaMira.AnguloDoCentro(Peito(pessoa));
 
-            float cosseno = Numeros.Limitar(Vector3.Dot(centro, ateOPeito) / tamanhos, -1f, 1f);
-            return Graus(Math.Acos(cosseno));
-        }
-
-        /// <summary>
-        /// A câmera do jogo é ajustada em relação ao corpo do jogador. Ela anda
-        /// quando gira, então a conta se acerta em alguns frames.
-        /// </summary>
-        private static void ApontarCamera(Ped jogador, Vector3 ponto)
-        {
-            Vector3 rumo = ponto - GameplayCamera.Position;
-            float noChao = Geometria.SemAltura(rumo).Length();
-
-            // O heading do GTA começa no norte e cresce no sentido contrário ao do relógio.
-            float heading = Graus(Math.Atan2(-rumo.X, rumo.Y));
-            GameplayCamera.RelativeHeading = PeloLadoMaisCurto(heading - jogador.Heading);
-            GameplayCamera.RelativePitch = Graus(Math.Atan2(rumo.Z, noChao));
-        }
-
-        private static float Graus(double radianos) => (float)(radianos * 180.0 / Math.PI);
-
-        /// <summary>O mesmo giro, entre -180 e 180 graus.</summary>
-        private static float PeloLadoMaisCurto(float graus)
-        {
-            float resto = graus % 360f;
-            if (resto > 180f)
-                return resto - 360f;
-            return resto < -180f ? resto + 360f : resto;
-        }
+        private static void ApontarCamera(Ped jogador, Vector3 ponto) => CameraDaMira.Apontar(jogador, ponto);
     }
 }
