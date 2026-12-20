@@ -3,7 +3,8 @@ namespace GtaAcessivel
     /// <summary>
     /// Os sons do combate. O radar desliza no máximo 3 semitons e os outros bipes
     /// são retos, então aqui o que identifica é o desenho: o do inimigo despenca
-    /// uma oitava, o acerto é um estalo bem agudo e a morte são três notas descendo.
+    /// uma oitava, o acerto é um estalo bem agudo, a morte são três notas descendo
+    /// e a cobertura são duas notas macias subindo.
     /// </summary>
     public static class SonsDoCombate
     {
@@ -18,6 +19,11 @@ namespace GtaAcessivel
         private const float NotaDosPes = 400f;
         private const float NotaDaCabecaNaTroca = 1000f;
         private const float DuracaoDaTroca = 0.06f;
+
+        // Cobertura: um intervalo de quinta subindo, que soa como "aqui".
+        private const float NotaDaCobertura = 660f;
+        private const float SaltoDaCobertura = 1.5f;
+        private const float DuracaoDaNotaDaCobertura = 0.07f;
 
         private const float DuracaoDoAcerto = 0.03f;
         private const float DuracaoDaCabeca = 0.07f;
@@ -41,6 +47,27 @@ namespace GtaAcessivel
                 Lado = lado,
                 Onda = FormaDeOnda.DenteDeSerra,
             });
+        }
+
+        /// <param name="lado">-1 = esquerda, 1 = direita.</param>
+        /// <param name="atras">Atrás toca uma oitava abaixo, como o do inimigo.</param>
+        /// <param name="proximidade">1 = colado, 0 = longe.</param>
+        public static void Cobertura(float lado, bool atras, float proximidade, float volume)
+        {
+            float nota = atras ? NotaDaCobertura / 2f : NotaDaCobertura;
+            float forca = volume * (VolumeMaisLonge + (1f - VolumeMaisLonge) * Numeros.Limitar01(proximidade));
+            for (int i = 0; i < 2; i++)
+            {
+                Tons.Tocar(new Tom
+                {
+                    Frequencia = i == 0 ? nota : nota * SaltoDaCobertura,
+                    Duracao = DuracaoDaNotaDaCobertura,
+                    Atraso = i * DuracaoDaNotaDaCobertura,
+                    Volume = forca,
+                    Lado = lado,
+                    Onda = FormaDeOnda.Triangulo,
+                });
+            }
         }
 
         /// <param name="altura">0 = pés, 1 = cabeça.</param>

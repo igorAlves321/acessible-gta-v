@@ -6,6 +6,7 @@ namespace GtaAcessivel
     /// Combate pelo ouvido. Este arquivo tem só o ciclo; cada assunto tem o seu:
     /// - CombateInimigos.cs: quantos são, onde estão, os bipes e o fim do perigo.
     /// - CombateMira.cs: quem está na mira e a mira presa.
+    /// - CombateCobertura.cs: onde se proteger do inimigo mais perto.
     /// - CombateTiros.cs: os sons de acerto e os avisos de munição.
     /// - MenuDoCombate.cs: o estado do combate e as opções.
     /// </summary>
@@ -18,6 +19,7 @@ namespace GtaAcessivel
         {
             new ParteDoTick("no combate: inimigos", TickInimigos),
             new ParteDoTick("no combate: mira", TickMira),
+            new ParteDoTick("no combate: cobertura", TickCobertura),
             new ParteDoTick("no combate: som de acerto", TickRetornoDeTiro),
             new ParteDoTick("no combate: munição", TickMunicao),
         };

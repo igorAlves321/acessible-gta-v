@@ -27,6 +27,9 @@ namespace GtaAcessivel
         /// </summary>
         public bool TrocarParteDoCorpo { get; set; } = true;
 
+        /// <summary>Numa luta a pé, bipa do lado da proteção mais perto contra o inimigo mais próximo e diz onde ela está.</summary>
+        public bool AvisarCobertura { get; set; } = true;
+
         /// <summary>Sons de acerto, tiro na cabeça e morte causados por você.</summary>
         public bool TonsDeAcerto { get; set; } = true;
 

@@ -34,6 +34,8 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 
 **Escolher onde acertar:** com a mira presa, dê um puxão rápido no mouse, ou no analógico direito. Pra esquerda sobe pelo corpo, pra direita desce: cabeça, peito, barriga e pernas. O mod fala a parte, e o bipe é mais agudo quanto mais alto. A mira começa no peito.
 
+**Onde se proteger:** numa luta a pé, duas notas macias subindo tocam do lado de uma parede, mureta ou carro que te esconde do inimigo mais perto, e o mod diz a distância. Ande até lá e aperte Q (ou RB). No menu "Combate", "Cobertura mais próxima" repete onde ela está.
+
 - Q no teclado, ou RB no controle, encosta numa proteção.
 - R, ou B, recarrega. O mod avisa pente baixo.
 - No menu "Jogador", escolha Vida e Colete pra ele avisar sozinho quando mudarem.
