@@ -24,7 +24,6 @@ namespace GtaAcessivel
 
         private const float FolgaDoPosto = 4f;
         private const int SemPrazo = -1;
-        private const int ColeteCheio = 100;
 
         private bool _defende = true;
         private Vector3? _posto;
@@ -103,10 +102,10 @@ namespace GtaAcessivel
                 Pessoa.Task.ClearAll();
         }
 
-        public void Curar()
+        public void Curar(int colete)
         {
             Pessoa.Health = Pessoa.MaxHealth;
-            Pessoa.Armor = ColeteCheio;
+            Pessoa.Armor = colete;
         }
 
         /// <summary>Quem mandou ficar volta pro posto depois de uma luta. Chame de vez em quando.</summary>

@@ -813,6 +813,7 @@ Os seguranças seguem você.=The bodyguards are following you.
 Os seguranças ficam aqui.=The bodyguards are staying here.
 Você está no ar. Desça primeiro.=You are in the air. Come down first.
 Vida e colete dos seguranças cheios.=Bodyguards' health and armor full.
+Vida dos seguranças cheia. Eles estão sem colete.=Bodyguards' health full. They have no armor.
 {0} foi embora.={0} left.
 O mordomo não está em serviço.=The butler is not on a job.
 Você não tem mordomo. Chame um segurança primeiro.=You have no butler. Call a bodyguard first.
@@ -876,6 +877,13 @@ Mandar todos embora=Send everyone away
 Avisar quem fica pra trás=Say who falls behind
 Voltar sozinhos=Come back on their own
 Ficar em missões=Stay during missions
+Limite de seguranças=Bodyguard limit
+Roupa dos seguranças=Bodyguards' outfit
+Vale pra quem você chamar daqui pra frente.=Applies to whoever you call from now on.
+Arma dos seguranças=Bodyguards' weapon
+Formação=Formation
+Colete dos seguranças=Bodyguards' armor
+Vale pra quem chegar e ao curar.=Applies to new arrivals and when healing.
 
 # Segurancas/ReuniaoDaEquipe
 Sem espaço pra trazer {0} aqui.=No space to bring {0} here.
@@ -893,6 +901,19 @@ O mordomo parou o serviço.=The butler stopped the job.
 
 # Segurancas/VeiculoDoMordomo
 O mordomo não trouxe nenhum veículo.=The butler has not brought any vehicle.
+
+# Segurancas/EquipamentoDosSegurancas
+leão de chácara=bouncer
+vigilante=security guard
+executivo=executive
+de terno=in a suit
+pistola=pistol
+submetralhadora=submachine gun
+escopeta=shotgun
+fuzil=rifle
+em círculo=in a circle
+em linha=in a line
+solta=loose
 
 # Segurancas/ViagemComMordomo
 dirigindo, faltam {0}=driving, {0} to go

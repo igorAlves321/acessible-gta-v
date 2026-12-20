@@ -22,6 +22,7 @@ namespace GtaAcessivel
         private readonly EquipeDeSegurancas _equipe = new EquipeDeSegurancas();
         private readonly VeiculoDoMordomo _veiculo = new VeiculoDoMordomo();
         private readonly ReuniaoDaEquipe _reuniao = new ReuniaoDaEquipe();
+        private readonly FormacaoDaEquipe _formacao = new FormacaoDaEquipe();
         private readonly Queue<int> _paraRepor = new Queue<int>();
         private readonly Intervalo _vigia = new Intervalo(IntervaloDaVigiaMs);
         private readonly Intervalo _reposicao = new Intervalo(EsperaPraReporMs);
@@ -33,7 +34,7 @@ namespace GtaAcessivel
 
         public CentralDeSegurancas(Func<Vector3?> waypoint)
         {
-            _criador = new CriadorDeSegurancas(_equipe);
+            _criador = new CriadorDeSegurancas(_equipe, _formacao);
             _entrega = new EntregaDeVeiculo(_veiculo);
             _viagem = new ViagemComMordomo(waypoint);
             _servicos = new ServicoDoMordomo[] { _entrega, _viagem };
@@ -94,6 +95,7 @@ namespace GtaAcessivel
             foreach (ServicoDoMordomo servico in _servicos)
                 Limpeza.Tentar("o serviço do mordomo", servico.Largar);
             _equipe.DispensarTodos();
+            Limpeza.Tentar("a formação dos seguranças", _formacao.Desfazer);
             Limpeza.Tentar("o veículo do mordomo", _veiculo.Soltar);
         }
 
@@ -246,10 +248,27 @@ namespace GtaAcessivel
 
         public void Curar() => ComEquipe(false, () =>
         {
+            int colete = Opcoes.ColeteValido;
             foreach (Seguranca seguranca in _equipe.Todos)
-                seguranca.Curar();
-            Fala.Pedir(Texto.De("Vida e colete dos seguranças cheios."));
+                seguranca.Curar(colete);
+            Fala.Pedir(colete > 0
+                ? Texto.De("Vida e colete dos seguranças cheios.")
+                : Texto.De("Vida dos seguranças cheia. Eles estão sem colete."));
         });
+
+        /// <summary>Passa a formação escolhida pra quem já segue o jogador.</summary>
+        public void AplicarFormacao()
+        {
+            if (_equipe.Quantos > 0)
+                _formacao.Aplicar(Opcoes.Formacao);
+        }
+
+        /// <summary>Passa a arma escolhida pra quem já está na equipe.</summary>
+        public void AplicarArma()
+        {
+            foreach (Seguranca seguranca in _equipe.Todos.Where(s => s.Vivo))
+                EquipamentoDosSegurancas.Armar(seguranca.Pessoa, Opcoes.Arma);
+        }
 
         /// <summary>Passa a opção "Defender" pra quem já está na equipe.</summary>
         public void AplicarDefesa()

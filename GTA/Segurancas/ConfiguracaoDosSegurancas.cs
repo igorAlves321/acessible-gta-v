@@ -1,15 +1,60 @@
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+
 namespace GtaAcessivel
 {
+    /// <summary>A roupa dos seguranças. Nenhum é policial nem soldado, que reagem ao nível de procurado.</summary>
+    [JsonConverter(typeof(StringEnumConverter))]
+    public enum ModeloDosSegurancas
+    {
+        Terno,
+        LeaoDeChacara,
+        Vigilante,
+        Executivo,
+    }
+
+    /// <summary>A arma principal dos seguranças.</summary>
+    [JsonConverter(typeof(StringEnumConverter))]
+    public enum ArmaDosSegurancas
+    {
+        Pistola,
+        Submetralhadora,
+        Fuzil,
+        Escopeta,
+    }
+
+    /// <summary>Como os seguranças se arrumam em volta do jogador quando seguem a pé.</summary>
+    [JsonConverter(typeof(StringEnumConverter))]
+    public enum FormacaoDosSegurancas
+    {
+        /// <summary>A do próprio jogo: cada um onde der.</summary>
+        Solta,
+        Circulo,
+        Linha,
+    }
+
     /// <summary>Ajustes dos seguranças, dentro do gtaAcessivel.json.</summary>
     public class ConfiguracaoDosSegurancas
     {
-        // O grupo do jogador no jogo tem 7 lugares, e uma missão pode precisar de um.
-        private const int LimiteMaximo = 6;
+        // O grupo do jogador no jogo tem 7 lugares além dele.
+        private const int LimiteMaximo = 7;
         private const int VelocidadeMinimaKmh = 20;
         private const int VelocidadeMaximaKmh = 150;
+        private const int ColeteMaximo = 100;
 
-        /// <summary>Quantos seguranças dá pra ter ao mesmo tempo, de 1 a 6. Três cabem num carro comum com você.</summary>
+        /// <summary>Quantos seguranças dá pra ter ao mesmo tempo, de 1 a 7. Três cabem num carro comum com você.</summary>
         public int Limite { get; set; } = 3;
+
+        /// <summary>A roupa de quem for chamado daqui pra frente.</summary>
+        public ModeloDosSegurancas Modelo { get; set; } = ModeloDosSegurancas.Terno;
+
+        /// <summary>A arma principal. Todos levam também uma submetralhadora pra atirar de dentro do carro.</summary>
+        public ArmaDosSegurancas Arma { get; set; } = ArmaDosSegurancas.Fuzil;
+
+        public FormacaoDosSegurancas Formacao { get; set; } = FormacaoDosSegurancas.Solta;
+
+        /// <summary>Colete ao chegar e ao curar, de 0 a 100.</summary>
+        public int Colete { get; set; } = 100;
 
         /// <summary>Os seguranças lutam. Desligado, eles só acompanham.</summary>
         public bool Defender { get; set; } = true;
@@ -30,6 +75,10 @@ namespace GtaAcessivel
         public int VelocidadeDoMordomoKmh { get; set; } = 60;
 
         internal int LimiteValido => Numeros.Limitar(Limite, 1, LimiteMaximo);
+
+        internal static int LimiteMaximoValido => LimiteMaximo;
+
+        internal int ColeteValido => Numeros.Limitar(Colete, 0, ColeteMaximo);
 
         internal float VelocidadeDoMordomoMs =>
             Numeros.Limitar(VelocidadeDoMordomoKmh, VelocidadeMinimaKmh, VelocidadeMaximaKmh) / 3.6f;

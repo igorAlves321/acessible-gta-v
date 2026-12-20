@@ -6,6 +6,7 @@ namespace GtaAcessivel
     internal static class MenuDosSegurancas
     {
         private static readonly int[] VelocidadesKmh = { 40, 60, 80, 100, 120 };
+        private static readonly int[] Coletes = { 0, 50, 100 };
 
         private static ConfiguracaoDosSegurancas Opcoes => Configuracao.Atual.Segurancas;
 
@@ -21,6 +22,20 @@ namespace GtaAcessivel
                 Opcoes.Defender = valor;
                 central.AplicarDefesa();
             }),
+            ItemDeMenu.Comando("Limite de seguranças", TrocarLimite, () => Opcoes.LimiteValido.ToString()),
+            Escolha("Roupa dos seguranças", () => Opcoes.Modelo, valor => Opcoes.Modelo = valor,
+                EquipamentoDosSegurancas.Nome, Texto.De("Vale pra quem você chamar daqui pra frente.")),
+            Escolha("Arma dos seguranças", () => Opcoes.Arma, valor =>
+            {
+                Opcoes.Arma = valor;
+                central.AplicarArma();
+            }, EquipamentoDosSegurancas.Nome),
+            Escolha("Formação", () => Opcoes.Formacao, valor =>
+            {
+                Opcoes.Formacao = valor;
+                central.AplicarFormacao();
+            }, EquipamentoDosSegurancas.Nome),
+            ItemDeMenu.Comando("Colete dos seguranças", TrocarColete, LerColete),
             new ItemDeMenu("Mordomo", central.LerServico),
             ItemDeMenu.Comando("Mordomo, traga meu último veículo", central.TrazerUltimoVeiculo),
             ItemDeMenu.Comando("Mordomo, traga um carro novo", central.TrazerCarroNovo),
@@ -44,6 +59,41 @@ namespace GtaAcessivel
             Configuracao.Atual.Salvar();
             central.AplicarVelocidade();
             Fala.Pedir(Texto.De("Velocidade do mordomo") + ": " + LerVelocidade() + ".");
+        }
+
+        private static void TrocarLimite()
+        {
+            Opcoes.Limite = Numeros.AndarEmCirculo(Opcoes.LimiteValido - 1, 1, ConfiguracaoDosSegurancas.LimiteMaximoValido) + 1;
+            Configuracao.Atual.Salvar();
+            Fala.Pedir(Texto.De("Limite de seguranças") + ": " + Opcoes.LimiteValido + ".");
+        }
+
+        private static string LerColete() => Opcoes.ColeteValido == 0
+            ? Texto.De("sem colete")
+            : Numeros.Porcentagem(Opcoes.ColeteValido, 100);
+
+        private static void TrocarColete()
+        {
+            int seguinte = Array.FindIndex(Coletes, c => c > Opcoes.ColeteValido);
+            Opcoes.Colete = Coletes[Math.Max(0, seguinte)];
+            Configuracao.Atual.Salvar();
+            Fala.Pedir(Texto.De("Colete dos seguranças") + ": " + LerColete() + ". "
+                + Texto.De("Vale pra quem chegar e ao curar."));
+        }
+
+        /// <summary>Opção de lista: cada escolha passa pro valor seguinte e, depois do último, volta pro primeiro.</summary>
+        private static ItemDeMenu Escolha<T>(string nome, Func<T> ler, Action<T> mudar, Func<T, string> falar,
+            string lembrete = null) where T : struct, Enum
+        {
+            return ItemDeMenu.Comando(nome, () =>
+            {
+                var valores = (T[])Enum.GetValues(typeof(T));
+                int atual = Array.IndexOf(valores, ler());
+                mudar(valores[Numeros.AndarEmCirculo(atual, 1, valores.Length)]);
+                Configuracao.Atual.Salvar();
+                string texto = Texto.De(nome) + ": " + falar(ler()) + ".";
+                Fala.Pedir(lembrete == null ? texto : texto + " " + lembrete);
+            }, () => falar(ler()));
         }
 
         private static ItemDeMenu Opcao(string nome, Func<bool> ler, Action<bool> mudar)

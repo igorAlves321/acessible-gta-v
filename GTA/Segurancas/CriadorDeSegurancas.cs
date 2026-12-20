@@ -7,10 +7,6 @@ namespace GtaAcessivel
     /// <summary>Cria um segurança perto do jogador, em etapas: carrega o modelo, acha um lugar livre e cria.</summary>
     internal sealed class CriadorDeSegurancas
     {
-        private const PedHash ModeloDoMordomo = PedHash.Highsec01SMM;
-        private const PedHash ModeloDosOutros = PedHash.Highsec02SMM;
-
-        private const int Municao = 9999;
         private const int Pontaria = 60; // de 0 a 100
 
         // Números de SET_PED_COMBAT_ATTRIBUTES.
@@ -21,14 +17,18 @@ namespace GtaAcessivel
         private const int LutaDesarmadoContraArmado = 46;
 
         private readonly EquipeDeSegurancas _equipe;
+        private readonly FormacaoDaEquipe _formacao;
         private CargaDeModelo _carga;
         private VagaPraVeiculo _vaga;
         private int _numero;
 
-        public CriadorDeSegurancas(EquipeDeSegurancas equipe)
+        public CriadorDeSegurancas(EquipeDeSegurancas equipe, FormacaoDaEquipe formacao)
         {
             _equipe = equipe;
+            _formacao = formacao;
         }
+
+        private static ConfiguracaoDosSegurancas Opcoes => Configuracao.Atual.Segurancas;
 
         public bool Ocupado => _carga != null;
 
@@ -36,7 +36,7 @@ namespace GtaAcessivel
         {
             _numero = numero;
             _vaga = null;
-            _carga = new CargaDeModelo(numero == Seguranca.NumeroDoMordomo ? ModeloDoMordomo : ModeloDosOutros);
+            _carga = new CargaDeModelo(EquipamentoDosSegurancas.Modelo(Opcoes.Modelo, numero == Seguranca.NumeroDoMordomo));
         }
 
         public void Cancelar()
@@ -84,16 +84,16 @@ namespace GtaAcessivel
             Seguranca novo = _equipe.Entrar(pessoa, _numero);
             Cancelar();
             Preparar(pessoa);
-            novo.Curar();
-            novo.Defender(Configuracao.Atual.Segurancas.Defender);
+            novo.Curar(Opcoes.ColeteValido);
+            novo.Defender(Opcoes.Defender);
             novo.Seguir();
+            _formacao.Aplicar(Opcoes.Formacao);
             Fala.Pedir(Texto.De("{0} com você, {1}.", novo.Nome, TextoDePosicao.NoChaoAte(pessoa.Position)));
         }
 
         private static void Preparar(Ped pessoa)
         {
-            pessoa.Weapons.Give(WeaponHash.MicroSMG, Municao, false, true);
-            pessoa.Weapons.Give(WeaponHash.CarbineRifle, Municao, true, true);
+            EquipamentoDosSegurancas.Armar(pessoa, Opcoes.Arma);
             pessoa.Accuracy = Pontaria;
             pessoa.Money = 0;
             pessoa.CanSufferCriticalHits = false;

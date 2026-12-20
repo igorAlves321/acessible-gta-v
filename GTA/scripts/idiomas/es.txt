@@ -813,6 +813,7 @@ Os seguranças seguem você.=Los guardaespaldas te siguen.
 Os seguranças ficam aqui.=Los guardaespaldas se quedan aquí.
 Você está no ar. Desça primeiro.=Estás en el aire. Baja primero.
 Vida e colete dos seguranças cheios.=Vida y chaleco de los guardaespaldas llenos.
+Vida dos seguranças cheia. Eles estão sem colete.=Vida de los guardaespaldas llena. No llevan chaleco.
 {0} foi embora.={0} se fue.
 O mordomo não está em serviço.=El mayordomo no está en servicio.
 Você não tem mordomo. Chame um segurança primeiro.=No tienes mayordomo. Llama a un guardaespaldas primero.
@@ -876,6 +877,13 @@ Mandar todos embora=Despedir a todos
 Avisar quem fica pra trás=Avisar quién se queda atrás
 Voltar sozinhos=Volver solos
 Ficar em missões=Quedarse en misiones
+Limite de seguranças=Límite de guardaespaldas
+Roupa dos seguranças=Ropa de los guardaespaldas
+Vale pra quem você chamar daqui pra frente.=Vale para quien llames de ahora en adelante.
+Arma dos seguranças=Arma de los guardaespaldas
+Formação=Formación
+Colete dos seguranças=Chaleco de los guardaespaldas
+Vale pra quem chegar e ao curar.=Vale para los que lleguen y al curar.
 
 # Segurancas/ReuniaoDaEquipe
 Sem espaço pra trazer {0} aqui.=No hay espacio para traer a {0} aquí.
@@ -893,6 +901,19 @@ O mordomo parou o serviço.=El mayordomo paró el servicio.
 
 # Segurancas/VeiculoDoMordomo
 O mordomo não trouxe nenhum veículo.=El mayordomo no trajo ningún vehículo.
+
+# Segurancas/EquipamentoDosSegurancas
+leão de chácara=portero de discoteca
+vigilante=vigilante
+executivo=ejecutivo
+de terno=de traje
+pistola=pistola
+submetralhadora=subfusil
+escopeta=escopeta
+fuzil=fusil
+em círculo=en círculo
+em linha=en línea
+solta=suelta
 
 # Segurancas/ViagemComMordomo
 dirigindo, faltam {0}=conduciendo, faltan {0}

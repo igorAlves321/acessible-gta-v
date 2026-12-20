@@ -36,6 +36,7 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 - R, ou B, recarrega. O mod avisa pente baixo.
 - No menu "Jogador", escolha Vida e Colete pra ele avisar sozinho quando mudarem.
 - No menu "Seguranças" você chama ajuda. Eles vão embora quando uma missão começa, a não ser que você ligue "Ficar em missões".
+- No mesmo menu você escolhe quantos seguranças pode ter (até 7), a roupa, a arma, a formação e o colete deles.
 
 ## Polícia
 
