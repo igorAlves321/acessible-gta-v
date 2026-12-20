@@ -105,6 +105,7 @@
 - Correção: o mordomo, ao trazer o seu último veículo, tirava o carro do script do jogo que cuidava dele (como o carro pessoal) e nunca devolvia. Agora deixa o carro com o dono dele, e durante uma missão não traz veículo da missão: diz "Seu último veículo é da missão. Peça um carro novo."
 - Correção: a lista de veículos (NumPad 4) e o item "Passageiros" do menu "Veículo" contavam gente morta dentro do veículo. Agora só contam quem está vivo.
 - Correção: o aviso de pessoas armadas deixava de fora quem só ignora o jogador, achando que era companheiro. Agora só fica de fora quem é do seu grupo, gosta ou respeita você.
+- Correção: NumPad Mais e NumPad Menos passavam também por marcadores que o jogo deixa escondidos no mapa. Agora só os que aparecem pra quem enxerga.
 
 ## 0.1.0 (não testada no jogo)
 
