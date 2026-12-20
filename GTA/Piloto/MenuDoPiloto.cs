@@ -31,15 +31,13 @@ namespace GtaAcessivel
         private ItemDeMenu OpcaoDoPiloto(string nome, Func<ConfiguracaoDaDirecao, bool> ler,
             Action<ConfiguracaoDaDirecao, bool> gravar)
         {
-            return ItemDeMenu.Comando(nome, () =>
+            return ItemDeMenu.Opcao(nome, () => ler(_config.Direcao), ligado =>
             {
-                bool ligado = !ler(_config.Direcao);
                 gravar(_config.Direcao, ligado);
                 _config.Salvar();
-                // O caminho só é lido quando um piloto de carro começa, então nenhum piloto ligado muda agora.
-                Fala.Pedir(Texto.De(nome) + ": " + LigadoOuDesligado(ligado) + "."
-                    + (_pilotoLigado ? AvisoDeValerSoDepois() : ""));
-            }, () => LigadoOuDesligado(ler(_config.Direcao)));
+            },
+            // O caminho só é lido quando um piloto de carro começa, então nenhum piloto ligado muda agora.
+            () => _pilotoLigado ? AvisoDeValerSoDepois().Trim() : null);
         }
 
         /// <summary>

@@ -99,6 +99,8 @@ Ao andar, o menu toca os mesmos sons dos menus do GTA. Pra tirar, ponha `"SonsDo
 
 Item que é uma **ação**: escolher faz na hora. Item que é um **valor**, como Vida: escolher faz o mod acompanhar, e ele fala sozinho quando o valor muda. Escolha de novo pra parar.
 
+Item que é uma **opção**, como um aviso que liga e desliga ou o estilo do piloto, já diz o valor de agora quando você passa por ele: "Aviso de cobertura: ligado". Escolher troca e diz o valor novo.
+
 ## Configuração
 
 As opções principais mudam pelos menus e ficam guardadas. O resto está em `Documentos\Rockstar Games\GTA V\ModSettings\gtaAcessivel.json`, um arquivo de texto. O README explica cada linha. Depois de mudar, aperte Ctrl+Shift+NumPad 0 no jogo.

@@ -13,8 +13,8 @@ namespace GtaAcessivel
             Aviso("Aviso de contramão", config, d => d.AvisoDeContramao, (d, forma) => d.AvisoDeContramao = forma),
             Aviso("Aviso de cruzamento", config, d => d.AvisoDeCruzamento, (d, forma) => d.AvisoDeCruzamento = forma),
             Aviso("Aviso de curva forte", config, d => d.AvisoDeCurvaForte, (d, forma) => d.AvisoDeCurvaForte = forma),
-            ItemDeMenu.Comando("Aviso de carro preso", () => AlternarCarroPreso(config()),
-                () => LigadoOuDesligado(config().Direcao.AvisarCarroPreso)));
+            ItemDeMenu.Opcao("Aviso de carro preso", () => config().Direcao.AvisarCarroPreso,
+                ligado => MudarCarroPreso(config(), ligado)));
 
         /// <summary>Escolher passa de fala pra tom, de tom pra desligado, e de volta.</summary>
         private static ItemDeMenu Aviso(string nome, Func<Configuracao> config,
@@ -29,12 +29,10 @@ namespace GtaAcessivel
             }, () => Nome(ler(config().Direcao)));
         }
 
-        private static void AlternarCarroPreso(Configuracao config)
+        private static void MudarCarroPreso(Configuracao config, bool ligado)
         {
-            config.Direcao.AvisarCarroPreso = !config.Direcao.AvisarCarroPreso;
+            config.Direcao.AvisarCarroPreso = ligado;
             config.Salvar();
-            Fala.Pedir(Texto.De("Aviso de carro preso") + ": "
-                + LigadoOuDesligado(config.Direcao.AvisarCarroPreso) + ".");
         }
 
         private static FormaDeAviso Seguinte(FormaDeAviso forma)
@@ -66,7 +64,5 @@ namespace GtaAcessivel
                 default: return Texto.De("desligado");
             }
         }
-
-        private static string LigadoOuDesligado(bool ligado) => ligado ? Texto.De("ligado") : Texto.De("desligado");
     }
 }

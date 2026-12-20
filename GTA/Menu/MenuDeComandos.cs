@@ -15,8 +15,8 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Pra onde estou virado", FalarDirecao),
             ItemDeMenu.Comando("Próximo marcador do mapa", () => PercorrerMarcadores(1)),
             ItemDeMenu.Comando("Marcador anterior do mapa", () => PercorrerMarcadores(-1)),
-            ItemDeMenu.Comando("Bipe até o destino", AlternarRastreamento, () => LigadoOuDesligado(_alvo != TipoDeAlvo.Nenhum)),
-            ItemDeMenu.Comando("Piloto automático", AlternarPilotoAutomatico, () => LigadoOuDesligado(_pilotoLigado)),
+            ItemDeMenu.Comando("Bipe até o destino", AlternarRastreamento, () => TextoDeEstado.LigadoOuDesligado(_alvo != TipoDeAlvo.Nenhum)),
+            ItemDeMenu.Comando("Piloto automático", AlternarPilotoAutomatico, () => TextoDeEstado.LigadoOuDesligado(_pilotoLigado)),
             ItemDeMenu.Comando("Piloto mais rápido", () => ComPilotoLigado(AumentarVelocidadeDoPiloto)),
             ItemDeMenu.Comando("Piloto mais devagar", () => ComPilotoLigado(DiminuirVelocidadeDoPiloto)),
             ItemDeMenu.Comando("Piloto mais alto", () => ComPilotoQueVoa(AumentarAltitudeDoPiloto)),
@@ -25,12 +25,9 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Pessoas por perto", ListarPessoasProximas),
             ItemDeMenu.Comando("Portas por perto", ListarPortasProximas),
             ItemDeMenu.Comando("Objetos por perto", ListarObjetosProximos),
-            ItemDeMenu.Comando("Radar de bipes", LigarDesligarRadar, () => LigadoOuDesligado(_config.Radar.Ligado)),
+            ItemDeMenu.Comando("Radar de bipes", LigarDesligarRadar, () => TextoDeEstado.LigadoOuDesligado(_config.Radar.Ligado)),
             ItemDeMenu.Comando("Hora e data", FalarDataEHora),
             ItemDeMenu.Comando("Recarregar configuração", RecarregarConfiguracao));
-
-        private static string LigadoOuDesligado(bool ligado) =>
-            ligado ? Texto.De("ligado") : Texto.De("desligado");
 
         // No teclado estas teclas são setas, e ficam quietas sem o piloto. No menu, quem escolhe espera resposta.
         private void ComPilotoLigado(Action acao)

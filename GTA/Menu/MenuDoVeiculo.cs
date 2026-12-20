@@ -43,7 +43,7 @@ namespace GtaAcessivel
                 return Texto.De("pegando fogo");
 
             string saude = Numeros.Porcentagem(veiculo.EngineHealth, Veiculos.SaudeCheia);
-            return (veiculo.IsEngineRunning ? Texto.De("ligado") : Texto.De("desligado")) + ", " + saude;
+            return TextoDeEstado.LigadoOuDesligado(veiculo.IsEngineRunning) + ", " + saude;
         }
 
         private static string Pneus(Vehicle veiculo)
