@@ -24,6 +24,7 @@ namespace GtaAcessivel
     /// Este arquivo tem o modo e o ciclo. O resto está separado por assunto:
     /// - DirecaoFrente.cs: o que tem à frente do carro.
     /// - DirecaoFreio.cs: freio automático, acelerador preso e os tons.
+    /// - DirecaoVibracao.cs: o controle vibra junto com os tons.
     /// - DirecaoVia.cs: o ciclo do que depende dos dados de rua do jogo.
     /// - DirecaoAvisos.cs: fora da pista, contramão, cruzamento e curva forte.
     /// - DirecaoCompleta.cs: modo Completo (faixa, velocidade e distância).
@@ -104,6 +105,7 @@ namespace GtaAcessivel
                 _assistenteAgindo = false;
                 _freioArmado = false;
                 _segurando = false;
+                PararVibracaoDaDirecao();
                 LargarDirecaoDeRe();
                 return;
             }
@@ -112,7 +114,7 @@ namespace GtaAcessivel
             DecidirFreio(tempo, velocidadeFrente);
             DecidirSegurar(distancia, velocidadeFrente);
             AplicarFreioOuSegurar(velocidadeFrente);
-            TocarTonsDoAssistente(tempo, velocidadeFrente);
+            AvisarPerigoAFrente(tempo, velocidadeFrente);
 
             TickVia(veiculo, velocidadeFrente);
         }
@@ -134,6 +136,7 @@ namespace GtaAcessivel
             _segurando = false;
             _avisouBloqueio = false;
             _testePendente = false;
+            PararVibracaoDaDirecao();
             EsquecerObstaculo();
             ZerarVia();
         }

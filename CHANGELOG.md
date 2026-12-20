@@ -95,6 +95,7 @@
 - Aviso da polícia: com estrela de procurado, a pé ou no veículo, o mod diz quantos policiais estão a até 150 metros (sem contar quem está nos helicópteros) e quantos helicópteros da polícia a até 300 ("4 policiais por perto. 1 helicóptero da polícia."), quando o número fica diferente do último dito por 2 segundos, mesmo variando no meio, e no máximo a cada 8 segundos. Opção nova "Polícia por perto" no menu "Avisos a pé", ligada de fábrica.
 - Correção: em inglês e espanhol, "à frente" e "atrás" saíam em português nas falas de direção.
 - Menu do mod: toda opção de ligar e desligar diz o estado assim que você passa por ela ("Aviso de cobertura: ligado. 3 de 8."), e escolher inverte e diz o estado novo. No menu "Avisos a pé", as opções passam a dizer "ligado" e "desligado" no lugar de "sim" e "não", como nos outros menus.
+- Assistente de direção: opção nova "Vibração do controle" no menu "Direção", desligada de fábrica. Ligada, o controle vibra junto com os três tons do assistente, mesmo com os tons desligados: toque curto e leve pra algo à frente, mais forte quanto mais perto; toque firme pra frear agora, mais forte e mais rápido quanto mais perto; tremor longo e fraco quando o mod segura o acelerador. Só vibra se a última coisa que você mexeu foi o controle; ligar pelo teclado avisa isso. A vibração para quando o aviso acaba, ao dar ré, ao sair do carro, ao morrer, ser preso, trocar de personagem ou começar uma cena, e ao recarregar o mod.
 
 ## 0.1.0 (não testada no jogo)
 

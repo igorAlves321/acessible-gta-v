@@ -88,7 +88,7 @@ Pra trocar os botões, mude `Atalho` em `Controle`, no arquivo de configuração
 - **Aeronave:** altitude, altura do chão, velocidade, subida, rumo, nariz, inclinação, trem de pouso, motor, rotores e destino. Pra pousar, acompanhe a altura do chão.
 - **Combate:** inimigos por perto e os avisos de luta.
 - **Avisos a pé:** queda, água, veículo vindo, portas, itens, lugares úteis, ladeira, profundidade, dano do veículo e polícia por perto.
-- **Direção:** assistente, encostar o carro e avisos de rua.
+- **Direção:** assistente, encostar o carro, avisos de rua e vibração do controle.
 - **Piloto:** estacionar na vaga mais perto, engatar o reboque mais perto, estilo do piloto de carro e por onde ele passa.
 - **Teleporte:** waypoint, marcador, casa, loja de armas, oficina, hospital e outros.
 - **Criar veículo:** escolha a categoria e depois o modelo.

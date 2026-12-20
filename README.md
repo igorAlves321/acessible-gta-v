@@ -264,6 +264,8 @@ Quando ele freia sozinho, fala "Freio automático".
 
 No Assistivo e no Completo, o mod também avisa quando você sai da pista, entra na contramão, chega num cruzamento, vai rápido demais pra uma curva forte (só no Assistivo) ou acelera sem sair do lugar. No menu Direção, cada aviso de rua pode ser fala, tom ou desligado; o de carro preso liga e desliga.
 
+**Vibração do controle**, no menu Direção (vem desligada), faz o controle vibrar junto com os três tons: toque leve pra algo à frente, toque firme pra frear agora, tremor longo pro acelerador segurado. Quanto mais perto da batida, mais forte. Só vibra se você está jogando no controle.
+
 No **Completo**, você acelera e o mod segura o carro na faixa, reduz antes das curvas e mantém distância do carro da frente. Mexeu no volante, o controle é seu na hora. Se o mod não souber onde está a faixa, ele solta o volante e avisa. Nos cruzamentos, quem escolhe o caminho é você. Com o menu de pausa aberto, o tempo para e o carro também.
 
 **Encostar o carro**, no menu Direção, reduz na sua faixa e depois para o carro na beira direita da pista. Freio ou volante cancela. Na contramão ele não encosta.
@@ -426,6 +428,7 @@ O `gtaAcessivel.json` fica assim:
     "AvisoDeCruzamento": "Fala",
     "AvisoDeCurvaForte": "Fala",
     "AvisarCarroPreso": true,
+    "VibracaoDoControle": false,
     "ForcaDoVolante": 1.0,
     "SegundosAteOCarroDaFrente": 1.6
   },
@@ -475,7 +478,7 @@ O `gtaAcessivel.json` fica assim:
 - **LimiteDeItensNasListas:** quantos itens cada lista lê no máximo.
 - **DetalharListasDeProximidade:** com `true`, as listas dizem o que pessoas e veículos estão fazendo (andando, dirigindo, parado, velocidade, quantas pessoas dentro, sirene) e se a porta está aberta, fechada ou trancada.
 - **ModoDoAssistenteDeDirecao:** `Desligado`, `Assistivo` ou `Completo`.
-- **Direcao:** cada `AvisoDe...` pode ser `Fala`, `Tom` ou `Desligado`. `ForcaDoVolante` é o quanto o modo Completo corrige o volante, de 0 a 2. `SegundosAteOCarroDaFrente` é a distância que ele mantém, de 0,5 a 5 segundos.
+- **Direcao:** cada `AvisoDe...` pode ser `Fala`, `Tom` ou `Desligado`. `ForcaDoVolante` é o quanto o modo Completo corrige o volante, de 0 a 2. `SegundosAteOCarroDaFrente` é a distância que ele mantém, de 0,5 a 5 segundos. `VibracaoDoControle` faz o controle vibrar junto com os tons do assistente.
 - **TonsDoAssistenteDeDirecao:** com `false`, os três tons do assistente param. A fala continua.
 - **VolumeDosTonsDoAssistente:** de 0 a 1.
 - **SegurarAceleradorColadoEmObstaculo:** com `false`, o assistente não segura o carro parado perto de um obstáculo.
