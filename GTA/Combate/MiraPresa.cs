@@ -28,6 +28,9 @@ namespace GtaAcessivel
         private const float AnguloMaximo = 90f; // graus
         private const int CandidatosPorBusca = 5;
 
+        // Vetor mais curto que isso não tem direção: a pessoa está dentro da câmera.
+        private const float TamanhoMinimo = 0.0001f;
+
         /// <summary>Com a parte escolhida atrás de um carro, a primeira destas que aparecer: o peito é mais fácil de acertar.</summary>
         private static readonly int[] PartesDeReserva = { ParteDoCorpo.Peito, ParteDoCorpo.Cabeca };
 
@@ -169,9 +172,21 @@ namespace GtaAcessivel
 
         private static Vector3 Peito(Ped pessoa) => pessoa.Bones[Bone.SkelSpine3].Position;
 
+        /// <summary>
+        /// Graus entre o centro da tela e o peito da pessoa. A conta é feita aqui, com o
+        /// cosseno limitado a [-1, 1]: com a mira bem em cima, o arredondamento passa
+        /// de 1, o arco-cosseno dá NaN, e quem está na mira sairia da lista.
+        /// </summary>
         private static float AnguloDoCentro(Ped pessoa)
         {
-            return Vector3.Angle(GameplayCamera.Direction, Peito(pessoa) - GameplayCamera.Position);
+            Vector3 centro = GameplayCamera.Direction;
+            Vector3 ateOPeito = Peito(pessoa) - GameplayCamera.Position;
+            float tamanhos = centro.Length() * ateOPeito.Length();
+            if (tamanhos < TamanhoMinimo)
+                return 0f;
+
+            float cosseno = Numeros.Limitar(Vector3.Dot(centro, ateOPeito) / tamanhos, -1f, 1f);
+            return Graus(Math.Acos(cosseno));
         }
 
         /// <summary>
