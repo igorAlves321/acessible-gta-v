@@ -10,11 +10,14 @@ namespace GtaAcessivel
     /// </summary>
     internal sealed class VigiaDeDanoDoVeiculo
     {
+        // Frações da saúde de cada parte em que o aviso é dito.
+        private static readonly float[] LimitesDoVeiculo = { 0.75f, 0.5f, 0.25f, 0.1f };
+
         private sealed class Parte
         {
             public readonly string Nome;
             public readonly Func<Vehicle, float> Saude;
-            public readonly FaixasDeDano Faixas = new FaixasDeDano();
+            public readonly FaixasDeDano Faixas = new FaixasDeDano(LimitesDoVeiculo);
 
             public Parte(string nome, Func<Vehicle, float> saude)
             {

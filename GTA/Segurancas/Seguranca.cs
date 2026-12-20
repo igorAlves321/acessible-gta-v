@@ -28,13 +28,17 @@ namespace GtaAcessivel
         private const float LongeProPosto = 15f;
         private const int SemPrazo = -1;
 
+        private readonly JeitoDeLutar _jeito;
         private bool _defende = true;
+        private EstiloDeCombate _estilo = EstiloDeCombate.Equilibrado;
         private Vector3? _posto;
 
+        /// <summary>Chame logo depois de criar a pessoa: o jeito de lutar que o jogo deu a ela é guardado aqui.</summary>
         public Seguranca(Ped pessoa, int numero)
         {
             Pessoa = pessoa;
             Numero = numero;
+            _jeito = new JeitoDeLutar(pessoa);
         }
 
         public Ped Pessoa { get; }
@@ -49,10 +53,16 @@ namespace GtaAcessivel
 
         public VigiaDeAtraso Atraso { get; } = new VigiaDeAtraso();
 
+        /// <summary>Em que faixa a vida estava na última leitura. A cura sobe sem aviso.</summary>
+        public FaixasDeDano FaixasDaVida { get; } = AvisoDeVida.NovasFaixas();
+
         /// <summary>Foi mandado pra um lugar e ainda não chegou.</summary>
         public bool ACaminho { get; private set; }
 
         public bool Vivo => Pessoa.Exists() && !Pessoa.IsDead;
+
+        /// <summary>Mandado cessar fogo: acompanha sem lutar, mesmo com "Defender" ligado.</summary>
+        public bool SegurandoFogo { get; private set; }
 
         public static string NomeDoNumero(int numero) => numero == NumeroDoMordomo
             ? Texto.De("Mordomo")
@@ -65,6 +75,7 @@ namespace GtaAcessivel
             ACaminho = false;
             Atraso.Zerar();
             AplicarDefesa();
+            AplicarEstilo();
             Pessoa.Task.ClearAll();
 
             int grupoDoJogador = Function.Call<int>(Hash.GET_PLAYER_GROUP, Game.Player);
@@ -80,6 +91,7 @@ namespace GtaAcessivel
             ACaminho = false;
             Atraso.Zerar();
             Pessoa.LeaveGroup();
+            AplicarEstilo();
 
             if (Pessoa.IsInVehicle())
                 Pessoa.Task.LeaveVehicle();
@@ -111,6 +123,32 @@ namespace GtaAcessivel
             Atraso.Zerar();
             Pessoa.LeaveGroup();
             Pessoa.BlockPermanentEvents = true;
+            AplicarEstilo();
+        }
+
+        /// <summary>Para de lutar e volta a seguir o jogador, sem reagir a tiro até VoltarADefender.</summary>
+        public void CessarFogo()
+        {
+            SegurandoFogo = true;
+            Seguir();
+        }
+
+        /// <summary>Desfaz o cessar-fogo: volta a reagir como a opção "Defender" manda.</summary>
+        public void VoltarADefender()
+        {
+            if (!SegurandoFogo)
+                return;
+
+            SegurandoFogo = false;
+            if (Ordem != OrdemDoSeguranca.EmServico)
+                AplicarDefesa();
+        }
+
+        /// <summary>Guarda o estilo e põe na pessoa, conforme a ordem de agora: só quem segue fica colado no jogador.</summary>
+        public void MudarEstilo(EstiloDeCombate estilo)
+        {
+            _estilo = estilo;
+            AplicarEstilo();
         }
 
         public void Defender(bool defende)
@@ -177,6 +215,8 @@ namespace GtaAcessivel
             return Texto.De("{0}, vida {1}, {2}", Nome, Pessoas.Vida(Pessoa), lugar) + situacao;
         }
 
-        private void AplicarDefesa() => Pessoa.BlockPermanentEvents = !_defende;
+        private void AplicarEstilo() => _jeito.Aplicar(_estilo, Ordem == OrdemDoSeguranca.Seguir);
+
+        private void AplicarDefesa() => Pessoa.BlockPermanentEvents = !_defende || SegurandoFogo;
     }
 }

@@ -6,8 +6,9 @@ namespace GtaAcessivel
     public static class MenuDoCombate
     {
         /// <param name="opcoes">Lida a cada uso, porque recarregar a configuração troca o objeto.</param>
+        /// <param name="aplicarAjudas">Põe ou tira na hora as ajudas (munição infinita, invencível, polícia).</param>
         public static MenuFalado Criar(Func<string> inimigos, Func<string> maisProximo, Func<string> cobertura,
-            Func<ConfiguracaoDoCombate> opcoes, Action salvar)
+            Func<ConfiguracaoDoCombate> opcoes, Action salvar, Action aplicarAjudas)
         {
             ItemDeMenu Opcao(string nome, Func<ConfiguracaoDoCombate, bool> ler, Action<ConfiguracaoDoCombate, bool> mudar)
             {
@@ -15,6 +16,15 @@ namespace GtaAcessivel
                 {
                     mudar(opcoes(), ligado);
                     salvar();
+                });
+            }
+
+            ItemDeMenu Ajuda(string nome, Func<ConfiguracaoDoCombate, bool> ler, Action<ConfiguracaoDoCombate, bool> mudar)
+            {
+                return Opcao(nome, ler, (c, ligado) =>
+                {
+                    mudar(c, ligado);
+                    aplicarAjudas();
                 });
             }
 
@@ -29,7 +39,11 @@ namespace GtaAcessivel
                 Opcao("Trocar a parte do corpo mirada", c => c.TrocarParteDoCorpo, (c, ligado) => c.TrocarParteDoCorpo = ligado),
                 Opcao("Aviso de cobertura", c => c.AvisarCobertura, (c, ligado) => c.AvisarCobertura = ligado),
                 Opcao("Som de acerto", c => c.TonsDeAcerto, (c, ligado) => c.TonsDeAcerto = ligado),
-                Opcao("Aviso de munição", c => c.AvisarMunicao, (c, ligado) => c.AvisarMunicao = ligado));
+                Opcao("Aviso de munição", c => c.AvisarMunicao, (c, ligado) => c.AvisarMunicao = ligado),
+                Opcao("Tom da inclinação da mira", c => c.TomDaInclinacao, (c, ligado) => c.TomDaInclinacao = ligado),
+                Ajuda("Munição infinita", c => c.MunicaoInfinita, (c, ligado) => c.MunicaoInfinita = ligado),
+                Ajuda("Jogador invencível", c => c.JogadorInvencivel, (c, ligado) => c.JogadorInvencivel = ligado),
+                Ajuda("Polícia ignora você", c => c.PoliciaIgnora, (c, ligado) => c.PoliciaIgnora = ligado));
         }
     }
 
@@ -39,7 +53,7 @@ namespace GtaAcessivel
         private static string SemLeituraDeInimigos => Texto.De("sem leitura agora");
 
         private MenuFalado CriarMenuDoCombate() => MenuDoCombate.Criar(
-            QuantosInimigos, InimigoMaisProximo, CoberturaMaisProxima, () => _config.Combate, () => _config.Salvar());
+            QuantosInimigos, InimigoMaisProximo, CoberturaMaisProxima, () => _config.Combate, () => _config.Salvar(), AplicarAjudas);
 
         private string QuantosInimigos()
         {

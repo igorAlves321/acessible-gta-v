@@ -36,6 +36,21 @@ namespace GtaAcessivel
         /// <summary>Diz a arma e a munição ao trocar, e avisa quando o pente está acabando.</summary>
         public bool AvisarMunicao { get; set; } = true;
 
+        /// <summary>
+        /// Mirando a pé, um bipe curto quando a câmera passa pra outra faixa de inclinação:
+        /// mais agudo pra cima, mais grave pra baixo. Vem desligado.
+        /// </summary>
+        public bool TomDaInclinacao { get; set; } = false;
+
+        /// <summary>Ajuda: o pente nunca esvazia. Vem desligado.</summary>
+        public bool MunicaoInfinita { get; set; } = false;
+
+        /// <summary>Ajuda: nada fere o jogador. Vem desligado.</summary>
+        public bool JogadorInvencivel { get; set; } = false;
+
+        /// <summary>Ajuda: a polícia ignora o jogador e a estrela de procurado some assim que aparece. Vem desligado.</summary>
+        public bool PoliciaIgnora { get; set; } = false;
+
         /// <summary>Volume dos sons do combate, de 0 a 1.</summary>
         public float Volume { get; set; } = 0.5f;
     }

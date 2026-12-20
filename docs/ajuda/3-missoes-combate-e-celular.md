@@ -33,9 +33,13 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 
 **Mirar sem enxergar:** no menu "Combate", ligue "Prender a mira no inimigo". Segurar o botão de mirar passa a virar a mira pro inimigo visível.
 
+**Mirar pra cima ou pra baixo:** no menu "Combate", ligue "Tom da inclinação da mira". Mirando, cada bipe é um degrau: mais agudo é mais pra cima, mais grave mais pra baixo. Ao começar a mirar, toca a nota de onde a mira está. Olhando reto pro horizonte, a nota é a do meio: decore ela, pra saber voltar. Ajuda contra quem está num telhado ou embaixo de um viaduto.
+
 **Escolher onde acertar:** com a mira presa, dê um puxão rápido no mouse, ou no analógico direito. Pra esquerda sobe pelo corpo, pra direita desce: cabeça, peito, barriga e pernas. O mod fala a parte, e o bipe é mais agudo quanto mais alto. A mira começa no peito.
 
 **Onde se proteger:** numa luta a pé, duas notas macias subindo tocam do lado de uma parede, mureta ou carro que te esconde do inimigo mais perto, e o mod diz a distância. Ande até lá e aperte Q (ou RB). No menu "Combate", "Cobertura mais próxima" repete onde ela está.
+
+**Ajudas:** no fim do menu "Combate", "Munição infinita", "Jogador invencível" e "Polícia ignora você" deixam a luta mais fácil enquanto você aprende. Vêm desligadas, continuam ligadas depois de morrer ou trocar de personagem, e escolher de novo desliga.
 
 - Q no teclado, ou RB no controle, encosta numa proteção.
 - R, ou B, recarrega. O mod avisa pente baixo.
@@ -44,15 +48,19 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 - No menu "Seguranças" você chama ajuda. Eles vão embora quando uma missão começa, a não ser que você ligue "Ficar em missões".
 - "Vão até o waypoint" manda os seguranças na frente, até 300 metros. Eles ficam lá até você dizer "Me sigam".
 - "Ataquem o alvo": mire em alguém, solte e escolha o item em até 15 segundos. Sem ninguém mirado, eles vão no inimigo mais perto.
+- "Cessar fogo": os seguranças param de atirar e voltam pra perto de você. Serve pra não piorar uma briga ou pra não acertar quem não é inimigo. Eles voltam a defender sozinhos quando o perigo passa.
 - "Mordomo, venha me buscar de carro": espere na calçada. Quando ele disser que chegou, ande até o carro (o bipe do mordomo ajuda) e você entra sozinho. Marque o waypoint antes ou depois de entrar.
 - "Mordomo, venha me buscar de helicóptero": fique num lugar aberto, longe de prédios e árvores. O barulho das hélices mostra de onde ele vem. Depois do pouso, ande até ele com o bipe do mordomo ligado.
 - Caiu na água longe da margem? "Mordomo, venha me buscar de barco". Fique boiando: ele para do seu lado e você sobe sozinho.
 - "Bipe do mordomo" toca um bipe do lado em que o mordomo está. Siga o som: mais rápido é mais perto, mais grave é atrás.
 - No mesmo menu você escolhe quantos seguranças pode ter (até 7, ou 6 se eles ficam em missões), a roupa, a arma, a formação e o colete deles.
+- "Estilo de combate": "colado em mim" mantém os seguranças do seu lado na luta, bom pra quem não enxerga onde eles estão. "Agressivo" manda eles pra cima do inimigo.
+- "Segurança 2, metade da vida" quer dizer que ele está apanhando. Em "um quarto da vida", escolha "Curar todos" antes que ele morra.
+- Perdendo seguranças demais? Ligue "Seguranças invencíveis" no mesmo menu.
 
 ## Polícia
 
-O menu "Jogador" diz quantas estrelas você tem e se a polícia perdeu você de vista. Enquanto você estiver procurado, o mod diz sozinho quantos policiais e helicópteros da polícia estão por perto quando o número muda: "4 policiais por perto. 1 helicóptero da polícia." Desliga em "Polícia por perto", no menu "Avisos a pé". Pra despistar, saia da área e fique longe dela até as estrelas sumirem. O piloto no estilo "corrida" ajuda a fugir. No menu "Funções", "Baixar nível de procurado" tira estrelas.
+O menu "Jogador" diz quantas estrelas você tem e se a polícia perdeu você de vista. Enquanto você estiver procurado, o mod diz sozinho quantos policiais e helicópteros da polícia estão por perto quando o número muda: "4 policiais por perto. 1 helicóptero da polícia." Desliga em "Polícia por perto", no menu "Avisos a pé". Pra despistar, saia da área e fique longe dela até as estrelas sumirem. O piloto no estilo "corrida" ajuda a fugir. No menu "Funções", "Baixar nível de procurado" tira estrelas. Pra polícia nem vir, ligue "Polícia ignora você" no menu "Combate".
 
 ## Tumulto
 

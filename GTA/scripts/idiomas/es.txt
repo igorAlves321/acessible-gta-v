@@ -63,6 +63,8 @@ nos avisos a pé=en los avisos a pie
 no acompanhamento do menu=en el seguimiento del menú
 no teleporte ou ao criar veículo=en el teletransporte o al crear un vehículo
 nos seguranças=en los guardaespaldas
+as ajudas do combate=las ayudas de combate
+nas ajudas do combate=en las ayudas de combate
 no bipe do mordomo=en el pitido del mayordomo
 no aviso de pessoa armada=en el aviso de persona armada
 Erro ao executar {0}.=Error al ejecutar {0}.
@@ -209,6 +211,7 @@ no combate: mira=en el combate: puntería
 no combate: cobertura=en el combate: cobertura
 no combate: som de acerto=en el combate: sonido de impacto
 no combate: munição=en el combate: munición
+no combate: inclinação da mira=en el combate: inclinación de la mira
 
 # Combate/CombateInimigos
 Nenhum inimigo por perto, mas a polícia ainda procura você.=Ningún enemigo cerca, pero la policía todavía te busca.
@@ -261,6 +264,10 @@ Trocar a parte do corpo mirada=Cambiar la parte del cuerpo apuntada
 Aviso de cobertura=Aviso de cobertura
 Som de acerto=Sonido de impacto
 Aviso de munição=Aviso de munición
+Tom da inclinação da mira=Tono de inclinación de la mira
+Munição infinita=Munición infinita
+Jogador invencível=Jugador invencible
+Polícia ignora você=La policía te ignora
 sem leitura agora=sin lectura ahora
 nenhum=ninguno
 
@@ -731,6 +738,7 @@ Não deu pra desvirar o veículo aqui.=No se pudo enderezar el vehículo aquí.
 Vida e colete cheios.=Vida y chaleco llenos.
 Você já está sem estrelas.=Ya estás sin estrellas.
 O jogo não deixa passar de {0} agora.=El juego no deja pasar de {0} ahora.
+A polícia ignora você. Desligue isso no menu Combate pra subir o procurado.=La policía te ignora. Desactívalo en el menú Combate para subir el nivel de búsqueda.
 Procurado: {0}.=Búsqueda: {0}.
 Waypoint marcado aqui. {0}.=Punto de ruta marcado aquí. {0}.
 
@@ -1085,6 +1093,9 @@ nenhum segurança=ningún guardaespaldas
 Espere, já vem um segurança.=Espera, ya viene un guardaespaldas.
 Chamando {0}.=Llamando a {0}.
 Os seguranças seguem você.=Los guardaespaldas te siguen.
+Cessar fogo. Os seguranças seguem você e voltam a defender quando o perigo passar.=Alto el fuego. Los guardaespaldas te siguen y volverán a defenderte cuando pase el peligro.
+Cessar fogo. Os seguranças seguem você.=Alto el fuego. Los guardaespaldas te siguen.
+O perigo passou. Os seguranças voltam a defender.=Pasó el peligro. Los guardaespaldas vuelven a defenderte.
 Os seguranças ficam aqui.=Los guardaespaldas se quedan aquí.
 Você está no ar. Desça primeiro.=Estás en el aire. Baja primero.
 Vida e colete dos seguranças cheios.=Vida y chaleco de los guardaespaldas llenos.
@@ -1149,9 +1160,12 @@ Me sigam=Síganme
 Fiquem aqui=Quédense aquí
 Vão até o waypoint=Vayan al punto de ruta
 Ataquem o alvo=Ataquen al objetivo
+Cessar fogo=Alto el fuego
 Trazer todos pra perto=Traer a todos cerca
 Curar todos=Curar a todos
 Defender=Defender
+Estilo de combate=Estilo de combate
+Seguranças invencíveis=Guardaespaldas invencibles
 Mordomo=Mayordomo
 Mordomo, traga meu último veículo=Mayordomo, trae mi último vehículo
 Mordomo, traga um carro novo=Mayordomo, trae un coche nuevo
@@ -1165,6 +1179,7 @@ Velocidade do mordomo=Velocidad del mayordomo
 Parar o serviço do mordomo=Parar el servicio del mayordomo
 Mandar um embora=Despedir a uno
 Mandar todos embora=Despedir a todos
+Avisar vida dos seguranças=Avisar de la vida de los guardaespaldas
 Avisar quem fica pra trás=Avisar quién se queda atrás
 Voltar sozinhos=Volver solos
 Avisar pessoa armada=Avisar de personas armadas
@@ -1182,6 +1197,11 @@ Com Ficar em missões ligado, o máximo é {0}, pra sobrar lugar pra quem a miss
 Sem espaço pra trazer {0} aqui.=No hay espacio para traer a {0} aquí.
 1 segurança perto de você.=1 guardaespaldas cerca de ti.
 {0} seguranças perto de você.={0} guardaespaldas cerca de ti.
+
+# Segurancas/AvisoDeVida
+{0}, três quartos da vida.={0}, tres cuartos de vida.
+{0}, metade da vida.={0}, mitad de vida.
+{0}, um quarto da vida.={0}, un cuarto de vida.
 
 # Segurancas/Seguranca
 Segurança {0}=Guardaespaldas {0}
@@ -1208,6 +1228,18 @@ fuzil=fusil
 em círculo=en círculo
 em linha=en línea
 solta=suelta
+
+# Segurancas/EstilosDeCombate
+agressivo=agresivo
+defensivo=defensivo
+de longe=de lejos
+colado em mim=pegado a mí
+equilibrado=equilibrado
+Avançam e chegam perto do inimigo.=Avanzan y se acercan al enemigo.
+Ficam na cobertura e não correm atrás de ninguém.=Se quedan a cubierto y no persiguen a nadie.
+Atiram de longe, sem se aproximar.=Disparan de lejos, sin acercarse.
+Lutam sem se afastar de você.=Pelean sin alejarse de ti.
+Avançam quando dá e usam cobertura.=Avanzan cuando pueden y usan cobertura.
 
 # Segurancas/AvisoDeArmados
 Arma à vista: {0}.=Arma a la vista: {0}.

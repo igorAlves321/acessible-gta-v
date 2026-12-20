@@ -19,6 +19,9 @@ namespace GtaAcessivel
         private const int EsperaPraReporMs = 10000;
         private const float VelocidadeDeParado = 2f; // m/s
 
+        // Sem inimigo por este tempo, a luta acabou mesmo, e quem cessou fogo volta a defender.
+        private const int SemPerigoPraVoltarADefenderMs = 10000;
+
         // O caminho a pé só existe perto do jogador: mais longe o jogo não carrega o chão por onde andar.
         private const float AlcanceAPe = 300f;
 
@@ -29,6 +32,7 @@ namespace GtaAcessivel
         private readonly Queue<int> _paraRepor = new Queue<int>();
         private readonly Intervalo _vigia = new Intervalo(IntervaloDaVigiaMs);
         private readonly Intervalo _reposicao = new Intervalo(EsperaPraReporMs);
+        private readonly Persistencia _semPerigo = new Persistencia();
         private readonly CriadorDeSegurancas _criador;
         private readonly EntregaDeVeiculo _entrega;
         private readonly ViagemComMordomo _viagem;
@@ -95,8 +99,9 @@ namespace GtaAcessivel
         // ------------------------------------------------------------------
 
         /// <param name="inimigos">Lido só quando precisa. Não pode conter seguranças.</param>
+        /// <param name="semPerigo">True só com uma varredura recente que não achou inimigo.</param>
         /// <param name="calado">Com o menu de pausa aberto, os avisos esperam.</param>
-        public void Tick(Func<IReadOnlyList<Ped>> inimigos, bool calado)
+        public void Tick(Func<IReadOnlyList<Ped>> inimigos, Func<bool> semPerigo, bool calado)
         {
             if (!TemOQueApagar)
                 return;
@@ -114,7 +119,11 @@ namespace GtaAcessivel
             }
 
             if (calado || Game.IsCutsceneActive)
+            {
+                // A espera pelo fim do perigo não pode contar o tempo em que ninguém olhou.
+                _semPerigo.Zerar();
                 return;
+            }
 
             _criador.Tick();
             _reuniao.Tick();
@@ -122,7 +131,10 @@ namespace GtaAcessivel
                 servico.Tick();
 
             if (_vigia.Passou(Game.GameTime))
+            {
                 Vigiar(inimigos);
+                VoltarADefenderSeOPerigoPassou(semPerigo);
+            }
         }
 
         /// <summary>
@@ -224,6 +236,29 @@ namespace GtaAcessivel
             }
         }
 
+        private void VoltarADefenderSeOPerigoPassou(Func<bool> semPerigo)
+        {
+            if (!_equipe.Todos.Any(s => s.SegurandoFogo))
+            {
+                _semPerigo.Zerar();
+                return;
+            }
+
+            if (!_semPerigo.Durou(semPerigo(), Game.GameTime, SemPerigoPraVoltarADefenderMs))
+                return;
+
+            VoltarTodosADefender();
+            if (Opcoes.Defender)
+                Fala.Pedir(Texto.De("O perigo passou. Os seguranças voltam a defender."));
+        }
+
+        /// <summary>Desfaz o cessar-fogo de todos: vem de uma ordem nova do jogador ou do fim do perigo.</summary>
+        private void VoltarTodosADefender()
+        {
+            foreach (Seguranca seguranca in _equipe.Todos.Where(s => s.Vivo))
+                seguranca.VoltarADefender();
+        }
+
         private void AvisarPerdidos()
         {
             foreach (Seguranca perdido in _equipe.RetirarPerdidos())
@@ -247,6 +282,7 @@ namespace GtaAcessivel
         private static void Acompanhar(Seguranca seguranca, Ped eu)
         {
             seguranca.ManterPosto();
+            AvisoDeVida.Conferir(seguranca, Opcoes.AvisarVida);
             if (seguranca.AcabouDeChegar())
                 Fala.Pedir(Texto.De("{0} chegou ao waypoint.", seguranca.Nome));
             if (seguranca.Ordem != OrdemDoSeguranca.Seguir)
@@ -314,13 +350,26 @@ namespace GtaAcessivel
 
         public void MandarSeguir() => ComEquipe(false, () =>
         {
+            VoltarTodosADefender();
             Livres().ForEach(s => s.Seguir());
             Fala.Pedir(Texto.De("Os seguranças seguem você."));
+        });
+
+        /// <summary>Param de atirar e voltam a seguir. A opção "Defender" fica como está.</summary>
+        public void CessarFogo() => ComEquipe(false, () =>
+        {
+            _reuniao.Cancelar();
+            _semPerigo.Zerar();
+            Livres().ForEach(s => s.CessarFogo());
+            Fala.Pedir(Opcoes.Defender
+                ? Texto.De("Cessar fogo. Os seguranças seguem você e voltam a defender quando o perigo passar.")
+                : Texto.De("Cessar fogo. Os seguranças seguem você."));
         });
 
         public void MandarFicar() => ComEquipe(true, () =>
         {
             _reuniao.Cancelar();
+            VoltarTodosADefender();
             Livres().ForEach(s => s.Ficar());
             Fala.Pedir(Texto.De("Os seguranças ficam aqui."));
         });
@@ -340,6 +389,7 @@ namespace GtaAcessivel
             }
 
             _reuniao.Cancelar();
+            VoltarTodosADefender();
             List<Seguranca> livres = Livres();
             livres.ForEach(s => s.IrPara(destino.Value));
             string posicao = TextoDePosicao.NoChaoAte(destino.Value);
@@ -358,6 +408,7 @@ namespace GtaAcessivel
             }
 
             _reuniao.Cancelar();
+            VoltarTodosADefender();
             List<Seguranca> livres = Livres();
             livres.ForEach(s => s.Atacar(alvo));
             string quem = _quemE(alvo) + ", " + TextoDePosicao.DoJogadorAte(alvo.Position);
@@ -403,6 +454,20 @@ namespace GtaAcessivel
         {
             foreach (Seguranca seguranca in _equipe.Todos.Where(s => s.Vivo))
                 EquipamentoDosSegurancas.Armar(seguranca.Pessoa, Opcoes.Arma);
+        }
+
+        /// <summary>Passa o estilo de combate escolhido pra quem já está na equipe.</summary>
+        public void AplicarEstilo()
+        {
+            foreach (Seguranca seguranca in _equipe.Todos.Where(s => s.Vivo))
+                seguranca.MudarEstilo(Opcoes.Estilo);
+        }
+
+        /// <summary>Liga ou desliga a opção "Seguranças invencíveis" em quem já está na equipe.</summary>
+        public void AplicarInvencibilidade()
+        {
+            foreach (Seguranca seguranca in _equipe.Todos.Where(s => s.Vivo))
+                seguranca.Pessoa.IsInvincible = Opcoes.Invenciveis;
         }
 
         /// <summary>Passa a opção "Defender" pra quem já está na equipe.</summary>

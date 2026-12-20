@@ -63,6 +63,8 @@ nos avisos a pé=in the on-foot alerts
 no acompanhamento do menu=while tracking a menu item
 no teleporte ou ao criar veículo=while teleporting or creating a vehicle
 nos seguranças=in the bodyguards
+as ajudas do combate=the combat helpers
+nas ajudas do combate=in the combat helpers
 no bipe do mordomo=in the butler beacon
 no aviso de pessoa armada=in the armed person warning
 Erro ao executar {0}.=Error running {0}.
@@ -209,6 +211,7 @@ no combate: mira=in combat: aim
 no combate: cobertura=in combat: cover
 no combate: som de acerto=in combat: hit sound
 no combate: munição=in combat: ammo
+no combate: inclinação da mira=in combat: aim tilt
 
 # Combate/CombateInimigos
 Nenhum inimigo por perto, mas a polícia ainda procura você.=No enemies nearby, but the police are still looking for you.
@@ -261,6 +264,10 @@ Trocar a parte do corpo mirada=Change the body part aimed at
 Aviso de cobertura=Cover alert
 Som de acerto=Hit sound
 Aviso de munição=Ammo alert
+Tom da inclinação da mira=Aim tilt tone
+Munição infinita=Infinite ammo
+Jogador invencível=Invincible player
+Polícia ignora você=Police ignore you
 sem leitura agora=no reading right now
 nenhum=none
 
@@ -731,6 +738,7 @@ Não deu pra desvirar o veículo aqui.=Could not flip the vehicle here.
 Vida e colete cheios.=Health and armor full.
 Você já está sem estrelas.=You already have no stars.
 O jogo não deixa passar de {0} agora.=The game won't go above {0} right now.
+A polícia ignora você. Desligue isso no menu Combate pra subir o procurado.=The police ignore you. Turn that off in the Combat menu to raise your wanted level.
 Procurado: {0}.=Wanted: {0}.
 Waypoint marcado aqui. {0}.=Waypoint set here. {0}.
 
@@ -1085,6 +1093,9 @@ nenhum segurança=no bodyguards
 Espere, já vem um segurança.=Wait, a bodyguard is already coming.
 Chamando {0}.=Calling {0}.
 Os seguranças seguem você.=The bodyguards are following you.
+Cessar fogo. Os seguranças seguem você e voltam a defender quando o perigo passar.=Cease fire. The bodyguards follow you and will defend again once the danger is over.
+Cessar fogo. Os seguranças seguem você.=Cease fire. The bodyguards follow you.
+O perigo passou. Os seguranças voltam a defender.=The danger is over. The bodyguards are defending again.
 Os seguranças ficam aqui.=The bodyguards are staying here.
 Você está no ar. Desça primeiro.=You are in the air. Come down first.
 Vida e colete dos seguranças cheios.=Bodyguards' health and armor full.
@@ -1149,9 +1160,12 @@ Me sigam=Follow me
 Fiquem aqui=Stay here
 Vão até o waypoint=Go to the waypoint
 Ataquem o alvo=Attack the target
+Cessar fogo=Cease fire
 Trazer todos pra perto=Bring everyone close
 Curar todos=Heal everyone
 Defender=Defend me
+Estilo de combate=Combat style
+Seguranças invencíveis=Invincible bodyguards
 Mordomo=Butler
 Mordomo, traga meu último veículo=Butler, bring my last vehicle
 Mordomo, traga um carro novo=Butler, bring a new car
@@ -1165,6 +1179,7 @@ Velocidade do mordomo=Butler's speed
 Parar o serviço do mordomo=Stop the butler's job
 Mandar um embora=Send one away
 Mandar todos embora=Send everyone away
+Avisar vida dos seguranças=Warn about bodyguards' health
 Avisar quem fica pra trás=Say who falls behind
 Voltar sozinhos=Come back on their own
 Avisar pessoa armada=Warn about armed people
@@ -1182,6 +1197,11 @@ Com Ficar em missões ligado, o máximo é {0}, pra sobrar lugar pra quem a miss
 Sem espaço pra trazer {0} aqui.=No space to bring {0} here.
 1 segurança perto de você.=1 bodyguard close to you.
 {0} seguranças perto de você.={0} bodyguards close to you.
+
+# Segurancas/AvisoDeVida
+{0}, três quartos da vida.={0}, three quarters health.
+{0}, metade da vida.={0}, half health.
+{0}, um quarto da vida.={0}, a quarter health.
 
 # Segurancas/Seguranca
 Segurança {0}=Bodyguard {0}
@@ -1208,6 +1228,18 @@ fuzil=rifle
 em círculo=in a circle
 em linha=in a line
 solta=loose
+
+# Segurancas/EstilosDeCombate
+agressivo=aggressive
+defensivo=defensive
+de longe=from a distance
+colado em mim=close to me
+equilibrado=balanced
+Avançam e chegam perto do inimigo.=They advance and get close to the enemy.
+Ficam na cobertura e não correm atrás de ninguém.=They stay in cover and don't chase anyone.
+Atiram de longe, sem se aproximar.=They shoot from a distance, without getting closer.
+Lutam sem se afastar de você.=They fight without leaving your side.
+Avançam quando dá e usam cobertura.=They advance when they can and use cover.
 
 # Segurancas/AvisoDeArmados
 Arma à vista: {0}.=Weapon in sight: {0}.

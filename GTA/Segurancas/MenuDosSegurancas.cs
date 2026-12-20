@@ -17,12 +17,24 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Fiquem aqui", central.MandarFicar),
             ItemDeMenu.Comando("Vão até o waypoint", central.MandarAoWaypoint),
             ItemDeMenu.Comando("Ataquem o alvo", central.AtacarOAlvo),
+            ItemDeMenu.Comando("Cessar fogo", central.CessarFogo),
             ItemDeMenu.Comando("Trazer todos pra perto", central.TrazerPraPerto),
             ItemDeMenu.Comando("Curar todos", central.Curar),
             Opcao("Defender", () => Opcoes.Defender, valor =>
             {
                 Opcoes.Defender = valor;
                 central.AplicarDefesa();
+            }),
+            ItemDeMenu.Escolha("Estilo de combate", () => Opcoes.Estilo, valor =>
+            {
+                Opcoes.Estilo = valor;
+                Configuracao.Atual.Salvar();
+                central.AplicarEstilo();
+            }, EstilosDeCombate.Nome, () => EstilosDeCombate.Explicar(Opcoes.Estilo)),
+            Opcao("Seguranças invencíveis", () => Opcoes.Invenciveis, valor =>
+            {
+                Opcoes.Invenciveis = valor;
+                central.AplicarInvencibilidade();
             }),
             ItemDeMenu.Comando("Limite de seguranças", TrocarLimite, () => Opcoes.LimiteValido.ToString()),
             Escolha("Roupa dos seguranças", () => Opcoes.Modelo, valor => Opcoes.Modelo = valor,
@@ -57,6 +69,7 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Mandar um embora", central.MandarUmEmbora),
             ItemDeMenu.Comando("Mandar todos embora", central.MandarTodosEmbora),
             Opcao("Avisar pessoa armada", () => Opcoes.AvisarArmados, valor => Opcoes.AvisarArmados = valor),
+            Opcao("Avisar vida dos seguranças", () => Opcoes.AvisarVida, valor => Opcoes.AvisarVida = valor),
             Opcao("Avisar quem fica pra trás", () => Opcoes.AvisarDistancia, valor => Opcoes.AvisarDistancia = valor),
             Opcao("Voltar sozinhos", () => Opcoes.VoltarSozinhos, valor => Opcoes.VoltarSozinhos = valor),
             Opcao("Ficar em missões", () => Opcoes.FicarEmMissoes, valor => Opcoes.FicarEmMissoes = valor));

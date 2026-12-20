@@ -164,7 +164,9 @@ Estalo agudo é acerto, estalo com uma nota mais aguda é tiro na cabeça, e tr�
 
 Ao trocar de arma, ele fala o nome e a munição, e avisa pente baixo, pente vazio e fim da munição.
 
-No menu "Combate" você consulta os inimigos e liga ou desliga cada aviso. "Prender a mira no inimigo" vem desligado: ligado, segurar o botão de mirar vira a mira pro inimigo visível mais perto do centro. Só funciona a pé e com arma de fogo.
+No menu "Combate" você consulta os inimigos e liga ou desliga cada aviso. "Prender a mira no inimigo" vem desligado: ligado, segurar o botão de mirar vira a mira pro inimigo visível mais perto do centro. Só funciona a pé e com arma de fogo. "Tom da inclinação da mira", também desligado, toca um bipe curto mirando a pé cada vez que a câmera sobe ou desce uns 10 graus: mais agudo pra cima, mais grave pra baixo, e a nota do meio no horizonte.
+
+No fim do menu "Combate" ficam três ajudas, desligadas de fábrica: "Munição infinita", "Jogador invencível" e "Polícia ignora você" (a estrela de procurado some assim que aparece). Elas continuam depois de morrer e de trocar de personagem, e são desfeitas ao desligar.
 
 Com a mira presa, dê um puxão rápido no mouse (ou no analógico direito) pra trocar a parte do corpo mirada: pra esquerda sobe, pra direita desce, dando a volta. As partes são cabeça, peito, barriga e pernas, e o mod fala o nome com um bipe mais agudo quanto mais alto. Começa no peito, e a escolha vale pros próximos alvos. Se um carro esconde a parte escolhida, a mira vai pro peito ou pra cabeça até ela aparecer, e o mod diz onde está mirando ("Pernas, atrás de um veículo. Mirando: peito."). Dá pra desligar no menu com "Trocar a parte do corpo mirada".
 
@@ -193,9 +195,11 @@ No menu "Seguranças" você chama até 3 seguranças (dá pra mudar no item "Lim
 
 Com "Vão até o waypoint", eles correm até o waypoint, se ele estiver a até 300 metros, e ficam de guarda lá; cada um avisa quando chega. "Me sigam" chama de volta.
 
-"Ataquem o alvo" manda todos atacarem quem você mirou por último (vale por 15 segundos depois de soltar a mira) ou, sem ninguém mirado, o inimigo mais perto. Policial só é atacado se você mirou nele.
+"Ataquem o alvo" manda todos atacarem quem você mirou por último (vale por 15 segundos depois de soltar a mira) ou, sem ninguém mirado, o inimigo mais perto. Policial só é atacado se você mirou nele. "Cessar fogo" faz todos pararem de atirar e voltarem a seguir você; eles voltam a defender na próxima ordem ou depois de uns 10 segundos sem inimigo, e o mod avisa.
 
 No mesmo menu você escolhe a roupa, a arma, a formação em que eles andam atrás de você (solta, em círculo ou em linha) e o colete com que eles chegam. A arma e a formação mudam na hora; a roupa vale pra quem você chamar depois.
+
+"Estilo de combate" muda o jeito de lutar, na hora: equilibrado (o de fábrica, o do próprio jogo), agressivo (avançam e chegam perto do inimigo), defensivo (ficam na cobertura), de longe (atiram sem se aproximar) ou colado em mim (lutam sem sair de perto de você, enquanto seguem você). "Seguranças invencíveis", desligada de fábrica, faz nada ferir nenhum deles.
 
 Longe de um carro, escolha "Mordomo, venha me buscar de carro": ele vem com um carro novo até a rua mais perto de você, buzina e diz onde parou. Chegue a uns 6 metros e você entra sozinho, de passageiro. Com um waypoint marcado, ele leva você até lá.
 
@@ -207,7 +211,7 @@ Pra achar o mordomo, ligue "Bipe do mordomo": um bipe curto, que sobe de nota, s
 
 Com ou sem seguranças, o mod avisa quem sacou arma de fogo a até 30 metros, antes de atirar: "Arma à vista: Homem, 12 metros, à direita". Companheiros de missão não contam, nem a polícia quando você está procurado. Desliga em "Avisar pessoa armada", no mesmo menu.
 
-O item "Equipe" diz onde cada um está e quanta vida tem. Os seguranças vão embora se você morre, é preso, troca de personagem ou começa uma missão. A opção "Ficar em missões" muda o caso das missões. O carro novo que o mordomo trouxe some junto com ele, a não ser que você esteja dentro.
+O item "Equipe" diz onde cada um está e quanta vida tem. Na luta, o mod avisa quando a vida de um deles cai pra três quartos, metade e um quarto ("Segurança 2, metade da vida"); desliga em "Avisar vida dos seguranças". Os seguranças vão embora se você morre, é preso, troca de personagem ou começa uma missão. A opção "Ficar em missões" muda o caso das missões. O carro novo que o mordomo trouxe some junto com ele, a não ser que você esteja dentro.
 
 O radar bipa os seguranças como pessoas, porque eles ocupam espaço de verdade.
 
@@ -470,6 +474,10 @@ O `gtaAcessivel.json` fica assim:
     "AvisarCobertura": true,
     "TonsDeAcerto": true,
     "AvisarMunicao": true,
+    "TomDaInclinacao": false,
+    "MunicaoInfinita": false,
+    "JogadorInvencivel": false,
+    "PoliciaIgnora": false,
     "Volume": 0.5
   },
   "Direcao": {
@@ -509,6 +517,9 @@ O `gtaAcessivel.json` fica assim:
     "Formacao": "Solta",
     "Colete": 100,
     "Defender": true,
+    "Estilo": "Equilibrado",
+    "Invenciveis": false,
+    "AvisarVida": true,
     "AvisarDistancia": true,
     "VoltarSozinhos": false,
     "FicarEmMissoes": false,
@@ -549,9 +560,9 @@ O `gtaAcessivel.json` fica assim:
 - **SonsDosMenus:** com `false`, o menu do mod não toca os sons do jogo.
 - **Controle:** `Ligado: false` desliga o menu pelo controle. `Atalho` são os botões que abrem o menu do mod. Segure o primeiro e aperte o outro. Valem R1, R2, R3, L1, L2, L3, A, B, X, Y e os nomes do Xbox (RB, RT, RS, LB, LT, LS).
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
-- **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. O resto liga e desliga cada aviso, e também está no menu.
+- **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. `TomDaInclinacao` toca um bipe mirando a pé quando a câmera sobe ou desce uma faixa (mais agudo pra cima). `MunicaoInfinita`, `JogadorInvencivel` e `PoliciaIgnora` são as ajudas do fim do menu. O resto liga e desliga cada aviso, e também está no menu.
 - **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `VolumeDosTons` vai de 0 a 1. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
-- **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
+- **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `Estilo` é o jeito de lutar: `Equilibrado`, `Agressivo`, `Defensivo`, `DeLonge` ou `ColadoEmMim`. `Invenciveis` faz nada ferir os seguranças. `AvisarVida` fala quando a vida de um deles cai pra três quartos, metade e um quarto. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
 - **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1. `MinutosEntreIncendios` é a espera entre um incêndio no mato e o próximo, de 1 a 60.
 - **Voos:** `JogadorPilota` com `true` põe você no banco do piloto nos voos de avião.
 - **Extras, tumulto:** `QuemBrigaNoTumulto` é `SoCivis` (o padrão), `CivisEGangues`, `CivisEPolicia` ou `Todos`. Também está no menu "Extras". `IntensidadeDoTumulto` é `Calma` (o padrão) ou `Empenhada`. `PoliciaNoTumulto` é `Nenhuma` (o padrão), `VemAoLocal` ou `PrendeBrigoes`.

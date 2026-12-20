@@ -47,6 +47,7 @@ namespace GtaAcessivel
         {
             return seguranca.Vivo
                 && seguranca.Ordem != OrdemDoSeguranca.EmServico
+                && !seguranca.SegurandoFogo
                 && !seguranca.Pessoa.IsInCombat
                 && seguranca.Pessoa.Position.DistanceTo(alvo.Position) <= AlcanceDaDefesa;
         }

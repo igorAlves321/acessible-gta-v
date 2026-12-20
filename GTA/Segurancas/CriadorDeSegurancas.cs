@@ -9,13 +9,6 @@ namespace GtaAcessivel
     {
         private const int Pontaria = 60; // de 0 a 100
 
-        // Números de SET_PED_COMBAT_ATTRIBUTES.
-        private const int PodeUsarCobertura = 0;
-        private const int PodeAtirarDoVeiculo = 2;
-        private const int PodeSairDoVeiculo = 3;
-        private const int SempreLuta = 5;
-        private const int LutaDesarmadoContraArmado = 46;
-
         private readonly EquipeDeSegurancas _equipe;
         private readonly FormacaoDaEquipe _formacao;
         private CargaDeModelo _carga;
@@ -86,6 +79,7 @@ namespace GtaAcessivel
             Preparar(pessoa);
             novo.Curar(Opcoes.ColeteValido);
             novo.Defender(Opcoes.Defender);
+            novo.MudarEstilo(Opcoes.Estilo);
             novo.Seguir();
             _formacao.Aplicar(Opcoes.Formacao);
             Fala.Pedir(Texto.De("{0} com você, {1}.", novo.Nome, TextoDePosicao.NoChaoAte(pessoa.Position)));
@@ -99,21 +93,17 @@ namespace GtaAcessivel
             pessoa.CanSufferCriticalHits = false;
             pessoa.DropsEquippedWeaponOnDeath = false;
             pessoa.CanBeDraggedOutOfVehicle = false;
+            pessoa.IsInvincible = Opcoes.Invenciveis;
 
             Function.Call(Hash.SET_PED_FLEE_ATTRIBUTES, pessoa, 0, false);
-            MudarJeitoDeLutar(pessoa, PodeUsarCobertura, true);
-            MudarJeitoDeLutar(pessoa, PodeAtirarDoVeiculo, true);
-            MudarJeitoDeLutar(pessoa, PodeSairDoVeiculo, false);
-            MudarJeitoDeLutar(pessoa, SempreLuta, true);
-            MudarJeitoDeLutar(pessoa, LutaDesarmadoContraArmado, true);
+            AtributosDeCombate.Mudar(pessoa, AtributosDeCombate.PodeUsarCobertura, true);
+            AtributosDeCombate.Mudar(pessoa, AtributosDeCombate.PodeAtirarDoVeiculo, true);
+            AtributosDeCombate.Mudar(pessoa, AtributosDeCombate.PodeSairDoVeiculo, false);
+            AtributosDeCombate.Mudar(pessoa, AtributosDeCombate.SempreLuta, true);
+            AtributosDeCombate.Mudar(pessoa, AtributosDeCombate.LutaDesarmadoContraArmado, true);
 
             // A mira automática do jogo não gruda nele.
             Function.Call(Hash.SET_PED_CAN_BE_TARGETTED_BY_PLAYER, pessoa, Game.Player, false);
-        }
-
-        private static void MudarJeitoDeLutar(Ped pessoa, int atributo, bool ligado)
-        {
-            Function.Call(Hash.SET_PED_COMBAT_ATTRIBUTES, pessoa, atributo, ligado);
         }
 
         private void Falhar(string motivo)
