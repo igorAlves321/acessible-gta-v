@@ -150,9 +150,11 @@ namespace GtaAcessivel
         public void Desfazer()
         {
             _ativo = false;
-            _policia.Desfazer();
-            _brigas.Desfazer();
-            _tiros.Zerar();
+
+            // O erro de uma parte não pode deixar as outras como o tumulto deixou.
+            Limpeza.Tentar("a polícia do tumulto", _policia.Desfazer);
+            Limpeza.Tentar("as brigas do tumulto", _brigas.Desfazer);
+            Limpeza.Tentar("o aviso de tiros do tumulto", _tiros.Zerar);
         }
 
         /// <summary>
