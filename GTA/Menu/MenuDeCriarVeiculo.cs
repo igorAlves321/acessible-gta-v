@@ -59,9 +59,11 @@ namespace GtaAcessivel
 
             // Depois das categorias, pra o índice de cada uma continuar sendo o da lista.
             itensDasCategorias.Add(ItemDeMenu.Opcao("Entrar no veículo criado",
-                () => Opcoes.EntrarNoVeiculoCriado, ligado => Gravar(o => o.EntrarNoVeiculoCriado = ligado)));
+                () => Opcoes.EntrarNoVeiculoCriado,
+                ligado => ConfiguracaoDosVeiculos.Gravar(o => o.EntrarNoVeiculoCriado = ligado)));
             itensDasCategorias.Add(ItemDeMenu.Opcao("Mordomo traz o veículo",
-                () => Opcoes.MordomoTrazOVeiculoCriado, ligado => Gravar(o => o.MordomoTrazOVeiculoCriado = ligado),
+                () => Opcoes.MordomoTrazOVeiculoCriado,
+                ligado => ConfiguracaoDosVeiculos.Gravar(o => o.MordomoTrazOVeiculoCriado = ligado),
                 LembreteDoMordomo));
 
             _grupos = new MenuDeGrupos("Criar veículo", itensDasCategorias, "Voltar às categorias", "Categorias.");
@@ -70,12 +72,6 @@ namespace GtaAcessivel
         public MenuFalado Menu => _grupos.Menu;
 
         private static ConfiguracaoDosVeiculos Opcoes => Configuracao.Atual.Veiculo;
-
-        private static void Gravar(Action<ConfiguracaoDosVeiculos> mudar)
-        {
-            mudar(Opcoes);
-            Configuracao.Atual.Salvar();
-        }
 
         private static string LembreteDoMordomo() => Opcoes.MordomoTrazOVeiculoCriado
             ? Texto.De("Precisa do mordomo, no menu Seguranças. Ele só traz carro, moto ou caminhão.")

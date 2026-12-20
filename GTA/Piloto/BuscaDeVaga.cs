@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using GTA;
 using GTA.Math;
 
@@ -53,6 +54,16 @@ namespace GtaAcessivel
         /// <summary>Folga em volta do carro, em metros, sem outro veículo, pra caber e pra sair.</summary>
         private const float FolgaEmVolta = 1.5f;
 
+        /// <summary>O que a busca viu nos pontos à frente, pra explicar a recusa.</summary>
+        private sealed class ContagemDaBusca
+        {
+            /// <summary>Pontos que caíram em rodovia.</summary>
+            public int Rodovias;
+
+            /// <summary>Pontos que caíram em rua comum.</summary>
+            public int Ruas;
+        }
+
         /// <summary>A vaga mais perto, já com a altura da rua, ou null com o motivo pronto pra falar.</summary>
         public static VagaNaRua Procurar(Vehicle veiculo, out string motivo)
         {
@@ -63,17 +74,11 @@ namespace GtaAcessivel
                 return null;
             }
 
-            Vector3 frente = Geometria.DirecaoNoChao(veiculo.ForwardVector);
-            int rodovias = 0;
-            int ruas = 0;
-            foreach (float distancia in DistanciasAFrente)
-            {
-                VagaNaRua vaga = TentarEm(veiculo, veiculo.Position + frente * distancia, frente, ref rodovias, ref ruas);
-                if (vaga != null)
-                    return vaga;
-            }
+            var contagem = new ContagemDaBusca();
+            foreach (VagaNaRua vaga in VagasAFrente(veiculo, contagem))
+                return vaga;
 
-            motivo = rodovias > 0 && ruas == 0
+            motivo = contagem.Rodovias > 0 && contagem.Ruas == 0
                 ? Texto.De("Na rodovia não estaciono. Saia dela e tente de novo.")
                 : Texto.De("Não achei vaga segura à frente. Ande mais um pouco e tente de novo.");
             return null;
@@ -89,15 +94,11 @@ namespace GtaAcessivel
             if (!LeitorDePista.TemDados(veiculo.Position))
                 return null;
 
-            Vector3 frente = Geometria.DirecaoNoChao(veiculo.ForwardVector);
-            int rodovias = 0;
-            int ruas = 0;
             VagaNaRua melhor = null;
             float menor = distanciaMaxima;
-            foreach (float distancia in DistanciasAFrente)
+            foreach (VagaNaRua vaga in VagasAFrente(veiculo, new ContagemDaBusca()))
             {
-                VagaNaRua vaga = TentarEm(veiculo, veiculo.Position + frente * distancia, frente, ref rodovias, ref ruas);
-                float ateODestino = vaga == null ? float.MaxValue : Geometria.Distancia2D(vaga.Ponto, destino);
+                float ateODestino = Geometria.Distancia2D(vaga.Ponto, destino);
                 if (ateODestino <= menor)
                 {
                     melhor = vaga;
@@ -108,9 +109,20 @@ namespace GtaAcessivel
             return melhor;
         }
 
-        /// <param name="rodovias">Quantos pontos caíram em rodovia, pra explicar a recusa.</param>
-        /// <param name="ruas">Quantos pontos caíram em rua comum.</param>
-        private static VagaNaRua TentarEm(Vehicle veiculo, Vector3 ponto, Vector3 frente, ref int rodovias, ref int ruas)
+        /// <summary>As vagas livres nos pontos à frente, da mais perto pra mais longe. Lidas só quando pedidas.</summary>
+        private static IEnumerable<VagaNaRua> VagasAFrente(Vehicle veiculo, ContagemDaBusca contagem)
+        {
+            Vector3 frente = Geometria.DirecaoNoChao(veiculo.ForwardVector);
+            foreach (float distancia in DistanciasAFrente)
+            {
+                VagaNaRua vaga = TentarEm(veiculo, veiculo.Position + frente * distancia, frente, contagem);
+                if (vaga != null)
+                    yield return vaga;
+            }
+        }
+
+        /// <summary>A vaga no ponto, ou null. Conta rodovia e rua comum pra explicar a recusa.</summary>
+        private static VagaNaRua TentarEm(Vehicle veiculo, Vector3 ponto, Vector3 frente, ContagemDaBusca contagem)
         {
             TrechoDePista trecho = LeitorDePista.TrechoMaisPerto(ponto, frente, false);
             if (trecho == null)
@@ -123,11 +135,11 @@ namespace GtaAcessivel
             LeitorDePista.Detalhar(trecho);
             if (EhRodovia(trecho))
             {
-                rodovias++;
+                contagem.Rodovias++;
                 return null;
             }
 
-            ruas++;
+            contagem.Ruas++;
             float avanco = trecho.Avanco(ponto);
             if (trecho.Sentido != SentidoDaVia.AFavor || !LongeDosCruzamentos(trecho, avanco))
                 return null;

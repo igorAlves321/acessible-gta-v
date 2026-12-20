@@ -25,9 +25,9 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Desvirar veículo", () => NoVeiculo(Desvirar)),
             ItemDeMenu.Comando("Levar o carro pra rua", levarPraRua),
             ItemDeMenu.Opcao("Rádio sempre desligado", () => Configuracao.Atual.Veiculo.RadioSempreDesligado,
-                ligado => Gravar(o => o.RadioSempreDesligado = ligado)),
+                ligado => ConfiguracaoDosVeiculos.Gravar(o => o.RadioSempreDesligado = ligado)),
             ItemDeMenu.Opcao("Veículo indestrutível", () => Configuracao.Atual.Veiculo.VeiculoIndestrutivel,
-                ligado => Gravar(o => o.VeiculoIndestrutivel = ligado), LembreteDoIndestrutivel),
+                ligado => ConfiguracaoDosVeiculos.Gravar(o => o.VeiculoIndestrutivel = ligado), LembreteDoIndestrutivel),
             ItemDeMenu.Comando("Encher vida e colete", () => SePuder(EncherVidaEColete)),
             ItemDeMenu.Comando("Subir nível de procurado", () => SePuder(() => MudarProcurado(1)), LerProcurado),
             ItemDeMenu.Comando("Baixar nível de procurado", () => SePuder(() => MudarProcurado(-1)), LerProcurado),
@@ -37,12 +37,6 @@ namespace GtaAcessivel
         private static string LembreteDoIndestrutivel() => Configuracao.Atual.Veiculo.VeiculoIndestrutivel
             ? Texto.De("Vale pro veículo em que você estiver. Fica em pausa em missões e cenas.")
             : "";
-
-        private static void Gravar(Action<ConfiguracaoDosVeiculos> mudar)
-        {
-            mudar(Configuracao.Atual.Veiculo);
-            Configuracao.Atual.Salvar();
-        }
 
         private static void SePuder(Action acao)
         {
