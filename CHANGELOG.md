@@ -68,7 +68,7 @@
 - Avisos a pé: andando, o mod diz "Subida", "Descida" ("íngreme" a partir de uns 22 graus) e "Chão plano" quando a inclinação muda e dura um pouco. Escada também conta como subida ou descida. Opção nova "Ladeira", ligada de fábrica.
 - Avisos a pé: debaixo d'água, o mod diz a profundidade ("4 metros de profundidade") a cada 2 metros que você desce ou sobe, e "Na superfície" quando você volta, se já tinha dito alguma profundidade. Opção nova "Profundidade", ligada de fábrica.
 - Aviso de dano do veículo: quando a lataria, o motor ou o tanque cai abaixo de 75%, 50%, 25% e 10%, o mod diz a parte e quanto resta ("Motor, 48%."). Entrar num veículo já batido não fala nada; o menu "Veículo" continua dizendo o estado. Opção nova "Dano do veículo" no menu "Avisos a pé", ligada de fábrica.
-- Aviso da polícia: com estrela de procurado, a pé ou no veículo, o mod diz quantos policiais estão a até 150 metros e quantos helicópteros da polícia a até 300 ("4 policiais por perto. 1 helicóptero da polícia."), quando o número fica diferente do último dito por 2 segundos, mesmo variando no meio, e no máximo a cada 8 segundos. Opção nova "Polícia por perto" no menu "Avisos a pé", ligada de fábrica.
+- Aviso da polícia: com estrela de procurado, a pé ou no veículo, o mod diz quantos policiais estão a até 150 metros (sem contar quem está nos helicópteros) e quantos helicópteros da polícia a até 300 ("4 policiais por perto. 1 helicóptero da polícia."), quando o número fica diferente do último dito por 2 segundos, mesmo variando no meio, e no máximo a cada 8 segundos. Opção nova "Polícia por perto" no menu "Avisos a pé", ligada de fábrica.
 
 ## 0.1.0 (não testada no jogo)
 

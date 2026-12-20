@@ -25,7 +25,7 @@ namespace GtaAcessivel
 
             foreach (Ped pessoa in World.GetNearbyPeds(aqui, RaioDosPoliciais))
             {
-                if (pessoa != null && pessoa.Exists() && !pessoa.IsDead && pessoa != eu && Pessoas.EhDaLei(pessoa))
+                if (EhPolicialEmTerra(pessoa, eu))
                     contagem.Policiais++;
             }
 
@@ -36,6 +36,13 @@ namespace GtaAcessivel
             }
 
             return contagem;
+        }
+
+        /// <summary>Quem está no helicóptero já conta como helicóptero, não como policial.</summary>
+        private static bool EhPolicialEmTerra(Ped pessoa, Ped eu)
+        {
+            return pessoa != null && pessoa.Exists() && !pessoa.IsDead && pessoa != eu
+                && !pessoa.IsInHeli && Pessoas.EhDaLei(pessoa);
         }
 
         private static bool EhHelicopteroDaPolicia(Vehicle veiculo)
