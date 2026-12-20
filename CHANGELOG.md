@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Com o celular na mão, P e Start do controle não abrem mais o menu de pausa por cima dele, igual ao Esc.
 - Teclas no `gtaAcessivel.json`: um número solto ("5") ou uma lista com vírgula agora é recusado como tecla inválida e anotado no log, como um nome errado. Antes virava uma tecla que ninguém escolheu.
 - Sons `.wav` do mod: se um arquivo falta na pasta `sons` ou o som não toca, o mod diz uma vez ("Falta o som alvo na pasta do mod. Veja o log." ou "Os sons do mod não vão tocar. Veja o log."), em vez de só anotar no log. Hoje nenhum recurso toca `.wav`, então isso ainda não é ouvido.
 - Marcadores escondidos: os lugares úteis (o aviso a pé e o menu de teleporte) e o "Marcador perto" do mapa do menu de pausa deixam de falar marcadores que o jogo não mostra. O mapa também deixa de falar os que só aparecem no minimapa. Por dentro, a conferência foi pro `Core` (`ExibicaoDoMarcador`).
