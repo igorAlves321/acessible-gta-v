@@ -93,6 +93,6 @@ namespace GtaAcessivel
         internal int ColeteValido => Numeros.Limitar(Colete, 0, ColeteMaximo);
 
         internal float VelocidadeDoMordomoMs =>
-            Numeros.Limitar(VelocidadeDoMordomoKmh, VelocidadeMinimaKmh, VelocidadeMaximaKmh) / 3.6f;
+            Numeros.Limitar(VelocidadeDoMordomoKmh, VelocidadeMinimaKmh, VelocidadeMaximaKmh) / TextoDeVelocidade.KmhPorMetroPorSegundo;
     }
 }
