@@ -38,9 +38,9 @@ namespace GtaAcessivel
             if (!despistou)
                 return texto;
 
-            texto += ", " + Texto.De("a polícia perdeu você de vista");
+            // Quase sumindo já quer dizer que a polícia perdeu você de vista: as duas juntas ficam longas.
             bool quaseSumindo = Function.Call<bool>(Hash.ARE_PLAYER_FLASHING_STARS_ABOUT_TO_DROP, Game.Player);
-            return quaseSumindo ? texto + ", " + Texto.De("as estrelas estão quase sumindo") : texto;
+            return texto + ", " + (quaseSumindo ? Texto.De("quase sumindo") : Texto.De("a polícia perdeu você de vista"));
         }
 
         /// <summary>O jogo não diz quanto a barra tem, só se está cheia ou em uso.</summary>

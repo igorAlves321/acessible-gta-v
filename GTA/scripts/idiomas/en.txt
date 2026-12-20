@@ -555,7 +555,7 @@ indisponível agora=unavailable right now
 em uso=in use
 cheia=full
 ainda não está cheia=not full yet
-as estrelas estão quase sumindo=the stars are about to clear
+quase sumindo=about to clear
 Quadros por segundo=Frames per second
 
 # Menu/MenuDaAeronave

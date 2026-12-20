@@ -555,7 +555,7 @@ indisponível agora=no disponible ahora
 em uso=en uso
 cheia=llena
 ainda não está cheia=todavía no está llena
-as estrelas estão quase sumindo=las estrellas están a punto de desaparecer
+quase sumindo=a punto de desaparecer
 Quadros por segundo=Fotogramas por segundo
 
 # Menu/MenuDaAeronave
