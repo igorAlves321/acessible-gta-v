@@ -29,6 +29,7 @@ namespace GtaAcessivel
         private ParteDoTick[] AvisosEmQualquerLugar => _avisosEmQualquerLugar ??= new[]
         {
             new ParteDoTick("no aviso de dano do veículo", TickDanoDoVeiculo),
+            new ParteDoTick("no aviso da polícia", TickPolicia),
         };
 
         /// <summary>Chamado a cada tick pelo ModPrincipal.</summary>

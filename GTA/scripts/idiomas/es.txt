@@ -136,6 +136,7 @@ no aviso de lugares úteis=en el aviso de lugares útiles
 no aviso de ladeira=en el aviso de pendiente
 no aviso de profundidade=en el aviso de profundidad
 no aviso de dano do veículo=en el aviso de daños del vehículo
+no aviso da polícia=en el aviso de policía
 
 # Arredores/AvisoDeChao
 O aviso de queda e água está sem resposta do jogo.=El aviso de caída y agua no recibe respuesta del juego.
@@ -145,6 +146,13 @@ Entrou em lugar fechado.=Entraste en un interior.
 Saiu do lugar fechado.=Saliste al exterior.
 Na escada de mão.=En la escalera de mano.
 Saiu da escada de mão.=Fuera de la escalera de mano.
+
+# Arredores/ContagemDaPolicia
+Nenhum policial por perto.=Ningún policía cerca.
+1 policial por perto.=1 policía cerca.
+{0} policiais por perto.={0} policías cerca.
+1 helicóptero da polícia.=1 helicóptero de la policía.
+{0} helicópteros da polícia.={0} helicópteros de la policía.
 
 # Arredores/AvisoDeProfundidade
 Na superfície.=En la superficie.
@@ -181,6 +189,7 @@ Lugares úteis=Lugares útiles
 Ladeira=Pendiente
 Profundidade=Profundidad
 Dano do veículo=Daños del vehículo
+Polícia por perto=Policía cerca
 sim=sí
 não=no
 

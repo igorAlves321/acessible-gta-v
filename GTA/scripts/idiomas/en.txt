@@ -136,6 +136,7 @@ no aviso de lugares úteis=in the useful places alert
 no aviso de ladeira=in the slope alert
 no aviso de profundidade=in the depth alert
 no aviso de dano do veículo=in the vehicle damage alert
+no aviso da polícia=in the police alert
 
 # Arredores/AvisoDeChao
 O aviso de queda e água está sem resposta do jogo.=The drop and water alert is getting no answer from the game.
@@ -145,6 +146,13 @@ Entrou em lugar fechado.=You went indoors.
 Saiu do lugar fechado.=You went outdoors.
 Na escada de mão.=On the ladder.
 Saiu da escada de mão.=Off the ladder.
+
+# Arredores/ContagemDaPolicia
+Nenhum policial por perto.=No police nearby.
+1 policial por perto.=1 police officer nearby.
+{0} policiais por perto.={0} police officers nearby.
+1 helicóptero da polícia.=1 police helicopter.
+{0} helicópteros da polícia.={0} police helicopters.
 
 # Arredores/AvisoDeProfundidade
 Na superfície.=At the surface.
@@ -181,6 +189,7 @@ Lugares úteis=Useful places
 Ladeira=Slope
 Profundidade=Depth
 Dano do veículo=Vehicle damage
+Polícia por perto=Police nearby
 sim=yes
 não=no
 
