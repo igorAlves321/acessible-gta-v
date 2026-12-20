@@ -20,7 +20,7 @@ namespace GtaAcessivel
         /// <summary>O jogador andou mais que isso: o helicóptero muda de rumo, se ainda não começou a pousar.</summary>
         private const float JogadorMudouDeLugar = 40f;
 
-        private readonly VooDoMordomo _voo = new VooDoMordomo();
+        private readonly VooDeHelicoptero _voo = new VooDeHelicoptero();
         private Vector3 _jogadorEstava;
         private bool _pousandoPraParar;
 

@@ -7,12 +7,12 @@ namespace GtaAcessivel
     internal enum FaseDoVoo { Voando, Pousando, Pousou, SemPouso }
 
     /// <summary>
-    /// O mordomo pilotando um helicóptero: voa alto até perto do ponto e pousa num
-    /// chão livre em volta (o pouso é o PousoDeHelicoptero, o mesmo do piloto
-    /// automático). Sem lugar, fica parado no ar. Não fala nada: quem usa decide o
-    /// que dizer.
+    /// Uma pessoa pilotando um helicóptero (o mordomo, o táxi): voa alto até perto
+    /// do ponto e pousa num chão livre em volta (o pouso é o PousoDeHelicoptero, o
+    /// mesmo do piloto automático). Sem lugar, fica parado no ar. Não fala nada:
+    /// quem usa decide o que dizer.
     /// </summary>
-    internal sealed class VooDoMordomo
+    internal sealed class VooDeHelicoptero
     {
         // Cruzeiro: acima do mais alto da rota, com folga pros lados.
         private const float LarguraDaRota = 100f;
@@ -75,7 +75,7 @@ namespace GtaAcessivel
         private void MudarDeFase(FaseDoVoo fase)
         {
             Fase = fase;
-            Log.Info("Voo do mordomo: " + fase + ", altitude " + _helicoptero.Position.Z.ToString("F0") + " m.");
+            Log.Info("Voo de helicóptero: " + fase + ", altitude " + _helicoptero.Position.Z.ToString("F0") + " m.");
         }
 
         private void MandarVoar()
