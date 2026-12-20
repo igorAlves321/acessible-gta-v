@@ -457,7 +457,12 @@ namespace GtaAcessivel
                     // Numa tela sem lista, o celular pode não responder, e o leitor desistiria.
                     if (agora < _proximaSelecaoEm || ChamadaSemLista)
                         break;
-                    Function.Call(Hash.BEGIN_SCALEFORM_MOVIE_METHOD, _filmeDoCelular.Handle, "GET_CURRENT_SELECTION");
+                    // Se o celular recusa a pergunta, não há o que fechar: conta como resposta perdida.
+                    if (!Function.Call<bool>(Hash.BEGIN_SCALEFORM_MOVIE_METHOD, _filmeDoCelular.Handle, "GET_CURRENT_SELECTION"))
+                    {
+                        PerderResposta(agora);
+                        break;
+                    }
                     _respostaDaSelecao = Function.Call<int>(Hash.END_SCALEFORM_MOVIE_METHOD_RETURN_VALUE);
                     _selecaoPedidaEm = agora;
                     _etapaDaSelecao = EtapaDaSelecao.EsperandoResposta;
@@ -474,26 +479,36 @@ namespace GtaAcessivel
                         if (linha >= 0 && linha != _linhaDoCelular)
                         {
                             _linhaDoCelular = linha;
-                            Log.Info($"Leitor de celular: opção {linha}, app {(_appAberto >= 0 ? AppsDoCelular[_appAberto, 0] : "tela inicial")}, estado {MemoriaDoCelular.Estado}.");
+                            Log.Info($"Leitor de celular: opção {linha}, app {(_appAberto >= 0 ? AppsDoCelular[_appAberto, 0] : "tela inicial")}, estado {EstadoProLog()}.");
                         }
                     }
                     else if (agora - _selecaoPedidaEm > TempoMaximoDaRespostaMs)
                     {
-                        _respostaDaSelecao = 0;
-                        _respostasPerdidas++;
-                        if (_respostasPerdidas >= 5)
-                        {
-                            DesistirDaSelecao("o celular parou de responder");
-                        }
-                        else
-                        {
-                            _proximaSelecaoEm = agora + 500;
-                            _etapaDaSelecao = EtapaDaSelecao.ProntaPraPedir;
-                        }
+                        PerderResposta(agora);
                     }
                     break;
             }
         }
+
+        /// <summary>A pergunta da linha focada ficou sem resposta: tenta de novo daqui a pouco, ou desiste.</summary>
+        private void PerderResposta(int agora)
+        {
+            _respostaDaSelecao = 0;
+            _respostasPerdidas++;
+            if (_respostasPerdidas >= 5)
+            {
+                DesistirDaSelecao("o celular parou de responder");
+            }
+            else
+            {
+                _proximaSelecaoEm = agora + 500;
+                _etapaDaSelecao = EtapaDaSelecao.ProntaPraPedir;
+            }
+        }
+
+        // Numa versão do jogo que o mod não conhece, o lugar do estado na memória pode ser outro.
+        private static string EstadoProLog() =>
+            MemoriaDoCelular.VersaoConhecidaDoJogo ? MemoriaDoCelular.Estado.ToString() : "desconhecido (versão do jogo)";
 
         private void DesistirDaSelecao(string motivo)
         {
