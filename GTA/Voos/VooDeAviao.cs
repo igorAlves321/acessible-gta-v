@@ -118,7 +118,7 @@ namespace GtaAcessivel
         {
             _cargaDoAviao = new CargaDeModelo(ModeloDoAviao);
             _cargaDoPiloto = _jogadorPilota ? null : new CargaDeModelo(ModeloDoPiloto);
-            _altitude = (int)Math.Ceiling(Relevo.MaisAltoNaRota(_origem.Meio, _destino.Meio, LarguraDaRota)) + FolgaDeCruzeiro;
+            CalcularAltitude(_origem.Meio);
             Log.Info("Voo de " + _origem.Nome + " pra " + _destino.Nome + ", altitude " + _altitude + " m.");
 
             Vector3 partida = _origem.Ponto(PartidaDepoisDaCabeceira);
@@ -178,6 +178,8 @@ namespace GtaAcessivel
                 ?? _destino;
             _destino = maisPerto;
             Desviado = true;
+            CalcularAltitude(Tripulacao.Aeronave.Position);
+            Log.Info("Voo desviado pra " + _destino.Nome + ", altitude " + _altitude + " m.");
             _pousosTentados = 0;
             Voar();
             Fala.Pedir(Texto.De("No ar o piloto não para. Ele vai pousar em {0}, a {1}.", _destino.NomeFalado, Falta()),
@@ -409,6 +411,12 @@ namespace GtaAcessivel
             }
 
             return AndamentoDoVoo.Seguindo;
+        }
+
+        /// <summary>Acima do mais alto entre o ponto e a pista de destino, com folga.</summary>
+        private void CalcularAltitude(Vector3 de)
+        {
+            _altitude = (int)Math.Ceiling(Relevo.MaisAltoNaRota(de, _destino.Meio, LarguraDaRota)) + FolgaDeCruzeiro;
         }
 
         private void Missao(Vector3 alvo, VehicleMissionType tipo, float raio)
