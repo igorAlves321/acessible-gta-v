@@ -14,6 +14,11 @@ namespace GtaAcessivel
         private const float NotaDaCabeca = 3600f;
         private static readonly float[] NotasDaMorte = { 1047f, 784f, 523f };
 
+        // A troca de parte do corpo: uma nota curta e macia, mais aguda quanto mais alto no corpo.
+        private const float NotaDosPes = 400f;
+        private const float NotaDaCabecaNaTroca = 1000f;
+        private const float DuracaoDaTroca = 0.06f;
+
         private const float DuracaoDoAcerto = 0.03f;
         private const float DuracaoDaCabeca = 0.07f;
         private const float DuracaoDaNotaDaMorte = 0.07f;
@@ -35,6 +40,19 @@ namespace GtaAcessivel
                 Volume = volume * (VolumeMaisLonge + (1f - VolumeMaisLonge) * Numeros.Limitar01(proximidade)),
                 Lado = lado,
                 Onda = FormaDeOnda.DenteDeSerra,
+            });
+        }
+
+        /// <param name="altura">0 = pés, 1 = cabeça.</param>
+        public static void ParteDoCorpo(float altura, float volume)
+        {
+            float nota = NotaDosPes + (NotaDaCabecaNaTroca - NotaDosPes) * Numeros.Limitar01(altura);
+            Tons.Tocar(new Tom
+            {
+                Frequencia = nota,
+                Duracao = DuracaoDaTroca,
+                Volume = volume,
+                Onda = FormaDeOnda.Triangulo,
             });
         }
 

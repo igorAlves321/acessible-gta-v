@@ -192,6 +192,13 @@ Inimigo.=Enemy.
 Alvo morto.=Target dead.
 {0} no veículo={0} in a vehicle
 sem vida=dead
+{0}, atrás de um veículo.={0}, behind a vehicle.
+
+# Combate/ParteDoCorpo
+cabeça=head
+peito=chest
+barriga=belly
+pernas=legs
 
 # Combate/CombateTiros
 Pente baixo, {0}.=Magazine low, {0}.
@@ -208,6 +215,7 @@ Aviso de inimigos=Enemy alert
 Bipe dos inimigos=Enemy beep
 Falar quem está na mira=Say who is in the crosshairs
 Prender a mira no inimigo=Lock aim on the enemy
+Trocar a parte do corpo mirada=Change the body part aimed at
 Som de acerto=Hit sound
 Aviso de munição=Ammo alert
 sem leitura agora=no reading right now

@@ -28,6 +28,7 @@ namespace GtaAcessivel
                 Opcao("Bipe dos inimigos", c => c.BiparInimigos, (c, ligado) => c.BiparInimigos = ligado),
                 Opcao("Falar quem está na mira", c => c.FalarNaMira, (c, ligado) => c.FalarNaMira = ligado),
                 Opcao("Prender a mira no inimigo", c => c.PrenderMira, (c, ligado) => c.PrenderMira = ligado),
+                Opcao("Trocar a parte do corpo mirada", c => c.TrocarParteDoCorpo, (c, ligado) => c.TrocarParteDoCorpo = ligado),
                 Opcao("Som de acerto", c => c.TonsDeAcerto, (c, ligado) => c.TonsDeAcerto = ligado),
                 Opcao("Aviso de munição", c => c.AvisarMunicao, (c, ligado) => c.AvisarMunicao = ligado));
         }

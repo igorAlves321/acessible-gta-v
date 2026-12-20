@@ -192,6 +192,13 @@ Inimigo.=Enemigo.
 Alvo morto.=Objetivo muerto.
 {0} no veículo={0} en un vehículo
 sem vida=sin vida
+{0}, atrás de um veículo.={0}, detrás de un vehículo.
+
+# Combate/ParteDoCorpo
+cabeça=cabeza
+peito=pecho
+barriga=barriga
+pernas=piernas
 
 # Combate/CombateTiros
 Pente baixo, {0}.=Cargador bajo, {0}.
@@ -208,6 +215,7 @@ Aviso de inimigos=Aviso de enemigos
 Bipe dos inimigos=Pitido de los enemigos
 Falar quem está na mira=Decir quién está en la mira
 Prender a mira no inimigo=Fijar la mira en el enemigo
+Trocar a parte do corpo mirada=Cambiar la parte del cuerpo apuntada
 Som de acerto=Sonido de impacto
 Aviso de munição=Aviso de munición
 sem leitura agora=sin lectura ahora

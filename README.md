@@ -159,6 +159,8 @@ Ao trocar de arma, ele fala o nome e a munição, e avisa pente baixo, pente vaz
 
 No menu "Combate" você consulta os inimigos e liga ou desliga cada aviso. "Prender a mira no inimigo" vem desligado: ligado, segurar o botão de mirar vira a mira pro inimigo visível mais perto do centro. Só funciona a pé e com arma de fogo.
 
+Com a mira presa, dê um puxão rápido no mouse (ou no analógico direito) pra trocar a parte do corpo mirada: pra esquerda sobe, pra direita desce, dando a volta. As partes são cabeça, peito, barriga e pernas, e o mod fala o nome com um bipe mais agudo quanto mais alto. Começa no peito, e a escolha vale pros próximos alvos. Se um carro esconde a parte escolhida, a mira vai pro peito ou pra cabeça até ela aparecer. Dá pra desligar no menu com "Trocar a parte do corpo mirada".
+
 ### Avisos a pé
 
 Andando a pé, o mod avisa sozinho:
@@ -370,6 +372,7 @@ O `gtaAcessivel.json` fica assim:
     "RaioDosInimigos": 80.0,
     "FalarNaMira": true,
     "PrenderMira": false,
+    "TrocarParteDoCorpo": true,
     "TonsDeAcerto": true,
     "AvisarMunicao": true,
     "Volume": 0.5

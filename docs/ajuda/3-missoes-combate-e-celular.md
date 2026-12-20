@@ -32,6 +32,8 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 
 **Mirar sem enxergar:** no menu "Combate", ligue "Prender a mira no inimigo". Segurar o botão de mirar passa a virar a mira pro inimigo visível.
 
+**Escolher onde acertar:** com a mira presa, dê um puxão rápido no mouse, ou no analógico direito. Pra esquerda sobe pelo corpo, pra direita desce: cabeça, peito, barriga e pernas. O mod fala a parte, e o bipe é mais agudo quanto mais alto. A mira começa no peito.
+
 - Q no teclado, ou RB no controle, encosta numa proteção.
 - R, ou B, recarrega. O mod avisa pente baixo.
 - No menu "Jogador", escolha Vida e Colete pra ele avisar sozinho quando mudarem.

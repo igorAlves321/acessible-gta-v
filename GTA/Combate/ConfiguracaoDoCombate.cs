@@ -21,6 +21,12 @@ namespace GtaAcessivel
         /// </summary>
         public bool PrenderMira { get; set; } = false;
 
+        /// <summary>
+        /// Com a mira presa, um puxão rápido do mouse ou do analógico direito pra
+        /// esquerda sobe pelo corpo do alvo (até a cabeça) e pra direita desce (até as pernas).
+        /// </summary>
+        public bool TrocarParteDoCorpo { get; set; } = true;
+
         /// <summary>Sons de acerto, tiro na cabeça e morte causados por você.</summary>
         public bool TonsDeAcerto { get; set; } = true;
 
