@@ -21,6 +21,7 @@ Durante a cena, só ouça. O mod diz quem aparece, onde e a hora, avisa quando a
 - **Fim da missão:** o mod diz "Missão concluída". Ao morrer, ele diz "Morto"; ao ser preso, "Preso"; no meio de uma missão, junto vem "Missão falhou". No menu **Legendas**, "Avisar fim de missão, morte e prisão" liga e desliga.
 - **Quando a missão falha:** o mod diz o motivo ("Lamar morreu") e as opções com a tecla de cada uma: "Tentar de novo: Enter. Sair: Backspace." Depois de falhar algumas vezes, vem também "Pular este trecho" com a tecla. Se escolher sair ou pular, o jogo pergunta se tem certeza, e o mod lê com o sim e o não. Perdeu? Aperte **Ctrl+NumPad 1**. Nessa tela, o Esc é do jogo e não abre o menu de pausa.
 - **Falhou:** o jogo oferece tentar de novo do último ponto.
+- **Achar algo pela vista:** quando a missão pede uma foto, usar a câmera do helicóptero ou achar alguém numa festa, aperte **Ctrl+NumPad 8** pra ouvir o que está no centro da tela, e dois toques pra ouvir tudo o que aparece nela. Se o jogo marcou o alvo, ao abrir a câmera o mod diz pra que lado ele está e toca bipes: o lado no fone, a nota mais aguda com o alvo acima. Mexa a câmera até ouvir "Alvo no centro" e tire a foto. Segurar Ctrl+NumPad 8 desliga os bipes.
 
 As legendas saem no idioma do jogo. Com o jogo em português, você ouve as vozes em inglês e o mod lê a legenda em português.
 
