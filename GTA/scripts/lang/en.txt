@@ -869,6 +869,25 @@ Idioma=Language
 Idioma da fala=Speech language
 automático, {0}=automatic, {0}
 
+# Manobra
+no guia de manobra=in the maneuver guide
+Guia de manobra=Maneuver guide
+Waypoint=Waypoint
+Nenhum marcador nem waypoint pra manobra.=No marker or waypoint to maneuver to.
+Guia de manobra: {0}.=Maneuver guide: {0}.
+Guia de manobra desligado.=Maneuver guide off.
+Guia de manobra desligado: {0}.=Maneuver guide off: {0}.
+O alvo sumiu. Guia de manobra desligado.=The target is gone. Maneuver guide off.
+{0} à frente={0} ahead
+{0} atrás={0} behind
+centrado=centered
+{0} à direita={0} to the right
+{0} à esquerda={0} to the left
+No ponto. Pare.=On the spot. Stop.
+No ponto.=On the spot.
+Dê ré com {0}.=Reverse with {0}.
+Dê ré com {0}, virando com {1}.=Reverse with {0}, turning with {1}.
+
 # Menu/Acompanhamento
 Erro ao ler {0}. Parei de acompanhar=Error reading {0}. I stopped tracking it
 

@@ -145,6 +145,7 @@ namespace GtaAcessivel
             [Acoes.TempoQueFalta] = "Ctrl+NumPad3",
             [Acoes.SeguirDeLonge] = "Ctrl+NumPad7",
             [Acoes.RepetirMenuDaLoja] = "Ctrl+Subtract",
+            [Acoes.GuiaDeManobra] = "Ctrl+Add",
         };
 
         /// <param name="erro">
@@ -288,5 +289,6 @@ namespace GtaAcessivel
         public const string TempoQueFalta = "TempoQueFalta";
         public const string SeguirDeLonge = "SeguirDeLonge";
         public const string RepetirMenuDaLoja = "RepetirMenuDaLoja";
+        public const string GuiaDeManobra = "GuiaDeManobra";
     }
 }
