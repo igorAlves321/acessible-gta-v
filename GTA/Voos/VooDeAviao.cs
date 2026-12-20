@@ -170,11 +170,9 @@ namespace GtaAcessivel
             if (!Tripulacao.Existe || !Tripulacao.NoAr || !Tripulacao.JogadorABordo)
                 return Acabar(Texto.De("Voo cancelado."), PrioridadeDaFala.Informativa);
 
+            // Quem tira a tarefa de voo do jogador é o fim da tripulação.
             if (Tripulacao.JogadorPilota)
-            {
-                Game.Player.Character.Task.ClearAll();
                 return Acabar(Texto.De("Voo cancelado. Você está no controle."), PrioridadeDaFala.Critica);
-            }
 
             Pista maisPerto = pistas.MaisPerto(Tripulacao.Aeronave.Position, _etapa == Etapa.Circulando ? _destino : null)
                 ?? _destino;

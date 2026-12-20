@@ -16,6 +16,7 @@ namespace GtaAcessivel
         private const float FolgaAoDescer = 3f;
 
         private bool _jogadorPilota;
+        private bool _manterTarefaDoJogador;
 
         public Vehicle Aeronave { get; private set; }
 
@@ -79,8 +80,12 @@ namespace GtaAcessivel
             return true;
         }
 
+        /// <summary>O piloto automático do mod assumiu o voo: o fim não pode tirar a tarefa que ele deu ao jogador.</summary>
+        public void ManterTarefaDoJogador() => _manterTarefaDoJogador = true;
+
         /// <summary>
-        /// Fim do voo. No ar com o jogador a bordo, só devolve ao jogo. No chão com
+        /// Fim do voo. No ar com o jogador a bordo, só devolve ao jogo; se ele
+        /// pilotava, a tarefa de voo sai dele e o controle volta. No chão com
         /// ele a bordo, tira ele antes de apagar. Sem ele, apaga.
         /// </summary>
         public void Desfazer()
@@ -88,16 +93,20 @@ namespace GtaAcessivel
             Vehicle aeronave = Aeronave;
             Ped piloto = Piloto;
             bool jogadorPilota = _jogadorPilota;
+            bool manterTarefa = _manterTarefaDoJogador;
             Aeronave = null;
             Piloto = null;
             _jogadorPilota = false;
+            _manterTarefaDoJogador = false;
 
             bool existe = aeronave != null && aeronave.Exists();
             bool aBordo = existe && Game.Player.Character.IsInVehicle(aeronave);
             if (aBordo && aeronave.IsInAir)
             {
                 Log.Info("Voo desfeito no ar com o jogador a bordo: aeronave e piloto devolvidos ao jogo.");
-                if (!jogadorPilota && piloto != null && piloto.Exists())
+                if (jogadorPilota && !manterTarefa)
+                    Game.Player.Character.Task.ClearAll();
+                else if (!jogadorPilota && piloto != null && piloto.Exists())
                     piloto.MarkAsNoLongerNeeded();
                 aeronave.MarkAsNoLongerNeeded();
                 return;

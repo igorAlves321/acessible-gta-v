@@ -57,6 +57,7 @@ namespace GtaAcessivel
 
             if (_voo.Tripulacao.JogadorPilota && _pilotoLigado)
             {
+                _voo.Tripulacao.ManterTarefaDoJogador();
                 _voo.Largar();
                 _voo = null;
                 Fala.Pedir(Texto.De("O piloto automático assumiu. O voo do menu terminou."));
