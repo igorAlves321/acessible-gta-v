@@ -11,8 +11,11 @@ namespace GtaAcessivel
     /// </summary>
     public sealed class ChamadaDaPolicia
     {
-        // Tipo 1 do despacho do jogo: viatura da polícia.
-        private const int DespachoDeViatura = 1;
+        // Tipo 7 do despacho do jogo (DT_PoliceVehicleRequest, na lista da doc de
+        // ENABLE_DISPATCH_SERVICE do citizenfx/natives): viatura pedida pra um lugar.
+        // O tipo 1 (DT_PoliceAutomobile) é o da perseguição a quem tem estrela, e o
+        // tumulto não tem procurado: a polícia vem pela briga, não atrás de alguém.
+        private const int PedidoDeViatura = 7;
 
         private const float RaioDaChamada = 3f;
         private const float MaisPertoDoJogador = 30f;
@@ -47,7 +50,7 @@ namespace GtaAcessivel
         {
             Vector3 ponto = PontoLongeDoJogador(jogador, briga);
             var saida = new OutputArgument();
-            bool aceitou = Function.Call<bool>(Hash.CREATE_INCIDENT, DespachoDeViatura,
+            bool aceitou = Function.Call<bool>(Hash.CREATE_INCIDENT, PedidoDeViatura,
                 ponto.X, ponto.Y, ponto.Z, unidades, RaioDaChamada, saida, 0, 0);
             int incidente = aceitou ? saida.GetResult<int>() : 0;
             if (incidente == 0)
