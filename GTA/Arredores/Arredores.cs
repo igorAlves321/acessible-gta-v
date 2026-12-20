@@ -31,6 +31,7 @@ namespace GtaAcessivel
         {
             new ParteDoTick("no aviso de dano do veículo", TickDanoDoVeiculo),
             new ParteDoTick("no aviso da polícia", TickPolicia),
+            new ParteDoTick("no aviso de trânsito", TickTransito),
         };
 
         /// <summary>Chamado a cada tick pelo ModPrincipal.</summary>

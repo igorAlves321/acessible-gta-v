@@ -84,6 +84,8 @@ De caminhão, "Engatar o reboque mais perto", no menu "Piloto", leva você até 
 
 Quando o carro apanha, o mod diz a parte e quanto resta: "Motor, 48%." Ele avisa abaixo de 75%, 50%, 25% e 10%, pra lataria, motor e tanque. Desliga em "Dano do veículo", no menu "Avisos a pé".
 
+Carro vindo rápido de lado ou de trás pra bater no seu é avisado com duas notas do lado dele e "Veículo vindo, à esquerda.". O que vem pela frente é com o assistente. Desliga em "Trânsito dirigindo", no menu "Avisos a pé".
+
 ## Voar
 
 Pra ir longe, marque um waypoint e escolha "Voar até o waypoint", no menu "Voos". Você voa até a pista mais perto do destino e, de lá, segue de carro com o piloto automático. Se o destino for perto da pista, você desce e vai a pé.

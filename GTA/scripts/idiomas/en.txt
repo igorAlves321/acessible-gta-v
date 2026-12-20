@@ -192,6 +192,7 @@ Avisos a pé=On-foot alerts
 Queda=Drop
 Água=Water
 Veículo vindo=Approaching vehicle
+Trânsito dirigindo=Traffic while driving
 Lugar fechado=Indoors
 Escada de mão=Ladder
 Itens=Items

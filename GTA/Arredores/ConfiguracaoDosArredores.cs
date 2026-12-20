@@ -15,6 +15,9 @@ namespace GtaAcessivel
         /// <summary>Avisa veículo vindo rápido na sua direção.</summary>
         public bool AvisarVeiculoVindo { get; set; } = true;
 
+        /// <summary>Dirigindo, avisa veículo vindo rápido de lado ou de trás pra bater no seu.</summary>
+        public bool AvisarTransito { get; set; } = true;
+
         /// <summary>Fala quando você entra ou sai de lugar fechado.</summary>
         public bool AvisarLugarFechado { get; set; } = true;
 

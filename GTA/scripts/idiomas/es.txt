@@ -192,6 +192,7 @@ Avisos a pé=Avisos a pie
 Queda=Caída
 Água=Agua
 Veículo vindo=Vehículo que viene
+Trânsito dirigindo=Tráfico al conducir
 Lugar fechado=Interiores
 Escada de mão=Escalera de mano
 Itens=Objetos para recoger

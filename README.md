@@ -184,7 +184,9 @@ Andando a pé, o mod avisa sozinho:
 - **Bipe até o item**, desligado de fábrica: um bipe agudo e curto guia até o item de pegar mais perto, a até 20 metros. Ele toca do lado do fone em que o item está, fica mais grave quando o item está atrás e repete mais rápido conforme você chega. A 2 metros, o mod diz o item ("Colete aqui.") e o bipe para. Pegou o item ou se afastou, ele para sozinho.
 - **Lugares úteis**, ao passar a 40 metros: casa, loja de armas, hospital, delegacia, lojas, oficina, garagem e os outros do menu "Teleporte". Fala o nome, a distância e o lado, uma vez cada, sem interromper o leitor.
 
-No veículo, ele avisa quando a lataria, o motor ou o tanque cai abaixo de 75%, 50%, 25% e 10% ("Motor, 48%."). E, a pé ou no veículo, com estrela de procurado, diz quantos policiais e helicópteros da polícia estão por perto quando o número muda ("4 policiais por perto. 1 helicóptero da polícia.").
+Dirigindo, ele avisa o veículo que vem rápido de lado ou de trás e vai bater no seu, com o lado e as mesmas duas notas: "Veículo vindo, à esquerda." O que vem pela frente fica com o assistente de direção. Liga e desliga em "Trânsito dirigindo".
+
+No veículo, ele avisa também quando a lataria, o motor ou o tanque cai abaixo de 75%, 50%, 25% e 10% ("Motor, 48%."). E, a pé ou no veículo, com estrela de procurado, diz quantos policiais e helicópteros da polícia estão por perto quando o número muda ("4 policiais por perto. 1 helicóptero da polícia.").
 
 Ligue ou desligue cada um no menu "Avisos a pé".
 
@@ -490,6 +492,7 @@ O `gtaAcessivel.json` fica assim:
     "AvisarQueda": true,
     "AvisarAgua": true,
     "AvisarVeiculoVindo": true,
+    "AvisarTransito": true,
     "AvisarLugarFechado": true,
     "AvisarEscadaDeMao": true,
     "AvisarPortas": false,

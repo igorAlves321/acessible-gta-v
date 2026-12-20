@@ -11,6 +11,7 @@ namespace GtaAcessivel
             Opcao("Queda", () => Opcoes.AvisarQueda, valor => Opcoes.AvisarQueda = valor),
             Opcao("Água", () => Opcoes.AvisarAgua, valor => Opcoes.AvisarAgua = valor),
             Opcao("Veículo vindo", () => Opcoes.AvisarVeiculoVindo, valor => Opcoes.AvisarVeiculoVindo = valor),
+            Opcao("Trânsito dirigindo", () => Opcoes.AvisarTransito, valor => Opcoes.AvisarTransito = valor),
             Opcao("Lugar fechado", () => Opcoes.AvisarLugarFechado, valor => Opcoes.AvisarLugarFechado = valor),
             Opcao("Escada de mão", () => Opcoes.AvisarEscadaDeMao, valor => Opcoes.AvisarEscadaDeMao = valor),
             Opcao("Portas", () => Opcoes.AvisarPortas, valor => Opcoes.AvisarPortas = valor),
