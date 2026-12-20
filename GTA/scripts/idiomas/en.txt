@@ -1973,6 +1973,8 @@ O Esc volta a pausar o jogo, sem leitura.=Esc pauses the game again, without rea
 só quase encostando=only when almost touching
 a coisa mais perto=the closest thing
 todas as zonas=all zones
+Pelo controle não desligo, senão ele não abre mais o menu. Desligue pelo teclado.=I won't turn it off from the controller, or it couldn't open the menu again. Turn it off from the keyboard.
+Pra ligar de novo, use o menu do mod pelo teclado, em Configurações.=To turn it back on, use the mod menu from the keyboard, in Settings.
 
 # Textos do próprio jogo, pra quem joga com ele em outro idioma. Nomes próprios ficam de fora.
 jogo:CELL_131=Emergency services

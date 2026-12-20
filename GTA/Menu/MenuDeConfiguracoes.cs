@@ -20,7 +20,8 @@ namespace GtaAcessivel
 
         private static Configuracao Opcoes => Configuracao.Atual;
 
-        public static MenuFalado Criar() => new MenuFalado("Configurações",
+        /// <param name="abertoPeloControle">Se o menu do mod está aberto pelo controle agora.</param>
+        public static MenuFalado Criar(Func<bool> abertoPeloControle) => new MenuFalado("Configurações",
             Ligar("Leitor do menu de pausa e do celular", () => Opcoes.LeitorDeMenuECelular,
                 ligado => Opcoes.LeitorDeMenuECelular = ligado, LembreteDoLeitorDeMenu),
             Ligar("Posição no menu de pausa", () => Opcoes.PosicaoNoMenuDePausa,
@@ -32,7 +33,7 @@ namespace GtaAcessivel
                 Opcoes.UsarSapiSeNaoHouverLeitor = ligado;
                 Fala.UsarVozDoWindows(ligado);
             }),
-            Ligar("Menu pelo controle", () => Opcoes.Controle.Ligado, ligado => Opcoes.Controle.Ligado = ligado),
+            OpcaoDoMenuPeloControle(abertoPeloControle),
             Passos("Raio das listas", () => Opcoes.RaioDasListasDeProximidade,
                 valor => Opcoes.RaioDasListasDeProximidade = valor, RaiosDasListasEmMetros, TextoDeDistancia.Metros),
             Passos("Limite das listas", () => Opcoes.LimiteDeItensNasListas,
@@ -66,6 +67,31 @@ namespace GtaAcessivel
                 mudar(valor);
                 Opcoes.Salvar();
             }, passos, falar);
+        }
+
+        /// <summary>
+        /// Desligado pelo próprio controle, o menu fecharia e não abriria mais: aí
+        /// recusa e diz o motivo. Desligado pelo teclado, diz como ligar de novo.
+        /// </summary>
+        private static ItemDeMenu OpcaoDoMenuPeloControle(Func<bool> abertoPeloControle)
+        {
+            bool recusou = false;
+            return ItemDeMenu.Opcao("Menu pelo controle", () => Opcoes.Controle.Ligado, ligado =>
+            {
+                recusou = !ligado && abertoPeloControle();
+                if (recusou)
+                    return;
+
+                Opcoes.Controle.Ligado = ligado;
+                Opcoes.Salvar();
+            }, () =>
+            {
+                if (recusou)
+                    return Texto.De("Pelo controle não desligo, senão ele não abre mais o menu. Desligue pelo teclado.");
+                return Opcoes.Controle.Ligado
+                    ? ""
+                    : Texto.De("Pra ligar de novo, use o menu do mod pelo teclado, em Configurações.");
+            });
         }
 
         private static string LembreteDoLeitorDeMenu() =>
