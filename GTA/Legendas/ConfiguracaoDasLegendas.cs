@@ -11,5 +11,8 @@ namespace GtaAcessivel
 
         /// <summary>Fala a caixa de ajuda do jogo ("Aperte E pra...") assim que ela aparece.</summary>
         public bool LerAjudas { get; set; } = true;
+
+        /// <summary>Fala os avisos grandes da tela: missão concluída, missão falhou, morto e preso.</summary>
+        public bool AvisarFimDeMissao { get; set; } = true;
     }
 }
