@@ -49,7 +49,7 @@ namespace GtaAcessivel
 
             foreach (Blip marcador in World.GetAllBlips(tipo.Icones))
             {
-                if (marcador == null || !marcador.Exists() || marcador.DisplayType == BlipDisplayType.NoDisplay)
+                if (marcador == null || !marcador.Exists() || ExibicaoDoMarcador.Escondido(marcador))
                     continue;
 
                 float distancia = Geometria.Distancia2D(aqui, marcador.Position);

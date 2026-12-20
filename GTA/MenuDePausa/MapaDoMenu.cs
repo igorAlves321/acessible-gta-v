@@ -19,7 +19,6 @@ namespace GtaAcessivel
         private const float EmCimaDoMarcador = 3f;    // metros
         private const float AlcanceDoMarcador = 300f; // metros
         private const float MudouODestino = 1f;       // metros
-        private const int MarcadorInvisivel = 0;
         private const int IconeDoDestino = 8;
         private const string BairroDoMar = "OCEANA";
 
@@ -178,7 +177,7 @@ namespace GtaAcessivel
             {
                 if (marcador == null || !marcador.Exists() || marcador.Handle == jogador
                     || (int)marcador.Sprite == IconeDoDestino
-                    || Function.Call<int>(Hash.GET_BLIP_INFO_ID_DISPLAY, marcador.Handle) == MarcadorInvisivel)
+                    || !ExibicaoDoMarcador.NoMapaGrande(marcador))
                     continue;
 
                 float distancia = Geometria.Distancia2D(cursor, marcador.Position);
