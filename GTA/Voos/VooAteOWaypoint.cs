@@ -121,8 +121,11 @@ namespace GtaAcessivel
                 return;
             }
 
-            Fala.Pedir(Texto.De("Você está ao volante. O piloto automático leva você até o waypoint."), PrioridadeDaFala.Critica);
+            // Se o piloto recusar, ele mesmo fala o motivo.
             LigarPiloto();
+            Fala.Pedir(_pilotoLigado
+                ? Texto.De("Você está ao volante, com o piloto automático ligado.")
+                : Texto.De("Você está ao volante."));
         }
 
         private void LargarCarroNaPista()
