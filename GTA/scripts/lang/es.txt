@@ -353,6 +353,10 @@ rotor de trás=rotor de cola
 meio do veículo=centro del vehículo
 motor=motor
 pneus=neumáticos
+Pneu furado.=Neumático reventado.
+Piloto sem vida.=Piloto sin vida.
+Motorista sem vida.=Conductor sin vida.
+Veículo com {0} de saúde.=Vehículo con {0} de salud.
 
 # Combate/CombateTiros
 Pente baixo, {0}.=Cargador bajo, {0}.
