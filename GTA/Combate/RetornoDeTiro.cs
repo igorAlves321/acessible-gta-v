@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using GTA;
-using GTA.Native;
 
 namespace GtaAcessivel
 {
@@ -23,6 +22,11 @@ namespace GtaAcessivel
     {
         // O jogo pode levar uns frames pra dizer quem matou.
         private const int EsperaPeloCulpadoMs = 500;
+
+        // O tiro na cabeça fica registrado num dos dois: SKEL_Head (31086), o osso, ou
+        // IK_Head (12844), o ponto em que a cabeça é mirada.
+        private const Bone OssoDaCabeca = Bone.SkelHead;
+        private const Bone PontoDaCabeca = Bone.IKHead;
 
         private sealed class Alvo
         {
@@ -154,9 +158,11 @@ namespace GtaAcessivel
 
         private static bool FoiNaCabeca(Ped pessoa)
         {
-            var osso = new OutputArgument();
-            return Function.Call<bool>(Hash.GET_PED_LAST_DAMAGE_BONE, pessoa, osso)
-                && osso.GetResult<int>() == (int)Bone.SkelHead;
+            PedBone osso = pessoa.Bones.LastDamaged;
+
+            // A comparação é pelo índice do osso no corpo, que é -1 quando ele não existe:
+            // num bicho sem um dos dois, -1 igual a -1 viraria tiro na cabeça.
+            return osso.IsValid && (osso == OssoDaCabeca || osso == PontoDaCabeca);
         }
     }
 }

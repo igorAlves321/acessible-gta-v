@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Som de tiro na cabeça: agora vale também quando o jogo registra o acerto no ponto de mira da cabeça, e não só no osso dela. Antes, parte dos tiros na cabeça tocava o som de acerto comum.
 - Mira presa: o inimigo que estava exatamente no centro da mira podia ficar de fora da busca, por um erro de arredondamento na conta do ângulo. Agora ele conta como o mais perto do centro.
 - Seguranças: o grupo do jogador tem lugar pra 7 seguidores, e o Chop ou um companheiro de missão também ocupam lugar. Quando o jogo não deixa um segurança entrar no grupo, ele fica parado onde está e o mod diz, interrompendo: "Segurança 3 ficou parado: seu grupo está cheio." (antes ele ficava sem seguir e sem aviso). Nesse caso, o segurança recém-chamado não diz "com você", "Seguir" não diz "Os seguranças seguem você." e "Cessar fogo" diz só "Cessar fogo.". Tudo vai pro log.
 - Menu "Combate": três ajudas novas no fim, todas desligadas de fábrica. "Munição infinita" (o pente nunca esvazia, com qualquer arma), "Jogador invencível" (nada fere você) e "Polícia ignora você" (a polícia não vem atrás de você e a estrela de procurado some assim que aparece; em missão que pede pra despistar a polícia, ela some sozinha). Valem na hora, continuam depois de morrer, trocar de personagem e recarregar o mod, e são desfeitas ao desligar. Com "Polícia ignora você" ligada, "Subir nível de procurado", no menu "Funções", diz por que não sobe. Configuração nova: `Combate.MunicaoInfinita`, `Combate.JogadorInvencivel` e `Combate.PoliciaIgnora`.
