@@ -115,14 +115,11 @@ namespace GtaAcessivel
 
         private static ItemDeMenu Opcao(string nome, Func<bool> ler, Action<bool> mudar)
         {
-            string Estado() => ler() ? Texto.De("ligado") : Texto.De("desligado");
-
-            return ItemDeMenu.Comando(nome, () =>
+            return ItemDeMenu.Opcao(nome, ler, ligado =>
             {
-                mudar(!ler());
+                mudar(ligado);
                 Configuracao.Atual.Salvar();
-                Fala.Pedir(Texto.De(nome) + ": " + Estado() + ".");
-            }, Estado);
+            });
         }
     }
 }

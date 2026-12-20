@@ -42,6 +42,24 @@ namespace GtaAcessivel
             return new ItemDeMenu(lerNome, lerValor, aoEscolher);
         }
 
+        /// <summary>
+        /// Opção de ligar e desligar. No foco já diz "Nome: ligado"; escolher inverte
+        /// e fala "Nome: desligado.". Quem salva a escolha é o <paramref name="mudar"/>.
+        /// </summary>
+        /// <param name="nome">Em português. É traduzido na hora de falar.</param>
+        /// <param name="lembrete">Texto já traduzido dito depois do estado novo, ou vazio. Pode ser null.</param>
+        public static ItemDeMenu Opcao(string nome, Func<bool> ler, Action<bool> mudar, Func<string> lembrete = null)
+        {
+            string Estado() => TextoDeEstado.LigadoOuDesligado(ler());
+
+            return Comando(nome, () =>
+            {
+                mudar(!ler());
+                string depois = lembrete?.Invoke();
+                Fala.Pedir(Texto.De(nome) + ": " + Estado() + "." + (string.IsNullOrEmpty(depois) ? "" : " " + depois));
+            }, Estado);
+        }
+
         public string Nome => _lerNome();
 
         public bool EhComando => _aoEscolher != null;

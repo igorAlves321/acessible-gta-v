@@ -11,14 +11,11 @@ namespace GtaAcessivel
         {
             ItemDeMenu Opcao(string nome, Func<ConfiguracaoDoCombate, bool> ler, Action<ConfiguracaoDoCombate, bool> mudar)
             {
-                string Estado() => ler(opcoes()) ? Texto.De("ligado") : Texto.De("desligado");
-
-                return ItemDeMenu.Comando(nome, () =>
+                return ItemDeMenu.Opcao(nome, () => ler(opcoes()), ligado =>
                 {
-                    mudar(opcoes(), !ler(opcoes()));
+                    mudar(opcoes(), ligado);
                     salvar();
-                    Fala.Pedir(Texto.De(nome) + ": " + Estado() + ".");
-                }, Estado);
+                });
             }
 
             return new MenuFalado("Combate",
