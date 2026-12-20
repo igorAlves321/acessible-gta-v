@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Trem de pouso no piloto automático de avião: o estado em que o jogo recolhe o trem de uma vez, sem animação, agora conta como "subindo". Se ele aparecer na aproximação, o piloto manda o trem descer, em vez de esperar e avisar que não desceu. A documentação do native diz que o jogo não usa esse estado: a mudança é por garantia.
 - Piloto de perseguição: ao desligar, ou ao trocar pra outro jeito de ir, o seu personagem volta a dirigir calmo. Antes, o jeito agressivo da corrida ficava nele e aparecia na próxima tarefa de dirigir que o jogo desse a ele.
 - Waypoint longe: o jogo só sabe a altura do chão onde o cenário já carregou, e longe o waypoint vinha com altura zero, debaixo da terra em morro e serra. Agora, longe, o mod usa a altura do mapa de alturas do jogo. Vale pro piloto automático, os voos, os seguranças, o curva a curva e a navegação. Perto, nada muda.
 - "Veículo indestrutível": agora deixa o veículo também à prova de batida e de golpe (soco, taco), e devolve as duas como estavam ao sair dele. A roda volta sempre a poder quebrar, mesmo que uma missão tenha travado: o jogo não deixa ler esse valor com segurança, e um erro deixaria a roda inquebrável pra sempre. O log grava, ao proteger, como o veículo estava antes.
