@@ -8,13 +8,11 @@ namespace GtaAcessivel
     /// <summary>Estado do veículo em que você está. A pé, todo item diz "sem veículo".</summary>
     public static class MenuDoVeiculo
     {
-        private const float KmhPorMetroPorSegundo = 3.6f;
-
         // Números do native pra cada roda. Uma roda que o veículo não tem nunca está furada.
         private static readonly int[] Rodas = { 0, 1, 2, 3, 4, 5 };
 
         public static MenuFalado Criar() => new MenuFalado("Veículo",
-            Item("Velocidade", v => Texto.De("{0} quilômetros por hora", (int)Math.Round(v.Speed * KmhPorMetroPorSegundo))),
+            Item("Velocidade", v => TextoDeVelocidade.Kmh(v.Speed)),
             Item("Veículo", Veiculos.Nome),
             Item("Motor", Motor),
             Item("Lataria", v => Numeros.Porcentagem(v.BodyHealth, Veiculos.SaudeCheia)),
@@ -23,7 +21,7 @@ namespace GtaAcessivel
             Item("Posição", Posicao),
             Item("Faróis", v => v.AreLightsOn ? Texto.De("ligados") : Texto.De("desligados")),
             Item("Passageiros", Passageiros),
-            Item("Altura do chão", v => TextoDeDistancia.Metros(Math.Max(0f, v.HeightAboveGround))),
+            Item("Altura do chão", AlturaDoChao),
             Item("Trem de pouso", TremDePouso));
 
         private static ItemDeMenu Item(string nome, Func<Vehicle, string> ler)
@@ -35,7 +33,14 @@ namespace GtaAcessivel
             });
         }
 
-        private static string Motor(Vehicle veiculo)
+        /// <summary>"12 metros" ou, sobre a água, "12 metros acima da água".</summary>
+        internal static string AlturaDoChao(Vehicle veiculo)
+        {
+            string altura = TextoDeDistancia.Metros(Veiculos.AlturaDoQueEstaEmbaixo(veiculo, out bool sobreAgua));
+            return sobreAgua ? Texto.De("{0} acima da água", altura) : altura;
+        }
+
+        internal static string Motor(Vehicle veiculo)
         {
             if (veiculo.IsDead)
                 return Texto.De("destruído");
@@ -71,7 +76,7 @@ namespace GtaAcessivel
             return veiculo.PassengerCount == 0 ? Texto.De("nenhum") : veiculo.PassengerCount.ToString();
         }
 
-        private static string TremDePouso(Vehicle veiculo)
+        internal static string TremDePouso(Vehicle veiculo)
         {
             if (veiculo.ClassType != VehicleClass.Planes)
                 return Texto.De("só avião tem");

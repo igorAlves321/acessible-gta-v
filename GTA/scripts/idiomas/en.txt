@@ -538,6 +538,63 @@ automático, {0}=automatic, {0}
 # Menu/Acompanhamento
 Erro ao ler {0}. Parei de acompanhar=Error reading {0}. I stopped tracking it
 
+# Core/Bussola e Core/TextoDeTempo
+{0} graus, {1}={0} degrees, {1}
+cerca de {0} segundos=about {0} seconds
+cerca de 1 minuto=about 1 minute
+cerca de {0} minutos=about {0} minutes
+1 hora=1 hour
+{0} horas={0} hours
+cerca de {0}=about {0}
+cerca de {0} e 1 minuto=about {0} and 1 minute
+cerca de {0} e {1} minutos=about {0} and {1} minutes
+
+# Menu/MenuDoJogador, Menu/MenuDoMundo e Menu/MenuDoVeiculo, itens novos
+{0} acima da água={0} above the water
+indisponível agora=unavailable right now
+em uso=in use
+cheia=full
+ainda não está cheia=not full yet
+quase sumindo=about to clear
+Quadros por segundo=Frames per second
+
+# Menu/MenuDaAeronave
+Aeronave=Aircraft
+Subida=Climb
+Nariz=Nose
+Inclinação lateral=Bank
+Rotores=Rotors
+fora de avião ou helicóptero=not in a plane or helicopter
+nivelado=level
+subindo {0} por segundo=climbing {0} per second
+descendo {0} por segundo=descending {0} per second
+{0} graus pra cima={0} degrees up
+{0} graus pra baixo={0} degrees down
+{0} graus pra direita={0} degrees right
+{0} graus pra esquerda={0} degrees left
+só helicóptero tem=only helicopters have them
+principal {0}, cauda {1}=main {0}, tail {1}
+{0}, rumo {1} graus={0}, heading {1} degrees
+
+# Menu/MenuDaNavegacao
+Navegação=Navigation
+Destino=Destination
+Distância pela rua=Distance by road
+Tempo até o destino=Time to destination
+Próxima curva=Next turn
+Rua=Street
+Rumo=Heading
+Altitude=Altitude
+nenhum destino marcado=no destination set
+{0} acima do mar={0} above sea level
+{0} abaixo do nível do mar={0} below sea level
+parado, sem como calcular=stopped, can't estimate
+{0}, em linha reta={0}, in a straight line
+o jogo não achou a rota agora=the game found no route right now
+à esquerda em {0}=left in {0}
+à direita em {0}=right in {0}
+nenhuma curva pra avisar=no turn to announce
+
 # Menu/MenuDeCriarVeiculo
 Compactos=Compacts
 Sedãs=Sedans

@@ -21,8 +21,11 @@ namespace GtaAcessivel
 
         // Códigos de direção do jogo. Só esses dois viram fala: os outros são
         // seguir reto ou valores que ainda não conferimos no jogo.
-        private const int CodigoVireAEsquerda = 2;
-        private const int CodigoVireADireita = 3;
+        internal const int CodigoVireAEsquerda = 2;
+        internal const int CodigoVireADireita = 3;
+
+        // Distância negativa ou maior que isso: o jogo não tem resposta agora.
+        internal const float DistanciaMaximaDaCurva = 5000f;
 
         private readonly Intervalo _checagemDaCurva = new Intervalo(750);
         private int _codigoDaCurva;
@@ -56,8 +59,7 @@ namespace GtaAcessivel
             {
                 LerProximaDirecao(destino, out int codigo, out float distancia);
 
-                // Distância negativa ou enorme: o jogo não tem resposta agora.
-                if (distancia < 0f || distancia > 5000f)
+                if (distancia < 0f || distancia > DistanciaMaximaDaCurva)
                     return;
 
                 AnunciarCurva(codigo, distancia);
@@ -72,11 +74,9 @@ namespace GtaAcessivel
         }
 
         /// <summary>Pergunta ao GPS do jogo qual é a próxima direção e a quantos metros ela está.</summary>
-        private static void LerProximaDirecao(Vector3 destino, out int codigo, out float distancia)
+        internal static void LerProximaDirecao(Vector3 destino, out int codigo, out float distancia)
         {
-            // O waypoint pode vir sem altura; o cálculo da rota quer uma.
-            if (destino.Z == 0f)
-                destino.Z = World.GetGroundHeight(new Vector2(destino.X, destino.Y));
+            destino = Terreno.ComAlturaSeFaltar(destino);
 
             var codigoDaDirecao = new OutputArgument();
             var naoUsado = new OutputArgument();

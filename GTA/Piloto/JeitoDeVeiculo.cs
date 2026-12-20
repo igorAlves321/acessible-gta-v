@@ -6,7 +6,6 @@ namespace GtaAcessivel
     /// <summary>O que é igual em todo veículo: banco do motorista, veículo quebrado e velocidade.</summary>
     internal abstract class JeitoDeVeiculo : JeitoDeIr
     {
-        private const float KmhPorMetroPorSegundo = 3.6f;
         private const int PassoDeVelocidadeKmh = 10;
 
         private readonly int _minimaKmh;
@@ -24,7 +23,7 @@ namespace GtaAcessivel
         /// <summary>Continua valendo na próxima vez que o piloto for ligado.</summary>
         protected int VelocidadeKmh { get; private set; }
 
-        protected float VelocidadeMs => VelocidadeKmh / KmhPorMetroPorSegundo;
+        protected float VelocidadeMs => VelocidadeKmh / TextoDeVelocidade.KmhPorMetroPorSegundo;
 
         /// <summary>Com artigo, pra começar frase ("O carro").</summary>
         protected abstract string AvisoDeQuebra { get; }

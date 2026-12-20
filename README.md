@@ -133,9 +133,11 @@ O bipe sai do lado em que o alvo está, fica mais rápido quanto mais perto e ma
 O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e funciona a qualquer hora. Cada item é lido na hora, e o menu lembra onde você parou.
 
 - **Comandos:** o que no teclado tem tecla própria, como onde estou, marcadores, piloto automático e listas. Serve pra quem joga pelo controle.
-- **Jogador:** vida, colete, procurado (estrelas, e se a polícia perdeu você de vista), arma, munição, situação (a pé, nadando, caindo, em cobertura...) e dinheiro.
+- **Jogador:** vida, colete, procurado (estrelas, se a polícia perdeu você de vista e se as estrelas estão quase sumindo), arma, munição, situação (a pé, nadando, caindo, em cobertura...), habilidade especial (em uso, cheia ou não) e dinheiro.
 - **Veículo:** velocidade, nome, motor, lataria, tanque, pneus furados, posição (no chão, no ar, de cabeça pra baixo), faróis, passageiros, altura do chão e trem de pouso. A pé, diz "sem veículo".
-- **Mundo:** lugar, pra onde você está virado, hora, data, clima e próximo clima.
+- **Mundo:** lugar, pra onde você está virado, hora, data, clima, próximo clima e quadros por segundo.
+- **Navegação:** destino (o marcador que o bipe segue ou o waypoint), distância pela rua, tempo até lá na velocidade de agora (de avião ou barco, em linha reta), próxima curva do GPS, rua, rumo em graus ("45 graus, nordeste") e altitude acima do mar.
+- **Aeronave:** os instrumentos de voo. Altitude acima do mar, altura do chão, velocidade, subida ou descida por segundo, rumo em graus, nariz pra cima ou pra baixo, inclinação lateral, trem de pouso, motor, rotores (helicóptero), destino com o rumo até ele ("rumo 45 graus", pra comparar com o seu) e tempo até lá. Acompanhe a altura do chão na hora de pousar. Fora de avião ou helicóptero, cada item diz isso.
 - **Combate**, **Avisos a pé** e **Direção:** consulta e liga ou desliga cada aviso (veja as partes deles abaixo).
 - **Piloto:** estacionar na vaga mais perto, engatar o reboque mais perto, estilo do piloto de carro e por onde ele passa (veja a parte do piloto automático abaixo).
 - **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.

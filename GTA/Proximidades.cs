@@ -205,7 +205,7 @@ namespace GtaAcessivel
         {
             var texto = new StringBuilder();
 
-            int kmPorHora = (int)Math.Round(veiculo.Speed * 3.6f);
+            int kmPorHora = (int)Math.Round(veiculo.Speed * TextoDeVelocidade.KmhPorMetroPorSegundo);
             if (kmPorHora < 2)
             {
                 texto.Append(", ").Append(Texto.De("parado"));

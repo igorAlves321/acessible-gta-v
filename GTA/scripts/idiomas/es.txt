@@ -538,6 +538,63 @@ automático, {0}=automático, {0}
 # Menu/Acompanhamento
 Erro ao ler {0}. Parei de acompanhar=Error al leer {0}. Dejé de seguirlo
 
+# Core/Bussola e Core/TextoDeTempo
+{0} graus, {1}={0} grados, {1}
+cerca de {0} segundos=unos {0} segundos
+cerca de 1 minuto=alrededor de 1 minuto
+cerca de {0} minutos=unos {0} minutos
+1 hora=1 hora
+{0} horas={0} horas
+cerca de {0}=alrededor de {0}
+cerca de {0} e 1 minuto=alrededor de {0} y 1 minuto
+cerca de {0} e {1} minutos=alrededor de {0} y {1} minutos
+
+# Menu/MenuDoJogador, Menu/MenuDoMundo e Menu/MenuDoVeiculo, itens novos
+{0} acima da água={0} sobre el agua
+indisponível agora=no disponible ahora
+em uso=en uso
+cheia=llena
+ainda não está cheia=todavía no está llena
+quase sumindo=a punto de desaparecer
+Quadros por segundo=Fotogramas por segundo
+
+# Menu/MenuDaAeronave
+Aeronave=Aeronave
+Subida=Ascenso
+Nariz=Morro
+Inclinação lateral=Alabeo
+Rotores=Rotores
+fora de avião ou helicóptero=fuera de avión o helicóptero
+nivelado=nivelado
+subindo {0} por segundo=subiendo {0} por segundo
+descendo {0} por segundo=bajando {0} por segundo
+{0} graus pra cima={0} grados hacia arriba
+{0} graus pra baixo={0} grados hacia abajo
+{0} graus pra direita={0} grados a la derecha
+{0} graus pra esquerda={0} grados a la izquierda
+só helicóptero tem=solo los helicópteros tienen
+principal {0}, cauda {1}=principal {0}, cola {1}
+{0}, rumo {1} graus={0}, rumbo {1} grados
+
+# Menu/MenuDaNavegacao
+Navegação=Navegación
+Destino=Destino
+Distância pela rua=Distancia por carretera
+Tempo até o destino=Tiempo hasta el destino
+Próxima curva=Próximo giro
+Rua=Calle
+Rumo=Rumbo
+Altitude=Altitud
+nenhum destino marcado=ningún destino marcado
+{0} acima do mar={0} sobre el nivel del mar
+{0} abaixo do nível do mar={0} bajo el nivel del mar
+parado, sem como calcular=detenido, no se puede calcular
+{0}, em linha reta={0}, en línea recta
+o jogo não achou a rota agora=el juego no encontró ruta ahora
+à esquerda em {0}=a la izquierda en {0}
+à direita em {0}=a la derecha en {0}
+nenhuma curva pra avisar=ningún giro que avisar
+
 # Menu/MenuDeCriarVeiculo
 Compactos=Compactos
 Sedãs=Sedanes
