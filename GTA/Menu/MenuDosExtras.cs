@@ -41,6 +41,11 @@ namespace GtaAcessivel
             ItemDeMenu.Opcao("Aviso de fogo", () => Opcoes.AvisarFogo, MudarAvisoDeFogo),
             ItemDeMenu.Opcao("Incêndios florestais", () => Opcoes.IncendiosFlorestais, MudarIncendiosFlorestais,
                 LembreteDosIncendios),
+            ItemDeMenu.Opcao("Fogo perto vira incêndio", () => Opcoes.FogoPertoViraIncendio, ligado =>
+            {
+                Opcoes.FogoPertoViraIncendio = ligado;
+                Configuracao.Atual.Salvar();
+            }, LembreteDoFogoPerto),
             new ItemDeMenu("Incêndio mais perto", incendios.MaisPerto));
 
         private static void MudarAvisoDeFogo(bool ligado)
@@ -53,6 +58,11 @@ namespace GtaAcessivel
         {
             Opcoes.IncendiosFlorestais = ligado;
             Configuracao.Atual.Salvar();
+        }
+
+        private static string LembreteDoFogoPerto()
+        {
+            return Opcoes.FogoPertoViraIncendio ? Texto.De("Só no campo, onde tiver mato em volta do fogo.") : "";
         }
 
         private static string LembreteDosIncendios()

@@ -240,6 +240,8 @@ Proteção: o tumulto se desliga sozinho e diz por quê se gente dele atacar voc
 
 **Incêndios florestais:** vem desligado. Ligado no menu, de vez em quando começa um incêndio no mato, no campo e longe da cidade, e o mod diz onde: "Incêndio no mato, 250 metros a noroeste". Ele cresce aos poucos, nunca em cima de você, e se apaga sozinho depois de uns 4 minutos. "Incêndio mais perto" diz onde ele está. Perto dele, o aviso de fogo guia, e "Apagar fogo em volta" funciona nele. Some se você se afastar muito, morrer, for preso, trocar de personagem ou entrar numa cena ou missão.
 
+"Fogo perto vira incêndio", também desligado de fábrica: um fogo de verdade a até 150 metros de você, que o mod não acendeu (um molotov, um carro pegando fogo, uma explosão) e que dure uns 3 segundos, vira um incêndio no mato se tiver mato a até 12 metros dele, no campo. O mod diz "O fogo pegou no mato, 80 metros a norte", e daí em diante é igual ao incêndio de cima: cresce, se apaga sozinho e nunca nasce a menos de 8 metros de você. Na cidade, no asfalto ou na areia, nada acontece. Liga sem precisar da outra opção.
+
 ### Comer, beber e fumar
 
 Menu próprio, logo depois do Extras. Os primeiros itens são os grupos: comida, bebidas sem álcool, bebidas alcoólicas e fumo. NumPad 2 abre o grupo, NumPad 1 e 3 andam nas coisas dele, NumPad 2 consome. "Voltar aos grupos" é o último item. Cada coisa diz o que faz: "Cerveja: álcool", "Hambúrguer: recupera vida".
@@ -531,6 +533,7 @@ O `gtaAcessivel.json` fica assim:
     "VolumeDoTomDeFogo": 0.5,
     "IncendiosFlorestais": false,
     "MinutosEntreIncendios": 5,
+    "FogoPertoViraIncendio": false,
     "QuemBrigaNoTumulto": "SoCivis",
     "IntensidadeDoTumulto": "Calma",
     "PoliciaNoTumulto": "Nenhuma",
@@ -563,7 +566,7 @@ O `gtaAcessivel.json` fica assim:
 - **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. O resto liga e desliga cada aviso, e também está no menu.
 - **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `GuiarAteItem` liga o bipe até o item. `VolumeDosTons` vai de 0 a 1 e vale também pra ele. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
 - **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.
-- **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1. `MinutosEntreIncendios` é a espera entre um incêndio no mato e o próximo, de 1 a 60.
+- **Extras:** `RaioDoFogo` é até quantos metros avisar fogo. `VolumeDoTomDeFogo` vai de 0 a 1. `MinutosEntreIncendios` é a espera entre um incêndio no mato e o próximo, de 1 a 60. `FogoPertoViraIncendio` liga o incêndio que nasce de fogo de verdade perto de você.
 - **Voos:** `JogadorPilota` com `true` põe você no banco do piloto nos voos de avião.
 - **Extras, tumulto:** `QuemBrigaNoTumulto` é `SoCivis` (o padrão), `CivisEGangues`, `CivisEPolicia` ou `Todos`. Também está no menu "Extras". `IntensidadeDoTumulto` é `Calma` (o padrão) ou `Empenhada`. `PoliciaNoTumulto` é `Nenhuma` (o padrão), `VemAoLocal` ou `PrendeBrigoes`. `ComentarioDoTumulto` é `Desligado`, `Breve` (o padrão) ou `Detalhado`. `AlarmesNoTumulto` liga os alarmes de carro durante o tumulto.
 - **Teclas:** cada ação recebe o nome de uma tecla do Windows Forms, como `NumPad0`, `F9` ou `L` (no teclado numérico, `Add` é o Mais, `Subtract` é o Menos e `Decimal` é o ponto). Dá pra juntar `Ctrl`, `Shift` e `Alt` com `+`. Cuidado com teclas que o jogo já usa.

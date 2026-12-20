@@ -480,6 +480,7 @@ tumulto geral=full riot
 # Extras/IncendiosFlorestais
 Incêndios florestais desligados.=Wildfires turned off.
 Incêndio no mato, {0}.=Brush fire, {0}.
+O fogo pegou no mato, {0}.=The fire caught the brush, {0}.
 Incêndio no mato apagado: {0}.=Brush fire put out: {0}.
 O incêndio no mato apagou.=The brush fire has burned out.
 Incêndios florestais: nenhum mato por perto. O próximo espera você ir pro campo.=Wildfires: no brush nearby. The next one waits until you go to the countryside.
@@ -864,6 +865,8 @@ Aviso de fogo=Fire alert
 Incêndios florestais=Wildfires
 Incêndio mais perto=Nearest wildfire
 O primeiro começa em meio minuto, se tiver mato por perto.=The first one starts in half a minute, if there is brush nearby.
+Fogo perto vira incêndio=Nearby fire becomes a wildfire
+Só no campo, onde tiver mato em volta do fogo.=Only in the countryside, where there is brush around the fire.
 
 # Menu/MenuDeConsumo
 Comer, beber e fumar=Eat, drink and smoke
