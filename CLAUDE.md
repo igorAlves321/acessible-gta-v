@@ -40,6 +40,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Veículo atual, nome dele, se é de rua | `Veiculos` |
 | Jogador ou carro, altura dos pés e do peito | `Corpo` |
 | Texto do jogo já conferido | `TextoDoJogo` |
+| Limpar a legenda ou a ajuda crua do jogo, saber se a legenda é objetivo | `TextoCruDoJogo` |
 | Ler a memória dos scripts do jogo, saber a versão dele | `MemoriaDoJogo` |
 | Rodar só a cada N ms no tick | `Intervalo` |
 | Tempo real (nunca `Environment.TickCount`) | `Relogio.Agora` |

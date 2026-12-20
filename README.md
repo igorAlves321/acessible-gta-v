@@ -608,6 +608,7 @@ GTA/                      o projeto do mod
     MomentoDoJogo.cs      diz se dá pra agir agora, ou o motivo
     FiltroDeRepeticao.cs  ignora tecla segurada
     TextosNaTela.cs       a legenda e a caixa de ajuda que estão na tela
+    TextoCruDoJogo.cs     limpa a legenda e a ajuda, separa objetivo de diálogo
     MemoriaDoJogo.cs      ler a memória dos scripts do jogo
     Teclas.cs             converte "Ctrl+NumPad0" em tecla e acha a ação
     Log.cs                gtaAcessivel.log
