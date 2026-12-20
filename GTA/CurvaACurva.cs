@@ -19,16 +19,21 @@ namespace GtaAcessivel
         private const float DistanciaDoAvisoDeCurva = 150f;
         private const float DistanciaDoAgoraDaCurva = 30f;
 
-        // Códigos de direção do jogo. Só esses dois viram fala: os outros são
-        // seguir reto ou valores que ainda não conferimos no jogo.
-        internal const int CodigoVireAEsquerda = 2;
-        internal const int CodigoVireADireita = 3;
+        // Códigos de direção do jogo, pelo NativeDB do alloc8or: 2 é "siga a rota",
+        // 3 e 6 viram à esquerda (6 é curva fechada), 4 e 7 à direita, 5 é reto.
+        // O wiki do RAGE MP numera diferente, então o código cru vai pro log
+        // a cada troca, pra conferir no jogo.
+        private const int CodigoVireAEsquerda = 3;
+        private const int CodigoVireADireita = 4;
+        private const int CodigoVireFechadoAEsquerda = 6;
+        private const int CodigoVireFechadoADireita = 7;
 
         // Distância negativa ou maior que isso: o jogo não tem resposta agora.
         internal const float DistanciaMaximaDaCurva = 5000f;
 
         private readonly Intervalo _checagemDaCurva = new Intervalo(750);
         private int _codigoDaCurva;
+        private int _codigoLogado = -1;
         private float _distanciaDaCurva;
         private int _avisosDaCurva;          // 0 nada falado, 1 "em X metros", 2 "agora"
         private bool _curvaACurvaFalhou;
@@ -88,10 +93,25 @@ namespace GtaAcessivel
             distancia = distanciaAteACurva.GetResult<float>();
         }
 
+        /// <summary>O código de direção do jogo é uma curva à esquerda (fechada ou não)?</summary>
+        internal static bool CurvaAEsquerda(int codigo) =>
+            codigo == CodigoVireAEsquerda || codigo == CodigoVireFechadoAEsquerda;
+
+        /// <summary>O código de direção do jogo é uma curva à direita (fechada ou não)?</summary>
+        internal static bool CurvaADireita(int codigo) =>
+            codigo == CodigoVireADireita || codigo == CodigoVireFechadoADireita;
+
         /// <summary>Fala cada curva no máximo duas vezes: de longe, com a distância, e na hora de virar.</summary>
         private void AnunciarCurva(int codigo, float distancia)
         {
-            if (codigo != CodigoVireAEsquerda && codigo != CodigoVireADireita)
+            if (codigo != _codigoLogado)
+            {
+                _codigoLogado = codigo;
+                Log.Info("GPS do jogo: código de direção " + codigo + ", distância " + distancia.ToString("0.0") + ".");
+            }
+
+            bool praEsquerda = CurvaAEsquerda(codigo);
+            if (!praEsquerda && !CurvaADireita(codigo))
             {
                 EsquecerCurva();
                 return;
@@ -105,7 +125,6 @@ namespace GtaAcessivel
             }
             _distanciaDaCurva = distancia;
 
-            bool praEsquerda = codigo == CodigoVireAEsquerda;
             if (distancia <= DistanciaDoAgoraDaCurva && _avisosDaCurva < 2)
             {
                 _avisosDaCurva = 2;
