@@ -313,6 +313,7 @@ Você está morto. Espere voltar.=Estás muerto. Espera a reaparecer.
 Agora não dá, está passando uma cena.=Ahora no se puede, hay una escena.
 Agora não dá, está trocando de personagem.=Ahora no se puede, se está cambiando de personaje.
 Agora não dá, o jogo está no controle do personagem.=Ahora no se puede, el juego controla al personaje.
+Agora não dá, você está numa missão.=Ahora no se puede, estás en una misión.
 
 # Core/Numeros
 desconhecido=desconocido
@@ -642,6 +643,12 @@ Encher vida e colete=Llenar vida y chaleco
 Subir nível de procurado=Subir nivel de búsqueda
 Baixar nível de procurado=Bajar nivel de búsqueda
 Marcar waypoint aqui=Marcar punto de ruta aquí
+Explodir veículos por perto=Explotar vehículos cercanos
+Nenhum veículo pra explodir a até {0}.=Ningún vehículo para explotar a menos de {0}.
+1 veículo explodido.=1 vehículo explotado.
+{0} veículos explodidos.={0} vehículos explotados.
+1 ficou de fora, perto demais de você.=1 se quedó fuera, demasiado cerca de ti.
+{0} ficaram de fora, perto demais de você.={0} se quedaron fuera, demasiado cerca de ti.
 Você está a pé. Entre num veículo primeiro.=Estás a pie. Entra en un vehículo primero.
 O veículo está destruído, não tem conserto.=El vehículo está destruido, no tiene arreglo.
 {0} reparado.={0} reparado.

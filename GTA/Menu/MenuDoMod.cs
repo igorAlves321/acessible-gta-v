@@ -37,7 +37,7 @@ namespace GtaAcessivel
             CriarMenuDoPiloto(),
             MenuDeTeleporte.Criar(TeleporteDoJogador, MarcadorSeguidoOuMaisPerto),
             CriarVeiculo.Menu,
-            MenuDeFuncoes.Criar(),
+            MenuDeFuncoes.Criar(Segurancas.UsaOVeiculo),
             MenuDosExtras.Criar(_tumulto, _apagador),
             new MenuDeConsumo(_consumo).Menu,
             MenuDosSegurancas.Criar(Segurancas),

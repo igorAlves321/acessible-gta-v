@@ -92,7 +92,7 @@ Pra trocar os botões, mude `Atalho` em `Controle`, no arquivo de configuração
 - **Piloto:** estacionar na vaga mais perto, engatar o reboque mais perto, estilo do piloto de carro e por onde ele passa.
 - **Teleporte:** waypoint, marcador, casa, loja de armas, oficina, hospital e outros.
 - **Criar veículo:** escolha a categoria e depois o modelo.
-- **Funções:** reparar e desvirar o veículo, encher vida e colete, nível de procurado, marcar waypoint aqui.
+- **Funções:** reparar e desvirar o veículo, encher vida e colete, nível de procurado, marcar waypoint aqui, explodir veículos por perto (nunca o seu nem os que estão colados em você).
 - **Extras:** tumulto e fogo.
 - **Comer, beber e fumar:** comida, bebidas, fumo, o nível da bebedeira e da cannabis, e cortar os efeitos.
 - **Seguranças:** chamar seguranças e o mordomo.
