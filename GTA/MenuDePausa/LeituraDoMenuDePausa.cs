@@ -50,6 +50,9 @@ namespace GtaAcessivel
             _conteudos = new ConteudosDoMenu(historico);
         }
 
+        /// <summary>Junta a posição ao nome das categorias e das estatísticas ("Áudio, 4 de 12").</summary>
+        public bool DizerPosicao { get; set; }
+
         /// <summary>O nome da aba. Na do mapa, também onde o jogador está.</summary>
         public string AbaAtual => _abas.TelaAtual == TelasDoMenu.AbaMapa
             ? _abas.Atual + ". " + MapaDoMenu.OndeOJogadorEsta() + "."
@@ -184,7 +187,7 @@ namespace GtaAcessivel
                 case TelasDoMenu.ListaDeOpcoes:
                     return FocarOpcao(foco.Item);
                 case TelasDoMenu.Estatisticas:
-                    return FocarEstatistica(foco.Item);
+                    return FocarEstatistica(foco.Item, foco.Item);
                 case TelasDoMenu.CategoriasDeTeclas:
                     return FocarGrupoDeTeclas(foco.Item);
                 case TelasDoMenu.LinhasDeTeclas:
@@ -192,7 +195,7 @@ namespace GtaAcessivel
             }
 
             if (TelasDoMenu.EhCategoria(foco.Tela))
-                return FocarCategoria(foco.Tela);
+                return FocarCategoria(foco.Tela, foco.Item);
 
             // Um comando vem com um número qualquer na tela, e a posição dele na categoria.
             return _conteudos.Tem ? _conteudos.IrPraLinha(foco.Item, agora) : FocarComando(foco.Item);
@@ -203,7 +206,7 @@ namespace GtaAcessivel
         {
             bool lembra = foco.Anterior == _abaLembrada;
             if (foco.Anterior == TelasDoMenu.AbaEstatisticas)
-                return FocarEstatistica(lembra ? _estatistica : foco.Item);
+                return FocarEstatistica(lembra ? _estatistica : foco.Item, foco.Item);
 
             if (foco.Anterior == TelasDoMenu.CategoriasDeTeclas)
             {
@@ -217,10 +220,10 @@ namespace GtaAcessivel
             if (AbasDoMenuDePausa.EhAba(foco.Anterior))
             {
                 if (lembra && _categoria != TelasDoMenu.Nenhuma)
-                    return _conteudos.Focar(_categoria);
+                    return _conteudos.Focar(_categoria, NomeDaCategoria(_categoria, foco.Item));
 
                 int categoria = TelasDoMenu.CategoriaNaPosicao(foco.Anterior, foco.Item);
-                return categoria == TelasDoMenu.Nenhuma ? null : FocarCategoria(categoria);
+                return categoria == TelasDoMenu.Nenhuma ? null : FocarCategoria(categoria, foco.Item);
             }
 
             _categoria = foco.Anterior;
@@ -238,24 +241,48 @@ namespace GtaAcessivel
         {
             _conteudos.Sair();
             if (tela == TelasDoMenu.Estatisticas)
-                return FocarEstatistica(_estatistica);
+                return FocarEstatistica(_estatistica, null);
 
             return tela == TelasDoMenu.CategoriasDeTeclas
                 ? TeclasDoJogo.NomeDoGrupo(_grupoDeTeclas)
-                : TelasDoMenu.NomeDaCategoria(tela);
+                : NomeDaCategoria(tela, null);
         }
 
-        private string FocarCategoria(int tela)
+        /// <param name="linhaDoJogo">A linha que o jogo disse, pra conferir a posição, ou null se ele não disse.</param>
+        private string FocarCategoria(int tela, int? linhaDoJogo)
         {
             _categoria = tela;
             EsquecerUltimaLinha();
-            return _conteudos.Focar(tela);
+            return _conteudos.Focar(tela, NomeDaCategoria(tela, linhaDoJogo));
         }
 
-        private string FocarEstatistica(int posicao)
+        /// <summary>O nome, e a posição só se a linha que o jogo disse bate com a da tabela.</summary>
+        private string NomeDaCategoria(int tela, int? linhaDoJogo)
+        {
+            string nome = TelasDoMenu.NomeDaCategoria(tela);
+            if (!DizerPosicao || !TelasDoMenu.PosicaoDaCategoria(tela, out int indice, out int total))
+                return nome;
+
+            return PosicaoConfere(nome, indice, linhaDoJogo) ? PosicaoNaLista.Junto(nome, indice, total) : nome;
+        }
+
+        private string FocarEstatistica(int posicao, int? linhaDoJogo)
         {
             _estatistica = posicao;
-            return _estatisticas.Focar(posicao) ?? Texto.De(LinhaSemNome);
+            bool dizer = DizerPosicao && PosicaoConfere("estatística " + posicao, posicao, linhaDoJogo);
+            return _estatisticas.Focar(posicao, dizer) ?? Texto.De(LinhaSemNome);
+        }
+
+        /// <summary>Uma posição que não bate com a do jogo sairia errada: aí fica só o nome, e o log anota.</summary>
+        private static bool PosicaoConfere(string onde, int indice, int? linhaDoJogo)
+        {
+            if (linhaDoJogo == null)
+                return false;
+            if (linhaDoJogo == indice)
+                return true;
+
+            Log.Info("Leitor de menu: posição de " + onde + " não bate: tabela " + indice + ", jogo " + linhaDoJogo + ". Falo só o nome.");
+            return false;
         }
 
         private string FocarOpcao(int item)

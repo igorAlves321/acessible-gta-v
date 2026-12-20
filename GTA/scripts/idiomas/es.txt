@@ -54,6 +54,8 @@ na navegação curva a curva=en la navegación giro a giro
 no leitor de menu=en el lector de menús
 ao guardar os textos do Resumo=al guardar los textos del Resumen
 na leitura das legendas=en la lectura de subtítulos
+na leitura das ajudas=en la lectura de ayudas
+nos avisos de fim de missão=en los avisos de fin de misión
 na roda de personagens=en la rueda de personajes
 no leitor de celular=en el lector del teléfono
 no radar=en el radar
@@ -1976,8 +1978,35 @@ Repetir a última legenda=Repetir el último subtítulo
 Leitura das legendas ligada.=Lectura de subtítulos activada.
 Leitura das legendas desligada.=Lectura de subtítulos desactivada.
 Nenhuma legenda lida ainda.=Todavía no se leyó ningún subtítulo.
-Não dá pra ler as legendas: o Script Hook V .NET é antigo.=No se pueden leer los subtítulos: el Script Hook V .NET es antiguo.
+Não dá pra ler as legendas e as ajudas: o Script Hook V .NET é antigo.=No se pueden leer los subtítulos ni las ayudas: el Script Hook V .NET es antiguo.
 As legendas do jogo estão desligadas, então os diálogos não são lidos. Ligue em Configurações, Tela, Legendas.=Los subtítulos del juego están desactivados, así que los diálogos no se leen. Actívalos en Ajustes, Pantalla, Subtítulos.
+Ler ajuda=Leer ayuda
+Avisar fim de missão, morte e prisão=Avisar fin de misión, muerte y arresto
+Morto.=Muerto.
+Preso.=Arrestado.
+Missão concluída.=Misión cumplida.
+Missão falhou.=Misión fallida.
+
+# Menu Configurações
+Leitor do menu de pausa e do celular=Lector del menú de pausa y del teléfono
+Posição no menu de pausa=Posición en el menú de pausa
+Sons dos menus=Sonidos de los menús
+Anunciar ao carregar=Anunciar al cargar
+Voz do Windows sem leitor de tela=Voz de Windows sin lector de pantalla
+Menu pelo controle=Menú con el mando
+Raio das listas=Radio de las listas
+Limite das listas=Límite de las listas
+Detalhes nas listas=Detalles en las listas
+Detalhe do radar=Detalle del radar
+Alcance do radar a pé=Alcance del radar a pie
+Volume do radar=Volumen del radar
+Curva a curva=Giro a giro
+O Esc volta a pausar o jogo, sem leitura.=Esc vuelve a pausar el juego, sin lectura.
+só quase encostando=solo casi tocando
+a coisa mais perto=lo más cercano
+todas as zonas=todas las zonas
+Pelo controle não desligo, senão ele não abre mais o menu. Desligue pelo teclado.=No lo desactivo desde el mando, porque después no podría abrir el menú. Desactívalo desde el teclado.
+Pra ligar de novo, use o menu do mod pelo teclado, em Configurações.=Para activarlo de nuevo, usa el menú del mod con el teclado, en Ajustes.
 
 # Textos do próprio jogo, pra quem joga com ele em outro idioma. Nomes próprios ficam de fora.
 jogo:CELL_131=Servicio de emergencias

@@ -144,13 +144,14 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Voos:** voo de avião até o waypoint ou entre as pistas, táxi de helicóptero, quem pilota, situação do voo e cancelar (veja a parte dos voos abaixo).
 - **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.
 - **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo.
-- **Legendas:** liga e desliga a leitura das legendas e dos objetivos, e repete a última legenda lida (veja a parte dela abaixo).
+- **Legendas:** liga e desliga a leitura das legendas, dos objetivos e das caixas de ajuda, e os avisos de fim de missão, morte e prisão, e repete a última legenda lida (veja a parte dela abaixo).
+- **Configurações:** as opções gerais, que antes só mudavam no arquivo: leitor do menu de pausa e do celular, sons dos menus, anunciar ao carregar, voz do Windows sem leitor de tela, posição no menu de pausa, menu pelo controle, raio das listas (10 a 100 metros), limite das listas (5 a 30 itens), detalhes nas listas, detalhe do radar (1 a 3), alcance do radar a pé (4 a 15 metros), volume do radar (10 a 100%) e curva a curva. Numa opção de número, NumPad 2 passa pro próximo valor e, depois do maior, volta pro menor. Tudo é gravado na hora. "Menu pelo controle" só desliga pelo teclado: pelo próprio controle o mod recusa, porque depois ele não abriria mais o menu.
 - **Seguranças:** chamar e comandar seguranças, e o mordomo, que traz um veículo ou dirige pra você (veja a parte deles abaixo).
 - **Extras:** começar e parar um tumulto, ver a situação dele, achar e apagar fogo, e ligar os incêndios florestais (veja a parte deles abaixo).
 - **Comer, beber e fumar:** um cardápio por grupo, o nível da bebedeira e da cannabis, e cortar os efeitos (veja a parte dele abaixo).
 - **Funções:** reparar e desvirar o veículo, encher vida e colete, subir e baixar o nível de procurado, marcar waypoint onde você está, explodir os veículos a até 30 metros (menos o seu, os dos seguranças, os de missão e os a menos de 10 metros de você, da sua equipe ou de um veículo que não explode; fora de missão).
 
-Andar e escolher tocam os sons dos menus do jogo. Desligue com `SonsDosMenus: false`.
+Andar e escolher tocam os sons dos menus do jogo. Desligue em "Sons dos menus", no menu **Configurações**.
 
 **No controle do Xbox,** segure o R3 (analógico direito) e aperte o R1 (RB) pra abrir. O direcional anda: cima e baixo nos itens, lados nos menus. A escolhe e B fecha. Com ele aberto, você continua andando, olhando, mirando, atirando e dirigindo, e os outros botões ficam pro menu.
 
@@ -317,6 +318,7 @@ O pause de verdade do GTA V congela o mod, e aí ele não fala nada. Por isso o 
 
 - Dentro do menu, mexa com as setas ou WASD, Enter pra entrar e Backspace ou Esc pra voltar. Esc na barra de abas fecha o menu.
 - Ao abrir ele diz "Menu de pausa. Mapa, aba". Na barra de abas, esquerda e direita dizem o nome da aba.
+- Nas listas de categorias (Resumo, Configurações, Jogo) e nas Estatísticas, ele diz a posição junto do nome: "Áudio, 4 de 12". Se a linha que o jogo diz não bate com a lista do mod, ele fala só o nome. Nas opções de dentro de uma categoria, ainda não, porque o mod não conhece a lista inteira de cada uma com certeza. "Posição no menu de pausa", no menu **Configurações** do mod, desliga.
 - Em **Configurações**, ele diz a categoria, o nome da opção e o valor: "Legendas: desligado", "Volume da música: 9 de 10". Esquerda e direita mudam e ele fala o valor novo. Cada toque muda um passo, mesmo segurando. Numa lista, Enter também avança.
 - O jogo só grava ao fechar o menu. Nessa hora o mod confere e, se algum valor falado não bateu, diz o certo.
 - Em **Configurar teclas**, ele diz o comando e a tecla principal: "Correr: Shift esquerdo". Enter troca: aperte a tecla nova e ele fala como ficou.
@@ -344,6 +346,8 @@ O mod fala as legendas do jogo assim que elas aparecem: os diálogos das missõe
 - A mesma linha não é lida duas vezes seguidas, a não ser que ela suma da tela e volte.
 - Com o menu de pausa aberto, a leitura espera. Ao fechar, a legenda que estiver na tela é lida.
 - O menu **Legendas** do mod liga e desliga os objetivos e repete a última legenda lida.
+- No fim de uma missão, o mod diz "Missão concluída". Ao morrer, diz "Morto"; ao ser preso, "Preso"; se foi no meio de uma missão, diz junto "Missão falhou". As outras falhas ("Lamar morreu") só aparecem desenhadas na tela, e o mod ainda não lê: aí ele fica quieto, e o jogo oferece tentar de novo. "Avisar fim de missão, morte e prisão", no menu **Legendas**, liga e desliga.
+- A caixa de ajuda do jogo ("Aperte E pra entrar") também é lida assim que aparece, uma vez só enquanto ela fica voltando. O botão do jogo vira "uma tecla". "Ler ajuda", no mesmo menu, liga e desliga.
 - Precisa do Script Hook V .NET 3.7.0-nightly de dezembro de 2026 ou mais novo, o mesmo do Resumo. Sem ele, o mod avisa.
 
 ### Idioma
@@ -416,9 +420,12 @@ O `gtaAcessivel.json` fica assim:
   "SegurarAceleradorColadoEmObstaculo": true,
   "NavegacaoCurvaACurva": true,
   "LeitorDeMenuECelular": true,
+  "PosicaoNoMenuDePausa": true,
   "Legendas": {
     "Ler": true,
-    "LerObjetivos": true
+    "LerObjetivos": true,
+    "LerAjudas": true,
+    "AvisarFimDeMissao": true
   },
   "SonsDosMenus": true,
   "Controle": {
@@ -544,7 +551,7 @@ O `gtaAcessivel.json` fica assim:
 ```
 
 - **Idioma:** `Automatico` usa o do Windows. Ou `pt`, `en`, `es`, ou o nome de outro arquivo da pasta de idiomas.
-- **UsarSapiSeNaoHouverLeitor:** se nenhum leitor de tela estiver aberto, fala com a voz do Windows.
+- **UsarSapiSeNaoHouverLeitor:** se nenhum leitor de tela estiver aberto, fala com a voz do Windows. Também no menu "Configurações". Se o leitor cair no meio do jogo, o mod tenta achar ele de novo sozinho.
 - **AnunciarAoCarregar:** fala "GTA Acessível carregado" quando o jogo termina de carregar.
 - **RaioDasListasDeProximidade:** até quantos metros as listas procuram.
 - **LimiteDeItensNasListas:** quantos itens cada lista lê no máximo.
@@ -556,7 +563,8 @@ O `gtaAcessivel.json` fica assim:
 - **SegurarAceleradorColadoEmObstaculo:** com `false`, o assistente não segura o carro parado perto de um obstáculo.
 - **NavegacaoCurvaACurva:** dirigindo com o bipe do alvo ligado, fala as curvas da rota do GPS do jogo ("Vire à esquerda em 120 metros", depois "Vire à esquerda agora"). Com `false`, fica só o bipe.
 - **LeitorDeMenuECelular:** com `false`, o mod não lê o menu de pausa nem o celular, e o Esc, o P e o Start voltam a pausar o jogo.
-- **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos.
+- **PosicaoNoMenuDePausa:** com `false`, o leitor do menu de pausa não diz a posição das categorias ("4 de 12").
+- **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos. `LerAjudas` com `false` para a leitura das caixas de ajuda. `AvisarFimDeMissao` com `false` cala "Missão concluída", "Morto", "Preso" e "Missão falhou".
 - **SonsDosMenus:** com `false`, o menu do mod não toca os sons do jogo.
 - **Controle:** `Ligado: false` desliga o menu pelo controle. `Atalho` são os botões que abrem o menu do mod. Segure o primeiro e aperte o outro. Valem R1, R2, R3, L1, L2, L3, A, B, X, Y e os nomes do Xbox (RB, RT, RS, LB, LT, LS).
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
@@ -596,7 +604,7 @@ GTA/                      o projeto do mod
   Arredores/              recurso: avisos a pé (queda, água, veículo vindo, portas)
   Segurancas/             recurso: seguranças e mordomo
   Extras/                 recurso: tumulto, aviso de fogo, incêndios florestais, e comer, beber e fumar
-  Legendas/               recurso: lê as legendas do jogo na hora
+  Legendas/               recurso: lê as legendas e as ajudas do jogo na hora, e avisa o fim da missão, a morte e a prisão
   Funcoes/                recurso: teleporte e criação de veículos
   Voos/                   recurso: voos de avião entre pistas e até o waypoint, e táxi de helicóptero
   Menu/                   recurso: menu do mod
@@ -608,7 +616,7 @@ GTA/                      o projeto do mod
   Tolk.cs                 ponte direta pro Tolk.dll
   Idiomas/                idioma da fala: Idioma.cs (qual é e as traduções), Texto.cs (traduz uma fala) e a troca pelo menu
   Core/                   peças que todo recurso usa
-    Fala.cs               fala com prioridade (Ambiente, Informativa, Crítica)
+    Fala.cs               fala com prioridade (Ambiente, Informativa, Crítica), e recarrega o Tolk se o leitor cair
     Sons.cs               toca os .wav com o NAudio
     SonsDoJogo.cs         os sons de navegar dos menus do jogo
     Tons.cs               gera tons na hora (avisos que mudam de altura, nota que desliza, lado do fone)
@@ -620,6 +628,7 @@ GTA/                      o projeto do mod
     Veiculos.cs           veículo atual, nome dele, se é de rua
     Corpo.cs              o jogador ou o carro dele, altura dos pés e do peito
     Intervalo.cs          roda algo só a cada N milissegundos
+    EsperaCrescente.cs    tenta de novo com espera que dobra a cada falha
     Relogio.cs            tempo real desde que o mod carregou
     GestoDeTecla.cs       toque, toque duplo e segurar
     Numeros.cs            limitar valor, porcentagem, dar a volta numa lista
@@ -640,6 +649,7 @@ GTA/                      o projeto do mod
     FiltroDeRepeticao.cs  ignora tecla segurada
     TextosNaTela.cs       a legenda e a caixa de ajuda que estão na tela
     TextoCruDoJogo.cs     limpa a legenda e a ajuda, separa objetivo de diálogo
+    Estatistica.cs        um número das estatísticas do jogo, por personagem
     MemoriaDoJogo.cs      ler a memória dos scripts do jogo
     Teclas.cs             converte "Ctrl+NumPad0" em tecla e acha a ação
     Log.cs                gtaAcessivel.log

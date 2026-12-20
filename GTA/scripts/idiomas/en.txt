@@ -54,6 +54,8 @@ na navegação curva a curva=in turn-by-turn navigation
 no leitor de menu=in the menu reader
 ao guardar os textos do Resumo=while saving the texts for the Brief tab
 na leitura das legendas=in subtitle reading
+na leitura das ajudas=in help text reading
+nos avisos de fim de missão=in the mission end alerts
 na roda de personagens=in the character wheel
 no leitor de celular=in the phone reader
 no radar=in the radar
@@ -1976,8 +1978,35 @@ Repetir a última legenda=Repeat the last subtitle
 Leitura das legendas ligada.=Subtitle reading on.
 Leitura das legendas desligada.=Subtitle reading off.
 Nenhuma legenda lida ainda.=No subtitle read yet.
-Não dá pra ler as legendas: o Script Hook V .NET é antigo.=Can't read subtitles: Script Hook V .NET is too old.
+Não dá pra ler as legendas e as ajudas: o Script Hook V .NET é antigo.=Can't read subtitles and help text: Script Hook V .NET is too old.
 As legendas do jogo estão desligadas, então os diálogos não são lidos. Ligue em Configurações, Tela, Legendas.=The game's subtitles are off, so dialogue is not read. Turn them on in Settings, Display, Subtitles.
+Ler ajuda=Read help
+Avisar fim de missão, morte e prisão=Announce mission end, death and arrest
+Morto.=Wasted.
+Preso.=Busted.
+Missão concluída.=Mission passed.
+Missão falhou.=Mission failed.
+
+# Menu Configurações
+Leitor do menu de pausa e do celular=Pause menu and phone reader
+Posição no menu de pausa=Position in the pause menu
+Sons dos menus=Menu sounds
+Anunciar ao carregar=Announce on load
+Voz do Windows sem leitor de tela=Windows voice without a screen reader
+Menu pelo controle=Menu on the controller
+Raio das listas=List radius
+Limite das listas=List limit
+Detalhes nas listas=Details in lists
+Detalhe do radar=Radar detail
+Alcance do radar a pé=Radar range on foot
+Volume do radar=Radar volume
+Curva a curva=Turn by turn
+O Esc volta a pausar o jogo, sem leitura.=Esc pauses the game again, without reading.
+só quase encostando=only when almost touching
+a coisa mais perto=the closest thing
+todas as zonas=all zones
+Pelo controle não desligo, senão ele não abre mais o menu. Desligue pelo teclado.=I won't turn it off from the controller, or it couldn't open the menu again. Turn it off from the keyboard.
+Pra ligar de novo, use o menu do mod pelo teclado, em Configurações.=To turn it back on, use the mod menu from the keyboard, in Settings.
 
 # Textos do próprio jogo, pra quem joga com ele em outro idioma. Nomes próprios ficam de fora.
 jogo:CELL_131=Emergency services

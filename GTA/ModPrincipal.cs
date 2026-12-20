@@ -83,6 +83,8 @@ namespace GtaAcessivel
             new ParteDoTick("no leitor de menu", TickLeitorDeMenu),
             new ParteDoTick("ao guardar os textos do Resumo", TickHistoricoDoResumo),
             new ParteDoTick("na leitura das legendas", TickLeitorDeLegendas),
+            new ParteDoTick("na leitura das ajudas", TickLeitorDeAjudas),
+            new ParteDoTick("nos avisos de fim de missão", TickAvisosDeFim),
             new ParteDoTick("na roda de personagens", TickTrocaDePersonagem),
             new ParteDoTick("no leitor de celular", TickLeitorDeCelular),
             new ParteDoTick("no radar", TickRadar),
@@ -181,10 +183,13 @@ namespace GtaAcessivel
 
         private void RecarregarConfiguracao()
         {
+            bool vozDoWindowsAntes = _config.UsarSapiSeNaoHouverLeitor;
             if (!CarregarConfiguracao())
                 return;
 
             ReiniciarCurvaACurva();
+            if (_config.UsarSapiSeNaoHouverLeitor != vozDoWindowsAntes)
+                Fala.UsarVozDoWindows(_config.UsarSapiSeNaoHouverLeitor);
             Fala.Pedir(Texto.De("Configuração recarregada."));
         }
 

@@ -58,6 +58,9 @@ namespace GtaAcessivel
         /// </summary>
         public bool LeitorDeMenuECelular { get; set; } = true;
 
+        /// <summary>No menu de pausa, diz a posição da categoria na lista ("Áudio, 4 de 12").</summary>
+        public bool PosicaoNoMenuDePausa { get; set; } = true;
+
         /// <summary>Leitura das legendas do jogo.</summary>
         public ConfiguracaoDasLegendas Legendas { get; set; } = new ConfiguracaoDasLegendas();
 

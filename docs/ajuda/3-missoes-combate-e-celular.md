@@ -13,9 +13,11 @@ Durante a cena, só ouça. O mod lê as legendas dela e volta a falar o resto qu
 ## Durante a missão
 
 - **Ouvir os diálogos:** o mod lê as legendas assim que aparecem, e também o objetivo novo. Pra isso, as legendas do jogo têm que estar ligadas: Esc, Configurações, Tela, Legendas. Ctrl+NumPad 5 liga e desliga a leitura. Perdeu uma linha? No menu **Legendas** do mod tem "Repetir a última legenda".
+- **Ouvir as ajudas:** quando o jogo mostra uma caixa de ajuda ("Aperte E pra entrar"), o mod lê na hora. A tecla do jogo vira "uma tecla", porque o mod ainda não sabe o nome dela. A mesma ajuda não é repetida enquanto continua aparecendo. No menu **Legendas**, "Ler ajuda" liga e desliga.
 - **Saber o objetivo:** aperte Esc e vá até a aba **Resumo**. Ela lê o objetivo, os últimos diálogos e as ajudas.
 - **Ir até o próximo ponto:** NumPad Mais escolhe o marcador, e NumPad asterisco leva você.
 - **Seguir alguém de carro:** escolha o marcador da pessoa e ligue o piloto. Ele persegue o carro e diz se ela está escapando. Em corrida, escolha antes o estilo "corrida" no menu "Piloto".
+- **Fim da missão:** o mod diz "Missão concluída". Ao morrer, ele diz "Morto"; ao ser preso, "Preso"; no meio de uma missão, junto vem "Missão falhou". Se a missão falhar por outro motivo, como um parceiro morrer, o jogo só mostra na tela e o mod fica quieto. Você percebe pelo jogo oferecendo tentar de novo. No menu **Legendas**, "Avisar fim de missão, morte e prisão" liga e desliga.
 - **Falhou:** o jogo oferece tentar de novo do último ponto.
 
 As legendas saem no idioma do jogo. Com o jogo em português, você ouve as vozes em inglês e o mod lê a legenda em português.
@@ -100,6 +102,8 @@ Embaixo fica o GTA Online. Não solte ali, e não aperte F8.
 - **Configurações:** som, câmera, gráficos e teclas. Esquerda e direita mudam o valor, e ele é falado.
 - **Jogo:** repetir missão e carregar jogo. Cuidado: Enter numa missão da lista começa ela na hora.
 - **Online:** não entre.
+
+Nas listas de categorias de cada aba e nas Estatísticas, o mod diz também onde você está: "Áudio, 4 de 12". Nas opções de dentro de cada categoria ele ainda não diz, porque não sabe com certeza quantas são. Pra desligar, use "Posição no menu de pausa", no menu **Configurações** do mod.
 
 ## Salvar
 

@@ -188,6 +188,7 @@ namespace GtaAcessivel
             else
                 _mundo.Parar();
 
+            _leituraDoMenu.DizerPosicao = _config.PosicaoNoMenuDePausa;
             string lido = _leituraDoMenu.Atualizar(agora);
             if (_menuAnunciado)
             {
