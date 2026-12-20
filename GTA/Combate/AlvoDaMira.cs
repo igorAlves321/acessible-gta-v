@@ -8,16 +8,20 @@ namespace GtaAcessivel
 
         /// <summary>Veículos com inimigo dentro ou marcados de vermelho, como o helicóptero da polícia.</summary>
         Veiculos,
+
+        /// <summary>Objetos marcados pela missão, vitrines e pontos marcados de vermelho no chão.</summary>
+        Objetos,
     }
 
     public static class AlvosDaMira
     {
-        /// <summary>"pessoas", "veículos": completa "Mira presa em ...".</summary>
+        /// <summary>"pessoas", "veículos", "objetos": completa "Mira presa em ...".</summary>
         public static string Nome(AlvoDaMira alvo)
         {
             switch (alvo)
             {
                 case AlvoDaMira.Veiculos: return Texto.De("veículos");
+                case AlvoDaMira.Objetos: return Texto.De("objetos");
                 default: return Texto.De("pessoas");
             }
         }

@@ -24,12 +24,15 @@ namespace GtaAcessivel
         /// </summary>
         public bool PrenderMira { get; set; } = false;
 
-        /// <summary>No que a mira presa segura: "Pessoas" (inimigos) ou "Veiculos" (com inimigo dentro ou marcados de vermelho).</summary>
+        /// <summary>No que a mira presa segura: "Pessoas" (inimigos), "Veiculos" (com inimigo dentro ou marcados de vermelho) ou "Objetos" (marcados pela missão).</summary>
         [JsonConverter(typeof(StringEnumConverter))]
         public AlvoDaMira AlvoDaMira { get; set; } = AlvoDaMira.Pessoas;
 
         /// <summary>Até onde a mira presa procura veículos, em metros. Helicóptero costuma estar longe.</summary>
         public float RaioDosVeiculosNaMira { get; set; } = 250f;
+
+        /// <summary>Até onde a mira presa procura objetos marcados pela missão, em metros.</summary>
+        public float RaioDosObjetosNaMira { get; set; } = 80f;
 
         /// <summary>
         /// Com a mira presa ligada, ela também vale sentado num veículo: arma pela

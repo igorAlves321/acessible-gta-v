@@ -17,10 +17,10 @@ namespace GtaAcessivel
     }
 
     /// <summary>
-    /// A mira presa num veículo: escolhe o que o jogador enxerga mais perto do
+    /// A mira presa num veículo, objeto ou ponto marcado: escolhe o que o jogador enxerga mais perto do
     /// centro da tela, mira na parte escolhida (o meio, se não escolheu), vai pra
     /// outra enquanto essa não aparece, e solta quando o alvo é destruído, some,
-    /// fica atrás de algo ou deixa de ser alvo.
+    /// fica atrás de algo ou deixa de ser alvo (o marcador sumiu).
     /// </summary>
     public sealed class MiraEmCoisa
     {
@@ -89,7 +89,7 @@ namespace GtaAcessivel
         /// <summary>Sobe (-1) ou desce (1) pelas partes que o alvo tem agora, dando a volta.</summary>
         public TrocaDaParte TrocarParte(int sentido, Ped jogador)
         {
-            List<ParteDaCoisa> existentes = Alvo.Partes.Where(parte => parte.Pontos(Alvo.Entidade, jogador).Any()).ToList();
+            List<ParteDaCoisa> existentes = Alvo.Partes.Where(parte => parte.Pontos(Alvo, jogador).Any()).ToList();
             if (existentes.Count < 2)
                 return TrocaDaParte.SoUmaParte;
 
@@ -188,7 +188,7 @@ namespace GtaAcessivel
             }
 
             // Escondida só quando a escolhida existe: pneu de helicóptero não "está escondido", não há.
-            bool escolhidaExiste = escolhida.Pontos(coisa.Entidade, jogador).Any();
+            bool escolhidaExiste = escolhida.Pontos(coisa, jogador).Any();
             IEnumerable<ParteDaCoisa> reservas = coisa.Partes
                 .Where(parte => parte != escolhida)
                 .OrderBy(parte => parte.Chave == coisa.ChaveDaPartePadrao ? 0 : 1);
@@ -206,12 +206,12 @@ namespace GtaAcessivel
         }
 
         private bool AlgumaParteVisivel(Ped jogador, CoisaNaMira coisa) =>
-            coisa.Partes.Any(parte => parte.Pontos(coisa.Entidade, jogador).Any(ponto => PontoVisivel(jogador, ponto, coisa.Entidade)));
+            coisa.Partes.Any(parte => parte.Pontos(coisa, jogador).Any(ponto => PontoVisivel(jogador, ponto, coisa.Entidade)));
 
         private bool AcharPontoVisivel(Ped jogador, CoisaNaMira coisa, ParteDaCoisa parte)
         {
             int indice = 0;
-            foreach (Vector3 ponto in parte.Pontos(coisa.Entidade, jogador))
+            foreach (Vector3 ponto in parte.Pontos(coisa, jogador))
             {
                 if (PontoVisivel(jogador, ponto, coisa.Entidade))
                 {
@@ -233,7 +233,7 @@ namespace GtaAcessivel
             if (_mirada == null)
                 return false;
 
-            List<Vector3> pontos = _mirada.Pontos(Alvo.Entidade, jogador).ToList();
+            List<Vector3> pontos = _mirada.Pontos(Alvo, jogador).ToList();
             if (pontos.Count == 0)
                 return false;
 
@@ -241,14 +241,14 @@ namespace GtaAcessivel
             return true;
         }
 
-        /// <summary>Nada no meio entre a câmera e o ponto, ou o que está no meio é o próprio alvo.</summary>
+        /// <summary>Nada no meio entre a câmera e o ponto, ou o que está no meio é o próprio alvo (null num ponto marcado).</summary>
         private static bool PontoVisivel(Ped jogador, Vector3 ponto, Entity alvo)
         {
             const IntersectFlags oQueTapa = IntersectFlags.Map | IntersectFlags.Vehicles | IntersectFlags.Objects;
             RaycastResult raio = World.Raycast(GameplayCamera.Position, ponto, oQueTapa, Corpo.De(jogador));
             if (!raio.DidHit)
                 return true;
-            if (raio.HitEntity != null && raio.HitEntity.Handle == alvo.Handle)
+            if (alvo != null && raio.HitEntity != null && raio.HitEntity.Handle == alvo.Handle)
                 return true;
             return raio.HitPosition.DistanceTo(ponto) <= FolgaDoPonto;
         }

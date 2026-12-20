@@ -5,9 +5,9 @@ using GTA;
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Mira presa em veículo. A tecla troca no que a mira segura (pessoas ou
-    /// veículos); com ela presa, puxão pros lados troca a parte (motorista, meio,
-    /// motor, pneus) e puxão pra cima ou pra baixo troca de alvo.
+    /// Mira presa em veículo, objeto e ponto marcado. A tecla troca no que a mira
+    /// segura (pessoas, veículos ou objetos); com ela presa, puxão pros lados troca a
+    /// parte do veículo (motorista, meio, motor, pneus) e puxão pra cima ou pra baixo troca de alvo.
     /// </summary>
     public partial class ModPrincipal
     {
@@ -30,10 +30,12 @@ namespace GtaAcessivel
         private int _miraApertadaDesde = -1;
         private bool _disseQueNaoHaAlvo;
         private int _lembrouDosVeiculosEm = -EntreLembretesDosVeiculosMs;
+        private int _objetoMirado;
+        private bool _objetoJaAcertado;
 
         private AlvoDaMira AlvoDaMiraAtual => _config.Combate.AlvoDaMira;
 
-        /// <summary>A tecla: pessoas, veículos, e volta.</summary>
+        /// <summary>A tecla: pessoas, veículos, objetos, e volta.</summary>
         private void TrocarAlvoDaMira()
         {
             var alvos = (AlvoDaMira[])System.Enum.GetValues(typeof(AlvoDaMira));
@@ -82,7 +84,8 @@ namespace GtaAcessivel
                     Fala.Pedir(Texto.De("Perdi o alvo de vista."));
                     break;
                 case MudancaDaMira.NaoEhMaisInimigo:
-                    Fala.Pedir(Texto.De("Mira solta."));
+                    // Objeto sai da lista quando a missão tira o marcador, quase sempre porque ele foi acertado.
+                    Fala.Pedir(AlvoDaMiraAtual == AlvoDaMira.Objetos ? Texto.De("O marcador do alvo sumiu.") : Texto.De("Mira solta."));
                     break;
                 case MudancaDaMira.AlvoDestruido:
                     Fala.Pedir(Texto.De("Veículo destruído."), PrioridadeDaFala.Critica);
@@ -103,9 +106,15 @@ namespace GtaAcessivel
             TrocarCoisaDaMira(eu, agora);
         }
 
-        /// <summary>"Pneu furado.", "Motorista sem vida.", "Veículo com 50% de saúde."</summary>
+        /// <summary>"Pneu furado.", "Motorista sem vida.", "Veículo com 50% de saúde.", "Acertou o objeto."</summary>
         private void FalarDoEstrago(CoisaNaMira alvo)
         {
+            if (alvo.Entidade is Prop objeto)
+            {
+                FalarDoAcertoNoObjeto(objeto);
+                return;
+            }
+
             Vehicle veiculo = alvo.Veiculo;
             if (veiculo == null || !veiculo.Exists())
                 return;
@@ -128,12 +137,39 @@ namespace GtaAcessivel
             }
         }
 
+        /// <summary>
+        /// "Acertou o objeto." no primeiro tiro que pega nele. O jogo guarda o dano pra
+        /// missão, e o mod não apaga: só começa a contar do que já estava quando a mira pegou.
+        /// </summary>
+        private void FalarDoAcertoNoObjeto(Prop objeto)
+        {
+            if (!objeto.Exists())
+                return;
+
+            bool acertado = objeto.HasBeenDamagedBy(Game.Player.Character);
+            if (objeto.Handle != _objetoMirado)
+            {
+                _objetoMirado = objeto.Handle;
+                _objetoJaAcertado = acertado;
+                return;
+            }
+
+            if (acertado && !_objetoJaAcertado)
+                Fala.Pedir(Texto.De("Acertou o objeto."));
+            _objetoJaAcertado = acertado;
+        }
+
         private List<CoisaNaMira> ProcurarCoisasDaMira(Ped eu)
         {
+            if (AlvoDaMiraAtual == AlvoDaMira.Objetos)
+                return DetectorDeObjetosDaMira.Procurar(eu, RaioDosObjetosDaMira);
+
             return DetectorDeVeiculosInimigos.Procurar(eu, RaioDosVeiculosDaMira, Segurancas.EhSeguranca)
                 .Select(CoisaNaMira.DeVeiculo)
                 .ToList();
         }
+
+        private float RaioDosObjetosDaMira => System.Math.Max(RaioMinimoDosInimigos, _config.Combate.RaioDosObjetosNaMira);
 
         private float RaioDosVeiculosDaMira => System.Math.Max(RaioMinimoDosInimigos, _config.Combate.RaioDosVeiculosNaMira);
 
@@ -144,7 +180,9 @@ namespace GtaAcessivel
                 return;
 
             _disseQueNaoHaAlvo = true;
-            Fala.Pedir(Texto.De("Nenhum veículo inimigo à vista."));
+            Fala.Pedir(AlvoDaMiraAtual == AlvoDaMira.Objetos
+                ? Texto.De("Nenhum objeto marcado à vista.")
+                : Texto.De("Nenhum veículo inimigo à vista."));
         }
 
         /// <summary>Na mira de pessoas, sem ninguém à vista, avisa se há veículo inimigo, como o helicóptero da polícia.</summary>
@@ -220,7 +258,7 @@ namespace GtaAcessivel
         /// <summary>"Pneus." ou, com eles escondidos, "Pneus, não aparecem agora. Mirando: meio do veículo."</summary>
         private string DescreverParteDaCoisa()
         {
-            Entity coisa = _miraEmCoisa.Alvo.Entidade;
+            CoisaNaMira coisa = _miraEmCoisa.Alvo;
             ParteDaCoisa mirada = _miraEmCoisa.ParteMirada;
             ParteDaCoisa escolhida = _miraEmCoisa.ParteEscolhida;
             if (!_miraEmCoisa.EscolhidaEscondida || escolhida == null)
