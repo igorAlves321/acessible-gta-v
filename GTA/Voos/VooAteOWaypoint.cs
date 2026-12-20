@@ -65,10 +65,12 @@ namespace GtaAcessivel
                 return;
             }
 
-            float falta = Geometria.Distancia2D(aqui, _destinoPorTerra.Value);
+            // O jogador pode ter mudado o waypoint durante o voo.
+            Vector3 destino = LerWaypoint() ?? _destinoPorTerra.Value;
+            float falta = Geometria.Distancia2D(aqui, destino);
             if (falta <= WaypointAPe)
             {
-                Fala.Pedir(Texto.De("O waypoint fica a {0}, dá pra ir a pé.", TextoDePosicao.NoChaoAte(_destinoPorTerra.Value)));
+                Fala.Pedir(Texto.De("O waypoint fica a {0}, dá pra ir a pé.", TextoDePosicao.NoChaoAte(destino)));
                 _voo.Desembarcar();
                 return;
             }
