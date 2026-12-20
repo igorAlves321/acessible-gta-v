@@ -1649,6 +1649,17 @@ pouso guiado ligado=guided landing on
 Pouso guiado de paraquedas=Guided parachute landing
 Avisar pra abrir o paraquedas=Warn when to open the parachute
 Altura pra abrir o paraquedas=Height to open the parachute
+Encostar no avião só funciona de avião.=Approaching a plane only works in a plane.
+Decole primeiro.=Take off first.
+Nenhum avião voando por perto. Siga com o bipe o marcador do avião.=No plane flying nearby. Follow the plane's marker with the beep.
+Indo pra trás de {0}. {1}.=Getting behind {0}. {1}.
+O avião alvo sumiu. Você está no controle.=The target plane is gone. You are in control.
+Dentro de {0}. Você está no controle.=Inside {0}. You are in control.
+A velocidade segue a do avião alvo.=The speed follows the target plane.
+{0} atrás de {1}.={0} behind {1}.
+Alinhado. Entrando em {0}.=Lined up. Entering {0}.
+Está difícil alinhar com {0}. Continuo atrás dele.=Lining up with {0} is hard. I keep following it.
+Encostar no avião alvo=Approach the target plane
 
 # Iniciador/Programa
 O GTA V já está aberto.=GTA V is already open.
