@@ -69,7 +69,11 @@ Marque um destino, entre no carro e aperte **NumPad asterisco**. O piloto leva v
 - No menu "Piloto", o estilo **calmo** respeita o sinal e espera os outros carros, **ágil** desvia do trânsito mas para no sinal, e **corrida** vai rápido e não espera.
 - No mesmo menu dá pra evitar rodovias e deixar o piloto passar por estrada de terra e estacionamento. Vale da próxima vez que você ligar o piloto.
 
-O piloto também funciona a pé, de helicóptero, de avião já voando e de barco. A pé, ele não espera os carros pra atravessar.
+O piloto também funciona a pé, de helicóptero, de avião e de barco. A pé, ele não espera os carros pra atravessar.
+
+De avião, marque um waypoint e aperte NumPad asterisco, no chão ou no ar. O piloto vai até a pista, decola, voa e pousa na pista mais perto do waypoint, falando cada fase. Ele também sobe e desce o trem de pouso, e avisa se o trem quebrou. Se o pouso falhar, ele tenta de novo, até 3 vezes, e depois fica circulando sobre a pista. No ar, aperte a tecla do piloto duas vezes pra assumir.
+
+Voando sem waypoint, ou se quiser descer logo, escolha "Pousar o avião", no menu "Piloto": ele pousa na pista mais perto do avião.
 
 ### Dirigir você mesmo, com ajuda
 

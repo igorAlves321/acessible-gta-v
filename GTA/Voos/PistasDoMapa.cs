@@ -41,11 +41,37 @@ namespace GtaAcessivel
         /// <summary>A pista conferida, ou null se ela não passou ou ainda não foi conferida.</summary>
         public Pista Conferida(int indice) => _medicoes[indice].Resultado;
 
+        /// <summary>Por que as pistas ainda não servem, pronto pra falar, ou null se a conferência terminou.</summary>
+        public string MotivoSeNaoPronto()
+        {
+            return Pronto ? null : Texto.De("Ainda estou conferindo as pistas no mapa do jogo. Tente de novo daqui a pouco.");
+        }
+
+        /// <summary>Depois de um erro na conferência, a pista que falta não foi reprovada: o motivo é o erro.</summary>
+        public string MotivoDoErro() => DeuErro ? Texto.De("Erro ao conferir as pistas. Veja o log.") : null;
+
+        /// <summary>Por que nenhuma pista serve agora, pronto pra falar, ou null se ao menos uma serve.</summary>
+        public string MotivoSemPista()
+        {
+            if (!Pronto)
+                return MotivoSeNaoPronto();
+            if (Array.Exists(_medicoes, m => m.Resultado != null))
+                return null;
+
+            return MotivoDoErro() ?? Texto.De("Nenhuma pista confere com o mapa do jogo. Não dá pra voar agora.");
+        }
+
         /// <summary>A pista conferida mais perto do ponto, ou null se nenhuma passou.</summary>
         public Pista MaisPerto(Vector3 ponto, Pista fora = null)
         {
+            return MaisPertoFora(ponto, fora == null ? new string[0] : new[] { fora.Nome });
+        }
+
+        /// <summary>A pista conferida mais perto do ponto cujo nome não está na lista, ou null se não sobra nenhuma.</summary>
+        public Pista MaisPertoFora(Vector3 ponto, ICollection<string> nomesFora)
+        {
             IEnumerable<Pista> boas = _medicoes.Select(m => m.Resultado)
-                .Where(p => p != null && (fora == null || p.Nome != fora.Nome));
+                .Where(p => p != null && !nomesFora.Contains(p.Nome));
             return boas.OrderBy(p => p.DistanciaAte(ponto)).FirstOrDefault();
         }
     }

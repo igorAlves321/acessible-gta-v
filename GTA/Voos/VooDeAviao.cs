@@ -34,7 +34,6 @@ namespace GtaAcessivel
         private const float AoLadoDaPista = 40f;
 
         // Onde o avião aparece: um pouco depois da cabeceira, e mais pra frente se tiver algo ali.
-        private const float PartidaDepoisDaCabeceira = 30f;
         private const float PassoSeOcupado = 40f;
         private const int LugaresDePartida = 4;
         private const float RaioOcupado = 8f;
@@ -50,31 +49,20 @@ namespace GtaAcessivel
         private const float LarguraDaRota = 300f;
         private const int FolgaDeCruzeiro = 200;
         private const int FolgaMinimaDoChao = 60;
-        private const float DistanciaDaSubida = 2000f;
-        private const float AlturaDeDecolado = 60f;
-        private const int LimiteDaDecolagemMs = 60000;
-        private const float DistanciaDaAproximacao = 4000f;
-        private const float ComecaOPouso = 2000f;
         private const float RaioDaTarefa = 150f;
         private const float RaioDoCirculo = 600f;
         private const float SemDirecaoFinal = -1f;
-
-        // Pouso.
-        private const int LimiteDoPousoMs = 150000;
-        private const int TentativasDePouso = 3;
-        private const float VelocidadeDeParado = 1f;
-        private const int LeiturasParado = 2;
 
         private readonly Teleporte _teleporte;
         private readonly bool _jogadorPilota;
         private readonly Pista _origem;
         private CargaDeModelo _cargaDoAviao;
         private CargaDeModelo _cargaDoPiloto;
+        private readonly ParadaDoAviao _parada = new ParadaDoAviao();
         private Pista _destino;
         private Pista _pistaDoPouso;
         private int _altitude;
         private int _pousosTentados;
-        private int _leiturasParado;
 
         public VooDeAviao(Pista origem, Pista destino, bool jogadorPilota,
             Teleporte teleporte)
@@ -121,7 +109,7 @@ namespace GtaAcessivel
             CalcularAltitude(_origem.Meio);
             Log.Info("Voo de " + _origem.Nome + " pra " + _destino.Nome + ", altitude " + _altitude + " m.");
 
-            Vector3 partida = _origem.Ponto(PartidaDepoisDaCabeceira);
+            Vector3 partida = _origem.Ponto(ManobrasDeAviao.PartidaDepoisDaCabeceira);
             if (Geometria.Distancia2D(Game.Player.Character.Position, partida) > PertoDaPista)
             {
                 Vector3 lado = Geometria.ADireitaDe(_origem.Rumo) * AoLadoDaPista;
@@ -205,7 +193,7 @@ namespace GtaAcessivel
                 return AndamentoDoVoo.Seguindo;
 
             // O teleporte já falou por que não deu.
-            if (Geometria.Distancia2D(Game.Player.Character.Position, _origem.Ponto(PartidaDepoisDaCabeceira)) > PertoDaPista)
+            if (Geometria.Distancia2D(Game.Player.Character.Position, _origem.Ponto(ManobrasDeAviao.PartidaDepoisDaCabeceira)) > PertoDaPista)
             {
                 Largar();
                 return AndamentoDoVoo.Acabou;
@@ -251,7 +239,7 @@ namespace GtaAcessivel
             lugar = Vector3.Zero;
             for (int i = 0; i < LugaresDePartida; i++)
             {
-                Vector3 ponto = _origem.Ponto(PartidaDepoisDaCabeceira + i * PassoSeOcupado);
+                Vector3 ponto = _origem.Ponto(ManobrasDeAviao.PartidaDepoisDaCabeceira + i * PassoSeOcupado);
                 if (!Relevo.TentarChao(ponto, out float chao) || Math.Abs(chao - _origem.Inicio.Z) > DiferencaDoChaoAceita)
                     continue;
 
@@ -271,7 +259,7 @@ namespace GtaAcessivel
         /// <summary>O chão exato à frente, já carregado com o jogador perto: telhado ou barranco no caminho reprova.</summary>
         private bool CorridaLivre(Vector3 partida, float jaAndado)
         {
-            float corrida = Math.Min(CorridaConferida, _origem.Comprimento - PartidaDepoisDaCabeceira - jaAndado);
+            float corrida = Math.Min(CorridaConferida, _origem.Comprimento - ManobrasDeAviao.PartidaDepoisDaCabeceira - jaAndado);
             for (float metros = PassoDaCorrida; metros <= corrida; metros += PassoDaCorrida)
             {
                 Vector3 ponto = partida + _origem.Rumo * metros;
@@ -306,13 +294,12 @@ namespace GtaAcessivel
         private void Decolar()
         {
             MudarEtapa(Etapa.Decolando);
-            Vector3 subida = _origem.Fim + _origem.Rumo * DistanciaDaSubida;
-            Missao(subida, VehicleMissionType.GoTo, RaioDaTarefa);
+            Missao(ManobrasDeAviao.PontoDeSubida(_origem), VehicleMissionType.GoTo, RaioDaTarefa);
         }
 
         private AndamentoDoVoo ConferirDecolagem()
         {
-            if (Tripulacao.NoAr && Tripulacao.Aeronave.HeightAboveGround > AlturaDeDecolado)
+            if (Tripulacao.NoAr && Tripulacao.Aeronave.HeightAboveGround > ManobrasDeAviao.AlturaDeDecolado)
             {
                 Voar();
                 Fala.Pedir(Texto.De("Decolamos. {0}, {1}, {2}.", _destino.NomeFalado, Falta(),
@@ -320,7 +307,7 @@ namespace GtaAcessivel
                 return AndamentoDoVoo.Seguindo;
             }
 
-            return PassouNaEtapa(LimiteDaDecolagemMs) && !Tripulacao.NoAr
+            return PassouNaEtapa(ManobrasDeAviao.LimiteDaDecolagemMs) && !Tripulacao.NoAr
                 ? Acabar(Texto.De("O avião não decolou. Voo cancelado."), PrioridadeDaFala.Critica)
                 : AndamentoDoVoo.Seguindo;
         }
@@ -330,14 +317,12 @@ namespace GtaAcessivel
         {
             MudarEtapa(Etapa.Voando);
             _pistaDoPouso = _destino.NoSentidoDe(Tripulacao.Aeronave.Position);
-            Missao(Aproximacao(), VehicleMissionType.GoTo, RaioDaTarefa);
+            Missao(ManobrasDeAviao.PontoDeAproximacao(_pistaDoPouso), VehicleMissionType.GoTo, RaioDaTarefa);
         }
-
-        private Vector3 Aproximacao() => _pistaDoPouso.Inicio - _pistaDoPouso.Rumo * DistanciaDaAproximacao;
 
         private AndamentoDoVoo ConferirVoo()
         {
-            if (Geometria.Distancia2D(Tripulacao.Aeronave.Position, Aproximacao()) <= ComecaOPouso)
+            if (ManobrasDeAviao.HoraDePousar(Tripulacao.Aeronave.Position, _pistaDoPouso))
                 Pousar();
             return AndamentoDoVoo.Seguindo;
         }
@@ -345,25 +330,22 @@ namespace GtaAcessivel
         private void Pousar()
         {
             MudarEtapa(Etapa.Pousando);
-            _leiturasParado = 0;
-            Vector3 inicio = _pistaDoPouso.Inicio;
-            Vector3 fim = _pistaDoPouso.Fim;
-            Function.Call(Hash.TASK_PLANE_LAND, Tripulacao.Piloto, Tripulacao.Aeronave,
-                inicio.X, inicio.Y, inicio.Z, fim.X, fim.Y, fim.Z);
+            _parada.Reiniciar();
+            ManobrasDeAviao.Pousar(Tripulacao.Piloto, Tripulacao.Aeronave, _pistaDoPouso);
             Fala.Pedir(Texto.De("Começando o pouso em {0}.", _destino.NomeFalado));
         }
 
         private AndamentoDoVoo ConferirPouso()
         {
-            if (Parado())
+            if (_parada.Parou(Tripulacao.Aeronave))
                 return ChegouNoChao();
 
-            if (!PassouNaEtapa(LimiteDoPousoMs))
+            if (!PassouNaEtapa(ManobrasDeAviao.LimiteDoPousoMs))
                 return AndamentoDoVoo.Seguindo;
 
             _pousosTentados++;
             Log.Info("Voo: pouso em " + _destino.Nome + " não terminou, tentativa " + _pousosTentados + ".");
-            if (_pousosTentados < TentativasDePouso)
+            if (_pousosTentados < ManobrasDeAviao.TentativasDePouso)
             {
                 Voar();
                 Fala.Pedir(Texto.De("O pouso não deu certo. Tentando de novo."), PrioridadeDaFala.Critica);
@@ -384,20 +366,17 @@ namespace GtaAcessivel
                 _destino.NomeFalado), PrioridadeDaFala.Critica);
         }
 
-        /// <summary>No chão e quase parado em duas leituras seguidas.</summary>
-        private bool Parado()
-        {
-            bool parado = !Tripulacao.NoAr && Tripulacao.Aeronave.Speed < VelocidadeDeParado;
-            _leiturasParado = parado ? _leiturasParado + 1 : 0;
-            return _leiturasParado >= LeiturasParado;
-        }
-
         private AndamentoDoVoo ChegouNoChao()
         {
             MudarEtapa(Etapa.Pousado);
             Vector3 onde = Tripulacao.Aeronave.Position;
-            Log.Info("Voo: pousou em " + _destino.Nome + ", parado em " + onde + ".");
-            Fala.Pedir(Texto.De("Pousamos em {0}.", _destino.NomeFalado), PrioridadeDaFala.Critica);
+            bool naPista = _pistaDoPouso.Cobre(onde);
+            Log.Info("Voo: pousou em " + _destino.Nome + ", parado em " + onde + (naPista ? ", na pista." : ", fora da pista."));
+            Fala.Pedir(naPista
+                ? Texto.De("Pousamos em {0}.", _destino.NomeFalado)
+                : Texto.De("Paramos fora da pista, a {0} dela, em {1}.",
+                    TextoDeDistancia.MetrosOuQuilometros(_pistaDoPouso.DistanciaDaLinha(onde)), _destino.NomeFalado),
+                PrioridadeDaFala.Critica);
             return AndamentoDoVoo.Pousou;
         }
 

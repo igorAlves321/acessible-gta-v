@@ -23,7 +23,7 @@ namespace GtaAcessivel
         private void PedirVooAteOWaypoint()
         {
             Vector3? waypoint = LerWaypoint();
-            string motivo = MotivoPraNaoVoar() ?? MotivoDoWaypoint(waypoint) ?? MotivoDasPistas();
+            string motivo = MotivoPraNaoVoar() ?? MotivoDoWaypoint(waypoint) ?? _pistas.MotivoSeNaoPronto();
             if (motivo != null)
             {
                 Fala.Pedir(motivo);
@@ -33,7 +33,7 @@ namespace GtaAcessivel
             (Pista origem, Pista destino) = PistasDoVooAte(waypoint.Value);
             if (origem == null)
             {
-                Fala.Pedir(MotivoDoErroNasPistas()
+                Fala.Pedir(_pistas.MotivoDoErro()
                     ?? Texto.De("Nenhuma pista confere com o mapa do jogo. Não dá pra voar agora."));
                 return;
             }
