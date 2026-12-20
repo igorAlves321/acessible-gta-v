@@ -120,8 +120,11 @@ namespace GtaAcessivel
                 return Texto.De("desligado");
 
             // O native devolve uma chave ("RADIO_01_CLASS_ROCK"); o nome vem da tabela de textos do jogo.
+            // Sem chave nenhuma, não há estação tocando: é o rádio desligado por outro caminho.
             string chave = Function.Call<string>(Hash.GET_PLAYER_RADIO_STATION_NAME);
-            return (string.IsNullOrEmpty(chave) ? null : TextoDoJogo.DaChave(chave)) ?? Texto.De("estação sem nome no jogo");
+            if (string.IsNullOrEmpty(chave))
+                return Texto.De("desligado");
+            return TextoDoJogo.DaChave(chave) ?? Texto.De("estação sem nome no jogo");
         }
 
         private static string Pneus(Vehicle veiculo)
