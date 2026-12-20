@@ -1152,6 +1152,7 @@ Ataquem o alvo=Attack the target
 Trazer todos pra perto=Bring everyone close
 Curar todos=Heal everyone
 Defender=Defend me
+Estilo de combate=Combat style
 Mordomo=Butler
 Mordomo, traga meu último veículo=Butler, bring my last vehicle
 Mordomo, traga um carro novo=Butler, bring a new car
@@ -1208,6 +1209,18 @@ fuzil=rifle
 em círculo=in a circle
 em linha=in a line
 solta=loose
+
+# Segurancas/EstilosDeCombate
+agressivo=aggressive
+defensivo=defensive
+de longe=from a distance
+colado em mim=close to me
+equilibrado=balanced
+Avançam e chegam perto do inimigo.=They advance and get close to the enemy.
+Ficam na cobertura e não correm atrás de ninguém.=They stay in cover and don't chase anyone.
+Atiram de longe, sem se aproximar.=They shoot from a distance, without getting closer.
+Lutam sem se afastar de você.=They fight without leaving your side.
+Avançam quando dá e usam cobertura.=They advance when they can and use cover.
 
 # Segurancas/AvisoDeArmados
 Arma à vista: {0}.=Weapon in sight: {0}.

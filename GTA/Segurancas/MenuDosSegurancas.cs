@@ -24,6 +24,12 @@ namespace GtaAcessivel
                 Opcoes.Defender = valor;
                 central.AplicarDefesa();
             }),
+            ItemDeMenu.Escolha("Estilo de combate", () => Opcoes.Estilo, valor =>
+            {
+                Opcoes.Estilo = valor;
+                Configuracao.Atual.Salvar();
+                central.AplicarEstilo();
+            }, EstilosDeCombate.Nome, () => EstilosDeCombate.Explicar(Opcoes.Estilo)),
             ItemDeMenu.Comando("Limite de seguranças", TrocarLimite, () => Opcoes.LimiteValido.ToString()),
             Escolha("Roupa dos seguranças", () => Opcoes.Modelo, valor => Opcoes.Modelo = valor,
                 EquipamentoDosSegurancas.Nome, "Vale pra quem você chamar daqui pra frente."),

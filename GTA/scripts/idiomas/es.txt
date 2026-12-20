@@ -1152,6 +1152,7 @@ Ataquem o alvo=Ataquen al objetivo
 Trazer todos pra perto=Traer a todos cerca
 Curar todos=Curar a todos
 Defender=Defender
+Estilo de combate=Estilo de combate
 Mordomo=Mayordomo
 Mordomo, traga meu último veículo=Mayordomo, trae mi último vehículo
 Mordomo, traga um carro novo=Mayordomo, trae un coche nuevo
@@ -1208,6 +1209,18 @@ fuzil=fusil
 em círculo=en círculo
 em linha=en línea
 solta=suelta
+
+# Segurancas/EstilosDeCombate
+agressivo=agresivo
+defensivo=defensivo
+de longe=de lejos
+colado em mim=pegado a mí
+equilibrado=equilibrado
+Avançam e chegam perto do inimigo.=Avanzan y se acercan al enemigo.
+Ficam na cobertura e não correm atrás de ninguém.=Se quedan a cubierto y no persiguen a nadie.
+Atiram de longe, sem se aproximar.=Disparan de lejos, sin acercarse.
+Lutam sem se afastar de você.=Pelean sin alejarse de ti.
+Avançam quando dá e usam cobertura.=Avanzan cuando pueden y usan cobertura.
 
 # Segurancas/AvisoDeArmados
 Arma à vista: {0}.=Arma a la vista: {0}.

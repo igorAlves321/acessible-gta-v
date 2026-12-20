@@ -405,6 +405,13 @@ namespace GtaAcessivel
                 EquipamentoDosSegurancas.Armar(seguranca.Pessoa, Opcoes.Arma);
         }
 
+        /// <summary>Passa o estilo de combate escolhido pra quem já está na equipe.</summary>
+        public void AplicarEstilo()
+        {
+            foreach (Seguranca seguranca in _equipe.Todos.Where(s => s.Vivo))
+                EstilosDeCombate.Aplicar(seguranca.Pessoa, Opcoes.Estilo);
+        }
+
         /// <summary>Passa a opção "Defender" pra quem já está na equipe.</summary>
         public void AplicarDefesa()
         {

@@ -33,6 +33,20 @@ namespace GtaAcessivel
         Linha,
     }
 
+    /// <summary>Como os seguranças lutam: o quanto avançam e a que distância do inimigo.</summary>
+    [JsonConverter(typeof(StringEnumConverter))]
+    public enum EstiloDeCombate
+    {
+        /// <summary>Avançam quando dá e usam cobertura, a meia distância.</summary>
+        Equilibrado,
+        Agressivo,
+        Defensivo,
+        DeLonge,
+
+        /// <summary>Lutam sem sair de perto do jogador.</summary>
+        ColadoEmMim,
+    }
+
     /// <summary>Ajustes dos seguranças, dentro do gtaAcessivel.json.</summary>
     public class ConfiguracaoDosSegurancas
     {
@@ -63,6 +77,9 @@ namespace GtaAcessivel
 
         /// <summary>Os seguranças lutam. Desligado, eles só acompanham.</summary>
         public bool Defender { get; set; } = true;
+
+        /// <summary>Como eles lutam. Vale pra quem já está na equipe e pra quem chegar.</summary>
+        public EstiloDeCombate Estilo { get; set; } = EstiloDeCombate.Equilibrado;
 
         /// <summary>Fala quando um segurança fica pra trás e quando alcança você. Morte é sempre falada.</summary>
         public bool AvisarDistancia { get; set; } = true;
