@@ -13,7 +13,15 @@ namespace GtaAcessivel
             new ItemDeMenu("Data", ModPrincipal.DataDoJogo),
             new ItemDeMenu("Clima", () => NomeDoClima(World.Weather)),
             new ItemDeMenu("Próximo clima", () => NomeDoClima(World.NextWeather)),
-            new ItemDeMenu("Quadros por segundo", () => ((int)Math.Round(Game.FPS)).ToString()));
+            new ItemDeMenu("Quadros por segundo", QuadrosPorSegundo));
+
+        // De 5 em 5: acompanhado, o número exato mudaria a cada leitura sem dizer nada de útil.
+        private const int PassoDosQuadros = 5;
+
+        private static string QuadrosPorSegundo()
+        {
+            return ((int)Math.Round(Game.FPS / PassoDosQuadros) * PassoDosQuadros).ToString();
+        }
 
         private static string NomeDoClima(Weather clima)
         {
