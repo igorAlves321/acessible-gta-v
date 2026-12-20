@@ -223,12 +223,12 @@ namespace GtaAcessivel
         private void AoEncerrar(object sender, EventArgs e)
         {
             Log.Info("Encerrando o GTA Acessível.");
-            _mundo.Soltar();
+            Limpeza.Tentar("a pausa do mundo", _mundo.Soltar);
             EncerrarPiloto();
-            SoltarTelaDoCelular();
+            Limpeza.Tentar("a tela do celular", SoltarTelaDoCelular);
             EncerrarFuncoes();
             EncerrarExtras();
-            EncerrarSegurancas();
+            Limpeza.Tentar("os seguranças", EncerrarSegurancas);
             Limpeza.Tentar("as ajudas do combate", EncerrarAjudas);
             EncerrarVoos();
             Limpeza.Tentar("a vibração do controle", PararVibracaoDaDirecao);
