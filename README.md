@@ -370,7 +370,7 @@ O mod fala as legendas do jogo assim que elas aparecem: os diálogos das missõe
 
 ### Idioma
 
-O mod fala em português, inglês ou espanhol. Ele usa o idioma do Windows; se for um que o mod não tem, fala em inglês. Pra trocar, vá com NumPad 7 ou 9 até o menu **Idioma** e aperte NumPad 2: ele passa por automático, português, inglês e espanhol, e já confirma no idioma novo.
+O mod fala em português, inglês ou espanhol. No automático, ele segue o idioma do jogo; se o mod não tem esse idioma, usa o do Windows, e se também não tem esse, fala em inglês. O iniciador, que fala antes do jogo abrir, usa o do Windows. Pra trocar, vá com NumPad 7 ou 9 até o menu **Idioma** e aperte NumPad 2: ele passa por automático, português, inglês e espanhol, e já confirma no idioma novo.
 
 Os textos do próprio jogo seguem o idioma do jogo. Se o jogo está em outro idioma, o mod traduz as opções do celular e os marcadores comuns do mapa, e os nomes de pessoas e empresas ficam como são.
 
@@ -590,7 +590,7 @@ O `gtaAcessivel.json` fica assim:
 }
 ```
 
-- **Idioma:** `Automatico` usa o do Windows. Ou `pt`, `en`, `es`, ou o nome de outro arquivo da pasta de idiomas.
+- **Idioma:** `Automatico` usa o do jogo (ou o do Windows, se o mod não tem o do jogo). Ou `pt`, `en`, `es`, ou o nome de outro arquivo da pasta de idiomas.
 - **UsarSapiSeNaoHouverLeitor:** se nenhum leitor de tela estiver aberto, fala com a voz do Windows. Também no menu "Configurações". Se o leitor cair no meio do jogo, o mod tenta achar ele de novo sozinho.
 - **AnunciarAoCarregar:** fala "GTA Acessível carregado" quando o jogo termina de carregar.
 - **RaioDasListasDeProximidade:** até quantos metros as listas procuram.

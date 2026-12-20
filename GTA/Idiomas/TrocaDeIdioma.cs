@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using GTA;
 
 namespace GtaAcessivel
 {
@@ -9,6 +11,35 @@ namespace GtaAcessivel
     /// </summary>
     public partial class ModPrincipal
     {
+        // Pelo número que o jogo dá ao idioma (GET_CURRENT_LANGUAGE): 0 inglês, 1 francês,
+        // 2 alemão, 3 italiano, 4 espanhol, 5 português do Brasil, 6 polonês, 7 russo,
+        // 8 coreano, 9 chinês tradicional, 10 japonês, 11 espanhol do México, 12 chinês simplificado.
+        private static readonly string[] CodigoPorIdiomaDoJogo =
+        {
+            "en", "fr", "de", "it", "es", "pt", "pl", "ru", "ko", "zh", "ja", "es", "zh",
+        };
+
+        /// <summary>O idioma em que o jogo está, como código ("pt"), ou null se o número é novo.</summary>
+        private static string CodigoDoIdiomaDoJogo()
+        {
+            int numero = (int)Game.Language;
+            return numero >= 0 && numero < CodigoPorIdiomaDoJogo.Length ? CodigoPorIdiomaDoJogo[numero] : null;
+        }
+
+        /// <summary>
+        /// No automático, o jogo pode só dizer o idioma depois de carregar: confere de novo
+        /// e troca se mudou, antes do aviso de carregado.
+        /// </summary>
+        private void ConferirIdiomaDoJogo()
+        {
+            if (!Idioma.EhAutomatico(_config.Idioma))
+                return;
+
+            string doJogo = CodigoDoIdiomaDoJogo();
+            if (doJogo != null && doJogo != Idioma.Atual && Idioma.Disponiveis().Contains(doJogo))
+                AplicarIdioma(_config.Idioma);
+        }
+
         private MenuFalado CriarMenuDoIdioma() => new MenuFalado("Idioma",
             ItemDeMenu.Comando("Idioma da fala", TrocarDeIdioma, DescreverIdioma));
 

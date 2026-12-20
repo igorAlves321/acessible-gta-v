@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Idioma automático: agora segue o idioma do jogo, e não mais o do Windows. Com o jogo em português e o Windows em inglês, o mod falava os textos dele em inglês (pontos cardeais, "Friend" nos marcadores) no meio das falas do jogo em português. Se o mod não tem o idioma do jogo, usa o do Windows, como antes. O iniciador continua com o do Windows, porque fala antes do jogo abrir. O log diz de onde veio o idioma.
 - Piloto automático, seguranças e ações que esperam o jogo: quando a polícia começa a prender você (já de mãos pra cima), o motivo agora é "A polícia está prendendo você", em vez de "Você foi preso", que vinha antes da prisão acontecer.
 - Tumulto: quem está de mãos vazias numa briga contra alguém armado agora encara em vez de fugir, então a briga anunciada continua. Ao fim da briga, a pessoa volta a poder fugir de armado.
 - Tumulto, "prende brigões": o começo agora diz "Polícia abordando um brigão: ..." (antes, "Polícia prendendo um brigão"), e o resumo do tumulto, "polícia abordando um brigão". A ordem de prender dada a um policial do jogo pode não chegar às algemas, então o mod só diz "Brigão preso." quando o jogo confirma que ele foi algemado, como antes. Durante a abordagem, o policial não larga a ordem por causa de tiro ou briga ao lado.

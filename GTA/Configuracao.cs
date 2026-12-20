@@ -15,7 +15,7 @@ namespace GtaAcessivel
         /// <summary>A configuração em uso, pros menus, que são criados antes de ela ser lida.</summary>
         public static Configuracao Atual { get; set; }
 
-        /// <summary>Idioma da fala: "Automatico" (o do Windows) ou o nome de um arquivo da pasta idiomas ("pt", "en", "es").</summary>
+        /// <summary>Idioma da fala: "Automatico" (o do jogo, ou o do Windows se o mod não tem o do jogo) ou o nome de um arquivo da pasta idiomas ("pt", "en", "es").</summary>
         public string Idioma { get; set; } = GtaAcessivel.Idioma.Automatico;
 
         /// <summary>Usa a voz do Windows (SAPI) se nenhum leitor de tela estiver aberto.</summary>

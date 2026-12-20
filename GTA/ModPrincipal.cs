@@ -27,6 +27,7 @@ namespace GtaAcessivel
             Log.Limpar();
             Log.Info("Iniciando o GTA Acessível.");
 
+            Idioma.CodigoDoJogo = CodigoDoIdiomaDoJogo;
             CarregarConfiguracao();
             _sondasDeParede = SondasDeParede();
             _recursoPorAcao = LigarAcoes();
@@ -48,6 +49,7 @@ namespace GtaAcessivel
                 if (!_anunciado && !Game.IsLoading && Game.Player.Character.Exists())
                 {
                     _anunciado = true;
+                    ConferirIdiomaDoJogo();
                     if (_config.AnunciarAoCarregar)
                         Fala.Pedir(Texto.De("GTA Acessível carregado. Modo história."));
                 }

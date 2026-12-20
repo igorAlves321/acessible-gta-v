@@ -35,6 +35,12 @@ namespace GtaAcessivel
         private static readonly HashSet<string> JaAvisados = new HashSet<string>();
         private static Dictionary<string, string> _traducoes = new Dictionary<string, string>();
 
+        /// <summary>
+        /// O idioma do jogo, como código ("pt", "en"), ou null se não dá pra saber.
+        /// O mod preenche; o iniciador, que roda antes do jogo, deixa vazio e fica com o do Windows.
+        /// </summary>
+        public static Func<string> CodigoDoJogo { get; set; }
+
         /// <summary>Código do idioma em uso ("pt", "en").</summary>
         public static string Atual { get; private set; } = Portugues;
 
@@ -67,9 +73,23 @@ namespace GtaAcessivel
         public static bool Definir(string escolha)
         {
             bool automatico = EhAutomatico(escolha);
-            string pedido = automatico ? DoWindows() : escolha.Trim().ToLowerInvariant();
-
             IReadOnlyList<string> disponiveis = Disponiveis();
+            string origem = "";
+            string pedido;
+            if (automatico)
+            {
+                // O jogo primeiro: com ele em português e o Windows em inglês, o mod
+                // falava inglês no meio das falas do jogo em português.
+                string doJogo = DoJogoSePossivel();
+                bool usaOJogo = doJogo != null && disponiveis.Contains(doJogo);
+                pedido = usaOJogo ? doJogo : DoWindows();
+                origem = usaOJogo ? " (do jogo)" : " (do Windows)";
+            }
+            else
+            {
+                pedido = escolha.Trim().ToLowerInvariant();
+            }
+
             bool existe = disponiveis.Contains(pedido);
             string codigo = existe ? pedido : disponiveis.Contains(Reserva) ? Reserva : Portugues;
 
@@ -77,7 +97,7 @@ namespace GtaAcessivel
             JaAvisados.Clear();
             Atual = codigo;
             Cultura = CulturaDe(codigo);
-            Log.Info("Idioma do mod: " + codigo + (automatico ? " (do Windows), " : ", ") + _traducoes.Count + " traduções.");
+            Log.Info("Idioma do mod: " + codigo + origem + ", " + _traducoes.Count + " traduções.");
 
             // Sem a pasta, o automático também falhou: não é só um idioma que o mod não tem.
             return existe || (automatico && disponiveis.Count > 1);
@@ -113,6 +133,20 @@ namespace GtaAcessivel
         /// </summary>
         internal static string DoMarcador(string nome) =>
             _traducoes.TryGetValue(PrefixoDoMarcador + nome, out string traducao) ? traducao : nome;
+
+        /// <summary>O idioma do jogo, ou null se o mod não disse como saber ou a leitura falhou.</summary>
+        private static string DoJogoSePossivel()
+        {
+            try
+            {
+                return CodigoDoJogo?.Invoke();
+            }
+            catch (Exception ex)
+            {
+                Log.Erro("Não deu pra ler o idioma do jogo. O mod usa o do Windows.", ex);
+                return null;
+            }
+        }
 
         private static string DoWindows()
         {
