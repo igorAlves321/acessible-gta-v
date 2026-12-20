@@ -109,7 +109,7 @@ namespace GtaAcessivel
         /// <param name="passo">1 pro próximo, -1 pro anterior.</param>
         private void PercorrerMarcadores(int passo)
         {
-            int agora = Environment.TickCount;
+            int agora = Relogio.Agora;
             bool listaVelha = !_temListaDeMarcadores || agora - _marcadoresLidosEm > ValidadeDaListaDeMarcadoresMs;
 
             if (listaVelha || !MarcadorDaListaExiste(_indiceDoMarcador))
@@ -154,7 +154,7 @@ namespace GtaAcessivel
         /// <summary>NumPad ponto: um toque fala a direção, dois ligam ou desligam o bipe.</summary>
         private void DirecaoERastreamento()
         {
-            int agora = Environment.TickCount;
+            int agora = Relogio.Agora;
             bool toqueDuplo = _temToqueDaDirecao && agora - _ultimoToqueDaDirecao <= JanelaDoToqueDuploMs;
 
             if (!toqueDuplo)
@@ -339,7 +339,7 @@ namespace GtaAcessivel
 
             _marcadores.Clear();
             _indiceDoMarcador = -1;
-            _marcadoresLidosEm = Environment.TickCount;
+            _marcadoresLidosEm = Relogio.Agora;
             _temListaDeMarcadores = true;
 
             _marcadores.AddRange(LerMarcadoresPorDistancia());
