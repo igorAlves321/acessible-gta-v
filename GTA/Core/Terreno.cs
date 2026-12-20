@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using GTA;
 using GTA.Math;
 using GTA.Native;
 
@@ -25,6 +26,17 @@ namespace GtaAcessivel
                 ponto.X, ponto.Y, ponto.Z, saida, false, false);
             altura = achou ? saida.GetResult<float>() : 0f;
             return achou;
+        }
+
+        /// <summary>
+        /// O ponto com a altura do chão, se ele veio sem altura (Z = 0), como o
+        /// waypoint. As rotas do jogo querem uma altura.
+        /// </summary>
+        public static Vector3 ComAlturaSeFaltar(Vector3 ponto)
+        {
+            if (ponto.Z == 0f)
+                ponto.Z = World.GetGroundHeight(new Vector2(ponto.X, ponto.Y));
+            return ponto;
         }
 
         /// <summary>Todas as superfícies na vertical do ponto (telhado, rua, túnel), da mais alta pra mais baixa.</summary>

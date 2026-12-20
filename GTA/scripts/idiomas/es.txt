@@ -538,6 +538,36 @@ automático, {0}=automático, {0}
 # Menu/Acompanhamento
 Erro ao ler {0}. Parei de acompanhar=Error al leer {0}. Dejé de seguirlo
 
+# Core/Bussola e Core/TextoDeTempo
+{0} graus, {1}={0} grados, {1}
+cerca de {0} segundos=unos {0} segundos
+cerca de 1 minuto=alrededor de 1 minuto
+cerca de {0} minutos=unos {0} minutos
+1 hora=1 hora
+{0} horas={0} horas
+cerca de {0}=alrededor de {0}
+cerca de {0} e 1 minuto=alrededor de {0} y 1 minuto
+cerca de {0} e {1} minutos=alrededor de {0} y {1} minutos
+
+# Menu/MenuDaNavegacao
+Navegação=Navegación
+Destino=Destino
+Distância pela rua=Distancia por carretera
+Tempo até o destino=Tiempo hasta el destino
+Próxima curva=Próximo giro
+Rua=Calle
+Rumo=Rumbo
+Altitude=Altitud
+nenhum destino marcado=ningún destino marcado
+{0} acima do mar={0} sobre el nivel del mar
+{0} abaixo do nível do mar={0} bajo el nivel del mar
+parado, sem como calcular=detenido, no se puede calcular
+{0}, em linha reta={0}, en línea recta
+o jogo não achou a rota agora=el juego no encontró ruta ahora
+à esquerda em {0}=a la izquierda en {0}
+à direita em {0}=a la derecha en {0}
+nenhuma curva pra avisar=ningún giro que avisar
+
 # Menu/MenuDeCriarVeiculo
 Compactos=Compactos
 Sedãs=Sedanes

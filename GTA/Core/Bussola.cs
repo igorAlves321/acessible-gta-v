@@ -32,6 +32,15 @@ namespace GtaAcessivel
         /// <summary>Direção de um vetor no mapa, pronta pra frase ("a nordeste", "ao sul").</summary>
         public static string Direcao(Vector3 vetor) => Direcao(vetor.X, vetor.Y);
 
+        /// <summary>Graus do Heading do GTA no sentido do relógio, como na bússola (90 = leste), de 0 a 359.</summary>
+        public static int GrausDoHeading(float heading) => GrausInteiros(-heading);
+
+        /// <summary>Graus de um deslocamento no mapa, como na bússola (90 = leste), de 0 a 359.</summary>
+        public static int GrausDaDirecao(Vector3 vetor) => GrausInteiros(Graus(vetor.X, vetor.Y));
+
+        /// <summary>"45 graus, nordeste". Os graus vêm de GrausDoHeading ou GrausDaDirecao.</summary>
+        public static string RumoEmGraus(int graus) => Texto.De("{0} graus, {1}", graus, Texto.De(Pontos[Setor(graus)]));
+
         /// <summary>Onde o alvo está em relação a quem anda: à frente, à direita, atrás...</summary>
         public static string LadoRelativo(float frente, float direita)
         {
@@ -53,6 +62,13 @@ namespace GtaAcessivel
 
         /// <summary>Graus no sentido do relógio a partir do norte (90 = leste).</summary>
         private static double Graus(float dx, float dy) => Math.Atan2(dx, dy) * 180.0 / Math.PI;
+
+        /// <summary>Arredonda e põe entre 0 e 359, pra 359,6 virar 0 e não 360.</summary>
+        private static int GrausInteiros(double graus)
+        {
+            int inteiro = (int)Math.Round(graus);
+            return (inteiro % 360 + 360) % 360;
+        }
 
         /// <summary>Em qual das 8 fatias da bússola os graus caem. 0 é o norte.</summary>
         private static int Setor(double graus)

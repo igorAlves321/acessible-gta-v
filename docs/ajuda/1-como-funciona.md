@@ -84,6 +84,7 @@ Pra trocar os botões, mude `Atalho` em `Controle`, no arquivo de configuração
 - **Jogador:** vida, colete, procurado, arma, munição, situação e dinheiro.
 - **Veículo:** velocidade, motor, lataria, pneus, faróis e mais.
 - **Mundo:** lugar, direção, hora, data e clima.
+- **Navegação:** destino, distância pela rua, tempo até lá, próxima curva, rua, rumo em graus e altitude.
 - **Combate:** inimigos por perto e os avisos de luta.
 - **Avisos a pé:** queda, água, veículo vindo, portas, itens, lugares úteis, ladeira, profundidade, dano do veículo e polícia por perto.
 - **Direção:** assistente, encostar o carro e avisos de rua.

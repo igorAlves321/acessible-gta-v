@@ -86,6 +86,9 @@ namespace GtaAcessivel
             return false;
         }
 
+        /// <summary>O mesmo destino de TentarObterDestino, ou null sem destino. Pros itens dos menus.</summary>
+        internal Vector3? DestinoOuNulo() => TentarObterDestino(out Vector3 destino) ? destino : (Vector3?)null;
+
         /// <summary>
         /// O carro em que está o alvo do marcador seguido, com outra pessoa dirigindo,
         /// ou null. Encostar num alvo desses não é chegar: ele continua andando.
