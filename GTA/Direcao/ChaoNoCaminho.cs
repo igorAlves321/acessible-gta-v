@@ -65,6 +65,12 @@ namespace GtaAcessivel
         /// </summary>
         private const float SubidaQueEncerra = 0.5f;
 
+        /// <summary>
+        /// O arco não gira mais que isso, em graus: numa curva fechada, ele daria a
+        /// volta e leria o chão ao lado do carro, ou atrás dele. Depois, segue reto.
+        /// </summary>
+        private const float GiroMaximo = 90f;
+
         /// <summary>A pergunta "isto é rua?" vai um pouco acima do asfalto, onde o carro anda.</summary>
         private const float AlturaDaPerguntaDeRua = 0.5f;
 
@@ -106,7 +112,8 @@ namespace GtaAcessivel
                 float andado = i * passo;
 
                 // O rumo do meio do passo: assim o arco não fica sempre por dentro da curva.
-                Vector3 direcao = Geometria.DirecaoDoHeading(rumo + curva * (andado - passo / 2f));
+                float giro = Numeros.Limitar(curva * (andado - passo / 2f), -GiroMaximo, GiroMaximo);
+                Vector3 direcao = Geometria.DirecaoDoHeading(rumo + giro);
                 Vector3 proximo = aqui + direcao * passo;
 
                 float busca = aqui.Z + Math.Max(AlturaDaBusca, passo * SubidaPorMetroDaBusca);
