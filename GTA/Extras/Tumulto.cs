@@ -158,7 +158,8 @@ namespace GtaAcessivel
                 Opcoes.ComentarioDoTumulto == ComentarioDoTumulto.Desligado, agora);
 
             // Mesmo calado: tiro por perto é perigo. Os estalos são som de combate, no volume dele.
-            _tiros.Tick(Eu, Numeros.Limitar01(Configuracao.Atual.Combate.Volume), agora);
+            bool policiaDoTumulto = Opcoes.PoliciaNoTumulto != PoliciaNoTumulto.Nenhuma && !_procurado;
+            _tiros.Tick(Eu, Numeros.Limitar01(Configuracao.Atual.Combate.Volume), policiaDoTumulto, agora);
         }
 
         /// <summary>Para sem falar e devolve todo mundo ao que era.</summary>

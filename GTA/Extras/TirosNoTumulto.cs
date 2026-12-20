@@ -44,6 +44,9 @@ namespace GtaAcessivel
         /// <summary>Quem já foi visto armado: sacar de novo, guardar e sacar, não é novidade.</summary>
         private readonly HashSet<int> _jaVistosArmados = new HashSet<int>();
 
+        // Quem já estava armado quando o tumulto começou não "sacou" nada: a primeira olhada só anota.
+        private bool _olhou;
+
         /// <param name="descrever">Quem é a pessoa e onde está ("Policial, 20 metros, à esquerda").</param>
         public TirosNoTumulto(Func<Ped, string> descrever)
         {
@@ -52,12 +55,16 @@ namespace GtaAcessivel
 
         /// <summary>Chamado a cada tick com o tumulto ligado: um tiro dura poucos frames.</summary>
         /// <param name="volume">Dos estalos, de 0 a 1. Zero deixa só a fala.</param>
-        public void Tick(Ped jogador, float volume, int agora)
+        /// <param name="policiaDoTumulto">
+        /// A polícia veio pelo tumulto, e não atrás do jogador: policial sacando arma é ela
+        /// fazendo o serviço, e não vira aviso de arma sacada. Os tiros continuam avisados.
+        /// </param>
+        public void Tick(Ped jogador, float volume, bool policiaDoTumulto, int agora)
         {
             if (_lista.Passou(agora))
             {
                 _armados = Armados(jogador);
-                AvisarArmaSacada(jogador);
+                AvisarArmaSacada(jogador, policiaDoTumulto);
             }
 
             Ped atirador = _armados.Find(p => p.Exists() && !p.IsDead && p.IsShooting);
@@ -78,18 +85,28 @@ namespace GtaAcessivel
         {
             _armados.Clear();
             _jaVistosArmados.Clear();
+            _olhou = false;
         }
 
         /// <summary>Fala o mais perto de quem acabou de aparecer armado perto; os outros novos perto só ficam anotados.</summary>
-        private void AvisarArmaSacada(Ped jogador)
+        private void AvisarArmaSacada(Ped jogador, bool policiaDoTumulto)
         {
+            if (!_olhou)
+            {
+                _olhou = true;
+                foreach (Ped pessoa in _armados)
+                    _jaVistosArmados.Add(pessoa.Handle);
+                return;
+            }
+
             Ped maisPerto = null;
             float menor = ArmaSacadaPerto;
             foreach (Ped pessoa in _armados)
             {
                 // Quem está longe fica pra quando chegar perto; quem já atira é avisado pelos tiros.
                 float distancia = pessoa.Position.DistanceTo(jogador.Position);
-                if (distancia > ArmaSacadaPerto || !_jaVistosArmados.Add(pessoa.Handle) || pessoa.IsShooting)
+                if (distancia > ArmaSacadaPerto || (policiaDoTumulto && Pessoas.EhDaLei(pessoa))
+                    || !_jaVistosArmados.Add(pessoa.Handle) || pessoa.IsShooting)
                     continue;
 
                 if (distancia <= menor)

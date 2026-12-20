@@ -218,7 +218,7 @@ O radar bipa os seguranças como pessoas, porque eles ocupam espaço de verdade.
 
 **Tumulto:** as pessoas da rua brigam entre si, em quatro fases que sobem em cinco minutos. Você não é alvo. Se alguém se virar contra você, o mod avisa e tira essa pessoa da briga. Para sozinho se você morrer, for preso, trocar de personagem ou entrar numa cena ou missão.
 
-Durante o tumulto, tiro a até 60 metros toca dois estalos agudos do lado de onde veio, no volume dos sons do combate, e o mod diz quem atirou e onde ("Tiros: Policial, 20 metros, à esquerda"). Antes do primeiro tiro, quem saca arma de fogo a até 25 metros também é avisado: "Alguém sacou arma: Homem, 12 metros, à esquerda."
+Durante o tumulto, tiro a até 60 metros toca dois estalos agudos do lado de onde veio, no volume dos sons do combate, e o mod diz quem atirou e onde ("Tiros: Policial, 20 metros, à esquerda"). Antes do primeiro tiro, quem saca arma de fogo a até 25 metros também é avisado: "Alguém sacou arma: Homem, 12 metros, à esquerda." Quem já estava armado quando o tumulto começou não é avisado, e os policiais que vêm pelo tumulto também não (os tiros deles, sim).
 
 "Alarmes de carro no tumulto", ligado de fábrica: a partir da fase das primeiras brigas, de 15 em 15 segundos no máximo, o alarme de um carro parado e vazio dispara entre 25 e 70 metros de você, nunca mais de 3 tocando ao mesmo tempo. Não é fala: é o som da rua em confusão, que diz pra que lado ela está. Carro de missão, de polícia e o último que você usou ficam de fora. Ao parar o tumulto ou desligar a opção, os alarmes que o mod disparou calam, e cada carro volta a ter o alarme armado ou não, como era.
 
