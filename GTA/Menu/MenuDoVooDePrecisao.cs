@@ -35,6 +35,10 @@ namespace GtaAcessivel
                 Precisao.AlturaDoPairar = altura;
                 _config.Salvar();
             }, AlturasDoPairar, altura => TextoDeDistancia.Metros(altura)),
+            ItemDeMenu.Comando("Engatar com o gancho", EngatarComOGancho,
+                () => TextoDeEstado.LigadoOuDesligado(_jeitoDoPiloto == _engatarComGancho)),
+            ItemDeMenu.Comando("Soltar a carga", SoltarCarga),
+            ItemDeMenu.Comando("Baixar ou recolher o gancho", BaixarOuRecolherGancho),
         };
     }
 }

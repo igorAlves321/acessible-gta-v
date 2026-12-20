@@ -1611,6 +1611,30 @@ Nenhuma manobra de precisão aqui. Use de helicóptero, de avião ou de paraqued
 Pairar sobre o alvo=Quedarse sobre el objetivo
 Altura do pairar=Altura de suspensión
 Manobra de precisão=Maniobra de precisión
+objeto=objeto
+Este helicóptero não tem gancho. Use pairar sobre o alvo.=Este helicóptero no tiene gancho. Usa quedarse sobre el objetivo.
+Já tem carga presa. Solte antes de engatar outra.=Ya hay carga enganchada. Suéltala antes de enganchar otra.
+Nenhum veículo pra engatar por perto. Siga com o bipe o marcador do que você quer levantar.=No hay vehículo para enganchar cerca. Sigue con el pitido el marcador de lo que quieres levantar.
+Gancho baixado.=Gancho bajado.
+Indo engatar {0}. {1}.=Voy a enganchar {0}. {1}.
+A carga sumiu. Você está no controle.=La carga desapareció. Tienes el control.
+Em cima de {0}. Descendo o gancho.=Encima de {0}. Bajando el gancho.
+Não consegui engatar {0}. Você está no controle.=No pude enganchar {0}. Tienes el control.
+{0} engatado. Subindo.={0} enganchado. Subiendo.
+Carga presa. Você está no controle.=Carga enganchada. Tienes el control.
+A carga soltou. Você está no controle.=La carga se soltó. Tienes el control.
+Você não está num helicóptero com gancho.=No estás en un helicóptero con gancho.
+Nenhuma carga presa.=No hay carga enganchada.
+{0} solto a {1} do chão.={0} soltado a {1} del suelo.
+Solte a carga antes de recolher o gancho.=Suelta la carga antes de subir el gancho.
+Gancho recolhido.=Gancho recogido.
+gancho recolhido=gancho recogido
+carga presa: {0}, a {1} do chão=carga enganchada: {0}, a {1} del suelo
+ímã baixado, sem carga=imán bajado, sin carga
+gancho baixado, sem carga=gancho bajado, sin carga
+Engatar com o gancho=Enganchar con el gancho
+Soltar a carga=Soltar la carga
+Baixar ou recolher o gancho=Bajar o subir el gancho
 
 # Iniciador/Programa
 O GTA V já está aberto.=GTA V ya está abierto.

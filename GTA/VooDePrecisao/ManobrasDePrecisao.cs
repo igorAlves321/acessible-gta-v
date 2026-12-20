@@ -14,6 +14,8 @@ namespace GtaAcessivel
         private readonly PairarNoPonto _pairar =
             new PairarNoPonto(LerAlvoDePrecisao, () => Configuracao.Atual.Voos.Precisao);
 
+        private readonly EngatarComOGancho _engatarComGancho = new EngatarComOGancho(LerAlvoDePrecisao);
+
         /// <summary>Uma opção da tecla: quando ela serve e o que faz. Ficam na ordem em que são testadas.</summary>
         private sealed class OpcaoDeManobra
         {
@@ -29,11 +31,13 @@ namespace GtaAcessivel
         }
 
         /// <summary>As manobras do voo de precisão. Manobra nova é uma linha aqui e uma em OpcoesDeManobra.</summary>
-        private JeitoDeIr[] ManobrasDePrecisao => new JeitoDeIr[] { _pairar };
+        private JeitoDeIr[] ManobrasDePrecisao => new JeitoDeIr[] { _pairar, _engatarComGancho };
 
         /// <summary>Do mais específico pro mais geral: a primeira que serve é a que roda.</summary>
         private OpcaoDeManobra[] OpcoesDeManobra() => new[]
         {
+            new OpcaoDeManobra((eu, veiculo) => Cargobob.Eh(veiculo) && Cargobob.Carga(veiculo) != null, SoltarCarga),
+            new OpcaoDeManobra((eu, veiculo) => Cargobob.Eh(veiculo), () => LigarManobra(_engatarComGancho)),
             new OpcaoDeManobra((eu, veiculo) => veiculo != null && veiculo.Type == VehicleType.Helicopter,
                 () => LigarManobra(_pairar)),
         };
@@ -60,5 +64,7 @@ namespace GtaAcessivel
 
         /// <summary>Pelo menu: a manobra de helicóptero, sem depender da situação.</summary>
         private void PairarSobreOAlvo() => LigarManobra(_pairar);
+
+        private void EngatarComOGancho() => LigarManobra(_engatarComGancho);
     }
 }
