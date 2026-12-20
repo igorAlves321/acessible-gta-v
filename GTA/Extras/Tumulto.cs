@@ -220,9 +220,14 @@ namespace GtaAcessivel
                 return;
 
             _procurado = procurado;
+
+            // Sem polícia no tumulto, a multidão não tinha do que recuar: a fala só confundiria.
+            if (!PoliciaTemPapel())
+                return;
+
             if (procurado)
                 Fala.Pedir(Texto.De("Você está procurado: a multidão recuou da polícia."), PrioridadeDaFala.Critica);
-            else if (PoliciaTemPapel())
+            else
                 Fala.Pedir(Texto.De("Sem estrelas: a polícia volta pro tumulto."));
         }
 

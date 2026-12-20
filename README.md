@@ -220,7 +220,7 @@ Durante o tumulto, tiro a até 60 metros toca dois estalos agudos do lado de ond
 
 "Polícia no tumulto": nenhuma (o padrão), vem ao local ou prende brigões. A partir da fase das primeiras brigas, o mod chama viaturas pelo despacho do próprio jogo, pra perto da briga mais próxima, mas sempre a pelo menos 30 metros de você, e diz pra onde elas vão e quando a primeira chega. Em "prende brigões", um policial a pé por perto prende um brigão de cada vez: o mod diz quem e onde, e depois se ele foi preso.
 
-Se você ganhar estrela durante o tumulto, a polícia é sua: as brigas contra policiais acabam, quem brigava com eles foge, nenhum policial entra em briga nova, e a chamada e as prisões do tumulto param. O mod avisa: "Você está procurado: a multidão recuou da polícia." Quando as estrelas somem, tudo volta.
+Se você ganhar estrela durante o tumulto, a polícia é sua: as brigas contra policiais acabam, quem brigava com eles foge, nenhum policial entra em briga nova, e a chamada e as prisões do tumulto param. Se a polícia tem papel no tumulto, o mod avisa: "Você está procurado: a multidão recuou da polícia." Quando as estrelas somem, tudo volta.
 
 "Situação do tumulto" diz a fase, quantas pessoas estão brigando, quanto falta pra próxima fase e o que a polícia está fazendo: "fase 2 de 4, primeiras brigas, 4 pessoas brigando, próxima fase em cerca de 2 minutos, polícia a caminho".
 
