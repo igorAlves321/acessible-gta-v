@@ -1167,6 +1167,7 @@ Velocidade do mordomo=Velocidad del mayordomo
 Parar o serviço do mordomo=Parar el servicio del mayordomo
 Mandar um embora=Despedir a uno
 Mandar todos embora=Despedir a todos
+Avisar vida dos seguranças=Avisar de la vida de los guardaespaldas
 Avisar quem fica pra trás=Avisar quién se queda atrás
 Voltar sozinhos=Volver solos
 Avisar pessoa armada=Avisar de personas armadas
@@ -1184,6 +1185,11 @@ Com Ficar em missões ligado, o máximo é {0}, pra sobrar lugar pra quem a miss
 Sem espaço pra trazer {0} aqui.=No hay espacio para traer a {0} aquí.
 1 segurança perto de você.=1 guardaespaldas cerca de ti.
 {0} seguranças perto de você.={0} guardaespaldas cerca de ti.
+
+# Segurancas/AvisoDeVida
+{0}, três quartos da vida.={0}, tres cuartos de vida.
+{0}, metade da vida.={0}, mitad de vida.
+{0}, um quarto da vida.={0}, un cuarto de vida.
 
 # Segurancas/Seguranca
 Segurança {0}=Guardaespaldas {0}

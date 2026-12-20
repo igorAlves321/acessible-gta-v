@@ -247,6 +247,7 @@ namespace GtaAcessivel
         private static void Acompanhar(Seguranca seguranca, Ped eu)
         {
             seguranca.ManterPosto();
+            AvisoDeVida.Conferir(seguranca, Opcoes.AvisarVida);
             if (seguranca.AcabouDeChegar())
                 Fala.Pedir(Texto.De("{0} chegou ao waypoint.", seguranca.Nome));
             if (seguranca.Ordem != OrdemDoSeguranca.Seguir)

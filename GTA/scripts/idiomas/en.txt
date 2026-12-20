@@ -1167,6 +1167,7 @@ Velocidade do mordomo=Butler's speed
 Parar o serviço do mordomo=Stop the butler's job
 Mandar um embora=Send one away
 Mandar todos embora=Send everyone away
+Avisar vida dos seguranças=Warn about bodyguards' health
 Avisar quem fica pra trás=Say who falls behind
 Voltar sozinhos=Come back on their own
 Avisar pessoa armada=Warn about armed people
@@ -1184,6 +1185,11 @@ Com Ficar em missões ligado, o máximo é {0}, pra sobrar lugar pra quem a miss
 Sem espaço pra trazer {0} aqui.=No space to bring {0} here.
 1 segurança perto de você.=1 bodyguard close to you.
 {0} seguranças perto de você.={0} bodyguards close to you.
+
+# Segurancas/AvisoDeVida
+{0}, três quartos da vida.={0}, three quarters health.
+{0}, metade da vida.={0}, half health.
+{0}, um quarto da vida.={0}, a quarter health.
 
 # Segurancas/Seguranca
 Segurança {0}=Bodyguard {0}

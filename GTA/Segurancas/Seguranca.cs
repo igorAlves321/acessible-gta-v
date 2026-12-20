@@ -49,6 +49,9 @@ namespace GtaAcessivel
 
         public VigiaDeAtraso Atraso { get; } = new VigiaDeAtraso();
 
+        /// <summary>Em que faixa a vida estava na última leitura. A cura sobe sem aviso.</summary>
+        public FaixasDeDano FaixasDaVida { get; } = AvisoDeVida.NovasFaixas();
+
         /// <summary>Foi mandado pra um lugar e ainda não chegou.</summary>
         public bool ACaminho { get; private set; }
 

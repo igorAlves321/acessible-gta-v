@@ -87,6 +87,9 @@ namespace GtaAcessivel
         /// <summary>Fala quando um segurança fica pra trás e quando alcança você. Morte é sempre falada.</summary>
         public bool AvisarDistancia { get; set; } = true;
 
+        /// <summary>Fala quando a vida de um segurança cai pra três quartos, metade e um quarto. Uma vez por faixa, até ele ser curado.</summary>
+        public bool AvisarVida { get; set; } = true;
+
         /// <summary>Repõe sozinho quem morre e traz pra perto quem fica pra trás.</summary>
         public bool VoltarSozinhos { get; set; } = false;
 

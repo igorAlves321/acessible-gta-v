@@ -68,6 +68,7 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Mandar um embora", central.MandarUmEmbora),
             ItemDeMenu.Comando("Mandar todos embora", central.MandarTodosEmbora),
             Opcao("Avisar pessoa armada", () => Opcoes.AvisarArmados, valor => Opcoes.AvisarArmados = valor),
+            Opcao("Avisar vida dos seguranças", () => Opcoes.AvisarVida, valor => Opcoes.AvisarVida = valor),
             Opcao("Avisar quem fica pra trás", () => Opcoes.AvisarDistancia, valor => Opcoes.AvisarDistancia = valor),
             Opcao("Voltar sozinhos", () => Opcoes.VoltarSozinhos, valor => Opcoes.VoltarSozinhos = valor),
             Opcao("Ficar em missões", () => Opcoes.FicarEmMissoes, valor => Opcoes.FicarEmMissoes = valor));
