@@ -54,7 +54,7 @@ namespace GtaAcessivel
         /// <summary>O que cada parte do voo de precisão acrescenta à situação. Parte nova é uma linha aqui.</summary>
         private IEnumerable<string> ExtrasDaSituacaoDoVoo()
         {
-            yield break;
+            yield return SituacaoDoGancho();
         }
 
         private void AlternarTonsDeVoo()

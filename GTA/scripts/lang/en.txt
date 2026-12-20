@@ -1693,6 +1693,30 @@ Nenhuma manobra de precisão aqui. Use de helicóptero, de avião ou de paraqued
 Pairar sobre o alvo=Hover over the target
 Altura do pairar=Hover height
 Manobra de precisão=Precision maneuver
+objeto=object
+Este helicóptero não tem gancho. Use pairar sobre o alvo.=This helicopter has no hook. Use hover over the target.
+Já tem carga presa. Solte antes de engatar outra.=There is already cargo attached. Release it before hooking another.
+Nenhum veículo pra engatar por perto. Siga com o bipe o marcador do que você quer levantar.=No vehicle to hook nearby. Follow the marker of what you want to lift with the beep.
+Gancho baixado.=Hook lowered.
+Indo engatar {0}. {1}.=Going to hook {0}. {1}.
+A carga sumiu. Você está no controle.=The cargo is gone. You are in control.
+Em cima de {0}. Descendo o gancho.=Above {0}. Lowering the hook.
+Não consegui engatar {0}. Você está no controle.=I could not hook {0}. You are in control.
+{0} engatado. Subindo.={0} hooked. Climbing.
+Carga presa. Você está no controle.=Cargo attached. You are in control.
+A carga soltou. Você está no controle.=The cargo came loose. You are in control.
+Você não está num helicóptero com gancho.=You are not in a helicopter with a hook.
+Nenhuma carga presa.=No cargo attached.
+{0} solto a {1} do chão.={0} released {1} above the ground.
+Solte a carga antes de recolher o gancho.=Release the cargo before raising the hook.
+Gancho recolhido.=Hook raised.
+gancho recolhido=hook raised
+carga presa: {0}, a {1} do chão=cargo attached: {0}, {1} above the ground
+ímã baixado, sem carga=magnet lowered, no cargo
+gancho baixado, sem carga=hook lowered, no cargo
+Engatar com o gancho=Hook with the cargo hook
+Soltar a carga=Release the cargo
+Baixar ou recolher o gancho=Lower or raise the hook
 
 # Iniciador/Programa
 O GTA V já está aberto.=GTA V is already open.
