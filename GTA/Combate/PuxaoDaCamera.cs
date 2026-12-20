@@ -20,18 +20,25 @@ namespace GtaAcessivel
 
         private const int EntrePuxoesMs = 250;
 
+        private readonly Control _eixo;
         private bool _armado;
         private int _ultimoEm;
+
+        /// <param name="eixo">Pra que lado o puxão conta: o de virar (padrão) ou o de olhar pra cima e pra baixo.</param>
+        public PuxaoDaCamera(Control eixo = Control.LookLeftRight)
+        {
+            _eixo = eixo;
+        }
 
         /// <summary>Ignora o movimento em andamento: só conta o puxão que começar depois de parar.</summary>
         public void Desarmar() => _armado = false;
 
-        /// <summary>-1 = puxou pra esquerda, 1 = pra direita, 0 = nada. Chame todo frame.</summary>
+        /// <summary>-1 = puxou pra esquerda (ou pra cima), 1 = pra direita (ou pra baixo), 0 = nada. Chame todo frame.</summary>
         public int Ler(int agora)
         {
             // Com a câmera ligada o valor é o mesmo; a leitura "desligada" só garante
             // que o puxão continua sendo lido se uma cena ou missão desligar a câmera neste frame.
-            float valor = Game.GetDisabledControlValueNormalized(Control.LookLeftRight);
+            float valor = Game.GetDisabledControlValueNormalized(_eixo);
             float forca = Math.Abs(valor);
             if (forca < Parado)
             {

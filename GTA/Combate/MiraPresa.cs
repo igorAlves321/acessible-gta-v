@@ -13,6 +13,9 @@ namespace GtaAcessivel
 
         /// <summary>O alvo fugiu pra longe ou deixou de ser inimigo.</summary>
         NaoEhMaisInimigo,
+
+        /// <summary>O veículo mirado foi destruído.</summary>
+        AlvoDestruido,
     }
 
     /// <summary>

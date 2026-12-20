@@ -28,7 +28,8 @@ namespace GtaAcessivel
             return inimigos;
         }
 
-        private static bool EhInimigo(Ped pessoa, Ped jogador, bool procurado)
+        /// <param name="procurado">Se o jogador tem estrela de procurado agora: aí a polícia conta.</param>
+        public static bool EhInimigo(Ped pessoa, Ped jogador, bool procurado)
         {
             if (!pessoa.Exists() || pessoa.IsDead || !pessoa.IsVisible)
                 return false;
