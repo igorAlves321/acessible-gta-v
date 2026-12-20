@@ -1,11 +1,13 @@
 using System;
+using System.Collections.Generic;
 using GTA;
 using GTA.Native;
 
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Explode os veículos em volta do jogador. Ficam de fora o veículo dele, os da
+    /// Explode os veículos em volta do jogador. Ficam de fora o veículo dele (com o
+    /// reboque e o que ele guincha), os da
     /// equipe de seguranças, os de missão (que incluem os criados por script), os
     /// trens e os que levam o jogador, um companheiro ou alguém da história.
     /// </summary>
@@ -31,9 +33,10 @@ namespace GtaAcessivel
         {
             var resultado = new Resultado();
             int grupoDoJogador = Pessoas.GrupoDoJogador();
+            HashSet<int> doJogador = VeiculosDoJogador(jogador);
             foreach (Vehicle veiculo in World.GetNearbyVehicles(jogador.Position, Raio))
             {
-                if (!PodeExplodir(veiculo, jogador, grupoDoJogador, daEquipe))
+                if (doJogador.Contains(veiculo.Handle) || !PodeExplodir(veiculo, jogador, grupoDoJogador, daEquipe))
                     continue;
 
                 if (veiculo.Position.DistanceTo(jogador.Position) < DistanciaSegura)
@@ -53,12 +56,32 @@ namespace GtaAcessivel
         {
             if (!veiculo.Exists() || veiculo.IsDead || veiculo.Type == VehicleType.Train)
                 return false;
-            if (veiculo == Veiculos.AtualDe(jogador) || veiculo == Game.Player.LastVehicle)
-                return false;
             if (EhDeMissao(veiculo) || daEquipe(veiculo))
                 return false;
 
             return Array.TrueForAll(veiculo.Occupants, pessoa => PessoaQualquer(pessoa, jogador, grupoDoJogador));
+        }
+
+        /// <summary>O veículo atual e o último do jogador, com o reboque e o guinchado de cada um.</summary>
+        private static HashSet<int> VeiculosDoJogador(Ped jogador)
+        {
+            var doJogador = new HashSet<int>();
+            foreach (Vehicle veiculo in new[] { Veiculos.AtualDe(jogador), Game.Player.LastVehicle })
+            {
+                if (veiculo == null || !veiculo.Exists())
+                    continue;
+
+                doJogador.Add(veiculo.Handle);
+                int reboque = Veiculos.ReboqueDe(veiculo);
+                if (reboque != 0)
+                    doJogador.Add(reboque);
+
+                Vehicle guinchado = veiculo.TowedVehicle;
+                if (guinchado != null && guinchado.Exists())
+                    doJogador.Add(guinchado.Handle);
+            }
+
+            return doJogador;
         }
 
         /// <summary>Gente da rua: nem o jogador, nem companheiro, nem personagem que um script segura.</summary>
