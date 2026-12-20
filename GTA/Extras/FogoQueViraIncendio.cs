@@ -30,24 +30,23 @@ namespace GtaAcessivel
         private const int EsperaPeloMesmoFogoMs = 60000;
 
         private readonly Persistencia _fogoDurando = new Persistencia();
-        private Vector3 _semMato;
-        private int _semMatoEm;
-        private bool _temSemMato;
+        private Vector3 _ignorado;
+        private float _raioIgnorado;
+        private int _ignoradoAte;
+        private bool _temIgnorado;
 
         /// <summary>True se um fogo de agora pegou num lugar de mato. O ponto de começo vem em <paramref name="chao"/>.</summary>
         public bool Pegou(Ped jogador, int agora, out Vector3 chao)
         {
             chao = Vector3.Zero;
             FogoAchado fogo = LeitorDeFogo.Procurar(jogador, Alcance);
-            if (!_fogoDurando.Durou(fogo != null, agora, FogoQueDuraMs) || JaProcurado(fogo.Posicao, agora))
+            if (!_fogoDurando.Durou(fogo != null, agora, FogoQueDuraMs) || Ignorado(fogo.Posicao, agora))
                 return false;
 
             if (AcharMato(fogo.Posicao, jogador.Position, out chao))
                 return true;
 
-            _semMato = fogo.Posicao;
-            _semMatoEm = agora;
-            _temSemMato = true;
+            IgnorarEmVolta(fogo.Posicao, MesmoFogo, agora);
             Log.Info("Fogo a " + (int)fogo.Distancia + " m sem mato em volta: não virou incêndio.");
             return false;
         }
@@ -55,13 +54,23 @@ namespace GtaAcessivel
         public void Zerar()
         {
             _fogoDurando.Zerar();
-            _temSemMato = false;
+            _temIgnorado = false;
         }
 
-        private bool JaProcurado(Vector3 fogo, int agora)
+        /// <summary>Por um minuto, fogo a até <paramref name="raio"/> metros do ponto não vira incêndio.</summary>
+        public void IgnorarEmVolta(Vector3 ponto, float raio, int agora)
         {
-            return _temSemMato && agora - _semMatoEm < EsperaPeloMesmoFogoMs
-                && Geometria.Distancia2D(fogo, _semMato) <= MesmoFogo;
+            _ignorado = ponto;
+            _raioIgnorado = raio;
+            _ignoradoAte = agora + EsperaPeloMesmoFogoMs;
+            _temIgnorado = true;
+            _fogoDurando.Zerar();
+        }
+
+        private bool Ignorado(Vector3 fogo, int agora)
+        {
+            return _temIgnorado && agora < _ignoradoAte
+                && Geometria.Distancia2D(fogo, _ignorado) <= _raioIgnorado;
         }
 
         private static bool AcharMato(Vector3 fogo, Vector3 jogador, out Vector3 chao)

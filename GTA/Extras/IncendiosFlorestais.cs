@@ -37,6 +37,9 @@ namespace GtaAcessivel
         /// <summary>Com o jogador mais longe que isso, o incêndio some.</summary>
         private const float LongeDemais = 700f;
 
+        /// <summary>Metros além do raio do incêndio que acabou em que fogo não vira incêndio novo por um tempo.</summary>
+        private const float MargemDoQueAcabou = 15f;
+
         private const int TentativasAteAvisarSemMato = 6;
         private const int FalhasAteAvisar = 3;
 
@@ -56,6 +59,7 @@ namespace GtaAcessivel
         // O fim do incêndio dito com o menu de pausa aberto se perderia: espera o menu fechar.
         private string _falaDoFim;
         private bool _ligado;
+        private bool _sorteadosLigados;
         private int _proximoEm;
         private int _tentativasSemMato;
         private bool _avisouSemMato;
@@ -75,6 +79,8 @@ namespace GtaAcessivel
             if (!AcompanharOpcao(deTemposEmTempos || deFogoPerto, agora))
                 return;
 
+            AcompanharSorteados(deTemposEmTempos, agora);
+
             if (!calado)
                 DizerFim();
             if (Game.IsPaused || !_conferencia.Passou(agora))
@@ -92,6 +98,7 @@ namespace GtaAcessivel
         public void Desfazer()
         {
             _ligado = false;
+            _sorteadosLigados = false;
             _falaDoFim = null;
             ApagarAtual();
         }
@@ -109,7 +116,23 @@ namespace GtaAcessivel
                 + (focos == 1 ? Texto.De("1 foco") : Texto.De("{0} focos", focos));
         }
 
-        /// <summary>False enquanto a opção está desligada. Ao ligar, marca a hora do primeiro.</summary>
+        /// <summary>
+        /// Os sorteados recém-ligados esperam o primeiro do zero, mesmo que a outra
+        /// opção já estivesse ligada e o resto continue rodando.
+        /// </summary>
+        private void AcompanharSorteados(bool ligados, int agora)
+        {
+            if (ligados && !_sorteadosLigados)
+            {
+                _proximoEm = agora + AtePrimeiroIncendioMs;
+                _tentativasSemMato = 0;
+                _avisouSemMato = false;
+            }
+
+            _sorteadosLigados = ligados;
+        }
+
+        /// <summary>False enquanto as duas opções estão desligadas.</summary>
         private bool AcompanharOpcao(bool ligado, int agora)
         {
             if (!ligado)
@@ -122,9 +145,6 @@ namespace GtaAcessivel
             if (!_ligado)
             {
                 _ligado = true;
-                _proximoEm = agora + AtePrimeiroIncendioMs;
-                _tentativasSemMato = 0;
-                _avisouSemMato = false;
                 _falhasSeguidas = 0;
                 _avisouFalha = false;
                 _fogoPerto.Zerar();
@@ -273,6 +293,9 @@ namespace GtaAcessivel
 
         private void ApagarAtual()
         {
+            // O fogo que sobrar em volta do que acabou não pode acender outro logo em seguida.
+            if (_atual != null)
+                _fogoPerto.IgnorarEmVolta(_atual.Centro, IncendioNoMato.RaioMaximo + MargemDoQueAcabou, Game.GameTime);
             _atual?.ApagarTudo();
             _atual = null;
             _anunciado = false;
