@@ -316,18 +316,16 @@ namespace GtaAcessivel
 
         private static bool SeguindoMarcador() => _marcadorSeguido != null && _marcadorSeguido.Exists();
 
-        /// <summary>Posição do waypoint do mapa, com a altura do chão, ou null se não há waypoint.</summary>
+        /// <summary>
+        /// Posição do waypoint do mapa, ou null se não há waypoint. A altura é a do
+        /// chão exato perto, e a do mapa de alturas longe (o jogo dá Z = 0 ali).
+        /// </summary>
         private static Vector3? LerWaypoint()
         {
             if (!Game.IsWaypointActive)
                 return null;
 
-            Vector3 posicao = World.WaypointPosition;
-            float chao = World.GetGroundHeight(new Vector2(posicao.X, posicao.Y));
-            if (chao > 0f)
-                posicao.Z = chao;
-
-            return posicao;
+            return Terreno.ComAlturaSeFaltar(World.WaypointPosition);
         }
     }
 }
