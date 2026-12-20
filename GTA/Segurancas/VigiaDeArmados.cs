@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using GTA;
-using GTA.Native;
 
 namespace GtaAcessivel
 {
@@ -15,9 +14,6 @@ namespace GtaAcessivel
     /// </summary>
     internal sealed class VigiaDeArmados
     {
-        // Tipos de IS_PED_ARMED: 2 explosivo, 4 arma de fogo. Faca e taco ficam de fora.
-        private const int ArmaDeFogoOuExplosivo = 2 | 4;
-
         private readonly HashSet<int> _armados = new HashSet<int>();
         private readonly HashSet<int> _avisados = new HashSet<int>();
 
@@ -63,7 +59,7 @@ namespace GtaAcessivel
         private static bool Armado(Ped pessoa, Ped eu)
         {
             return pessoa.Exists() && !pessoa.IsDead && pessoa != eu && pessoa.IsHuman
-                && Function.Call<bool>(Hash.IS_PED_ARMED, pessoa, ArmaDeFogoOuExplosivo)
+                && Pessoas.ArmadaPraAtirar(pessoa)
                 && !pessoa.IsInCombatAgainst(eu);
         }
     }

@@ -12,6 +12,9 @@ namespace GtaAcessivel
         private const int TipoSwat = 27;
         private const int TipoSoldado = 29;
 
+        // Tipos de IS_PED_ARMED: 1 corpo a corpo, 2 explosivo, 4 arma de fogo.
+        private const int ArmaDeFogoOuExplosivo = 2 | 4;
+
         // No GTA V a pessoa morre com a vida em 100, não em 0.
         private const int VidaDeQuemMorreu = 100;
 
@@ -37,6 +40,9 @@ namespace GtaAcessivel
             int tipo = Function.Call<int>(Hash.GET_PED_TYPE, pessoa);
             return tipo == TipoPolicial || tipo == TipoSwat || tipo == TipoSoldado;
         }
+
+        /// <summary>Está com arma de fogo ou explosivo na mão. Soco, faca e taco não contam.</summary>
+        public static bool ArmadaPraAtirar(Ped pessoa) => Function.Call<bool>(Hash.IS_PED_ARMED, pessoa, ArmaDeFogoOuExplosivo);
 
         /// <summary>Quanto de vida resta, de 0 (morto) a 1 (cheia).</summary>
         public static float FracaoDaVida(Ped pessoa)

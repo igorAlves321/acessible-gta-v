@@ -11,8 +11,11 @@ namespace GtaAcessivel
         {
             return arma.Group == WeaponGroup.Unarmed
                 ? Texto.De("desarmado")
-                : TextoDoJogo.Ler(() => arma.LocalizedName) ?? Texto.De("sem nome no jogo");
+                : NomeNoJogo(arma) ?? Texto.De("sem nome no jogo");
         }
+
+        /// <summary>Nome vindo do próprio jogo ("Pistola"), ou null se ele não tiver um que sirva pra falar.</summary>
+        public static string NomeNoJogo(Weapon arma) => TextoDoJogo.Ler(() => arma.LocalizedName);
 
         /// <summary>"12 no pente, 48 de reserva", ou só a quantidade no que é de arremessar.</summary>
         public static string Municao(Weapon arma)

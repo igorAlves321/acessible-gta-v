@@ -69,7 +69,7 @@ namespace GtaAcessivel
                         return null;
 
                     string quem = QuemEPessoa(pessoa);
-                    return _config.DetalharListasDeProximidade ? quem + ", " + OQueAPessoaFaz(pessoa) : quem;
+                    return _config.DetalharListasDeProximidade ? quem + ", " + DetalheDaPessoa(pessoa) : quem;
                 });
         }
 
@@ -272,6 +272,18 @@ namespace GtaAcessivel
         }
 
         /// <summary>O que a pessoa está fazendo, da situação mais urgente pra mais calma.</summary>
+        /// <summary>A arma de fogo na mão, se houver, que importa mais, e depois o que a pessoa faz.</summary>
+        private static string DetalheDaPessoa(Ped pessoa)
+        {
+            string faz = OQueAPessoaFaz(pessoa);
+            if (!Pessoas.ArmadaPraAtirar(pessoa))
+                return faz;
+
+            string arma = Armas.NomeNoJogo(pessoa.Weapons.Current);
+            string armada = arma == null ? Texto.De("armada") : Texto.De("armada com {0}", arma);
+            return armada + ", " + faz;
+        }
+
         private static string OQueAPessoaFaz(Ped pessoa)
         {
             if (pessoa.IsInjured)

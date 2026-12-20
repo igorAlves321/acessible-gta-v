@@ -144,6 +144,8 @@ fechada=cerrada
 Objeto pequeno=Objeto pequeño
 Objeto de 1 metro=Objeto de 1 metro
 Objeto de {0} metros=Objeto de {0} metros
+armada=armada
+armada com {0}=armada con {0}
 
 # Arredores/Arredores
 no aviso de queda e água=en el aviso de caída y agua
