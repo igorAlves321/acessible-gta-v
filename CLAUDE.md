@@ -36,6 +36,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Distância, lado, direção no chão | `Geometria` |
 | Ponto cardeal, "à direita", "a nordeste" | `Bussola` |
 | "12 metros", "2,4 quilômetros" | `TextoDeDistancia` |
+| "50 km/h", "cerca de 3 minutos" | `TextoDeVelocidade`, `TextoDeTempo` |
 | Veículo atual, nome dele, se é de rua | `Veiculos` |
 | Jogador ou carro, altura dos pés e do peito | `Corpo` |
 | Texto do jogo já conferido | `TextoDoJogo` |
@@ -62,8 +63,10 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Rodar algo no tick sem que um erro cale o resto | `ParteDoTick` |
 | Só acreditar numa condição que dura N ms | `Persistencia` |
 | Ignorar tecla segurada | `FiltroDeRepeticao` |
+| Saber se o jogador mexeu pra andar | `ControlesDoJogador` |
 | Menu só na fala, com valor lido na hora | `MenuFalado` (menu novo é uma linha em `CriarMenus`) |
 | Opção de ligar e desligar que diz o estado no foco | `ItemDeMenu.Opcao` (todo item com estado passa `lerValor`) |
+| Menu com grupos e "voltar" no fim | `MenuDeGrupos` |
 
 ## Como o trabalho anda
 
@@ -106,7 +109,7 @@ dotnet build -c Release
 - `GTA/Personagens/`: `TrocaDePersonagem.cs` (fala) e `RodaDePersonagens` (lê a memória do script da roda). Versão nova do jogo é uma linha em `InicioPorVersao`.
 - `GTA/Controle/`: o menu do mod pelo controle (R3 e R1). Ação nova com tecla ganha também uma linha no `GTA/Menu/MenuDeComandos.cs`, senão quem joga no controle não chega nela.
 - `docs/ajuda/`: ensina a jogar com o mod, em linguagem simples. Mudou uma tecla ou um menu, atualize lá.
-- `GTA/Extras/`: tumulto, aviso de fogo e bebidas.
+- `GTA/Extras/`: tumulto, aviso de fogo e comer, beber e fumar (item novo do cardápio é uma linha em `Cardapio.cs`).
 - `GTA/Combate/`, `GTA/Arredores/` (avisos a pé), `GTA/Funcoes/` (teleporte e criar veículo) e `GTA/Menu/` (menu do mod): um recurso por pasta.
 - `GTA/ProtecaoOnline.cs`: percebe a troca pro GTA Online, fala o aviso e grava `ModSettings\gtaAcessivel-online.txt`.
 - `Iniciador/`: o `IniciadorGtaAcessivel.exe`, um programa separado do mod que fica na pasta do `GTA5.exe`. Fala ao abrir o jogo (o mod só roda depois que o modo história carrega) e, quando o jogo fecha, explica por voz se foi por causa do Online (lendo a marca acima). Usa os mesmos `GTA/Tolk.cs` e `GTA/Core/Caminhos.cs`.
