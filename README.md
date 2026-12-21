@@ -156,7 +156,7 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.
 - **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo. Depois das categorias vêm duas opções: "Entrar no veículo criado" (vem ligada) põe você no banco do motorista assim que ele aparece ("Adder criado. Você está no banco do motorista."), e "Mordomo traz o veículo" (vem desligada) faz o modelo escolhido vir dirigido pelo mordomo até a rua mais perto, como no "Mordomo, traga um carro novo" (precisa do mordomo; só carro, moto ou caminhão).
 - **Legendas:** liga e desliga a leitura das legendas, dos objetivos e das caixas de ajuda, e os avisos de fim de missão, morte e prisão, e repete a última legenda lida (veja a parte dela abaixo).
-- **Configurações:** as opções gerais, que antes só mudavam no arquivo: leitor do menu de pausa e do celular, sons dos menus, anunciar ao carregar, voz do Windows sem leitor de tela, posição no menu de pausa, menu pelo controle, raio das listas (10 a 100 metros), limite das listas (5 a 30 itens), detalhes nas listas, detalhe do radar (1 a 3), alcance do radar a pé (4 a 15 metros), volume do radar (10 a 100%) e curva a curva. Numa opção de número, NumPad 2 passa pro próximo valor e, depois do maior, volta pro menor. Tudo é gravado na hora. "Menu pelo controle" só desliga pelo teclado: pelo próprio controle o mod recusa, porque depois ele não abriria mais o menu.
+- **Configurações:** as opções gerais, que antes só mudavam no arquivo: leitor do menu de pausa e do celular, sons dos menus, anunciar ao carregar, voz do Windows sem leitor de tela, posição no menu de pausa, menu pelo controle, raio das listas (10 a 100 metros), limite das listas (5 a 30 itens), detalhes nas listas, detalhe do radar (1 a 3), alcance do radar a pé (4 a 15 metros), volume geral dos bipes (25 a 100%), volume do radar (10 a 100%) e curva a curva. Numa opção de número, NumPad 2 passa pro próximo valor e, depois do maior, volta pro menor. Tudo é gravado na hora. "Menu pelo controle" só desliga pelo teclado: pelo próprio controle o mod recusa, porque depois ele não abriria mais o menu.
 - **Seguranças:** chamar e comandar seguranças, e o mordomo, que traz um veículo ou dirige pra você (veja a parte deles abaixo).
 - **Extras:** começar e parar um tumulto, ver a situação dele, achar e apagar fogo, e ligar os incêndios florestais (veja a parte deles abaixo).
 - **Comer, beber e fumar:** um cardápio por grupo, o nível da bebedeira e da cannabis, e cortar os efeitos (veja a parte dele abaixo).
@@ -507,6 +507,7 @@ O `gtaAcessivel.json` fica assim:
   "Idioma": "Automatico",
   "UsarSapiSeNaoHouverLeitor": true,
   "AnunciarAoCarregar": true,
+  "VolumeGeralDosTons": 1.0,
   "RaioDasListasDeProximidade": 25.0,
   "LimiteDeItensNasListas": 10,
   "DetalharListasDeProximidade": false,
@@ -701,6 +702,7 @@ O `gtaAcessivel.json` fica assim:
 - **ModoDoAssistenteDeDirecao:** `Desligado`, `Assistivo` ou `Completo` (o padrão).
 - **Direcao:** cada `AvisoDe...` pode ser `Fala`, `Tom` ou `Desligado`. `ForcaDoVolante` é o quanto o modo Completo corrige o volante, de 0 a 2. `SegundosAteOCarroDaFrente` é a distância que ele mantém, de 0,5 a 5 segundos. `VibracaoDoControle` faz o controle vibrar junto com os tons do assistente.
 - **TonsDoAssistenteDeDirecao:** com `false`, os três tons do assistente param. A fala continua.
+- **VolumeGeralDosTons:** de 0 a 1, o volume de todos os bipes do mod juntos. Multiplica o volume de cada recurso: com 0.85, tudo fica 15% mais baixo.
 - **VolumeDosTonsDoAssistente:** de 0 a 1.
 - **SegurarAceleradorColadoEmObstaculo:** com `false`, o assistente não segura o carro parado perto de um obstáculo.
 - **NavegacaoCurvaACurva:** dirigindo com o bipe do alvo ligado, fala as curvas da rota do GPS do jogo ("Vire à esquerda em 120 metros", depois "Vire à esquerda agora"), mais cedo quanto mais rápido, e "Dê meia-volta" contra a rota. Com `false`, fica só o bipe.

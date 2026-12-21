@@ -238,6 +238,7 @@ namespace GtaAcessivel
             {
                 _config = lida;
                 Configuracao.Atual = _config;
+                Tons.VolumeGeral = _config.VolumeGeralDosTons;
                 if (!AplicarIdioma(_config.Idioma))
                     Fala.Pedir(Texto.De("Idioma {0} não encontrado.", _config.Idioma), PrioridadeDaFala.Critica);
                 _teclas = new Teclas(_config);

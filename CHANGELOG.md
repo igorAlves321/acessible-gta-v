@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Volume geral dos bipes: opção nova no menu "Configurações" (25, 50, 70, 85 ou 100%) que baixa todos os bipes do mod juntos, por igual, sem mexer no volume de cada recurso. Vale também pros bipes que não tinham volume próprio (furtividade, manobra, mergulho, mordomo, bipe do alvo). Configuração nova: `VolumeGeralDosTons`, de 0 a 1, que começa em 1 (nada muda pra quem não mexer).
 - Mira presa em quem a missão marcou de vermelho: sem inimigo por perto, segurar o botão de mirar também prende a mira numa pessoa com marcador vermelho, como os reféns do Prólogo ("Mira presa. Mulher, 8 metros."). Com inimigo por perto, a mira continua só nos inimigos, pra nunca ir pra um refém no meio do tiroteio.
 - Nome do marcador igual em todas as teclas: um marcador preso a uma pessoa ou a um veículo é chamado pelo nome dela ou dele ("Rapid GT", "Lamar") também no NumPad Mais e Menos, no bipe, na chegada, no mapa do menu de pausa, no teleporte e nos guias, como o rumo do objetivo já fazia. Antes o NumPad Mais dizia "Marcador azul" pro mesmo carro que o rumo chamava de "Rapid GT".
 - Fala cortada: o objetivo da missão e o "Alvo morto." não são mais cortados pela fala automática que vem logo depois (a ajuda do jogo, o rumo, a próxima mira presa). Ela espera o aviso acabar e sai em seguida. Uma tecla apertada continua cortando na hora. Por dentro, prioridade nova `Importante` na `Fala`.

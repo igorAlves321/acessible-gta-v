@@ -62,6 +62,12 @@ namespace GtaAcessivel
 
         public static bool Ativo => _saida != null;
 
+        /// <summary>
+        /// De 0 a 1: multiplica o volume de todo tom. Não vai no volume da saída
+        /// porque ela está dentro do processo do jogo, e baixaria o jogo junto.
+        /// </summary>
+        public static float VolumeGeral { get; set; } = 1f;
+
         /// <summary>Abre a saída de som. Devolve false (e loga e fala, uma vez) se não deu.</summary>
         public static bool Iniciar()
         {
@@ -200,7 +206,7 @@ namespace GtaAcessivel
             {
                 _tom = tom;
                 WaveFormat = WaveFormat.CreateIeeeFloatWaveFormat(taxa, 2);
-                _ganho = Numeros.Limitar01(tom.Volume);
+                _ganho = Numeros.Limitar01(tom.Volume) * Numeros.Limitar01(VolumeGeral);
 
                 // Pan de potência constante: o meio não fica mais baixo que os lados.
                 double angulo = (Numeros.Limitar(tom.Lado, -1f, 1f) + 1.0) * Math.PI / 4.0;

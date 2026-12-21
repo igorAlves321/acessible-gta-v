@@ -24,6 +24,12 @@ namespace GtaAcessivel
         /// <summary>Fala uma mensagem quando o mod termina de carregar.</summary>
         public bool AnunciarAoCarregar { get; set; } = true;
 
+        /// <summary>
+        /// Volume de todos os bipes do mod juntos, de 0 a 1. Multiplica o volume
+        /// de cada recurso, pra baixar tudo por igual sem mexer em um por um.
+        /// </summary>
+        public float VolumeGeralDosTons { get; set; } = 1f;
+
         /// <summary>Raio, em metros, das listas do que tem por perto (NumPad 4, 5, 6 e 8).</summary>
         public float RaioDasListasDeProximidade { get; set; } = 25f;
 

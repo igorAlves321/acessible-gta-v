@@ -18,6 +18,9 @@ namespace GtaAcessivel
         private static readonly int[] DetalhesDoRadar = { 1, 2, 3 };
         private static readonly float[] VolumesDoRadar = { 0.1f, 0.25f, 0.5f, 0.75f, 1f };
 
+        // Passos finos perto do cheio: o pedido comum é "um pouco mais baixo", não metade.
+        private static readonly float[] VolumesGeraisDosBipes = { 0.25f, 0.5f, 0.7f, 0.85f, 1f };
+
         private static Configuracao Opcoes => Configuracao.Atual;
 
         /// <param name="abertoPeloControle">Se o menu do mod está aberto pelo controle agora.</param>
@@ -45,6 +48,11 @@ namespace GtaAcessivel
                 valor => Opcoes.Radar.Detalhe = valor, DetalhesDoRadar, TextoDoDetalhe),
             Passos("Alcance do radar a pé", () => Opcoes.Radar.AlcanceAPe,
                 valor => Opcoes.Radar.AlcanceAPe = valor, AlcancesDoRadarEmMetros, TextoDeDistancia.Metros),
+            Passos("Volume geral dos bipes", () => Opcoes.VolumeGeralDosTons, valor =>
+            {
+                Opcoes.VolumeGeralDosTons = valor;
+                Tons.VolumeGeral = valor;
+            }, VolumesGeraisDosBipes, volume => Numeros.Porcentagem(volume, 1f)),
             Passos("Volume do radar", () => Opcoes.Radar.Volume,
                 valor => Opcoes.Radar.Volume = valor, VolumesDoRadar, volume => Numeros.Porcentagem(volume, 1f)),
             Ligar("Curva a curva", () => Opcoes.NavegacaoCurvaACurva,

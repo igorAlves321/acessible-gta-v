@@ -2501,6 +2501,7 @@ Limite das listas=List limit
 Detalhes nas listas=Details in lists
 Detalhe do radar=Radar detail
 Alcance do radar a pé=Radar range on foot
+Volume geral dos bipes=Overall beep volume
 Volume do radar=Radar volume
 Curva a curva=Turn by turn
 O Esc volta a pausar o jogo, sem leitura.=Esc pauses the game again, without reading.
