@@ -22,10 +22,13 @@ namespace GtaAcessivel
 
         /// <summary>
         /// Como quem joga: costura o trânsito, usa a contramão pra ultrapassar e não
-        /// para no sinal, mas ainda desvia de carro parado e de gente.
+        /// para no sinal, mas ainda desvia de carro parado e de gente. Corta caminho
+        /// nas esquinas, porque gravando um jogador as curvas fortes saíram a uns
+        /// 72 km/h e o piloto, seguindo o meio da faixa, caía pra uns 39.
         /// </summary>
         private const VehicleDrivingFlags Jogador = VehicleDrivingFlags.DrivingModeAvoidVehiclesReckless
             | VehicleDrivingFlags.AllowGoingWrongWay
+            | VehicleDrivingFlags.UseStringPullingAtJunctions
             | VehicleDrivingFlags.SteerAroundStationaryVehicles
             | VehicleDrivingFlags.SteerAroundPeds;
 
@@ -41,8 +44,9 @@ namespace GtaAcessivel
         private const int InicialCalmoKmh = 50;
         private const int InicialAgilKmh = 70;
 
-        // Rápido na cidade sem virar corrida: dá tempo de a IA frear nos cruzamentos.
-        private const int InicialJogadorKmh = 100;
+        // Gravando um jogador na cidade, dois terços do tempo ficaram entre 80 e 120 km/h,
+        // e nos cruzamentos ele quase não tirou o pé (83 km/h de média).
+        private const int InicialJogadorKmh = 110;
         private const int InicialNaCorridaKmh = 130;
 
         /// <summary>A ordem em que o menu passa pelos estilos.</summary>
