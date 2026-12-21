@@ -156,7 +156,7 @@ namespace Simulador
             Plano.Entrar => "ir até o veículo com o piloto e apertar F perto dele",
             Plano.Seguir => "escolher o marcador de quem seguir e ligar o piloto, que persegue",
             Plano.Lutar => "segurar o botão de mirar (a mira presa vira pro inimigo) e atirar",
-            Plano.MirarSemAtirar => "virar a câmera pro lado que o mod diz e segurar o botão de mirar, sem atirar",
+            Plano.MirarSemAtirar => "segurar o botão de mirar (a mira presa vira pra quem está marcado) sem atirar",
             Plano.Proteger => "ir até o marcador com o piloto e apertar Q",
             Plano.Despistar => "ligar o piloto e sair dali",
             _ => "esperar a ajuda dizer a tecla",
@@ -192,7 +192,8 @@ namespace Simulador
                     Lutar(atirar: true);
                     break;
                 case Plano.MirarSemAtirar:
-                    MirarComARumo();
+                    // A mira presa também pega quem a missão marcou de vermelho (os reféns).
+                    Lutar(atirar: false);
                     break;
                 case Plano.Despistar:
                     Despistar();
@@ -388,67 +389,6 @@ namespace Simulador
             }
             Esperar(350);
         }
-
-        private int _giros;
-
-        /// <summary>Pros reféns: a mira presa só pega inimigo, então ele vira a câmera pelo que o mod diz do marcador.</summary>
-        private void MirarComARumo()
-        {
-            switch (_passoDoPlano)
-            {
-                case 0:
-                    Apertar(Acoes.OndeFicaOObjetivo, "perguntar pra que lado está o alvo da mira");
-                    _passoDoPlano = 1;
-                    Esperar(3000);
-                    return;
-                case 1:
-                    string f = _ultimaFala;
-                    int lado = f.Contains("à esquerda") || f.Contains("pela esquerda") ? -1 : f.Contains("à direita") || f.Contains("pela direita") ? 1 : f.Contains("atrás") ? 1 : 0;
-                    if (lado != 0 && _giros < 12)
-                    {
-                        _giros++;
-                        Segurar(lado < 0 ? Control.LookLeftOnly : Control.LookRightOnly, $"virar a câmera pra {(lado < 0 ? "esquerda" : "direita")}, como o mod disse");
-                        Agendar(400, () => Soltar(lado < 0 ? Control.LookLeftOnly : Control.LookRightOnly, null));
-                        _passoDoPlano = 0;
-                        Esperar(900);
-                        return;
-                    }
-                    _giros = 0;
-                    Segurar(Control.Aim, "o alvo está à frente: segura o botão de mirar e varre devagar, esperando o mod dizer quem está na mira");
-                    _varrida = 0;
-                    _passoDoPlano = 2;
-                    Esperar(800);
-                    return;
-                case 2:
-                    // O mod fala quem entra na mira ("Homem, 8 metros."): achou, segura um pouco.
-                    if (Tempo.Agora - _ultimaFalaEm < 1200 && Regex.IsMatch(_ultimaFala, @"^[^,]+, [\d,]+ metros?\.$"))
-                    {
-                        _diario.Jogador($"o mod disse \"{_ultimaFala}\" com a mira: segura ali.");
-                        Agendar(1500, () => Soltar(Control.Aim, null));
-                        _passoDoPlano = 0;
-                        Esperar(2500);
-                        return;
-                    }
-                    if (_varrida >= 10)
-                    {
-                        Soltar(Control.Aim, "varreu e o mod não disse ninguém na mira");
-                        _passoDoPlano = 0;
-                        Esperar(1000);
-                        return;
-                    }
-                    // Vai e volta, abrindo: 1 passo pra um lado, 2 pro outro, 3...
-                    int sentido = _varrida % 2 == 0 ? 1 : -1;
-                    int passos = _varrida + 1;
-                    Control olhar = sentido > 0 ? Control.LookRightOnly : Control.LookLeftOnly;
-                    _mundo.Apertados.Add(olhar);
-                    Agendar(80 * passos, () => _mundo.Apertados.Remove(olhar));
-                    _varrida++;
-                    Esperar(80 * passos + 700);
-                    return;
-            }
-        }
-
-        private int _varrida;
 
         private void Despistar()
         {
