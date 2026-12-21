@@ -10,6 +10,9 @@ namespace GtaAcessivel
         /// <summary>Pasta "scripts" do GTA V, onde fica o GtaAcessivel.dll.</summary>
         public static string PastaScripts { get; } = AcharPastaScripts();
 
+        /// <summary>A pasta do GTA5.exe, um nível acima da "scripts".</summary>
+        public static string PastaDoJogo => Path.GetDirectoryName(PastaScripts);
+
         /// <summary>Dados e sons do mod: scripts\GtaAcessivel.</summary>
         public static string PastaDoMod => Path.Combine(PastaScripts, "GtaAcessivel");
 

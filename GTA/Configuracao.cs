@@ -24,6 +24,9 @@ namespace GtaAcessivel
         /// <summary>Fala uma mensagem quando o mod termina de carregar.</summary>
         public bool AnunciarAoCarregar { get; set; } = true;
 
+        /// <summary>Uns 30 segundos depois de carregar, procura versão nova no GitHub e avisa se tiver.</summary>
+        public bool ProcurarAtualizacao { get; set; } = true;
+
         /// <summary>
         /// Volume de todos os bipes do mod juntos, de 0 a 1. Multiplica o volume
         /// de cada recurso, pra baixar tudo por igual sem mexer em um por um.

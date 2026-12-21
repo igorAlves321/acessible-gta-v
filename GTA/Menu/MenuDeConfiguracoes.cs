@@ -24,7 +24,9 @@ namespace GtaAcessivel
         private static Configuracao Opcoes => Configuracao.Atual;
 
         /// <param name="abertoPeloControle">Se o menu do mod está aberto pelo controle agora.</param>
-        public static MenuFalado Criar(Func<bool> abertoPeloControle) => new MenuFalado("Configurações",
+        /// <param name="atualizar">Procura versão nova do mod e instala.</param>
+        /// <param name="versaoAtual">A versão que está rodando, dita no foco do item de atualizar.</param>
+        public static MenuFalado Criar(Func<bool> abertoPeloControle, Action atualizar, Func<string> versaoAtual) => new MenuFalado("Configurações",
             Ligar("Leitor do menu de pausa e do celular", () => Opcoes.LeitorDeMenuECelular,
                 ligado => Opcoes.LeitorDeMenuECelular = ligado, LembreteDoLeitorDeMenu),
             Ligar("Posição no menu de pausa", () => Opcoes.PosicaoNoMenuDePausa,
@@ -56,7 +58,10 @@ namespace GtaAcessivel
             Passos("Volume do radar", () => Opcoes.Radar.Volume,
                 valor => Opcoes.Radar.Volume = valor, VolumesDoRadar, volume => Numeros.Porcentagem(volume, 1f)),
             Ligar("Curva a curva", () => Opcoes.NavegacaoCurvaACurva,
-                ligado => Opcoes.NavegacaoCurvaACurva = ligado));
+                ligado => Opcoes.NavegacaoCurvaACurva = ligado),
+            ItemDeMenu.Comando("Atualizar o mod", atualizar, versaoAtual),
+            Ligar("Procurar versão nova ao carregar", () => Opcoes.ProcurarAtualizacao,
+                ligado => Opcoes.ProcurarAtualizacao = ligado));
 
         private static ItemDeMenu Ligar(string nome, Func<bool> ler, Action<bool> mudar,
             Func<string> lembrete = null)

@@ -46,7 +46,7 @@ namespace GtaAcessivel
             new MenuDeConsumo(_consumo).Menu,
             MenuDosSegurancas.Criar(Segurancas),
             CriarMenuDasLegendas(),
-            MenuDeConfiguracoes.Criar(() => _menuPeloControle),
+            MenuDeConfiguracoes.Criar(() => _menuPeloControle, AtualizarOMod, ValorDaAtualizacao),
             CriarMenuDoIdioma(),
         };
 

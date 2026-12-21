@@ -75,6 +75,7 @@ namespace GtaAcessivel
         private ParteDoTick[] CriarPartesDoTick() => new[]
         {
             new ParteDoTick("no aviso do Online", TickProtecaoOnline),
+            new ParteDoTick("no atualizador", TickAtualizador),
 
             // Antes dos que desligam controles do jogo.
             new ParteDoTick("no menu pelo controle", TickMenuPeloControle),
