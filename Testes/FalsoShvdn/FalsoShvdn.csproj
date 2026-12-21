@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Um ScriptHookVDotNet3 de mentira, com a mesma API pública do de verdade,
+       pra compilar e rodar o código do mod fora do jogo. A maior parte é gerada
+       pelo Gerador a partir da DLL do NuGet; Escrito/ tem o que precisa de conta
+       de verdade (vetores, Model, Script) e o __Stub, onde o simulador liga o mundo falso. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>FalsoShvdn</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <NoWarn>$(NoWarn);NU1701;CS0660;CS0661;CS0108;CS0114;CS8981;CS0618;CS0067</NoWarn>
+    <ApiFalsa>$(MSBuildThisFileDirectory)obj/ApiFalsa.g.cs</ApiFalsa>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Gerador/**" />
+    <None Remove="Gerador/**" />
+    <Compile Include="$(ApiFalsa)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Só servem de entrada pro Gerador: nada deles entra no build. -->
+    <PackageReference Include="ScriptHookVDotNet3" Version="3.6.0" GeneratePathProperty="true" ExcludeAssets="all" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" GeneratePathProperty="true" ExcludeAssets="all" PrivateAssets="all" />
+  </ItemGroup>
+
+  <Target Name="GerarApiFalsa" BeforeTargets="CoreCompile" Inputs="Gerador/Program.cs;Gerador/Gerador.csproj" Outputs="$(ApiFalsa)">
+    <Exec Command="dotnet run --project &quot;$(MSBuildThisFileDirectory)Gerador/Gerador.csproj&quot; -c Release -- &quot;$(PkgScriptHookVDotNet3)/lib/net48/ScriptHookVDotNet3.dll&quot; &quot;$(PkgMicrosoft_NETFramework_ReferenceAssemblies_net48)/build/.NETFramework/v4.8&quot; &quot;$(ApiFalsa)&quot;" />
+  </Target>
+
+</Project>

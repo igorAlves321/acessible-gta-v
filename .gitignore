@@ -20,3 +20,7 @@ RecursosExternos/native/*.dll
 
 # Pacotes montados à mão
 dist/
+
+# Simulador de missões: configuração e log do mod durante os testes
+Testes/Simulador/**/ModSettings-simulador/
+Rockstar Games/
