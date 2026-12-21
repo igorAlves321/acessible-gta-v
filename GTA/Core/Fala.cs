@@ -12,8 +12,14 @@ namespace GtaAcessivel
         /// <summary>Resposta normal a uma tecla ou aviso comum.</summary>
         Informativa = 1,
 
+        /// <summary>
+        /// Aviso que precisa ser ouvido inteiro (objetivo da missão, alvo morto). Interrompe
+        /// como a informativa, mas a fala automática que vem logo depois espera ele acabar.
+        /// </summary>
+        Importante = 2,
+
         /// <summary>Aviso que não pode se perder (perigo, chegada). Sempre interrompe.</summary>
-        Critica = 2,
+        Critica = 3,
     }
 
     /// <summary>
@@ -21,8 +27,8 @@ namespace GtaAcessivel
     /// com Pedir(), e o ModPrincipal chama Despachar() uma vez no fim do tick.
     /// Assim dois recursos falando no mesmo frame não se cortam: o mais
     /// importante sai primeiro e os outros entram na fila do leitor.
-    /// Nos ticks seguintes, um aviso crítico ainda sendo lido só é cortado por
-    /// outro crítico ou pela resposta a uma tecla.
+    /// Nos ticks seguintes, um aviso crítico ou importante ainda sendo lido só é
+    /// cortado por um crítico ou pela resposta a uma tecla; o resto entra na fila.
     /// Só é usada pela thread do script, então não precisa de trava.
     ///
     /// Se o leitor de tela cai ou reinicia, o Tolk pode parar de falar: a fala
@@ -47,8 +53,8 @@ namespace GtaAcessivel
         private const int LeituraPorLetraMs = 25;
         private const int LeituraMaximaMs = 2000;
 
-        // Já o aviso crítico é protegido com a conta de uma voz lenta: aqui errar pra menos
-        // deixaria uma fala automática comum cortar o aviso no meio pra quem lê devagar.
+        // Já o aviso crítico ou importante é protegido com a conta de uma voz lenta: aqui errar
+        // pra menos deixaria uma fala automática comum cortar o aviso no meio pra quem lê devagar.
         private const int ProtecaoDoCriticoPorLetraMs = 60;
         private const int ProtecaoDoCriticoMaximaMs = 4000;
 
@@ -70,7 +76,7 @@ namespace GtaAcessivel
         private const string VozDoWindows = "SAPI";
 
         private static readonly List<Pedido> Pendentes = new List<Pedido>();
-        private static int _criticaAte;
+        private static int _protegidaAte;
         private static int _falaAte;
         private static bool _respondendoTecla;
         private static bool _usarSapi;
@@ -137,8 +143,8 @@ namespace GtaAcessivel
             }
         }
 
-        /// <summary>O jogador já seguiu em frente (navega num menu): a próxima fala pode cortar o aviso crítico.</summary>
-        public static void LiberarInterrupcao() => _criticaAte = 0;
+        /// <summary>O jogador já seguiu em frente (navega num menu): a próxima fala pode cortar o aviso protegido.</summary>
+        public static void LiberarInterrupcao() => _protegidaAte = 0;
 
         /// <summary>Pede uma fala. Ela sai no fim do tick atual.</summary>
         /// <param name="aoSair">Chamado se a fala sair mesmo. Uma fala de ambiente pode ser descartada.</param>
@@ -172,12 +178,12 @@ namespace GtaAcessivel
                     maior = pedido.Prioridade;
             }
 
-            bool criticaNoAr = Relogio.Agora < _criticaAte;
+            bool protegidaNoAr = Relogio.Agora < _protegidaAte;
 
             if (maior == PrioridadeDaFala.Ambiente)
             {
                 // Só ambiente: fala se ninguém estiver falando, sem interromper.
-                if (!criticaNoAr && !LeitorOcupado())
+                if (!protegidaNoAr && !LeitorOcupado())
                 {
                     foreach (var pedido in Pendentes)
                         Emitir(pedido, false);
@@ -186,11 +192,11 @@ namespace GtaAcessivel
             else
             {
                 // A primeira fala da maior prioridade interrompe, o resto entra na fila.
-                // Com um aviso crítico ainda sendo lido, fala automática comum também espera.
+                // Com um aviso crítico ou importante ainda sendo lido, fala automática que não é crítica espera.
                 // Falas de ambiente são descartadas neste tick.
-                bool primeira = maior == PrioridadeDaFala.Critica || temResposta || !criticaNoAr;
+                bool primeira = maior == PrioridadeDaFala.Critica || temResposta || !protegidaNoAr;
                 if (primeira)
-                    _criticaAte = 0;
+                    _protegidaAte = 0;
 
                 for (var nivel = PrioridadeDaFala.Critica; nivel > PrioridadeDaFala.Ambiente; nivel--)
                 {
@@ -200,14 +206,22 @@ namespace GtaAcessivel
                             continue;
 
                         Emitir(pedido, primeira);
+                        if (nivel >= PrioridadeDaFala.Importante)
+                            ProtegerDaFalaAutomatica(pedido.Texto, primeira);
                         primeira = false;
-                        if (nivel == PrioridadeDaFala.Critica)
-                            _criticaAte = Relogio.Agora + TempoDeProtecaoDoCritico(pedido.Texto);
                     }
                 }
             }
 
             Pendentes.Clear();
+        }
+
+        /// <summary>Guarda até quando o aviso protegido deve estar sendo lido: o da fila só começa depois do anterior.</summary>
+        private static void ProtegerDaFalaAutomatica(string texto, bool interrompeu)
+        {
+            int agora = Relogio.Agora;
+            int comeco = interrompeu ? agora : Math.Max(agora, _protegidaAte);
+            _protegidaAte = comeco + TempoDeProtecaoDoCritico(texto);
         }
 
         /// <summary>Fala na hora, fora do ciclo do tick (ex.: ao encerrar).</summary>

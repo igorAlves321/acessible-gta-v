@@ -70,7 +70,8 @@ namespace GtaAcessivel
                 return;
 
             _ultimaLegendaFalada = texto;
-            Fala.Pedir(texto);
+            // O objetivo diz o que fazer: a ajuda e o rumo que vêm logo depois esperam ele acabar.
+            Fala.Pedir(texto, objetivo ? PrioridadeDaFala.Importante : PrioridadeDaFala.Informativa);
         }
 
         private void AlternarLeituraDeLegendas()

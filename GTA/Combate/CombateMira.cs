@@ -186,7 +186,8 @@ namespace GtaAcessivel
                     Fala.Pedir(inimigo + DescreverAlvo(naMira) + ".");
                     break;
                 case AvisoDaMira.AlvoMorreu:
-                    Fala.Pedir(Texto.De("Alvo morto."));
+                    // No tiroteio a próxima mira vem logo: ela espera o jogador saber que acertou.
+                    Fala.Pedir(Texto.De("Alvo morto."), PrioridadeDaFala.Importante);
                     break;
             }
         }
