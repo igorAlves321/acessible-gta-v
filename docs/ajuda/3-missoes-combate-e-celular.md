@@ -42,7 +42,7 @@ O mod avisa quantos inimigos há e onde está o mais próximo. Cada um bipa do l
 
 Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na cabeça, e três notas descendo quer dizer que morreu.
 
-**Mirar sem enxergar:** "Prender a mira no inimigo" já vem ligado: segurar o botão de mirar vira a mira pro inimigo visível. Se quiser mirar sozinho, desligue no menu "Combate".
+**Mirar sem enxergar:** "Prender a mira no inimigo" já vem ligado: segurar o botão de mirar vira a mira pro inimigo visível. Sem inimigo por perto, ela vira pra quem a missão marcou de vermelho, como os reféns do Prólogo. Se quiser mirar sozinho, desligue no menu "Combate".
 
 **Mirar pra cima ou pra baixo:** no menu "Combate", ligue "Tom da inclinação da mira". Mirando, cada bipe é um degrau: mais agudo é mais pra cima, mais grave mais pra baixo. Ao começar a mirar, toca a nota de onde a mira está. Olhando reto pro horizonte, a nota é a do meio: decore ela, pra saber voltar. Ajuda contra quem está num telhado ou embaixo de um viaduto.
 

@@ -21,6 +21,7 @@ namespace GtaAcessivel
         private readonly RondaDeBipes _rondaDeBipes = new RondaDeBipes();
 
         private List<Ped> _inimigos = new List<Ped>();
+        private List<Ped> _marcadasDeVermelho = new List<Ped>();
         private bool _procurouInimigos;
         private int _procurouInimigosEm;
 
@@ -53,6 +54,7 @@ namespace GtaAcessivel
             Ped[] pessoas = Array.FindAll(
                 World.GetNearbyPeds(jogador, RaioDosInimigos), p => !Segurancas.EhSeguranca(p));
             _inimigos = DetectorDeInimigos.Filtrar(pessoas, jogador);
+            _marcadasDeVermelho = DetectorDeMarcadasDeVermelho.Filtrar(pessoas, _inimigos, jogador);
             _retornoDeTiro.Acompanhar(pessoas, jogador, Game.GameTime);
 
             _procurouInimigos = true;
@@ -65,6 +67,21 @@ namespace GtaAcessivel
             // IsDead também é true pra quem já sumiu do mundo.
             _inimigos.RemoveAll(inimigo => inimigo.IsDead);
             return _inimigos;
+        }
+
+        /// <summary>
+        /// Em quem a mira presa pode segurar: os inimigos e, sem nenhum, quem a missão
+        /// marcou de vermelho (os reféns do Prólogo). Com inimigo por perto, só ele, pra
+        /// mira nunca ir pra um refém no meio do tiroteio.
+        /// </summary>
+        private List<Ped> AlvosDaMiraEmPessoas()
+        {
+            List<Ped> inimigos = InimigosVivos();
+            if (inimigos.Count > 0)
+                return inimigos;
+
+            _marcadasDeVermelho.RemoveAll(pessoa => pessoa.IsDead);
+            return _marcadasDeVermelho;
         }
 
         private void AvisarSobreInimigos()

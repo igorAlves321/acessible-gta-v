@@ -2,7 +2,7 @@ using GTA;
 
 namespace GtaAcessivel
 {
-    /// <summary>Ajuda de mira: diz quem está na mira e, se o jogador quiser, prende a mira num inimigo.</summary>
+    /// <summary>Ajuda de mira: diz quem está na mira e, se o jogador quiser, prende a mira num inimigo (ou em quem a missão marcou de vermelho).</summary>
     public partial class ModPrincipal
     {
         private const int IntervaloDaMiraMs = 50;
@@ -57,7 +57,7 @@ namespace GtaAcessivel
 
         private void SegurarMiraEmPessoa()
         {
-            switch (_miraPresa.Atualizar(Game.Player.Character, InimigosVivos(), Game.GameTime))
+            switch (_miraPresa.Atualizar(Game.Player.Character, AlvosDaMiraEmPessoas(), Game.GameTime))
             {
                 case MudancaDaMira.Prendeu:
                     // O mouse ainda pode estar andando de quando o jogador procurava o alvo.
