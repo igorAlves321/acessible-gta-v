@@ -638,6 +638,14 @@ fala=voz
 tom=tono
 assistivo=asistido
 completo=completo
+guiado=guiado
+Assistente de direção guiado. Você só acelera e freia, e o piloto vira o volante e faz as curvas até o waypoint. Mexeu no volante, o controle é seu.=Asistente de conducción guiado. Tú solo aceleras y frenas, y el piloto gira el volante y toma las curvas hasta el waypoint. Si mueves el volante, el control es tuyo.
+Volante com você.=El volante es tuyo.
+Piloto no volante.=El piloto conduce.
+Piloto no volante. Acelere pra andar, solte pra parar.=El piloto conduce. Acelera para avanzar, suelta para parar.
+Piloto indo pro waypoint.=El piloto va al waypoint.
+Sem waypoint. O piloto segue a rua.=Sin waypoint. El piloto sigue la calle.
+Chegou no waypoint.=Llegaste al waypoint.
 
 # Extras/ApagadorDeFogo
 Nenhum fogo em volta.=No hay fuego alrededor.

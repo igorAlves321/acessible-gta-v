@@ -158,7 +158,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | Ctrl+NumPad Menos | Num menu de loja (armas, roupas, máscaras, barbeiro, tatuagem, oficina), repete o título, a linha escolhida, a descrição e os botões. Fora da loja, guia de manobra: passa pro próximo alvo (marcador, waypoint, trem, veículo andando à frente) |
 | NumPad ponto, um toque | Fala pra onde você está virado (norte, nordeste...) |
 | NumPad ponto, dois toques | Liga ou desliga o bipe que guia até o waypoint. Sem waypoint, guia até o marcador mais perto |
-| Ctrl+NumPad asterisco | Troca o modo do assistente de direção: Desligado, Assistivo, Completo |
+| Ctrl+NumPad asterisco | Troca o modo do assistente de direção: Desligado, Assistivo, Completo, Guiado |
 | Esc, P ou Start do controle | Abre o menu de pausa, com o tempo do jogo quase parado e o mod lendo (com o celular na mão, não abre) |
 | NumPad Barra (/) | Um toque: o que tem em volta. Dois toques: o que tem à frente. Segurar: onde estou |
 | Ctrl+NumPad Barra | Liga e desliga o radar de bipes |
@@ -371,7 +371,7 @@ Pro que o piloto automático não faz: chegar num ponto exato no ar. Tudo usa o 
 
 ### Assistente de direção
 
-Vem no Completo, pra você já sair dirigindo. Ctrl+NumPad asterisco passa pelos modos Desligado, Assistivo e Completo, e guarda a escolha na configuração. No Assistivo, você dirige e o mod olha à frente do carro: calcula em quanto tempo você bate no que está lá (carro, pessoa, parede, objeto) e avisa ou freia conforme esse tempo. Quanto mais rápido você vai, mais cedo ele age. Com o piloto automático ligado, o assistente fica quieto.
+Vem no Completo, pra você já sair dirigindo. Ctrl+NumPad asterisco passa pelos modos Desligado, Assistivo, Completo e Guiado, e guarda a escolha na configuração. No Assistivo, você dirige e o mod olha à frente do carro: calcula em quanto tempo você bate no que está lá (carro, pessoa, parede, objeto) e avisa ou freia conforme esse tempo. Quanto mais rápido você vai, mais cedo ele age. Com o piloto automático ligado, o assistente fica quieto.
 
 Os três tons:
 
@@ -392,6 +392,8 @@ No Assistivo e no Completo, o mod também avisa quando você sai da pista, entra
 **Vibração do controle**, no menu Direção (vem ligada), faz o controle vibrar junto com os três tons: toque leve pra algo à frente, toque firme pra frear agora, tremor longo pro acelerador segurado. Quanto mais perto da batida, mais forte. Só vibra se você está jogando no controle.
 
 No **Completo**, você acelera e o mod segura o carro na faixa, reduz antes das curvas e mantém distância do carro da frente. Mexeu no volante, o controle é seu na hora. Se o mod não souber onde está a faixa, ele solta o volante e avisa. Nos cruzamentos, quem escolhe o caminho é você. Com o menu de pausa aberto, o tempo para e o carro também.
+
+No **Guiado**, você só cuida dos pedais e o piloto do jogo vira o volante: segue a rua, faz as curvas e os cruzamentos e vai até o waypoint. Sem waypoint, ele segue a rua e escolhe o caminho nos cruzamentos. O acelerador diz a velocidade: no fundo é a do estilo do piloto ("Estilo do piloto de carro", no menu "Piloto"; no jogador, 110 km/h), e pela metade, metade dela. Soltar o acelerador ou frear faz o carro parar. Mexeu no volante, ou ficou parado segurando o freio (pra dar ré), o mod fala "Volante com você." e o carro é seu; largando os dois por 2 segundos, ele fala "Piloto no volante." e pega de novo. Marcar outro waypoint muda o caminho na hora, e perto dele o mod fala "Chegou no waypoint.". Sair do carro funciona normal, com uma tecla só. O piloto automático (NumPad asterisco) continua do mesmo jeito.
 
 **Encostar o carro**, no menu Direção, reduz na sua faixa e depois para o carro na beira direita da pista. Freio ou volante cancela. Na contramão ele não encosta.
 
@@ -735,7 +737,7 @@ O `gtaAcessivel.json` fica assim:
 - **RaioDasListasDeProximidade:** até quantos metros as listas procuram.
 - **LimiteDeItensNasListas:** quantos itens cada lista lê no máximo.
 - **DetalharListasDeProximidade:** com `true`, as listas dizem o que pessoas e veículos estão fazendo (andando, dirigindo, parado, velocidade, quantas pessoas dentro, sirene), se a pessoa está com arma de fogo e qual, e se a porta está aberta, fechada ou trancada.
-- **ModoDoAssistenteDeDirecao:** `Desligado`, `Assistivo` ou `Completo` (o padrão).
+- **ModoDoAssistenteDeDirecao:** `Desligado`, `Assistivo`, `Completo` (o padrão) ou `Guiado`.
 - **Direcao:** cada `AvisoDe...` pode ser `Fala`, `Tom` ou `Desligado`. `ForcaDoVolante` é o quanto o modo Completo corrige o volante, de 0 a 2. `SegundosAteOCarroDaFrente` é a distância que ele mantém, de 0,5 a 5 segundos. `VibracaoDoControle` faz o controle vibrar junto com os tons do assistente. `GravarDirecao` com `true` grava como você dirige (velocidade, pedais, volante, giro, tipo de rua, sentido, lado da pista, batidas e se o piloto estava ligado), quatro vezes por segundo, em `ModSettings\gtaAcessivel-direcao.csv`, pra ajustar o piloto automático. Vem desligado.
 - **TonsDoAssistenteDeDirecao:** com `false`, os três tons do assistente param. A fala continua.
 - **VolumeGeralDosTons:** de 0 a 1, o volume de todos os bipes do mod juntos. Multiplica o volume de cada recurso: com 0.85, tudo fica 15% mais baixo.

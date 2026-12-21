@@ -123,6 +123,7 @@ namespace GtaAcessivel
             {
                 case ModoDoAssistente.Assistivo: return Texto.De("assistivo");
                 case ModoDoAssistente.Completo: return Texto.De("completo");
+                case ModoDoAssistente.Guiado: return Texto.De("guiado");
                 default: return Texto.De("desligado");
             }
         }

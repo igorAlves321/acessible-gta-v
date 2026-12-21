@@ -81,6 +81,7 @@ O assistente já vem no modo Completo, então dá pra entrar no carro e sair dir
 
 - **Assistivo:** você dirige, e ele avisa e freia antes de bater.
 - **Completo:** você acelera, e ele segura a faixa, reduz nas curvas e mantém distância.
+- **Guiado:** você só acelera e freia, e o piloto vira o volante e faz as curvas até o waypoint. Acelerador no fundo, ele vai na velocidade do estilo do piloto; soltou, ele para. Mexeu no volante, o carro é seu; largou por 2 segundos, o piloto volta.
 
 Os sons: um tom limpo que sobe quer dizer que tem algo à frente. Um zumbido quer dizer freie agora. Um ronco grave quer dizer que você está colado num obstáculo: dê ré. No menu "Direção", "Tons do assistente" desliga os tons e deixa só as falas, e "Volume dos tons do assistente" muda o volume deles, tocando um exemplo.
 

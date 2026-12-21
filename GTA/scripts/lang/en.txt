@@ -638,6 +638,14 @@ fala=speech
 tom=tone
 assistivo=assistive
 completo=full
+guiado=guided
+Assistente de direção guiado. Você só acelera e freia, e o piloto vira o volante e faz as curvas até o waypoint. Mexeu no volante, o controle é seu.=Driving assistant guided. You only accelerate and brake, and the pilot steers and takes the turns to the waypoint. Touch the steering and control is yours.
+Volante com você.=Steering is yours.
+Piloto no volante.=Pilot is steering.
+Piloto no volante. Acelere pra andar, solte pra parar.=Pilot is steering. Accelerate to go, let go to stop.
+Piloto indo pro waypoint.=Pilot heading to the waypoint.
+Sem waypoint. O piloto segue a rua.=No waypoint. The pilot follows the road.
+Chegou no waypoint.=You reached the waypoint.
 
 # Extras/ApagadorDeFogo
 Nenhum fogo em volta.=No fire around you.

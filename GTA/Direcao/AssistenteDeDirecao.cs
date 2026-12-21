@@ -13,6 +13,9 @@ namespace GtaAcessivel
 
         /// <summary>O jogador acelera, e o mod também segura a faixa, a velocidade e a distância.</summary>
         Completo,
+
+        /// <summary>O jogador só acelera e freia; o piloto do jogo vira o volante e faz as curvas até o waypoint.</summary>
+        Guiado,
     }
 
     /// <summary>
@@ -28,6 +31,7 @@ namespace GtaAcessivel
     /// - DirecaoVia.cs: o ciclo do que depende dos dados de rua do jogo.
     /// - DirecaoAvisos.cs: fora da pista, contramão, cruzamento e curva forte.
     /// - DirecaoCompleta.cs: modo Completo (faixa, velocidade e distância).
+    /// - DirecaoGuiada.cs: modo Guiado (o piloto do jogo no volante, o jogador nos pedais).
     /// - DirecaoEncostar.cs: para o carro no acostamento.
     /// - DirecaoPreso.cs: acelerando sem sair do lugar.
     /// - DirecaoChao.cs e ChaoNoCaminho.cs: água e queda no caminho do carro, em qualquer modo.
@@ -58,6 +62,7 @@ namespace GtaAcessivel
             {
                 case ModoDoAssistente.Desligado: return ModoDoAssistente.Assistivo;
                 case ModoDoAssistente.Assistivo: return ModoDoAssistente.Completo;
+                case ModoDoAssistente.Completo: return ModoDoAssistente.Guiado;
                 default: return ModoDoAssistente.Desligado;
             }
         }
@@ -72,6 +77,9 @@ namespace GtaAcessivel
                     return Texto.De("Assistente de direção completo. Você acelera, e ele segura o carro na faixa, "
                         + "reduz antes das curvas e mantém distância do carro da frente. "
                         + "Mexeu no volante, o controle é seu.");
+                case ModoDoAssistente.Guiado:
+                    return Texto.De("Assistente de direção guiado. Você só acelera e freia, e o piloto vira o volante "
+                        + "e faz as curvas até o waypoint. Mexeu no volante, o controle é seu.");
                 default:
                     return Texto.De("Assistente de direção desligado.");
             }
@@ -80,6 +88,9 @@ namespace GtaAcessivel
         /// <summary>Roda todo frame: o teste de colisão precisa ser lido a cada frame.</summary>
         private void TickAssistenteDeDirecao()
         {
+            if (TickDirecaoGuiada())
+                return;
+
             bool ligado = _config.ModoDoAssistenteDeDirecao != ModoDoAssistente.Desligado || _encostando;
             Vehicle veiculo = ligado && !_pilotoLigado ? CarroQueOJogadorDirige() : null;
             if (veiculo == null)
