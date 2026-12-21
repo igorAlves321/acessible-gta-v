@@ -12,7 +12,7 @@ namespace GtaAcessivel.Instalador
     /// linha de texto simples no console, pro leitor de tela ler na hora.
     ///
     /// Uso: abrir o InstaladorGtaAcessivel.exe. Também aceita a pasta do jogo
-    /// como argumento, e "--sem-atalho" e "--sem-pausa" pra testes.
+    /// como argumento, e "--sem-atalho", "--sem-requisitos" e "--sem-pausa" pra testes.
     /// </summary>
     internal static class Programa
     {
@@ -26,12 +26,13 @@ namespace GtaAcessivel.Instalador
             Console.OutputEncoding = Encoding.UTF8;
             _semPausa = argumentos.Contains("--sem-pausa");
             bool semAtalho = argumentos.Contains("--sem-atalho");
+            bool semRequisitos = argumentos.Contains("--sem-requisitos");
             string pastaPedida = argumentos.FirstOrDefault(a => !a.StartsWith("--", StringComparison.Ordinal));
 
             int codigo;
             try
             {
-                codigo = Instalar(pastaPedida, semAtalho);
+                codigo = Instalar(pastaPedida, semAtalho, semRequisitos);
             }
             catch (Exception ex)
             {
@@ -43,7 +44,7 @@ namespace GtaAcessivel.Instalador
             return codigo;
         }
 
-        private static int Instalar(string pastaPedida, bool semAtalho)
+        private static int Instalar(string pastaPedida, bool semAtalho, bool semRequisitos)
         {
             string versao = Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
             Dizer("Instalador do GTA Acessível, versão " + versao + ".");
@@ -75,7 +76,14 @@ namespace GtaAcessivel.Instalador
             if (!semAtalho)
                 CriarAtalho(pasta);
 
-            AvisarRequisitos(pasta);
+            bool requisitosProntos = semRequisitos || InstalarRequisitos(pasta);
+            if (!requisitosProntos)
+            {
+                Dizer("O mod está instalado, mas não vai rodar até o que faltou acima ser instalado. "
+                    + "Dá pra rodar este instalador de novo depois: ele só instala o que falta.");
+                return 1;
+            }
+
             Dizer("Pronto. Deixe o NumLock ligado, abra o jogo pelo atalho GTA Acessível na área de trabalho "
                 + "e escolha o modo história. Não entre no GTA Online com o mod instalado.");
             return 0;
@@ -150,17 +158,42 @@ namespace GtaAcessivel.Instalador
                 : "Não deu pra criar o atalho na área de trabalho (" + motivo + "). Abra o jogo pelo " + Iniciador + ", na pasta do GTA V.");
         }
 
-        private static void AvisarRequisitos(string pasta)
+        /// <summary>Instala o que falta do Script Hook V e do .NET dele. Devolve se os dois ficaram no lugar.</summary>
+        private static bool InstalarRequisitos(string pasta)
         {
-            List<string> faltam = Requisitos.QueFaltam(pasta);
-            if (faltam.Count == 0)
+            bool tudoCerto = true;
+            if (Requisitos.TemShvdn(pasta))
+                Dizer("O Script Hook V .NET já está instalado.");
+            else
             {
-                Dizer("O Script Hook V e o Script Hook V .NET já estão instalados.");
-                return;
+                Dizer("Baixando e instalando o Script Hook V .NET. Pode levar um minuto.");
+                string motivo = ShvdnDaInternet.Instalar(pasta);
+                if (motivo == null)
+                    Dizer("Script Hook V .NET instalado.");
+                else
+                {
+                    Dizer("Não deu pra instalar o Script Hook V .NET: " + motivo);
+                    Dizer("Baixe o zip mais novo em " + Requisitos.SiteDoShvdn + " e copie o que tem nele pra pasta do jogo.");
+                    tudoCerto = false;
+                }
             }
 
-            Dizer("O mod já está no lugar, mas ainda falta instalar, senão ele não roda:");
-            faltam.ForEach(Dizer);
+            if (Requisitos.TemScriptHook(pasta))
+                Dizer("O Script Hook V já está instalado. Se o jogo atualizou, baixe o Script Hook V novo em " + Requisitos.SiteDoScriptHook);
+            else
+            {
+                Dizer("Falta o Script Hook V. Ele não pode vir junto do mod: o autor só deixa baixar pelo site dele.");
+                string motivo = ScriptHookDoSite.Instalar(pasta, Dizer);
+                if (motivo == null)
+                    Dizer("Script Hook V instalado.");
+                else
+                {
+                    Dizer("O Script Hook V não foi instalado: " + motivo);
+                    Dizer("Baixe em " + Requisitos.SiteDoScriptHook + " e copie o ScriptHookV.dll e o dinput8.dll, da pasta bin do zip, pra pasta do jogo.");
+                    tudoCerto = false;
+                }
+            }
+            return tudoCerto;
         }
 
         private static void Dizer(string texto) => Console.WriteLine(texto);

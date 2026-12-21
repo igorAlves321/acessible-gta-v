@@ -10,7 +10,6 @@
     <PlatformTarget>x64</PlatformTarget>
     <AssemblyName>InstaladorGtaAcessivel</AssemblyName>
     <RootNamespace>GtaAcessivel.Instalador</RootNamespace>
-    <Version>0.1.0</Version>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <!-- A pasta do jogo costuma ficar em Arquivos de Programas: copiar pra lá pede administrador. -->
     <!-- SemAdministrador=true só pra testar o instalador sem a pergunta do Windows. -->
@@ -19,6 +18,12 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Abrir os zips do Script Hook V e do Script Hook V .NET. -->
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
   </ItemGroup>
 
   <!-- Só pra compilar o mod e o iniciador antes: o instalador embute o que eles geram. -->
