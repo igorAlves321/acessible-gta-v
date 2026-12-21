@@ -82,6 +82,7 @@ namespace GtaAcessivel
             new ParteDoTick("no bipe do alvo", TickMarcadores),
             new ParteDoTick("no guia de manobra", TickGuiaDeManobra),
             new ParteDoTick("no assistente de direção", TickAssistenteDeDirecao),
+            new ParteDoTick("na gravação da direção", TickGravacaoDaDirecao),
             new ParteDoTick("no aviso de água e queda dirigindo", TickChaoNoCaminho),
             new ParteDoTick("na navegação curva a curva", TickCurvaACurva),
             new ParteDoTick("no leitor de menu", TickLeitorDeMenu),

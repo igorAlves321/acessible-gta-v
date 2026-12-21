@@ -700,7 +700,7 @@ O `gtaAcessivel.json` fica assim:
 - **LimiteDeItensNasListas:** quantos itens cada lista lê no máximo.
 - **DetalharListasDeProximidade:** com `true`, as listas dizem o que pessoas e veículos estão fazendo (andando, dirigindo, parado, velocidade, quantas pessoas dentro, sirene), se a pessoa está com arma de fogo e qual, e se a porta está aberta, fechada ou trancada.
 - **ModoDoAssistenteDeDirecao:** `Desligado`, `Assistivo` ou `Completo` (o padrão).
-- **Direcao:** cada `AvisoDe...` pode ser `Fala`, `Tom` ou `Desligado`. `ForcaDoVolante` é o quanto o modo Completo corrige o volante, de 0 a 2. `SegundosAteOCarroDaFrente` é a distância que ele mantém, de 0,5 a 5 segundos. `VibracaoDoControle` faz o controle vibrar junto com os tons do assistente.
+- **Direcao:** cada `AvisoDe...` pode ser `Fala`, `Tom` ou `Desligado`. `ForcaDoVolante` é o quanto o modo Completo corrige o volante, de 0 a 2. `SegundosAteOCarroDaFrente` é a distância que ele mantém, de 0,5 a 5 segundos. `VibracaoDoControle` faz o controle vibrar junto com os tons do assistente. `GravarDirecao` com `true` grava como você dirige (velocidade, pedais, volante, giro, tipo de rua, sentido, lado da pista, batidas e se o piloto estava ligado), quatro vezes por segundo, em `ModSettings\gtaAcessivel-direcao.csv`, pra ajustar o piloto automático. Vem desligado.
 - **TonsDoAssistenteDeDirecao:** com `false`, os três tons do assistente param. A fala continua.
 - **VolumeGeralDosTons:** de 0 a 1, o volume de todos os bipes do mod juntos. Multiplica o volume de cada recurso: com 0.85, tudo fica 15% mais baixo.
 - **VolumeDosTonsDoAssistente:** de 0 a 1.

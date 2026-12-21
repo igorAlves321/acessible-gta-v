@@ -72,6 +72,12 @@ namespace GtaAcessivel
         /// <summary>Dirigindo, avisa queda ou barranco no caminho do carro. Nos modos Assistivo e Completo, também freia.</summary>
         public bool AvisarQuedaAFrente { get; set; } = true;
 
+        /// <summary>
+        /// Grava como você dirige em gtaAcessivel-direcao.csv, quatro vezes por
+        /// segundo, pra ajustar o piloto automático. Desligado de fábrica.
+        /// </summary>
+        public bool GravarDirecao { get; set; }
+
         /// <summary>Os avisos de batida também vibram o controle, se ele estiver em uso. No teclado, não faz nada.</summary>
         public bool VibracaoDoControle { get; set; } = true;
 

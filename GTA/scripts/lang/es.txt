@@ -2504,6 +2504,7 @@ Detalhes nas listas=Detalles en las listas
 Detalhe do radar=Detalle del radar
 Alcance do radar a pé=Alcance del radar a pie
 Volume geral dos bipes=Volumen general de los pitidos
+Gravando a direção.=Grabando la conducción.
 Volume do radar=Volumen del radar
 Curva a curva=Giro a giro
 O Esc volta a pausar o jogo, sem leitura.=Esc vuelve a pausar el juego, sin lectura.

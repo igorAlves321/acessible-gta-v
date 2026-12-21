@@ -39,6 +39,9 @@ namespace GtaAcessivel
 
         public static string ArquivoDeLog => Path.Combine(PastaDeConfiguracao, "gtaAcessivel.log");
 
+        /// <summary>Onde o gravador de direção guarda as amostras, pra ajustar o piloto.</summary>
+        public static string ArquivoDaGravacaoDeDirecao => Path.Combine(PastaDeConfiguracao, "gtaAcessivel-direcao.csv");
+
         /// <summary>Marca que o mod grava ao perceber a troca pro Online e o iniciador lê.</summary>
         public static string ArquivoMarcaOnline => Path.Combine(PastaDeConfiguracao, "gtaAcessivel-online.txt");
 
