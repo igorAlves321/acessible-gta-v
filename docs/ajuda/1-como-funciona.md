@@ -14,7 +14,7 @@ Ele só funciona no modo história. **Nunca entre no GTA Online com o mod instal
 
 ## Como ativar
 
-Instalar está explicado no [README](../../README.md), em "Requisitos" e "Onde colocar os arquivos". Com tudo no lugar:
+Pra instalar, baixe o `InstaladorGtaAcessivel.exe` na [página de versões](https://github.com/igorAlves321/acessible-gta-v/releases) e abra. Ele fala cada passo e instala tudo; só o Script Hook V você baixa na página que ele abre, apertando Enter no link Download. Com tudo no lugar:
 
 1. Abra o leitor de tela.
 2. Ligue o NumLock. Sem ele, as teclas do mod não funcionam.
@@ -130,4 +130,5 @@ As opções principais mudam pelos menus e ficam guardadas; as gerais estão no 
 - **As teclas não respondem:** confira o NumLock. Se ele estiver ligado, aperte Ctrl+NumPad 2.
 - **O NVDA fechou ou reiniciou no meio do jogo:** abra ele de novo e continue. O mod percebe e volta a falar pelo NVDA sozinho, uns 15 segundos depois de ele abrir. Enquanto isso, se a voz do Windows estiver ligada, ela fala no lugar.
 - **Parou de falar depois de uma atualização do jogo:** o Script Hook V precisa de versão nova. Espere ela sair.
+- **Versão nova do mod:** ele avisa sozinho, uns 30 segundos depois de carregar. Pra instalar, no menu do mod, Configurações, escolha "Atualizar o mod" e depois aperte F11.
 - **Outro erro:** o mod fala que deu erro e anota em `gtaAcessivel.log`, na mesma pasta da configuração. Mande esse arquivo pra quem cuida do mod.

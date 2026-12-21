@@ -2,8 +2,11 @@
 
 ## Próxima versão (não testada no jogo)
 
-- Instalador de um arquivo só, o `InstaladorGtaAcessivel.exe`: acha a pasta do GTA V (Steam, Rockstar ou Epic; se não achar, pede a pasta), copia o mod, o iniciador e o Tolk, cria o atalho "GTA Acessível" na área de trabalho e diz se falta o Script Hook V ou o Script Hook V .NET, com onde baixar. Fala tudo pelo console, pro leitor de tela. Não instala no GTA V Enhanced.
+- Atualizador dentro do jogo: uns 30 segundos depois de carregar, o mod procura versão nova no GitHub e fala "Tem versão nova do GTA Acessível" com o número. "Atualizar o mod", no menu Configurações, baixa e instala com o jogo aberto e diz como recarregar (F11, ou fechar e abrir o jogo). "Procurar versão nova ao carregar", no mesmo menu, desliga o aviso. Configuração: `ProcurarAtualizacao`.
 
+- Instalador mais completo: instala também o Script Hook V .NET, baixado do GitHub, já com o F11 pra recarregar o mod. O Script Hook V o autor só deixa baixar pelo site dele: o instalador abre a página e instala sozinho quando o download termina.
+
+- Instalador de um arquivo só, o `InstaladorGtaAcessivel.exe`: acha a pasta do GTA V (Steam, Rockstar ou Epic; se não achar, pede a pasta), copia o mod, o iniciador e o Tolk, cria o atalho "GTA Acessível" na área de trabalho e diz se falta o Script Hook V ou o Script Hook V .NET, com onde baixar. Fala tudo pelo console, pro leitor de tela. Não instala no GTA V Enhanced.
 
 - Gravador de direção, pra ajustar o piloto: com `Direcao.GravarDirecao` em `true`, o mod diz "Gravando a direção." e, enquanto você dirige, grava quatro vezes por segundo a velocidade, os pedais, o volante, o giro do carro, o tipo de rua, o sentido, o lado da pista, as batidas e se o piloto estava ligado, em `ModSettings\gtaAcessivel-direcao.csv`. Vem desligado.
 - Piloto automático, estilo novo **jogador**: dirige como quem está jogando, e não como o trânsito do jogo. Costura os carros, ultrapassa pela contramão, não espera sinal, freia pouco nas curvas, corta caminho nas esquinas e começa a 110 km/h. A velocidade e as esquinas foram ajustadas comparando o piloto com a gravação de uma pessoa dirigindo. Pra encostar no destino ou no marcador, volta a dirigir com calma. No menu "Piloto", "Estilo do piloto de carro" passa agora por calmo, ágil, jogador e corrida. Configuração: `Direcao.EstiloDoPiloto` aceita `"Jogador"`.

@@ -41,11 +41,20 @@ Ele fala tudo pelo console, que o leitor de tela lê:
 1. Acha a pasta do GTA V sozinho: a da Steam (em qualquer biblioteca), a do launcher da Rockstar ou a da Epic. Se não achar, pede pra você digitar ou colar a pasta. Se só achar o GTA V Enhanced, avisa que o mod não funciona nele e não instala nada.
 2. Copia o mod, o iniciador e o Tolk pra pasta do jogo, por cima de uma versão antiga. A sua configuração não é apagada.
 3. Cria o atalho "GTA Acessível" na área de trabalho, que abre o jogo pelo iniciador.
-4. Confere se o Script Hook V e o Script Hook V .NET já estão na pasta e, se faltar algum, diz onde baixar. Esses dois não podem vir junto do mod.
+4. Se faltar o Script Hook V .NET, baixa a versão mais nova do GitHub e instala, já com o F11 pra recarregar o mod.
+5. Se faltar o Script Hook V, que o autor só deixa baixar pelo site dele, abre a página no navegador. Você aperta Enter no link Download, e quando o download termina ele acha o zip na pasta Downloads e instala sozinho. Se o zip já estiver lá, usa ele direto. Pra pular, volte pro instalador e aperte Enter.
+
+Rodar o instalador de novo é seguro: ele troca o mod pela versão dele e só instala o que falta.
 
 Se aparecer "o arquivo está em uso", feche o jogo e o iniciador e rode o instalador de novo.
 
 Pra instalar à mão, o zip da mesma página tem os mesmos arquivos, e a seção "Onde colocar os arquivos" abaixo diz onde vai cada um.
+
+## Atualizar o mod
+
+Uns 30 segundos depois do jogo carregar, o mod procura versão nova no GitHub. Se tiver, ele fala "Tem versão nova do GTA Acessível" e o número. Pra instalar, no menu do mod, em **Configurações**, escolha **Atualizar o mod** (no foco ele diz a versão que você tem). Ele baixa e troca os arquivos com o jogo aberto, e no fim diz "Aperte F11 pra recarregar o mod" (ou, se o Script Hook V .NET não tiver tecla de recarregar, pra fechar e abrir o jogo). O atualizador é parte do mod, então ele se atualiza junto.
+
+Se a pasta do jogo não deixar escrever (pode acontecer na Epic e na Rockstar, que instalam em Arquivos de Programas), ele avisa: aí é só rodar o instalador da versão nova. "Procurar versão nova ao carregar", no mesmo menu, desliga o aviso. Ele só pergunta a versão ao GitHub, sem mandar nada seu.
 
 ## Como compilar
 
@@ -64,6 +73,16 @@ dotnet build -c Release -p:PastaScriptsGta="D:\Jogos\Grand Theft Auto V\scripts"
 ```
 
 Ou mude a propriedade `PastaScriptsGta` no `GTA/GtaAcessivel.csproj`.
+
+### Publicar uma versão
+
+A versão de todos os programas fica no `Directory.Build.props`. Pra publicar uma nova, com a árvore limpa e a main igual à do GitHub:
+
+```
+powershell -ExecutionPolicy Bypass -File ferramentas\publicar-versao.ps1 -Versao 0.2.0 -Teste
+```
+
+O script muda a versão, compila, monta o zip em `dist\`, faz o commit e a etiqueta, manda pro GitHub e cria a versão com o instalador e o zip. Sem `-Teste`, ela sai como versão normal. Com `-SoMontar`, só monta os arquivos, sem publicar. Precisa do `gh` logado e do Tolk em `RecursosExternos/native/`. Os textos do leia-me e da página da versão ficam em `ferramentas/versao/`. É essa versão que o atualizador de dentro do mod acha.
 
 ## Onde colocar os arquivos
 
@@ -522,6 +541,7 @@ O `gtaAcessivel.json` fica assim:
   "Idioma": "Automatico",
   "UsarSapiSeNaoHouverLeitor": true,
   "AnunciarAoCarregar": true,
+  "ProcurarAtualizacao": true,
   "VolumeGeralDosTons": 1.0,
   "RaioDasListasDeProximidade": 25.0,
   "LimiteDeItensNasListas": 10,
@@ -711,6 +731,7 @@ O `gtaAcessivel.json` fica assim:
 - **Idioma:** `Automatico` usa o do jogo (ou o do Windows, se o mod não tem o do jogo). Ou `pt`, `en`, `es`, ou o nome de outro arquivo da pasta `lang`.
 - **UsarSapiSeNaoHouverLeitor:** se nenhum leitor de tela estiver aberto, fala com a voz do Windows. Também no menu "Configurações". Se o leitor cair no meio do jogo, o mod tenta achar ele de novo sozinho.
 - **AnunciarAoCarregar:** fala "GTA Acessível carregado" quando o jogo termina de carregar.
+- **ProcurarAtualizacao:** uns 30 segundos depois de carregar, procura versão nova do mod no GitHub e avisa se tiver.
 - **RaioDasListasDeProximidade:** até quantos metros as listas procuram.
 - **LimiteDeItensNasListas:** quantos itens cada lista lê no máximo.
 - **DetalharListasDeProximidade:** com `true`, as listas dizem o que pessoas e veículos estão fazendo (andando, dirigindo, parado, velocidade, quantas pessoas dentro, sirene), se a pessoa está com arma de fogo e qual, e se a porta está aberta, fechada ou trancada.
