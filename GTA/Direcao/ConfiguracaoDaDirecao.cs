@@ -24,6 +24,12 @@ namespace GtaAcessivel
 
         /// <summary>Desvia do trânsito em vez de esperar, mas respeita sinal. Seguindo alguém, fica atrás.</summary>
         Agil,
+
+        /// <summary>
+        /// Como quem está jogando: rápido, ultrapassa pela contramão, não espera
+        /// sinal e freia pouco nas curvas. Seguindo alguém, fica atrás.
+        /// </summary>
+        Jogador,
     }
 
     /// <summary>
@@ -40,7 +46,7 @@ namespace GtaAcessivel
         private float _forcaDoVolante = 1f;
         private float _segundosAteOCarroDaFrente = 1.6f;
 
-        /// <summary>Piloto automático de carro: "Calmo", "Agil" ou "Corrida".</summary>
+        /// <summary>Piloto automático de carro: "Calmo", "Agil", "Jogador" ou "Corrida".</summary>
         public EstiloDoPiloto EstiloDoPiloto { get; set; } = EstiloDoPiloto.Calmo;
 
         /// <summary>Piloto de carro: foge das rodovias quando dá pra chegar sem elas.</summary>

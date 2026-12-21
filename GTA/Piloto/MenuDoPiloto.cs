@@ -18,7 +18,7 @@ namespace GtaAcessivel
             OpcaoDoPiloto("Estradas de terra e estacionamentos",
                 d => d.UsarEstradasDeTerra, (d, ligado) => d.UsarEstradasDeTerra = ligado));
 
-        /// <summary>Calmo, ágil, corrida, e de volta ao calmo.</summary>
+        /// <summary>Calmo, ágil, jogador, corrida, e de volta ao calmo.</summary>
         private void TrocarEstiloDoPiloto()
         {
             EstiloDoPiloto novo = EstilosDoPiloto.Seguinte(_config.Direcao.EstiloDoPiloto);

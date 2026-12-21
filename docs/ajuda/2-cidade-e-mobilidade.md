@@ -66,7 +66,7 @@ Marque um destino, entre no carro e aperte **NumPad asterisco**. O piloto leva v
 
 - As setas esquerda e direita mudam a velocidade. No controle, use "Piloto mais rápido" e "Piloto mais devagar", no menu Comandos.
 - Sem destino, ele passeia pela cidade.
-- No menu "Piloto", o estilo **calmo** respeita o sinal e espera os outros carros, **ágil** desvia do trânsito mas para no sinal, e **corrida** vai rápido e não espera.
+- No menu "Piloto", o estilo **calmo** respeita o sinal e espera os outros carros, **ágil** desvia do trânsito mas para no sinal, **jogador** dirige como gente jogando (rápido, ultrapassa pela contramão e não espera sinal), e **corrida** vai ainda mais rápido e não espera.
 - No mesmo menu dá pra evitar rodovias e deixar o piloto passar por estrada de terra e estacionamento. Vale da próxima vez que você ligar o piloto.
 
 O piloto também funciona a pé, de helicóptero, de avião e de barco. A pé, ele não espera os carros pra atravessar.

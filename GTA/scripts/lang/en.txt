@@ -1242,6 +1242,8 @@ Não consegui chegar na vaga. Ela está a {0}. Você está no controle.=I couldn
 ágil=agile
 Desvia do trânsito, mas para no sinal e pra pedestre.=Goes around traffic, but stops at lights and for pedestrians.
 Não espera sinal e ultrapassa.=Runs red lights and overtakes.
+jogador=player
+Dirige como quem joga: rápido, ultrapassa pela contramão e não espera sinal.=Drives like a player: fast, overtakes in the oncoming lane and runs red lights.
 Respeita sinal e espera os outros carros.=Obeys lights and waits for other cars.
 
 # Piloto/Manobras

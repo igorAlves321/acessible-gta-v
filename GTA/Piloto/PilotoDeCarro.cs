@@ -69,6 +69,8 @@ namespace GtaAcessivel
         {
             _rotaFinal.Preparar(Jogador, Veiculo);
             _rota.Preparar(Jogador, Veiculo);
+            if (EstilosDoPiloto.DirigeComoPiloto(_estilo))
+                RotaDeCarro.PrepararPiloto(Jogador);
             _rota.MudarEstilo(EstilosDoPiloto.Bandeiras(_estilo)
                 | EstilosDoPiloto.OpcoesDeCaminho(Configuracao.Atual.Direcao));
 
@@ -125,9 +127,26 @@ namespace GtaAcessivel
             }
         }
 
-        private void EncostarNoMarcador()
+        /// <summary>
+        /// O jeito agressivo fica gravado no jogador: sem desfazer, a próxima tarefa
+        /// de dirigir dada a ele (outro piloto, uma missão) sairia agressiva.
+        /// </summary>
+        public override void Encerrar()
+        {
+            if (EstilosDoPiloto.DirigeComoPiloto(_estilo) && Jogador != null && Jogador.Exists())
+                RotaDeCarro.PrepararMotorista(Jogador);
+        }
+
+        /// <summary>Encostar é devagar e com cuidado, qualquer que seja o estilo da viagem.</summary>
+        private void ComecarAEncostar()
         {
             _encostando = true;
+            RotaDeCarro.PrepararMotorista(Jogador);
+        }
+
+        private void EncostarNoMarcador()
+        {
+            ComecarAEncostar();
             _tentativas.Reiniciar(Veiculo.Position);
             _rotaFinal.IrPara(_destino.Value, Math.Min(VelocidadeMs, VelocidadeNoMarcadorMs));
             Log.Info("Piloto: entrando no marcador, a " + _rota.DistanciaQueFalta.ToString("F0") + " m.");
@@ -142,7 +161,7 @@ namespace GtaAcessivel
                 return false;
 
             _vaga = vaga;
-            _encostando = true;
+            ComecarAEncostar();
             _tentativas.Reiniciar(Veiculo.Position);
             _rotaFinal.IrPara(vaga.Ponto, Math.Min(VelocidadeMs, VelocidadeNoMarcadorMs));
             Fala.Pedir(Texto.De("Chegando. Vou encostar na beira da rua."));

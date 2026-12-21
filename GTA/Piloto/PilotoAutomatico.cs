@@ -27,6 +27,7 @@ namespace GtaAcessivel
             new PilotoDeCarro(EstiloDoPiloto.Calmo, SeguindoMarcador),
             new PilotoDeCarro(EstiloDoPiloto.Corrida, SeguindoMarcador),
             new PilotoDeCarro(EstiloDoPiloto.Agil, SeguindoMarcador),
+            new PilotoDeCarro(EstiloDoPiloto.Jogador, SeguindoMarcador),
             new PilotoAPe(),
             new PilotoDeHelicoptero(),
             new PilotoDeAviao(_pistas, soPousar: false),

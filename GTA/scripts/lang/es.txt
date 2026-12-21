@@ -1242,6 +1242,8 @@ Não consegui chegar na vaga. Ela está a {0}. Você está no controle.=No pude 
 ágil=ágil
 Desvia do trânsito, mas para no sinal e pra pedestre.=Esquiva el tráfico, pero para en los semáforos y por los peatones.
 Não espera sinal e ultrapassa.=No espera los semáforos y adelanta.
+jogador=jugador
+Dirige como quem joga: rápido, ultrapassa pela contramão e não espera sinal.=Conduce como quien juega: rápido, adelanta por el carril contrario y no espera los semáforos.
 Respeita sinal e espera os outros carros.=Respeta los semáforos y espera a los otros coches.
 
 # Piloto/Manobras

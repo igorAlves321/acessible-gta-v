@@ -21,6 +21,15 @@ namespace GtaAcessivel
             | VehicleDrivingFlags.SteerAroundPeds;
 
         /// <summary>
+        /// Como quem joga: costura o trânsito, usa a contramão pra ultrapassar e não
+        /// para no sinal, mas ainda desvia de carro parado e de gente.
+        /// </summary>
+        private const VehicleDrivingFlags Jogador = VehicleDrivingFlags.DrivingModeAvoidVehiclesReckless
+            | VehicleDrivingFlags.AllowGoingWrongWay
+            | VehicleDrivingFlags.SteerAroundStationaryVehicles
+            | VehicleDrivingFlags.SteerAroundPeds;
+
+        /// <summary>
         /// Pros últimos metros: esperando os outros, e por fora da rua se for preciso
         /// (beira da pista, garagem, estacionamento). Não é um estilo do menu.
         /// </summary>
@@ -31,6 +40,9 @@ namespace GtaAcessivel
         // Começa devagar quem para no sinal; a corrida começa perto da velocidade de rodovia.
         private const int InicialCalmoKmh = 50;
         private const int InicialAgilKmh = 70;
+
+        // Rápido na cidade sem virar corrida: dá tempo de a IA frear nos cruzamentos.
+        private const int InicialJogadorKmh = 100;
         private const int InicialNaCorridaKmh = 130;
 
         /// <summary>A ordem em que o menu passa pelos estilos.</summary>
@@ -39,7 +51,8 @@ namespace GtaAcessivel
             switch (estilo)
             {
                 case EstiloDoPiloto.Calmo: return EstiloDoPiloto.Agil;
-                case EstiloDoPiloto.Agil: return EstiloDoPiloto.Corrida;
+                case EstiloDoPiloto.Agil: return EstiloDoPiloto.Jogador;
+                case EstiloDoPiloto.Jogador: return EstiloDoPiloto.Corrida;
                 default: return EstiloDoPiloto.Calmo;
             }
         }
@@ -49,6 +62,7 @@ namespace GtaAcessivel
             switch (estilo)
             {
                 case EstiloDoPiloto.Agil: return Agil;
+                case EstiloDoPiloto.Jogador: return Jogador;
                 case EstiloDoPiloto.Corrida: return Corrida;
                 default: return Calmo;
             }
@@ -59,16 +73,24 @@ namespace GtaAcessivel
             switch (estilo)
             {
                 case EstiloDoPiloto.Agil: return InicialAgilKmh;
+                case EstiloDoPiloto.Jogador: return InicialJogadorKmh;
                 case EstiloDoPiloto.Corrida: return InicialNaCorridaKmh;
                 default: return InicialCalmoKmh;
             }
         }
+
+        /// <summary>
+        /// Se o motorista dirige agressivo e freia pouco nas curvas, como num jogo.
+        /// Quem usa volta ao normal com RotaDeCarro.PrepararMotorista ao terminar.
+        /// </summary>
+        public static bool DirigeComoPiloto(EstiloDoPiloto estilo) => estilo == EstiloDoPiloto.Jogador;
 
         public static string Nome(EstiloDoPiloto estilo)
         {
             switch (estilo)
             {
                 case EstiloDoPiloto.Agil: return Texto.De("ágil");
+                case EstiloDoPiloto.Jogador: return Texto.De("jogador");
                 case EstiloDoPiloto.Corrida: return Texto.De("corrida");
                 default: return Texto.De("calmo");
             }
@@ -80,6 +102,7 @@ namespace GtaAcessivel
             switch (estilo)
             {
                 case EstiloDoPiloto.Agil: return Texto.De("Desvia do trânsito, mas para no sinal e pra pedestre.");
+                case EstiloDoPiloto.Jogador: return Texto.De("Dirige como quem joga: rápido, ultrapassa pela contramão e não espera sinal.");
                 case EstiloDoPiloto.Corrida: return Texto.De("Não espera sinal e ultrapassa.");
                 default: return Texto.De("Respeita sinal e espera os outros carros.");
             }

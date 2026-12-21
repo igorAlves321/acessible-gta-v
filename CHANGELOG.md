@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Piloto automático, estilo novo **jogador**: dirige como quem está jogando, e não como o trânsito do jogo. Costura os carros, ultrapassa pela contramão, não espera sinal, freia pouco nas curvas e começa a 100 km/h. Pra encostar no destino ou no marcador, volta a dirigir com calma. No menu "Piloto", "Estilo do piloto de carro" passa agora por calmo, ágil, jogador e corrida. Configuração: `Direcao.EstiloDoPiloto` aceita `"Jogador"`.
 - Volume geral dos bipes: opção nova no menu "Configurações" (25, 50, 70, 85 ou 100%) que baixa todos os bipes do mod juntos, por igual, sem mexer no volume de cada recurso. Vale também pros bipes que não tinham volume próprio (furtividade, manobra, mergulho, mordomo, bipe do alvo). Configuração nova: `VolumeGeralDosTons`, de 0 a 1, que começa em 1 (nada muda pra quem não mexer).
 - Mira presa em quem a missão marcou de vermelho: sem inimigo por perto, segurar o botão de mirar também prende a mira numa pessoa com marcador vermelho, como os reféns do Prólogo ("Mira presa. Mulher, 8 metros."). Com inimigo por perto, a mira continua só nos inimigos, pra nunca ir pra um refém no meio do tiroteio.
 - Nome do marcador igual em todas as teclas: um marcador preso a uma pessoa ou a um veículo é chamado pelo nome dela ou dele ("Rapid GT", "Lamar") também no NumPad Mais e Menos, no bipe, na chegada, no mapa do menu de pausa, no teleporte e nos guias, como o rumo do objetivo já fazia. Antes o NumPad Mais dizia "Marcador azul" pro mesmo carro que o rumo chamava de "Rapid GT".
