@@ -1,0 +1,48 @@
+GTA Acessível {versao}
+
+Mod para o modo história do GTA V de PC (versão Legacy) que deixa o jogo
+jogável por quem é cego. Fala pelo leitor de tela (NVDA, JAWS ou a voz do
+Windows).
+
+ATENÇÃO: só modo história. Não entre no GTA Online com o mod nem com o Script
+Hook V instalados: mod no Online pode dar banimento.
+
+
+O JEITO FÁCIL
+
+Use o InstaladorGtaAcessivel.exe, da mesma página deste zip. Ele acha o jogo,
+instala o mod, o Script Hook V .NET e o atalho, e ajuda a baixar o Script Hook V.
+
+
+INSTALAR À MÃO, COM ESTE ZIP
+
+Antes, na pasta do GTA V (a do GTA5.exe):
+1. Script Hook V: baixe em https://www.dev-c.com/gtav/scripthookv/ e copie o
+   ScriptHookV.dll e o dinput8.dll, da pasta bin do zip dele.
+2. Script Hook V .NET: baixe o zip mais novo em
+   https://github.com/scripthookvdotnet/scripthookvdotnet-nightly/releases
+   e copie o que tem nele. Crie uma pasta "scripts", se não existir.
+
+Depois, copie TUDO o que está neste zip pra pasta do GTA V, mantendo as pastas.
+
+
+COMO JOGAR
+
+1. Deixe o NumLock ligado: as teclas do mod ficam no teclado numérico.
+2. Abra o jogo pelo IniciadorGtaAcessivel.exe (ou pelo atalho GTA Acessível).
+3. Escolha o modo história. Quando carregar, o mod fala "GTA Acessível carregado".
+
+Versão nova: o mod avisa sozinho. Pra instalar, no menu do mod, Configurações,
+escolha "Atualizar o mod".
+
+Manual e teclas: https://github.com/igorAlves321/acessible-gta-v
+Se algo der errado, mande o gtaAcessivel.log, de
+Documentos\Rockstar Games\GTA V\ModSettings.
+
+
+PROGRAMAS DE TERCEIROS QUE VÊM JUNTO
+
+- Tolk, de Davy Kager, licença LGPL 3.0. Código: https://github.com/dkager/tolk
+- NVDA Controller Client, da NV Access, licença LGPL 2.1. Código: https://github.com/nvaccess/nvda
+- NAudio, de Mark Heath, licença MIT. https://github.com/naudio/NAudio
+- Newtonsoft.Json, de James Newton-King, licença MIT. https://github.com/JamesNK/Newtonsoft.Json
