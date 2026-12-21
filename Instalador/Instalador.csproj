@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Instalador de um arquivo só: leva o mod, o iniciador e o Tolk dentro dele,
+       acha a pasta do GTA V e copia tudo pro lugar. Fala só pelo console, que o
+       leitor de tela lê, porque o Tolk ainda não está instalado quando ele roda. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>InstaladorGtaAcessivel</AssemblyName>
+    <RootNamespace>GtaAcessivel.Instalador</RootNamespace>
+    <Version>0.1.0</Version>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- A pasta do jogo costuma ficar em Arquivos de Programas: copiar pra lá pede administrador. -->
+    <!-- SemAdministrador=true só pra testar o instalador sem a pergunta do Windows. -->
+    <ApplicationManifest Condition="'$(SemAdministrador)' != 'true'">app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Só pra compilar o mod e o iniciador antes: o instalador embute o que eles geram. -->
+  <ItemGroup>
+    <ProjectReference Include="..\GTA\GtaAcessivel.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\Iniciador\Iniciador.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <!-- Os arquivos do mod entram no exe com o nome do lugar onde vão ficar, a partir
+       da pasta do GTA V. A lista é montada na hora do build, depois que o mod e o
+       iniciador já compilaram (antes disso os arquivos nem existem). -->
+  <Target Name="EmbutirOMod" AfterTargets="ResolveProjectReferences" BeforeTargets="PrepareResources">
+    <PropertyGroup>
+      <SaidaDoMod>$(MSBuildThisFileDirectory)..\GTA\bin\$(Configuration)\</SaidaDoMod>
+      <SaidaDoIniciador>$(MSBuildThisFileDirectory)..\Iniciador\bin\$(Configuration)\</SaidaDoIniciador>
+      <PastaDoTolk>$(MSBuildThisFileDirectory)..\RecursosExternos\native\</PastaDoTolk>
+    </PropertyGroup>
+    <ItemGroup>
+      <DllsDoMod Include="$(SaidaDoMod)GtaAcessivel.dll;$(SaidaDoMod)NAudio*.dll;$(SaidaDoMod)Newtonsoft.Json.dll;$(SaidaDoMod)Microsoft.Win32.Registry.dll;$(SaidaDoMod)System.Security.*.dll" />
+      <DadosDoMod Include="$(SaidaDoMod)GtaAcessivel\**\*" />
+      <Iniciador Include="$(SaidaDoIniciador)IniciadorGtaAcessivel.exe;$(SaidaDoIniciador)IniciadorGtaAcessivel.exe.config" />
+      <Tolk Include="$(PastaDoTolk)Tolk.dll;$(PastaDoTolk)nvdaControllerClient64.dll" Condition="Exists('$(PastaDoTolk)Tolk.dll')" />
+
+      <EmbeddedResource Include="@(DllsDoMod)" LogicalName="mod/scripts/%(Filename)%(Extension)" />
+      <EmbeddedResource Include="@(DadosDoMod)" LogicalName="mod/scripts/GtaAcessivel/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
+      <EmbeddedResource Include="@(Iniciador);@(Tolk)" LogicalName="mod/%(Filename)%(Extension)" />
+    </ItemGroup>
+    <Warning Condition="!Exists('$(PastaDoTolk)Tolk.dll')"
+             Text="Instalador sem o Tolk: coloque Tolk.dll e nvdaControllerClient64.dll em RecursosExternos\native, senão o mod instalado fica mudo." />
+  </Target>
+
+</Project>

@@ -32,6 +32,21 @@ A organização do projeto segue a do gta11y-revo, pra quem conhece ele se achar
 - **.NET Framework 4.8** no Windows (já vem no Windows 10 e 11 atualizados).
 - **Tolk**, na versão de 64 bits: `Tolk.dll` e `nvdaControllerClient64.dll` (e, se usar JAWS, `SAAPI64.dll`).
 
+## Instalar pelo instalador
+
+O jeito mais fácil: baixe o `InstaladorGtaAcessivel.exe` na [página de versões](https://github.com/igorAlves321/acessible-gta-v/releases) e abra ele. O Windows pergunta se ele pode fazer alterações (a pasta do jogo fica em Arquivos de Programas); responda Sim.
+
+Ele fala tudo pelo console, que o leitor de tela lê:
+
+1. Acha a pasta do GTA V sozinho: a da Steam (em qualquer biblioteca), a do launcher da Rockstar ou a da Epic. Se não achar, pede pra você digitar ou colar a pasta. Se só achar o GTA V Enhanced, avisa que o mod não funciona nele e não instala nada.
+2. Copia o mod, o iniciador e o Tolk pra pasta do jogo, por cima de uma versão antiga. A sua configuração não é apagada.
+3. Cria o atalho "GTA Acessível" na área de trabalho, que abre o jogo pelo iniciador.
+4. Confere se o Script Hook V e o Script Hook V .NET já estão na pasta e, se faltar algum, diz onde baixar. Esses dois não podem vir junto do mod.
+
+Se aparecer "o arquivo está em uso", feche o jogo e o iniciador e rode o instalador de novo.
+
+Pra instalar à mão, o zip da mesma página tem os mesmos arquivos, e a seção "Onde colocar os arquivos" abaixo diz onde vai cada um.
+
 ## Como compilar
 
 Precisa do .NET SDK 8 ou mais novo. Compila no Windows e também no Linux.
@@ -40,7 +55,7 @@ Precisa do .NET SDK 8 ou mais novo. Compila no Windows e também no Linux.
 dotnet build -c Release
 ```
 
-O resultado fica em `GTA/bin/Release/`.
+O resultado fica em `GTA/bin/Release/`. O instalador fica em `Instalador/bin/Release/InstaladorGtaAcessivel.exe`, já com o mod, o iniciador e o Tolk dentro (o Tolk só entra se as DLLs estiverem em `RecursosExternos/native/`; sem elas, o build avisa).
 
 Se a pasta `scripts` do seu jogo existir, o build já copia o mod pra lá. O caminho padrão é o da Steam. Se o seu for outro, passe ele assim:
 

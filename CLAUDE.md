@@ -141,6 +141,7 @@ dotnet build -c Release
 - `GTA/Combate/`, `GTA/Arredores/` (avisos a pé), `GTA/Funcoes/` (teleporte, criar veículo, levar o carro pra rua, rádio desligado e veículo indestrutível) e `GTA/Menu/` (menu do mod): um recurso por pasta.
 - `GTA/ProtecaoOnline.cs`: percebe a troca pro GTA Online, fala o aviso e grava `ModSettings\gtaAcessivel-online.txt`.
 - `Iniciador/`: o `IniciadorGtaAcessivel.exe`, um programa separado do mod que fica na pasta do `GTA5.exe`. Fala ao abrir o jogo (o mod só roda depois que o modo história carrega) e, quando o jogo fecha, explica por voz se foi por causa do Online (lendo a marca acima). Usa os mesmos `GTA/Tolk.cs` e `GTA/Core/Caminhos.cs`.
+- `Instalador/`: o `InstaladorGtaAcessivel.exe`, um arquivo só com o mod, o iniciador e o Tolk dentro (recursos embutidos, montados no build a partir das saídas dos outros projetos). Acha a pasta do jogo (`PastaDoJogo`), copia (`ArquivosDoMod`), cria o atalho e confere o Script Hook V (`Requisitos`). Fala só pelo console, porque o Tolk ainda não está instalado quando ele roda. Pede administrador; `-p:SemAdministrador=true` compila sem isso, pra testar com uma pasta falsa e `--sem-atalho --sem-pausa`.
 - `GTA/scripts/`: dados do mod, copiados pra `scripts\GtaAcessivel\`.
 - `RecursosExternos/native/`: Tolk e clientes de leitor (fora do Git). `RecursosExternos/sons/`: os `.wav`.
 - `docs/planos/`: um arquivo por plano ou etapa. `CHANGELOG.md`: toda mudança visível entra lá.
