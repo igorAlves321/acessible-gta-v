@@ -382,9 +382,17 @@ namespace GtaAcessivel
             return indice >= 0 && indice < _marcadores.Count && _marcadores[indice].Exists();
         }
 
-        /// <summary>Nome do marcador no idioma do jogo, com a cor quando o ícone é o círculo comum.</summary>
+        /// <summary>
+        /// Nome do marcador. Num marcador preso a uma pessoa ou veículo, o nome de quem
+        /// ou do que está nele ("Lamar", "Rapid GT"), o mesmo que o rumo do objetivo fala.
+        /// Nos outros, o nome no idioma do jogo, com a cor quando o ícone é o círculo comum.
+        /// </summary>
         internal static string NomeDoMarcador(Blip marcador)
         {
+            string doDono = NomeDoDono(marcador);
+            if (doDono != null)
+                return doDono;
+
             string nome = null;
             try
             {
@@ -403,6 +411,17 @@ namespace GtaAcessivel
                 nome = ComACor(nome, marcador.Color);
 
             return nome.Trim();
+        }
+
+        /// <summary>"Lamar", "Sultan", ou null se o marcador não está numa pessoa nem num veículo.</summary>
+        private static string NomeDoDono(Blip marcador)
+        {
+            Entity dono = marcador.Entity;
+            if (dono is Ped pessoa && pessoa.Exists())
+                return NomeDePessoa.De(pessoa);
+            if (dono is Vehicle veiculo && veiculo.Exists())
+                return Veiculos.Nome(veiculo);
+            return null;
         }
 
         private static string NomePeloIcone(BlipSprite icone)

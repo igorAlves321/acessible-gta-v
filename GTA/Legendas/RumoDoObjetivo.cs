@@ -210,7 +210,7 @@ namespace GtaAcessivel
             Geometria.LadoDoAlvo(de, adiante, alvo, out float frente, out float direita);
 
             float distancia = Geometria.Distancia2D(de, alvo);
-            string texto = NomeDoAlvo(marcador) + ", " + TextoDeDistancia.MetrosOuQuilometros(distancia)
+            string texto = NomeDoMarcador(marcador) + ", " + TextoDeDistancia.MetrosOuQuilometros(distancia)
                 + ", " + Bussola.LadoRelativo(frente, direita) + AlturaDoAlvo(de, alvo, distancia) + ".";
 
             string teclas = meuVeiculo != null ? TeclasNoVeiculo(frente, direita) : TeclasAPe(frente, direita);
@@ -222,17 +222,6 @@ namespace GtaAcessivel
                 texto += " " + entrar;
 
             return texto;
-        }
-
-        /// <summary>O nome de quem ou do que está no marcador: "Lamar", "Sultan", ou o do marcador ("Destino amarelo").</summary>
-        private static string NomeDoAlvo(Blip marcador)
-        {
-            Entity dono = marcador.Entity;
-            if (dono is Ped pessoa && pessoa.Exists())
-                return NomeDePessoa.De(pessoa);
-            if (dono is Vehicle veiculo && veiculo.Exists())
-                return Veiculos.Nome(veiculo);
-            return NomeDoMarcador(marcador);
         }
 
         private static string AlturaDoAlvo(Vector3 de, Vector3 alvo, float distancia)

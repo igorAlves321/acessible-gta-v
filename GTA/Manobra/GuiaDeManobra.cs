@@ -154,12 +154,12 @@ namespace GtaAcessivel
             var alvos = new List<AlvoDaManobra>();
 
             if (_alvo == TipoDeAlvo.Marcador && _marcadorSeguido != null && _marcadorSeguido.Exists())
-                alvos.Add(AlvoDaManobra.DoMarcador(_marcadorSeguido, NomeDoAlvo(_marcadorSeguido)));
+                alvos.Add(AlvoDaManobra.DoMarcador(_marcadorSeguido, NomeDoMarcador(_marcadorSeguido)));
 
             foreach (Blip marcador in MarcadoresDoObjetivo())
             {
                 if (_marcadorSeguido == null || marcador.Handle != _marcadorSeguido.Handle)
-                    alvos.Add(AlvoDaManobra.DoMarcador(marcador, NomeDoAlvo(marcador)));
+                    alvos.Add(AlvoDaManobra.DoMarcador(marcador, NomeDoMarcador(marcador)));
             }
 
             if (Game.IsWaypointActive)
