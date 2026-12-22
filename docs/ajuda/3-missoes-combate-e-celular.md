@@ -44,6 +44,10 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 
 **Mirar sem enxergar:** "Prender a mira no inimigo" já vem ligado: segurar o botão de mirar vira a mira pro inimigo visível. Sem inimigo por perto, ela vira pra quem a missão marcou de vermelho, como os reféns do Prólogo. Se quiser mirar sozinho, desligue no menu "Combate".
 
+**Em missão, a mira trava no alvo certo:** segure o botão de mirar, e ela vai primeiro em quem a missão mandou atacar, pessoa, carro ou objeto. Se o mod disser "Alvo fora da mira", ele fala junto pra que lado virar. Funciona mesmo com "Prender a mira no inimigo" desligado, e tem a própria opção no menu "Combate": "Travar a mira no alvo da missão".
+
+**Passo a passo:** a cada objetivo, o mod lê o que fazer, diz onde fica, com que tecla ir e liga um bipe até lá. Siga o bipe. Se for pra atirar, ele diz a tecla de mirar. Quando você pega uma coisa e tem outra, ele diz onde está a próxima. Dois toques no **NumPad ponto** desligam o bipe.
+
 **Mirar pra cima ou pra baixo:** no menu "Combate", ligue "Tom da inclinação da mira". Mirando, cada bipe é um degrau: mais agudo é mais pra cima, mais grave mais pra baixo. Ao começar a mirar, toca a nota de onde a mira está. Olhando reto pro horizonte, a nota é a do meio: decore ela, pra saber voltar. Ajuda contra quem está num telhado ou embaixo de um viaduto.
 
 **Escolher onde acertar:** com a mira presa, dê um puxão rápido no mouse, ou no analógico direito. Pra esquerda sobe pelo corpo, pra direita desce: cabeça, peito, barriga e pernas. O mod fala a parte, e o bipe é mais agudo quanto mais alto. A mira começa no peito.

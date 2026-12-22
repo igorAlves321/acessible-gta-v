@@ -19,6 +19,11 @@ namespace GtaAcessivel
                 Legendas.FalarOndeFicaOObjetivo = ligado;
                 _config.Salvar();
             }),
+            ItemDeMenu.Opcao("Bipe até o objetivo", () => Legendas.BipeAteOObjetivo, ligado =>
+            {
+                Legendas.BipeAteOObjetivo = ligado;
+                _config.Salvar();
+            }),
             ItemDeMenu.Opcao("Ler ajuda", () => Legendas.LerAjudas, ligado =>
             {
                 Legendas.LerAjudas = ligado;

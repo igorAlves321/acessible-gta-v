@@ -12,6 +12,9 @@ namespace GtaAcessivel
         /// <summary>Logo depois de um objetivo novo, diz onde fica o alvo dele, pra que lado e com que tecla andar.</summary>
         public bool FalarOndeFicaOObjetivo { get; set; } = true;
 
+        /// <summary>Em missão, liga sozinho o bipe até o alvo do objetivo. Precisa de FalarOndeFicaOObjetivo.</summary>
+        public bool BipeAteOObjetivo { get; set; } = true;
+
         /// <summary>Fala a caixa de ajuda do jogo ("Aperte E pra...") assim que ela aparece.</summary>
         public bool LerAjudas { get; set; } = true;
 

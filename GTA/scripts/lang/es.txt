@@ -2716,3 +2716,11 @@ desmarcado=desmarcado
 bloqueado=bloqueado
 atenção=atención
 em promoção=en oferta
+
+# Mira e passos das missões
+Travar a mira no alvo da missão=Fijar la mira en el objetivo de la misión
+Bipe até o objetivo=Pitido hasta el objetivo
+Alvo fora da mira.=Objetivo fuera de la mira.
+Pra pegar, chegue em cima.=Para cogerlo, pasa por encima.
+Pra mirar, segure {0}. A mira trava sozinha.=Para apuntar, mantén {0}. La mira se fija sola.
+Pra atirar, {0}.=Para disparar, {0}.

@@ -212,7 +212,7 @@ Estalo agudo é acerto, estalo com uma nota mais aguda é tiro na cabeça, e tr�
 
 Ao trocar de arma, ele fala o nome e a munição, e avisa pente baixo, pente vazio e fim da munição.
 
-No menu "Combate" você consulta os inimigos e liga ou desliga cada aviso. "Prender a mira no inimigo" vem ligado: segurar o botão de mirar vira a mira pro inimigo visível mais perto do centro. Desligue no menu se quiser mirar sozinho. Funciona com arma de fogo, a pé e sentado num veículo (veja abaixo). "Tom da inclinação da mira", que vem desligado, toca um bipe curto mirando a pé cada vez que a câmera sobe ou desce uns 10 graus: mais agudo pra cima, mais grave pra baixo, e a nota do meio no horizonte.
+No menu "Combate" você consulta os inimigos e liga ou desliga cada aviso. "Prender a mira no inimigo" vem ligado: segurar o botão de mirar vira a mira pro inimigo visível mais perto do centro. Desligue no menu se quiser mirar sozinho. Em missão, "Travar a mira no alvo da missão", também ligado, vale mesmo com esse desligado: a mira vai primeiro em quem está de vermelho no mapa e, sem pessoa pra mirar, no veículo ou objeto marcado. Se o alvo está atrás de você ou escondido, o mod diz onde ele está. Funciona com arma de fogo, a pé e sentado num veículo (veja abaixo). "Tom da inclinação da mira", que vem desligado, toca um bipe curto mirando a pé cada vez que a câmera sobe ou desce uns 10 graus: mais agudo pra cima, mais grave pra baixo, e a nota do meio no horizonte.
 
 No fim do menu "Combate" ficam três ajudas, desligadas de fábrica: "Munição infinita", "Jogador invencível" e "Polícia ignora você" (a estrela de procurado some assim que aparece). Elas continuam depois de morrer e de trocar de personagem, e são desfeitas ao desligar.
 
@@ -562,6 +562,7 @@ O `gtaAcessivel.json` fica assim:
     "Ler": true,
     "LerObjetivos": true,
     "FalarOndeFicaOObjetivo": true,
+    "BipeAteOObjetivo": true,
     "LerAjudas": true,
     "AvisarFimDeMissao": true,
     "LerTelaDeFalha": true,
@@ -633,6 +634,7 @@ O `gtaAcessivel.json` fica assim:
     "RaioDosInimigos": 80.0,
     "FalarNaMira": true,
     "PrenderMira": true,
+    "TravarNoAlvoDaMissao": true,
     "TrocarParteDoCorpo": true,
     "AvisarCobertura": true,
     "TonsDeAcerto": true,
@@ -750,12 +752,12 @@ O `gtaAcessivel.json` fica assim:
 - **LeitorDeMenuECelular:** com `false`, o mod não lê o menu de pausa nem o celular, e o Esc, o P e o Start voltam a pausar o jogo.
 - **PosicaoNoMenuDePausa:** com `false`, o leitor do menu de pausa não diz a posição das categorias ("4 de 12").
 - **LerMenusDeLoja:** com `false`, o mod não lê sozinho os menus das lojas (o Ctrl+NumPad menos continua).
-- **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos. `FalarOndeFicaOObjetivo` com `false` cala a fala de onde fica o alvo depois de cada objetivo (o Ctrl+NumPad ponto continua). `LerAjudas` com `false` para a leitura das caixas de ajuda. `AvisarFimDeMissao` com `false` cala "Missão concluída", "Morto", "Preso" e "Missão falhou". `LerTelaDeFalha` com `false` cala a leitura da tela de falha de missão (o Ctrl+NumPad 1 continua). `DescreverCenas` com `false` para a descrição das cenas.
+- **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos. `FalarOndeFicaOObjetivo` com `false` cala a fala de onde fica o alvo depois de cada objetivo (o Ctrl+NumPad ponto continua). `BipeAteOObjetivo` com `false` não liga sozinho o bipe até o alvo do objetivo. `LerAjudas` com `false` para a leitura das caixas de ajuda. `AvisarFimDeMissao` com `false` cala "Missão concluída", "Morto", "Preso" e "Missão falhou". `LerTelaDeFalha` com `false` cala a leitura da tela de falha de missão (o Ctrl+NumPad 1 continua). `DescreverCenas` com `false` para a descrição das cenas.
 - **Vista:** `GuiarAteOAlvo` com `false` desliga o guia até o alvo nas câmeras de olhar (o Ctrl+NumPad 8 continua). `TonsDeGuia` com `false` deixa só a fala do guia. `VolumeDosTons` vai de 0 a 1.
 - **SonsDosMenus:** com `false`, o menu do mod não toca os sons do jogo.
 - **Controle:** `Ligado: false` desliga o menu pelo controle. `Atalho` são os botões que abrem o menu do mod. Segure o primeiro e aperte o outro. Valem R1, R2, R3, L1, L2, L3, A, B, X, Y e os nomes do Xbox (RB, RT, RS, LB, LT, LS).
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo; só muda algo com `SoNaFrente` desligado). `SoNaFrente` bipa só o que está no caminho (ligado de fábrica). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
-- **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. `TomDaInclinacao` toca um bipe mirando a pé quando a câmera sobe ou desce uma faixa (mais agudo pra cima). `MunicaoInfinita`, `JogadorInvencivel` e `PoliciaIgnora` são as ajudas do fim do menu. `AlvoDaMira` é no que a mira presa segura: `"Pessoas"`, `"Veiculos"` ou `"Objetos"`. `RaioDosVeiculosNaMira` (250) e `RaioDosObjetosNaMira` (80) são até quantos metros ela procura veículos e objetos. `PrenderMiraNoVeiculo` com `false` deixa a mira presa só a pé. O resto liga e desliga cada aviso, e também está no menu.
+- **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. `TomDaInclinacao` toca um bipe mirando a pé quando a câmera sobe ou desce uma faixa (mais agudo pra cima). `MunicaoInfinita`, `JogadorInvencivel` e `PoliciaIgnora` são as ajudas do fim do menu. `AlvoDaMira` é no que a mira presa segura: `"Pessoas"`, `"Veiculos"` ou `"Objetos"`. `RaioDosVeiculosNaMira` (250) e `RaioDosObjetosNaMira` (80) são até quantos metros ela procura veículos e objetos. `PrenderMiraNoVeiculo` com `false` deixa a mira presa só a pé. `TravarNoAlvoDaMissao` faz a mira presa valer em missão mesmo com `PrenderMira` desligado, e ir primeiro no que está marcado de vermelho. O resto liga e desliga cada aviso, e também está no menu.
 - **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `GuiarAteItem` liga o bipe até o item. `VolumeDosTons` vai de 0 a 1 e vale também pra ele. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
 - **AvisosDoMundo:** `AvisarRuaNova` e `AvisarBairroNovo` falam sozinhos a rua e o bairro novos. `AvisarRumoNovo` fala o ponto cardeal quando você vira. `AvisarAreaRestrita` avisa quando Fort Zancudo ou a penitenciária aparecem perto (o aeroporto fica de fora), e quando você entra ou sai. Também estão no fim do menu "Mundo". `AvisarProcurado` fala quando o nível de procurado muda; está no menu "Jogador".
 - **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `Estilo` é o jeito de lutar: `Equilibrado`, `Agressivo`, `Defensivo`, `DeLonge` ou `ColadoEmMim`. `Invenciveis` faz nada ferir os seguranças. `AvisarVida` fala quando a vida de um deles cai pra três quartos, metade e um quarto. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.

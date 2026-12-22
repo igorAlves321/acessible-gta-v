@@ -24,7 +24,7 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `00:14.6` **MOD** Mire nos reféns.  
 `00:14.6` **JOGADOR** ouviu o objetivo "Mire nos reféns." e decide: segurar o botão de mirar (a mira presa vira pra quem está marcado) sem atirar.  
 `00:16.1` **JOGADOR** segura o botão direito do mouse (mirar) (segurar o botão de mirar pra prender a mira no inimigo).  
-`00:16.1` **MOD** 3 marcadores vermelhos. O mais perto: Mulher, 8 metros, à frente pela direita. Ande com W e D.  
+`00:16.1` **MOD** 3 marcadores vermelhos. O mais perto: Mulher, 8 metros, à frente pela direita. Ande com W e D. Pra mirar, segure botão direito do mouse. A mira trava sozinha.  
 `00:16.1` **MOD** Mira presa. Homem, 9 metros.  
 `00:16.1` **JOGO** o jogador mirou no refém 2 (1 de 3): ele se tranca na sala dos fundos.  
 `00:16.3` **MOD** Mira solta. *(cortada)*  
@@ -99,7 +99,7 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `00:53.9` **JOGADOR** ouviu o objetivo "Mate o segurança." e decide: segurar o botão de mirar (a mira presa vira pro inimigo) e atirar.  
 `00:54.5` **SOM** 1 bipe(s) do mod, mais à direita  
 `00:55.5` **JOGADOR** segura o botão direito do mouse (mirar) (segurar o botão de mirar pra prender a mira no inimigo).  
-`00:55.5` **MOD** Homem, 9 metros, à frente. Ande com W.  
+`00:55.5` **MOD** Homem, 9 metros, à frente. Ande com W. Pra mirar, segure botão direito do mouse. A mira trava sozinha. Pra atirar, botão esquerdo do mouse.  
 `00:55.5` **MOD** Mira presa. Homem, 9 metros.  
 `00:56.1` **SOM** 1 bipe(s) do mod  
 `00:56.5` **JOGO** matou: segurança  
@@ -116,7 +116,9 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `00:57.4` **MOD** Aperte Q pra se proteger.  
 `00:58.6` **JOGADOR** aperta Q (proteção) (a ajuda do jogo, lida pelo mod, mandou apertar Q).  
 `00:58.6` **MOD** Marcador amarelo, 5 metros, à frente pela esquerda. Ande com W e A.  
+`00:58.7` **SOM** 11 bipe(s) do mod, mais à esquerda  
 `01:01.1` **MOD** O perigo acabou.  
+`01:01.2` **SOM** 4 bipe(s) do mod, mais à esquerda  
 `01:02.1` **JOGADOR** aperta NumPad Mais (escolher o marcador do objetivo (Marcador amarelo)).  
 `01:02.1` **SOM** 1 bipe(s) do mod, mais à esquerda  
 `01:02.1` **MOD** Marcador amarelo, 5 metros a noroeste, à frente pela esquerda. 1 de 1, waypoint marcado.  
@@ -147,7 +149,7 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `01:15.3` **JOGADOR** ouviu o objetivo "Mate os policiais." e decide: segurar o botão de mirar (a mira presa vira pro inimigo) e atirar.  
 `01:16.8` **JOGADOR** segura o botão direito do mouse (mirar) (segurar o botão de mirar pra prender a mira no inimigo).  
 `01:16.8` **SOM** 1 bipe(s) do mod, mais à direita  
-`01:16.8` **MOD** 6 marcadores vermelhos. O mais perto: Homem, 27 metros, à frente pela direita. Ande com W e D.  
+`01:16.8` **MOD** 6 marcadores vermelhos. O mais perto: Homem, 27 metros, à frente pela direita. Ande com W e D. Pra mirar, segure botão direito do mouse. A mira trava sozinha. Pra atirar, botão esquerdo do mouse.  
 `01:16.8` **MOD** Mira presa. Homem, 30 metros.  
 `01:17.2` **SOM** 3 bipe(s) do mod, mais à direita  
 `01:18.3` **JOGO** matou: policial 1  
@@ -205,7 +207,9 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `01:33.7` **MOD** Entre no carro de fuga.  
 `01:33.7` **JOGADOR** ouviu o objetivo "Entre no carro de fuga." e decide: ir até o veículo com o piloto e apertar F perto dele.  
 `01:35.2` **MOD** Rancher XL, 53 metros, à frente. Ande com W. *(cortada)*  
+`01:35.2` **SOM** 3 bipe(s) do mod  
 `01:37.5` **MOD** O perigo acabou.  
+`01:38.0` **SOM** 1 bipe(s) do mod  
 `01:38.6` **JOGADOR** aperta NumPad Mais (escolher o marcador do objetivo (Rancher XL)).  
 `01:38.6` **SOM** 1 bipe(s) do mod  
 `01:38.6` **MOD** Rancher XL, 53 metros ao norte, à frente. 1 de 1, waypoint marcado.  

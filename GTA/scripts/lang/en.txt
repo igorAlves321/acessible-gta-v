@@ -2639,3 +2639,11 @@ desmarcado=unchecked
 bloqueado=locked
 atenção=warning
 em promoção=on sale
+
+# Mira e passos das missões
+Travar a mira no alvo da missão=Lock the aim on the mission target
+Bipe até o objetivo=Beep to the objective
+Alvo fora da mira.=Target out of aim.
+Pra pegar, chegue em cima.=To pick it up, walk onto it.
+Pra mirar, segure {0}. A mira trava sozinha.=To aim, hold {0}. The aim locks by itself.
+Pra atirar, {0}.=To shoot, {0}.

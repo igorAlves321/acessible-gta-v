@@ -82,7 +82,8 @@ namespace GtaAcessivel
             if (alvos.Count > 0)
             {
                 _rumoDoObjetivoPendente = false;
-                Fala.Pedir(DescreverAlvos(alvos, _corDoObjetivo));
+                Fala.Pedir(DescreverAlvos(alvos, _corDoObjetivo) + ComoAgirNoAlvo(alvos[0], _corDoObjetivo));
+                BiparAteOObjetivo(alvos[0], _corDoObjetivo);
                 return;
             }
 

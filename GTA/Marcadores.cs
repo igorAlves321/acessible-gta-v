@@ -232,6 +232,7 @@ namespace GtaAcessivel
         {
             EsquecerChegadaNaPessoa();
             Tons.TentarDeNovo();
+            _bipeEhDoObjetivo = false;
             _alvo = TipoDeAlvo.Marcador;
             _marcadorSeguido = marcador;
             _nomeDoMarcadorSeguido = nome;
@@ -241,6 +242,7 @@ namespace GtaAcessivel
         private void PararDeSeguir()
         {
             _alvo = TipoDeAlvo.Nenhum;
+            _bipeEhDoObjetivo = false;
             _marcadorSeguido = null;
             _nomeDoMarcadorSeguido = null;
             _ultimoMarcador = null;
@@ -315,7 +317,15 @@ namespace GtaAcessivel
                 return true;
             }
 
+            bool eraDoObjetivo = _bipeEhDoObjetivo;
             PararDeSeguir();
+            if (eraDoObjetivo)
+            {
+                // Quase sempre é o passo cumprido: o jogador não ligou o bipe, então só interessa o próximo.
+                ProcurarProximoDoObjetivo();
+                return false;
+            }
+
             Fala.Pedir(Texto.De("O marcador sumiu do mapa. Bipe desligado."));
             return false;
         }
