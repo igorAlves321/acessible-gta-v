@@ -2,6 +2,8 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Atualizar o mod duas vezes com o mesmo jogo aberto não para mais no meio. Antes, a segunda vez falava "sem permissão pra escrever na pasta do jogo", porque o arquivo da primeira ainda estava em uso. O atualizador também não mexe mais no que já está igual, e, se um arquivo não puder ser trocado, o antigo volta pro lugar.
+
 - Radar de bipes só no caminho: agora ele bipa o que está à frente, na largura do seu corpo ou do carro (e atrás, de ré). Antes bipava também os lados, e andando o som ficava pulando de um lado pro outro. NumPad Barra continua dizendo o que tem em volta. Opção nova "Radar só no caminho à frente" no menu Configurações, ligada; desligada, volta a ser como era. Configuração nova: `Radar.SoNaFrente`.
 
 - Bipe do alvo com o som e a lógica do City: um sininho só, igual pra pessoa, lugar, marcador e waypoint (antes eram dois toques curtos, diferentes no waypoint e no marcador). Sai do lado em que o alvo está e vai de 1 por segundo, a 60 metros ou mais, até uns 5 por segundo, a 3 metros. Fica mais agudo com o alvo 2 metros ou mais acima, mais grave com ele abaixo, e abafado com ele atrás. Ao chegar, toca um som próprio antes da fala. Seguindo uma pessoa a pé, chegar nela não desliga mais: o bipe cala junto dela e volta sozinho quando ela passa de 6 metros. Dois toques no NumPad ponto desligam, e mais dois voltam pro mesmo marcador, se você não marcou outro waypoint.

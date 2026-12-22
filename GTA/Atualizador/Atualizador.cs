@@ -150,7 +150,7 @@ namespace GtaAcessivel
                 {
                     return new ResultadoDaAtualizacao
                     {
-                        Fala = Texto.De("A atualização parou no meio: {0}. Feche o jogo e rode o instalador de novo.", motivo),
+                        Fala = Texto.De("A atualização parou no meio: {0}. Feche o jogo e rode o instalador de novo.", motivo.TrimEnd('.')),
                         Erro = true,
                         Log = "falhou: " + motivo,
                     };

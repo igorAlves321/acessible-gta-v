@@ -11,7 +11,9 @@ namespace GtaAcessivel
     /// O jogo prende alguns arquivos (o Tolk, as DLLs que o mod usa, o iniciador
     /// aberto). O Windows não deixa escrever por cima deles, mas deixa renomear:
     /// o velho vira ".antigo" e o novo entra no lugar. Na próxima vez que o mod
-    /// carrega, LimparAntigos apaga os ".antigo".
+    /// carrega, LimparAntigos apaga os ".antigo". O Tolk só se solta quando o jogo
+    /// fecha: atualizando duas vezes com o mesmo jogo aberto, o primeiro ".antigo"
+    /// ainda está preso, e o segundo ganha outro nome (".2.antigo").
     /// </summary>
     internal static class InstalacaoDoPacote
     {
@@ -74,6 +76,9 @@ namespace GtaAcessivel
         {
             try
             {
+                if (JaEstaInstalado(arquivo, destino))
+                    return null;
+
                 Directory.CreateDirectory(Path.GetDirectoryName(destino));
                 arquivo.ExtractToFile(destino, overwrite: true);
                 return null;
@@ -92,15 +97,45 @@ namespace GtaAcessivel
             }
         }
 
+        /// <summary>O Tolk e as bibliotecas quase nunca mudam entre versões: igual, nem mexe.</summary>
+        private static bool JaEstaInstalado(ZipArchiveEntry arquivo, string destino)
+        {
+            if (!File.Exists(destino) || new FileInfo(destino).Length != arquivo.Length)
+                return false;
+
+            using (var instalado = new BufferedStream(new FileStream(destino, FileMode.Open, FileAccess.Read,
+                FileShare.ReadWrite | FileShare.Delete)))
+            using (var novo = new BufferedStream(arquivo.Open()))
+            {
+                int doNovo;
+                do
+                {
+                    doNovo = novo.ReadByte();
+                    if (instalado.ReadByte() != doNovo)
+                        return false;
+                }
+                while (doNovo >= 0);
+                return true;
+            }
+        }
+
         private static string TrocarArquivoPreso(ZipArchiveEntry arquivo, string destino)
         {
-            string antigo = destino + SufixoDoAntigo;
             try
             {
-                if (File.Exists(antigo))
-                    File.Delete(antigo);
+                string antigo = NomeLivrePraOAntigo(destino);
                 File.Move(destino, antigo);
-                arquivo.ExtractToFile(destino, overwrite: true);
+                try
+                {
+                    arquivo.ExtractToFile(destino, overwrite: true);
+                }
+                catch (Exception)
+                {
+                    // Sem o arquivo, o mod pode não abrir mais: melhor o velho que nenhum.
+                    File.Delete(destino);
+                    File.Move(antigo, destino);
+                    throw;
+                }
                 return null;
             }
             catch (UnauthorizedAccessException)
@@ -110,6 +145,19 @@ namespace GtaAcessivel
             catch (IOException ex)
             {
                 return ex.Message;
+            }
+        }
+
+        /// <summary>Um nome terminado em ".antigo" que não existe, ou que deu pra apagar.</summary>
+        private static string NomeLivrePraOAntigo(string destino)
+        {
+            string antigo = destino + SufixoDoAntigo;
+            for (int numero = 2; ; numero++)
+            {
+                Apagar(new[] { antigo });
+                if (!File.Exists(antigo))
+                    return antigo;
+                antigo = destino + "." + numero + SufixoDoAntigo;
             }
         }
     }
