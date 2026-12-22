@@ -14,6 +14,8 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Pousar o avião", PousarOAviao),
             ItemDeMenu.Comando("Estilo do piloto de carro", TrocarEstiloDoPiloto,
                 () => EstilosDoPiloto.Nome(_config.Direcao.EstiloDoPiloto)),
+            OpcaoSalva.Criar("Continuar no próximo objetivo",
+                () => _config.Direcao.PilotoSegueObjetivos, ligado => _config.Direcao.PilotoSegueObjetivos = ligado),
             OpcaoDoPiloto("Evitar rodovias", d => d.EvitarRodovias, (d, ligado) => d.EvitarRodovias = ligado),
             OpcaoDoPiloto("Estradas de terra e estacionamentos",
                 d => d.UsarEstradasDeTerra, (d, ligado) => d.UsarEstradasDeTerra = ligado));

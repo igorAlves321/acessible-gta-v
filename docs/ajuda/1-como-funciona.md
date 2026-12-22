@@ -86,7 +86,7 @@ Aperte o R3 primeiro. Se o R1 for antes, o personagem pode se encostar numa pare
 
 Com o menu aberto o jogo continua. Você ainda anda, olha, mira, atira, acelera e freia. Os outros botões ficam pro menu até você fechar.
 
-O primeiro menu é o **Comandos**, que tem o que no teclado é tecla: onde estou, o que tem em volta, marcadores, bipe, piloto automático, levar o carro pra rua, listas, radar e hora.
+O primeiro menu é o **Comandos**, que tem o que no teclado é tecla: piloto automático, onde estou, o que tem em volta, bipe, levar o carro pra rua, listas, radar e hora.
 
 O **Start** abre o menu de pausa, que o mod também lê.
 

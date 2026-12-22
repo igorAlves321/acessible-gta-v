@@ -99,6 +99,11 @@ namespace GtaAcessivel
             ZonaDoRadar zona = _zonas[indice];
             if (zona.Faixa < 0)
                 return false;
+
+            bool parede = zona.Tipo == TipoDeObstaculo.Parede || zona.Tipo == TipoDeObstaculo.Baixo;
+            if (parede && !_radarNoCarro && !_config.Radar.BiparParedesAPe)
+                return false;
+
             if (indice == ZonaAtras)
             {
                 if (!_andandoDeRe)

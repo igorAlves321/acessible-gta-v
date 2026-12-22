@@ -19,6 +19,9 @@ namespace GtaAcessivel
         private const float RitmoCorrendo = 2f;
 
         private const float RaioDeChegada = 3f;
+
+        /// <summary>Marcador de missão tem que ser pisado.</summary>
+        private const float RaioNoLugarExato = 1f;
         private const float RaioDaTarefa = 1f;
         private const int SemLimiteDeTempo = -1;
 
@@ -50,12 +53,20 @@ namespace GtaAcessivel
         private readonly Tentativas _tentativas = new Tentativas(TentativasNoMesmoLugar);
         private readonly VigiaDeAvanco _avanco = new VigiaDeAvanco(TempoSemChegarMaisPertoMs, AvancoMinimo);
 
+        private readonly Func<bool> _destinoEhExato;
+        private bool _exato;
         private bool _correndo;
         private Vector3 _waypoint;
         private Vector3 _alvo;
         private bool _alvoAcertado;
         private int _mandadoEm;
         private bool _soltouOMovimento;
+
+        /// <param name="destinoEhExato">Se o destino é um ponto pra pisar em cima, com a altura certa, e não um lugar no mapa.</param>
+        public PilotoAPe(Func<bool> destinoEhExato)
+        {
+            _destinoEhExato = destinoEhExato;
+        }
 
         private float Ritmo => _correndo ? RitmoCorrendo : RitmoAndando;
 
@@ -76,9 +87,10 @@ namespace GtaAcessivel
             if (destino == null)
                 return Texto.De("Marque um waypoint pra ir a pé até ele.");
 
-            return Geometria.Distancia2D(Jogador.Position, destino.Value) <= RaioDeChegada
-                ? Texto.De("Você já está no waypoint.")
-                : null;
+            bool exato = _destinoEhExato();
+            if (Geometria.Distancia2D(Jogador.Position, destino.Value) > (exato ? RaioNoLugarExato : RaioDeChegada))
+                return null;
+            return exato ? Texto.De("Você já está no objetivo.") : Texto.De("Você já está no waypoint.");
         }
 
         public override void Partir(Vector3? destino)
@@ -88,6 +100,12 @@ namespace GtaAcessivel
 
             IrPara(destino.Value);
             string ateLa = AteLa(destino.Value);
+            if (_exato)
+            {
+                Fala.Pedir(Texto.De("Andando até o objetivo. {0}. Pra assumir o controle, ande.", ateLa));
+                return;
+            }
+
             Fala.Pedir(_correndo
                 ? Texto.De("Correndo até o waypoint. {0}. Pra assumir o controle, ande.", ateLa)
                 : Texto.De("Andando até o waypoint. {0}. Pra assumir o controle, ande.", ateLa));
@@ -97,10 +115,12 @@ namespace GtaAcessivel
         {
             _waypoint = destino;
             _alvo = destino;
-            _alvoAcertado = false;
+            _exato = _destinoEhExato();
+            // Dentro de um prédio, procurar o chão pelo alto daria o telhado, e o lugar seguro, a calçada.
+            _alvoAcertado = _exato;
 
             // Longe, o chão exato não está carregado, e a altura 0 ficaria debaixo da terra.
-            if (!Relevo.TentarChao(destino, out _))
+            if (!_exato && !Relevo.TentarChao(destino, out _))
                 _alvo.Z = Relevo.MaisBaixoEm(destino);
 
             _parado.Reiniciar();
@@ -137,7 +157,8 @@ namespace GtaAcessivel
 
         public override FimDoPiloto Conferir()
         {
-            if (Geometria.Distancia2D(Jogador.Position, _alvo) <= RaioDeChegada)
+            float falta = Geometria.Distancia2D(Jogador.Position, _alvo);
+            if (falta <= (_exato ? RaioNoLugarExato : RaioDeChegada))
                 return Chegada();
 
             if (!_alvoAcertado)
@@ -152,6 +173,9 @@ namespace GtaAcessivel
 
             // A tarefa acaba sozinha no fim de um trecho, ou quando não acha caminho.
             bool acabou = Jogador.Speed < VelocidadeDeParado && !TarefaAindaEhMinha();
+            // Num carro ou numa pessoa não dá pra pisar em cima: parar do lado é chegar.
+            if (acabou && falta <= RaioDeChegada)
+                return Chegada();
             return acabou || _parado.Travou(Jogador.Speed, agora) ? TentarDeNovo() : null;
         }
 

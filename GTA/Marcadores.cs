@@ -196,11 +196,7 @@ namespace GtaAcessivel
 
             if (Game.IsWaypointActive)
             {
-                Tons.TentarDeNovo();
-                _alvo = TipoDeAlvo.Waypoint;
-                _marcadorSeguido = null;
-                _proximoBipeDoAlvo = 0;
-                Fala.Pedir(Texto.De("Seguindo o waypoint. {0}.", DescreverRumo(World.WaypointPosition)));
+                SeguirWaypoint();
                 return;
             }
 
@@ -306,8 +302,12 @@ namespace GtaAcessivel
                     return true;
                 }
 
+                // O jogo apaga o waypoint um pouco antes da chegada.
+                bool perto = _waypointVisto != null && EstaPertoDe(_waypointVisto.Value);
                 PararDeSeguir();
-                Fala.Pedir(Texto.De("Waypoint removido. Bipe desligado."));
+                Fala.Pedir(perto
+                    ? Texto.De("Você está perto do waypoint. Bipe desligado.")
+                    : Texto.De("Waypoint removido. Bipe desligado."));
                 return false;
             }
 
@@ -368,6 +368,8 @@ namespace GtaAcessivel
             string chegou = _alvo == TipoDeAlvo.Waypoint
                 ? Texto.De("Você chegou ao waypoint.")
                 : Texto.De("Você chegou em {0}.", _nomeDoMarcadorSeguido);
+            if (_bipeEhDoObjetivo)
+                _objetivoAlcancado = _marcadorSeguido;
             PararDeSeguir();
             if (jaAvisou)
                 return;
@@ -383,10 +385,13 @@ namespace GtaAcessivel
                 return;
 
             Vector3 aqui = jogador.Position;
-            _proximoBipeDoAlvo = agora + BipeDoAlvo.IntervaloMs(BipeDoAlvo.Distancia(aqui, destino));
+            float distancia = BipeDoAlvo.Distancia(aqui, destino);
+            _proximoBipeDoAlvo = agora + BipeDoAlvo.IntervaloMs(distancia);
 
-            Geometria.LadoDoAlvo(jogador, destino, out float frente, out float direita);
-            BipeDoAlvo.Tocar(aqui, destino, frente < 0f, direita);
+            // A pé, W leva pra onde a câmera olha: com o som no meio, é só andar pra frente.
+            Vector3 adiante = jogador.IsInVehicle() ? jogador.ForwardVector : GameplayCamera.Direction;
+            Geometria.LadoDoAlvo(aqui, adiante, destino, out float frente, out float direita);
+            BipeDoAlvo.Tocar(distancia, frente < 0f, direita);
             _ultimoBipe = agora + BatidaDoSininhoMs;
         }
 

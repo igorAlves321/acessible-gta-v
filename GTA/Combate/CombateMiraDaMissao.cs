@@ -69,7 +69,8 @@ namespace GtaAcessivel
                 return;
 
             _disseOndeEstaOAlvoEm = agora;
-            List<Blip> alvos = MarcadoresDaCor(CorDoObjetivo.Vermelho);
+            // Um ponto do mapa sem nada em cima não é coisa de mirar.
+            List<Blip> alvos = MarcadoresDaCor(CorDoObjetivo.Vermelho).FindAll(alvo => alvo.Entity != null);
             if (alvos.Count > 0)
                 Fala.Pedir(Texto.De("Alvo fora da mira.") + " " + DescreverAlvos(alvos, CorDoObjetivo.Vermelho));
         }

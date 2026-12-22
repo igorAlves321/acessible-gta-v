@@ -42,6 +42,8 @@ namespace GtaAcessivel
         // Lado do LadoRelativo, de -1 a 1: acima disso conta como pra aquele lado.
         private const float LadoQueConta = 0.38f; // seno de 22,5 graus
 
+        /// <summary>O último objetivo lido, sem os códigos, ou null.</summary>
+        private string _textoDoObjetivo;
         private CorDoObjetivo _corDoObjetivo = CorDoObjetivo.Nenhuma;
         private bool _rumoDoObjetivoPendente;
         private int _rumoDoObjetivoEm;
@@ -57,6 +59,7 @@ namespace GtaAcessivel
 
             _corDoObjetivo = cor;
             _objetivoSoMirar = TextoCruDoJogo.MandaSoMirar(cru);
+            _objetivoDeAtirar = TextoCruDoJogo.MandaAtirar(cru);
             if (!Legendas.FalarOndeFicaOObjetivo || !Legendas.LerObjetivos)
                 return;
 
@@ -83,8 +86,7 @@ namespace GtaAcessivel
             if (alvos.Count > 0)
             {
                 _rumoDoObjetivoPendente = false;
-                string sigaOBipe = BiparAteOObjetivo(alvos[0], _corDoObjetivo) ? " " + Texto.De("Siga o bipe.") : "";
-                Fala.Pedir(DescreverAlvos(alvos, _corDoObjetivo) + sigaOBipe + ComoAgirNoAlvo(alvos[0], _corDoObjetivo));
+                DizerOndeFicaOAlvo(alvos, "");
                 return;
             }
 
@@ -97,7 +99,21 @@ namespace GtaAcessivel
             }
         }
 
-        /// <summary>Ctrl+NumPad ponto: onde fica o alvo do objetivo agora.</summary>
+        /// <summary>Diz onde o alvo está e o que fazer com ele, e liga o bipe até ele.</summary>
+        private void DizerOndeFicaOAlvo(List<Blip> alvos, string antes)
+        {
+            AnotarDestinosDitos(alvos);
+            Log.Info("Objetivo: alvo " + _corDoObjetivo + ", cor na tela " + MarcadorDeAmigo.CorNaTela(alvos[0]) + ".");
+            bool bipando = BiparAteOObjetivo(alvos[0], _corDoObjetivo);
+            string sigaOBipe = bipando
+                ? " " + Texto.De("Siga o bipe.") + AvisoDeParedeAte(alvos[0])
+                : "";
+            Fala.Pedir(antes + DescreverAlvos(alvos, _corDoObjetivo) + sigaOBipe + ComoAgirNoAlvo(alvos[0], _corDoObjetivo));
+            if (bipando)
+                ContinuarProObjetivo(alvos[0]);
+        }
+
+        /// <summary>Ctrl+NumPad ponto: qual é o objetivo e onde fica o alvo dele agora.</summary>
         private void FalarOndeFicaOObjetivo()
         {
             string motivo = MomentoDoJogo.MotivoPraNaoAgir();
@@ -108,12 +124,13 @@ namespace GtaAcessivel
             }
 
             _rumoDoObjetivoPendente = false;
+            string objetivo = _textoDoObjetivo == null ? "" : Texto.De("Objetivo agora: {0}", _textoDoObjetivo) + " ";
             if (_corDoObjetivo != CorDoObjetivo.Nenhuma)
             {
                 List<Blip> daCor = MarcadoresDaCor(_corDoObjetivo);
                 if (daCor.Count > 0)
                 {
-                    Fala.Pedir(DescreverAlvos(daCor, _corDoObjetivo));
+                    Fala.Pedir(objetivo + DescreverAlvos(daCor, _corDoObjetivo) + AvisoDeParedeAte(daCor[0]));
                     return;
                 }
             }
@@ -124,12 +141,12 @@ namespace GtaAcessivel
                 List<Blip> alvos = MarcadoresDaCor(cor);
                 if (alvos.Count > 0)
                 {
-                    Fala.Pedir(DescreverAlvos(alvos, cor));
+                    Fala.Pedir(objetivo + DescreverAlvos(alvos, cor) + AvisoDeParedeAte(alvos[0]));
                     return;
                 }
             }
 
-            Fala.Pedir(Texto.De("Nenhum marcador de objetivo no mapa."));
+            Fala.Pedir(objetivo + Texto.De("Nenhum marcador de objetivo no mapa."));
         }
 
         /// <summary>Os marcadores da cor que o jogador vê no mapa, do mais perto pro mais longe.</summary>
@@ -141,7 +158,7 @@ namespace GtaAcessivel
 
             foreach (Blip marcador in World.GetAllBlips())
             {
-                if (marcador == null || !marcador.Exists() || CorDoMarcador(marcador.Color) != cor)
+                if (marcador == null || !marcador.Exists() || CorDoMarcador(marcador) != cor)
                     continue;
                 if (ExibicaoDoMarcador.Escondido(marcador) || marcador.Alpha == 0)
                     continue;
@@ -156,6 +173,13 @@ namespace GtaAcessivel
 
             alvos.Sort((a, b) => Geometria.Distancia2D(aqui, a.Position).CompareTo(Geometria.Distancia2D(aqui, b.Position)));
             return alvos;
+        }
+
+        /// <summary>A cor que o jogador vê: a de um amigo é azul, mesmo guardada como vermelha.</summary>
+        private static CorDoObjetivo CorDoMarcador(Blip marcador)
+        {
+            CorDoObjetivo cor = CorDoMarcador(marcador.Color);
+            return cor == CorDoObjetivo.Vermelho && MarcadorDeAmigo.Eh(marcador) ? CorDoObjetivo.Azul : cor;
         }
 
         /// <summary>A família de cor do marcador: o jogo tem vários números pro mesmo amarelo, azul, vermelho e verde.</summary>

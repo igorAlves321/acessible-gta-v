@@ -35,7 +35,7 @@ O mod avisa sozinho queda, água funda, veículo vindo na sua direção e quando
 Há três jeitos:
 
 1. **Pelos marcadores:** NumPad Mais passa por eles, do mais perto pro mais longe, e já marca o destino e liga o bipe.
-2. **Pelo mapa:** Esc, e Enter na aba Mapa. As setas pulam de marcador em marcador, e Enter marca. W, A, S e D movem o cursor à vontade.
+2. **Pelo mapa:** Esc, e Enter na aba Mapa. As setas pulam de marcador em marcador, e Enter marca. W, A, S e D movem o cursor à vontade. No controle: Start, A na aba Mapa, o analógico esquerdo move o cursor e A marca. Feche o mapa, e o bipe já guia até lá.
 3. **Por tipo de lugar:** o menu "Teleporte" leva você direto pra casa, loja de armas, oficina, hospital e outros.
 
 ## Seguir o bipe
@@ -44,8 +44,8 @@ Dois toques no **NumPad ponto** ligam o bipe até o destino, e mais dois desliga
 
 1. Gire até o som ficar no meio do fone.
 2. Se ele estiver abafado, sem o brilho, o destino está atrás de você: vire.
-3. Ande. Quanto mais rápido, mais perto.
-4. Se o som ficar mais agudo, o destino está acima de você. Mais grave, está abaixo.
+3. Ande pra frente. Quanto mais rápido e mais agudo, mais perto.
+4. O bipe aponta em linha reta. Se tiver parede no meio, dê a volta, ou aperte **NumPad asterisco** pro piloto levar você.
 5. Ao chegar, toca um som diferente e o mod fala que você chegou.
 
 Pra seguir uma pessoa a pé, escolha ela com NumPad Mais. Junto dela o bipe cala, e volta sozinho quando ela se afasta.

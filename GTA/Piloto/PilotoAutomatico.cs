@@ -28,7 +28,7 @@ namespace GtaAcessivel
             new PilotoDeCarro(EstiloDoPiloto.Corrida, SeguindoMarcador),
             new PilotoDeCarro(EstiloDoPiloto.Agil, SeguindoMarcador),
             new PilotoDeCarro(EstiloDoPiloto.Jogador, SeguindoMarcador),
-            new PilotoAPe(),
+            new PilotoAPe(DestinoEhExato),
             new PilotoDeHelicoptero(),
             new PilotoDeAviao(_pistas, soPousar: false),
             new PilotoDeBarco(),
@@ -54,7 +54,11 @@ namespace GtaAcessivel
             if (_pilotoLigado)
                 PedirPraDesligarPiloto();
             else
+            {
+                SeguirObjetivoSePreciso();
                 LigarPiloto();
+                _pilotoEsperaObjetivo = _pilotoLigado && Game.IsMissionActive;
+            }
         }
 
         private void LigarPiloto()
@@ -116,6 +120,7 @@ namespace GtaAcessivel
                 return;
             }
 
+            _pilotoEsperaObjetivo = false;
             DesligarPiloto(new FimDoPiloto(Texto.De("Piloto automático desligado. Você está no controle."),
                 PrioridadeDaFala.Informativa), false);
         }
@@ -158,7 +163,11 @@ namespace GtaAcessivel
 
                 FimDoPiloto fim = _jeitoDoPiloto.ConferirTodoFrame();
                 if (fim != null)
+                {
+                    // Só a tecla do jogador para o piloto aqui: ele quis assumir o controle.
+                    _pilotoEsperaObjetivo = false;
                     DesligarPiloto(fim, false);
+                }
                 else if (_checagemDoPiloto.Passou(Game.GameTime))
                     ConferirPiloto();
             }
@@ -175,6 +184,7 @@ namespace GtaAcessivel
             string motivo = _jeitoDoPiloto.MotivoPraParar() ?? MotivoDoJogo(_jeitoDoPiloto.Jogador);
             if (motivo != null)
             {
+                _pilotoEsperaObjetivo &= !_jeitoDoPiloto.Jogador.IsDead;
                 DesligarPiloto(new FimDoPiloto(Texto.De("Piloto automático desligado.") + " " + motivo, PrioridadeDaFala.Informativa), true);
                 return;
             }
@@ -201,12 +211,21 @@ namespace GtaAcessivel
         /// <summary>Waypoint novo no meio do caminho: troca de destino.</summary>
         private bool TrocouDeDestino()
         {
+            // O bipe larga o marcador um pouco antes da chegada: um waypoint velho no mapa não vira destino por isso.
+            bool iaProMarcador = _marcadorAoLigar != null;
+            if (iaProMarcador && Game.IsMissionActive && !SeguindoMarcador())
+                return false;
+
             Vector3? waypoint = LerDestino();
+            // Dentro de um prédio, o objetivo seguinte pode estar a poucos metros do anterior.
+            bool outroMarcador = SeguindoMarcador() && _marcadorSeguido != _marcadorAoLigar;
+            float mudanca = outroMarcador ? LongePraContinuarM : MudancaDeWaypoint;
             if (waypoint == null || (_pilotoDestino != null
-                && Geometria.Distancia2D(waypoint.Value, _pilotoDestino.Value) <= MudancaDeWaypoint))
+                && Geometria.Distancia2D(waypoint.Value, _pilotoDestino.Value) <= mudanca))
                 return false;
 
             _pilotoDestino = waypoint;
+            _marcadorAoLigar = _marcadorSeguido;
             string recusa = _jeitoDoPiloto.RecusaDoDestino(waypoint);
             if (recusa != null)
             {
@@ -306,13 +325,18 @@ namespace GtaAcessivel
         private static bool CelularNaMao() => ScriptRodando(Game.GenerateHash(ScriptDoCelularNaMao));
 
         /// <summary>
-        /// O waypoint ou, sem ele, o marcador seguido: perto do waypoint o jogo apaga ele
-        /// sozinho, e o piloto diria que falta marcar um. Null se não há nenhum.
+        /// O marcador seguido, se é o do objetivo ou o que tem o waypoint em cima: a posição
+        /// dele é exata, e a do waypoint vem sem a altura. Senão o waypoint. Null sem nenhum.
         /// </summary>
         private static Vector3? LerDestino()
         {
-            Vector3? waypoint = LerWaypoint();
-            return waypoint ?? (SeguindoMarcador() ? _marcadorSeguido.Position : (Vector3?)null);
+            if (!SeguindoMarcador())
+                return LerWaypoint();
+
+            Vector3 marcador = _marcadorSeguido.Position;
+            bool outroWaypoint = Game.IsWaypointActive
+                && Geometria.Distancia2D(World.WaypointPosition, marcador) > MesmoWaypoint;
+            return outroWaypoint && !_bipeEhDoObjetivo ? LerWaypoint() : marcador;
         }
 
         private static bool SeguindoMarcador() => _marcadorSeguido != null && _marcadorSeguido.Exists();

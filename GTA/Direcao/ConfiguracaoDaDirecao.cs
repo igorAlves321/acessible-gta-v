@@ -38,6 +38,9 @@ namespace GtaAcessivel
     /// </summary>
     public class ConfiguracaoDaDirecao
     {
+        /// <summary>Em missão, depois de chegar, o piloto vai sozinho pro objetivo seguinte.</summary>
+        public bool PilotoSegueObjetivos { get; set; } = true;
+
         // Fora desses limites o assistente viraria pro lado errado ou bateria no carro da frente.
         private const float ForcaMaxima = 2f;
         private const float MenorDistancia = 0.5f; // segundos

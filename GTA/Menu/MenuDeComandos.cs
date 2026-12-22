@@ -9,12 +9,13 @@ namespace GtaAcessivel
     public partial class ModPrincipal
     {
         private MenuFalado CriarMenuDeComandos() => new MenuFalado("Comandos",
+            // Primeiro: no controle, é o que mais se usa em missão, e fica a um A do atalho.
+            ItemDeMenu.Comando("Piloto automático", AlternarPilotoAutomatico, () => TextoDeEstado.LigadoOuDesligado(_pilotoLigado)),
             ItemDeMenu.Comando("Onde estou", FalarLocalizacao),
             ItemDeMenu.Comando("O que tem em volta", () => FalarEmVolta(Relogio.Agora)),
             ItemDeMenu.Comando("O que tem à frente", () => FalarOQueTemAFrente(Relogio.Agora)),
             ItemDeMenu.Comando("Pra onde estou virado", FalarDirecao),
-            ItemDeMenu.Comando("Próximo marcador do mapa", () => PercorrerMarcadores(1)),
-            ItemDeMenu.Comando("Marcador anterior do mapa", () => PercorrerMarcadores(-1)),
+            // As teclas de marcador não entram aqui: no controle, marcar no mapa já basta (DestinoDoMapa.cs).
             ItemDeMenu.Comando("Onde fica o objetivo", FalarOndeFicaOObjetivo),
             ItemDeMenu.Comando("Repetir a tela de falha", RepetirTelaDeFalha),
             ItemDeMenu.Comando("Alvo da mira presa", TrocarAlvoDaMira, () => AlvosDaMira.Nome(_config.Combate.AlvoDaMira)),
@@ -29,7 +30,6 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Bipe até o destino", AlternarRastreamento, () => TextoDeEstado.LigadoOuDesligado(_alvo != TipoDeAlvo.Nenhum)),
             ItemDeMenu.Comando("Guia de manobra", LigarOuDesligarGuiaDeManobra, () => TextoDeEstado.LigadoOuDesligado(GuiaDeManobraLigado)),
             ItemDeMenu.Comando("Próximo alvo da manobra", TrocarAlvoDaManobra),
-            ItemDeMenu.Comando("Piloto automático", AlternarPilotoAutomatico, () => TextoDeEstado.LigadoOuDesligado(_pilotoLigado)),
             ItemDeMenu.Comando("Seguir de longe", AlternarSeguirDeLonge, () => TextoDeEstado.LigadoOuDesligado(SeguindoDeLonge)),
             ItemDeMenu.Comando("Piloto mais rápido", () => ComPilotoLigado(AumentarVelocidadeDoPiloto)),
             ItemDeMenu.Comando("Piloto mais devagar", () => ComPilotoLigado(DiminuirVelocidadeDoPiloto)),

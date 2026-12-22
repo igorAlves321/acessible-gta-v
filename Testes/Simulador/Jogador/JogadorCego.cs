@@ -59,7 +59,11 @@ namespace Simulador
         public void Ouviu(Ouvida o)
         {
             if (o.Texto == null) return;
-            string t = o.Texto.Trim();
+            // "Objetivo agora: " só diz que é o objetivo; o jogador age pelo que vem depois.
+            string t = Regex.Replace(o.Texto.Trim(), "^Objetivo agora: ", "");
+            // Ao perguntar onde fica, o objetivo que ele já sabe vem na frente: o que interessa é o lugar.
+            if (_objetivo != null && t.StartsWith(_objetivo + " "))
+                t = t.Substring(_objetivo.Length + 1);
             _ultimaFala = t;
             _ultimaFalaEm = Tempo.Agora;
             if (Regex.IsMatch(t, @"\d+ de \d+, waypoint marcado") || t.StartsWith("Nenhum marcador no mapa"))
@@ -90,13 +94,13 @@ namespace Simulador
             Match entrar = Regex.Match(t, @"Pra entrar, chegue perto e aperte (\S+)\.");
             if (entrar.Success) _teclaDeEntrar = entrar.Groups[1].Value;
 
-            if (Regex.IsMatch(t, @"^(Chegou ao destino|Chegou ao marcador|Você chegou ao waypoint|Chegou:)"))
+            if (Regex.IsMatch(t, @"^(Chegou ao destino|Chegou ao marcador|Você chegou ao waypoint|Você já está n|Chegou:)"))
             {
                 _chegou = true;
                 _pilotoLigado = false;
             }
 
-            if (t.StartsWith("Piloto automático desligado") || t.StartsWith("Piloto desligado"))
+            if (t.StartsWith("O piloto parou") || t.StartsWith("Piloto automático desligado") || t.StartsWith("Piloto desligado"))
                 _pilotoLigado = false;
             if (t.StartsWith("Piloto automático passeando") || t.StartsWith("Piloto automático indo") || t.StartsWith("Andando até") || t.StartsWith("Piloto em corrida") || t.StartsWith("Novo destino"))
                 _pilotoLigado = true;
@@ -206,6 +210,13 @@ namespace Simulador
             switch (_passoDoPlano)
             {
                 case 0:
+                    // O piloto segue os objetivos sozinho: se já está indo, ou já chegou, não mexe.
+                    if (_pilotoLigado || _chegou)
+                    {
+                        _diario.Jogador(_chegou ? "o piloto já chegou no objetivo novo." : "o piloto já está indo pro objetivo novo: só espera.");
+                        _passoDoPlano = 2;
+                        return;
+                    }
                     _selecao = null;
                     _apertouMarcadorEm = Tempo.Agora;
                     Apertar(Acoes.ProximoMarcador, "escolher o marcador do objetivo" + (_alvo != null ? $" ({_alvo})" : ""));

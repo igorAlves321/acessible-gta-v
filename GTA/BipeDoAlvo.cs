@@ -1,12 +1,12 @@
+using System;
 using GTA.Math;
 
 namespace GtaAcessivel
 {
     /// <summary>
-    /// O som do alvo marcado, pessoa ou lugar, igual ao rastreio do City:
+    /// O som do alvo marcado, pessoa ou lugar, com o sininho do rastreio do City:
     /// - um sininho, do lado do fone em que o alvo está;
-    /// - mais rápido quanto mais perto, como um detector de metais;
-    /// - mais agudo com o alvo acima de você, mais grave com ele abaixo;
+    /// - mais rápido e mais agudo quanto mais perto, como um detector de metais;
     /// - abafado com o alvo atrás, porque o lado do fone não diz frente ou trás.
     /// Os sons são gerados aqui, imitando os do City, sem arquivo de áudio.
     /// </summary>
@@ -17,10 +17,9 @@ namespace GtaAcessivel
         private const float DistanciaLongeM = 60f;
         private const float DistanciaPertoM = 3f;
 
-        /// <summary>Menos que isso de altura conta como no mesmo nível.</summary>
-        private const float DesnivelQueImportaM = 2f;
-        private const float NotaAcima = 1.18f;
-        private const float NotaAbaixo = 0.84f;
+        // Multiplicam as notas do sininho: de longe a perto, uma oitava e meia.
+        private const float NotaLonge = 0.6f;
+        private const float NotaPerto = 1.7f;
 
         private const float Volume = 0.7f;
         private const float DuracaoS = 0.4f;
@@ -59,8 +58,7 @@ namespace GtaAcessivel
 
         public static int IntervaloMs(float distancia)
         {
-            float fracao = Numeros.Limitar01((distancia - DistanciaPertoM) / (DistanciaLongeM - DistanciaPertoM));
-            return (int)(IntervaloPertoMs + fracao * (IntervaloLongeMs - IntervaloPertoMs));
+            return (int)(IntervaloPertoMs + FracaoDaDistancia(distancia) * (IntervaloLongeMs - IntervaloPertoMs));
         }
 
         /// <summary>Distância contando a altura, menos quando o destino veio sem ela (Z = 0), como o waypoint longe.</summary>
@@ -68,11 +66,11 @@ namespace GtaAcessivel
             SemAltura(alvo) ? Geometria.Distancia2D(de, alvo) : de.DistanceTo(alvo);
 
         /// <param name="direita">-1 esquerda, 1 direita.</param>
-        public static void Tocar(Vector3 de, Vector3 alvo, bool atras, float direita) => Tons.Tocar(new TomDeSino
+        public static void Tocar(float distancia, bool atras, float direita) => Tons.Tocar(new TomDeSino
         {
             Parciais = atras ? SininhoAbafado : Sininho,
             Duracao = DuracaoS,
-            Nota = SemAltura(alvo) ? 1f : NotaPelaAltura(alvo.Z - de.Z),
+            Nota = NotaPelaDistancia(distancia),
             Volume = Volume,
             Lado = direita,
         });
@@ -90,12 +88,13 @@ namespace GtaAcessivel
                 });
         }
 
-        private static float NotaPelaAltura(float desnivel)
-        {
-            if (desnivel >= DesnivelQueImportaM)
-                return NotaAcima;
-            return desnivel <= -DesnivelQueImportaM ? NotaAbaixo : 1f;
-        }
+        /// <summary>Sobe por igual pro ouvido: cada pedaço do caminho dá o mesmo salto de nota.</summary>
+        private static float NotaPelaDistancia(float distancia) =>
+            NotaPerto * (float)Math.Pow(NotaLonge / NotaPerto, FracaoDaDistancia(distancia));
+
+        /// <summary>0 perto, 1 longe.</summary>
+        private static float FracaoDaDistancia(float distancia) =>
+            Numeros.Limitar01((distancia - DistanciaPertoM) / (DistanciaLongeM - DistanciaPertoM));
 
         private static bool SemAltura(Vector3 alvo) => alvo.Z == 0f;
     }

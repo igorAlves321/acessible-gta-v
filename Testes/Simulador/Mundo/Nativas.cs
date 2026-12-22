@@ -198,6 +198,7 @@ namespace Simulador
             N(Hash.IS_VEHICLE_ATTACHED_TO_TRAILER, a => false);
             N(Hash.GET_ACTIVE_VEHICLE_MISSION_TYPE, a => 0);
             N(Hash.GET_BLIP_INFO_ID_DISPLAY, a => 2);
+            N(Hash.GET_BLIP_HUD_COLOUR, a => 0);
             N(Hash.GET_MAIN_PLAYER_BLIP_ID, a => 0);
             N(Hash.GET_RENDERING_CAM, a => -1);
             N(Hash.GET_FINAL_RENDERED_CAM_COORD, a => M.Eu.Onde - M.DirecaoDaCamera * 3f);

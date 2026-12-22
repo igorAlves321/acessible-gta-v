@@ -173,13 +173,13 @@ Pra usar o F11, abra o `ScriptHookVDotNet.ini`, na pasta do GTA V, e troque `Rel
 
 As listas vão do mais perto pro mais longe. Cada item diz o que é, a distância em metros e a direção na bússola, e a altura quando está 2 metros ou mais acima ou abaixo de você. O nome do veículo vem do próprio jogo. Pessoas da história são ditas pelo nome (Michael, Lamar, Amanda...), e as outras pelo tipo (Homem, Mulher, Policial...). Objetos ainda não têm nome, só o tamanho. Se tiver mais itens que o limite, a lista termina com "e mais 3".
 
-O bipe é um sininho, o mesmo pra pessoa, lugar, marcador e waypoint. Ele sai do lado em que o alvo está e fica mais rápido quanto mais perto: 1 por segundo a 60 metros ou mais, uns 5 por segundo a 3 metros. Mais agudo, o alvo está acima de você; mais grave, abaixo (o waypoint longe não diz a altura). Abafado, sem o brilho, o alvo está atrás. A uns 10 metros do waypoint, ou 4 do marcador, toca o som de chegada, o mod fala que você chegou e o bipe desliga. Seguindo uma pessoa a pé, ele não desliga: cala enquanto você está junto dela e volta quando ela passa de 6 metros. Dirigindo, ele também fala as curvas da rota do GPS do jogo.
+O bipe é um sininho, o mesmo pra pessoa, lugar, marcador e waypoint. Ele sai do lado em que o alvo está e fica mais rápido e mais agudo quanto mais perto: 1 por segundo a 60 metros ou mais, uns 5 por segundo a 3 metros. A pé, o lado segue a câmera: com o som no meio, ande pra frente. Abafado, sem o brilho, o alvo está atrás. A uns 10 metros do waypoint, ou 4 do marcador, toca o som de chegada, o mod fala que você chegou e o bipe desliga. Seguindo uma pessoa a pé, ele não desliga: cala enquanto você está junto dela e volta quando ela passa de 6 metros. Dirigindo, ele também fala as curvas da rota do GPS do jogo.
 
 ### Menu do mod
 
 O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e funciona a qualquer hora. Cada item é lido na hora, e o menu lembra onde você parou.
 
-- **Comandos:** o que no teclado tem tecla própria, como onde estou, marcadores, piloto automático e listas. Serve pra quem joga pelo controle.
+- **Comandos:** o que no teclado tem tecla própria, como piloto automático, onde estou e listas. Serve pra quem joga pelo controle.
 - **Jogador:** vida, colete, procurado (estrelas, se a polícia perdeu você de vista e se as estrelas estão quase sumindo), arma, munição, situação (a pé, nadando, caindo, em cobertura...), habilidade especial (em uso, cheia ou não) e dinheiro.
 - **Veículo:** velocidade, nome, motor, lataria, tanque, pneus furados, posição (no chão, no ar, de cabeça pra baixo), faróis, passageiros, altura do chão e trem de pouso. A pé, diz "sem veículo".
 - **Mundo:** lugar, pra onde você está virado, hora, data, clima, próximo clima e quadros por segundo.
@@ -410,7 +410,7 @@ O pause de verdade do GTA V congela o mod, e aí ele não fala nada. Por isso o 
 - O jogo só grava ao fechar o menu. Nessa hora o mod confere e, se algum valor falado não bateu, diz o certo.
 - Em **Configurar teclas**, ele diz o comando e a tecla principal: "Correr: Shift esquerdo". Enter troca: aperte a tecla nova e ele fala como ficou.
 - Avisos do jogo que pedem resposta são lidos, no idioma do jogo.
-- **Mapa:** na aba, diz onde você está. Com Enter você entra no mapa. As setas pulam de marcador em marcador, e ele diz o nome, o lugar e a distância de você. W, A, S e D movem o cursor: solte, e ele diz onde parou e o marcador mais perto. Enter marca o destino, e Enter de novo no mesmo lugar tira. Dentro de uma casa o jogo abre a planta dela, e ali não dá pra marcar: Caps Lock troca pro mapa da cidade. O tempo do jogo só anda enquanto você mexe no mapa, porque sem isso o jogo não move o cursor.
+- **Mapa:** na aba, diz onde você está. Com Enter você entra no mapa. As setas pulam de marcador em marcador, e ele diz o nome, o lugar e a distância de você. W, A, S e D movem o cursor: solte, e ele diz onde parou e o marcador mais perto. Enter marca o destino, e Enter de novo no mesmo lugar tira. No controle, o analógico esquerdo move o cursor e A marca. Ao fechar o mapa, o bipe já guia até o destino. Dentro de uma casa o jogo abre a planta dela, e ali não dá pra marcar: Caps Lock troca pro mapa da cidade. O tempo do jogo só anda enquanto você mexe no mapa, porque sem isso o jogo não move o cursor.
 - **Resumo:** o objetivo da missão e os últimos diálogos e ajudas que apareceram na tela. O mod só conhece o que apareceu depois que ele carregou. Precisa do Script Hook V .NET 3.7.0-nightly de dezembro de 2026 ou mais novo; sem ele, o mod avisa.
 - **Estatísticas:** os números principais de cada categoria. Esquerda e direita trocam de personagem.
 - **Jogo:** o nome das missões pra repetir, e quantos jogos salvos existem e qual é o mais novo. Cuidado: Enter numa missão da lista começa ela na hora.
@@ -620,6 +620,7 @@ O `gtaAcessivel.json` fica assim:
     "Ligado": true,
     "Detalhe": 2,
     "SoNaFrente": true,
+    "BiparParedesAPe": false,
     "AlcanceAPe": 8.0,
     "Volume": 0.5,
     "NotaPessoa": 440.0,
@@ -646,6 +647,7 @@ O `gtaAcessivel.json` fica assim:
     "Volume": 0.5
   },
   "Direcao": {
+    "PilotoSegueObjetivos": true,
     "EstiloDoPiloto": "Calmo",
     "EvitarRodovias": false,
     "UsarEstradasDeTerra": false,
@@ -756,7 +758,7 @@ O `gtaAcessivel.json` fica assim:
 - **Vista:** `GuiarAteOAlvo` com `false` desliga o guia até o alvo nas câmeras de olhar (o Ctrl+NumPad 8 continua). `TonsDeGuia` com `false` deixa só a fala do guia. `VolumeDosTons` vai de 0 a 1.
 - **SonsDosMenus:** com `false`, o menu do mod não toca os sons do jogo.
 - **Controle:** `Ligado: false` desliga o menu pelo controle. `Atalho` são os botões que abrem o menu do mod. Segure o primeiro e aperte o outro. Valem R1, R2, R3, L1, L2, L3, A, B, X, Y e os nomes do Xbox (RB, RT, RS, LB, LT, LS).
-- **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo; só muda algo com `SoNaFrente` desligado). `SoNaFrente` bipa só o que está no caminho (ligado de fábrica). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
+- **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo; só muda algo com `SoNaFrente` desligado). `SoNaFrente` bipa só o que está no caminho (ligado de fábrica). `BiparParedesAPe` com `true` bipa também parede, poste e mureta quando você está a pé. `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
 - **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. `TomDaInclinacao` toca um bipe mirando a pé quando a câmera sobe ou desce uma faixa (mais agudo pra cima). `MunicaoInfinita`, `JogadorInvencivel` e `PoliciaIgnora` são as ajudas do fim do menu. `AlvoDaMira` é no que a mira presa segura: `"Pessoas"`, `"Veiculos"` ou `"Objetos"`. `RaioDosVeiculosNaMira` (250) e `RaioDosObjetosNaMira` (80) são até quantos metros ela procura veículos e objetos. `PrenderMiraNoVeiculo` com `false` deixa a mira presa só a pé. `TravarNoAlvoDaMissao` faz a mira presa valer em missão mesmo com `PrenderMira` desligado, e ir primeiro no que está marcado de vermelho. O resto liga e desliga cada aviso, e também está no menu.
 - **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `GuiarAteItem` liga o bipe até o item. `VolumeDosTons` vai de 0 a 1 e vale também pra ele. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
 - **AvisosDoMundo:** `AvisarRuaNova` e `AvisarBairroNovo` falam sozinhos a rua e o bairro novos. `AvisarRumoNovo` fala o ponto cardeal quando você vira. `AvisarAreaRestrita` avisa quando Fort Zancudo ou a penitenciária aparecem perto (o aeroporto fica de fora), e quando você entra ou sai. Também estão no fim do menu "Mundo". `AvisarProcurado` fala quando o nível de procurado muda; está no menu "Jogador".
@@ -777,6 +779,7 @@ GTA/                      o projeto do mod
   Localizacao.cs          recurso: onde estou, data e hora
   Proximidades.cs         recurso: listas de veículos, portas, pessoas e objetos por perto
   Marcadores.cs           recurso: marcadores do mapa, waypoint e bipe até o alvo
+  DestinoDoMapa.cs        recurso: segue sozinho o destino marcado no mapa
   CurvaACurva.cs          recurso: curvas da rota do GPS faladas ao dirigir
   MenuDePausa/            recurso: Esc, P e Start abrem o menu de pausa e o mod lê
   Personagens/            recurso: fala quem está destacado na roda de personagens

@@ -69,6 +69,12 @@ namespace GtaAcessivel
             if (texto.Length == 0)
                 return;
 
+            if (objetivo)
+            {
+                _textoDoObjetivo = texto;
+                texto = Texto.De("Objetivo agora: {0}", texto);
+            }
+
             _ultimaLegendaFalada = texto;
             // O objetivo diz o que fazer: a ajuda e o rumo que vêm logo depois esperam ele acabar.
             Fala.Pedir(texto, objetivo ? PrioridadeDaFala.Importante : PrioridadeDaFala.Informativa);

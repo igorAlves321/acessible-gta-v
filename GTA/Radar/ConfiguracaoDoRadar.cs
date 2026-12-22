@@ -17,6 +17,12 @@ namespace GtaAcessivel
         /// </summary>
         public bool SoNaFrente { get; set; } = true;
 
+        /// <summary>
+        /// A pé, bipa também parede, poste e mureta. Desligado, só pessoas e veículos: dentro
+        /// de um prédio, o bipe das paredes toca o tempo todo e esconde o do objetivo.
+        /// </summary>
+        public bool BiparParedesAPe { get; set; }
+
         /// <summary>Até onde o radar olha a pé, em metros (correndo, 25% a mais).</summary>
         public float AlcanceAPe { get; set; } = 8f;
 

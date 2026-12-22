@@ -7,246 +7,233 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 
 ### Cena de abertura
 
-`03:46.8` **MOD** Cena: Franklin e Lamar. Vespucci Canals, ao ar livre. Manhã, céu limpo.  
-`03:46.8` **TELA** legenda: Lamar: Aí, F, hoje a gente pega dois carrões.  
-`03:46.9` **MOD** Lamar: Aí, F, hoje a gente pega dois carrões.  
-`03:50.3` **TELA** legenda: Franklin: Só não me arruma problema, Lamar.  
-`03:50.4` **MOD** Franklin: Só não me arruma problema, Lamar.  
+`03:25.8` **MOD** Cena: Franklin e Lamar. Vespucci Canals, ao ar livre. Manhã, céu limpo.  
+`03:25.8` **TELA** legenda: Lamar: Aí, F, hoje a gente pega dois carrões.  
+`03:25.9` **MOD** Lamar: Aí, F, hoje a gente pega dois carrões.  
+`03:29.3` **TELA** legenda: Franklin: Só não me arruma problema, Lamar.  
+`03:29.4` **MOD** Franklin: Só não me arruma problema, Lamar.  
 
 > **Etapa cumprida** em 7,6 s.
 
 ### Escolher um dos carros
 
-`03:54.1` **MOD** desarmado. *(cortada)*  
-`03:54.4` **TELA** objetivo: Entre num dos ~b~carros~s~.  
-`03:54.5` **MOD** Entre num dos carros.  
-`03:54.5` **JOGADOR** ouviu o objetivo "Entre num dos carros." e decide: ir até o veículo com o piloto e apertar F perto dele.  
-`03:56.0` **JOGADOR** aperta NumPad Mais (escolher o marcador do objetivo).  
-`03:56.0` **SOM** 1 bipe(s) do mod, mais à esquerda  
-`03:56.0` **MOD** Rapid GT, 13 metros a noroeste, à frente pela esquerda. 1 de 2, waypoint marcado.  
-`03:56.0` **MOD** 2 marcadores azuis. O mais perto: Rapid GT, 13 metros, à frente pela esquerda. Ande com W e A. Pra entrar, chegue perto e aperte F.  
-`03:56.4` **SOM** 11 bipe(s) do mod, mais à esquerda  
-`04:00.2` **MOD** Canals Boulevard  
-`04:00.2` **MOD** Vespucci Canals  
-`04:00.4` **SOM** 15 bipe(s) do mod, mais à esquerda  
-`04:05.8` **SOM** 12 bipe(s) do mod, mais à esquerda  
-`04:10.2` **JOGADOR** aperta NumPad asterisco (ligar o piloto até o marcador).  
-`04:10.2` **JOGO** o mod mandou o personagem: ir a pé até (-1106, -988)  
-`04:10.2` **MOD** Andando até o waypoint. 13 metros, a noroeste. Pra assumir o controle, ande.  
-`04:10.2` **SOM** 2 bipe(s) do mod  
-`04:10.7` **JOGO** o mod mandou o personagem: ir a pé até (-1106, -988)  
-`04:10.9` **SOM** 22 bipe(s) do mod  
-`04:15.8` **JOGO** o jogador chegou ao waypoint, e o jogo apagou ele.  
-`04:15.9` **SOM** 7 bipe(s) do mod  
-`04:16.5` **MOD** Você chegou em Rapid GT. *(cortada)*  
-`04:16.5` **SOM** 4 bipe(s) do mod  
-`04:17.5` **MOD** Chegou ao destino. Você está no controle.  
-`04:17.6` **SOM** 2 bipe(s) do mod  
-`04:20.0` **JOGADOR** aperta F (entrar no veículo) (o piloto chegou perto do veículo: aperta F pra entrar (o mod disse a tecla F)).  
-`04:20.0` **SOM** 2 bipe(s) do mod  
-`04:21.5` **JOGO** entrou no veículo: Rapid GT vermelho  
+`03:33.1` **MOD** desarmado. *(cortada)*  
+`03:33.4` **TELA** objetivo: Entre num dos ~b~carros~s~.  
+`03:33.5` **MOD** Objetivo agora: Entre num dos carros.  
+`03:33.5` **JOGADOR** ouviu o objetivo "Entre num dos carros." e decide: ir até o veículo com o piloto e apertar F perto dele.  
+`03:35.0` **MOD** 2 marcadores azuis. O mais perto: Rapid GT, 13 metros, à frente pela esquerda. Ande com W e A. Pra entrar, chegue perto e aperte F. Siga o bipe.  
+`03:35.1` **SOM** 6 bipe(s) do mod, mais à esquerda  
+`03:37.1` **MOD** Canals Boulevard  
+`03:37.1` **MOD** Vespucci Canals  
+`03:37.3` **SOM** 15 bipe(s) do mod, mais à esquerda  
+`03:42.7` **SOM** 9 bipe(s) do mod, mais à esquerda  
+`03:45.9` **JOGADOR** aperta NumPad Mais (escolher o marcador do objetivo (Rapid GT)).  
+`03:45.9` **SOM** 1 bipe(s) do mod, mais à esquerda  
+`03:45.9` **MOD** Rapid GT, 13 metros a noroeste, à frente pela esquerda. 1 de 2, waypoint marcado.  
+`03:46.3` **SOM** 12 bipe(s) do mod, mais à esquerda  
+`03:50.6` **JOGADOR** aperta NumPad asterisco (ligar o piloto até o marcador).  
+`03:50.6` **JOGO** o mod mandou o personagem: ir a pé até (-1106, -988)  
+`03:50.6` **MOD** Andando até o objetivo. 13 metros, a noroeste. Pra assumir o controle, ande.  
+`03:50.7` **SOM** 21 bipe(s) do mod  
+`03:55.9` **SOM** 3 bipe(s) do mod  
+`03:56.2` **JOGO** o jogador chegou ao waypoint, e o jogo apagou ele.  
+`03:56.4` **SOM** 7 bipe(s) do mod  
+`03:56.9` **MOD** Você chegou em Rapid GT.  
+`03:57.0` **SOM** 10 bipe(s) do mod  
+`03:59.0` **MOD** Chegou ao destino. Você está no controle.  
+`04:00.1` **SOM** 2 bipe(s) do mod  
+`04:01.5` **JOGADOR** aperta F (entrar no veículo) (o piloto chegou perto do veículo: aperta F pra entrar (o mod disse a tecla F)).  
+`04:02.6` **SOM** 1 bipe(s) do mod  
+`04:03.0` **JOGO** entrou no veículo: Rapid GT vermelho  
 
-> **Etapa cumprida** em 27,7 s.
+> **Etapa cumprida** em 30,2 s.
 
 ### Seguir o Lamar (a corrida)
 
-`04:22.1` **TELA** legenda: Lamar: Aposto que eu chego primeiro na concessionária!  
-`04:22.1` **MOD** Lamar: Aposto que eu chego primeiro na concessionária!  
-`04:25.6` **TELA** objetivo: Siga o ~b~Lamar~s~.  
-`04:25.7` **MOD** Siga o Lamar.  
-`04:25.7` **JOGADOR** ouviu o objetivo "Siga o Lamar." e decide: escolher o marcador de quem seguir e ligar o piloto, que persegue.  
-`04:27.2` **JOGADOR** aperta NumPad Mais (escolher o marcador do objetivo).  
-`04:27.2` **SOM** 1 bipe(s) do mod, mais à direita  
-`04:27.2` **MOD** Lamar, 121 metros a nordeste, à frente pela direita. 1 de 1, waypoint marcado.  
-`04:27.2` **MOD** Lamar, 121 metros, à frente pela direita. Vire com D.  
-`04:28.2` **SOM** 6 bipe(s) do mod, mais à direita  
-`04:34.6` **SOM** 1 bipe(s) do mod, mais à direita  
-`04:34.8` **JOGADOR** aperta NumPad asterisco (ligar o piloto até o marcador).  
-`04:34.8` **JOGO** o mod mandou o personagem: missão de veículo Follow atrás de 9F branco  
-`04:34.8` **MOD** Seguindo 9F, 129 metros, a nordeste.  
-`04:35.6` **SOM** 11 bipe(s) do mod  
-`04:40.9` **SOM** 15 bipe(s) do mod  
-`04:45.1` **MOD** Rodovia Del Perro  
-`04:45.4` **SOM** 5 bipe(s) do mod  
-`04:46.7` **MOD** Little Seoul  
-`04:46.7` **SOM** 18 bipe(s) do mod  
-`04:51.9` **SOM** 19 bipe(s) do mod  
-`04:57.4` **SOM** 18 bipe(s) do mod  
-`05:02.9` **SOM** 20 bipe(s) do mod  
-`05:08.3` **SOM** 15 bipe(s) do mod  
-`05:12.6` **MOD** Vespucci Boulevard  
-`05:12.8` **SOM** 7 bipe(s) do mod  
-`05:14.1` **MOD** Pillbox Hill  
-`05:14.3` **SOM** 18 bipe(s) do mod  
+`04:03.6` **TELA** legenda: Lamar: Aposto que eu chego primeiro na concessionária!  
+`04:03.6` **MOD** Lamar: Aposto que eu chego primeiro na concessionária!  
+`04:07.1` **TELA** objetivo: Siga o ~b~Lamar~s~.  
+`04:07.2` **MOD** Objetivo agora: Siga o Lamar.  
+`04:07.2` **JOGADOR** ouviu o objetivo "Siga o Lamar." e decide: escolher o marcador de quem seguir e ligar o piloto, que persegue.  
+`04:08.7` **JOGO** o mod mandou o personagem: missão de veículo Follow atrás de 9F branco  
+`04:08.7` **MOD** Lamar, 121 metros, à frente pela direita. Vire com D. Siga o bipe.  
+`04:08.7` **MOD** Seguindo 9F, 121 metros, a nordeste.  
+`04:08.7` **SOM** 9 bipe(s) do mod  
+`04:14.0` **SOM** 3 bipe(s) do mod  
+`04:14.9` **JOGADOR** aperta NumPad Mais (escolher o marcador do objetivo (Lamar)).  
+`04:14.9` **MOD** Lamar, 52 metros a leste, à frente. 1 de 1, waypoint marcado.  
+`04:15.0` **SOM** 5 bipe(s) do mod  
+`04:16.3` **JOGO** o jogador chegou ao waypoint, e o jogo apagou ele.  
+`04:16.5` **SOM** 8 bipe(s) do mod  
+`04:18.5` **JOGADOR** aperta NumPad asterisco (ligar o piloto até o marcador).  
+`04:18.5` **MOD** Piloto automático desligado. Você está no controle. *(cortada)*  
+`04:18.7` **SOM** 3 bipe(s) do mod  
+`04:19.5` **MOD** Não sei onde está a faixa. O volante é seu.  
+`04:19.8` **SOM** 3 bipe(s) do mod  
+`04:22.3` **MOD** Rodovia Del Perro  
+`04:22.3` **MOD** Little Seoul  
+`04:22.8` **SOM** 3 bipe(s) do mod, mais à esquerda  
+`04:25.7` **JOGADOR** o piloto desligou no meio da perseguição: escolhe o marcador e liga de novo.  
+`04:25.9` **SOM** 2 bipe(s) do mod, mais à esquerda  
+`04:27.2` **JOGADOR** aperta NumPad Mais (escolher o marcador do objetivo (Lamar)).  
+`04:27.2` **SOM** 1 bipe(s) do mod, mais à esquerda  
+`04:27.2` **MOD** Lamar, 120 metros a leste, à frente. 1 de 1, waypoint marcado.  
+`04:28.3` **SOM** 3 bipe(s) do mod, mais à esquerda  
+`04:30.8` **JOGADOR** aperta NumPad asterisco (ligar o piloto até o marcador).  
+`04:30.8` **JOGO** o mod mandou o personagem: missão de veículo Follow atrás de 9F branco  
+`04:30.8` **MOD** Seguindo 9F, 120 metros, a leste.  
+`04:31.4` **SOM** 3 bipe(s) do mod  
+`04:32.9` **JOGO** o jogador chegou ao waypoint, e o jogo apagou ele.  
+`04:33.5` **SOM** 21 bipe(s) do mod  
+`04:38.9` **SOM** 18 bipe(s) do mod  
+`04:44.4` **SOM** 20 bipe(s) do mod  
+`04:49.9` **SOM** 12 bipe(s) do mod  
+`04:53.4` **MOD** Vespucci Boulevard  
+`04:53.5` **SOM** 7 bipe(s) do mod  
+`04:55.0` **MOD** Pillbox Hill  
+`04:55.0` **SOM** 18 bipe(s) do mod  
 
-> **Etapa cumprida** em 57,8 s.
+> **Etapa cumprida** em 57,1 s.
 
 ### Estacionar ao lado do Lamar
 
-`05:19.4` **MOD** O marcador sumiu do mapa. Bipe desligado. *(cortada)*  
-`05:19.5` **SOM** 2 bipe(s) do mod  
-`05:19.9` **TELA** objetivo: Estacione ao lado do ~y~Lamar~s~.  
-`05:20.1` **MOD** Estacione ao lado do Lamar.  
-`05:20.1` **JOGADOR** ouviu o objetivo "Estacione ao lado do Lamar." e decide: escolher o marcador do objetivo com NumPad Mais e ir com o piloto (NumPad asterisco).  
-`05:20.2` **SOM** 3 bipe(s) do mod  
-`05:21.6` **MOD** Marcador amarelo, 21 metros, à frente. Acelere com W. Siga o bipe.  
-`05:21.6` **SOM** 2 bipe(s) do mod  
-`05:21.8` **JOGO** o mod mandou o personagem: dirigir até (-1043, -885) a 50 km/h  
-`05:21.8` **MOD** Piloto automático indo pro waypoint a 50 quilômetros por hora. 1 quilômetro.  
-`05:22.1` **SOM** 8 bipe(s) do mod  
-`05:26.2` **JOGADOR** aperta NumPad Mais (escolher o marcador do objetivo (Marcador amarelo)).  
-`05:26.2` **SOM** 1 bipe(s) do mod  
-`05:26.2` **MOD** Marcador amarelo, 59 metros a leste, atrás. 1 de 1, waypoint marcado. *(cortada)*  
-`05:26.5` **JOGO** o mod mandou o personagem: dirigir até (5, -670) a 50 km/h  
-`05:26.5` **MOD** Novo destino. 64 metros.  
-`05:27.2` **SOM** 2 bipe(s) do mod, mais à esquerda  
-`05:28.7` **JOGADOR** o piloto já está ligado e disse o destino novo: não aperta de novo (desligaria).  
-`05:29.3` **SOM** 6 bipe(s) do mod  
-`05:30.7` **JOGO** o mod mandou o personagem: dirigir até (5, -670) a 25 km/h  
-`05:30.8` **SOM** 10 bipe(s) do mod  
-`05:32.6` **JOGO** o jogador chegou ao waypoint, e o jogo apagou ele.  
-`05:32.8` **SOM** 14 bipe(s) do mod  
-`05:34.5` **MOD** Você chegou em Marcador amarelo. *(cortada)*  
+`05:00.1` **MOD** O marcador sumiu do mapa. Bipe desligado. *(cortada)*  
+`05:00.2` **SOM** 1 bipe(s) do mod  
+`05:00.6` **TELA** objetivo: Estacione ao lado do ~y~Lamar~s~.  
+`05:00.6` **MOD** Objetivo agora: Estacione ao lado do Lamar.  
+`05:00.6` **JOGADOR** ouviu o objetivo "Estacione ao lado do Lamar." e decide: escolher o marcador do objetivo com NumPad Mais e ir com o piloto (NumPad asterisco).  
+`05:00.8` **SOM** 3 bipe(s) do mod  
+`05:02.2` **MOD** Marcador amarelo, 21 metros, à frente. Acelere com W. Siga o bipe.  
+`05:02.2` **SOM** 2 bipe(s) do mod  
+`05:02.5` **JOGO** o mod mandou o personagem: dirigir até (5, -670) a 50 km/h  
+`05:02.5` **MOD** Piloto automático indo pro waypoint a 50 quilômetros por hora. 20 metros.  
+`05:02.5` **SOM** 2 bipe(s) do mod  
+`05:03.0` **JOGO** o mod mandou o personagem: dirigir até (5, -670) a 25 km/h  
+`05:03.1` **SOM** 20 bipe(s) do mod  
+`05:05.7` **MOD** Você chegou em Marcador amarelo. *(cortada)*  
 
-> **Etapa cumprida** em 15,4 s.
+> **Etapa cumprida** em 5,8 s.
 
 ### Despistar a polícia
 
-`05:34.9` **SOM** 2 bipe(s) do mod, mais à direita  
-`05:35.0` **MOD** Chegou ao marcador. Você está no controle. *(cortada)*  
-`05:35.1` **SOM** 2 bipe(s) do mod, mais à direita  
-`05:35.3` **MOD** 1 inimigo. Policial, 51 metros, à direita.  
-`05:35.3` **TELA** legenda: Lamar: Sujou, mano! Os porcos!  
-`05:35.4` **MOD** Lamar: Sujou, mano! Os porcos!  
-`05:36.1` **MOD** Procurado: 2 estrelas.  
-`05:36.8` **SOM** 1 bipe(s) do mod, mais à direita  
-`05:37.2` **MOD** 1 policial por perto.  
-`05:38.3` **SOM** 1 bipe(s) do mod, mais à direita  
-`05:38.9` **TELA** legenda: Lamar: Cada um pra um lado!  
-`05:38.9` **MOD** Lamar: Cada um pra um lado!  
-`05:39.8` **SOM** 2 bipe(s) do mod, mais à direita  
-`05:42.4` **TELA** objetivo: Despiste a polícia.  
-`05:42.5` **MOD** Despiste a polícia.  
-`05:42.5` **JOGADOR** ouviu o objetivo "Despiste a polícia." e decide: ligar o piloto e sair dali.  
-`05:42.9` **SOM** 1 bipe(s) do mod, mais à direita  
-`05:44.0` **JOGADOR** aperta NumPad asterisco (ligar o piloto pra sair da área da polícia).  
-`05:44.0` **JOGO** o mod mandou o personagem: dirigir à toa a 50 km/h  
-`05:44.0` **MOD** Piloto automático passeando a 50 quilômetros por hora. Marque um waypoint pra ir a um lugar.  
-`05:44.4` **SOM** 5 bipe(s) do mod, mais à direita  
-`05:52.0` **SOM** 5 bipe(s) do mod, mais à direita  
-`05:59.6` **SOM** 5 bipe(s) do mod, mais à direita  
-`06:06.4` **MOD** Rua de Los Santos  
-`06:07.1` **SOM** 1 bipe(s) do mod, mais à direita  
-`06:08.0` **MOD** Los Santos  
-`06:08.7` **SOM** 4 bipe(s) do mod  
+`05:06.0` **SOM** 2 bipe(s) do mod, mais à direita  
+`05:06.2` **MOD** Chegou ao marcador. Você está no controle. *(cortada)*  
+`05:06.4` **SOM** 1 bipe(s) do mod, mais à direita  
+`05:06.4` **MOD** 1 inimigo. Policial, 52 metros, à direita.  
+`05:06.5` **TELA** legenda: Lamar: Sujou, mano! Os porcos!  
+`05:06.6` **MOD** Lamar: Sujou, mano! Os porcos!  
+`05:07.1` **MOD** Procurado: 2 estrelas.  
+`05:07.9` **SOM** 1 bipe(s) do mod, mais à direita  
+`05:08.0` **MOD** 1 policial por perto.  
+`05:09.4` **SOM** 1 bipe(s) do mod, mais à direita  
+`05:10.0` **TELA** legenda: Lamar: Cada um pra um lado!  
+`05:10.0` **MOD** Lamar: Cada um pra um lado!  
+`05:10.9` **SOM** 1 bipe(s) do mod, mais à direita  
+`05:11.7` **JOGADOR** o piloto já chegou no objetivo novo.  
+`05:12.4` **SOM** 1 bipe(s) do mod, mais à direita  
+`05:13.5` **TELA** objetivo: Despiste a polícia.  
+`05:13.6` **MOD** Despiste a polícia.  
+`05:13.6` **JOGADOR** ouviu o objetivo "Despiste a polícia." e decide: ligar o piloto e sair dali.  
+`05:13.9` **SOM** 1 bipe(s) do mod, mais à direita  
+`05:15.1` **JOGADOR** aperta NumPad asterisco (ligar o piloto pra sair da área da polícia).  
+`05:15.1` **JOGO** o mod mandou o personagem: dirigir à toa a 50 km/h  
+`05:15.1` **MOD** Piloto automático passeando a 50 quilômetros por hora. Marque um waypoint pra ir a um lugar.  
+`05:15.5` **SOM** 5 bipe(s) do mod, mais à direita  
+`05:23.1` **SOM** 5 bipe(s) do mod, mais à direita  
+`05:30.6` **SOM** 5 bipe(s) do mod  
+`05:37.5` **MOD** Rua de Los Santos  
+`05:38.2` **SOM** 1 bipe(s) do mod  
+`05:39.1` **MOD** Los Santos  
+`05:39.8` **SOM** 4 bipe(s) do mod  
 
-> **Etapa cumprida** em 38,6 s.
+> **Etapa cumprida** em 38,7 s.
 
 ### Levar o carro pra concessionária
 
-`06:13.9` **TELA** objetivo: Leve o carro de volta pra ~y~concessionária~s~.  
-`06:14.0` **MOD** Leve o carro de volta pra concessionária.  
-`06:14.0` **JOGADOR** ouviu o objetivo "Leve o carro de volta pra concessionária." e decide: escolher o marcador do objetivo com NumPad Mais e ir com o piloto (NumPad asterisco).  
-`06:14.6` **MOD** A polícia parou de procurar você.  
-`06:15.6` **MOD** Marcador amarelo, 756 metros, atrás pela esquerda. Vire com A. Siga o bipe.  
-`06:15.6` **SOM** 1 bipe(s) do mod, mais à esquerda  
-`06:15.7` **JOGO** o mod mandou o personagem: dirigir até (-30, -1080) a 50 km/h  
-`06:15.7` **MOD** Novo destino. 757 metros.  
-`06:16.6` **SOM** 2 bipe(s) do mod, mais à esquerda  
-`06:18.0` **MOD** O perigo acabou.  
-`06:18.8` **SOM** 1 bipe(s) do mod  
-`06:19.1` **JOGADOR** aperta NumPad Mais (escolher o marcador do objetivo (Marcador amarelo)).  
-`06:19.1` **SOM** 1 bipe(s) do mod  
-`06:19.1` **MOD** Marcador amarelo, 727 metros ao sul, à frente. 1 de 1, waypoint marcado.  
-`06:20.1` **SOM** 3 bipe(s) do mod  
-`06:23.2` **JOGADOR** o piloto já está ligado e disse o destino novo: não aperta de novo (desligaria).  
-`06:23.3` **SOM** 5 bipe(s) do mod  
-`06:28.3` **MOD** Vespucci Boulevard  
-`06:28.6` **SOM** 2 bipe(s) do mod  
-`06:29.9` **MOD** Pillbox Hill  
-`06:30.7` **SOM** 6 bipe(s) do mod  
-`06:37.0` **SOM** 6 bipe(s) do mod  
-`06:43.4` **SOM** 6 bipe(s) do mod  
-`06:49.7` **SOM** 6 bipe(s) do mod  
-`06:56.0` **SOM** 4 bipe(s) do mod  
-`06:59.4` **JOGADOR** aperta Ctrl+NumPad ponto (conferir quanto falta).  
-`06:59.4` **MOD** Marcador amarelo, 167 metros, à frente. Acelere com W.  
-`07:00.3` **SOM** 1 bipe(s) do mod  
-`07:00.8` **MOD** Adam's Apple Boulevard  
-`07:01.3` **SOM** 6 bipe(s) do mod  
-`07:07.7` **SOM** 3 bipe(s) do mod  
-`07:09.5` **JOGO** o mod mandou o personagem: dirigir até (-30, -1080) a 25 km/h  
-`07:09.9` **SOM** 3 bipe(s) do mod  
-`07:11.1` **JOGO** o jogador chegou ao waypoint, e o jogo apagou ele.  
-`07:11.3` **SOM** 10 bipe(s) do mod  
-`07:13.1` **MOD** Você chegou em Marcador amarelo.  
+`05:45.2` **TELA** objetivo: Leve o carro de volta pra ~y~concessionária~s~.  
+`05:45.3` **MOD** Objetivo agora: Leve o carro de volta pra concessionária.  
+`05:45.3` **JOGADOR** ouviu o objetivo "Leve o carro de volta pra concessionária." e decide: escolher o marcador do objetivo com NumPad Mais e ir com o piloto (NumPad asterisco).  
+`05:46.0` **MOD** A polícia parou de procurar você.  
+`05:46.8` **MOD** Marcador amarelo, 763 metros, atrás pela esquerda. Vire com A. Siga o bipe.  
+`05:46.8` **SOM** 1 bipe(s) do mod, mais à esquerda  
+`05:47.3` **JOGO** o mod mandou o personagem: dirigir até (-30, -1080) a 50 km/h  
+`05:47.3` **MOD** Novo destino. 767 metros.  
+`05:47.9` **SOM** 2 bipe(s) do mod, mais à esquerda  
+`05:49.1` **MOD** O perigo acabou.  
+`05:50.0` **SOM** 1 bipe(s) do mod  
+`05:50.2` **JOGADOR** o piloto já está indo pro objetivo novo: só espera.  
+`05:51.0` **SOM** 6 bipe(s) do mod  
+`05:57.4` **SOM** 2 bipe(s) do mod  
+`05:58.9` **MOD** Vespucci Boulevard  
+`05:59.5` **SOM** 1 bipe(s) do mod  
+`06:00.5` **MOD** Pillbox Hill  
+`06:00.5` **SOM** 6 bipe(s) do mod  
+`06:06.9` **SOM** 6 bipe(s) do mod  
+`06:13.2` **SOM** 6 bipe(s) do mod  
+`06:19.5` **SOM** 6 bipe(s) do mod  
+`06:25.9` **SOM** 5 bipe(s) do mod  
+`06:31.0` **JOGADOR** aperta Ctrl+NumPad ponto (conferir quanto falta).  
+`06:31.0` **MOD** Objetivo agora: Leve o carro de volta pra concessionária. Marcador amarelo, 172 metros, à frente. Acelere com W.  
+`06:31.2` **SOM** 2 bipe(s) do mod  
+`06:33.2` **MOD** Adam's Apple Boulevard  
+`06:33.3` **SOM** 6 bipe(s) do mod  
+`06:39.6` **SOM** 3 bipe(s) do mod  
+`06:41.7` **JOGO** o mod mandou o personagem: dirigir até (-30, -1080) a 25 km/h  
+`06:41.9` **SOM** 13 bipe(s) do mod  
+`06:44.9` **MOD** Você chegou em Marcador amarelo.  
 
-> **Etapa cumprida** em 59,9 s.
+> **Etapa cumprida** em 60,5 s.
 
 ### Entrar no carro do Franklin
 
-`07:13.4` **SOM** 3 bipe(s) do mod, mais à esquerda  
-`07:13.8` **MOD** Piloto automático desligado. Você saiu do banco do motorista.  
-`07:13.9` **TELA** legenda: Simeon: Bom trabalho. Agora some daqui.  
-`07:13.9` **SOM** 1 bipe(s) do mod, mais à esquerda  
-`07:14.0` **MOD** Simeon: Bom trabalho. Agora some daqui.  
-`07:14.1` **SOM** 3 bipe(s) do mod, mais à esquerda  
-`07:17.4` **TELA** objetivo: Entre no ~b~seu carro~s~.  
-`07:17.5` **MOD** Entre no seu carro.  
-`07:17.5` **JOGADOR** ouviu o objetivo "Entre no seu carro." e decide: ir até o veículo com o piloto e apertar F perto dele.  
-`07:17.7` **SOM** 2 bipe(s) do mod, mais à esquerda  
-`07:19.0` **JOGADOR** aperta NumPad Mais (escolher o marcador do objetivo).  
-`07:19.0` **SOM** 1 bipe(s) do mod, mais à direita  
-`07:19.0` **MOD** Buffalo, 18 metros a sudeste, atrás. 1 de 1, waypoint marcado.  
-`07:19.0` **MOD** Buffalo, 18 metros, atrás. Ande com S. Pra entrar, chegue perto e aperte F.  
-`07:19.5` **SOM** 17 bipe(s) do mod  
-`07:25.1` **SOM** 7 bipe(s) do mod  
-`07:27.0` **JOGADOR** aperta NumPad asterisco (ligar o piloto até o marcador).  
-`07:27.0` **JOGO** o mod mandou o personagem: ir a pé até (-15, -1090)  
-`07:27.0` **MOD** Andando até o waypoint. 18 metros, a sudeste. Pra assumir o controle, ande.  
-`07:27.2` **SOM** 1 bipe(s) do mod  
-`07:27.5` **JOGO** o mod mandou o personagem: ir a pé até (-15, -1090)  
-`07:27.6` **SOM** 16 bipe(s) do mod  
-`07:33.0` **SOM** 14 bipe(s) do mod  
-`07:35.5` **JOGO** o jogador chegou ao waypoint, e o jogo apagou ele.  
-`07:35.5` **SOM** 7 bipe(s) do mod  
-`07:36.1` **MOD** Você chegou em Buffalo. *(cortada)*  
-`07:36.2` **SOM** 3 bipe(s) do mod  
-`07:37.0` **MOD** Chegou ao destino. Você está no controle.  
-`07:37.0` **SOM** 3 bipe(s) do mod  
-`07:39.5` **JOGADOR** aperta F (entrar no veículo) (o piloto chegou perto do veículo: aperta F pra entrar (o mod disse a tecla F)).  
-`07:39.7` **SOM** 2 bipe(s) do mod  
-`07:41.0` **JOGO** entrou no veículo: Buffalo do Franklin  
+`06:45.2` **SOM** 2 bipe(s) do mod, mais à esquerda  
+`06:45.4` **MOD** Piloto automático desligado. Você saiu do banco do motorista.  
+`06:45.5` **SOM** 2 bipe(s) do mod, mais à esquerda  
+`06:45.7` **TELA** legenda: Simeon: Bom trabalho. Agora some daqui.  
+`06:45.7` **MOD** Simeon: Bom trabalho. Agora some daqui.  
+`06:45.8` **SOM** 3 bipe(s) do mod, mais à esquerda  
+`06:49.2` **TELA** objetivo: Entre no ~b~seu carro~s~.  
+`06:49.3` **MOD** Objetivo agora: Entre no seu carro.  
+`06:49.3` **JOGADOR** ouviu o objetivo "Entre no seu carro." e decide: ir até o veículo com o piloto e apertar F perto dele.  
+`06:49.5` **SOM** 2 bipe(s) do mod, mais à esquerda  
+`06:50.8` **JOGO** o mod mandou o personagem: ir a pé até (-15, -1090)  
+`06:50.8` **MOD** Buffalo, 18 metros, atrás. Ande com S. Pra entrar, chegue perto e aperte F. Siga o bipe.  
+`06:50.8` **MOD** Andando até o objetivo. 18 metros, a sudeste. Pra assumir o controle, ande.  
+`06:50.8` **SOM** 15 bipe(s) do mod  
+`06:56.2` **SOM** 24 bipe(s) do mod  
+`07:00.2` **MOD** Você chegou em Buffalo.  
+`07:00.3` **SOM** 7 bipe(s) do mod  
+`07:01.7` **JOGADOR** o piloto já está indo pro objetivo novo: só espera.  
+`07:01.8` **SOM** 4 bipe(s) do mod  
+`07:02.4` **MOD** Chegou ao destino. Você está no controle.  
+`07:03.5` **SOM** 2 bipe(s) do mod  
+`07:04.9` **JOGADOR** aperta F (entrar no veículo) (o piloto chegou perto do veículo: aperta F pra entrar (o mod disse a tecla F)).  
+`07:06.0` **SOM** 1 bipe(s) do mod  
+`07:06.4` **JOGO** entrou no veículo: Buffalo do Franklin  
 
-> **Etapa cumprida** em 27,7 s.
+> **Etapa cumprida** em 21,3 s.
 
 ### Ir pra casa do Franklin
 
-`07:41.5` **TELA** objetivo: Vá pra ~y~casa do Franklin~s~.  
-`07:41.6` **MOD** Vá pra casa do Franklin.  
-`07:41.6` **JOGADOR** ouviu o objetivo "Vá pra casa do Franklin." e decide: escolher o marcador do objetivo com NumPad Mais e ir com o piloto (NumPad asterisco).  
-`07:43.1` **JOGADOR** aperta NumPad Mais (escolher o marcador do objetivo).  
-`07:43.1` **SOM** 1 bipe(s) do mod  
-`07:43.1` **MOD** Marcador amarelo, 352 metros ao sul, à frente. 1 de 1, waypoint marcado.  
-`07:43.1` **MOD** Marcador amarelo, 352 metros, à frente. Acelere com W.  
-`07:44.1` **SOM** 6 bipe(s) do mod  
-`07:50.4` **JOGADOR** aperta NumPad asterisco (ligar o piloto até o marcador).  
-`07:50.4` **JOGO** o mod mandou o personagem: dirigir até (-14, -1442) a 50 km/h  
-`07:50.4` **MOD** Piloto automático indo pro waypoint a 50 quilômetros por hora. 352 metros.  
-`07:50.5` **SOM** 6 bipe(s) do mod  
-`07:56.8` **SOM** 6 bipe(s) do mod  
-`08:03.1` **SOM** 4 bipe(s) do mod  
-`08:06.8` **MOD** Forum Drive  
-`08:07.4` **SOM** 1 bipe(s) do mod  
-`08:08.4` **MOD** Strawberry  
-`08:08.4` **SOM** 6 bipe(s) do mod  
-`08:13.6` **JOGO** o mod mandou o personagem: dirigir até (-14, -1442) a 25 km/h  
-`08:14.0` **SOM** 4 bipe(s) do mod  
-`08:15.7` **JOGO** o jogador chegou ao waypoint, e o jogo apagou ele.  
-`08:15.9` **SOM** 2 bipe(s) do mod  
+`07:06.9` **TELA** objetivo: Vá pra ~y~casa do Franklin~s~.  
+`07:07.0` **MOD** Objetivo agora: Vá pra casa do Franklin.  
+`07:07.0` **JOGADOR** ouviu o objetivo "Vá pra casa do Franklin." e decide: escolher o marcador do objetivo com NumPad Mais e ir com o piloto (NumPad asterisco).  
+`07:08.5` **JOGO** o mod mandou o personagem: dirigir até (-14, -1442) a 50 km/h  
+`07:08.5` **MOD** Marcador amarelo, 352 metros, à frente. Acelere com W. Siga o bipe.  
+`07:08.5` **MOD** Piloto automático indo pro waypoint a 50 quilômetros por hora. 352 metros.  
+`07:08.5` **SOM** 6 bipe(s) do mod  
+`07:14.9` **SOM** 3 bipe(s) do mod  
+`07:17.5` **JOGADOR** o piloto já está indo pro objetivo novo: só espera.  
+`07:18.0` **SOM** 6 bipe(s) do mod  
+`07:24.4` **SOM** 1 bipe(s) do mod  
+`07:25.0` **MOD** Forum Drive  
+`07:25.4` **SOM** 2 bipe(s) do mod  
+`07:26.5` **MOD** Strawberry  
+`07:27.5` **SOM** 5 bipe(s) do mod  
+`07:31.7` **JOGO** o mod mandou o personagem: dirigir até (-14, -1442) a 25 km/h  
+`07:32.1` **SOM** 6 bipe(s) do mod  
 
-> **Etapa cumprida** em 35,4 s.
-`08:16.4` **JOGO** missão concluída (a música de conclusão começa a tocar).  
-`08:16.4` **MOD** O marcador sumiu do mapa. Bipe desligado. *(cortada)*  
-`08:16.6` **MOD** Missão concluída.  
-`08:18.4` **MOD** Chegou ao marcador. Você está no controle.  
+> **Etapa cumprida** em 28,1 s.
+`07:34.5` **JOGO** missão concluída (a música de conclusão começa a tocar).  
+`07:34.6` **MOD** Missão concluída.  
+`07:36.5` **MOD** Chegou ao marcador. Você está no controle.  

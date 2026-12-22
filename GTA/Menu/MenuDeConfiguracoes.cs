@@ -50,6 +50,8 @@ namespace GtaAcessivel
                 valor => Opcoes.Radar.Detalhe = valor, DetalhesDoRadar, TextoDoDetalhe),
             Ligar("Radar só no caminho à frente", () => Opcoes.Radar.SoNaFrente,
                 ligado => Opcoes.Radar.SoNaFrente = ligado),
+            Ligar("Bipe das paredes a pé", () => Opcoes.Radar.BiparParedesAPe,
+                ligado => Opcoes.Radar.BiparParedesAPe = ligado),
             Passos("Alcance do radar a pé", () => Opcoes.Radar.AlcanceAPe,
                 valor => Opcoes.Radar.AlcanceAPe = valor, AlcancesDoRadarEmMetros, TextoDeDistancia.Metros),
             Passos("Volume geral dos bipes", () => Opcoes.VolumeGeralDosTons, valor =>

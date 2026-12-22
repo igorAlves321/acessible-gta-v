@@ -81,10 +81,15 @@ namespace GtaAcessivel
         }
 
         /// <summary>Dentro de uma casa o jogo abre a planta dela, e ali não dá pra marcar destino.</summary>
-        private string ComoUsar() =>
-            !_naPlanta
+        private string ComoUsar()
+        {
+            if (!_naPlanta && !ControlesDoJogador.NoTecladoEMouse())
+                return Texto.De("Mapa da cidade. O analógico esquerdo move o cursor, e A marca o destino.");
+
+            return !_naPlanta
                 ? Texto.De("Mapa da cidade. As setas pulam pelos marcadores, e Enter marca o destino.")
                 : Texto.De("Planta da casa. As setas pulam pelos marcadores. Caps Lock abre o mapa da cidade, onde dá pra marcar destino.");
+        }
 
         /// <summary>O jogo não diz qual dos dois mapas está na tela, então o mod acompanha a tecla.</summary>
         private string LerTrocaDeMapa()

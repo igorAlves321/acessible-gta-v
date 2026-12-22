@@ -2,6 +2,22 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Piloto automático que segue os objetivos: em missão, ligue uma vez e pronto. Ele acha o marcador do objetivo sozinho, para ao chegar e continua quando o objetivo muda, a pé ou de carro. Quando é hora de mirar, ele para. Andar, desligar ou o fim da missão encerram. Opção nova "Continuar no próximo objetivo", no menu Piloto. Configuração nova: `Direcao.PilotoSegueObjetivos`.
+- Em missão, o bipe e o destino passam pro objetivo novo mesmo se você tinha escolhido outro marcador.
+- Marcou um lugar no mapa do jogo, o bipe já guia até ele quando você fecha o mapa, e o piloto vai pra lá. Em cima de um marcador, ele segue o próprio marcador. Em missão, com o bipe no objetivo, ele continua no objetivo.
+- "Próximo marcador" e "Marcador anterior" saíram do menu Comandos. NumPad Mais e NumPad Menos continuam.
+- Mapa com o controle: a instrução diz o analógico e o A, em vez das teclas.
+- No menu Comandos, "Piloto automático" agora é o primeiro item.
+- Piloto a pé dentro de prédio: vai até o ponto exato do marcador. Antes, podia mirar no telhado ou na calçada, e parava a 3 metros, sem pisar no marcador.
+- Radar sem o bipe das paredes a pé: agora, andando, ele só bipa pessoas e veículos. Dentro de um prédio, as paredes bipavam o tempo todo e escondiam o bipe do objetivo. No carro continua igual, e NumPad Barra continua dizendo as paredes. Opção nova "Bipe das paredes a pé", em Configurações, desligada. Configuração nova: `Radar.BiparParedesAPe`.
+- Bipe do alvo mais agudo quanto mais perto, além de mais rápido. Antes, a nota dizia se o alvo estava acima ou abaixo; isso agora só a fala diz. A pé, o lado do som segue a câmera: com o som no meio, é só andar pra frente.
+- "Objetivo agora:" na frente de cada objetivo lido, e Ctrl+NumPad ponto repete o objetivo junto com o lugar.
+- Quando a missão põe o ponto amarelo no mapa e o texto do objetivo não chega (no Prólogo, depois de explodir o cofre), o mod avisa: "Objetivo agora: ir até o ponto amarelo", com o lugar e o bipe.
+- Com parede entre você e o objetivo, o mod diz: "Tem parede no meio, dê a volta. Ou aperte NumPad asterisco, e o piloto leva você." No controle, ele diz o caminho pelo menu do mod.
+- Amigo da missão (o Trevor e o Brad no Prólogo) não é mais chamado de marcador vermelho, nem vira alvo da mira presa.
+- Objetivo de ir até alguém marcado de vermelho ("Vá até o segurança") também liga o bipe.
+- Jogando no controle, o mod diz os gatilhos de mirar e atirar: LT e RT.
+
 - O mod diz com clareza quando atirar e quando não: em "Mire nos reféns", "Só mire, não atire."; num marcado que não é inimigo, "Só atire se o objetivo mandar."; no inimigo, "Segure botão direito do mouse. Quando ouvir "Mira presa", atire com botão esquerdo do mouse." Quando o bipe até o objetivo liga sozinho, ele diz "Siga o bipe." O passo a passo do Prólogo está na ajuda e na página da versão.
 - Mira presa no alvo da missão, ligada pra todo mundo: em missão, segurar o botão de mirar trava a mira mesmo com "Prender a mira no inimigo" desligado. Ela vai primeiro em quem a missão marcou de vermelho, mesmo com outro inimigo mais perto do centro, e em quem está marcado e foge. Sem pessoa pra mirar, trava sozinha no veículo ou objeto marcado, sem precisar do Ctrl+NumPad 9. Se o alvo está atrás de você ou escondido, diz onde: "Alvo fora da mira. Lamar, 15 metros, atrás." Um marcado parado que não é inimigo continua ficando pra depois dos inimigos, porque pode ser um refém. Opção nova "Travar a mira no alvo da missão", no menu Combate. Configuração nova: `Combate.TravarNoAlvoDaMissao`.
 - Passo a passo dos objetivos: depois de dizer onde fica o alvo, o mod diz o que fazer com ele. No que está de vermelho, a tecla de mirar e a de atirar (nas três primeiras vezes; a de atirar não é dita se o alvo não é inimigo, como um refém). No que está de verde, "Pra pegar, chegue em cima." Em missão, o bipe até o alvo liga sozinho, e quando ele some (o dinheiro foi pego) o mod passa pro próximo da mesma cor. O bipe não troca o que você escolheu com NumPad Mais, e dois toques no NumPad ponto desligam. Opção nova "Bipe até o objetivo", no menu Legendas. Configuração nova: `Legendas.BipeAteOObjetivo`.

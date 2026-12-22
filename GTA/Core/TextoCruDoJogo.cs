@@ -35,7 +35,7 @@ namespace GtaAcessivel
         private static readonly Regex OrdemDeMirar =
             new Regex("^(mire|aponte|aim|apunta)\\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
         private static readonly Regex OrdemDeAtirar =
-            new Regex("\\b(atir|mat[ea]|elimin|shoot|fire|kill|dispar)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+            new Regex("\\b(atir|(mate|matem|matar|mata)\\b|elimin|destru|derrub|shoot|fire|kill|destroy|dispar)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
         /// <summary>O objetivo manda mirar e não fala em atirar.</summary>
         public static bool MandaSoMirar(string cru)
@@ -43,6 +43,8 @@ namespace GtaAcessivel
             string texto = Limpar(cru);
             return OrdemDeMirar.IsMatch(texto) && !OrdemDeAtirar.IsMatch(texto);
         }
+
+        public static bool MandaAtirar(string cru) => OrdemDeAtirar.IsMatch(Limpar(cru));
 
         public static bool EhObjetivo(string cru) => !cru.Contains(MarcaDeDialogo) && Cor.IsMatch(cru);
 

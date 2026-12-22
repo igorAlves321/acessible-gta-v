@@ -31,7 +31,7 @@ namespace GtaAcessivel
         {
             Blip marcador = pessoa.AttachedBlip;
             return marcador != null && marcador.Exists() && marcador.Color == BlipColor.Red
-                && !ExibicaoDoMarcador.Escondido(marcador);
+                && !ExibicaoDoMarcador.Escondido(marcador) && !MarcadorDeAmigo.Eh(marcador);
         }
     }
 }

@@ -13,9 +13,9 @@ Já tem o mod? Ele avisa sozinho que saiu esta versão. Pra instalar, no menu do
 
 ## Como jogar o Prólogo
 
-1. **"Mire nos reféns":** segure o botão direito do mouse e **não atire**. O mod diz "Só mire, não atire."
-2. **"Mate o segurança" e "Mate os policiais":** segure o botão direito do mouse, espere ouvir **"Mira presa"** e atire com o botão esquerdo.
-3. **Quando mandar ir a um lugar:** siga o bipe. Ele liga sozinho.
+1. **"Mire nos reféns":** segure o botão direito do mouse (LT no controle) e **não atire**. O mod diz "Só mire, não atire."
+2. **"Mate o segurança" e "Mate os policiais":** segure o botão direito do mouse, espere ouvir **"Mira presa"** e atire com o botão esquerdo (RT no controle).
+3. **Quando mandar ir a um lugar:** siga o bipe, que liga sozinho, ou ligue o piloto automático: NumPad asterisco ou, no controle, R3 e R1 e depois A. Ligue uma vez, e ele continua de um objetivo pro outro.
 
 O zip tem só o mod, sem o Script Hook V nem o Script Hook V .NET, pra quem prefere instalar à mão (o `LEIA-ME.txt` dentro dele explica).
 
