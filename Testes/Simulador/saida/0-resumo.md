@@ -47,8 +47,8 @@ Mod rodando de verdade (o código de GTA/), num GTA de mentira, com um jogador s
 Membros da API e natives que o mod chamou e voltaram com um valor padrão (zero, falso, vazio). O que depende deles não foi testado de verdade.
 
 - `Ped.IsSwimmingUnderWater`: 40025x
-- `Ped.IsInParachuteFreeFall`: 28068x
-- `Ped.ParachuteState`: 20282x
+- `Ped.IsInParachuteFreeFall`: 28171x
+- `Ped.ParachuteState`: 20488x
 - `Ped.IsFalling`: 16245x
 - `Ped.IsRagdoll`: 16245x
 - `Ped.IsSwimming`: 15251x

@@ -91,12 +91,12 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `10:12.2` **JOGADOR** aperta NumPad asterisco (ligar o piloto até o marcador).  
 `10:12.2` **JOGO** o mod mandou o personagem: ir a pé até (-1128, -1542)  
 `10:12.2` **MOD** Andando até o waypoint. 18 metros, ao norte. Pra assumir o controle, ande.  
-`10:12.3` **SOM** 2 bipe(s) do mod, mais à esquerda  
+`10:12.3` **SOM** 1 bipe(s) do mod  
 `10:12.7` **JOGO** o mod mandou o personagem: ir a pé até (-1128, -1542)  
-`10:12.8` **SOM** 19 bipe(s) do mod  
+`10:12.7` **SOM** 16 bipe(s) do mod  
 `10:18.3` **SOM** 11 bipe(s) do mod  
 `10:20.9` **JOGO** o jogador chegou ao waypoint, e o jogo apagou ele.  
-`10:21.1` **SOM** 5 bipe(s) do mod  
+`10:21.1` **SOM** 6 bipe(s) do mod  
 `10:21.6` **MOD** Você chegou em Marcador verde. *(cortada)*  
 `10:22.6` **JOGO** o jogador olhou a garagem 3: a moto não está lá.  
 `10:22.7` **MOD** Chegou ao destino. Você está no controle.  

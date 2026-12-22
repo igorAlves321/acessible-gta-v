@@ -20,11 +20,9 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 
 ### Mirar nos três reféns
 
-`00:14.1` **SOM** 1 bipe(s) do mod, mais à direita  
 `00:14.6` **TELA** objetivo: Mire nos ~r~reféns~s~.  
 `00:14.6` **MOD** Mire nos reféns.  
 `00:14.6` **JOGADOR** ouviu o objetivo "Mire nos reféns." e decide: segurar o botão de mirar (a mira presa vira pra quem está marcado) sem atirar.  
-`00:14.7` **SOM** 3 bipe(s) do mod, mais à direita  
 `00:16.1` **JOGADOR** segura o botão direito do mouse (mirar) (segurar o botão de mirar pra prender a mira no inimigo).  
 `00:16.1` **MOD** 3 marcadores vermelhos. O mais perto: Mulher, 8 metros, à frente pela direita. Ande com W e D.  
 `00:16.1` **MOD** Mira presa. Homem, 9 metros.  
@@ -32,30 +30,27 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `00:16.3` **MOD** Mira solta. *(cortada)*  
 `00:16.4` **MOD** Mira presa. Homem, 8 metros. *(cortada)*  
 `00:16.4` **JOGO** o jogador mirou no refém 1 (2 de 3): ele se tranca na sala dos fundos.  
-`00:16.5` **SOM** 3 bipe(s) do mod, mais à esquerda  
 `00:16.8` **MOD** Mira solta. *(cortada)*  
 `00:16.9` **MOD** Mira presa. Mulher, 8 metros. *(cortada)*  
-`00:16.9` **SOM** 1 bipe(s) do mod, mais à esquerda  
 `00:16.9` **JOGO** o jogador mirou no refém 3 (3 de 3): ele se tranca na sala dos fundos.  
 
 > **Etapa cumprida** em 2,9 s.
 
 ### Detonar a porta do cofre pelo celular
 
-`00:17.0` **SOM** 2 bipe(s) do mod, mais à direita  
+`00:17.0` **SOM** 1 bipe(s) do mod  
 `00:17.3` **MOD** Mira solta. *(cortada)*  
-`00:17.4` **SOM** 1 bipe(s) do mod, mais à direita  
 `00:17.5` **TELA** objetivo: Use o ~g~celular~s~ pra detonar a carga.  
 `00:17.5` **TELA** ajuda: Aperte ~INPUT_CELLPHONE_UP~ pra pegar o celular.  
 `00:17.5` **MOD** Use o celular pra detonar a carga.  
 `00:17.5` **JOGADOR** ouviu o objetivo "Use o celular pra detonar a carga." e decide: esperar a ajuda dizer a tecla.  
-`00:17.5` **SOM** 2 bipe(s) do mod, mais à direita  
+`00:17.6` **SOM** 1 bipe(s) do mod  
 `00:17.8` **MOD** Aperte seta pra cima pra pegar o celular.  
-`00:18.9` **SOM** 1 bipe(s) do mod, mais à direita  
+`00:18.3` **SOM** 2 bipe(s) do mod  
 `00:19.0` **JOGADOR** aperta a seta pra cima (celular) (a ajuda do jogo, lida pelo mod, mandou apertar seta pra cima).  
 `00:19.0` **JOGO** o celular abriu; a ajuda muda pra tecla de ligar.  
 `00:19.1` **MOD** Aperte Enter pra ligar pro Detonar.  
-`00:20.1` **SOM** 1 bipe(s) do mod, mais à direita  
+`00:19.6` **SOM** 1 bipe(s) do mod  
 `00:20.3` **JOGADOR** aperta Enter (no celular) (a ajuda do jogo, lida pelo mod, mandou apertar Enter).  
 `00:20.3` **JOGO** a carga explodiu a porta do cofre.  
 
@@ -63,25 +58,26 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 
 ### Entrar no cofre
 
+`00:20.8` **SOM** 1 bipe(s) do mod  
 `00:20.8` **TELA** objetivo: Vá até o ~y~cofre~s~.  
 `00:20.9` **MOD** Vá até o cofre.  
 `00:20.9` **JOGADOR** ouviu o objetivo "Vá até o cofre." e decide: escolher o marcador do objetivo com NumPad Mais e ir com o piloto (NumPad asterisco).  
-`00:21.4` **SOM** 1 bipe(s) do mod, mais à direita  
+`00:22.1` **SOM** 1 bipe(s) do mod  
 `00:22.5` **JOGADOR** aperta NumPad Mais (escolher o marcador do objetivo).  
 `00:22.5` **SOM** 1 bipe(s) do mod, mais à esquerda  
 `00:22.5` **MOD** Marcador amarelo, 16 metros ao norte, à frente pela esquerda. 1 de 1, waypoint marcado.  
 `00:22.5` **MOD** Marcador amarelo, 16 metros, à frente pela esquerda. Ande com W e A.  
-`00:22.6` **SOM** 18 bipe(s) do mod  
-`00:28.0` **SOM** 12 bipe(s) do mod  
+`00:22.9` **SOM** 18 bipe(s) do mod, mais à esquerda  
+`00:28.3` **SOM** 11 bipe(s) do mod, mais à esquerda  
 `00:31.4` **JOGADOR** aperta NumPad asterisco (ligar o piloto até o marcador).  
 `00:31.4` **JOGO** o mod mandou o personagem: ir a pé até (5310, -5184)  
 `00:31.4` **MOD** Andando até o waypoint. 16 metros, ao norte. Pra assumir o controle, ande.  
-`00:31.5` **SOM** 2 bipe(s) do mod, mais à direita  
+`00:31.6` **SOM** 1 bipe(s) do mod  
 `00:31.9` **JOGO** o mod mandou o personagem: ir a pé até (5310, -5184)  
-`00:32.0` **SOM** 32 bipe(s) do mod  
-`00:37.1` **SOM** 10 bipe(s) do mod  
+`00:32.0` **SOM** 30 bipe(s) do mod  
+`00:37.1` **SOM** 9 bipe(s) do mod  
 `00:38.8` **JOGO** o jogador chegou ao waypoint, e o jogo apagou ele.  
-`00:39.0` **SOM** 5 bipe(s) do mod  
+`00:38.9` **SOM** 6 bipe(s) do mod  
 `00:39.4` **MOD** Você chegou em Marcador amarelo. *(cortada)*  
 `00:40.3` **MOD** Chegou ao destino. Você está no controle.  
 `00:46.8` **JOGADOR** aperta Ctrl+NumPad ponto (conferir se chegou mesmo no alvo).  
@@ -254,7 +250,7 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `02:34.4` **JOGADOR** aperta NumPad asterisco (ligar o piloto até o marcador).  
 `02:34.4` **JOGO** o mod mandou o personagem: dirigir até (5760, -5550) a 50 km/h  
 `02:34.4` **MOD** Piloto automático indo pro waypoint a 50 quilômetros por hora. 608 metros.  
-`02:35.4` **SOM** 11 bipe(s) do mod, mais à direita  
+`02:35.4` **SOM** 6 bipe(s) do mod  
 `02:41.7` **SOM** 6 bipe(s) do mod  
 `02:48.1` **SOM** 1 bipe(s) do mod  
 `02:49.0` **MOD** Estrada de Ludendorff  
@@ -291,10 +287,9 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `03:25.4` **JOGO** matou: policial da emboscada 4  
 `03:25.5` **MOD** Alvo morto.  
 `03:25.9` **MOD** Mira presa. Homem, 40 metros.  
-`03:26.1` **SOM** 2 bipe(s) do mod  
+`03:26.7` **SOM** 1 bipe(s) do mod, mais à esquerda  
 `03:26.8` **MOD** 4 inimigos. Homem, 35 metros, à frente pela esquerda. *(cortada)*  
 `03:26.9` **JOGO** matou: policial da emboscada 5  
-`03:26.9` **SOM** 1 bipe(s) do mod, mais à direita  
 `03:26.9` **MOD** Alvo morto.  
 `03:27.1` **SOM** 1 bipe(s) do mod, mais à esquerda  
 `03:27.2` **JOGO** tiro sem acertar ninguém  
