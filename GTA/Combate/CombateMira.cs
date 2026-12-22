@@ -20,6 +20,7 @@ namespace GtaAcessivel
 
         private void TickMira()
         {
+            TirarAmigoDaMiraDoJogo();
             SegurarMira();
             SegurarBotaoDeMirar();
 
@@ -75,7 +76,8 @@ namespace GtaAcessivel
 
         private void SegurarMiraEmPessoa()
         {
-            switch (_miraPresa.Atualizar(Game.Player.Character, AlvosDaMiraEmPessoas(), VemPrimeiroNaMira, TemAmigoColado, Game.GameTime))
+            switch (_miraPresa.Atualizar(Game.Player.Character, AlvosDaMiraEmPessoas(), VemPrimeiroNaMira,
+                LinhaDeTiroLivre, TemAmigoColado, PilotoCuidaDaMira(), Game.GameTime))
             {
                 case MudancaDaMira.Prendeu:
                     // O mouse ainda pode estar andando de quando o jogador procurava o alvo.

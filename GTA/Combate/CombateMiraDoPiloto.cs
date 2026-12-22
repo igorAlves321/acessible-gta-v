@@ -7,7 +7,7 @@ namespace GtaAcessivel
 {
     /// <summary>
     /// Com o piloto a pé ligado, a mira é do mod e o gatilho é do jogador. Andando, o piloto
-    /// vai mirando no inimigo que a mira presa escolheu. Parado, esperando o próximo objetivo
+    /// corre, e só levanta a arma pro inimigo que a mira presa escolheu enquanto o jogador atira. Parado, esperando o próximo objetivo
     /// ou com ordem de atirar, o mod segura o botão de mirar.
     /// </summary>
     public partial class ModPrincipal
@@ -25,11 +25,12 @@ namespace GtaAcessivel
             Alvo = AlvoDoPilotoAPe,
             Atirando = PilotoPodeAtirar,
             EmPerigo = EmPerigoAPe,
+            Furtivo = () => Furtivo(Game.Player.Character),
         };
 
         /// <summary>O piloto levou até um objetivo e espera o próximo, a missão mandou atirar, ou ele está numa proteção.</summary>
         private bool PilotoNaEspera => !_pilotoLigado
-            && (_seguirDepoisDaProtecao || (_pilotoEsperaObjetivo && Game.IsMissionActive));
+            && (_seguirDepoisDaProtecao || _seguraPosicao || (_pilotoEsperaObjetivo && Game.IsMissionActive));
 
         /// <summary>A mira é do mod agora: o piloto a pé está ligado e tem em quem mirar.</summary>
         private bool PilotoCuidaDaMira()

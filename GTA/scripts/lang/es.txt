@@ -2770,3 +2770,4 @@ Cheguei na proteção.=Llegué a la cobertura.
 Não achei caminho até a proteção.=No encontré camino hasta la cobertura.
 Protegido.=A cubierto.
 Se proteger sozinho com o piloto=Cubrirse solo con el piloto
+Inimigo perto, parei.=Enemigo cerca, me detuve.

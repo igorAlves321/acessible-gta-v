@@ -273,6 +273,7 @@ namespace GtaAcessivel
             Log.Info("Encerrando o GTA Acessível.");
             Limpeza.Tentar("a pausa do mundo", _mundo.Soltar);
             EncerrarPiloto();
+            Limpeza.Tentar("a mira em amigo", DevolverMiraEmAmigo);
             Limpeza.Tentar("a tela do celular", SoltarTelaDoCelular);
             EncerrarFuncoes();
             EncerrarExtras();

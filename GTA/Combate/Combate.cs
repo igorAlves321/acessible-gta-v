@@ -23,6 +23,7 @@ namespace GtaAcessivel
             new ParteDoTick("no combate: mira", TickMira),
             new ParteDoTick("no combate: cobertura", TickCobertura),
             new ParteDoTick("no combate: piloto se protegendo", TickProtecaoDoPiloto),
+            new ParteDoTick("no combate: distância do piloto", TickDistanciaDoPiloto),
             new ParteDoTick("no combate: som de acerto", TickRetornoDeTiro),
             new ParteDoTick("no combate: munição", TickMunicao),
             new ParteDoTick("no combate: inclinação da mira", TickInclinacaoDaMira),

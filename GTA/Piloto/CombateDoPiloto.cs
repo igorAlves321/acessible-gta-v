@@ -14,5 +14,8 @@ namespace GtaAcessivel
 
         /// <summary>Tem gente atacando: andar devagar é levar tiro.</summary>
         public Func<bool> EmPerigo { get; set; }
+
+        /// <summary>Agachado pra não ser ouvido: correr estragaria.</summary>
+        public Func<bool> Furtivo { get; set; }
     }
 }

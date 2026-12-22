@@ -19,7 +19,12 @@ namespace GtaAcessivel
         // HUD_COLOUR_RED: o jogo desenha como inimigo, então matar é o que ele quer.
         private const int VermelhoNaTela = 6;
 
-        private const int EntreAvisosDeTiroTravadoMs = 2500;
+        // No meio do tiroteio o amigo passa na frente toda hora: só vale avisar quando ele fica.
+        private const int EntreAvisosDeTiroTravadoMs = 8000;
+        private const int TiroTravadoHaMs = 1000;
+        private const int FolgaDoTiroTravadoMs = 300;
+
+        private const int IntervaloDaTravaDoJogoMs = 500;
 
         // A câmera leva alguns frames pra chegar no alvo; passando disso, a cena não deixa o mod virar ela.
         private const int CameraNaoObedeceMs = 1000;
@@ -30,6 +35,12 @@ namespace GtaAcessivel
         private const int EntreAnotacoesDaMiraMs = 5000;
 
         private int _avisouTiroTravadoEm = -EntreAvisosDeTiroTravadoMs;
+        private int _tiroTravadoDesde;
+        private int _tiroTravadoEm = -FolgaDoTiroTravadoMs;
+        private readonly Intervalo _checagemDaTravaDoJogo = new Intervalo(IntervaloDaTravaDoJogoMs);
+
+        /// <summary>O personagem que está sem poder mirar em amigo, ou null.</summary>
+        private Ped _semMirarEmAmigo;
         private readonly Persistencia _cameraTeimosa = new Persistencia();
         private readonly Intervalo _ladoDaMira = new Intervalo(EntreLadosDaMiraMs);
         private readonly Persistencia _miraSemPrender = new Persistencia();
@@ -53,13 +64,48 @@ namespace GtaAcessivel
         private void AvisarTiroSegurado(Ped amigo)
         {
             int agora = Game.GameTime;
-            if (agora - _avisouTiroTravadoEm < EntreAvisosDeTiroTravadoMs)
+            if (agora - _tiroTravadoEm > FolgaDoTiroTravadoMs)
+                _tiroTravadoDesde = agora;
+            _tiroTravadoEm = agora;
+            if (agora - _tiroTravadoDesde < TiroTravadoHaMs || agora - _avisouTiroTravadoEm < EntreAvisosDeTiroTravadoMs)
                 return;
 
             _avisouTiroTravadoEm = agora;
             Log.Info("Mira: tiro segurado, amigo na mira.");
-            Fala.Pedir(Texto.De("{0} está na mira. Segurei o tiro.", QuemEPessoa(amigo)), PrioridadeDaFala.Critica);
+            Fala.Pedir(Texto.De("{0} está na mira. Segurei o tiro.", QuemEPessoa(amigo)));
         }
+
+        /// <summary>
+        /// No controle, LT gruda sozinho em quem estiver mais perto, e no tiroteio era o amigo.
+        /// Com inimigo por perto, o jogo deixa de mirar em amigo; depois, volta ao normal.
+        /// </summary>
+        private void TirarAmigoDaMiraDoJogo()
+        {
+            if (!_checagemDaTravaDoJogo.Passou(Game.GameTime))
+                return;
+
+            Ped eu = Game.Player.Character;
+            bool quer = _config.Combate.NaoAtirarEmAmigo && Game.IsMissionActive && InimigosVivos().Count > 0;
+            if (_semMirarEmAmigo != null && (!quer || _semMirarEmAmigo != eu))
+                DevolverMiraEmAmigo();
+            if (!quer || _semMirarEmAmigo != null)
+                return;
+
+            _semMirarEmAmigo = eu;
+            Function.Call(Hash.SET_CAN_ATTACK_FRIENDLY, eu, false, false);
+        }
+
+        private void DevolverMiraEmAmigo()
+        {
+            if (_semMirarEmAmigo != null && _semMirarEmAmigo.Exists())
+                Function.Call(Hash.SET_CAN_ATTACK_FRIENDLY, _semMirarEmAmigo, true, false);
+            _semMirarEmAmigo = null;
+        }
+
+        /// <summary>O tiro chega no alvo sem pegar num amigo. Com o amigo colado nele, a mira vai na cabeça.</summary>
+        private bool LinhaDeTiroLivre(Ped alvo) =>
+            !_config.Combate.NaoAtirarEmAmigo || !Game.IsMissionActive
+            || AmigoNaFrente(Corpo.Peito(alvo)) == null || TemAmigoColado(alvo);
 
         /// <summary>
         /// Alguém que a missão não quer morto: um companheiro ou um dos três personagens. Quem

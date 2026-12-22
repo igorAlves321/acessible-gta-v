@@ -2693,3 +2693,4 @@ Cheguei na proteção.=I reached the cover.
 Não achei caminho até a proteção.=I found no path to the cover.
 Protegido.=In cover.
 Se proteger sozinho com o piloto=Take cover by itself with the autopilot
+Inimigo perto, parei.=Enemy close, I stopped.

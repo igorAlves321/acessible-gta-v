@@ -26,6 +26,9 @@ namespace GtaAcessivel
         /// <summary>De 0 a 100. O jogador não mira sozinho aqui, então o tiro dele tem que valer.</summary>
         private const int PontariaDoPiloto = 90;
 
+        /// <summary>Tiros curtos seguidos não podem baixar e erguer a arma a cada um.</summary>
+        private const int ArmaErguidaDepoisDoTiroMs = 600;
+
         private const float RaioDeChegada = 3f;
 
         /// <summary>Marcador de missão tem que ser pisado.</summary>
@@ -69,7 +72,9 @@ namespace GtaAcessivel
         private bool _emPerigo;
         private int _pontariaDeAntes = SemPontariaGuardada;
         private bool _exato;
-        private bool _correndo;
+        private bool _correndo = true;
+        private bool _furtivo;
+        private int _atirouEm = -ArmaErguidaDepoisDoTiroMs;
         private Vector3 _waypoint;
         private Vector3 _alvo;
         private bool _alvoAcertado;
@@ -83,7 +88,7 @@ namespace GtaAcessivel
             _combate = combate;
         }
 
-        private float Ritmo => _emPerigo ? RitmoFugindo : _correndo ? RitmoCorrendo : RitmoAndando;
+        private float Ritmo => _furtivo ? RitmoAndando : _emPerigo ? RitmoFugindo : _correndo ? RitmoCorrendo : RitmoAndando;
 
         public override bool Serve(Vehicle veiculo) => veiculo == null;
 
@@ -122,7 +127,7 @@ namespace GtaAcessivel
 
         protected virtual string FalaDaPartida(string ateLa)
         {
-            bool correndo = _correndo || _emPerigo;
+            bool correndo = Ritmo > RitmoAndando;
             if (_exato)
             {
                 return correndo
@@ -188,9 +193,19 @@ namespace GtaAcessivel
         {
             Ped alvo = _combate.Alvo();
             bool atirando = alvo != null && _combate.Atirando();
+            if (atirando)
+                _atirouEm = Game.GameTime;
+
+            // Com a arma erguida o personagem vai bem mais devagar: sem atirar, é melhor correr.
+            if (Game.GameTime - _atirouEm >= ArmaErguidaDepoisDoTiroMs)
+                alvo = null;
+
             bool emPerigo = _combate.EmPerigo();
-            if (alvo == _alvoDaMira && atirando == _atirando && emPerigo == _emPerigo)
+            bool furtivo = _combate.Furtivo();
+            if (alvo == _alvoDaMira && atirando == _atirando && emPerigo == _emPerigo && furtivo == _furtivo)
                 return false;
+
+            _furtivo = furtivo;
 
             _alvoDaMira = alvo;
             _atirando = atirando;

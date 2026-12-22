@@ -12,7 +12,7 @@ namespace GtaAcessivel
     public partial class ModPrincipal
     {
         /// <summary>Com menos vida que isso, levando tiro, vale largar o caminho.</summary>
-        private const float VidaPraLargarOCaminho = 0.7f;
+        private const float VidaPraLargarOCaminho = 0.85f;
 
         private const int FeridoHaPoucoMs = 5000;
         private const int EsperaPraSeProtegerMs = 700;
@@ -21,7 +21,7 @@ namespace GtaAcessivel
 
         // Entre uma proteção e a próxima. Andando é mais, pra ele avançar de verdade.
         private const int EntreProtecoesParadoMs = 8000;
-        private const int EntreProtecoesAndandoMs = 20000;
+        private const int EntreProtecoesAndandoMs = 10000;
 
         /// <summary>Dali já dá pra encostar sem andar.</summary>
         private const float ColadoNaProtecaoM = 1.5f;
@@ -168,6 +168,11 @@ namespace GtaAcessivel
 
             _seguirDepoisDaProtecao = false;
             _protecaoLiberadaEm = agora + EntreProtecoesAndandoMs;
+            RetomarCaminho();
+        }
+
+        private void RetomarCaminho()
+        {
             if (ObjetivoEhMirar())
                 return;
 
@@ -179,7 +184,7 @@ namespace GtaAcessivel
         /// <summary>O jogador assumiu o controle com o piloto esperando na proteção.</summary>
         private void SoltarPilotoNaProtecao()
         {
-            _seguirDepoisDaProtecao = _protegidoPeloPiloto = false;
+            _seguirDepoisDaProtecao = _protegidoPeloPiloto = _seguraPosicao = false;
             _pilotoEsperaObjetivo = false;
             Fala.Pedir(Texto.De("Piloto desligado. Você está no controle."));
         }

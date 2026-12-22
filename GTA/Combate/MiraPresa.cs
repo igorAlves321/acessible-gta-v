@@ -29,6 +29,7 @@ namespace GtaAcessivel
     {
         // Quem está atrás da câmera não é alvo: virar de costas sozinho desorienta.
         private const float AnguloMaximo = 90f; // graus
+        private const float QualquerAngulo = 180f; // graus
         private const int CandidatosPorBusca = 5;
 
         /// <summary>Com a parte escolhida atrás de um carro, a primeira destas que aparecer: o peito é mais fácil de acertar.</summary>
@@ -38,7 +39,15 @@ namespace GtaAcessivel
         private const int ToleranciaSemVisaoMs = 500;
         private const int PausaDepoisDaMorteMs = 400;
 
+        /// <summary>O alvo da missão conta como se estivesse na metade da distância.</summary>
+        private const float VantagemDoAlvoDaMissao = 0.5f;
+
+        // Trocar de alvo no meio só por um bem mais perto: senão a mira ficaria pulando.
+        private const int IntervaloDaTrocaMs = 500;
+        private const float BemMaisPerto = 0.6f;
+
         private readonly Intervalo _checagemDaVisao = new Intervalo(IntervaloDaVisaoMs);
+        private readonly Intervalo _checagemDaTroca = new Intervalo(IntervaloDaTrocaMs);
         private Bone _osso = Bone.SkelSpine3;
         private int _escolhida = ParteDoCorpo.Peito;
         private int _mirada = ParteDoCorpo.Peito;
@@ -84,10 +93,12 @@ namespace GtaAcessivel
         }
 
         /// <summary>Chame a cada frame enquanto o jogador mira: a câmera precisa do ajuste em todos.</summary>
-        /// <param name="vemPrimeiro">Quem é escolhido antes dos outros, mesmo mais longe do centro.</param>
+        /// <param name="vemPrimeiro">Quem a missão quer: ganha de outro um pouco mais perto.</param>
+        /// <param name="linhaLivre">Se o tiro chega nele sem pegar num amigo.</param>
         /// <param name="temAmigoColado">Se um amigo cobre o corpo do alvo.</param>
+        /// <param name="tambemAtras">Vale quem está atrás da câmera: o piloto cuida da mira.</param>
         public MudancaDaMira Atualizar(Ped jogador, IEnumerable<Ped> inimigos, Func<Ped, bool> vemPrimeiro,
-            Func<Ped, bool> temAmigoColado, int agora)
+            Func<Ped, bool> linhaLivre, Func<Ped, bool> temAmigoColado, bool tambemAtras, int agora)
         {
             if (Alvo != null && Alvo.IsDead)
             {
@@ -101,7 +112,13 @@ namespace GtaAcessivel
                 // A cada checagem: o amigo pode se soltar.
                 if (Alvo != null)
                     SoACabeca = temAmigoColado(Alvo);
-                mudanca = Alvo == null ? Procurar(jogador, inimigos, vemPrimeiro, agora) : ConferirAlvo(jogador, inimigos, agora);
+                
+                float angulo = tambemAtras ? QualquerAngulo : AnguloMaximo;
+                Func<Ped> melhor = () => Melhor(jogador, inimigos, vemPrimeiro, linhaLivre, angulo);
+                mudanca = Alvo == null ? Procurar(melhor, agora) : ConferirAlvo(jogador, inimigos, agora);
+                if (Alvo != null && mudanca == MudancaDaMira.Nenhuma && _checagemDaTroca.Passou(agora)
+                    && TrocarPorMelhor(jogador, melhor, linhaLivre, agora))
+                    mudanca = MudancaDaMira.Prendeu;
                 if (mudanca == MudancaDaMira.Prendeu && temAmigoColado(Alvo))
                 {
                     SoACabeca = true;
@@ -114,27 +131,53 @@ namespace GtaAcessivel
             return mudanca;
         }
 
-        private MudancaDaMira Procurar(Ped jogador, IEnumerable<Ped> inimigos, Func<Ped, bool> vemPrimeiro, int agora)
+        private MudancaDaMira Procurar(Func<Ped> melhor, int agora)
         {
             if (agora < _podeProcurarEm)
                 return MudancaDaMira.Nenhuma;
 
-            // Linha de visão é cara: só os mais perto do centro passam por ela.
-            Alvo = inimigos
-                .Select(inimigo => new { Pessoa = inimigo, Angulo = AnguloDoCentro(inimigo) })
-                .Where(candidato => candidato.Angulo <= AnguloMaximo)
-                .OrderBy(candidato => vemPrimeiro(candidato.Pessoa) ? 0 : 1)
-                .ThenBy(candidato => candidato.Angulo)
-                .Take(CandidatosPorBusca)
-                .Select(candidato => candidato.Pessoa)
-                .FirstOrDefault(pessoa => AcharParteVisivel(jogador, pessoa));
-
+            Alvo = melhor();
             if (Alvo == null)
                 return MudancaDaMira.Nenhuma;
 
             _vistoEm = agora;
             return MudancaDaMira.Prendeu;
         }
+
+        /// <summary>O mais perto do jogador que ele enxerga e em quem dá pra atirar sem pegar num amigo, ou null.</summary>
+        private Ped Melhor(Ped jogador, IEnumerable<Ped> inimigos, Func<Ped, bool> vemPrimeiro,
+            Func<Ped, bool> linhaLivre, float anguloMaximo)
+        {
+            // Linha de visão é cara: só os mais perto passam por ela.
+            return inimigos
+                .Where(inimigo => AnguloDoCentro(inimigo) <= anguloMaximo)
+                .OrderBy(inimigo => Distancia(jogador, inimigo) * (vemPrimeiro(inimigo) ? VantagemDoAlvoDaMissao : 1f))
+                .Take(CandidatosPorBusca)
+                .FirstOrDefault(pessoa => AcharParteVisivel(jogador, pessoa) && linhaLivre(pessoa));
+        }
+
+        /// <summary>Larga o alvo por outro bem mais perto, ou quando um amigo entrou na frente deste. True se trocou.</summary>
+        private bool TrocarPorMelhor(Ped jogador, Func<Ped> melhor, Func<Ped, bool> linhaLivre, int agora)
+        {
+            bool soACabeca = SoACabeca;
+            SoACabeca = false;
+            Ped outro = melhor();
+            bool troca = outro != null && outro != Alvo
+                && (Distancia(jogador, outro) < Distancia(jogador, Alvo) * BemMaisPerto || !linhaLivre(Alvo));
+            if (troca)
+            {
+                Alvo = outro;
+                _vistoEm = agora;
+                return true;
+            }
+
+            // A busca mexeu na parte mirada: volta pra deste alvo.
+            SoACabeca = soACabeca;
+            AcharParteVisivel(jogador, Alvo);
+            return false;
+        }
+
+        private static float Distancia(Ped jogador, Ped pessoa) => jogador.Position.DistanceTo(pessoa.Position);
 
         private MudancaDaMira ConferirAlvo(Ped jogador, IEnumerable<Ped> inimigos, int agora)
         {

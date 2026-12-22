@@ -2,8 +2,13 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Piloto a pé: agora corre sempre, e só levanta a arma enquanto você atira. Antes, ir mirando deixava ele devagar no meio dos tiros.
+- Piloto a pé: quando o destino é o próprio inimigo, para a 25 metros e diz "Inimigo perto, parei.", em vez de ir até encostar nele. Avança quando não tem mais ninguém à vista, ou depois de 30 segundos.
+- Piloto a pé: procura proteção mais cedo, com a vida abaixo de 85%, e de novo depois de 10 segundos.
+- Mira presa: vai no inimigo mais perto, e não no mais perto do centro da tela. Pula quem está atrás de um amigo e troca de alvo quando aparece um bem mais perto.
+- No controle, com inimigo por perto na missão, LT não gruda mais em amigo. O aviso de tiro segurado só sai quando o amigo fica na frente por 1 segundo.
 - Piloto a pé: com inimigo por perto ou levando tiro, ele corre em vez de andar.
-- Piloto a pé: se protege sozinho na luta. Parado, vai pra proteção mais perto; andando, só quando leva tiro e a vida cai de 70%, e depois segue o caminho. Opção "Se proteger sozinho com o piloto", no menu Combate. Configuração nova: `Combate.ProtegerNoPiloto`.
+- Piloto a pé: se protege sozinho na luta. Parado, vai pra proteção mais perto; andando, só quando leva tiro e a vida cai, e depois segue o caminho. Opção "Se proteger sozinho com o piloto", no menu Combate. Configuração nova: `Combate.ProtegerNoPiloto`.
 - Piloto a pé: a mira vai sozinha pros inimigos, andando ou parado, e você só atira. Quando o objetivo é atirar, ligar o piloto liga só a mira. Opção "Mirar sozinho com o piloto", no menu Combate. Configuração nova: `Combate.MirarNoPiloto`.
 - Se proteger sozinho: quando a missão manda se proteger e você fica parado, o mod vai até o ponto amarelo e encosta na proteção, sem abrir menu. Vale também parado no ponto quando a missão não anda e o mod não sabe o objetivo. Andar devolve o controle. Opção "Se proteger sozinho na missão", no menu Combate. Configuração nova: `Combate.ProtegerSozinho`. Item novo "Se proteger" no menu Comandos, que faz isso a qualquer hora. Se você já está no ponto e a missão não anda, o piloto lembra desse item.
 - Jogando no controle, as ajudas do jogo dizem o botão: "Pressione RB para se proteger", em vez de "uma tecla". Vale também pra entrar no carro, mirar, atirar e os menus de loja.

@@ -55,7 +55,7 @@ namespace GtaAcessivel
 
             if (_pilotoLigado)
                 PedirPraDesligarPiloto();
-            else if (_seguirDepoisDaProtecao)
+            else if (_seguirDepoisDaProtecao || _seguraPosicao)
                 SoltarPilotoNaProtecao();
             else
             {

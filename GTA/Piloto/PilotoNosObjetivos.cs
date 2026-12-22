@@ -46,7 +46,8 @@ namespace GtaAcessivel
         /// <summary>O objetivo mudou: se o piloto levou até o anterior, leva até este também.</summary>
         private void ContinuarProObjetivo(Blip alvo)
         {
-            if (!VaiContinuarProObjetivo())
+            // Segurando a posição, ele avança sozinho quando der, já pro alvo novo.
+            if (_seguraPosicao || !VaiContinuarProObjetivo())
                 return;
 
             if (_pilotoLigado)

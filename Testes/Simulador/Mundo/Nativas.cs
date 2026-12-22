@@ -195,7 +195,7 @@ namespace Simulador
                          Hash.SET_DRIVER_RACING_MODIFIER, Hash.SET_PED_KEEP_TASK, Hash.SET_PED_COMBAT_ATTRIBUTES, Hash.SET_PED_COMBAT_RANGE,
                          Hash.SET_PED_COMBAT_MOVEMENT, Hash.STOP_CONTROL_SHAKE, Hash.SET_CONTROL_SHAKE, Hash.PLAY_SOUND_FRONTEND,
                          Hash.REQUEST_COLLISION_AT_COORD, Hash.SET_PED_CAN_BE_TARGETTED_BY_PLAYER, Hash.STOP_FIRE_IN_RANGE,
-                         Hash.STOP_ENTITY_FIRE, Hash.SET_PED_INFINITE_AMMO_CLIP, Hash.SET_PED_FLEE_ATTRIBUTES })
+                         Hash.STOP_ENTITY_FIRE, Hash.SET_CAN_ATTACK_FRIENDLY, Hash.SET_PED_INFINITE_AMMO_CLIP, Hash.SET_PED_FLEE_ATTRIBUTES })
                 N(h, a => null);
 
             // Fogo, incidentes, veículos
