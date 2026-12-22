@@ -6,7 +6,8 @@ namespace GtaAcessivel
     /// <summary>
     /// Audiodescrição das cenas pelos dados do jogo: quando a cena começa, diz quem
     /// aparece, onde e a hora; quando a câmera corta pra outro lugar, diz o lugar
-    /// novo e quem está lá. Não diz o que acontece: isso o jogo não conta.
+    /// novo e quem está lá. Não diz o que acontece: isso o jogo não conta. Numa cena
+    /// com audiodescrição escrita (Audiodescricao.cs), fica quieta: o roteiro já diz quem e onde.
     /// </summary>
     public partial class ModPrincipal
     {
@@ -30,7 +31,7 @@ namespace GtaAcessivel
 
         private void TickDescricaoDeCena()
         {
-            if (!Legendas.DescreverCenas || !Function.Call<bool>(Hash.IS_CUTSCENE_PLAYING))
+            if (!Legendas.DescreverCenas || CenaTemAudiodescricao || !Function.Call<bool>(Hash.IS_CUTSCENE_PLAYING))
             {
                 _cenaDescrita = false;
                 _cenaComecou.Zerar();

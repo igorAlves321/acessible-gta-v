@@ -1,6 +1,6 @@
 namespace GtaAcessivel
 {
-    /// <summary>Menu "Legendas": ligar a leitura, os objetivos, as ajudas, os avisos de fim, a tela de falha e a descrição das cenas, repetir a última linha, dizer onde fica o objetivo e repetir a tela de falha.</summary>
+    /// <summary>Menu "Legendas": ligar a leitura, os objetivos, as ajudas, os avisos de fim, a tela de falha, a descrição e a audiodescrição das cenas, repetir a última linha, dizer onde fica o objetivo e repetir a tela de falha.</summary>
     public partial class ModPrincipal
     {
         private MenuFalado CriarMenuDasLegendas() => new MenuFalado("Legendas",
@@ -42,6 +42,11 @@ namespace GtaAcessivel
             ItemDeMenu.Opcao("Descrever cenas", () => Legendas.DescreverCenas, ligado =>
             {
                 Legendas.DescreverCenas = ligado;
+                _config.Salvar();
+            }),
+            ItemDeMenu.Opcao("Audiodescrição das cenas", () => Legendas.Audiodescrever, ligado =>
+            {
+                Legendas.Audiodescrever = ligado;
                 _config.Salvar();
             }),
             ItemDeMenu.Comando("Repetir a última legenda", RepetirUltimaLegenda),

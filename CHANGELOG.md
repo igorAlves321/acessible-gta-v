@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Audiodescrição das cenas do Prólogo: o mod reconhece a cena pelo nome que ela tem no jogo e, no segundo certo, diz o que acontece na imagem, na primeira pausa das falas dos personagens. Nessas cenas, a descrição pelos dados do jogo fica quieta. Os textos são nossos, em `scripts\GtaAcessivel\cenas\pt.json`, e os tempos ainda são estimados. Opção "Audiodescrição das cenas", no menu Legendas. Configuração nova: `Legendas.Audiodescrever`. Toda cena deixa no log os tempos das falas e dos trechos, pra acertar o arquivo.
 - Piloto a pé: agora corre sempre, e só levanta a arma enquanto você atira. Antes, ir mirando deixava ele devagar no meio dos tiros.
 - Piloto a pé: quando o destino é o próprio inimigo, para a 25 metros e diz "Inimigo perto, parei.", em vez de ir até encostar nele. Avança quando não tem mais ninguém à vista, ou depois de 30 segundos.
 - Piloto a pé: procura proteção mais cedo, com a vida abaixo de 85%, e de novo depois de 10 segundos.

@@ -1,0 +1,77 @@
+{
+  "sobre": [
+    "Audiodescrição das cenas, escrita por nós a partir de guias públicos das missões. Nada aqui é roteiro, fala ou texto da Rockstar.",
+    "nome: o nome interno da cena, o mesmo que o script da missão pede ao jogo (lista pública de nomes: DurtyFree/gta-v-data-dumps, cutsceneNames.json).",
+    "segundo: quando o trecho pode sair, contado do começo da cena. Ele sai na primeira pausa das falas depois disso.",
+    "parte: só em cena terminada em _concat; o trecho espera essa parte da cena começar (a primeira é 0).",
+    "Os tempos do Prólogo são estimados e ainda não foram conferidos no jogo. O log (gtaAcessivel.log) anota, em cada cena, quando começa cada fala e quando cada trecho saiu: é com ele que os tempos são acertados.",
+    "Cena com trechos vazios é só pra aparecer no log com o nome."
+  ],
+  "cenas": [
+    {
+      "nome": "pro_mcs_1",
+      "missao": "Prologue: abertura do assalto",
+      "trechos": [
+        { "segundo": 0, "texto": "Ludendorff, North Yankton, 2004. O escritório de um depósito de carros-fortes." },
+        { "segundo": 2, "texto": "Três homens armados e de máscara invadem: Michael, Trevor e Brad." },
+        { "segundo": 8, "texto": "Os funcionários levantam as mãos. Uma mulher é derrubada no chão." },
+        { "segundo": 18, "texto": "Trevor encosta a arma num segurança e obriga ele a abrir a porta de segurança." },
+        { "segundo": 28, "texto": "Com a porta aberta, Trevor acerta a cabeça do segurança com a arma, e ele cai." }
+      ]
+    },
+    {
+      "nome": "pro_mcs_2",
+      "missao": "Prologue: o dinheiro no cofre",
+      "trechos": [
+        { "segundo": 0, "texto": "Dentro do cofre, com a porta arrombada pela explosão." },
+        { "segundo": 3, "texto": "Michael e Trevor enchem sacolas com maços de dinheiro." }
+      ]
+    },
+    {
+      "nome": "pro_mcs_3_pt1",
+      "missao": "Prologue: o segurança agarra Michael",
+      "trechos": [
+        { "segundo": 0, "texto": "No corredor da saída, um segurança agarra Michael por trás e encosta a arma nele." },
+        { "segundo": 5, "texto": "O segurança arranca a máscara de Michael e olha o rosto dele." },
+        { "segundo": 12, "texto": "Trevor aponta a arma pro segurança." }
+      ]
+    },
+    {
+      "nome": "pro_mcs_5",
+      "missao": "Prologue: o carro da fuga",
+      "trechos": [
+        { "segundo": 0, "texto": "Lá fora, na neve, a caminhonete da fuga espera, com um motorista no volante." },
+        { "segundo": 3, "texto": "Os três entram com as sacolas, e a caminhonete arranca." },
+        { "segundo": 10, "texto": "Uma viatura da polícia emparelha. Trevor atira nela pela janela." },
+        { "segundo": 16, "texto": "Um tiro da viatura acerta a cabeça do motorista." },
+        { "segundo": 20, "texto": "Michael empurra o corpo pra fora e assume o volante." }
+      ]
+    },
+    {
+      "nome": "pro_mcs_6",
+      "missao": "Prologue: o trem e a emboscada",
+      "trechos": [
+        { "segundo": 0, "texto": "A caminhonete cruza a linha do trem. Um trem de carga acerta a traseira, e ela roda até bater." },
+        { "segundo": 8, "texto": "Os três saem do carro destruído e seguem a pé, com as sacolas, perto de uma fazenda." },
+        { "segundo": 18, "texto": "Um tiro vindo de longe acerta Brad, que cai." },
+        { "segundo": 22, "texto": "Michael vai socorrer Brad e também é atingido. Cai do lado dele." },
+        { "segundo": 28, "texto": "Trevor fica sozinho e se abriga. As viaturas da polícia chegam." }
+      ]
+    },
+    {
+      "nome": "pro_mcs_7_concat",
+      "missao": "Prologue: a fuga do Trevor e o enterro",
+      "trechos": [
+        { "segundo": 0, "texto": "Trevor agarra uma mulher e usa ela de escudo, com a arma apontada pros policiais." },
+        { "segundo": 7, "texto": "Ele empurra a mulher na direção dos policiais e foge correndo por um campo, no meio da neblina." },
+        { "segundo": 13, "texto": "Os policiais atiram, mas ele some na neblina." },
+        { "segundo": 20, "parte": 1, "texto": "Um cemitério coberto de neve. Um enterro pequeno, diante de um túmulo com o nome Michael Townley." },
+        { "segundo": 26, "parte": 1, "texto": "Entre as pessoas está Amanda, a mulher de Michael. Um homem de terno anda perto do túmulo." },
+        { "segundo": 33, "parte": 1, "texto": "Do lado de fora da cerca, entre as árvores, Michael observa o enterro, vivo, fumando um cigarro." }
+      ]
+    },
+    { "nome": "pro_mcs_6_p1", "missao": "Prologue: parte da cena do trem (a conferir no log)", "trechos": [] },
+    { "nome": "pro_mcs_6_p2_a1_b", "missao": "Prologue: parte da cena do trem (a conferir no log)", "trechos": [] },
+    { "nome": "pro_mcs_6_p2_alt1", "missao": "Prologue: parte da cena do trem (a conferir no log)", "trechos": [] }
+  ]
+}

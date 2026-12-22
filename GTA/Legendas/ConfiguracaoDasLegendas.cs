@@ -26,5 +26,11 @@ namespace GtaAcessivel
 
         /// <summary>Nas cenas, diz quem aparece, onde e a hora, e o lugar novo quando a câmera corta.</summary>
         public bool DescreverCenas { get; set; } = true;
+
+        /// <summary>
+        /// Nas cenas que têm audiodescrição escrita (por enquanto, as do Prólogo), fala o que
+        /// acontece na imagem, nas pausas das falas. Nelas, a descrição pelos dados do jogo fica quieta.
+        /// </summary>
+        public bool Audiodescrever { get; set; } = true;
     }
 }
