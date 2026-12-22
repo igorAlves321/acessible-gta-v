@@ -2511,6 +2511,7 @@ Raio das listas=List radius
 Limite das listas=List limit
 Detalhes nas listas=Details in lists
 Detalhe do radar=Radar detail
+Radar só no caminho à frente=Radar only on the path ahead
 Alcance do radar a pé=Radar range on foot
 Volume geral dos bipes=Overall beep volume
 Gravando a direção.=Recording the driving.

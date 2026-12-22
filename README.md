@@ -192,7 +192,7 @@ O menu do mod só existe na fala: não abre nada na tela, não pausa o jogo e fu
 - **Teleporte:** leva você, com o veículo se estiver dirigindo, pro waypoint, pro marcador que está seguindo (ou o mais perto) e pro lugar mais perto de cada tipo, como casa, loja de armas, oficina e hospital. Se não achar chão seguro, volta pra onde você estava. Teleportar no meio de uma missão pode atrapalhar a missão.
 - **Criar veículo:** escolha uma categoria com NumPad 2, ande nos modelos com NumPad 1 e 3 e crie com NumPad 2. O veículo aparece perto de você, e o mod diz de que lado. "Voltar às categorias" é o último item. O mod guarda até 5 veículos criados e apaga o mais antigo. Depois das categorias vêm duas opções: "Entrar no veículo criado" (vem ligada) põe você no banco do motorista assim que ele aparece ("Adder criado. Você está no banco do motorista."), e "Mordomo traz o veículo" (vem desligada) faz o modelo escolhido vir dirigido pelo mordomo até a rua mais perto, como no "Mordomo, traga um carro novo" (precisa do mordomo; só carro, moto ou caminhão).
 - **Legendas:** liga e desliga a leitura das legendas, dos objetivos e das caixas de ajuda, e os avisos de fim de missão, morte e prisão, e repete a última legenda lida (veja a parte dela abaixo).
-- **Configurações:** as opções gerais, que antes só mudavam no arquivo: leitor do menu de pausa e do celular, sons dos menus, anunciar ao carregar, voz do Windows sem leitor de tela, posição no menu de pausa, menu pelo controle, raio das listas (10 a 100 metros), limite das listas (5 a 30 itens), detalhes nas listas, detalhe do radar (1 a 3), alcance do radar a pé (4 a 15 metros), volume geral dos bipes (25 a 100%), volume do radar (10 a 100%) e curva a curva. Numa opção de número, NumPad 2 passa pro próximo valor e, depois do maior, volta pro menor. Tudo é gravado na hora. "Menu pelo controle" só desliga pelo teclado: pelo próprio controle o mod recusa, porque depois ele não abriria mais o menu.
+- **Configurações:** as opções gerais, que antes só mudavam no arquivo: leitor do menu de pausa e do celular, sons dos menus, anunciar ao carregar, voz do Windows sem leitor de tela, posição no menu de pausa, menu pelo controle, raio das listas (10 a 100 metros), limite das listas (5 a 30 itens), detalhes nas listas, detalhe do radar (1 a 3), radar só no caminho à frente, alcance do radar a pé (4 a 15 metros), volume geral dos bipes (25 a 100%), volume do radar (10 a 100%) e curva a curva. Numa opção de número, NumPad 2 passa pro próximo valor e, depois do maior, volta pro menor. Tudo é gravado na hora. "Menu pelo controle" só desliga pelo teclado: pelo próprio controle o mod recusa, porque depois ele não abriria mais o menu.
 - **Seguranças:** chamar e comandar seguranças, e o mordomo, que traz um veículo ou dirige pra você (veja a parte deles abaixo).
 - **Extras:** começar e parar um tumulto, ver a situação dele, achar e apagar fogo, e ligar os incêndios florestais (veja a parte deles abaixo).
 - **Comer, beber e fumar:** um cardápio por grupo, o nível da bebedeira e da cannabis, e cortar os efeitos (veja a parte dele abaixo).
@@ -499,7 +499,7 @@ Segure o **Alt esquerdo** (no controle, o direcional pra baixo) pra abrir a roda
 
 ### Radar de bipes
 
-O radar olha quatro zonas (esquerda, frente, direita, e atrás quando você anda de ré) e bipa o que tem lá. Funciona a pé e no carro. Só a coisa mais urgente bipa de cada vez.
+O radar bipa o que está no seu caminho: à frente, na largura do seu corpo ou do carro, e atrás quando você anda de ré. O que está só do lado não bipa. Funciona a pé e no carro. Pra bipar também os lados, como antes, desligue "Radar só no caminho à frente" no menu Configurações. Só a coisa mais urgente bipa de cada vez.
 
 - **Ritmo:** é a distância. Bipe devagar, longe. Bipe rápido, perto. Quase encostando, vira um bipe quase contínuo.
 - **Nota:** é o tipo da coisa. Pessoa: nota macia (440 Hz). Carro andando: nota áspera (620 Hz). Carro parado: 480 Hz, mais curta. Parede, poste ou cerca: 330 Hz. Obstáculo baixo, na altura do joelho: bem aguda (1320 Hz).
@@ -618,6 +618,7 @@ O `gtaAcessivel.json` fica assim:
   "Radar": {
     "Ligado": true,
     "Detalhe": 2,
+    "SoNaFrente": true,
     "AlcanceAPe": 8.0,
     "Volume": 0.5,
     "NotaPessoa": 440.0,
@@ -753,7 +754,7 @@ O `gtaAcessivel.json` fica assim:
 - **Vista:** `GuiarAteOAlvo` com `false` desliga o guia até o alvo nas câmeras de olhar (o Ctrl+NumPad 8 continua). `TonsDeGuia` com `false` deixa só a fala do guia. `VolumeDosTons` vai de 0 a 1.
 - **SonsDosMenus:** com `false`, o menu do mod não toca os sons do jogo.
 - **Controle:** `Ligado: false` desliga o menu pelo controle. `Atalho` são os botões que abrem o menu do mod. Segure o primeiro e aperte o outro. Valem R1, R2, R3, L1, L2, L3, A, B, X, Y e os nomes do Xbox (RB, RT, RS, LB, LT, LS).
-- **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
+- **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo; só muda algo com `SoNaFrente` desligado). `SoNaFrente` bipa só o que está no caminho (ligado de fábrica). `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
 - **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. `TomDaInclinacao` toca um bipe mirando a pé quando a câmera sobe ou desce uma faixa (mais agudo pra cima). `MunicaoInfinita`, `JogadorInvencivel` e `PoliciaIgnora` são as ajudas do fim do menu. `AlvoDaMira` é no que a mira presa segura: `"Pessoas"`, `"Veiculos"` ou `"Objetos"`. `RaioDosVeiculosNaMira` (250) e `RaioDosObjetosNaMira` (80) são até quantos metros ela procura veículos e objetos. `PrenderMiraNoVeiculo` com `false` deixa a mira presa só a pé. O resto liga e desliga cada aviso, e também está no menu.
 - **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `GuiarAteItem` liga o bipe até o item. `VolumeDosTons` vai de 0 a 1 e vale também pra ele. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
 - **AvisosDoMundo:** `AvisarRuaNova` e `AvisarBairroNovo` falam sozinhos a rua e o bairro novos. `AvisarRumoNovo` fala o ponto cardeal quando você vira. `AvisarAreaRestrita` avisa quando Fort Zancudo ou a penitenciária aparecem perto (o aeroporto fica de fora), e quando você entra ou sai. Também estão no fim do menu "Mundo". `AvisarProcurado` fala quando o nível de procurado muda; está no menu "Jogador".

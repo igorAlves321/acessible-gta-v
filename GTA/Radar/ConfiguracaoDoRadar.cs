@@ -11,6 +11,12 @@ namespace GtaAcessivel
         /// </summary>
         public int Detalhe { get; set; } = 2;
 
+        /// <summary>
+        /// Só bipa o que está no caminho: à frente, na largura do corpo ou do carro
+        /// (e atrás, andando de ré). Desligado, bipa também os lados.
+        /// </summary>
+        public bool SoNaFrente { get; set; } = true;
+
         /// <summary>Até onde o radar olha a pé, em metros (correndo, 25% a mais).</summary>
         public float AlcanceAPe { get; set; } = 8f;
 

@@ -15,7 +15,7 @@ Chegando perto de Fort Zancudo ou da penitenciária, o mod avisa: "Fort Zancudo,
 
 ## O radar de bipes
 
-Ele fica ligado e bipa a coisa mais perto.
+Ele fica ligado e bipa a coisa mais perto no seu caminho, à frente. O que está só do lado não bipa. Pra ouvir os lados também, desligue "Radar só no caminho à frente" no menu Configurações.
 
 - **O lado do fone** é o lado da coisa. Atrás toca no meio, mais grave e em dois toques.
 - **Bipe lento** é longe. **Rápido** é perto. Quase sem pausa é encostando.
