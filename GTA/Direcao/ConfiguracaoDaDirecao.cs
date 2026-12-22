@@ -41,6 +41,12 @@ namespace GtaAcessivel
         /// <summary>Em missão, depois de chegar, o piloto vai sozinho pro objetivo seguinte.</summary>
         public bool PilotoSegueObjetivos { get; set; } = true;
 
+        /// <summary>A pé, o piloto entra no veículo do destino, e pega o seu carro perto quando o destino é longe.</summary>
+        public bool PilotoEntraNoVeiculo { get; set; } = true;
+
+        /// <summary>Quando o carro não chega no ponto exato, o piloto desce e termina a pé.</summary>
+        public bool PilotoTerminaAPe { get; set; } = true;
+
         // Fora desses limites o assistente viraria pro lado errado ou bateria no carro da frente.
         private const float ForcaMaxima = 2f;
         private const float MenorDistancia = 0.5f; // segundos

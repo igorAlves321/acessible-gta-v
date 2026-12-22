@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using GTA;
 using GTA.Math;
 
@@ -21,7 +22,7 @@ namespace GtaAcessivel
     public partial class ModPrincipal
     {
         /// <summary>Tipos de marcador que entram na lista: os que o modo história usa pra missão e objetivo.</summary>
-        private static readonly BlipSprite[] SpritesDeMarcador =
+        private static readonly BlipSprite[] SpritesDeMarcador = new[]
         {
             BlipSprite.Standard,
             BlipSprite.BigBlip,
@@ -32,7 +33,7 @@ namespace GtaAcessivel
             BlipSprite.Trevor,
             BlipSprite.Lester,
             BlipSprite.PersonalVehicleCar,
-        };
+        }.Union(IconesDaHistoria.Todos).ToArray();
 
         private const int ValidadeDaListaDeMarcadoresMs = 2000;
         private const float DistanciaDeChegadaNoWaypoint = 10f;
@@ -64,6 +65,9 @@ namespace GtaAcessivel
         private static Blip _marcadorSeguido;
         private string _nomeDoMarcadorSeguido;
         private int _proximoBipeDoAlvo;
+
+        /// <summary>O veículo de que já foi dito que tem parede no meio.</summary>
+        private int _avisouDaParede;
 
         private bool _juntoDaPessoa;
         private bool _jaChegouNaPessoa;
@@ -273,7 +277,8 @@ namespace GtaAcessivel
                     return;
 
                 float distancia = Geometria.Distancia2D(jogador.Position, destino);
-                bool chegou = distancia <= DistanciaDeChegada() && CarroDoMarcadorSeguido() == null;
+                bool chegou = distancia <= DistanciaDeChegada() && CarroDoMarcadorSeguido() == null
+                    && !VeiculoAtrasDaParede(jogador);
                 if (SeguindoPessoaAPe(jogador))
                     AcompanharPessoa(jogador, destino, distancia, chegou);
                 else if (chegou)
@@ -287,6 +292,23 @@ namespace GtaAcessivel
                 Log.Erro("Erro ao seguir o alvo.", ex);
                 Fala.Pedir(Texto.De("Erro no bipe do alvo. Bipe desligado."), PrioridadeDaFala.Critica);
             }
+        }
+
+        /// <summary>Do outro lado da parede da garagem, o carro está perto mas não dá pra entrar: não é chegar.</summary>
+        private bool VeiculoAtrasDaParede(Ped jogador)
+        {
+            if (jogador.IsInVehicle() || !(_marcadorSeguido?.Entity is Vehicle veiculo) || !veiculo.Exists()
+                || !PortaoDaGaragem.TemParedeAte(jogador, veiculo))
+                return false;
+
+            if (_avisouDaParede != veiculo.Handle)
+            {
+                _avisouDaParede = veiculo.Handle;
+                Fala.Pedir(Texto.De("{0} está do outro lado da parede. Ligue o piloto automático, que ele dá a volta e entra.",
+                    _nomeDoMarcadorSeguido), PrioridadeDaFala.Importante);
+            }
+
+            return true;
         }
 
         /// <summary>Lê onde o alvo está. Se ele sumiu, para de seguir e avisa.</summary>

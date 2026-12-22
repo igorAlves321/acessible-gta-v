@@ -15,6 +15,9 @@ namespace GtaAcessivel
         /// <summary>Em missão, liga sozinho o bipe até o alvo do objetivo. Precisa de FalarOndeFicaOObjetivo.</summary>
         public bool BipeAteOObjetivo { get; set; } = true;
 
+        /// <summary>Marca sozinho o destino que o jogo mostra: a próxima missão no mapa ou a rota da missão.</summary>
+        public bool MarcarDestinoDoJogo { get; set; } = true;
+
         /// <summary>Fala a caixa de ajuda do jogo ("Aperte E pra...") assim que ela aparece.</summary>
         public bool LerAjudas { get; set; } = true;
 

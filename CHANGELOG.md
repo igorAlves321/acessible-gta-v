@@ -3,6 +3,16 @@
 ## Próxima versão (não testada no jogo)
 
 - Audiodescrição das cenas do Prólogo: o mod reconhece a cena pelo nome que ela tem no jogo e, no segundo certo, diz o que acontece na imagem, na primeira pausa das falas dos personagens. Nessas cenas, a descrição pelos dados do jogo fica quieta. Os textos são nossos, em `scripts\GtaAcessivel\cenas\pt.json`, e os tempos ainda são estimados. Opção "Audiodescrição das cenas", no menu Legendas. Configuração nova: `Legendas.Audiodescrever`. Toda cena deixa no log os tempos das falas e dos trechos, pra acertar o arquivo.
+- O jogo abre direto no modo história pelo atalho "GTA Acessível", sem passar pela tela de escolher entre a história e o Online, que nenhum leitor lê. O iniciador desliga a "Tela inicial ao abrir o jogo" das configurações do próprio jogo antes de abrir.
+- O destino que o jogo mostra sozinho já vira o destino do mod: a próxima missão no mapa (a letra do Simeon, do Lester e dos outros) ou a rota que a missão desenha. O mod diz "Próxima missão: Simeon, 900 metros...", liga o bipe, e o piloto vai pra lá sem marcar nada. O que você marca vem antes. Opção "Marcar sozinho o destino do jogo", no menu Legendas. Configuração nova: `Legendas.MarcarDestinoDoJogo`.
+- O piloto a pé entra no veículo quando ele é o destino. Se o destino é longe e o seu carro está perto, ele pega o carro primeiro e segue dirigindo. Numa garagem fechada, vai pela frente do portão e espera ele abrir. Opção "Pegar o carro sozinho", no menu Piloto. Configuração nova: `Direcao.PilotoEntraNoVeiculo`.
+- Quando o carro não chega no ponto exato, o piloto diz o motivo ("O carro só vem até aqui: o destino fica dentro de um prédio."), desce e termina a pé. Antes ele só dizia "Parei perto" e largava você no carro. Opção "Descer e terminar a pé", no menu Piloto. Configuração nova: `Direcao.PilotoTerminaAPe`.
+- "Siga o Lamar": o piloto a pé acompanha a pessoa até a missão mudar, em vez de desligar cada vez que chega onde ela estava. De carro, com a pessoa a pé e perto, ele desce e acompanha.
+- Num tiroteio de missão com a mão vazia, o mod põe a sua arma na mão e diz qual é, ou avisa "Você está sem arma de fogo". Opção "Pegar a arma na mão sozinho", no menu Combate. Configuração nova: `Combate.EmpunharArma`.
+- Quando a missão manda pegar uma arma, o piloto vai até ela antes de se proteger.
+- Na luta, o mod não repete mais "Protegido. Eu miro, você atira" cada vez que encosta.
+- O mod não diz mais "Você chegou" quando o carro está do outro lado da parede da garagem: avisa da parede e que o piloto dá a volta.
+- NumPad Mais e NumPad Menos também passam pelas missões do Simeon, do Lamar e dos golpes, que faltavam na lista.
 - Piloto a pé: agora corre sempre, e só levanta a arma enquanto você atira. Antes, ir mirando deixava ele devagar no meio dos tiros.
 - Piloto a pé: quando o destino é o próprio inimigo, para a 25 metros e diz "Inimigo perto, parei.", em vez de ir até encostar nele. Avança quando não tem mais ninguém à vista, ou depois de 30 segundos.
 - Piloto a pé: procura proteção mais cedo, com a vida abaixo de 85%, e de novo depois de 10 segundos.

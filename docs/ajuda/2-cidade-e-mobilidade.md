@@ -72,7 +72,9 @@ Marque um destino, entre no carro e aperte **NumPad asterisco**. O piloto leva v
 - No menu "Piloto", o estilo **calmo** respeita o sinal e espera os outros carros, **ágil** desvia do trânsito mas para no sinal, **jogador** dirige como gente jogando (rápido, ultrapassa pela contramão e não espera sinal), e **corrida** vai ainda mais rápido e não espera.
 - No mesmo menu dá pra evitar rodovias e deixar o piloto passar por estrada de terra e estacionamento. Vale da próxima vez que você ligar o piloto.
 
-O piloto também funciona a pé, de helicóptero, de avião e de barco. A pé, ele não espera os carros pra atravessar.
+Fora de missão, sem nada marcado, o mod marca sozinho a próxima missão da história e diz onde ela fica: é só ligar o piloto. O que você marca no mapa vem antes.
+
+O piloto também funciona a pé, de helicóptero, de avião e de barco. A pé, ele não espera os carros pra atravessar. Se o destino é longe e o seu carro está perto, ele pega o carro primeiro, mesmo na garagem fechada, e segue dirigindo. Se o carro não chega no ponto, porque ele fica dentro de um prédio, o piloto avisa, desce e termina a pé.
 
 De avião, marque um waypoint e aperte NumPad asterisco, no chão ou no ar. O piloto vai até a pista, decola, voa e pousa na pista mais perto do waypoint, falando cada fase. Ele também sobe e desce o trem de pouso, e avisa se o trem quebrou. Se o pouso falhar, ele tenta de novo, até 3 vezes, e depois fica circulando sobre a pista. No ar, aperte a tecla do piloto duas vezes pra assumir.
 

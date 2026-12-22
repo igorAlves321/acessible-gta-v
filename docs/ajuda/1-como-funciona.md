@@ -18,8 +18,8 @@ Pra instalar, baixe o `InstaladorGtaAcessivel.exe` na [página de versões](http
 
 1. Abra o leitor de tela.
 2. Ligue o NumLock. Sem ele, as teclas do mod não funcionam.
-3. Abra o GTA V no modo história.
-4. Espere. A tela inicial e o carregamento são mudos, porque o mod só começa dentro da partida.
+3. Abra o atalho **GTA Acessível**, na área de trabalho. Ele vai direto pro modo história, sem parar na tela de escolher entre a história e o Online. Não aperte nada.
+4. Espere. O carregamento é mudo, porque o mod só começa dentro da partida.
 5. Quando ouvir **"GTA Acessível carregado. Modo história"**, pode jogar.
 
 Não precisa ligar mais nada: ele já começa ativo. Ctrl+NumPad 2 desliga e liga as teclas do mod.

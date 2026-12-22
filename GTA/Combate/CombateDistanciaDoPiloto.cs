@@ -86,8 +86,7 @@ namespace GtaAcessivel
             _seguraPosicao = true;
             _segurandoDesde = Game.GameTime;
             _semNinguemNoAlcance.Zerar();
-            DesligarPiloto(new FimDoPiloto(Texto.De("Inimigo perto, parei.")
-                + (_config.Combate.MirarNoPiloto ? " " + QuemMiraEQuemAtira() : ""), PrioridadeDaFala.Importante), false);
+            DesligarPiloto(new FimDoPiloto(Texto.De("Inimigo perto, parei."), PrioridadeDaFala.Importante), false);
         }
 
         private void VerSeAvanca()

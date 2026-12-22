@@ -135,9 +135,9 @@ namespace GtaAcessivel
             {
                 Log.Info($"Proteção: encostou, {_passoDaProtecao}.");
                 _passoDaProtecao = PassoDaProtecao.Nenhum;
-                Fala.Pedir(_motivoDaProtecao == MotivoDaProtecao.Luta
-                    ? Texto.De("Protegido.") + (_config.Combate.MirarNoPiloto ? " " + QuemMiraEQuemAtira() : "")
-                    : Texto.De("Protegido. Não mexa no analógico nem ande, e espere."), PrioridadeDaFala.Importante);
+                // Na luta ele encosta várias vezes, e repetir isso cobriria o aviso de inimigo.
+                if (_motivoDaProtecao != MotivoDaProtecao.Luta)
+                    Fala.Pedir(Texto.De("Protegido. Não mexa no analógico nem ande, e espere."), PrioridadeDaFala.Importante);
                 return;
             }
 

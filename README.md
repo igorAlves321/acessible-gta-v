@@ -18,7 +18,7 @@ Não entre no GTA Online com este mod (nem com o Script Hook V) instalado. Mods 
 
 Se alguém entrar no Online por engano, o Script Hook V fecha o jogo sozinho. O mod não consegue impedir isso. O que ele faz é perceber o começo da troca e falar "Atenção: não é possível jogar online com o mod ligado". Se você abriu o jogo pelo iniciador, ele também explica por voz, depois que o jogo fecha, que foi por causa do Online.
 
-Pra não cair na tela de escolha de modo, deixe o jogo abrindo direto no modo história. Na Steam: botão direito no GTA V na biblioteca, Propriedades, e em Opções de inicialização escolha o modo história.
+Pra não cair na tela de escolha de modo, abra sempre pelo atalho "GTA Acessível": ele desliga essa tela nas configurações do jogo, que vai direto pro modo história.
 
 ## Sobre o código
 
@@ -566,6 +566,7 @@ O `gtaAcessivel.json` fica assim:
     "LerObjetivos": true,
     "FalarOndeFicaOObjetivo": true,
     "BipeAteOObjetivo": true,
+    "MarcarDestinoDoJogo": true,
     "LerAjudas": true,
     "AvisarFimDeMissao": true,
     "LerTelaDeFalha": true,
@@ -644,6 +645,7 @@ O `gtaAcessivel.json` fica assim:
     "ProtegerSozinho": true,
     "MirarNoPiloto": true,
     "ProtegerNoPiloto": true,
+    "EmpunharArma": true,
     "TrocarParteDoCorpo": true,
     "AvisarCobertura": true,
     "TonsDeAcerto": true,
@@ -656,6 +658,8 @@ O `gtaAcessivel.json` fica assim:
   },
   "Direcao": {
     "PilotoSegueObjetivos": true,
+    "PilotoEntraNoVeiculo": true,
+    "PilotoTerminaAPe": true,
     "EstiloDoPiloto": "Calmo",
     "EvitarRodovias": false,
     "UsarEstradasDeTerra": false,
@@ -762,12 +766,12 @@ O `gtaAcessivel.json` fica assim:
 - **LeitorDeMenuECelular:** com `false`, o mod não lê o menu de pausa nem o celular, e o Esc, o P e o Start voltam a pausar o jogo.
 - **PosicaoNoMenuDePausa:** com `false`, o leitor do menu de pausa não diz a posição das categorias ("4 de 12").
 - **LerMenusDeLoja:** com `false`, o mod não lê sozinho os menus das lojas (o Ctrl+NumPad menos continua).
-- **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos. `FalarOndeFicaOObjetivo` com `false` cala a fala de onde fica o alvo depois de cada objetivo (o Ctrl+NumPad ponto continua). `BipeAteOObjetivo` com `false` não liga sozinho o bipe até o alvo do objetivo. `LerAjudas` com `false` para a leitura das caixas de ajuda. `AvisarFimDeMissao` com `false` cala "Missão concluída", "Morto", "Preso" e "Missão falhou". `LerTelaDeFalha` com `false` cala a leitura da tela de falha de missão (o Ctrl+NumPad 1 continua). `DescreverCenas` com `false` para a descrição das cenas. `Audiodescrever` com `false` para a audiodescrição escrita das cenas (aí a descrição pelos dados volta a valer nelas).
+- **Legendas:** `Ler` com `false` para a leitura das legendas. `LerObjetivos` com `false` deixa só os diálogos. `FalarOndeFicaOObjetivo` com `false` cala a fala de onde fica o alvo depois de cada objetivo (o Ctrl+NumPad ponto continua). `BipeAteOObjetivo` com `false` não liga sozinho o bipe até o alvo do objetivo. `MarcarDestinoDoJogo` com `false` não marca sozinho a próxima missão nem a rota da missão. `LerAjudas` com `false` para a leitura das caixas de ajuda. `AvisarFimDeMissao` com `false` cala "Missão concluída", "Morto", "Preso" e "Missão falhou". `LerTelaDeFalha` com `false` cala a leitura da tela de falha de missão (o Ctrl+NumPad 1 continua). `DescreverCenas` com `false` para a descrição das cenas. `Audiodescrever` com `false` para a audiodescrição escrita das cenas (aí a descrição pelos dados volta a valer nelas).
 - **Vista:** `GuiarAteOAlvo` com `false` desliga o guia até o alvo nas câmeras de olhar (o Ctrl+NumPad 8 continua). `TonsDeGuia` com `false` deixa só a fala do guia. `VolumeDosTons` vai de 0 a 1.
 - **SonsDosMenus:** com `false`, o menu do mod não toca os sons do jogo.
 - **Controle:** `Ligado: false` desliga o menu pelo controle. `Atalho` são os botões que abrem o menu do mod. Segure o primeiro e aperte o outro. Valem R1, R2, R3, L1, L2, L3, A, B, X, Y e os nomes do Xbox (RB, RT, RS, LB, LT, LS).
 - **Radar:** `Detalhe` 1 só bipa quando está quase encostando, 2 bipa a coisa mais perto, 3 bipa todas as zonas (as outras na metade do ritmo; só muda algo com `SoNaFrente` desligado). `SoNaFrente` bipa só o que está no caminho (ligado de fábrica). `BiparParedesAPe` com `true` bipa também parede, poste e mureta quando você está a pé. `AlcanceAPe` é até onde ele olha a pé, em metros (correndo, 25% a mais). `Volume` vai de 0 a 1. As `Nota...` são as notas de cada tipo, em Hz.
-- **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. `TomDaInclinacao` toca um bipe mirando a pé quando a câmera sobe ou desce uma faixa (mais agudo pra cima). `MunicaoInfinita`, `JogadorInvencivel` e `PoliciaIgnora` são as ajudas do fim do menu. `AlvoDaMira` é no que a mira presa segura: `"Pessoas"`, `"Veiculos"` ou `"Objetos"`. `RaioDosVeiculosNaMira` (250) e `RaioDosObjetosNaMira` (80) são até quantos metros ela procura veículos e objetos. `PrenderMiraNoVeiculo` com `false` deixa a mira presa só a pé. `TravarNoAlvoDaMissao` faz a mira presa valer em missão mesmo com `PrenderMira` desligado, e ir primeiro no que está marcado de vermelho. `NaoAtirarEmAmigo` segura o tiro, em missão, com um amigo na mira. `ProtegerSozinho` vai até o ponto e encosta na proteção quando a missão manda. `MirarNoPiloto` faz a mira ir sozinha pros inimigos com o piloto a pé ligado. `ProtegerNoPiloto` faz ele ir pra proteção mais perto na luta. O resto liga e desliga cada aviso, e também está no menu.
+- **Combate:** `RaioDosInimigos` é até quantos metros procurar inimigo. `Volume` vai de 0 a 1. `TomDaInclinacao` toca um bipe mirando a pé quando a câmera sobe ou desce uma faixa (mais agudo pra cima). `MunicaoInfinita`, `JogadorInvencivel` e `PoliciaIgnora` são as ajudas do fim do menu. `AlvoDaMira` é no que a mira presa segura: `"Pessoas"`, `"Veiculos"` ou `"Objetos"`. `RaioDosVeiculosNaMira` (250) e `RaioDosObjetosNaMira` (80) são até quantos metros ela procura veículos e objetos. `PrenderMiraNoVeiculo` com `false` deixa a mira presa só a pé. `TravarNoAlvoDaMissao` faz a mira presa valer em missão mesmo com `PrenderMira` desligado, e ir primeiro no que está marcado de vermelho. `NaoAtirarEmAmigo` segura o tiro, em missão, com um amigo na mira. `ProtegerSozinho` vai até o ponto e encosta na proteção quando a missão manda. `MirarNoPiloto` faz a mira ir sozinha pros inimigos com o piloto a pé ligado. `ProtegerNoPiloto` faz ele ir pra proteção mais perto na luta. `EmpunharArma` põe a sua arma na mão num tiroteio de missão, ou avisa que você não tem. O resto liga e desliga cada aviso, e também está no menu.
 - **Arredores:** os avisos a pé. `QuedaMinima` é a altura, em metros, a partir da qual avisa. `GuiarAteItem` liga o bipe até o item. `VolumeDosTons` vai de 0 a 1 e vale também pra ele. `AnotarFolegoNoLog` grava no log os valores de fôlego do jogo, pra gente descobrir o que significam.
 - **AvisosDoMundo:** `AvisarRuaNova` e `AvisarBairroNovo` falam sozinhos a rua e o bairro novos. `AvisarRumoNovo` fala o ponto cardeal quando você vira. `AvisarAreaRestrita` avisa quando Fort Zancudo ou a penitenciária aparecem perto (o aeroporto fica de fora), e quando você entra ou sai. Também estão no fim do menu "Mundo". `AvisarProcurado` fala quando o nível de procurado muda; está no menu "Jogador".
 - **Segurancas:** `Limite` vai de 1 a 7 (até 6 com `FicarEmMissoes`). `Modelo` é a roupa: `Terno`, `LeaoDeChacara`, `Vigilante` ou `Executivo`. `Arma` é `Pistola`, `Submetralhadora`, `Fuzil` ou `Escopeta`. `Formacao` é `Solta`, `Circulo` ou `Linha`. `Colete` vai de 0 a 100. `Defender` desligado faz eles só acompanharem. `Estilo` é o jeito de lutar: `Equilibrado`, `Agressivo`, `Defensivo`, `DeLonge` ou `ColadoEmMim`. `Invenciveis` faz nada ferir os seguranças. `AvisarVida` fala quando a vida de um deles cai pra três quartos, metade e um quarto. `VoltarSozinhos` repõe quem morreu e traz quem ficou longe.

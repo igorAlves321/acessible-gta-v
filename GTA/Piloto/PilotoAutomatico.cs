@@ -30,6 +30,8 @@ namespace GtaAcessivel
             new PilotoDeCarro(EstiloDoPiloto.Corrida, SeguindoMarcador),
             new PilotoDeCarro(EstiloDoPiloto.Agil, SeguindoMarcador),
             new PilotoDeCarro(EstiloDoPiloto.Jogador, SeguindoMarcador),
+            // Vem antes do piloto a pé comum: quem anda não está mais onde estava.
+            new PilotoAcompanhaPessoa(PessoaPraAcompanhar, CriarCombateDoPiloto()),
             new PilotoAPe(DestinoEhExato, CriarCombateDoPiloto()),
             new PilotoDeHelicoptero(),
             new PilotoDeAviao(_pistas, soPousar: false),
@@ -79,7 +81,7 @@ namespace GtaAcessivel
 
                 SeguirObjetivoSePreciso();
                 LigarPiloto();
-                _pilotoEsperaObjetivo = _pilotoLigado && Game.IsMissionActive;
+                _pilotoEsperaObjetivo = (_pilotoLigado || _descendoDoCarro) && Game.IsMissionActive;
             }
         }
 
@@ -92,6 +94,9 @@ namespace GtaAcessivel
                 Fala.Pedir(Texto.De("Sente no banco do motorista pra usar o piloto automático."));
                 return;
             }
+
+            if (veiculo == null ? PegarVeiculo(jogador) : DescerPraAcompanhar(veiculo))
+                return;
 
             JeitoDeIr jeito = Array.Find(_jeitosDeIr, j => j.Serve(veiculo));
             if (jeito == null)
@@ -224,8 +229,21 @@ namespace GtaAcessivel
 
             bool aPe = _jeitoDoPiloto is PilotoAPe;
             bool iaPraProtecao = IndoPraProtecao;
+            if (_jeitoDoPiloto is PilotoDeCarro && DescerPraAcompanhar(Veiculos.AtualDe(_jeitoDoPiloto.Jogador)))
+                return;
+
+            if (VaiTerminarAPe(fim))
+            {
+                DesligarPiloto(new FimDoPiloto(fim.AvisoIndoAPe), false);
+                DescerDoCarro();
+                return;
+            }
+
+            var ateOVeiculo = _jeitoDoPiloto as PilotoAteOVeiculo;
             DesligarPiloto(fim, false);
-            if (iaPraProtecao)
+            if (ateOVeiculo != null)
+                SeguirDeCarroSePreciso(ateOVeiculo);
+            else if (iaPraProtecao)
                 ChegouNaProtecao();
             else if (aPe)
                 ProtegerSeChegou();
@@ -279,6 +297,13 @@ namespace GtaAcessivel
             bool escolheuLugar = SeguindoMarcador() && _marcadorSeguido != _marcadorAoLigar && CarroDoMarcadorSeguido() == null;
             if (!escolheuLugar)
                 return false;
+
+            // A missão refaz o marcador da mesma pessoa de um passo pro outro: não é outro alvo.
+            if (_jeitoDoPiloto is PilotoAcompanhaPessoa acompanha && PessoaPraAcompanhar() == acompanha.Pessoa)
+            {
+                _marcadorAoLigar = _marcadorSeguido;
+                return false;
+            }
 
             JeitoDeIr anterior = _jeitoDoPiloto;
             _jeitoDoPiloto = null;

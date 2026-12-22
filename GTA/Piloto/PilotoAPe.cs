@@ -16,7 +16,7 @@ namespace GtaAcessivel
         private const string NomeDaTarefaMirando = "SCRIPT_TASK_GO_TO_COORD_WHILE_AIMING_AT_ENTITY";
 
         // Ritmos do jogo: 1 anda, 2 corre, 3 corre o mais que pode.
-        private const float RitmoAndando = 1f;
+        protected const float RitmoAndando = 1f;
         private const float RitmoCorrendo = 2f;
         private const float RitmoFugindo = 3f;
 
@@ -88,7 +88,10 @@ namespace GtaAcessivel
             _combate = combate;
         }
 
-        private float Ritmo => _furtivo ? RitmoAndando : _emPerigo ? RitmoFugindo : _correndo ? RitmoCorrendo : RitmoAndando;
+        protected float Ritmo => _furtivo ? RitmoAndando : _emPerigo ? RitmoFugindo : _correndo ? RitmoCorrendo : RitmoAndando;
+
+        /// <summary>Indo com a arma apontada pra alguém: a tarefa é outra, e o ponto dela não anda.</summary>
+        protected bool Mirando => _alvoDaMira != null;
 
         public override bool Serve(Vehicle veiculo) => veiculo == null;
 
@@ -183,10 +186,13 @@ namespace GtaAcessivel
                 return new FimDoPiloto(Texto.De("Piloto desligado. Você está no controle."), PrioridadeDaFala.Informativa);
 
             // Só manda de novo quando algo muda: a tarefa recomeça a cada vez.
-            if (LerCombate())
+            if (PodeRefazerATarefa && LerCombate())
                 MandarAndar();
             return null;
         }
+
+        /// <summary>Se a tarefa de agora é a de andar, que pode recomeçar por causa da luta.</summary>
+        protected virtual bool PodeRefazerATarefa => true;
 
         /// <summary>Em quem mirar, se atira e se corre. True se algo mudou.</summary>
         private bool LerCombate()
@@ -266,7 +272,10 @@ namespace GtaAcessivel
             _pontariaDeAntes = SemPontariaGuardada;
         }
 
-        private void MandarAndar()
+        /// <summary>Troca o ponto sem zerar as contagens de quem está travado.</summary>
+        protected void MudarPonto(Vector3 ponto) => _waypoint = _alvo = ponto;
+
+        protected virtual void MandarAndar()
         {
             _mandadoEm = Game.GameTime;
             if (_alvoDaMira != null)

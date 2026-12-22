@@ -8,11 +8,12 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 
 ### Cena de abertura
 
-`00:03.4` **MOD** Cena: Brad, Trevor e Michael. Ludendorff, ao ar livre. Manhã, céu limpo.  
+`00:03.3` **MOD** Ludendorff, North Yankton, 2004. O escritório de um depósito de carros-fortes.  
 `00:03.4` **TELA** legenda: Trevor: Todo mundo no chão!  
 `00:03.5` **MOD** Trevor: Todo mundo no chão!  
 `00:07.0` **TELA** legenda: Michael: Ninguém se mexe e ninguém se machuca.  
 `00:07.1` **MOD** Michael: Ninguém se mexe e ninguém se machuca.  
+`00:09.0` **MOD** Três homens armados e de máscara invadem: Michael, Trevor e Brad.  
 `00:10.5` **TELA** legenda: Brad: Vamos logo com isso.  
 `00:10.6` **MOD** Brad: Vamos logo com isso.  
 
@@ -179,7 +180,7 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `01:16.1` **JOGADOR** ouviu o objetivo "Entre no carro de fuga." e decide: ir até o veículo com o piloto e apertar F perto dele.  
 `01:17.6` **JOGO** o mod mandou o personagem: ir a pé até (5320, -5130)  
 `01:17.6` **MOD** Rancher XL, 52 metros, à frente. Ande com W. Siga o bipe.  
-`01:17.6` **MOD** Correndo até o objetivo. 52 metros, ao norte. Pra assumir o controle, ande.  
+`01:17.6` **MOD** Correndo até Rancher XL. 52 metros, ao norte. Pra assumir o controle, ande.  
 `01:17.7` **SOM** 3 bipe(s) do mod  
 `01:20.1` **MOD** O perigo acabou.  
 `01:20.2` **SOM** 2 bipe(s) do mod  
@@ -199,113 +200,111 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `01:28.2` **SOM** 19 bipe(s) do mod  
 `01:31.9` **JOGADOR** aperta NumPad asterisco (ligar o piloto até o marcador).  
 `01:31.9` **JOGO** o mod mandou o personagem: ir a pé até (5320, -5130)  
-`01:31.9` **MOD** Correndo até o objetivo. 5 metros, ao norte. Pra assumir o controle, ande. *(cortada)*  
+`01:31.9` **MOD** Correndo até Rancher XL. 5 metros, ao norte. Pra assumir o controle, ande. *(cortada)*  
 `01:32.0` **SOM** 1 bipe(s) do mod  
 `01:32.0` **JOGO** o jogador chegou ao waypoint, e o jogo apagou ele.  
 `01:32.2` **SOM** 3 bipe(s) do mod  
 `01:32.2` **MOD** Você chegou em Rancher XL. *(cortada)*  
-`01:32.2` **SOM** 5 bipe(s) do mod  
-`01:32.9` **MOD** Chegou ao destino. Você está no controle.  
-`01:33.1` **SOM** 3 bipe(s) do mod  
-`01:35.4` **JOGADOR** aperta F (entrar no veículo) (o piloto chegou perto do veículo: aperta F pra entrar).  
-`01:35.7` **SOM** 2 bipe(s) do mod  
-`01:36.9` **JOGO** entrou no veículo: carro de fuga  
+`01:32.2` **SOM** 1 bipe(s) do mod  
+`01:32.4` **JOGO** o mod mandou o personagem: entrar em carro de fuga  
+`01:32.5` **SOM** 1 bipe(s) do mod  
 
-> **Etapa cumprida** em 21,4 s.
+> **Etapa cumprida** em 16,9 s.
 
 ### A fuga de carro
 
-`01:37.5` **TELA** legenda: Brad: Pisa fundo, Michael!  
-`01:37.5` **MOD** Brad: Pisa fundo, Michael!  
-`01:40.6` **JOGADOR** aperta Ctrl+NumPad ponto (conferir se chegou mesmo no alvo).  
-`01:40.6` **MOD** Objetivo agora: Entre no carro de fuga. Marcador amarelo, 608 metros, atrás pela esquerda. Vire com A. *(cortada)*  
-`01:41.0` **TELA** objetivo: Fuja pela ~y~estrada~s~.  
-`01:41.1` **MOD** Objetivo agora: Fuja pela estrada.  
-`01:41.1` **JOGADOR** ouviu o objetivo "Fuja pela estrada." e decide: escolher o marcador do objetivo com NumPad Mais e ir com o piloto (NumPad asterisco).  
-`01:42.6` **JOGO** o mod mandou o personagem: dirigir até (5760, -5550) a 50 km/h  
-`01:42.6` **MOD** Marcador amarelo, 608 metros, atrás pela esquerda. Vire com A. Siga o bipe.  
-`01:42.6` **MOD** Piloto automático indo pro waypoint a 50 quilômetros por hora. 608 metros.  
-`01:42.6` **SOM** 6 bipe(s) do mod  
-`01:48.9` **SOM** 3 bipe(s) do mod  
-`01:51.7` **JOGADOR** o piloto já está indo pro objetivo novo: só espera.  
-`01:52.1` **SOM** 5 bipe(s) do mod  
-`01:57.1` **MOD** Estrada de Ludendorff  
-`01:57.4` **SOM** 6 bipe(s) do mod  
-`02:03.7` **SOM** 6 bipe(s) do mod  
-`02:10.1` **SOM** 6 bipe(s) do mod  
-`02:16.4` **SOM** 6 bipe(s) do mod  
-`02:22.7` **SOM** 3 bipe(s) do mod  
-`02:25.3` **JOGO** o mod mandou o personagem: dirigir até (5760, -5550) a 25 km/h  
-`02:25.4` **SOM** 3 bipe(s) do mod  
+`01:32.9` **MOD** Você entrou em Rancher XL.  
+`01:33.0` **TELA** legenda: Brad: Pisa fundo, Michael!  
+`01:33.1` **MOD** Brad: Pisa fundo, Michael!  
+`01:36.5` **TELA** objetivo: Fuja pela ~y~estrada~s~.  
+`01:36.6` **MOD** Objetivo agora: Fuja pela estrada.  
+`01:36.6` **JOGADOR** ouviu o objetivo "Fuja pela estrada." e decide: escolher o marcador do objetivo com NumPad Mais e ir com o piloto (NumPad asterisco).  
+`01:38.1` **JOGO** o mod mandou o personagem: dirigir até (5760, -5550) a 50 km/h  
+`01:38.1` **MOD** Marcador amarelo, 608 metros, atrás pela esquerda. Vire com A. Siga o bipe.  
+`01:38.1` **MOD** Piloto automático indo pro waypoint a 50 quilômetros por hora. 608 metros.  
+`01:38.1` **SOM** 6 bipe(s) do mod  
+`01:44.5` **SOM** 3 bipe(s) do mod  
+`01:47.2` **JOGADOR** o piloto já está indo pro objetivo novo: só espera.  
+`01:47.6` **SOM** 5 bipe(s) do mod  
+`01:52.6` **MOD** Estrada de Ludendorff  
+`01:52.9` **SOM** 6 bipe(s) do mod  
+`01:59.2` **SOM** 6 bipe(s) do mod  
+`02:05.6` **SOM** 6 bipe(s) do mod  
+`02:11.9` **SOM** 6 bipe(s) do mod  
+`02:18.3` **SOM** 3 bipe(s) do mod  
+`02:20.9` **JOGO** o mod mandou o personagem: dirigir até (5760, -5550) a 25 km/h  
+`02:20.9` **SOM** 3 bipe(s) do mod  
 
-> **Etapa cumprida** em 49,6 s.
+> **Etapa cumprida** em 49,5 s.
 
 ### A emboscada final
 
-`02:26.6` **SOM** 1 bipe(s) do mod  
-`02:26.6` **MOD** 5 inimigos. Homem, 35 metros, à frente.  
-`02:26.9` **MOD** Piloto automático desligado. Você saiu do banco do motorista.  
-`02:26.9` **MOD** Mira presa. Homem, 35 metros.  
-`02:27.0` **SOM** 1 bipe(s) do mod  
-`02:27.0` **TELA** legenda: Trevor: Bloqueio! Sai do carro e atira!  
-`02:27.1` **MOD** Trevor: Bloqueio! Sai do carro e atira!  
-`02:27.3` **SOM** 6 bipe(s) do mod  
-`02:30.6` **TELA** objetivo: Mate os ~r~policiais~s~.  
-`02:30.7` **MOD** Objetivo agora: Mate os policiais.  
-`02:30.7` **JOGADOR** ouviu o objetivo "Mate os policiais." e decide: segurar o botão de mirar (a mira presa vira pro inimigo) e atirar.  
-`02:31.8` **SOM** 2 bipe(s) do mod  
-`02:32.2` **JOGADOR** segura o botão direito do mouse (mirar) (segurar o botão de mirar pra prender a mira no inimigo).  
-`02:32.2` **MOD** 5 marcadores vermelhos. O mais perto: Homem, 35 metros, à frente. Ande com W.  
-`02:32.5` **SOM** 4 bipe(s) do mod  
-`02:35.1` **JOGO** matou: policial da emboscada 3  
-`02:35.1` **SOM** 1 bipe(s) do mod, mais à esquerda  
-`02:35.2` **MOD** Alvo morto.  
-`02:35.5` **JOGO** tiro sem acertar ninguém  
-`02:35.5` **SOM** 1 bipe(s) do mod, mais à direita  
-`02:35.6` **MOD** Mira presa. Homem, 36 metros.  
-`02:36.6` **MOD** 4 inimigos. Homem, 36 metros, à frente.  
-`02:36.9` **JOGADOR** segura o botão direito do mouse (mirar) (segurar o botão de mirar pra prender a mira no inimigo).  
-`02:37.0` **SOM** 4 bipe(s) do mod  
-`02:39.1` **JOGO** matou: policial da emboscada 2  
-`02:39.1` **MOD** Alvo morto.  
-`02:39.4` **JOGO** tiro sem acertar ninguém  
-`02:39.6` **MOD** Mira presa. Homem, 36 metros.  
-`02:39.6` **SOM** 2 bipe(s) do mod, mais à esquerda  
-`02:40.3` **MOD** 3 inimigos. Homem, 36 metros, à frente. *(cortada)*  
-`02:40.4` **SOM** 1 bipe(s) do mod  
-`02:40.5` **JOGO** matou: policial da emboscada 4  
-`02:40.6` **MOD** Alvo morto.  
-`02:40.9` **JOGO** tiro sem acertar ninguém  
-`02:41.1` **MOD** Mira presa. Homem, 40 metros.  
-`02:41.6` **JOGADOR** segura o botão direito do mouse (mirar) (segurar o botão de mirar pra prender a mira no inimigo).  
-`02:41.9` **SOM** 2 bipe(s) do mod, mais à direita  
-`02:43.0` **JOGO** matou: policial da emboscada 1  
-`02:43.1` **MOD** Alvo morto.  
-`02:43.6` **MOD** Mira presa. Homem, 40 metros.  
-`02:43.8` **SOM** 1 bipe(s) do mod  
-`02:44.5` **JOGO** matou: policial da emboscada 5  
+`02:22.4` **SOM** 1 bipe(s) do mod  
+`02:22.4` **MOD** 5 inimigos. Homem, 35 metros, à frente.  
+`02:22.4` **MOD** Piloto automático desligado. Você saiu do banco do motorista.  
+`02:22.4` **MOD** Mira presa. Homem, 35 metros.  
+`02:22.5` **TELA** legenda: Trevor: Bloqueio! Sai do carro e atira!  
+`02:22.6` **MOD** Trevor: Bloqueio! Sai do carro e atira!  
+`02:22.7` **SOM** 7 bipe(s) do mod  
+`02:26.1` **TELA** objetivo: Mate os ~r~policiais~s~.  
+`02:26.2` **MOD** Objetivo agora: Mate os policiais.  
+`02:26.2` **JOGADOR** ouviu o objetivo "Mate os policiais." e decide: segurar o botão de mirar (a mira presa vira pro inimigo) e atirar.  
+`02:27.6` **SOM** 1 bipe(s) do mod  
+`02:27.7` **JOGADOR** segura o botão direito do mouse (mirar) (segurar o botão de mirar pra prender a mira no inimigo).  
+`02:27.7` **MOD** 5 marcadores vermelhos. O mais perto: Homem, 35 metros, à frente. Ande com W.  
+`02:28.0` **SOM** 5 bipe(s) do mod  
+`02:30.6` **JOGO** matou: policial da emboscada 3  
+`02:30.7` **MOD** Alvo morto.  
+`02:30.9` **SOM** 1 bipe(s) do mod, mais à esquerda  
+`02:31.0` **JOGO** tiro sem acertar ninguém  
+`02:31.2` **MOD** Mira presa. Homem, 36 metros.  
+`02:31.3` **SOM** 1 bipe(s) do mod, mais à direita  
+`02:31.9` **MOD** 4 inimigos. Homem, 36 metros, à frente.  
+`02:32.4` **JOGADOR** segura o botão direito do mouse (mirar) (segurar o botão de mirar pra prender a mira no inimigo).  
+`02:32.8` **SOM** 4 bipe(s) do mod  
+`02:34.6` **JOGO** matou: policial da emboscada 2  
+`02:34.7` **MOD** Alvo morto.  
+`02:35.0` **JOGO** tiro sem acertar ninguém  
+`02:35.1` **MOD** Mira presa. Homem, 36 metros.  
+`02:35.4` **SOM** 2 bipe(s) do mod, mais à esquerda  
+`02:36.0` **JOGO** matou: policial da emboscada 4  
+`02:36.1` **MOD** Alvo morto.  
+`02:36.1` **SOM** 1 bipe(s) do mod, mais à esquerda  
+`02:36.4` **JOGO** tiro sem acertar ninguém  
+`02:36.5` **SOM** 1 bipe(s) do mod  
+`02:36.6` **MOD** Mira presa. Homem, 40 metros.  
+`02:37.1` **JOGADOR** segura o botão direito do mouse (mirar) (segurar o botão de mirar pra prender a mira no inimigo).  
+`02:37.2` **MOD** 2 inimigos. Homem, 40 metros, à frente.  
+`02:38.0` **SOM** 3 bipe(s) do mod  
+`02:40.0` **JOGO** matou: policial da emboscada 1  
+`02:40.1` **MOD** Alvo morto.  
+`02:40.3` **SOM** 1 bipe(s) do mod, mais à direita  
+`02:40.4` **JOGO** tiro sem acertar ninguém  
+`02:40.5` **MOD** Mira presa. Homem, 40 metros.  
+`02:41.4` **MOD** 1 inimigo. Homem, 40 metros, à frente.  
+`02:41.8` **JOGADOR** segura o botão direito do mouse (mirar) (segurar o botão de mirar pra prender a mira no inimigo).  
+`02:41.8` **SOM** 2 bipe(s) do mod  
+`02:44.0` **JOGO** matou: policial da emboscada 5  
 
-> **Etapa cumprida** em 18,0 s.
+> **Etapa cumprida** em 21,9 s.
 
 ### Cena final
 
-`02:45.0` **TELA** legenda: Michael: Vai, Trevor!  
-`02:45.0` **MOD** Cena: Trevor. Ludendorff, ao ar livre. Manhã, céu limpo.  
-`02:45.1` **MOD** Michael: Vai, Trevor!  
-`02:46.3` **JOGADOR** segura o botão direito do mouse (mirar) (segurar o botão de mirar pra prender a mira no inimigo).  
+`02:44.4` **MOD** Trevor agarra uma mulher e usa ela de escudo, com a arma apontada pros policiais.  
+`02:44.5` **TELA** legenda: Michael: Vai, Trevor!  
+`02:44.6` **MOD** Michael: Vai, Trevor!  
+`02:46.5` **JOGADOR** segura o botão direito do mouse (mirar) (segurar o botão de mirar pra prender a mira no inimigo).  
 
 > **Etapa cumprida** em 4,1 s.
-`02:48.5` **JOGO** missão concluída (a música de conclusão começa a tocar).  
-`02:48.6` **MOD** Missão concluída.  
+`02:48.0` **JOGO** missão concluída (a música de conclusão começa a tocar).  
+`02:48.1` **MOD** Missão concluída.  
 `02:48.6` **JOGO** tiro sem acertar ninguém  
-`02:48.9` **JOGO** tiro sem acertar ninguém  
-`02:49.2` **JOGO** tiro sem acertar ninguém  
-`02:49.6` **JOGO** tiro sem acertar ninguém  
-`02:49.9` **JOGO** tiro sem acertar ninguém  
-`02:50.3` **JOGO** tiro sem acertar ninguém  
-`02:51.0` **JOGADOR** segura o botão direito do mouse (mirar) (segurar o botão de mirar pra prender a mira no inimigo).  
-`02:52.8` **MOD** O perigo acabou.  
-`02:53.1` **JOGO** tiro sem acertar ninguém  
-`02:53.5` **JOGO** tiro sem acertar ninguém  
-`02:53.9` **JOGO** tiro sem acertar ninguém  
-`02:54.2` **JOGO** tiro sem acertar ninguém  
+`02:49.0` **JOGO** tiro sem acertar ninguém  
+`02:49.4` **JOGO** tiro sem acertar ninguém  
+`02:49.7` **JOGO** tiro sem acertar ninguém  
+`02:50.1` **JOGO** tiro sem acertar ninguém  
+`02:50.5` **JOGO** tiro sem acertar ninguém  
+`02:51.2` **JOGADOR** segura o botão direito do mouse (mirar) (segurar o botão de mirar pra prender a mira no inimigo).  
+`02:52.3` **MOD** O perigo acabou.  
+`02:53.3` **JOGO** tiro sem acertar ninguém  
+`02:53.7` **JOGO** tiro sem acertar ninguém  

@@ -40,6 +40,7 @@ namespace GtaAcessivel
                 Opcao("Não atirar em amigo na missão", c => c.NaoAtirarEmAmigo, (c, ligado) => c.NaoAtirarEmAmigo = ligado),
                 Opcao("Se proteger sozinho na missão", c => c.ProtegerSozinho, (c, ligado) => c.ProtegerSozinho = ligado),
                 Opcao("Mirar sozinho com o piloto", c => c.MirarNoPiloto, (c, ligado) => c.MirarNoPiloto = ligado),
+                Opcao("Pegar a arma na mão sozinho", c => c.EmpunharArma, (c, ligado) => c.EmpunharArma = ligado),
                 Opcao("Se proteger sozinho com o piloto", c => c.ProtegerNoPiloto, (c, ligado) => c.ProtegerNoPiloto = ligado),
                 ItemDeMenu.Escolha("Alvo da mira presa", () => opcoes().AlvoDaMira, alvo =>
                 {

@@ -20,6 +20,7 @@ namespace GtaAcessivel
         private ParteDoTick[] PartesDoCombate => _partesDoCombate ??= new[]
         {
             new ParteDoTick("no combate: inimigos", TickInimigos),
+            new ParteDoTick("no combate: arma na mão", TickArmaNaMao),
             new ParteDoTick("no combate: mira", TickMira),
             new ParteDoTick("no combate: cobertura", TickCobertura),
             new ParteDoTick("no combate: piloto se protegendo", TickProtecaoDoPiloto),

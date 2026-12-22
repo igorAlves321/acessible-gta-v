@@ -72,7 +72,7 @@ namespace GtaAcessivel
                 _textoDoObjetivo = null;
 
             _corDoObjetivo = CorDoObjetivo.Amarelo;
-            _objetivoSoMirar = _objetivoDeAtirar = false;
+            _objetivoSoMirar = _objetivoDeAtirar = _objetivoDeSeguir = false;
             Log.Info("Objetivo: ponto amarelo novo no mapa, sem texto do jogo.");
             DizerOndeFicaOAlvo(destinos, _textoDoObjetivo != null ? "" : Texto.De("Objetivo agora: ir até o ponto amarelo.") + " ");
         }

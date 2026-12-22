@@ -176,7 +176,8 @@ namespace GtaAcessivel
             List<Ped> alvos = AlvosDaMiraEmPessoas();
             Log.Info($"Mira sem prender: pode={PodePrenderMira()}, mirando={Game.Player.IsAiming}, "
                 + $"botão={Game.IsControlPressed(Control.Aim)}, botão desligado={BotaoApertado(Control.Aim)}, "
-                + $"câmera do jogo={GameplayCamera.IsRendering}, alvos={alvos.Count}, inimigos={InimigosVivos().Count}.");
+                + $"câmera do jogo={GameplayCamera.IsRendering}, alvos={alvos.Count}, inimigos={InimigosVivos().Count}, "
+                + $"arma={Game.Player.Character.Weapons.Current.Hash}.");
         }
 
         /// <summary>Vale também com o controle desligado neste frame pela missão ou pelo mod.</summary>

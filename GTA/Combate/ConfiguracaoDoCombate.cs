@@ -42,6 +42,9 @@ namespace GtaAcessivel
         /// <summary>Com o piloto a pé ligado, ele vai sozinho pra proteção mais perto na luta.</summary>
         public bool ProtegerNoPiloto { get; set; } = true;
 
+        /// <summary>Num tiroteio de mão vazia, em missão, empunha a arma que o jogador tem, ou avisa que não tem.</summary>
+        public bool EmpunharArma { get; set; } = true;
+
         /// <summary>No que a mira presa segura: "Pessoas" (inimigos), "Veiculos" (com inimigo dentro ou marcados de vermelho) ou "Objetos" (marcados pela missão).</summary>
         [JsonConverter(typeof(StringEnumConverter))]
         public AlvoDaMira AlvoDaMira { get; set; } = AlvoDaMira.Pessoas;

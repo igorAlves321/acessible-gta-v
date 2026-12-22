@@ -82,7 +82,7 @@ namespace GtaAcessivel
             int agora = Game.GameTime;
             bool achou = _achouCobertura && _coberturaLidaEm != 0 && agora - _coberturaLidaEm <= ValidadeDaCoberturaMs;
             if (!achou || !PilotoUsaProtecao || IndoPraProtecao || agora < _protecaoLiberadaEm
-                || _passoDaProtecao != PassoDaProtecao.Nenhum || _objetivoEhProteger
+                || _passoDaProtecao != PassoDaProtecao.Nenhum || _objetivoEhProteger || FaltaPegarArma()
                 || MenuDePausaAberto || MomentoDoJogo.JogoNoControle)
                 return false;
 

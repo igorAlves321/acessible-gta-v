@@ -16,6 +16,10 @@ namespace GtaAcessivel
                 () => EstilosDoPiloto.Nome(_config.Direcao.EstiloDoPiloto)),
             OpcaoSalva.Criar("Continuar no próximo objetivo",
                 () => _config.Direcao.PilotoSegueObjetivos, ligado => _config.Direcao.PilotoSegueObjetivos = ligado),
+            OpcaoSalva.Criar("Pegar o carro sozinho",
+                () => _config.Direcao.PilotoEntraNoVeiculo, ligado => _config.Direcao.PilotoEntraNoVeiculo = ligado),
+            OpcaoSalva.Criar("Descer e terminar a pé",
+                () => _config.Direcao.PilotoTerminaAPe, ligado => _config.Direcao.PilotoTerminaAPe = ligado),
             OpcaoDoPiloto("Evitar rodovias", d => d.EvitarRodovias, (d, ligado) => d.EvitarRodovias = ligado),
             OpcaoDoPiloto("Estradas de terra e estacionamentos",
                 d => d.UsarEstradasDeTerra, (d, ligado) => d.UsarEstradasDeTerra = ligado));

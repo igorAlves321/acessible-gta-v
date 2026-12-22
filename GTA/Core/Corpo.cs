@@ -20,6 +20,10 @@ namespace GtaAcessivel
         /// <summary>Se a pessoa está num lugar que o jogo trata como interior.</summary>
         public static bool EmInterior(Ped pessoa) => Function.Call<int>(Hash.GET_INTERIOR_FROM_ENTITY, pessoa) != 0;
 
+        /// <summary>Se o ponto fica dentro de um prédio em que dá pra entrar.</summary>
+        public static bool EhInterior(Vector3 ponto) =>
+            Function.Call<int>(Hash.GET_INTERIOR_AT_COORDS, ponto.X, ponto.Y, ponto.Z) != 0;
+
         /// <summary>Voando ou caindo, sozinha ou no veículo.</summary>
         public static bool NoAr(Ped pessoa)
         {

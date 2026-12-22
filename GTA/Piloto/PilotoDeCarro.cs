@@ -194,13 +194,25 @@ namespace GtaAcessivel
                 case AndamentoDaRota.Chegou:
                     return new FimDoPiloto(Texto.De("Chegou ao marcador. Você está no controle."));
                 case AndamentoDaRota.Refeita:
-                    return _tentativas.PodeTentar(Veiculo.Position)
-                        ? null
-                        : new FimDoPiloto(Texto.De("Parei perto. O marcador está a {0}. Você está no controle.",
-                            AteLa(_destino.Value)));
+                    // Dentro de um prédio não adianta insistir com o carro. Em missão pode ser uma garagem.
+                    bool insistir = Game.IsMissionActive || !Corpo.EhInterior(_destino.Value);
+                    return insistir && _tentativas.PodeTentar(Veiculo.Position) ? null : NaoPassaDaqui();
                 default:
                     return null;
             }
+        }
+
+        private FimDoPiloto NaoPassaDaqui()
+        {
+            string motivo = Corpo.EhInterior(_destino.Value)
+                ? Texto.De("O carro só vem até aqui: o destino fica dentro de um prédio.")
+                : Texto.De("O carro só vem até aqui: não achei passagem pra ele.");
+            string falta = AteLa(_destino.Value);
+            return new FimDoPiloto(motivo + " " + Texto.De("Desça e siga a pé, faltam {0}. Você está no controle.", falta))
+            {
+                FaltaIrAPe = true,
+                AvisoIndoAPe = motivo + " " + Texto.De("Vou descer e seguir a pé, faltam {0}.", falta),
+            };
         }
 
         public override bool TarefaAindaEhMinha()

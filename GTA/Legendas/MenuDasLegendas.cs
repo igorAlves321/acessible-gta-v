@@ -24,6 +24,11 @@ namespace GtaAcessivel
                 Legendas.BipeAteOObjetivo = ligado;
                 _config.Salvar();
             }),
+            ItemDeMenu.Opcao("Marcar sozinho o destino do jogo", () => Legendas.MarcarDestinoDoJogo, ligado =>
+            {
+                Legendas.MarcarDestinoDoJogo = ligado;
+                _config.Salvar();
+            }),
             ItemDeMenu.Opcao("Ler ajuda", () => Legendas.LerAjudas, ligado =>
             {
                 Legendas.LerAjudas = ligado;

@@ -37,6 +37,9 @@ namespace GtaAcessivel
         private static readonly Regex OrdemDeAtirar =
             new Regex("\\b(atir|(mate|matem|matar|mata)\\b|elimin|destru|derrub|shoot|fire|kill|destroy|dispar)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
+        private static readonly Regex OrdemDeSeguir =
+            new Regex("^(siga|acompanhe|follow|sigue|acompaña)\\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
         private static readonly Regex OrdemDeProteger =
             new Regex("~INPUT_COVER~|\\b(proteja|prote[cç]|cubra-se|take cover|get (in|to|into) cover|c[uú]br[ea]te)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
@@ -54,6 +57,8 @@ namespace GtaAcessivel
             string texto = Limpar(cru);
             return OrdemDeMirar.IsMatch(texto) && !OrdemDeAtirar.IsMatch(texto);
         }
+
+        public static bool MandaSeguir(string cru) => OrdemDeSeguir.IsMatch(Limpar(cru));
 
         public static bool MandaAtirar(string cru) => OrdemDeAtirar.IsMatch(Limpar(cru));
 

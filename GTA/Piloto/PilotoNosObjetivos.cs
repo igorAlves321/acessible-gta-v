@@ -12,29 +12,40 @@ namespace GtaAcessivel
     {
         // Mais perto que isso já é a chegada: ligar o piloto só falaria à toa.
         private const float LongePraContinuarM = 4f;
+        private const float EmCimaDoItemM = 1.2f;
 
         /// <summary>O jogador ligou o piloto nesta missão e não assumiu o controle depois.</summary>
         private bool _pilotoEsperaObjetivo;
 
-        /// <summary>Em missão sem nada marcado, segue o marcador do objetivo, na cor dele ou na de destino.</summary>
+        /// <summary>Sem nada marcado, segue o que o jogo mostra: em missão, o marcador do objetivo; fora dela, a próxima missão.</summary>
         private void SeguirObjetivoSePreciso()
         {
-            if (!Game.IsMissionActive || EstaSeguindoAlvo)
+            if (EstaSeguindoAlvo)
                 return;
 
-            foreach (CorDoObjetivo cor in new[] { _corDoObjetivo, CorDoObjetivo.Amarelo, CorDoObjetivo.Verde, CorDoObjetivo.Azul })
+            if (!Game.IsMissionActive)
             {
-                if (cor == CorDoObjetivo.Nenhuma)
-                    continue;
-
-                List<Blip> alvos = MarcadoresDaCor(cor);
-                if (alvos.Count == 0)
-                    continue;
-
-                SeguirMarcador(alvos[0], NomeDoMarcador(alvos[0]));
-                _bipeEhDoObjetivo = true;
+                if (!Game.IsWaypointActive)
+                    SeguirDestinoDoJogo();
                 return;
             }
+
+            // O alvo do objetivo lido, depois a rota que o jogo desenha, e só então qualquer ponto de ir.
+            if (SeguirODaCor(_corDoObjetivo) || SeguirDestinoDoJogo() || SeguirODaCor(CorDoObjetivo.Amarelo)
+                || SeguirODaCor(CorDoObjetivo.Verde))
+                return;
+            SeguirODaCor(CorDoObjetivo.Azul);
+        }
+
+        private bool SeguirODaCor(CorDoObjetivo cor)
+        {
+            List<Blip> alvos = cor == CorDoObjetivo.Nenhuma ? new List<Blip>() : MarcadoresDaCor(cor);
+            if (alvos.Count == 0)
+                return false;
+
+            SeguirMarcador(alvos[0], NomeDoMarcador(alvos[0]));
+            _bipeEhDoObjetivo = true;
+            return true;
         }
 
         /// <summary>Mandar andar agora tiraria o jogador da posição de tiro. Com outro destino marcado, é ele quem sabe.</summary>
@@ -57,7 +68,13 @@ namespace GtaAcessivel
                 return;
             }
 
-            if (Geometria.Distancia2D(Game.Player.Character.Position, alvo.Position) > LongePraContinuarM)
+            // O veículo pode estar do lado e ainda faltar entrar nele, a pessoa vai andar,
+            // e o item no chão só é pego em cima dele.
+            float distancia = Geometria.Distancia2D(Game.Player.Character.Position, alvo.Position);
+            bool pegarItem = CorDoMarcador(alvo) == CorDoObjetivo.Verde && distancia > EmCimaDoItemM;
+            bool falta = alvo.Entity is Vehicle || pegarItem || PessoaPraAcompanhar() != null
+                || distancia > LongePraContinuarM;
+            if (falta)
                 LigarPiloto();
         }
 
@@ -89,6 +106,12 @@ namespace GtaAcessivel
         }
 
         /// <summary>O lugar exato conta: marcador de missão tem que ser pisado, e pode estar dentro de um prédio.</summary>
-        private static bool DestinoEhExato() => Game.IsMissionActive && SeguindoMarcador();
+        private static bool DestinoEhExato()
+        {
+            if (!SeguindoMarcador())
+                return false;
+            return Game.IsMissionActive
+                || (IconesDaHistoria.Eh(_marcadorSeguido.Sprite) && LerDestino() == _marcadorSeguido.Position);
+        }
     }
 }
