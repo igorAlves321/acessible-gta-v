@@ -69,7 +69,8 @@ namespace Simulador
             G("Game.Language", (s, a) => Language.Portuguese);
             G("Game.LastFrameTime", (s, a) => Tempo.Frame / 1000f);
             G("Game.FPS", (s, a) => 30f);
-            G("Game.TimeScale", (s, a) => 1f);
+            G("Game.TimeScale", (s, a) => M.EscalaDoTempo);
+            S("Game.TimeScale", (s, a) => M.EscalaDoTempo = (float)a[a.Length - 1]);
             G("Game.IsWaypointActive", (s, a) => M.Waypoint != null);
             G("Game.MaxWantedLevel", (s, a) => 5);
             G("Game.GenerateHash", (s, a) => Model.Joaat((string)a[0]));

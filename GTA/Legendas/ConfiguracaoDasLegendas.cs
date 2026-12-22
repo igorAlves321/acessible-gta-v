@@ -52,5 +52,11 @@ namespace GtaAcessivel
 
         /// <summary>A audiodescrição sai na voz gravada, quando o trecho tem uma, ou pelo leitor de tela.</summary>
         public VozDaAudiodescricao VozDaAudiodescricao { get; set; } = VozDaAudiodescricao.Gravada;
+
+        /// <summary>
+        /// Enquanto a audiodescrição fala e nenhum personagem fala, a cena anda bem devagar, pra imagem esperar a
+        /// descrição. Precisa das legendas do jogo ligadas: é por elas que o mod sabe quando um personagem fala.
+        /// </summary>
+        public bool CenaEsperaAudiodescricao { get; set; } = true;
     }
 }

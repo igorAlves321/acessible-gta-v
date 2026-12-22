@@ -36,6 +36,7 @@ namespace Simulador
 
             var problemas = new List<string>();
             int n = 0;
+            int esperaMs = 0;
             foreach (Missao missao in missoes)
             {
                 n++;
@@ -71,9 +72,13 @@ namespace Simulador
                 Resumir(resumo, missao, roteiro, Tempo.Agora - inicio, mundo, diario, Path.GetFileName(arquivo));
                 Console.WriteLine($"{missao.Nome}: {(roteiro.Concluida ? "chegou ao fim" : "não chegou ao fim")} em {(Tempo.Agora - inicio) / 60000.0:0.0} min de jogo.");
                 problemas.AddRange(ProblemasDaMissao(missao, roteiro));
+                problemas.AddRange(mundo.Velocidade.Problemas.Select(p => missao.Nome + ": " + p));
+                esperaMs += mundo.Velocidade.DevagarMs;
             }
 
             mod?.DispararAbortado();
+            if (esperaMs == 0)
+                problemas.Add("nenhuma cena esperou a audiodescrição.");
             Lacunas(resumo);
             List<string> erros = ErrosDoLog();
             ErrosNoResumo(resumo, erros);

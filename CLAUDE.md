@@ -53,6 +53,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Toque e toque duplo decididos ao apertar, sem esperar a tecla subir | `ToqueDuplo` |
 | Uma tecla que faz coisas diferentes conforme a situação | `AcaoPorSituacao` (as teclas ficam em `GTA/TeclasPorSituacao.cs`) |
 | Achar parede | `Sonda` |
+| Mudar a velocidade do tempo do jogo e devolver a de antes | `EscalaDoTempo` |
 | Limitar valor, porcentagem, andar em círculo numa lista | `Numeros` |
 | Nome e munição de uma arma | `Armas` |
 | Policial ou não, companheiro de missão, linha de visão, vida em fração, grupo do jogador cheio | `Pessoas` |
@@ -143,7 +144,7 @@ dotnet build -c Release
 - `GTA/Controle/`: o menu do mod pelo controle (R3 e R1). Ação nova com tecla ganha também uma linha no `GTA/Menu/MenuDeComandos.cs`, senão quem joga no controle não chega nela.
 - `docs/ajuda/`: ensina a jogar com o mod, em linguagem simples. Mudou uma tecla ou um menu, atualize lá.
 - `GTA/AvisosDoMundo/`: falas sozinhas de rua, bairro e rumo novos, área restrita e nível de procurado.
-- `GTA/Cenas/`: descreve as cenas. `RetratoDaCena` lê o lugar da câmera e quem aparece; `DescricaoDeCena` fala no começo e em cada corte. A audiodescrição escrita (`Audiodescricao.cs`) reconhece a cena pelo nome (`CenaDoJogo`), lê o roteiro dela em `GTA/scripts/cenas/pt.json` (`RoteirosDasCenas`) e fala cada trecho no segundo dele, na pausa das falas; `DiarioDaCena` anota no log os tempos de cada cena. Cena nova é um bloco no `pt.json`, com textos nossos.
+- `GTA/Cenas/`: descreve as cenas. `RetratoDaCena` lê o lugar da câmera e quem aparece; `DescricaoDeCena` fala no começo e em cada corte. A audiodescrição escrita (`Audiodescricao.cs`) reconhece a cena pelo nome (`CenaDoJogo`), lê o roteiro dela em `GTA/scripts/cenas/pt.json` (`RoteirosDasCenas`) e fala cada trecho no segundo dele, na pausa das falas; `AudiodescricaoEspera.cs` decide quando a cena espera o trecho (só com ninguém falando) e `EsperaDaCena` a deixa devagar; `DiarioDaCena` anota no log os tempos de cada cena. Cena nova é um bloco no `pt.json`, com textos nossos.
 - `GTA/Legendas/`: lê as legendas e a caixa de ajuda do jogo na hora em que aparecem, e avisa morte, prisão e missão concluída. `NovaLegenda` decide se a linha é nova; `TextoCruDoJogo` (no `Core`) limpa e separa objetivo de diálogo. `RumoDoObjetivo` guarda a cor do alvo do objetivo e diz onde fica o marcador dessa cor, com a tecla de andar. `PassoDoObjetivo` diz o que fazer com o alvo e liga o bipe até ele. `TelaDeFalha` lê a tela de falha de missão (motivo e opções com a tecla); os lugares da memória ficam em `MemoriaDaFalha`, só da versão 3889.
 - `GTA/Furtividade/` (quem te vê), `GTA/Mergulho/` (guia debaixo d'água), `GTA/Cronometro/` (prazo escrito na missão) e, em `GTA/Piloto/`, os jeitos `SeguirDeLonge*` (fora de `_jeitosDeIr`: só a tecla Ctrl+NumPad 7 liga).
 - `GTA/Vista/`: vista da câmera. `CentroDaCamera` e `QuadroDaCamera` dizem o que está no centro e o que aparece na tela, e `GuiaDaVista` guia até o alvo marcado nas câmeras de olhar (celular, luneta, câmera da missão).

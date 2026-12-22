@@ -48,6 +48,13 @@ namespace GtaAcessivel
                 + ") falado aos " + Segundos(tempoMs) + como + ".");
         }
 
+        /// <summary>Se a cena andou quase o mesmo que a espera durou, o jogo não obedeceu à velocidade.</summary>
+        public void Esperou(EsperaFeita espera)
+        {
+            Log.Info("Cena " + _nome + ": esperou a audiodescrição por " + Segundos(espera.DurouMs)
+                + ", e a cena andou " + Segundos(espera.CenaAndouMs) + ".");
+        }
+
         public void Acabou(int naoFalados)
         {
             if (_nome == null)

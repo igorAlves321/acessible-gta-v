@@ -43,7 +43,7 @@ namespace Simulador
             N(Hash.IS_CUTSCENE_PLAYING, a => M.Cena);
             N(Hash.IS_CUTSCENE_ACTIVE, a => M.Cena);
             N(Hash.HAS_THIS_CUTSCENE_LOADED, a => M.Cena && string.Equals(a[0] as string, M.NomeDaCena, StringComparison.OrdinalIgnoreCase));
-            N(Hash.GET_CUTSCENE_TIME, a => M.Cena ? Tempo.Agora - M.CenaComecouEm : 0);
+            N(Hash.GET_CUTSCENE_TIME, a => M.Cena ? M.TempoDaCena - M.CenaComecouEm : 0);
             N(Hash.GET_CUTSCENE_TOTAL_DURATION, a => 0);
             N(Hash.GET_CUTSCENE_CONCAT_SECTION_PLAYING, a => 0);
             N(Hash.IS_PLAYER_SWITCH_IN_PROGRESS, a => false);

@@ -50,6 +50,12 @@ namespace Simulador
         /// <summary>O nome interno da cena tocando (como "pro_mcs_1"), ou nulo se a etapa não diz.</summary>
         public string NomeDaCena;
         public int CenaComecouEm;
+        /// <summary>A velocidade do tempo que o mod pediu. Aqui só as cenas obedecem a ela.</summary>
+        public float EscalaDoTempo = 1f;
+        private float _tempoDaCena;
+        /// <summary>Relógio das cenas: anda na velocidade do tempo do jogo.</summary>
+        public int TempoDaCena => (int)_tempoDaCena;
+        public readonly VigiaDaVelocidade Velocidade = new VigiaDaVelocidade();
         public bool JogoNoControle;
         public int Procurado;
         public bool EmCobertura;
@@ -290,6 +296,8 @@ namespace Simulador
         /// <summary>Depois de tudo no frame: guarda o que estava apertado, pra saber o "acabou de apertar" no próximo.</summary>
         public void FimDoFrame()
         {
+            Velocidade.Olhar(this);
+            _tempoDaCena += Tempo.Frame * EscalaDoTempo;
             ColarNoChao();
             _apertadosAntes.Clear();
             foreach (Control c in Apertados) _apertadosAntes.Add(c);

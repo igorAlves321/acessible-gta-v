@@ -34,6 +34,9 @@ namespace Simulador
         private static readonly int ScriptDaTela = Model.Joaat("replay_controller");
 
         private const int DuracaoDaFalaMs = 3500;
+
+        // Numa cena, os personagens param um pouco entre uma fala e outra.
+        private const int SilencioDaCenaMs = 1500;
         private const int ObjetivoNaTelaMs = 6000;
         private const int AvisoDaFalhaMs = 2500;
 
@@ -88,7 +91,7 @@ namespace Simulador
 
             if (_etapa.Cena)
             {
-                if (_falaAtual >= _etapa.Falas.Count && Tempo.Agora >= _proximaFalaEm)
+                if (_falaAtual >= _etapa.Falas.Count && AgoraDoTexto >= _proximaFalaEm)
                     Terminar(FimDaEtapa.Cumprida);
                 return;
             }
@@ -143,14 +146,14 @@ namespace Simulador
         {
             _comecouEm = Tempo.Agora;
             _falaAtual = 0;
-            _proximaFalaEm = Tempo.Agora + 500;
             _objetivoMostrado = false;
             _coisasAntes = new HashSet<int>(M.Coisas.Keys);
             _vidaNoComeco = M.Eu.Vida;
             M.LimparMarcadores();
             M.Cena = _etapa.Cena;
             M.NomeDaCena = _etapa.Cena ? _etapa.NomeDaCena : null;
-            M.CenaComecouEm = Tempo.Agora;
+            M.CenaComecouEm = M.TempoDaCena;
+            _proximaFalaEm = AgoraDoTexto + 500;
             M.JogoNoControle = _etapa.Cena;
             _diario.Etapa(_etapa.Nome);
             _etapa.AoComecar?.Invoke();
@@ -158,21 +161,29 @@ namespace Simulador
             M.AjudaNaTela = false;
         }
 
+        /// <summary>O relógio das falas: numa cena, elas esperam junto com a imagem.</summary>
+        private int AgoraDoTexto => _etapa.Cena ? M.TempoDaCena : Tempo.Agora;
+
         /// <summary>As falas uma a uma, depois o objetivo; a ajuda junto do objetivo.</summary>
         private void MostrarTexto()
         {
             if (_falaAtual < _etapa.Falas.Count)
             {
-                if (Tempo.Agora < _proximaFalaEm) return;
+                if (AgoraDoTexto < _proximaFalaEm)
+                {
+                    if (_etapa.Cena && _proximaFalaEm - AgoraDoTexto <= SilencioDaCenaMs) M.LegendaNaTela = false;
+                    return;
+                }
+
                 string fala = _etapa.Falas[_falaAtual++];
                 M.Legenda = "~z~" + fala;
                 M.LegendaNaTela = true;
-                _proximaFalaEm = Tempo.Agora + DuracaoDaFalaMs;
+                _proximaFalaEm = AgoraDoTexto + DuracaoDaFalaMs + (_etapa.Cena ? SilencioDaCenaMs : 0);
                 _diario.Tela("legenda: " + fala);
                 return;
             }
 
-            if (Tempo.Agora < _proximaFalaEm) return;
+            if (AgoraDoTexto < _proximaFalaEm) return;
 
             if (!_objetivoMostrado)
             {

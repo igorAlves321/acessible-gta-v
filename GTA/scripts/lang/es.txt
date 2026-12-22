@@ -2559,6 +2559,7 @@ Descrever cenas=Describir escenas
 Audiodescrição das cenas=Audiodescripción de escenas
 Não deu pra ler a audiodescrição das cenas. O log diz o motivo.=No se pudo leer la audiodescripción de las escenas. El registro dice el motivo.
 Voz da audiodescrição=Voz de la audiodescripción
+Cena espera a audiodescrição=La escena espera a la audiodescripción
 voz gravada=voz grabada
 leitor de tela=lector de pantalla
 A voz gravada da audiodescrição não tocou. Vou usar o leitor de tela. O log diz o motivo.=La voz grabada de la audiodescripción no sonó. Usaré el lector de pantalla. El registro dice por qué.

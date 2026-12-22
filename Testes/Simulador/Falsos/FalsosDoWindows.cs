@@ -69,17 +69,23 @@ namespace GtaAcessivel
     /// <summary>No lugar da voz gravada: o jogador simulado ouve o nome do arquivo, como um som.</summary>
     public static class VozGravada
     {
-        public static bool Tocando => false;
+        // As gravações de verdade duram 4 segundos em média.
+        private const int DuracaoMs = 4000;
+
+        private static int _ate;
+
+        public static bool Tocando => Tempo.Agora < _ate;
 
         public static bool Tocar(string arquivo, float volume = 1f)
         {
+            _ate = Tempo.Agora + DuracaoMs;
             Ouvido.Som("voz gravada " + System.IO.Path.GetFileNameWithoutExtension(arquivo));
             return true;
         }
 
         public static void Pausar() { }
         public static void Continuar() { }
-        public static void Parar() { }
+        public static void Parar() => _ate = 0;
     }
 
     /// <summary>Tempo de mentira: anda só quando o simulador manda.</summary>

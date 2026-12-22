@@ -11,7 +11,8 @@ namespace GtaAcessivel
     /// das falas dos personagens. Com roteiro, a descrição pelos dados do jogo fica
     /// quieta, pra não dizer a mesma cena duas vezes. Com a voz gravada escolhida,
     /// o trecho que tem gravação (cenas\audio\pt\&lt;id&gt;.mp3) toca ela; o que não tem
-    /// sai pelo leitor de tela. Toda cena, com roteiro ou não, deixa no log os
+    /// sai pelo leitor de tela. Enquanto um trecho é falado, a cena espera
+    /// (AudiodescricaoEspera.cs). Toda cena, com roteiro ou não, deixa no log os
     /// tempos dela, pra acertar o arquivo depois.
     /// </summary>
     public partial class ModPrincipal
@@ -54,11 +55,13 @@ namespace GtaAcessivel
 
             if (MenuDePausaAberto)
             {
+                SoltarCena();
                 VozGravada.Pausar();
                 return;
             }
 
             VozGravada.Continuar();
+            TickEsperaDaCena();
             if (!_olharAudiodescricao.Passou(Relogio.Agora))
                 return;
 
@@ -123,6 +126,7 @@ namespace GtaAcessivel
                 Fala.Pedir(trecho.Texto, PrioridadeDaFala.Importante);
             }
 
+            TrechoComecou(gravada);
             _diarioDaCena.Falou(_proximoTrecho, trecho, tempo, gravada);
             _proximoTrecho++;
             _pausaDasFalas.Zerar();
@@ -158,6 +162,8 @@ namespace GtaAcessivel
 
             // Cena pulada ou cortada: a descrição dela não pode continuar por cima do jogo.
             VozGravada.Parar();
+            SoltarCena();
+            _trechoNoAr = TrechoNoAr.Nenhum;
 
             int naoFalados = _roteiroAtual == null ? 0 : _roteiroAtual.Trechos.Count - _proximoTrecho;
             _diarioDaCena.Acabou(naoFalados);
