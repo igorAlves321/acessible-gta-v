@@ -2,6 +2,8 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Bipe do alvo com o som e a lógica do City: um sininho só, igual pra pessoa, lugar, marcador e waypoint (antes eram dois toques curtos, diferentes no waypoint e no marcador). Sai do lado em que o alvo está e vai de 1 por segundo, a 60 metros ou mais, até uns 5 por segundo, a 3 metros. Fica mais agudo com o alvo 2 metros ou mais acima, mais grave com ele abaixo, e abafado com ele atrás. Ao chegar, toca um som próprio antes da fala. Seguindo uma pessoa a pé, chegar nela não desliga mais: o bipe cala junto dela e volta sozinho quando ela passa de 6 metros. Dois toques no NumPad ponto desligam, e mais dois voltam pro mesmo marcador, se você não marcou outro waypoint.
+
 - Iniciador sem o BattlEye: o atalho "GTA Acessível" abre o jogo já com o BattlEye desligado (a opção `-nobattleye`, da própria Rockstar), sem precisar mexer no launcher. Com ele ligado, o Script Hook V não carrega e o mod fica mudo. Vale só pra quem abre pelo atalho. Se o BattlEye abrir mesmo assim, o iniciador avisa por voz.
 
 - Instalador com tudo dentro: o Script Hook V (com autorização do autor, Alexander Blade) e o Script Hook V .NET já vêm nele. Não abre mais página no navegador nem precisa de internet, e troca o Script Hook V do jogo se ele for mais antigo.

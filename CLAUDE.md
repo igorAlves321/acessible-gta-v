@@ -32,6 +32,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Falar | `Fala.Pedir` |
 | Escrever um texto que vai ser falado | `Texto.De("...")`, ou `Texto.De("... {0}", x)`, na hora de falar (tradução em `GTA/scripts/lang/`) |
 | Tocar um bipe gerado / um `.wav` | `Tons.Tocar` / `Sons.Tocar` |
+| Tocar um sino gerado (várias notas que somem) / o som do alvo marcado | `Tons.Tocar` com `TomDeSino` / `BipeDoAlvo` |
 | Tocar o som de navegar dos menus do jogo | `SonsDoJogo` |
 | Distância, lado, direção no chão | `Geometria` |
 | Ponto cardeal, "à direita", "a nordeste" | `Bussola` |

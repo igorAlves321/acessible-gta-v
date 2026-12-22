@@ -15,8 +15,8 @@ namespace GtaAcessivel
     /// - NumPad ponto, dois toques: liga ou desliga o bipe que guia até o
     ///   waypoint (ou, sem waypoint, até o marcador mais perto).
     ///
-    /// O bipe sai do lado em que o alvo está e fica mais rápido quanto mais
-    /// perto. Atrás de você ele fica mais grave.
+    /// Os sons estão no BipeDoAlvo. Num lugar, o bipe desliga quando você chega. Numa
+    /// pessoa a pé, ele só cala enquanto você está junto dela, e volta se ela se afasta.
     /// </summary>
     public partial class ModPrincipal
     {
@@ -43,10 +43,14 @@ namespace GtaAcessivel
         /// </summary>
         private const float DistanciaDeChegadaNoMarcador = 4f;
 
-        // Dois toques iguais: no radar e no assistente de direção um aviso é um toque só.
-        private const float DuracaoDoBipeDoAlvo = 0.045f; // segundos
-        private const float AtrasoDoSegundoToque = 0.08f;
-        private const float VolumeDoBipeDoAlvo = 0.25f;
+        /// <summary>Junto da pessoa, o bipe só volta quando ela passa disto: perto do limite, ele ficaria ligando e desligando.</summary>
+        private const float DistanciaPraVoltarABipar = 6f;
+
+        /// <summary>O radar e os inimigos esperam a batida do sininho, não ele sumir.</summary>
+        private const int BatidaDoSininhoMs = 40;
+
+        /// <summary>Até essa distância, o waypoint ainda é o que o mod pôs no marcador.</summary>
+        private const float MesmoWaypoint = 5f;
 
         private enum TipoDeAlvo { Nenhum, Waypoint, Marcador }
 
@@ -60,6 +64,14 @@ namespace GtaAcessivel
         private static Blip _marcadorSeguido;
         private string _nomeDoMarcadorSeguido;
         private int _proximoBipeDoAlvo;
+
+        private bool _juntoDaPessoa;
+        private bool _jaChegouNaPessoa;
+
+        /// <summary>O que o jogador seguia quando desligou o bipe, pra dois toques voltarem pra ele.</summary>
+        private Blip _ultimoMarcador;
+        private string _nomeDoUltimoMarcador;
+        private Vector3 _waypointDoMarcador;
 
         /// <summary>
         /// Pra onde o jogador está indo: o marcador seguido ou, sem ele, o
@@ -143,6 +155,7 @@ namespace GtaAcessivel
             Vector3 posicao = marcador.Position;
             string nome = NomeDoMarcador(marcador);
             World.WaypointPosition = posicao;
+            _waypointDoMarcador = posicao;
             SeguirMarcador(marcador, nome);
 
             Fala.Pedir(nome + ", " + DescreverRumo(posicao) + ". "
@@ -165,8 +178,19 @@ namespace GtaAcessivel
         {
             if (_alvo != TipoDeAlvo.Nenhum)
             {
+                Blip seguido = _marcadorSeguido;
+                string nomeDoSeguido = _nomeDoMarcadorSeguido;
                 PararDeSeguir();
+                _ultimoMarcador = seguido;
+                _nomeDoUltimoMarcador = nomeDoSeguido;
                 Fala.Pedir(Texto.De("Bipe desligado."));
+                return;
+            }
+
+            if (UltimoMarcadorAindaVale())
+            {
+                SeguirMarcador(_ultimoMarcador, _nomeDoUltimoMarcador);
+                Fala.Pedir(Texto.De("Seguindo {0}. {1}.", _nomeDoMarcadorSeguido, DescreverRumo(_marcadorSeguido.Position)));
                 return;
             }
 
@@ -198,8 +222,15 @@ namespace GtaAcessivel
             Fala.Pedir(texto);
         }
 
+        /// <summary>O último marcador ainda está no mapa, e o jogador não marcou outro waypoint depois dele?</summary>
+        private bool UltimoMarcadorAindaVale() =>
+            _ultimoMarcador != null && _ultimoMarcador.Exists()
+            && (!Game.IsWaypointActive
+                || Geometria.Distancia2D(World.WaypointPosition, _waypointDoMarcador) <= MesmoWaypoint);
+
         private void SeguirMarcador(Blip marcador, string nome)
         {
+            EsquecerChegadaNaPessoa();
             Tons.TentarDeNovo();
             _alvo = TipoDeAlvo.Marcador;
             _marcadorSeguido = marcador;
@@ -212,6 +243,15 @@ namespace GtaAcessivel
             _alvo = TipoDeAlvo.Nenhum;
             _marcadorSeguido = null;
             _nomeDoMarcadorSeguido = null;
+            _ultimoMarcador = null;
+            _nomeDoUltimoMarcador = null;
+            EsquecerChegadaNaPessoa();
+        }
+
+        private void EsquecerChegadaNaPessoa()
+        {
+            _juntoDaPessoa = false;
+            _jaChegouNaPessoa = false;
         }
 
         /// <summary>Depois do teleporte, que já falou a chegada: larga o alvo sem falar de novo.</summary>
@@ -235,10 +275,13 @@ namespace GtaAcessivel
                     return;
 
                 float distancia = Geometria.Distancia2D(jogador.Position, destino);
-                if (distancia <= DistanciaDeChegada() && CarroDoMarcadorSeguido() == null)
+                bool chegou = distancia <= DistanciaDeChegada() && CarroDoMarcadorSeguido() == null;
+                if (SeguindoPessoaAPe(jogador))
+                    AcompanharPessoa(jogador, destino, distancia, chegou);
+                else if (chegou)
                     AvisarChegada();
                 else
-                    BiparAlvo(jogador, destino, distancia);
+                    BiparAlvo(jogador, destino);
             }
             catch (Exception ex)
             {
@@ -280,44 +323,61 @@ namespace GtaAcessivel
         private float DistanciaDeChegada() =>
             _alvo == TipoDeAlvo.Marcador ? DistanciaDeChegadaNoMarcador : DistanciaDeChegadaNoWaypoint;
 
+        /// <summary>
+        /// Os dois a pé: a pessoa anda, então chegar nela não é o fim. No carro é: entrar no
+        /// carro com ela, ou parar ao lado, termina, e o destino volta a ser o waypoint.
+        /// </summary>
+        private static bool SeguindoPessoaAPe(Ped jogador) =>
+            _marcadorSeguido?.Entity is Ped pessoa && pessoa.Exists()
+            && !pessoa.IsInVehicle() && !jogador.IsInVehicle();
+
+        /// <summary>Cala junto da pessoa e volta a bipar quando ela se afasta. O nome é dito só na primeira chegada.</summary>
+        private void AcompanharPessoa(Ped jogador, Vector3 destino, float distancia, bool chegou)
+        {
+            if (_juntoDaPessoa && distancia <= DistanciaPraVoltarABipar)
+                return;
+
+            _juntoDaPessoa = chegou;
+            if (!chegou)
+            {
+                BiparAlvo(jogador, destino);
+                return;
+            }
+
+            BipeDoAlvo.TocarChegada();
+            if (_jaChegouNaPessoa)
+                return;
+
+            _jaChegouNaPessoa = true;
+            Fala.Pedir(Texto.De("Você chegou em {0}.", _nomeDoMarcadorSeguido), PrioridadeDaFala.Critica);
+        }
+
         private void AvisarChegada()
         {
+            bool jaAvisou = _jaChegouNaPessoa;
             string chegou = _alvo == TipoDeAlvo.Waypoint
                 ? Texto.De("Você chegou ao waypoint.")
                 : Texto.De("Você chegou em {0}.", _nomeDoMarcadorSeguido);
             PararDeSeguir();
+            if (jaAvisou)
+                return;
+
+            BipeDoAlvo.TocarChegada();
             Fala.Pedir(chegou, PrioridadeDaFala.Critica);
         }
 
-        /// <summary>Bipa do lado do alvo: mais rápido quanto mais perto, mais grave se ele está atrás.</summary>
-        private void BiparAlvo(Ped jogador, Vector3 destino, float distancia)
+        private void BiparAlvo(Ped jogador, Vector3 destino)
         {
             int agora = Game.GameTime;
             if (agora < _proximoBipeDoAlvo || agora - _ultimoBipe < IntervaloMinimoEntreBipes)
                 return;
 
-            // Perto bipa a cada 200 ms, a partir de 500 metros a cada 1 segundo.
-            float fatorDeDistancia = Math.Min(distancia / 500f, 1f);
-            _proximoBipeDoAlvo = agora + 200 + (int)(800 * fatorDeDistancia);
+            Vector3 aqui = jogador.Position;
+            _proximoBipeDoAlvo = agora + BipeDoAlvo.IntervaloMs(BipeDoAlvo.Distancia(aqui, destino));
 
             Geometria.LadoDoAlvo(jogador, destino, out float frente, out float direita);
-            bool ehWaypoint = _alvo == TipoDeAlvo.Waypoint;
-            float nota = ehWaypoint ? 660f : 440f;
-
-            var tom = new Tom
-            {
-                Frequencia = frente < 0f ? nota * 0.75f : nota,
-                Duracao = DuracaoDoBipeDoAlvo,
-                Volume = VolumeDoBipeDoAlvo,
-                Lado = direita,
-                Onda = ehWaypoint ? FormaDeOnda.Seno : FormaDeOnda.Triangulo,
-            };
-            Tons.Tocar(tom);
-            tom.Atraso = AtrasoDoSegundoToque;
-            Tons.Tocar(tom);
-
-            // O radar e os inimigos esperam o fim dos dois toques.
-            _ultimoBipe = agora + (int)((AtrasoDoSegundoToque + DuracaoDoBipeDoAlvo) * 1000f);
+            BipeDoAlvo.Tocar(aqui, destino, frente < 0f, direita);
+            _ultimoBipe = agora + BatidaDoSininhoMs;
         }
 
         private void AtualizarListaDeMarcadores()

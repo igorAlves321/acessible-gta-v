@@ -133,6 +133,13 @@ namespace GtaAcessivel
                 Misturar(new GeradorDeTom(tom, TaxaDeAmostragem));
         }
 
+        /// <summary>Toca um sino: várias notas juntas que vão sumindo.</summary>
+        public static void Tocar(TomDeSino tom)
+        {
+            if (tom.Duracao > 0f && tom.Nota > 0f && tom.Parciais != null)
+                Misturar(new GeradorDeSino(tom, VolumeGeral, TaxaDeAmostragem));
+        }
+
         /// <summary>Põe um som pra tocar junto com os que já estão tocando.</summary>
         private static void Misturar(ISampleProvider som)
         {

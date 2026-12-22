@@ -159,7 +159,7 @@ As teclas seguem o teclado numérico, como no gta11y-revo. O NumLock precisa est
 | Ctrl+NumPad Mais | Guia de manobra: liga no alvo da missão e diz onde ele está. Ligado, um toque repete onde ele está com a tecla do que fazer, e dois toques desligam |
 | Ctrl+NumPad Menos | Num menu de loja (armas, roupas, máscaras, barbeiro, tatuagem, oficina), repete o título, a linha escolhida, a descrição e os botões. Fora da loja, guia de manobra: passa pro próximo alvo (marcador, waypoint, trem, veículo andando à frente) |
 | NumPad ponto, um toque | Fala pra onde você está virado (norte, nordeste...) |
-| NumPad ponto, dois toques | Liga ou desliga o bipe que guia até o waypoint. Sem waypoint, guia até o marcador mais perto |
+| NumPad ponto, dois toques | Liga ou desliga o bipe do alvo. Ao ligar, volta pro último marcador seguido; se ele sumiu ou você marcou outro waypoint, guia até o waypoint. Sem waypoint, guia até o marcador mais perto |
 | Ctrl+NumPad asterisco | Troca o modo do assistente de direção: Desligado, Assistivo, Completo, Guiado |
 | Esc, P ou Start do controle | Abre o menu de pausa, com o tempo do jogo quase parado e o mod lendo (com o celular na mão, não abre) |
 | NumPad Barra (/) | Um toque: o que tem em volta. Dois toques: o que tem à frente. Segurar: onde estou |
@@ -173,7 +173,7 @@ Pra usar o F11, abra o `ScriptHookVDotNet.ini`, na pasta do GTA V, e troque `Rel
 
 As listas vão do mais perto pro mais longe. Cada item diz o que é, a distância em metros e a direção na bússola, e a altura quando está 2 metros ou mais acima ou abaixo de você. O nome do veículo vem do próprio jogo. Pessoas da história são ditas pelo nome (Michael, Lamar, Amanda...), e as outras pelo tipo (Homem, Mulher, Policial...). Objetos ainda não têm nome, só o tamanho. Se tiver mais itens que o limite, a lista termina com "e mais 3".
 
-O bipe sai do lado em que o alvo está, fica mais rápido quanto mais perto e mais grave quando o alvo está atrás de você. São sempre dois toques curtos e iguais: agudos e lisos no waypoint, mais graves no marcador. A uns 10 metros do waypoint, ou 4 do marcador, ele fala que você chegou e desliga. Dirigindo, ele também fala as curvas da rota do GPS do jogo.
+O bipe é um sininho, o mesmo pra pessoa, lugar, marcador e waypoint. Ele sai do lado em que o alvo está e fica mais rápido quanto mais perto: 1 por segundo a 60 metros ou mais, uns 5 por segundo a 3 metros. Mais agudo, o alvo está acima de você; mais grave, abaixo (o waypoint longe não diz a altura). Abafado, sem o brilho, o alvo está atrás. A uns 10 metros do waypoint, ou 4 do marcador, toca o som de chegada, o mod fala que você chegou e o bipe desliga. Seguindo uma pessoa a pé, ele não desliga: cala enquanto você está junto dela e volta quando ela passa de 6 metros. Dirigindo, ele também fala as curvas da rota do GPS do jogo.
 
 ### Menu do mod
 
