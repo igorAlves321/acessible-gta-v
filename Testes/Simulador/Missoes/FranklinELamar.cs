@@ -48,6 +48,7 @@ namespace Simulador
             {
                 Nome = "Cena de abertura",
                 Cena = true,
+                NomeDaCena = "armenian_1_int",
                 Falas = { "Lamar: Aí, F, hoje a gente pega dois carrões.", "Franklin: Só não me arruma problema, Lamar." },
                 AoComecar = () =>
                 {
