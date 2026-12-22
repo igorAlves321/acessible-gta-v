@@ -13,7 +13,6 @@ namespace GtaAcessivel.Iniciador
     /// </summary>
     internal static class Programa
     {
-        private const string IdSteam = "271590";
         private static readonly TimeSpan EsperaMaximaParaAbrir = TimeSpan.FromMinutes(5);
 
         private static readonly string PastaDoJogo = AppDomain.CurrentDomain.BaseDirectory;
@@ -112,25 +111,15 @@ namespace GtaAcessivel.Iniciador
             }
         }
 
-        /// <summary>
-        /// Steam: pela URL do Steam, que respeita a opção de abrir direto no modo história.
-        /// Epic e Rockstar: pelo PlayGTAV.exe da pasta do jogo.
-        /// </summary>
         private static bool AbrirJogo()
         {
             try
             {
-                if (PastaDoJogo.IndexOf("steamapps", StringComparison.OrdinalIgnoreCase) >= 0)
-                {
-                    Process.Start("steam://rungameid/" + IdSteam);
-                    return true;
-                }
-
-                string playGta = Path.Combine(PastaDoJogo, "PlayGTAV.exe");
-                if (!File.Exists(playGta))
+                ProcessStartInfo abertura = AberturaDoJogo.Montar(PastaDoJogo);
+                if (abertura == null)
                     return false;
 
-                Process.Start(new ProcessStartInfo(playGta) { WorkingDirectory = PastaDoJogo });
+                Process.Start(abertura);
                 return true;
             }
             catch (Exception)
@@ -142,8 +131,15 @@ namespace GtaAcessivel.Iniciador
         private static Process EsperarJogoAbrir()
         {
             DateTime limite = DateTime.Now + EsperaMaximaParaAbrir;
+            bool avisouBattlEye = false;
             while (DateTime.Now < limite)
             {
+                if (!avisouBattlEye && AberturaDoJogo.BattlEyeAberto())
+                {
+                    avisouBattlEye = true;
+                    Falar(Texto.De("O BattlEye está ligado, e com ele o mod não fala. Feche o jogo e abra de novo pelo atalho GTA Acessível. Se repetir, desligue o BattlEye nas configurações do Rockstar Games Launcher."));
+                }
+
                 Process jogo = JogoAberto();
                 if (jogo != null)
                     return jogo;

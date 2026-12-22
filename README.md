@@ -123,6 +123,8 @@ Pra cobrir essa parte existe o `IniciadorGtaAcessivel.exe`. Abra o jogo por ele,
 2. Ele espera o jogo fechar, sem janela.
 3. Quando o jogo fecha, ele fala "O GTA V fechou". Se o mod tiver percebido a troca pro Online, ele explica que foi por isso.
 
+Ele também abre o jogo sem o BattlEye, com a opção `-nobattleye` da própria Rockstar: com o BattlEye ligado, o Script Hook V não carrega e o mod fica mudo. Isso vale só pro jogo aberto pelo iniciador, e sem o BattlEye não dá pra entrar no GTA Online. Se o BattlEye abrir mesmo assim, ele avisa por voz.
+
 Ele não lê a tela inicial do jogo: isso ninguém de fora do jogo consegue ler.
 
 ## Teclas

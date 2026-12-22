@@ -2,6 +2,8 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Iniciador sem o BattlEye: o atalho "GTA Acessível" abre o jogo já com o BattlEye desligado (a opção `-nobattleye`, da própria Rockstar), sem precisar mexer no launcher. Com ele ligado, o Script Hook V não carrega e o mod fica mudo. Vale só pra quem abre pelo atalho. Se o BattlEye abrir mesmo assim, o iniciador avisa por voz.
+
 - Instalador com tudo dentro: o Script Hook V (com autorização do autor, Alexander Blade) e o Script Hook V .NET já vêm nele. Não abre mais página no navegador nem precisa de internet, e troca o Script Hook V do jogo se ele for mais antigo.
 
 - Atualizador dentro do jogo: uns 30 segundos depois de carregar, o mod procura versão nova no GitHub e fala "Tem versão nova do GTA Acessível" com o número. "Atualizar o mod", no menu Configurações, baixa e instala com o jogo aberto e diz como recarregar (F11, ou fechar e abrir o jogo). "Procurar versão nova ao carregar", no mesmo menu, desliga o aviso. Configuração: `ProcurarAtualizacao`.

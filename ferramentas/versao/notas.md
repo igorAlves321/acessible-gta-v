@@ -7,7 +7,7 @@ GTA Acessível {versao}: mod para o modo história do GTA V de PC (versão Legac
 1. Baixe o `InstaladorGtaAcessivel.exe`, aqui embaixo em Assets, e abra.
 2. Se o Windows disser que protegeu o computador, vá em "Mais informações" e "Executar assim mesmo". Quando ele perguntar se o programa pode fazer alterações, responda Sim.
 3. O instalador fala cada passo: acha o jogo e instala o mod, o Script Hook V e o Script Hook V .NET (tudo já vem dentro dele) e o atalho "GTA Acessível" na área de trabalho.
-4. Com o NumLock ligado, abra o jogo pelo atalho "GTA Acessível" e escolha o modo história.
+4. Com o NumLock ligado, abra o jogo pelo atalho "GTA Acessível" e escolha o modo história. Abra sempre por ele: ele desliga o BattlEye, que impede o mod de falar.
 
 Já tem o mod? Ele avisa sozinho que saiu esta versão. Pra instalar, no menu do mod, Configurações, escolha "Atualizar o mod".
 
