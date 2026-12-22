@@ -22,6 +22,13 @@ Leva uns segundos. Os diários saem em `Testes/Simulador/saida`:
 A configuração e o log que o mod grava durante o teste ficam em
 `Testes/Simulador/bin/.../ModSettings-simulador`, nunca na pasta de Documentos.
 
+No fim, o console diz "Tudo certo" ou lista os problemas. O programa termina com 1
+se uma etapa travou, se uma missão não chegou ao fim ou se o mod gravou erro no log.
+Falha seguida de "tentar de novo" não conta, se a etapa acabou cumprida.
+
+O build do GitHub (`.github/workflows/build.yml`) roda o simulador a cada push na main
+e em todo PR, e guarda os diários por 7 dias no artefato `DiariosDoSimulador`.
+
 ## Missões
 
 - **Prologue**: reféns, cofre, troca pro Trevor, cobertura, tiroteio, fuga de carro e emboscada.
@@ -40,7 +47,7 @@ força dos inimigos são aproximadas.
   sondas de chão e de mira) e as respostas às chamadas da API e dos natives.
 - `Simulador/Missoes`: o roteiro de cada missão, em etapas.
 - `Simulador/Jogador`: o jogador cego. Ele lê só o que o mod falou e aperta as teclas que o mod ensina.
-- `Simulador/Falsos`: troca o que fala com o Windows (Tolk, som, memória do jogo) e os caminhos.
+- `Simulador/Falsos`: troca o que fala com o Windows (Tolk, som, memória do jogo), a internet do atualizador e os caminhos.
 
 ## O que isto não testa
 

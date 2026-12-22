@@ -40,6 +40,7 @@ namespace GtaAcessivel
     public static class Tons
     {
         public static bool Ativo => true;
+        public static float VolumeGeral { get; set; } = 1f;
         public static bool Iniciar() => true;
         public static bool TentarDeNovo() => true;
         public static void Tocar(float frequencia, int duracaoMs, FormaDeOnda onda, float volume) =>

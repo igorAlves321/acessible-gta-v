@@ -5,6 +5,9 @@
 # .NET Framework) e o runner Linux gasta 1 minuto por minuto, contra 2 do
 # Windows. Costuma levar 1 a 2 minutos.
 #
+# Depois de compilar, roda o simulador de missões (Testes/): se uma etapa trava ou o
+# mod grava erro no log, o build falha. Os diários ficam guardados mesmo quando falha.
+#
 # Mudança só em documentação (.md, docs/, .claude/) não dispara o build.
 name: Build
 
@@ -56,4 +59,17 @@ jobs:
             Iniciador/bin/Release/IniciadorGtaAcessivel.exe.config
             Extrator/bin/Release/ExtratorGtaAcessivel.exe
             Extrator/bin/Release/ExtratorGtaAcessivel.exe.config
+          retention-days: 7
+
+      # Depois de guardar o mod: uma falha aqui não impede de baixar a DLL pra testar.
+      - name: Simular as missões
+        run: dotnet run --project Testes/Simulador -c Release -- diarios-do-simulador
+
+      - name: Guardar os diários do simulador
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: DiariosDoSimulador
+          path: diarios-do-simulador/
+          if-no-files-found: ignore
           retention-days: 7

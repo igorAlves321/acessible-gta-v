@@ -10,6 +10,7 @@ namespace Simulador
     /// <summary>
     /// Roda as missões em sequência, com o mod de verdade e o jogador simulado, e
     /// grava um diário por missão e um resumo em Testes/Simulador/saida (ou na pasta dada).
+    /// Termina com 1 se alguma missão não foi cumprida inteira ou se o mod gravou erro no log.
     /// Uso: dotnet run --project Testes/Simulador [-- pasta-de-saida]
     /// </summary>
     public static class Program
@@ -33,6 +34,7 @@ namespace Simulador
             JogadorCego jogador = null;
             Ouvido.AoOuvir += o => { diario?.Mod(o); jogador?.Ouviu(o); };
 
+            var problemas = new List<string>();
             int n = 0;
             foreach (Missao missao in missoes)
             {
@@ -67,14 +69,44 @@ namespace Simulador
                 string arquivo = Path.Combine(saida, $"{n}-{Arquivo(missao.Nome)}.md");
                 diario.Salvar(arquivo);
                 Resumir(resumo, missao, roteiro, Tempo.Agora - inicio, mundo, diario, Path.GetFileName(arquivo));
-                Console.WriteLine($"{missao.Nome}: {(roteiro.Concluida ? "concluída" : "não concluída")} em {(Tempo.Agora - inicio) / 60000.0:0.0} min de jogo.");
+                Console.WriteLine($"{missao.Nome}: {(roteiro.Concluida ? "chegou ao fim" : "não chegou ao fim")} em {(Tempo.Agora - inicio) / 60000.0:0.0} min de jogo.");
+                problemas.AddRange(ProblemasDaMissao(missao, roteiro));
             }
 
             mod?.DispararAbortado();
             Lacunas(resumo);
+            List<string> erros = ErrosDoLog();
+            ErrosNoResumo(resumo, erros);
+            problemas.AddRange(erros.Select(e => "Erro no log do mod: " + e));
             File.WriteAllText(Path.Combine(saida, "0-resumo.md"), resumo.ToString());
             Console.WriteLine("Diários em " + saida);
-            return 0;
+            return Veredito(problemas);
+        }
+
+        /// <summary>
+        /// Uma etapa travada é pulada pra missão seguir, e a missão chega ao fim mesmo assim:
+        /// por isso olha cada etapa, e não só se a missão acabou.
+        /// </summary>
+        private static IEnumerable<string> ProblemasDaMissao(Missao missao, Roteiro roteiro)
+        {
+            foreach (ResultadoDaEtapa r in roteiro.Resultados.Where(r => r.Fim != FimDaEtapa.Cumprida))
+                yield return $"{missao.Nome}: a etapa \"{r.Nome}\" {(r.Fim == FimDaEtapa.Travou ? "travou" : "não terminou")}.";
+            if (!roteiro.Concluida)
+                yield return $"{missao.Nome}: a missão não chegou ao fim.";
+        }
+
+        /// <summary>Diz os problemas no console e devolve o código de saída, que é o que o build do GitHub olha.</summary>
+        private static int Veredito(List<string> problemas)
+        {
+            if (problemas.Count == 0)
+            {
+                Console.WriteLine("Tudo certo: todas as etapas cumpridas e nenhum erro no log do mod.");
+                return 0;
+            }
+
+            Console.WriteLine($"Falhou. Problemas: {problemas.Count}.");
+            foreach (string problema in problemas) Console.WriteLine("- " + problema);
+            return 1;
         }
 
         private static void Frame(ModPrincipal mod, Mundo mundo, Roteiro roteiro, JogadorCego jogador)
@@ -111,15 +143,24 @@ namespace Simulador
             foreach (var kv in Nativas.SemImitacao.OrderByDescending(k => k.Value))
                 s.AppendLine($"- native `{kv.Key}`: {kv.Value}x");
             s.AppendLine();
+        }
 
+        private static List<string> ErrosDoLog()
+        {
             string log = Caminhos.ArquivoDeLog;
-            if (File.Exists(log))
-            {
-                var erros = File.ReadAllLines(log).Where(l => l.Contains("] ERRO") || l.Contains("Exception")).Distinct().Take(40).ToList();
-                s.AppendLine("## Erros que o mod gravou no log").AppendLine();
-                if (erros.Count == 0) s.AppendLine("Nenhum.");
-                foreach (string e in erros) s.AppendLine("- " + e.Trim());
-            }
+            if (!File.Exists(log))
+                return new List<string> { "o mod não gravou log nenhum." };
+
+            return File.ReadAllLines(log)
+                .Where(l => l.Contains("] ERRO") || l.Contains("Exception"))
+                .Select(l => l.Trim()).Distinct().Take(40).ToList();
+        }
+
+        private static void ErrosNoResumo(StringBuilder s, List<string> erros)
+        {
+            s.AppendLine("## Erros que o mod gravou no log").AppendLine();
+            if (erros.Count == 0) s.AppendLine("Nenhum.");
+            foreach (string e in erros) s.AppendLine("- " + e);
         }
 
         private static string Arquivo(string nome) =>
