@@ -11,4 +11,4 @@ Esses quatro não vão pro Git. Sem eles, o instalador compila com um aviso e ba
 
 O `ScriptHookVDotNet.ini` é a configuração de quem instala do zero, já com o F11 pra recarregar o mod.
 
-O Script Hook V (`ScriptHookV.dll` e `dinput8.dll`) nunca entra aqui: o autor proíbe redistribuir.
+O Script Hook V fica em `RecursosExternos/scripthook/`.

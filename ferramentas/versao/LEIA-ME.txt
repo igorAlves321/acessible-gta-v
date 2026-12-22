@@ -11,7 +11,7 @@ Hook V instalados: mod no Online pode dar banimento.
 O JEITO FÁCIL
 
 Use o InstaladorGtaAcessivel.exe, da mesma página deste zip. Ele acha o jogo,
-instala o mod, o Script Hook V .NET e o atalho, e ajuda a baixar o Script Hook V.
+instala o mod, o Script Hook V, o Script Hook V .NET e o atalho.
 
 
 INSTALAR À MÃO, COM ESTE ZIP

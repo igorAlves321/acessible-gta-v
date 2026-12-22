@@ -19,6 +19,9 @@ RecursosExternos/native/*.dll
 RecursosExternos/shvdn/*.dll
 RecursosExternos/shvdn/*.asi
 
+# Script Hook V que vai dentro do instalador (veja RecursosExternos/scripthook/LEIA-ME.md)
+RecursosExternos/scripthook/*.dll
+
 # Logs
 *.log
 

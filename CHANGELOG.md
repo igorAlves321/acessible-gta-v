@@ -2,7 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
-- Instalador com o Script Hook V .NET dentro: não baixa mais nada da internet pra instalar ele. O Script Hook V continua vindo do site do autor, que proíbe redistribuir.
+- Instalador com tudo dentro: o Script Hook V (com autorização do autor, Alexander Blade) e o Script Hook V .NET já vêm nele. Não abre mais página no navegador nem precisa de internet, e troca o Script Hook V do jogo se ele for mais antigo.
 
 - Atualizador dentro do jogo: uns 30 segundos depois de carregar, o mod procura versão nova no GitHub e fala "Tem versão nova do GTA Acessível" com o número. "Atualizar o mod", no menu Configurações, baixa e instala com o jogo aberto e diz como recarregar (F11, ou fechar e abrir o jogo). "Procurar versão nova ao carregar", no mesmo menu, desliga o aviso. Configuração: `ProcurarAtualizacao`.
 

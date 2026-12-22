@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Abrir os zips do Script Hook V e do Script Hook V .NET. -->
+    <!-- Abrir o zip do Script Hook V .NET. -->
     <Reference Include="System.IO.Compression" />
     <Reference Include="System.IO.Compression.FileSystem" />
   </ItemGroup>
@@ -40,6 +40,7 @@
       <SaidaDoMod>$(MSBuildThisFileDirectory)..\GTA\bin\$(Configuration)\</SaidaDoMod>
       <SaidaDoIniciador>$(MSBuildThisFileDirectory)..\Iniciador\bin\$(Configuration)\</SaidaDoIniciador>
       <PastaDoShvdn>$(MSBuildThisFileDirectory)..\RecursosExternos\shvdn\</PastaDoShvdn>
+      <PastaDoScriptHook>$(MSBuildThisFileDirectory)..\RecursosExternos\scripthook\</PastaDoScriptHook>
       <PastaDoTolk>$(MSBuildThisFileDirectory)..\RecursosExternos\native\</PastaDoTolk>
     </PropertyGroup>
     <ItemGroup>
@@ -52,7 +53,14 @@
       <EmbeddedResource Include="@(DadosDoMod)" LogicalName="mod/scripts/GtaAcessivel/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
       <EmbeddedResource Include="@(Iniciador);@(Tolk)" LogicalName="mod/%(Filename)%(Extension)" />
     </ItemGroup>
-    <!-- O Script Hook V .NET pode vir junto (licença zlib). O Script Hook V nunca: o autor proíbe. -->
+    <!-- O Script Hook V vem junto com autorização do autor (veja RecursosExternos\scripthook\LEIA-ME.md). -->
+    <ItemGroup Condition="Exists('$(PastaDoScriptHook)ScriptHookV.dll')">
+      <ScriptHook Include="$(PastaDoScriptHook)ScriptHookV.dll;$(PastaDoScriptHook)dinput8.dll" />
+      <EmbeddedResource Include="@(ScriptHook)" LogicalName="scripthook/%(Filename)%(Extension)" />
+    </ItemGroup>
+    <Warning Condition="!Exists('$(PastaDoScriptHook)ScriptHookV.dll')"
+             Text="Instalador sem o Script Hook V: veja RecursosExternos\scripthook\LEIA-ME.md. Ele só vai dizer onde baixar." />
+    <!-- O Script Hook V .NET pode vir junto (licença zlib). -->
     <ItemGroup Condition="Exists('$(PastaDoShvdn)ScriptHookVDotNet3.dll')">
       <Shvdn Include="$(PastaDoShvdn)ScriptHookVDotNet*.*" />
       <EmbeddedResource Include="@(Shvdn)" LogicalName="shvdn/%(Filename)%(Extension)" />

@@ -177,22 +177,31 @@ namespace GtaAcessivel.Instalador
                 }
             }
 
-            if (Requisitos.TemScriptHook(pasta))
-                Dizer("O Script Hook V já está instalado. Se o jogo atualizou, baixe o Script Hook V novo em " + Requisitos.SiteDoScriptHook);
-            else
+            return InstalarScriptHook(pasta) && tudoCerto;
+        }
+
+        /// <summary>Instala o Script Hook V se falta, ou troca se o do jogo é mais antigo que o daqui.</summary>
+        private static bool InstalarScriptHook(string pasta)
+        {
+            bool jaTem = Requisitos.TemScriptHook(pasta);
+            if (jaTem && !(ScriptHookEmbutido.Existe && ScriptHookEmbutido.EhMaisNovoQueO(pasta)))
             {
-                Dizer("Falta o Script Hook V. Ele não pode vir junto do mod: o autor só deixa baixar pelo site dele.");
-                string motivo = ScriptHookDoSite.Instalar(pasta, Dizer);
-                if (motivo == null)
-                    Dizer("Script Hook V instalado.");
-                else
-                {
-                    Dizer("O Script Hook V não foi instalado: " + motivo);
-                    Dizer("Baixe em " + Requisitos.SiteDoScriptHook + " e copie o ScriptHookV.dll e o dinput8.dll, da pasta bin do zip, pra pasta do jogo.");
-                    tudoCerto = false;
-                }
+                Dizer("O Script Hook V já está instalado.");
+                return true;
             }
-            return tudoCerto;
+
+            string motivo = ScriptHookEmbutido.Existe
+                ? ScriptHookEmbutido.Instalar(pasta)
+                : "este instalador veio sem ele.";
+            if (motivo == null)
+            {
+                Dizer(jaTem ? "Script Hook V atualizado." : "Script Hook V instalado.");
+                return true;
+            }
+
+            Dizer("O Script Hook V não foi instalado: " + motivo);
+            Dizer("Ele também está em " + Requisitos.SiteDoScriptHook + ": copie o ScriptHookV.dll e o dinput8.dll, da pasta bin do zip, pra pasta do jogo.");
+            return false;
         }
 
         /// <summary>O que vem dentro do instalador; a internet só entra se ele foi montado sem.</summary>

@@ -14,7 +14,7 @@ Ele só funciona no modo história. **Nunca entre no GTA Online com o mod instal
 
 ## Como ativar
 
-Pra instalar, baixe o `InstaladorGtaAcessivel.exe` na [página de versões](https://github.com/igorAlves321/acessible-gta-v/releases) e abra. Ele fala cada passo e instala tudo; só o Script Hook V você baixa na página que ele abre, apertando Enter no link Download. Com tudo no lugar:
+Pra instalar, baixe o `InstaladorGtaAcessivel.exe` na [página de versões](https://github.com/igorAlves321/acessible-gta-v/releases) e abra. Ele fala cada passo e instala tudo, sem precisar baixar mais nada. Com tudo no lugar:
 
 1. Abra o leitor de tela.
 2. Ligue o NumLock. Sem ele, as teclas do mod não funcionam.

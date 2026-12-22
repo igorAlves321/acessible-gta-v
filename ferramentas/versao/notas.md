@@ -6,14 +6,13 @@ GTA Acessível {versao}: mod para o modo história do GTA V de PC (versão Legac
 
 1. Baixe o `InstaladorGtaAcessivel.exe`, aqui embaixo em Assets, e abra.
 2. Se o Windows disser que protegeu o computador, vá em "Mais informações" e "Executar assim mesmo". Quando ele perguntar se o programa pode fazer alterações, responda Sim.
-3. O instalador fala cada passo: acha o jogo e instala o mod, o Script Hook V .NET (que já vem dentro dele) e o atalho "GTA Acessível" na área de trabalho.
-4. O Script Hook V o autor só deixa baixar pelo site dele: o instalador abre a página, você aperta Enter no link Download, e ele instala sozinho quando o download termina.
-5. Com o NumLock ligado, abra o jogo pelo atalho "GTA Acessível" e escolha o modo história.
+3. O instalador fala cada passo: acha o jogo e instala o mod, o Script Hook V e o Script Hook V .NET (tudo já vem dentro dele) e o atalho "GTA Acessível" na área de trabalho.
+4. Com o NumLock ligado, abra o jogo pelo atalho "GTA Acessível" e escolha o modo história.
 
 Já tem o mod? Ele avisa sozinho que saiu esta versão. Pra instalar, no menu do mod, Configurações, escolha "Atualizar o mod".
 
-O zip tem só o mod, sem o Script Hook V .NET, pra quem prefere instalar à mão (o `LEIA-ME.txt` dentro dele explica).
+O zip tem só o mod, sem o Script Hook V nem o Script Hook V .NET, pra quem prefere instalar à mão (o `LEIA-ME.txt` dentro dele explica).
 
-O instalador leva o [Script Hook V .NET](https://github.com/scripthookvdotnet/scripthookvdotnet), de crosire e kagikn, licença zlib.
+O instalador leva o [Script Hook V](https://www.dev-c.com/gtav/scripthookv/), de Alexander Blade, com autorização do autor, e o [Script Hook V .NET](https://github.com/scripthookvdotnet/scripthookvdotnet), de crosire e kagikn, licença zlib.
 
 O que mudou está no [CHANGELOG](https://github.com/igorAlves321/acessible-gta-v/blob/main/CHANGELOG.md). As teclas estão no [README](https://github.com/igorAlves321/acessible-gta-v#teclas), e a ajuda pra aprender a jogar em [docs/ajuda](https://github.com/igorAlves321/acessible-gta-v/tree/main/docs/ajuda).

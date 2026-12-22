@@ -10,7 +10,7 @@
 
     Precisa: árvore sem mudanças, main igual à do GitHub, o gh logado, e o
     Tolk.dll e o nvdaControllerClient64.dll em RecursosExternos\native, e o Script Hook V .NET em
-    RecursosExternos\shvdn.
+    RecursosExternos\shvdn, e o Script Hook V em RecursosExternos\scripthook.
 
 .EXAMPLE
     .\ferramentas\publicar-versao.ps1 -Versao 0.2.0 -Teste
@@ -53,6 +53,12 @@ foreach ($dll in 'Tolk.dll', 'nvdaControllerClient64.dll') {
 foreach ($arquivo in 'ScriptHookVDotNet-Loader.asi', 'ScriptHookVDotNet.dll', 'ScriptHookVDotNet2.dll', 'ScriptHookVDotNet3.dll') {
     if (-not (Test-Path "RecursosExternos\shvdn\$arquivo")) {
         Parar "falta RecursosExternos\shvdn\$arquivo. Sem ele, o instalador publicado depende da internet."
+    }
+}
+
+foreach ($dll in 'ScriptHookV.dll', 'dinput8.dll') {
+    if (-not (Test-Path "RecursosExternos\scripthook\$dll")) {
+        Parar "falta RecursosExternos\scripthook\$dll. Sem ele, o mod instalado não roda."
     }
 }
 
