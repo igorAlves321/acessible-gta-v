@@ -1,10 +1,11 @@
 {
   "sobre": [
-    "Audiodescrição das cenas, escrita por nós a partir de guias públicos das missões. Nada aqui é roteiro, fala ou texto da Rockstar.",
+    "Audiodescrição das cenas, escrita por nós olhando vídeos públicos das cenas. Nada aqui é roteiro, fala ou texto da Rockstar.",
     "nome: o nome interno da cena, o mesmo que o script da missão pede ao jogo (lista pública de nomes: DurtyFree/gta-v-data-dumps, cutsceneNames.json).",
+    "id: o nome do trecho; a voz gravada dele fica em cenas\\audio\\pt\\<id>.mp3 (ou .wav).",
     "segundo: quando o trecho pode sair, contado do começo da cena. Ele sai na primeira pausa das falas depois disso.",
-    "parte: só em cena terminada em _concat; o trecho espera essa parte da cena começar (a primeira é 0).",
-    "Os tempos do Prólogo são estimados e ainda não foram conferidos no jogo. O log (gtaAcessivel.log) anota, em cada cena, quando começa cada fala e quando cada trecho saiu: é com ele que os tempos são acertados.",
+    "parte: opcional, só em cena terminada em _concat; o trecho espera essa parte da cena começar (a primeira é 0).",
+    "Os segundos foram medidos num vídeo com todas as cenas (versão de PS5) e ainda não foram conferidos no jogo. O log (gtaAcessivel.log) anota, em cada cena, quanto ela dura, quando começa cada fala e quando cada trecho saiu: é com ele que os tempos são acertados.",
     "Cena com trechos vazios é só pra aparecer no log com o nome."
   ],
   "cenas": [
@@ -12,66 +13,360 @@
       "nome": "pro_mcs_1",
       "missao": "Prologue: abertura do assalto",
       "trechos": [
-        { "segundo": 0, "texto": "Ludendorff, North Yankton, 2004. O escritório de um depósito de carros-fortes." },
-        { "segundo": 2, "texto": "Três homens armados e de máscara invadem: Michael, Trevor e Brad." },
-        { "segundo": 8, "texto": "Os funcionários levantam as mãos. Uma mulher é derrubada no chão." },
-        { "segundo": 18, "texto": "Trevor encosta a arma num segurança e obriga ele a abrir a porta de segurança." },
-        { "segundo": 28, "texto": "Com a porta aberta, Trevor acerta a cabeça do segurança com a arma, e ele cai." }
+        {
+          "id": "pro_mcs_1_01",
+          "segundo": 0,
+          "texto": "Na tela: Ludendorff, North Yankton, nove anos atrás."
+        },
+        {
+          "id": "pro_mcs_1_02",
+          "segundo": 6,
+          "texto": "Três homens de máscara e armados invadem um escritório: Michael, Trevor e Brad. Uma funcionária vai ao chão."
+        },
+        {
+          "id": "pro_mcs_1_03",
+          "segundo": 13,
+          "texto": "Trevor aponta a arma pra um segurança atrás de um vidro."
+        },
+        {
+          "id": "pro_mcs_1_04",
+          "segundo": 25,
+          "texto": "Os funcionários estão de mãos pro alto."
+        },
+        {
+          "id": "pro_mcs_1_05",
+          "segundo": 33,
+          "texto": "A trava da porta de segurança acende verde. Michael pega uma sacola."
+        }
       ]
     },
     {
       "nome": "pro_mcs_2",
       "missao": "Prologue: o dinheiro no cofre",
       "trechos": [
-        { "segundo": 0, "texto": "Dentro do cofre, com a porta arrombada pela explosão." },
-        { "segundo": 3, "texto": "Michael e Trevor enchem sacolas com maços de dinheiro." }
+        {
+          "id": "pro_mcs_2_01",
+          "segundo": 0,
+          "texto": "Dentro do cofre, uma sala vermelha, ainda com a fumaça da explosão."
+        },
+        {
+          "id": "pro_mcs_2_02",
+          "segundo": 4,
+          "texto": "Michael enche uma sacola de dinheiro numa mesa. Trevor comemora."
+        }
       ]
     },
     {
       "nome": "pro_mcs_3_pt1",
       "missao": "Prologue: o segurança agarra Michael",
       "trechos": [
-        { "segundo": 0, "texto": "No corredor da saída, um segurança agarra Michael por trás e encosta a arma nele." },
-        { "segundo": 5, "texto": "O segurança arranca a máscara de Michael e olha o rosto dele." },
-        { "segundo": 12, "texto": "Trevor aponta a arma pro segurança." }
+        {
+          "id": "pro_mcs_3_pt1_01",
+          "segundo": 0,
+          "texto": "Um segurança careca agarra Michael por trás e encosta a arma na cabeça dele."
+        },
+        {
+          "id": "pro_mcs_3_pt1_02",
+          "segundo": 6,
+          "texto": "Trevor aponta a arma pros dois. Michael está sem a máscara, com o rosto à mostra."
+        }
       ]
     },
     {
       "nome": "pro_mcs_5",
       "missao": "Prologue: o carro da fuga",
       "trechos": [
-        { "segundo": 0, "texto": "Lá fora, na neve, a caminhonete da fuga espera, com um motorista no volante." },
-        { "segundo": 3, "texto": "Os três entram com as sacolas, e a caminhonete arranca." },
-        { "segundo": 10, "texto": "Uma viatura da polícia emparelha. Trevor atira nela pela janela." },
-        { "segundo": 16, "texto": "Um tiro da viatura acerta a cabeça do motorista." },
-        { "segundo": 20, "texto": "Michael empurra o corpo pra fora e assume o volante." }
+        {
+          "id": "pro_mcs_5_01",
+          "segundo": 0,
+          "texto": "Lá fora, na neve. Trevor abre a porta de uma caminhonete, com um motorista no volante."
+        },
+        {
+          "id": "pro_mcs_5_02",
+          "segundo": 3,
+          "texto": "Os três entram com as sacolas, e a caminhonete arranca."
+        },
+        {
+          "id": "pro_mcs_5_03",
+          "segundo": 18,
+          "texto": "Uma viatura vem atrás. Trevor se debruça na janela e atira nela."
+        },
+        {
+          "id": "pro_mcs_5_04",
+          "segundo": 30,
+          "texto": "O motorista da caminhonete foi atingido e está caído."
+        },
+        {
+          "id": "pro_mcs_5_05",
+          "segundo": 34,
+          "texto": "Michael assume o volante e joga a caminhonete contra a viatura."
+        }
       ]
     },
     {
       "nome": "pro_mcs_6",
       "missao": "Prologue: o trem e a emboscada",
       "trechos": [
-        { "segundo": 0, "texto": "A caminhonete cruza a linha do trem. Um trem de carga acerta a traseira, e ela roda até bater." },
-        { "segundo": 8, "texto": "Os três saem do carro destruído e seguem a pé, com as sacolas, perto de uma fazenda." },
-        { "segundo": 18, "texto": "Um tiro vindo de longe acerta Brad, que cai." },
-        { "segundo": 22, "texto": "Michael vai socorrer Brad e também é atingido. Cai do lado dele." },
-        { "segundo": 28, "texto": "Trevor fica sozinho e se abriga. As viaturas da polícia chegam." }
+        {
+          "id": "pro_mcs_6_01",
+          "segundo": 0,
+          "texto": "Uma estrada na neve. Um trem de carga chega na passagem de nível."
+        },
+        {
+          "id": "pro_mcs_6_02",
+          "segundo": 6,
+          "texto": "O trem acerta a caminhonete, que roda e bate, soltando fumaça."
+        },
+        {
+          "id": "pro_mcs_6_03",
+          "segundo": 12,
+          "texto": "A caminhonete destruída para perto de uma casa. Os três saem."
+        },
+        {
+          "id": "pro_mcs_6_04",
+          "segundo": 18,
+          "texto": "Eles andam pela neve com as sacolas, entre casas de madeira."
+        },
+        {
+          "id": "pro_mcs_6_05",
+          "segundo": 35,
+          "texto": "Atrás da parede de um celeiro, um homem de gorro preto espera com um rifle de mira."
+        },
+        {
+          "id": "pro_mcs_6_06",
+          "segundo": 40,
+          "texto": "Brad é atingido e cai na neve."
+        },
+        {
+          "id": "pro_mcs_6_07",
+          "segundo": 44,
+          "texto": "Michael se abaixa pra socorrer Brad."
+        },
+        {
+          "id": "pro_mcs_6_08",
+          "segundo": 50,
+          "texto": "Michael também é atingido e cai do lado dele."
+        },
+        {
+          "id": "pro_mcs_6_09",
+          "segundo": 55,
+          "texto": "Trevor se abriga atrás de um barracão e atira."
+        }
       ]
     },
     {
       "nome": "pro_mcs_7_concat",
       "missao": "Prologue: a fuga do Trevor e o enterro",
       "trechos": [
-        { "segundo": 0, "texto": "Trevor agarra uma mulher e usa ela de escudo, com a arma apontada pros policiais." },
-        { "segundo": 7, "texto": "Ele empurra a mulher na direção dos policiais e foge correndo por um campo, no meio da neblina." },
-        { "segundo": 13, "texto": "Os policiais atiram, mas ele some na neblina." },
-        { "segundo": 20, "parte": 1, "texto": "Um cemitério coberto de neve. Um enterro pequeno, diante de um túmulo com o nome Michael Townley." },
-        { "segundo": 26, "parte": 1, "texto": "Entre as pessoas está Amanda, a mulher de Michael. Um homem de terno anda perto do túmulo." },
-        { "segundo": 33, "parte": 1, "texto": "Do lado de fora da cerca, entre as árvores, Michael observa o enterro, vivo, fumando um cigarro." }
+        {
+          "id": "pro_mcs_7_concat_01",
+          "segundo": 0,
+          "texto": "Trevor, sozinho na neve, com o fuzil."
+        },
+        {
+          "id": "pro_mcs_7_concat_02",
+          "segundo": 6,
+          "texto": "Uma mulher de casaco vermelho tenta fugir e cai na neve."
+        },
+        {
+          "id": "pro_mcs_7_concat_03",
+          "segundo": 12,
+          "texto": "Trevor agarra a mulher e usa ela de escudo, apontando o fuzil."
+        },
+        {
+          "id": "pro_mcs_7_concat_04",
+          "segundo": 20,
+          "texto": "Ele solta a mulher, que fica de mãos pro alto, e foge. Os policiais correm atrás."
+        },
+        {
+          "id": "pro_mcs_7_concat_05",
+          "segundo": 24,
+          "texto": "Um campo branco de neblina, com árvores sem folhas. Trevor some."
+        },
+        {
+          "id": "pro_mcs_7_concat_06",
+          "segundo": 41,
+          "texto": "Um cemitério coberto de neve, num dia cinzento."
+        },
+        {
+          "id": "pro_mcs_7_concat_07",
+          "segundo": 47,
+          "texto": "Visto de cima, um túmulo aberto, com pessoas de preto em volta e um padre."
+        },
+        {
+          "id": "pro_mcs_7_concat_08",
+          "segundo": 56,
+          "texto": "Um homem de bigode e gorro preto, de terno, se afasta do enterro."
+        },
+        {
+          "id": "pro_mcs_7_concat_09",
+          "segundo": 64,
+          "texto": "Do lado de fora da grade, escondido atrás de uma árvore, um homem de gorro observa o enterro."
+        },
+        {
+          "id": "pro_mcs_7_concat_10",
+          "segundo": 71,
+          "texto": "É Michael, vivo. Ele fuma e vai embora."
+        },
+        {
+          "id": "pro_mcs_7_concat_11",
+          "segundo": 78,
+          "texto": "De cima, o túmulo e o grupo em volta. A tela escurece."
+        },
+        {
+          "id": "pro_mcs_7_concat_12",
+          "segundo": 84,
+          "texto": "Aparece o logo do Grand Theft Auto 5."
+        }
       ]
     },
-    { "nome": "pro_mcs_6_p1", "missao": "Prologue: parte da cena do trem (a conferir no log)", "trechos": [] },
-    { "nome": "pro_mcs_6_p2_a1_b", "missao": "Prologue: parte da cena do trem (a conferir no log)", "trechos": [] },
-    { "nome": "pro_mcs_6_p2_alt1", "missao": "Prologue: parte da cena do trem (a conferir no log)", "trechos": [] }
+    {
+      "nome": "armenian_1_int",
+      "missao": "Franklin and Lamar: do terapeuta até os carros",
+      "trechos": [
+        {
+          "id": "armenian_1_int_01",
+          "segundo": 0,
+          "texto": "Um consultório com vista pro mar. Michael, de terno cinza, está num sofá, de cabeça baixa."
+        },
+        {
+          "id": "armenian_1_int_02",
+          "segundo": 26,
+          "texto": "Numa poltrona, o terapeuta, de camisa branca, escuta."
+        },
+        {
+          "id": "armenian_1_int_03",
+          "segundo": 64,
+          "texto": "Michael se levanta e fala gesticulando, andando pela sala."
+        },
+        {
+          "id": "armenian_1_int_04",
+          "segundo": 78,
+          "texto": "Ele senta de novo, inclinado pra frente."
+        },
+        {
+          "id": "armenian_1_int_05",
+          "segundo": 95,
+          "texto": "Os dois se levantam. Michael sai por uma porta, ao lado de um busto de pedra."
+        },
+        {
+          "id": "armenian_1_int_06",
+          "segundo": 110,
+          "texto": "Vista do alto: a praia e a cidade de Los Santos, com os créditos do jogo na tela."
+        },
+        {
+          "id": "armenian_1_int_07",
+          "segundo": 124,
+          "texto": "Na orla, gente de bicicleta, de skate e de biquíni. Uma roda-gigante no píer."
+        },
+        {
+          "id": "armenian_1_int_08",
+          "segundo": 152,
+          "texto": "Michael caminha pelo calçadão, entre gente correndo."
+        },
+        {
+          "id": "armenian_1_int_09",
+          "segundo": 173,
+          "texto": "Ele senta num banco, de cabeça baixa."
+        },
+        {
+          "id": "armenian_1_int_10",
+          "segundo": 182,
+          "texto": "Franklin, de camisa azul, e Lamar, de camisa verde-escura, param perto do banco e falam com Michael."
+        },
+        {
+          "id": "armenian_1_int_11",
+          "segundo": 192,
+          "texto": "Os dois seguem pela rua, conversando."
+        },
+        {
+          "id": "armenian_1_int_12",
+          "segundo": 222,
+          "texto": "Chegam a uma casa com uma escada em caracol amarela e param num portão com o número 373."
+        },
+        {
+          "id": "armenian_1_int_13",
+          "segundo": 236,
+          "texto": "Franklin e Lamar entram em dois conversíveis, um vermelho e um branco."
+        },
+        {
+          "id": "armenian_1_int_14",
+          "segundo": 245,
+          "texto": "Os dois carros saem pra rua."
+        }
+      ]
+    },
+    {
+      "nome": "armenian_1_mcs_1",
+      "missao": "Franklin and Lamar: o estacionamento depois da corrida",
+      "trechos": [
+        {
+          "id": "armenian_1_mcs_1_01",
+          "segundo": 0,
+          "texto": "Um estacionamento vazio, ao lado de um tapume cheio de cartazes."
+        },
+        {
+          "id": "armenian_1_mcs_1_02",
+          "segundo": 4,
+          "texto": "O carro branco do Lamar chega e para do lado do carro vermelho do Franklin."
+        },
+        {
+          "id": "armenian_1_mcs_1_03",
+          "segundo": 7,
+          "texto": "Os dois conversam sentados nos carros, de capota aberta."
+        }
+      ]
+    },
+    {
+      "nome": "arm_1_mcs_2_concat",
+      "missao": "Franklin and Lamar: a concessionária do Simeon",
+      "trechos": [
+        {
+          "id": "arm_1_mcs_2_concat_01",
+          "segundo": 0,
+          "texto": "O carro vermelho chega a uma concessionária e entra na oficina."
+        },
+        {
+          "id": "arm_1_mcs_2_concat_02",
+          "segundo": 8,
+          "texto": "Franklin desce e entra no salão, de piso quadriculado, com carros amarelos."
+        },
+        {
+          "id": "arm_1_mcs_2_concat_03",
+          "segundo": 15,
+          "texto": "Simeon, careca, de camisa azul, está com um cliente de boné e jaqueta bege."
+        },
+        {
+          "id": "arm_1_mcs_2_concat_04",
+          "segundo": 19,
+          "texto": "Franklin e Lamar ficam de frente pro cliente."
+        },
+        {
+          "id": "arm_1_mcs_2_concat_05",
+          "segundo": 29,
+          "texto": "Simeon abre os braços, falando com eles."
+        },
+        {
+          "id": "arm_1_mcs_2_concat_06",
+          "segundo": 47,
+          "texto": "Lamar aponta pro cliente, e Simeon agita os braços."
+        }
+      ]
+    },
+    {
+      "nome": "pro_mcs_6_p1",
+      "missao": "Prologue: parte da cena do trem (a conferir no log)",
+      "trechos": []
+    },
+    {
+      "nome": "pro_mcs_6_p2_a1_b",
+      "missao": "Prologue: parte da cena do trem (a conferir no log)",
+      "trechos": []
+    },
+    {
+      "nome": "pro_mcs_6_p2_alt1",
+      "missao": "Prologue: parte da cena do trem (a conferir no log)",
+      "trechos": []
+    }
   ]
 }
