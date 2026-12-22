@@ -3,7 +3,7 @@
   <!-- A versão do mod, igual em todos os programas. O atualizador compara ela com a
        versão publicada no GitHub. Quem muda é o ferramentas/publicar-versao.ps1. -->
   <PropertyGroup>
-    <Version>0.2.5</Version>
+    <Version>0.2.6</Version>
   </PropertyGroup>
 
 </Project>
