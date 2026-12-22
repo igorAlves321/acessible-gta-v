@@ -115,7 +115,7 @@ namespace GtaAcessivel
                 return;
             }
 
-            _ateAProtecao = _ateAProtecao ?? new PilotoAteAProtecao(CriarCombateDoPiloto());
+            _ateAProtecao = _ateAProtecao ?? new PilotoAteAProtecao(CriarCombateDoPiloto(), MissaoTemPressa);
             LigarPilotoCom(_ateAProtecao, eu, null, _protecaoDaLuta);
             if (!IndoPraProtecao)
                 _seguirDepoisDaProtecao = false;

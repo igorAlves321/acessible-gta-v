@@ -67,7 +67,7 @@ No jogo: W acelera, S freia e dá ré, A e D viram, Espaço é o freio de mão, 
 
 Marque um destino, entre no carro e aperte **NumPad asterisco**. O piloto leva você e avisa quando chega. Perto do destino, se achar lugar, ele encosta na beira da rua antes de parar e diz de que lado ficou o waypoint.
 
-- As setas esquerda e direita mudam a velocidade. No controle, use "Piloto mais rápido" e "Piloto mais devagar", no menu Comandos.
+- As setas esquerda e direita mudam a velocidade. A pé, são 3 passos: andar, correr e correr no máximo. No controle, use "Piloto mais rápido" e "Piloto mais devagar", no menu Comandos.
 - Sem destino, ele passeia pela cidade.
 - No menu "Piloto", o estilo **calmo** respeita o sinal e espera os outros carros, **ágil** desvia do trânsito mas para no sinal, **jogador** dirige como gente jogando (rápido, ultrapassa pela contramão e não espera sinal), e **corrida** vai ainda mais rápido e não espera.
 - No mesmo menu dá pra evitar rodovias e deixar o piloto passar por estrada de terra e estacionamento. Vale da próxima vez que você ligar o piloto.

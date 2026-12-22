@@ -31,8 +31,8 @@ namespace GtaAcessivel
             new PilotoDeCarro(EstiloDoPiloto.Agil, SeguindoMarcador),
             new PilotoDeCarro(EstiloDoPiloto.Jogador, SeguindoMarcador),
             // Vem antes do piloto a pé comum: quem anda não está mais onde estava.
-            new PilotoAcompanhaPessoa(PessoaPraAcompanhar, CriarCombateDoPiloto()),
-            new PilotoAPe(DestinoEhExato, CriarCombateDoPiloto()),
+            new PilotoAcompanhaPessoa(PessoaPraAcompanhar, CriarCombateDoPiloto(), MissaoTemPressa),
+            new PilotoAPe(DestinoEhExato, CriarCombateDoPiloto(), MissaoTemPressa),
             new PilotoDeHelicoptero(),
             new PilotoDeAviao(_pistas, soPousar: false),
             new PilotoDeBarco(),

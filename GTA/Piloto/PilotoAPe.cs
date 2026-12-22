@@ -9,6 +9,10 @@ namespace GtaAcessivel
     /// A pé: o personagem anda até o waypoint pela malha de caminhos do jogo. A
     /// malha só existe perto do jogador, então um caminho longo é feito em trechos:
     /// quando um acaba, o mod pede o próximo.
+    ///
+    /// O passo é o de quem joga: corre (o analógico todo, ou Shift tocado), e corre no
+    /// máximo (A tocado sem parar, ou Shift segurado) quando a missão tem pressa ou
+    /// tem gente atacando, se o jogo deixar correr ali.
     /// </summary>
     internal class PilotoAPe : JeitoDeIr
     {
@@ -17,8 +21,11 @@ namespace GtaAcessivel
 
         // Ritmos do jogo: 1 anda, 2 corre, 3 corre o mais que pode.
         protected const float RitmoAndando = 1f;
-        private const float RitmoCorrendo = 2f;
-        private const float RitmoFugindo = 3f;
+        protected const float RitmoCorrendo = 2f;
+        protected const float RitmoNoMaximo = 3f;
+
+        /// <summary>O passo que o jogador escolhe com as setas.</summary>
+        private enum Passo { Andar, Correr, NoMaximo }
 
         /// <summary>Tão perto do destino o jogo começa a frear, andando com a arma apontada.</summary>
         private const float FreiaMirandoM = 0.5f;
@@ -67,12 +74,17 @@ namespace GtaAcessivel
 
         private readonly Func<bool> _destinoEhExato;
         private readonly CombateDoPiloto _combate;
+        private readonly Func<bool> _temPressa;
+        private readonly CorridaLiberada _corrida = new CorridaLiberada();
         private Ped _alvoDaMira;
         private bool _atirando;
         private bool _emPerigo;
         private int _pontariaDeAntes = SemPontariaGuardada;
         private bool _exato;
-        private bool _correndo = true;
+        /// <summary>O passo das setas, ou null: aí a missão decide entre correr e correr no máximo.</summary>
+        private Passo? _escolha;
+        private bool _pressa;
+        private bool _podeNoMaximo = true;
         private bool _furtivo;
         private int _atirouEm = -ArmaErguidaDepoisDoTiroMs;
         private Vector3 _waypoint;
@@ -82,13 +94,43 @@ namespace GtaAcessivel
         private bool _soltouOMovimento;
 
         /// <param name="destinoEhExato">Se o destino é um ponto pra pisar em cima, com a altura certa, e não um lugar no mapa.</param>
-        public PilotoAPe(Func<bool> destinoEhExato, CombateDoPiloto combate)
+        /// <param name="temPressa">A missão pede pressa: corrida, perseguição, fuga ou prazo.</param>
+        public PilotoAPe(Func<bool> destinoEhExato, CombateDoPiloto combate, Func<bool> temPressa)
         {
             _destinoEhExato = destinoEhExato;
             _combate = combate;
+            _temPressa = temPressa;
         }
 
-        protected float Ritmo => _furtivo ? RitmoAndando : _emPerigo ? RitmoFugindo : _correndo ? RitmoCorrendo : RitmoAndando;
+        /// <summary>O passo escolhido nas setas, ou o da missão: no máximo com pressa, correndo sem.</summary>
+        private Passo PassoAtual => _escolha ?? (_pressa ? Passo.NoMaximo : Passo.Correr);
+
+        /// <summary>
+        /// Agachado, anda pra não ser ouvido. Atacado, corre no máximo mesmo tendo escolhido andar.
+        /// Fora isso, o passo de agora.
+        /// </summary>
+        protected float Ritmo
+        {
+            get
+            {
+                if (_furtivo)
+                    return RitmoAndando;
+                if (_emPerigo)
+                    return RitmoMaisRapido;
+                switch (PassoAtual)
+                {
+                    case Passo.Andar: return RitmoAndando;
+                    case Passo.NoMaximo: return RitmoMaisRapido;
+                    default: return RitmoCorrendo;
+                }
+            }
+        }
+
+        /// <summary>O passo mais rápido que dá agora: no máximo, se o jogo deixa correr assim aqui.</summary>
+        protected float RitmoMaisRapido => _furtivo ? RitmoAndando : _podeNoMaximo ? RitmoNoMaximo : RitmoCorrendo;
+
+        /// <summary>Agachado: correr estragaria.</summary>
+        protected bool Furtivo => _furtivo;
 
         /// <summary>Indo com a arma apontada pra alguém: a tarefa é outra, e o ponto dela não anda.</summary>
         protected bool Mirando => _alvoDaMira != null;
@@ -120,6 +162,10 @@ namespace GtaAcessivel
         {
             _soltouOMovimento = false;
             Function.Call(Hash.SET_PED_PATH_MAY_ENTER_WATER, Jogador, false);
+            _corrida.Zerar();
+            _corrida.Ler(Game.GameTime);
+            _pressa = _temPressa();
+            _podeNoMaximo = _corrida.Liberada(Game.GameTime);
 
             _pontariaDeAntes = Jogador.Accuracy;
             Jogador.Accuracy = PontariaDoPiloto;
@@ -130,16 +176,16 @@ namespace GtaAcessivel
 
         protected virtual string FalaDaPartida(string ateLa)
         {
-            bool correndo = Ritmo > RitmoAndando;
+            float ritmo = Ritmo;
             if (_exato)
             {
-                return correndo
-                    ? Texto.De("Correndo até o objetivo. {0}. Pra assumir o controle, ande.", ateLa)
+                return ritmo >= RitmoNoMaximo ? Texto.De("Correndo no máximo até o objetivo. {0}. Pra assumir o controle, ande.", ateLa)
+                    : ritmo > RitmoAndando ? Texto.De("Correndo até o objetivo. {0}. Pra assumir o controle, ande.", ateLa)
                     : Texto.De("Andando até o objetivo. {0}. Pra assumir o controle, ande.", ateLa);
             }
 
-            return correndo
-                ? Texto.De("Correndo até o waypoint. {0}. Pra assumir o controle, ande.", ateLa)
+            return ritmo >= RitmoNoMaximo ? Texto.De("Correndo no máximo até o waypoint. {0}. Pra assumir o controle, ande.", ateLa)
+                : ritmo > RitmoAndando ? Texto.De("Correndo até o waypoint. {0}. Pra assumir o controle, ande.", ateLa)
                 : Texto.De("Andando até o waypoint. {0}. Pra assumir o controle, ande.", ateLa);
         }
 
@@ -185,10 +231,43 @@ namespace GtaAcessivel
             if (mexendo && _soltouOMovimento)
                 return new FimDoPiloto(Texto.De("Piloto desligado. Você está no controle."), PrioridadeDaFala.Informativa);
 
+            _corrida.Ler(Game.GameTime);
+
             // Só manda de novo quando algo muda: a tarefa recomeça a cada vez.
-            if (PodeRefazerATarefa && LerCombate())
+            bool mudouOPasso = LerPressa();
+            if (PodeRefazerATarefa && (LerCombate() | mudouOPasso))
                 MandarAndar();
             return null;
+        }
+
+        /// <summary>A pressa da missão e se o jogo deixa correr no máximo. True se o passo mudou.</summary>
+        private bool LerPressa()
+        {
+            bool pressa = _temPressa();
+            bool podeNoMaximo = _corrida.Liberada(Game.GameTime);
+            if (pressa == _pressa && podeNoMaximo == _podeNoMaximo)
+                return false;
+
+            float ritmoAntes = Ritmo;
+            float maisRapidoAntes = RitmoMaisRapido;
+            _pressa = pressa;
+            _podeNoMaximo = podeNoMaximo;
+            FalarMudancaDoPasso(ritmoAntes >= RitmoNoMaximo);
+            return Ritmo != ritmoAntes || RitmoMaisRapido != maisRapidoAntes;
+        }
+
+        /// <summary>Quem enxerga vê o personagem disparar ou frear; quem ouve precisa da fala.</summary>
+        private void FalarMudancaDoPasso(bool noMaximoAntes)
+        {
+            bool noMaximo = Ritmo >= RitmoNoMaximo;
+            if (noMaximo == noMaximoAntes || _emPerigo)
+                return;
+
+            if (noMaximo)
+                Fala.Pedir(Texto.De("Correndo no máximo."));
+            else if (!_podeNoMaximo)
+                Fala.Pedir(Texto.De("Aqui o jogo não deixa correr no máximo."));
+            Log.Info("Piloto a pé: pressa " + _pressa + ", correr no máximo liberado " + _podeNoMaximo + ".");
         }
 
         /// <summary>Se a tarefa de agora é a de andar, que pode recomeçar por causa da luta.</summary>
@@ -243,18 +322,23 @@ namespace GtaAcessivel
             return acabou || _parado.Travou(Jogador.Speed, agora) ? TentarDeNovo() : null;
         }
 
+        /// <summary>Seta direita: andar, correr, correr no máximo. Esquerda volta.</summary>
         public override void MudarVelocidade(int sentido)
         {
-            bool correr = sentido > 0;
-            if (correr == _correndo)
+            Passo novo = (Passo)Numeros.Limitar((int)PassoAtual + Math.Sign(sentido), (int)Passo.Andar, (int)Passo.NoMaximo);
+            if (novo == PassoAtual)
             {
-                Fala.Pedir(correr ? Texto.De("Já está correndo.") : Texto.De("Já está andando."));
+                _escolha = novo;
+                Fala.Pedir(novo == Passo.NoMaximo ? Texto.De("Já está correndo no máximo.") : Texto.De("Já está andando."));
                 return;
             }
 
-            _correndo = correr;
+            _escolha = novo;
             MandarAndar();
-            Fala.Pedir(correr ? Texto.De("Correndo.") : Texto.De("Andando."));
+            if (novo == Passo.NoMaximo)
+                Fala.Pedir(_podeNoMaximo ? Texto.De("Correndo no máximo.") : Texto.De("Correndo. Aqui o jogo não deixa correr no máximo."));
+            else
+                Fala.Pedir(novo == Passo.Correr ? Texto.De("Correndo.") : Texto.De("Andando."));
         }
 
         public override bool TarefaAindaEhMinha() => 

@@ -1,3 +1,4 @@
+using System;
 using GTA;
 using GTA.Math;
 
@@ -27,7 +28,7 @@ namespace GtaAcessivel
         private bool _temPortao;
         private bool _chegou;
 
-        public PilotoAteOVeiculo(CombateDoPiloto combate) : base(() => true, combate)
+        public PilotoAteOVeiculo(CombateDoPiloto combate, Func<bool> temPressa) : base(() => true, combate, temPressa)
         {
         }
 

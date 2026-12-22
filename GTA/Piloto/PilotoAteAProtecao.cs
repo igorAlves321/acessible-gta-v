@@ -6,7 +6,7 @@ namespace GtaAcessivel
     /// <summary>O piloto a pé indo até uma proteção no meio da luta: o mapa não muda o destino, e as falas são curtas.</summary>
     internal sealed class PilotoAteAProtecao : PilotoAPe
     {
-        public PilotoAteAProtecao(CombateDoPiloto combate) : base(() => true, combate)
+        public PilotoAteAProtecao(CombateDoPiloto combate, Func<bool> temPressa) : base(() => true, combate, temPressa)
         {
         }
 

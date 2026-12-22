@@ -8,6 +8,9 @@ namespace GtaAcessivel
     /// <summary>
     /// A pé, atrás de alguém que anda ("Siga o Lamar"). Chegar nele não é o fim: o piloto
     /// espera do lado e vai atrás de novo, até o marcador mudar.
+    ///
+    /// Vai no passo da pessoa, como quem joga: anda se ela anda perto, corre se ela corre,
+    /// e corre no máximo se ela dispara ou se ficou muito pra trás.
     /// </summary>
     internal sealed class PilotoAcompanhaPessoa : PilotoAPe
     {
@@ -24,6 +27,16 @@ namespace GtaAcessivel
         /// <summary>Acima disso, em m/s, a pessoa está correndo.</summary>
         private const float VelocidadeDeCorrida = 2.2f;
 
+        /// <summary>Acima disso, em m/s, a pessoa corre no máximo. Correndo normal, o jogo vai a uns 5.</summary>
+        private const float VelocidadeNoMaximo = 5.8f;
+
+        /// <summary>Abaixo disso ela parou de disparar. A folga evita trocar de passo a cada passada.</summary>
+        private const float VoltouACorrerNormal = 4.8f;
+
+        // Tão pra trás, só correndo no máximo pra alcançar; perto de novo, volta ao passo dela.
+        private const float MuitoPraTrasM = 12f;
+        private const float AlcancouM = 6f;
+
         // Uma cerca no meio trava quem só vai atrás: aí o caminho é o da malha do jogo.
         private const int TravadoMs = 4000;
         private const int TentativasNoMesmoLugar = 4;
@@ -36,12 +49,13 @@ namespace GtaAcessivel
         private readonly DetectorDeParado _parado = new DetectorDeParado(TravadoMs);
         private readonly Tentativas _tentativas = new Tentativas(TentativasNoMesmoLugar);
         private readonly Persistencia _semMarcador = new Persistencia();
-        private bool _andando;
+        private float _ritmoMandado;
         private bool _contornando;
         private Vector3 _ponto;
 
         /// <param name="lerPessoa">Quem o marcador seguido aponta, a pé e sem ser inimigo, ou null.</param>
-        public PilotoAcompanhaPessoa(Func<Ped> lerPessoa, CombateDoPiloto combate) : base(() => true, combate)
+        public PilotoAcompanhaPessoa(Func<Ped> lerPessoa, CombateDoPiloto combate, Func<bool> temPressa)
+            : base(() => true, combate, temPressa)
         {
             _lerPessoa = lerPessoa;
         }
@@ -58,7 +72,8 @@ namespace GtaAcessivel
         public override void Partir(Vector3? destino)
         {
             Pessoa = _lerPessoa();
-            _contornando = _andando = false;
+            _contornando = false;
+            _ritmoMandado = 0f;
             _semMarcador.Zerar();
             _parado.Reiniciar();
             _tentativas.Reiniciar(Jogador.Position);
@@ -95,7 +110,7 @@ namespace GtaAcessivel
             }
 
             bool pontoVelho = (_contornando || Mirando) && Geometria.Distancia2D(_ponto, Pessoa.Position) > AndouM;
-            if (pontoVelho || DaPraAndar(falta) != _andando || (falta > JuntoM && !TarefaAindaEhMinha()))
+            if (pontoVelho || RitmoAtras(falta) != _ritmoMandado || (falta > JuntoM && !TarefaAindaEhMinha()))
                 MandarAndar();
             return null;
         }
@@ -105,7 +120,7 @@ namespace GtaAcessivel
 
         protected override void MandarAndar()
         {
-            _andando = DaPraAndar(Geometria.Distancia2D(Jogador.Position, Pessoa.Position));
+            _ritmoMandado = RitmoAtras(Geometria.Distancia2D(Jogador.Position, Pessoa.Position));
             if (_contornando || Mirando)
             {
                 _ponto = Pessoa.Position;
@@ -115,12 +130,26 @@ namespace GtaAcessivel
             }
 
             Function.Call(Hash.TASK_FOLLOW_TO_OFFSET_OF_ENTITY, Jogador, Pessoa, 0f, -AtrasM, 0f,
-                _andando ? RitmoAndando : Ritmo, SemLimiteDeTempo, FolgaDoLugarM, true);
+                _ritmoMandado, SemLimiteDeTempo, FolgaDoLugarM, true);
+        }
+
+        /// <summary>O passo atrás da pessoa: o dela, e no máximo pra alcançar. O escolhido nas setas e a luta contam por cima.</summary>
+        private float RitmoAtras(float falta)
+        {
+            if (DaPraAndar(falta))
+                return RitmoAndando;
+            if (Furtivo || Ritmo == RitmoAndando)
+                return Ritmo;
+
+            bool disparando = _ritmoMandado >= RitmoNoMaximo;
+            bool elaNoMaximo = Pessoa.Speed > (disparando ? VoltouACorrerNormal : VelocidadeNoMaximo);
+            bool muitoPraTras = falta > (disparando ? AlcancouM : MuitoPraTrasM);
+            return elaNoMaximo || muitoPraTras ? RitmoMaisRapido : Ritmo;
         }
 
         /// <summary>Perto de quem vai devagar, correr é passar na frente. Com folga, pra não trocar de passo a toda hora.</summary>
         private bool DaPraAndar(float falta) =>
-            Pessoa.Speed < VelocidadeDeCorrida && falta <= (_andando ? FicandoPraTrasM : JuntoM);
+            Pessoa.Speed < VelocidadeDeCorrida && falta <= (_ritmoMandado == RitmoAndando ? FicandoPraTrasM : JuntoM);
 
         private FimDoPiloto Contornar(float falta)
         {

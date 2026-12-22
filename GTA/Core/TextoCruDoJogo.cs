@@ -40,6 +40,12 @@ namespace GtaAcessivel
         private static readonly Regex OrdemDeSeguir =
             new Regex("^(siga|acompanhe|follow|sigue|acompaña)\\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
+        // Corrida, perseguição, fuga ou prazo: quem joga segura o botão de correr ("Persiga o Ballas", "Race Jimmy to the pier").
+        private static readonly Regex OrdemDePressa =
+            new Regex("\\b(persig|perseg|alcanc|corr[ae]\\b|corrida|fuj|fug[ai]r?\\b|escap|despist|depressa|r[aá]pido|antes (que|de|do|da)\\b|venç|"
+                + "chase|catch|race|run\\b|escape|flee|get away|lose (the|them|him|her)\\b|hurry|quick|before|beat|outrun|"
+                + "carrera|huy|alcanza|pierde|date prisa)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
         private static readonly Regex OrdemDeProteger =
             new Regex("~INPUT_COVER~|\\b(proteja|prote[cç]|cubra-se|take cover|get (in|to|into) cover|c[uú]br[ea]te)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
@@ -61,6 +67,9 @@ namespace GtaAcessivel
         public static bool MandaSeguir(string cru) => OrdemDeSeguir.IsMatch(Limpar(cru));
 
         public static bool MandaAtirar(string cru) => OrdemDeAtirar.IsMatch(Limpar(cru));
+
+        /// <summary>O objetivo pede pressa: correr, perseguir, fugir ou chegar antes de alguém ou do prazo.</summary>
+        public static bool PedePressa(string cru) => OrdemDePressa.IsMatch(Limpar(cru));
 
         public static bool EhObjetivo(string cru) => !cru.Contains(MarcaDeDialogo) && Cor.IsMatch(cru);
 

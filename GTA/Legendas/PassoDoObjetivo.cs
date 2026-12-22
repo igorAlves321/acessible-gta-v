@@ -28,6 +28,9 @@ namespace GtaAcessivel
         /// <summary>O último objetivo manda atirar, como "Mate os policiais".</summary>
         private bool _objetivoDeAtirar;
 
+        /// <summary>O último objetivo pede pressa, como "Persiga o Ballas" ou "Chegue antes do Jimmy".</summary>
+        private bool _objetivoTemPressa;
+
         /// <summary>O bipe foi ligado pelo objetivo, e não pelo jogador.</summary>
         private static bool _bipeEhDoObjetivo;
 

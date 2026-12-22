@@ -76,6 +76,8 @@ namespace Simulador
             G("Game.GetLocalizedString", (s, a) => a[0] is string k && M.Rotulos.TryGetValue(k, out string t) ? t : "");
             G("Game.IsControlPressed", (s, a) => M.Apertado((Control)a[a.Length - 1]));
             G("Game.IsControlJustPressed", (s, a) => M.AcabouDeApertar((Control)a[a.Length - 1]));
+            // Nenhuma missão simulada desliga o botão de correr.
+            G("Game.IsControlEnabled", (s, a) => true);
             G("Game.IsEnabledControlPressed", (s, a) => M.Apertado((Control)a[a.Length - 1]));
             G("Game.IsDisabledControlPressed", (s, a) => M.Apertado((Control)a[a.Length - 1]));
             G("Game.GetControlValueNormalized", (s, a) => M.Valor((Control)a[a.Length - 1]));

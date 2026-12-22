@@ -105,6 +105,9 @@ namespace GtaAcessivel
                     : Texto.De("O piloto parou pra você mirar.")), false);
         }
 
+        /// <summary>A missão tem pressa: o objetivo pede (corrida, perseguição, fuga) ou tem prazo correndo.</summary>
+        private bool MissaoTemPressa() => Game.IsMissionActive && (_objetivoTemPressa || _prazoAcabaEm >= 0);
+
         /// <summary>O lugar exato conta: marcador de missão tem que ser pisado, e pode estar dentro de um prédio.</summary>
         private static bool DestinoEhExato()
         {

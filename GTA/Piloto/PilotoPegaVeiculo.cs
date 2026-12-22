@@ -29,7 +29,7 @@ namespace GtaAcessivel
             if (veiculo == null)
                 return false;
 
-            _ateOVeiculo = _ateOVeiculo ?? new PilotoAteOVeiculo(CriarCombateDoPiloto());
+            _ateOVeiculo = _ateOVeiculo ?? new PilotoAteOVeiculo(CriarCombateDoPiloto(), MissaoTemPressa);
             LigarPilotoCom(_ateOVeiculo.Com(veiculo), eu, null, veiculo.Position);
             _seguirDepoisDeEntrar = _pilotoLigado && !ehODestino;
             return true;
