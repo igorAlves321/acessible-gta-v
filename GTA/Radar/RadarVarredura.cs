@@ -23,6 +23,10 @@ namespace GtaAcessivel
         /// <summary>Todas as sondas acima, pra zerar e recolher de uma vez.</summary>
         private readonly Sonda[] _sondasDeParede;
 
+        // Metros.
+        private const float MeiaLarguraDeUmaPessoa = 0.3f;
+        private const float FolgaDoCaminho = 0.3f;
+
         private bool _andandoDeRe;
         private float _velocidadeDoRadar;
         private float _alcanceDoRadar = 8f;
@@ -144,14 +148,37 @@ namespace GtaAcessivel
             if (distancia > _alcanceDoRadar)
                 return;
 
-            Propor(achados, ZonaDaDirecao(naFrente, naDireita, postura.NoCarro), new CandidatoDoRadar
+            var candidato = new CandidatoDoRadar
             {
                 Tipo = tipo,
                 Nome = nome,
                 Distancia = distancia,
                 Lado = naDireita,
                 Entidade = entidade,
-            });
+            };
+            Propor(achados, ZonaDaDirecao(naFrente, naDireita, postura.NoCarro), candidato);
+
+            if (naFrente > 0f && EstaNoCaminho(entidade, Vector3.Dot(ate, postura.Direita), postura))
+                Propor(achados, ZonaCaminho, candidato);
+        }
+
+        /// <summary>Se o corpo da entidade entra na faixa por onde o jogador vai passar andando reto.</summary>
+        /// <param name="desvio">Metros do meio da entidade pra direita (ou esquerda) da linha reta.</param>
+        private static bool EstaNoCaminho(Entity entidade, float desvio, PosturaDoRadar postura)
+        {
+            float meuCorpo = postura.NoCarro ? postura.MeiaLargura : MeiaLarguraDeUmaPessoa;
+            float corpoDela = entidade is Vehicle veiculo ? MeiaLarguraVista(veiculo, postura.Direita) : MeiaLarguraDeUmaPessoa;
+            return Math.Abs(desvio) <= meuCorpo + corpoDela + FolgaDoCaminho;
+        }
+
+        /// <summary>Metade do que o veículo ocupa de lado pra quem olha: atravessado, conta o comprimento.</summary>
+        private static float MeiaLarguraVista(Vehicle veiculo, Vector3 direita)
+        {
+            var (cantoTraseiro, cantoDianteiro) = veiculo.Model.Dimensions;
+            Vector3 tamanho = cantoDianteiro - cantoTraseiro;
+            Vector3 frenteDele = Geometria.DirecaoNoChao(veiculo.ForwardVector);
+            return Math.Abs(Vector3.Dot(frenteDele, direita)) * tamanho.Y / 2f
+                + Math.Abs(Vector3.Dot(Geometria.ADireitaDe(frenteDele), direita)) * tamanho.X / 2f;
         }
 
         private static int ZonaDaDirecao(float naFrente, float naDireita, bool noCarro)
@@ -209,6 +236,8 @@ namespace GtaAcessivel
             ProporParede(achados, ZonaDireita, _sondaLadoDireito, "parede", 1f, pes);
             ProporParede(achados, ZonaAtras, _sondaTras, "parede", 0f, pes);
             ProporParede(achados, ZonaFrente, _sondaBaixa, "obstáculo baixo", 0f, pes, TipoDeObstaculo.Baixo);
+            ProporParede(achados, ZonaCaminho, _sondaFrente, "obstáculo", 0f, pes);
+            ProporParede(achados, ZonaCaminho, _sondaBaixa, "obstáculo baixo", 0f, pes, TipoDeObstaculo.Baixo);
         }
 
         private void VarrerParedesNoCarro(CandidatoDoRadar[] achados, PosturaDoRadar postura)
@@ -241,6 +270,7 @@ namespace GtaAcessivel
             ProporParede(achados, ZonaEsquerda, _sondaDiagonalEsquerda, "obstáculo", -0.7f, pes);
             ProporParede(achados, ZonaDireita, _sondaDiagonalDireita, "obstáculo", 0.7f, pes);
             ProporParede(achados, ZonaAtras, _sondaTras, "obstáculo", 0f, pes);
+            ProporParede(achados, ZonaCaminho, _sondaFrente, "obstáculo", 0f, pes);
         }
 
         private static void ProporParede(CandidatoDoRadar[] achados, int zona, Sonda sonda, string nome,

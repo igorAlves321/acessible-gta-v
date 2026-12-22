@@ -99,8 +99,15 @@ namespace GtaAcessivel
             ZonaDoRadar zona = _zonas[indice];
             if (zona.Faixa < 0)
                 return false;
-            if (indice == ZonaAtras && !_andandoDeRe)
+            if (indice == ZonaAtras)
+            {
+                if (!_andandoDeRe)
+                    return false;
+            }
+            else if (_config.Radar.SoNaFrente != (indice == ZonaCaminho))
+            {
                 return false;
+            }
 
             return detalhe != 1 || zona.Faixa >= ZonaDoRadar.FaixaEncostando;
         }

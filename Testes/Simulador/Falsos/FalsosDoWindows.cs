@@ -50,6 +50,11 @@ namespace GtaAcessivel
             if (tom.Duracao > 0f && tom.Frequencia > 0f)
                 Ouvido.Tom(tom.Frequencia, tom.Lado, (int)(tom.Duracao * 1000));
         }
+        public static void Tocar(TomDeSino tom)
+        {
+            if (tom.Duracao > 0f && tom.Parciais != null)
+                Ouvido.Tom(tom.Parciais[tom.Parciais.Length - 1].Frequencia * tom.Nota, tom.Lado, (int)(tom.Duracao * 1000));
+        }
         public static void Encerrar() { }
     }
 

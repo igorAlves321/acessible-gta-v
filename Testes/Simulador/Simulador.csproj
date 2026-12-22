@@ -16,7 +16,7 @@
   <ItemGroup>
     <!-- O código do mod, menos o que fala com o Windows (Tolk, som, memória do jogo), a internet, o relógio e os caminhos: o simulador põe os de mentira. -->
     <Compile Include="../../GTA/**/*.cs"
-             Exclude="../../GTA/obj/**;../../GTA/bin/**;../../GTA/Tolk.cs;../../GTA/Core/Tons.cs;../../GTA/Core/Sons.cs;../../GTA/Core/Relogio.cs;../../GTA/Core/MemoriaDoJogo.cs;../../GTA/Core/Caminhos.cs;../../GTA/Atualizador/VersoesPublicadas.cs"
+             Exclude="../../GTA/obj/**;../../GTA/bin/**;../../GTA/Tolk.cs;../../GTA/Core/Tons.cs;../../GTA/Core/GeradorDeSino.cs;../../GTA/Core/Sons.cs;../../GTA/Core/Relogio.cs;../../GTA/Core/MemoriaDoJogo.cs;../../GTA/Core/Caminhos.cs;../../GTA/Atualizador/VersoesPublicadas.cs"
              LinkBase="Mod" />
     <None Include="../../GTA/scripts/**/*" Exclude="../../GTA/scripts/.gitkeep" Link="GtaAcessivel/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

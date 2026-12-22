@@ -15,7 +15,7 @@ Chegando perto de Fort Zancudo ou da penitenciária, o mod avisa: "Fort Zancudo,
 
 ## O radar de bipes
 
-Ele fica ligado e bipa a coisa mais perto.
+Ele fica ligado e bipa a coisa mais perto no seu caminho, à frente. O que está só do lado não bipa. Pra ouvir os lados também, desligue "Radar só no caminho à frente" no menu Configurações.
 
 - **O lado do fone** é o lado da coisa. Atrás toca no meio, mais grave e em dois toques.
 - **Bipe lento** é longe. **Rápido** é perto. Quase sem pausa é encostando.
@@ -40,12 +40,15 @@ Há três jeitos:
 
 ## Seguir o bipe
 
-Dois toques no **NumPad ponto** ligam o bipe até o destino. São dois toques curtos.
+Dois toques no **NumPad ponto** ligam o bipe até o destino, e mais dois desligam. O som é um sininho, o mesmo pra pessoas e lugares.
 
 1. Gire até o som ficar no meio do fone.
-2. Se ele estiver mais grave, o destino está atrás de você: vire.
+2. Se ele estiver abafado, sem o brilho, o destino está atrás de você: vire.
 3. Ande. Quanto mais rápido, mais perto.
-4. O mod fala quando você chega.
+4. Se o som ficar mais agudo, o destino está acima de você. Mais grave, está abaixo.
+5. Ao chegar, toca um som diferente e o mod fala que você chegou.
+
+Pra seguir uma pessoa a pé, escolha ela com NumPad Mais. Junto dela o bipe cala, e volta sozinho quando ela se afasta.
 
 Dirigindo com o bipe ligado, ele também fala as curvas: "Vire à esquerda em 120 metros", e depois "Vire à esquerda agora". Quanto mais rápido você vai, mais cedo ele avisa. Se você estiver indo contra a rota, ele diz "Dê meia-volta".
 

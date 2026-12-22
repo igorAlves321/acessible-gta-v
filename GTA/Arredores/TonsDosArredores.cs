@@ -2,7 +2,7 @@ namespace GtaAcessivel
 {
     /// <summary>
     /// Os tons dos perigos a pé e o bipe que guia até o item. O radar usa bipes de até 60 ms quase sem
-    /// deslizar, e o bipe do alvo é uma nota reta curta: estes são longos, ou
+    /// deslizar, e o bipe do alvo é um sininho que não desliza: estes são longos, ou
     /// deslizam muito, pra não se confundirem. Os do assistente só tocam no carro.
     /// </summary>
     public partial class ModPrincipal

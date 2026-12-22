@@ -6,7 +6,7 @@ namespace GtaAcessivel
 {
     /// <summary>
     /// Radar de bipes: olha à esquerda, à frente, à direita e atrás e bipa o
-    /// que tem lá. O ritmo é a distância (mais rápido = mais perto), a nota é
+    /// que está no caminho ou, com SoNaFrente desligado, em todas elas. O ritmo é a distância (mais rápido = mais perto), a nota é
     /// o tipo da coisa, o lado do fone é o lado dela, e a nota desliza pra cima
     /// quando ela se aproxima e pra baixo quando se afasta. Atrás só bipa
     /// andando de ré, uma oitava abaixo e em dois toques.
@@ -20,9 +20,15 @@ namespace GtaAcessivel
     {
         private const int ZonaEsquerda = 0, ZonaFrente = 1, ZonaDireita = 2, ZonaAtras = 3;
 
+        /// <summary>
+        /// Só o que está no caminho, em linha reta. Fica à parte da frente, que é um
+        /// cone largo, pra NumPad Barra continuar falando tudo o que tem em volta.
+        /// </summary>
+        private const int ZonaCaminho = 4;
+
         private readonly ZonaDoRadar[] _zonas =
         {
-            new ZonaDoRadar(), new ZonaDoRadar(), new ZonaDoRadar(), new ZonaDoRadar(),
+            new ZonaDoRadar(), new ZonaDoRadar(), new ZonaDoRadar(), new ZonaDoRadar(), new ZonaDoRadar(),
         };
 
         private int _ultimaVarredura;

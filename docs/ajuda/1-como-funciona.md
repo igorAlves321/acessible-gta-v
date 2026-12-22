@@ -129,6 +129,7 @@ As opções principais mudam pelos menus e ficam guardadas; as gerais estão no 
 - **O mod ficou mudo no meio do jogo:** provavelmente você saiu com Alt+Tab, e o jogo abriu a pausa que congela o mod. Volte pro jogo e aperte Esc uma vez. Pra evitar, vá em Configurações, Gráficos, e desligue "Pausar quando o jogo sai da frente".
 - **As teclas não respondem:** confira o NumLock. Se ele estiver ligado, aperte Ctrl+NumPad 2.
 - **O NVDA fechou ou reiniciou no meio do jogo:** abra ele de novo e continue. O mod percebe e volta a falar pelo NVDA sozinho, uns 15 segundos depois de ele abrir. Enquanto isso, se a voz do Windows estiver ligada, ela fala no lugar.
+- **Apareceu a janela "BattlEye Launcher", ou o mod nunca fala:** abra o jogo sempre pelo atalho "GTA Acessível", que desliga o BattlEye. Pela Steam direto, ele pode ligar.
 - **Parou de falar depois de uma atualização do jogo:** o Script Hook V precisa de versão nova. Espere ela sair.
 - **Versão nova do mod:** ele avisa sozinho, uns 30 segundos depois de carregar. Pra instalar, no menu do mod, Configurações, escolha "Atualizar o mod" e depois aperte F11.
 - **Outro erro:** o mod fala que deu erro e anota em `gtaAcessivel.log`, na mesma pasta da configuração. Mande esse arquivo pra quem cuida do mod.

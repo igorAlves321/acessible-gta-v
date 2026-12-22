@@ -1850,6 +1850,7 @@ O GTA V já está aberto.=GTA V ya está abierto.
 Abrindo o GTA V. A fala do mod começa quando o modo história terminar de carregar. Escolha sempre o modo história.=Abriendo GTA V. El mod empieza a hablar cuando el modo historia termina de cargar. Elige siempre el modo historia.
 Não consegui abrir o GTA V. Coloque o iniciador na pasta do jogo, junto do GTA5.exe.=No pude abrir GTA V. Pon el iniciador en la carpeta del juego, junto a GTA5.exe.
 O GTA V não abriu depois de cinco minutos. O iniciador vai fechar.=GTA V no se abrió después de cinco minutos. El iniciador se va a cerrar.
+O BattlEye está ligado, e com ele o mod não fala. Feche o jogo e abra de novo pelo atalho GTA Acessível. Se repetir, desligue o BattlEye nas configurações do Rockstar Games Launcher.=BattlEye está activado, y con él el mod no habla. Cierra el juego y ábrelo de nuevo con el acceso directo GTA Acessível. Si se repite, desactiva BattlEye en la configuración de Rockstar Games Launcher.
 O GTA V fechou porque entrou no GTA Online. Não é possível jogar online com o mod ligado. Abra de novo e escolha o modo história.=GTA V se cerró porque entró en GTA Online. No se puede jugar online con el mod activado. Ábrelo de nuevo y elige el modo historia.
 O GTA V fechou.=GTA V se cerró.
 
@@ -2510,6 +2511,7 @@ Raio das listas=Radio de las listas
 Limite das listas=Límite de las listas
 Detalhes nas listas=Detalles en las listas
 Detalhe do radar=Detalle del radar
+Radar só no caminho à frente=Radar solo en el camino al frente
 Alcance do radar a pé=Alcance del radar a pie
 Volume geral dos bipes=Volumen general de los pitidos
 Gravando a direção.=Grabando la conducción.

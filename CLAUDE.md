@@ -32,6 +32,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Falar | `Fala.Pedir` |
 | Escrever um texto que vai ser falado | `Texto.De("...")`, ou `Texto.De("... {0}", x)`, na hora de falar (tradução em `GTA/scripts/lang/`) |
 | Tocar um bipe gerado / um `.wav` | `Tons.Tocar` / `Sons.Tocar` |
+| Tocar um sino gerado (várias notas que somem) / o som do alvo marcado | `Tons.Tocar` com `TomDeSino` / `BipeDoAlvo` |
 | Tocar o som de navegar dos menus do jogo | `SonsDoJogo` |
 | Distância, lado, direção no chão | `Geometria` |
 | Ponto cardeal, "à direita", "a nordeste" | `Bussola` |
@@ -140,7 +141,7 @@ dotnet build -c Release
 - `GTA/Extras/`: tumulto (opções em `OpcoesDoTumulto`), aviso de fogo, incêndios florestais e comer, beber e fumar (item novo do cardápio é uma linha em `Cardapio.cs`).
 - `GTA/Combate/`, `GTA/Arredores/` (avisos a pé), `GTA/Funcoes/` (teleporte, criar veículo, levar o carro pra rua, rádio desligado e veículo indestrutível) e `GTA/Menu/` (menu do mod): um recurso por pasta.
 - `GTA/ProtecaoOnline.cs`: percebe a troca pro GTA Online, fala o aviso e grava `ModSettings\gtaAcessivel-online.txt`.
-- `Iniciador/`: o `IniciadorGtaAcessivel.exe`, um programa separado do mod que fica na pasta do `GTA5.exe`. Fala ao abrir o jogo (o mod só roda depois que o modo história carrega) e, quando o jogo fecha, explica por voz se foi por causa do Online (lendo a marca acima). Usa os mesmos `GTA/Tolk.cs` e `GTA/Core/Caminhos.cs`.
+- `Iniciador/`: o `IniciadorGtaAcessivel.exe`, um programa separado do mod que fica na pasta do `GTA5.exe`. Fala ao abrir o jogo (o mod só roda depois que o modo história carrega) e, quando o jogo fecha, explica por voz se foi por causa do Online (lendo a marca acima). Abre o jogo com `-nobattleye` (`AberturaDoJogo`), porque o BattlEye impede o Script Hook V de carregar; é a opção da própria Rockstar e bloqueia o Online. Usa os mesmos `GTA/Tolk.cs` e `GTA/Core/Caminhos.cs`.
 - `GTA/Atualizador/`: atualizador de dentro do jogo. `VersoesPublicadas` pergunta ao GitHub a versão mais nova (a etiqueta `vX.Y.Z` com o `GtaAcessivel-vX.Y.Z.zip`), `InstalacaoDoPacote` troca os arquivos com o jogo aberto (o que estiver preso vira `.antigo` e é apagado no próximo carregamento) e `Atualizador.cs` faz o ciclo. Internet e disco rodam numa tarefa à parte: lá, nada de native nem `Fala`; o resultado volta pro tick.
 - `Directory.Build.props`: a versão de todos os programas. Quem muda é o `ferramentas/publicar-versao.ps1`, que também monta o zip e publica a versão no GitHub (textos em `ferramentas/versao/`).
 - `Instalador/`: o `InstaladorGtaAcessivel.exe`, um arquivo só com o mod, o iniciador e o Tolk dentro (recursos embutidos, montados no build a partir das saídas dos outros projetos). Acha a pasta do jogo (`PastaDoJogo`), copia (`ArquivosDoMod`), cria o atalho, instala o Script Hook V .NET que vem dentro dele (`ShvdnEmbutido`, de `RecursosExternos/shvdn/`; `ShvdnDaInternet` só se foi compilado sem) e o Script Hook V (`ScriptHookEmbutido`, de `RecursosExternos/scripthook/`, com autorização do autor só pra este projeto), trocando o que for mais antigo. Fala só pelo console, porque o Tolk ainda não está instalado quando ele roda. Pede administrador; `-p:SemAdministrador=true` compila sem isso, pra testar com uma pasta falsa e `--sem-atalho --sem-pausa`.
