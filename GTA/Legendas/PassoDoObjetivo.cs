@@ -14,6 +14,9 @@ namespace GtaAcessivel
 
         private int _ensinouAMirar;
 
+        /// <summary>O último objetivo manda mirar sem falar em atirar, como "Mire nos reféns".</summary>
+        private bool _objetivoSoMirar;
+
         /// <summary>O bipe foi ligado pelo objetivo, e não pelo jogador: o objetivo novo pode mudar ele.</summary>
         private bool _bipeEhDoObjetivo;
 
@@ -30,37 +33,61 @@ namespace GtaAcessivel
             return daPraPegar ? " " + Texto.De("Pra pegar, chegue em cima.") : "";
         }
 
-        /// <summary>Marcado que não é inimigo pode ser um refém pra só mirar: aí a tecla de atirar não é dita.</summary>
+        /// <summary>
+        /// Como mirar e, sempre, se é pra atirar. Um engano aqui faz a missão falhar: atira-se
+        /// no inimigo; num marcado que não é inimigo (um refém), só se o objetivo mandar.
+        /// </summary>
         private string ComoMirar(Ped eu, Blip alvo)
         {
-            if (_ensinouAMirar >= VezesQueEnsinaAMirar || !MiraPresaVale || !Armas.EhDeFogo(eu.Weapons.Current)
-                || !ControlesDoJogador.NoTecladoEMouse()
-                || !TeclaDoJogo.TentarDoJogador(Control.Aim, out string mirar))
+            // Um ponto do mapa sem nada em cima não é coisa de mirar.
+            if (alvo.Entity == null)
                 return "";
 
-            _ensinouAMirar++;
-            string dica = " " + Texto.De("Pra mirar, segure {0}. A mira trava sozinha.", mirar);
-            bool soMirar = alvo.Entity is Ped pessoa && !InimigosVivos().Contains(pessoa);
-            return soMirar || !TeclaDoJogo.TentarDoJogador(Control.Attack, out string atirar)
-                ? dica
-                : dica + " " + Texto.De("Pra atirar, {0}.", atirar);
+            bool podeSerRefem = alvo.Entity is Ped pessoa && !InimigosVivos().Contains(pessoa);
+            if (_objetivoSoMirar)
+                return TeclaDeMirar(eu) + " " + Texto.De("Só mire, não atire.");
+            if (podeSerRefem)
+                return TeclaDeMirar(eu) + " " + Texto.De("Só atire se o objetivo mandar.");
+
+            return PodeEnsinarAMirar(eu, out string mirar) && TeclaDoJogo.TentarDoJogador(Control.Attack, out string atirar)
+                ? " " + Texto.De("Segure {0}. Quando ouvir \"Mira presa\", atire com {1}.", mirar, atirar)
+                : "";
         }
 
-        /// <summary>Liga o bipe até o alvo, se o jogador não está seguindo outra coisa. No que é pra atirar, quem guia é a mira.</summary>
-        private void BiparAteOObjetivo(Blip alvo, CorDoObjetivo cor)
+        private string TeclaDeMirar(Ped eu) =>
+            PodeEnsinarAMirar(eu, out string mirar)
+                ? " " + Texto.De("Pra mirar, segure {0}. A mira trava sozinha.", mirar)
+                : "";
+
+        /// <summary>Conta uma das vezes de ensinar a tecla, se ainda há.</summary>
+        private bool PodeEnsinarAMirar(Ped eu, out string mirar)
+        {
+            mirar = null;
+            if (_ensinouAMirar >= VezesQueEnsinaAMirar || !MiraPresaVale || !Armas.EhDeFogo(eu.Weapons.Current)
+                || !ControlesDoJogador.NoTecladoEMouse()
+                || !TeclaDoJogo.TentarDoJogador(Control.Aim, out mirar))
+                return false;
+
+            _ensinouAMirar++;
+            return true;
+        }
+
+        /// <summary>Liga o bipe até o alvo, se o jogador não está seguindo outra coisa. No que é pra atirar, quem guia é a mira. True se ligou.</summary>
+        private bool BiparAteOObjetivo(Blip alvo, CorDoObjetivo cor)
         {
             bool jogadorEscolheuOutro = EstaSeguindoAlvo && !_bipeEhDoObjetivo;
             if (!Legendas.BipeAteOObjetivo || !Game.IsMissionActive || jogadorEscolheuOutro)
-                return;
+                return false;
 
             if (cor == CorDoObjetivo.Vermelho)
             {
                 PararDeSeguir();
-                return;
+                return false;
             }
 
             SeguirMarcador(alvo, NomeDoMarcador(alvo));
             _bipeEhDoObjetivo = true;
+            return true;
         }
 
         /// <summary>O alvo que o bipe seguia sumiu: se a missão tem outro da mesma cor, diz onde ele fica.</summary>

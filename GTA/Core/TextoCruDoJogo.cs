@@ -31,6 +31,19 @@ namespace GtaAcessivel
         private static readonly Regex CorDoAlvo =
             new Regex("~([ybrg])~|~HUD_COLOUR_(YELLOW|BLUE|RED|GREEN)[^~]*~", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
+        // O verbo do objetivo, nos idiomas do mod: "Mire nos reféns" é só mirar.
+        private static readonly Regex OrdemDeMirar =
+            new Regex("^(mire|aponte|aim|apunta)\\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+        private static readonly Regex OrdemDeAtirar =
+            new Regex("\\b(atir|mat[ea]|elimin|shoot|fire|kill|dispar)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
+        /// <summary>O objetivo manda mirar e não fala em atirar.</summary>
+        public static bool MandaSoMirar(string cru)
+        {
+            string texto = Limpar(cru);
+            return OrdemDeMirar.IsMatch(texto) && !OrdemDeAtirar.IsMatch(texto);
+        }
+
         public static bool EhObjetivo(string cru) => !cru.Contains(MarcaDeDialogo) && Cor.IsMatch(cru);
 
         /// <summary>A cor do alvo de um objetivo, ou Nenhuma se o texto não pinta nada com as cores dos marcadores.</summary>

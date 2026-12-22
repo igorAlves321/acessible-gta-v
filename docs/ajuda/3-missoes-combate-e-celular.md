@@ -10,6 +10,14 @@ Como jogar a história, lutar, usar o celular e mexer no menu de pausa. Leia ant
 
 Durante a cena, só ouça. O mod diz quem aparece, onde e a hora, avisa quando a câmera corta pra outro lugar e lê as legendas. O resto ele volta a falar quando a cena acaba.
 
+## O Prólogo, a primeira missão
+
+1. **"Mire nos reféns":** segure o botão direito do mouse e **não atire**. O mod diz "Só mire, não atire."
+2. **"Mate o segurança" e "Mate os policiais":** segure o botão direito do mouse, espere ouvir **"Mira presa"** e atire com o botão esquerdo.
+3. **Quando mandar ir a um lugar:** siga o bipe. Ele liga sozinho.
+
+As outras missões seguem a mesma ideia: ouça o objetivo e faça o que o mod diz depois dele.
+
 ## Durante a missão
 
 - **Ouvir os diálogos:** o mod lê as legendas assim que aparecem, e também o objetivo novo. Pra isso, as legendas do jogo têm que estar ligadas: Esc, Configurações, Tela, Legendas. Ctrl+NumPad 5 liga e desliga a leitura. Perdeu uma linha? No menu **Legendas** do mod tem "Repetir a última legenda".
@@ -46,7 +54,7 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 
 **Em missão, a mira trava no alvo certo:** segure o botão de mirar, e ela vai primeiro em quem a missão mandou atacar, pessoa, carro ou objeto. Se o mod disser "Alvo fora da mira", ele fala junto pra que lado virar. Funciona mesmo com "Prender a mira no inimigo" desligado, e tem a própria opção no menu "Combate": "Travar a mira no alvo da missão".
 
-**Passo a passo:** a cada objetivo, o mod lê o que fazer, diz onde fica, com que tecla ir e liga um bipe até lá. Siga o bipe. Se for pra atirar, ele diz a tecla de mirar. Quando você pega uma coisa e tem outra, ele diz onde está a próxima. Dois toques no **NumPad ponto** desligam o bipe.
+**Passo a passo:** a cada objetivo, o mod lê o que fazer, diz onde fica, com que tecla ir e liga um bipe até lá. Siga o bipe. Se for pra atirar, ele diz as teclas de mirar e atirar. Se for só pra mirar, ele diz "Só mire, não atire". Quando você pega uma coisa e tem outra, ele diz onde está a próxima. Dois toques no **NumPad ponto** desligam o bipe.
 
 **Mirar pra cima ou pra baixo:** no menu "Combate", ligue "Tom da inclinação da mira". Mirando, cada bipe é um degrau: mais agudo é mais pra cima, mais grave mais pra baixo. Ao começar a mirar, toca a nota de onde a mira está. Olhando reto pro horizonte, a nota é a do meio: decore ela, pra saber voltar. Ajuda contra quem está num telhado ou embaixo de um viaduto.
 

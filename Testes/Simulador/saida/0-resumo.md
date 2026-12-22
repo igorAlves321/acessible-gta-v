@@ -33,41 +33,41 @@ Mod rodando de verdade (o código de GTA/), num GTA de mentira, com um jogador s
 
 ## Repossession (a missão seguinte)
 
-- **Resultado:** chegou ao fim, em 6,6 min de jogo. Diário: [3-repossession.md](3-repossession.md).
+- **Resultado:** chegou ao fim, em 6,7 min de jogo. Diário: [3-repossession.md](3-repossession.md).
 - **Falas do mod:** 93, 24 cortadas por outra fala. **Tiros:** 31, 24 acertos.
   - Cena de abertura: ok, 8 s
   - Ir até Vespucci: ok, 93 s
-  - Procurar a moto nas garagens: ok, 128 s
+  - Procurar a moto nas garagens: ok, 129 s
   - Tiroteio com os Vagos: ok, 23 s
-  - Pegar a moto: ok, 45 s
-  - Levar a moto pro lava-rápido: ok, 95 s
+  - Pegar a moto: ok, 46 s
+  - Levar a moto pro lava-rápido: ok, 96 s
 
 ## O que o mod pediu e o jogo de mentira não imita
 
 Membros da API e natives que o mod chamou e voltaram com um valor padrão (zero, falso, vazio). O que depende deles não foi testado de verdade.
 
-- `Ped.IsSwimmingUnderWater`: 40291x
-- `Ped.IsInParachuteFreeFall`: 28153x
-- `Ped.ParachuteState`: 20272x
-- `Ped.IsFalling`: 16322x
-- `Ped.IsRagdoll`: 16322x
-- `Ped.IsSwimming`: 15297x
-- `Vehicle.IsSubmarine`: 14331x
-- `Ped.IsClimbing`: 13027x
-- `Ped.IsJumping`: 13018x
-- `Ped.IsVaulting`: 13018x
-- `Ped.IsSprinting`: 12250x
-- `EntityDamageRecordCollection.GetAllDamageRecords`: 11371x
-- `Ped.IsJumpingOutOfVehicle`: 3295x
-- `Ped.IsGettingUp`: 3295x
-- `Ped.IsProne`: 3295x
-- `Vehicle.IsAmphibious`: 636x
-- `Vehicle.IsSubmarineCar`: 636x
+- `Ped.IsSwimmingUnderWater`: 40401x
+- `Ped.IsInParachuteFreeFall`: 28230x
+- `Ped.ParachuteState`: 20314x
+- `Ped.IsFalling`: 16374x
+- `Ped.IsRagdoll`: 16374x
+- `Ped.IsSwimming`: 15345x
+- `Vehicle.IsSubmarine`: 14355x
+- `Ped.IsClimbing`: 13071x
+- `Ped.IsJumping`: 13062x
+- `Ped.IsVaulting`: 13062x
+- `Ped.IsSprinting`: 12292x
+- `EntityDamageRecordCollection.GetAllDamageRecords`: 11395x
+- `Ped.IsJumpingOutOfVehicle`: 3303x
+- `Ped.IsGettingUp`: 3303x
+- `Ped.IsProne`: 3303x
+- `Vehicle.IsAmphibious`: 642x
+- `Vehicle.IsSubmarineCar`: 642x
 - `Ped.Killer`: 100x
 - `Entity.HasBeenDamagedBy`: 59x
 - `Entity.DamageRecords`: 29x
-- native `IS_FIRST_PERSON_AIM_CAM_ACTIVE`: 27273x
-- native `GET_CLOSEST_ROAD`: 1848x
+- native `IS_FIRST_PERSON_AIM_CAM_ACTIVE`: 27339x
+- native `GET_CLOSEST_ROAD`: 1868x
 
 ## Erros que o mod gravou no log
 

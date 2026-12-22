@@ -11,6 +11,12 @@ GTA Acessível {versao}: mod para o modo história do GTA V de PC (versão Legac
 
 Já tem o mod? Ele avisa sozinho que saiu esta versão. Pra instalar, no menu do mod, Configurações, escolha "Atualizar o mod".
 
+## Como jogar o Prólogo
+
+1. **"Mire nos reféns":** segure o botão direito do mouse e **não atire**. O mod diz "Só mire, não atire."
+2. **"Mate o segurança" e "Mate os policiais":** segure o botão direito do mouse, espere ouvir **"Mira presa"** e atire com o botão esquerdo.
+3. **Quando mandar ir a um lugar:** siga o bipe. Ele liga sozinho.
+
 O zip tem só o mod, sem o Script Hook V nem o Script Hook V .NET, pra quem prefere instalar à mão (o `LEIA-ME.txt` dentro dele explica).
 
 O instalador leva o [Script Hook V](https://www.dev-c.com/gtav/scripthookv/), de Alexander Blade, com autorização do autor, e o [Script Hook V .NET](https://github.com/scripthookvdotnet/scripthookvdotnet), de crosire e kagikn, licença zlib.

@@ -89,7 +89,7 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `05:20.1` **MOD** Estacione ao lado do Lamar.  
 `05:20.1` **JOGADOR** ouviu o objetivo "Estacione ao lado do Lamar." e decide: escolher o marcador do objetivo com NumPad Mais e ir com o piloto (NumPad asterisco).  
 `05:20.2` **SOM** 3 bipe(s) do mod  
-`05:21.6` **MOD** Marcador amarelo, 21 metros, à frente. Acelere com W.  
+`05:21.6` **MOD** Marcador amarelo, 21 metros, à frente. Acelere com W. Siga o bipe.  
 `05:21.6` **SOM** 2 bipe(s) do mod  
 `05:21.8` **JOGO** o mod mandou o personagem: dirigir até (-1043, -885) a 50 km/h  
 `05:21.8` **MOD** Piloto automático indo pro waypoint a 50 quilômetros por hora. 1 quilômetro.  
@@ -148,7 +148,7 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `06:14.0` **MOD** Leve o carro de volta pra concessionária.  
 `06:14.0` **JOGADOR** ouviu o objetivo "Leve o carro de volta pra concessionária." e decide: escolher o marcador do objetivo com NumPad Mais e ir com o piloto (NumPad asterisco).  
 `06:14.6` **MOD** A polícia parou de procurar você.  
-`06:15.6` **MOD** Marcador amarelo, 756 metros, atrás pela esquerda. Vire com A.  
+`06:15.6` **MOD** Marcador amarelo, 756 metros, atrás pela esquerda. Vire com A. Siga o bipe.  
 `06:15.6` **SOM** 1 bipe(s) do mod, mais à esquerda  
 `06:15.7` **JOGO** o mod mandou o personagem: dirigir até (-30, -1080) a 50 km/h  
 `06:15.7` **MOD** Novo destino. 757 metros.  

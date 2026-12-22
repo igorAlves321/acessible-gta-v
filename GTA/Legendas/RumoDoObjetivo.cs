@@ -56,6 +56,7 @@ namespace GtaAcessivel
                 return;
 
             _corDoObjetivo = cor;
+            _objetivoSoMirar = TextoCruDoJogo.MandaSoMirar(cru);
             if (!Legendas.FalarOndeFicaOObjetivo || !Legendas.LerObjetivos)
                 return;
 
@@ -82,8 +83,8 @@ namespace GtaAcessivel
             if (alvos.Count > 0)
             {
                 _rumoDoObjetivoPendente = false;
-                Fala.Pedir(DescreverAlvos(alvos, _corDoObjetivo) + ComoAgirNoAlvo(alvos[0], _corDoObjetivo));
-                BiparAteOObjetivo(alvos[0], _corDoObjetivo);
+                string sigaOBipe = BiparAteOObjetivo(alvos[0], _corDoObjetivo) ? " " + Texto.De("Siga o bipe.") : "";
+                Fala.Pedir(DescreverAlvos(alvos, _corDoObjetivo) + sigaOBipe + ComoAgirNoAlvo(alvos[0], _corDoObjetivo));
                 return;
             }
 
