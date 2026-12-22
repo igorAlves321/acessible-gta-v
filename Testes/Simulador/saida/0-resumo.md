@@ -4,7 +4,7 @@ Mod rodando de verdade (o código de GTA/), num GTA de mentira, com um jogador s
 
 ## Prologue (Prólogo)
 
-- **Resultado:** chegou ao fim, em 3.7 min de jogo. Diário: [1-prologue.md](1-prologue.md).
+- **Resultado:** chegou ao fim, em 3,7 min de jogo. Diário: [1-prologue.md](1-prologue.md).
 - **Falas do mod:** 100, 41 cortadas por outra fala. **Tiros:** 53, 35 acertos.
   - Cena de abertura: ok, 11 s
   - Mirar nos três reféns: ok, 3 s
@@ -20,7 +20,7 @@ Mod rodando de verdade (o código de GTA/), num GTA de mentira, com um jogador s
 
 ## Franklin and Lamar (a corrida e levar o carro)
 
-- **Resultado:** chegou ao fim, em 4.5 min de jogo. Diário: [2-franklin-and-lamar.md](2-franklin-and-lamar.md).
+- **Resultado:** chegou ao fim, em 4,5 min de jogo. Diário: [2-franklin-and-lamar.md](2-franklin-and-lamar.md).
 - **Falas do mod:** 65, 15 cortadas por outra fala. **Tiros:** 0, 0 acertos.
   - Cena de abertura: ok, 8 s
   - Escolher um dos carros: ok, 28 s
@@ -33,7 +33,7 @@ Mod rodando de verdade (o código de GTA/), num GTA de mentira, com um jogador s
 
 ## Repossession (a missão seguinte)
 
-- **Resultado:** chegou ao fim, em 6.6 min de jogo. Diário: [3-repossession.md](3-repossession.md).
+- **Resultado:** chegou ao fim, em 6,6 min de jogo. Diário: [3-repossession.md](3-repossession.md).
 - **Falas do mod:** 92, 24 cortadas por outra fala. **Tiros:** 31, 24 acertos.
   - Cena de abertura: ok, 8 s
   - Ir até Vespucci: ok, 93 s
@@ -47,11 +47,11 @@ Mod rodando de verdade (o código de GTA/), num GTA de mentira, com um jogador s
 Membros da API e natives que o mod chamou e voltaram com um valor padrão (zero, falso, vazio). O que depende deles não foi testado de verdade.
 
 - `Ped.IsSwimmingUnderWater`: 40025x
-- `Ped.IsInParachuteFreeFall`: 25233x
+- `Ped.IsInParachuteFreeFall`: 28068x
+- `Ped.ParachuteState`: 20282x
 - `Ped.IsFalling`: 16245x
 - `Ped.IsRagdoll`: 16245x
 - `Ped.IsSwimming`: 15251x
-- `Ped.ParachuteState`: 14612x
 - `Vehicle.IsSubmarine`: 14162x
 - `Ped.IsClimbing`: 12977x
 - `Ped.IsJumping`: 12968x

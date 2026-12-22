@@ -16,7 +16,7 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `00:10.5` **TELA** legenda: Brad: Vamos logo com isso.  
 `00:10.6` **MOD** Brad: Vamos logo com isso.  
 
-> **Etapa cumprida** em 11.1 s.
+> **Etapa cumprida** em 11,1 s.
 
 ### Mirar nos três reféns
 
@@ -38,7 +38,7 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `00:16.9` **SOM** 1 bipe(s) do mod, mais à esquerda  
 `00:16.9` **JOGO** o jogador mirou no refém 3 (3 de 3): ele se tranca na sala dos fundos.  
 
-> **Etapa cumprida** em 2.9 s.
+> **Etapa cumprida** em 2,9 s.
 
 ### Detonar a porta do cofre pelo celular
 
@@ -59,7 +59,7 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `00:20.3` **JOGADOR** aperta Enter (no celular) (a ajuda do jogo, lida pelo mod, mandou apertar Enter).  
 `00:20.3` **JOGO** a carga explodiu a porta do cofre.  
 
-> **Etapa cumprida** em 3.4 s.
+> **Etapa cumprida** em 3,4 s.
 
 ### Entrar no cofre
 
@@ -68,27 +68,27 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `00:20.9` **JOGADOR** ouviu o objetivo "Vá até o cofre." e decide: escolher o marcador do objetivo com NumPad Mais e ir com o piloto (NumPad asterisco).  
 `00:21.4` **SOM** 1 bipe(s) do mod, mais à direita  
 `00:22.5` **JOGADOR** aperta NumPad Mais (escolher o marcador do objetivo).  
-`00:22.5` **SOM** 2 bipe(s) do mod, mais à esquerda  
+`00:22.5` **SOM** 1 bipe(s) do mod, mais à esquerda  
 `00:22.5` **MOD** Marcador amarelo, 16 metros ao norte, à frente pela esquerda. 1 de 1, waypoint marcado.  
 `00:22.5` **MOD** Marcador amarelo, 16 metros, à frente pela esquerda. Ande com W e A.  
-`00:22.7` **SOM** 45 bipe(s) do mod, mais à esquerda  
-`00:27.8` **SOM** 31 bipe(s) do mod, mais à esquerda  
+`00:22.6` **SOM** 18 bipe(s) do mod  
+`00:28.0` **SOM** 12 bipe(s) do mod  
 `00:31.4` **JOGADOR** aperta NumPad asterisco (ligar o piloto até o marcador).  
 `00:31.4` **JOGO** o mod mandou o personagem: ir a pé até (5310, -5184)  
 `00:31.4` **MOD** Andando até o waypoint. 16 metros, ao norte. Pra assumir o controle, ande.  
-`00:31.5` **SOM** 4 bipe(s) do mod  
+`00:31.5` **SOM** 2 bipe(s) do mod, mais à direita  
 `00:31.9` **JOGO** o mod mandou o personagem: ir a pé até (5310, -5184)  
-`00:31.9` **SOM** 45 bipe(s) do mod  
-`00:37.0` **SOM** 15 bipe(s) do mod  
+`00:32.0` **SOM** 32 bipe(s) do mod  
+`00:37.1` **SOM** 10 bipe(s) do mod  
 `00:38.8` **JOGO** o jogador chegou ao waypoint, e o jogo apagou ele.  
-`00:38.9` **SOM** 6 bipe(s) do mod  
+`00:39.0` **SOM** 5 bipe(s) do mod  
 `00:39.4` **MOD** Você chegou em Marcador amarelo. *(cortada)*  
 `00:40.3` **MOD** Chegou ao destino. Você está no controle.  
 `00:46.8` **JOGADOR** aperta Ctrl+NumPad ponto (conferir se chegou mesmo no alvo).  
 `00:46.8` **MOD** Marcador amarelo, 3 metros, à frente. Ande com W.  
-`00:49.7` **JOGADOR** o mod disse 3 m e "Ande com W": anda assim por 0.5 s.  
+`00:49.7` **JOGADOR** o mod disse 3 m e "Ande com W": anda assim por 0,5 s.  
 
-> **Etapa cumprida** em 29.4 s.
+> **Etapa cumprida** em 29,4 s.
 
 ### Troca pro Trevor e o tiro no segurança
 
@@ -108,7 +108,7 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `00:56.1` **SOM** 1 bipe(s) do mod  
 `00:56.5` **JOGO** matou: segurança  
 
-> **Etapa cumprida** em 6.8 s.
+> **Etapa cumprida** em 6,8 s.
 
 ### Se proteger atrás da caixa
 
@@ -122,20 +122,21 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `00:58.6` **MOD** Marcador amarelo, 5 metros, à frente pela esquerda. Ande com W e A.  
 `01:01.1` **MOD** O perigo acabou.  
 `01:02.1` **JOGADOR** aperta NumPad Mais (escolher o marcador do objetivo (Marcador amarelo)).  
-`01:02.1` **SOM** 2 bipe(s) do mod, mais à esquerda  
+`01:02.1` **SOM** 1 bipe(s) do mod, mais à esquerda  
 `01:02.1` **MOD** Marcador amarelo, 5 metros a noroeste, à frente pela esquerda. 1 de 1, waypoint marcado.  
 `01:02.1` **JOGO** o jogador chegou ao waypoint, e o jogo apagou ele.  
-`01:02.4` **SOM** 42 bipe(s) do mod, mais à esquerda  
+`01:02.4` **SOM** 21 bipe(s) do mod, mais à esquerda  
 `01:07.2` **JOGADOR** aperta NumPad asterisco (ligar o piloto até o marcador).  
 `01:07.2` **JOGO** o mod mandou o personagem: ir a pé até (5307, -5180)  
 `01:07.2` **MOD** Andando até o waypoint. 5 metros, a noroeste. Pra assumir o controle, ande. *(cortada)*  
-`01:07.2` **SOM** 6 bipe(s) do mod  
+`01:07.2` **SOM** 3 bipe(s) do mod  
 `01:07.7` **JOGO** o mod mandou o personagem: ir a pé até (5307, -5180)  
+`01:07.7` **SOM** 3 bipe(s) do mod  
 `01:07.7` **MOD** Você chegou em Marcador amarelo. *(cortada)*  
 `01:08.8` **MOD** Chegou ao destino. Você está no controle.  
 `01:11.2` **JOGADOR** aperta Q (proteção) (chegou no ponto de proteção: aperta Q).  
 
-> **Etapa cumprida** em 14.7 s.
+> **Etapa cumprida** em 14,7 s.
 
 ### Tiroteio na saída do banco
 
@@ -198,7 +199,7 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `01:32.2` **SOM** 1 bipe(s) do mod  
 `01:33.1` **JOGO** matou: policial 6  
 
-> **Etapa cumprida** em 21.8 s.
+> **Etapa cumprida** em 21,8 s.
 
 ### Entrar no carro de fuga
 
@@ -210,32 +211,30 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `01:35.2` **MOD** Rancher XL, 53 metros, à frente. Ande com W. *(cortada)*  
 `01:37.5` **MOD** O perigo acabou.  
 `01:38.6` **JOGADOR** aperta NumPad Mais (escolher o marcador do objetivo (Rancher XL)).  
-`01:38.6` **SOM** 2 bipe(s) do mod  
+`01:38.6` **SOM** 1 bipe(s) do mod  
 `01:38.6` **MOD** Rancher XL, 53 metros ao norte, à frente. 1 de 1, waypoint marcado.  
-`01:38.9` **SOM** 26 bipe(s) do mod  
+`01:39.5` **SOM** 4 bipe(s) do mod  
 `01:42.4` **JOGADOR** aperta NumPad asterisco (ligar o piloto até o marcador).  
 `01:42.4` **JOGO** o mod mandou o personagem: ir a pé até (5320, -5130)  
 `01:42.4` **MOD** Andando até o waypoint. 53 metros, ao norte. Pra assumir o controle, ande.  
-`01:42.7` **SOM** 2 bipe(s) do mod  
 `01:43.0` **JOGO** o mod mandou o personagem: ir a pé até (5320, -5130)  
-`01:43.0` **SOM** 35 bipe(s) do mod  
-`01:48.1` **SOM** 36 bipe(s) do mod  
-`01:53.1` **SOM** 38 bipe(s) do mod  
-`01:58.2` **SOM** 38 bipe(s) do mod  
-`02:03.2` **SOM** 42 bipe(s) do mod  
-`02:08.2` **SOM** 44 bipe(s) do mod  
-`02:13.3` **SOM** 11 bipe(s) do mod  
+`01:43.2` **SOM** 7 bipe(s) do mod  
+`01:49.2` **SOM** 8 bipe(s) do mod  
+`01:55.0` **SOM** 10 bipe(s) do mod  
+`02:01.0` **SOM** 12 bipe(s) do mod  
+`02:06.6` **SOM** 16 bipe(s) do mod  
+`02:12.0` **SOM** 14 bipe(s) do mod  
 `02:14.5` **JOGO** o jogador chegou ao waypoint, e o jogo apagou ele.  
-`02:14.7` **SOM** 6 bipe(s) do mod  
+`02:14.6` **SOM** 7 bipe(s) do mod  
 `02:15.2` **MOD** Você chegou em Rancher XL. *(cortada)*  
-`02:15.4` **SOM** 4 bipe(s) do mod  
+`02:15.3` **SOM** 4 bipe(s) do mod  
 `02:16.2` **MOD** Chegou ao destino. Você está no controle.  
-`02:16.4` **SOM** 2 bipe(s) do mod  
+`02:16.3` **SOM** 2 bipe(s) do mod  
 `02:18.7` **JOGADOR** aperta F (entrar no veículo) (o piloto chegou perto do veículo: aperta F pra entrar).  
-`02:18.9` **SOM** 2 bipe(s) do mod  
+`02:18.7` **SOM** 2 bipe(s) do mod  
 `02:20.2` **JOGO** entrou no veículo: carro de fuga  
 
-> **Etapa cumprida** em 47.2 s.
+> **Etapa cumprida** em 47,2 s.
 
 ### A fuga de carro
 
@@ -247,30 +246,30 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `02:24.4` **MOD** Fuja pela estrada.  
 `02:24.4` **JOGADOR** ouviu o objetivo "Fuja pela estrada." e decide: escolher o marcador do objetivo com NumPad Mais e ir com o piloto (NumPad asterisco).  
 `02:25.9` **JOGADOR** aperta NumPad Mais (escolher o marcador do objetivo).  
-`02:25.9` **SOM** 2 bipe(s) do mod, mais à esquerda  
+`02:25.9` **SOM** 1 bipe(s) do mod, mais à esquerda  
 `02:25.9` **MOD** Marcador amarelo, 608 metros a sudeste, atrás pela esquerda. 1 de 1, waypoint marcado.  
 `02:25.9` **MOD** Marcador amarelo, 608 metros, atrás pela esquerda. Vire com A.  
-`02:26.9` **SOM** 11 bipe(s) do mod, mais à esquerda  
-`02:32.0` **SOM** 5 bipe(s) do mod, mais à esquerda  
+`02:26.9` **SOM** 6 bipe(s) do mod, mais à esquerda  
+`02:33.3` **SOM** 2 bipe(s) do mod, mais à esquerda  
 `02:34.4` **JOGADOR** aperta NumPad asterisco (ligar o piloto até o marcador).  
 `02:34.4` **JOGO** o mod mandou o personagem: dirigir até (5760, -5550) a 50 km/h  
 `02:34.4` **MOD** Piloto automático indo pro waypoint a 50 quilômetros por hora. 608 metros.  
-`02:35.1` **SOM** 16 bipe(s) do mod  
-`02:40.2` **SOM** 10 bipe(s) do mod  
-`02:45.3` **SOM** 9 bipe(s) do mod  
+`02:35.4` **SOM** 11 bipe(s) do mod, mais à direita  
+`02:41.7` **SOM** 6 bipe(s) do mod  
+`02:48.1` **SOM** 1 bipe(s) do mod  
 `02:49.0` **MOD** Estrada de Ludendorff  
-`02:49.9` **SOM** 15 bipe(s) do mod  
-`02:55.6` **SOM** 16 bipe(s) do mod  
-`03:01.1` **SOM** 18 bipe(s) do mod  
-`03:06.2` **SOM** 15 bipe(s) do mod  
+`02:49.1` **SOM** 6 bipe(s) do mod  
+`02:55.4` **SOM** 6 bipe(s) do mod  
+`03:01.8` **SOM** 6 bipe(s) do mod  
+`03:08.1` **SOM** 2 bipe(s) do mod  
 `03:09.8` **JOGADOR** aperta Ctrl+NumPad ponto (conferir quanto falta).  
 `03:09.8` **MOD** Marcador amarelo, 131 metros, à frente. Acelere com W.  
-`03:09.9` **SOM** 29 bipe(s) do mod  
-`03:15.0` **SOM** 15 bipe(s) do mod  
+`03:10.2` **SOM** 6 bipe(s) do mod  
+`03:16.4` **SOM** 2 bipe(s) do mod  
 `03:17.2` **JOGO** o mod mandou o personagem: dirigir até (5760, -5550) a 25 km/h  
-`03:17.3` **SOM** 8 bipe(s) do mod  
+`03:17.8` **SOM** 2 bipe(s) do mod  
 
-> **Etapa cumprida** em 58.1 s.
+> **Etapa cumprida** em 58,1 s.
 
 ### A emboscada final
 
@@ -322,7 +321,7 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `03:34.6` **SOM** 2 bipe(s) do mod  
 `03:36.2` **JOGO** matou: policial da emboscada 1  
 
-> **Etapa cumprida** em 17.9 s.
+> **Etapa cumprida** em 17,9 s.
 
 ### Cena final
 
@@ -331,7 +330,7 @@ Legenda: **MOD** é o que o leitor de tela falou, *(cortada)* quer dizer que out
 `03:36.8` **MOD** Michael: Vai, Trevor!  
 `03:38.0` **JOGADOR** segura o botão direito do mouse (mirar) (segurar o botão de mirar pra prender a mira no inimigo).  
 
-> **Etapa cumprida** em 4.1 s.
+> **Etapa cumprida** em 4,1 s.
 `03:40.3` **JOGO** missão concluída (a música de conclusão começa a tocar).  
 `03:40.3` **MOD** Missão concluída.  
 `03:40.3` **JOGO** tiro sem acertar ninguém  

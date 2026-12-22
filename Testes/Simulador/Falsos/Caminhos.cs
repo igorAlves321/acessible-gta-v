@@ -12,6 +12,8 @@ namespace GtaAcessivel
     {
         public static string PastaScripts { get; } = AppContext.BaseDirectory;
 
+        public static string PastaDoJogo => Path.GetDirectoryName(PastaScripts.TrimEnd(Path.DirectorySeparatorChar));
+
         public static string PastaDoMod => Path.Combine(PastaScripts, "GtaAcessivel");
 
         public static string PastaDeIdiomas => Path.Combine(PastaDoMod, "lang");
@@ -21,6 +23,8 @@ namespace GtaAcessivel
         public static string ArquivoDeConfiguracao => Path.Combine(PastaDeConfiguracao, "gtaAcessivel.json");
 
         public static string ArquivoDeLog => Path.Combine(PastaDeConfiguracao, "gtaAcessivel.log");
+
+        public static string ArquivoDaGravacaoDeDirecao => Path.Combine(PastaDeConfiguracao, "gtaAcessivel-direcao.csv");
 
         public static string ArquivoMarcaOnline => Path.Combine(PastaDeConfiguracao, "gtaAcessivel-online.txt");
     }
