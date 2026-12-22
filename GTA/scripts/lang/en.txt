@@ -1410,6 +1410,10 @@ O carro que eu seguia sumiu. Você está no controle.=The car I was following is
 O motorista que eu seguia desceu do carro, a {0}. Você está no controle.=The driver I was following got out of the car, {0}. You are in control.
 Preso. Dando ré.=Stuck. Reversing.
 
+# Piloto/SaidaDeRe
+Ainda preso. Dando ré virando.=Still stuck. Reversing while turning.
+Não consegui sair daqui de ré. Você está no controle.=I couldn't get out of here in reverse. You are in control.
+
 # Piloto/PosicaoNaPerseguicao
 Ele está escapando. {0}.=He is getting away. {0}.
 Alcançando. {0}.=Catching up. {0}.
