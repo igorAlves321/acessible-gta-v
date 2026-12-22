@@ -103,7 +103,7 @@ dotnet build -c Release
 - Saída em `GTA/bin/Release/`.
 - Com o jogo aberto também: a DLL não fica travada. Depois de copiar, F11 no jogo recarrega o mod (precisa de `ReloadKeyBinding=F11` no `ScriptHookVDotNet.ini`).
 - Se a pasta `scripts` do jogo existir, o build copia o mod pra lá (propriedade `PastaScriptsGta` no csproj, ou `-p:PastaScriptsGta="..."`).
-- Não tem teste automatizado. Teste no jogo é feito pelo Igor e pelo amigo. Depois de mudar algo, sempre diga o que testar no jogo e com quais teclas.
+- `dotnet run --project Testes/Simulador -c Release` roda o simulador de missões (precisa do SDK do .NET 8; veja `Testes/LEIA-ME.md`). O build do GitHub também roda. Ele testa a lógica, não o jogo de verdade. Teste no jogo é feito pelo Igor e pelo amigo. Depois de mudar algo, sempre diga o que testar no jogo e com quais teclas.
 
 ## Arquitetura
 
