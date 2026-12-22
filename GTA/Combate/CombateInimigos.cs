@@ -54,6 +54,9 @@ namespace GtaAcessivel
             Ped[] pessoas = Array.FindAll(
                 World.GetNearbyPeds(jogador, RaioDosInimigos), p => !Segurancas.EhSeguranca(p));
             _inimigos = DetectorDeInimigos.Filtrar(pessoas, jogador);
+
+            // Um tiro sem querer faz o amigo brigar, mas matar ele ainda falha a missão.
+            _inimigos.RemoveAll(EhAmigoDaMissao);
             _marcadasDeVermelho = DetectorDeMarcadasDeVermelho.Filtrar(pessoas, _inimigos, jogador);
             _retornoDeTiro.Acompanhar(pessoas, jogador, Game.GameTime);
 
@@ -73,7 +76,7 @@ namespace GtaAcessivel
         /// Em quem a mira presa pode segurar: os inimigos e, sem nenhum, quem a missão
         /// marcou de vermelho (os reféns do Prólogo). Com inimigo por perto, só ele, pra
         /// mira nunca ir pra um refém no meio do tiroteio. Quem foge não é refém: em missão,
-        /// o marcado que corre entra junto dos inimigos, senão escaparia.
+        /// o marcado que corre entra junto dos inimigos, senão escaparia, e o que o objetivo manda matar também.
         /// </summary>
         private List<Ped> AlvosDaMiraEmPessoas()
         {
@@ -82,12 +85,15 @@ namespace GtaAcessivel
             if (inimigos.Count == 0)
                 return _marcadasDeVermelho;
 
-            List<Ped> fugindo = TravaNaMissao ? _marcadasDeVermelho.FindAll(pessoa => pessoa.IsFleeing) : new List<Ped>();
-            if (fugindo.Count == 0)
+            // Quando o objetivo manda matar, o marcado é o alvo, e não um refém.
+            List<Ped> daMissao = TravaNaMissao
+                ? _marcadasDeVermelho.FindAll(pessoa => _objetivoDeAtirar || pessoa.IsFleeing)
+                : new List<Ped>();
+            if (daMissao.Count == 0)
                 return inimigos;
 
-            fugindo.AddRange(inimigos);
-            return fugindo;
+            daMissao.AddRange(inimigos);
+            return daMissao;
         }
 
         private void AvisarSobreInimigos()

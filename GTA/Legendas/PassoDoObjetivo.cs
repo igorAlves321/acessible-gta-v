@@ -70,15 +70,9 @@ namespace GtaAcessivel
                 ? " " + Texto.De("Pra mirar, segure {0}. A mira trava sozinha.", mirar)
                 : "";
 
-        /// <summary>A tecla de mirar ou atirar ou, jogando no controle, o gatilho de fábrica.</summary>
-        private static bool TentarBotao(Control controle, out string botao)
-        {
-            if (ControlesDoJogador.NoTecladoEMouse())
-                return TeclaDoJogo.TentarDoJogador(controle, out botao);
-
-            botao = controle == Control.Aim ? "LT" : "RT";
-            return true;
-        }
+        /// <summary>A tecla de mirar ou atirar ou, jogando no controle, o botão.</summary>
+        private static bool TentarBotao(Control controle, out string botao) =>
+            TeclaDoJogo.TentarDoJogador(controle, out botao);
 
         /// <summary>Conta uma das vezes de ensinar a tecla, se ainda há.</summary>
         private bool PodeEnsinarAMirar(Ped eu, out string mirar)

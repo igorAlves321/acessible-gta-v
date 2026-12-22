@@ -21,11 +21,16 @@ namespace GtaAcessivel
         private void TickMira()
         {
             SegurarMira();
+            SegurarBotaoDeMirar();
+
+            Ped naMira = PessoaNaMira() ?? PessoaNaMiraDoPiloto();
+            NaoAtirarEmAmigo(naMira);
 
             if (!_leituraDaMira.Passou(Game.GameTime))
                 return;
 
-            Ped naMira = PessoaNaMira();
+            GuiarMiraTeimosa(naMira);
+            AnotarMiraSemPrender(naMira);
 
             // Alvo fora do raio da varredura (tiro de longe) também precisa do som de acerto.
             if (naMira != null)
@@ -53,6 +58,14 @@ namespace GtaAcessivel
             // Com a mira já no veículo ou objeto da missão, ela não pula pra uma pessoa que aparece.
             if (_miraEmCoisa.Alvo == null)
                 SegurarMiraEmPessoa();
+
+            // O resto responde a quem apertou o botão procurando o alvo. Aqui foi o mod.
+            if (!BotaoApertado(Control.Aim) && PilotoCuidaDaMira())
+            {
+                _miraEmCoisa.Soltar();
+                return;
+            }
+
             if (SegurouCoisaDaMissao())
                 return;
 
@@ -62,7 +75,7 @@ namespace GtaAcessivel
 
         private void SegurarMiraEmPessoa()
         {
-            switch (_miraPresa.Atualizar(Game.Player.Character, AlvosDaMiraEmPessoas(), VemPrimeiroNaMira, Game.GameTime))
+            switch (_miraPresa.Atualizar(Game.Player.Character, AlvosDaMiraEmPessoas(), VemPrimeiroNaMira, TemAmigoColado, Game.GameTime))
             {
                 case MudancaDaMira.Prendeu:
                     // O mouse ainda pode estar andando de quando o jogador procurava o alvo.
@@ -78,7 +91,7 @@ namespace GtaAcessivel
                     break;
             }
 
-            if (_miraPresa.Alvo != null && _config.Combate.TrocarParteDoCorpo)
+            if (_miraPresa.Alvo != null && !_miraPresa.SoACabeca && _config.Combate.TrocarParteDoCorpo)
                 TrocarParteDaMira();
         }
 
@@ -107,6 +120,9 @@ namespace GtaAcessivel
         /// <summary>"Cabeça." ou, com ela escondida, "Cabeça, atrás de um veículo. Mirando: peito."</summary>
         private string DescreverParteMirada()
         {
+            if (_miraPresa.SoACabeca)
+                return Texto.De("Na cabeça, tem um amigo colado nele.");
+
             string escolhida = Texto.De(_miraPresa.ParteEscolhida.Nome);
             if (!_miraPresa.EscolhidaEscondida)
                 return escolhida + ".";
@@ -127,7 +143,7 @@ namespace GtaAcessivel
             }
 
             // Mirando no peito, como sempre foi, a parte não precisa ser dita.
-            bool noPeitoNormal = !_miraPresa.EscolhidaEscondida
+            bool noPeitoNormal = !_miraPresa.EscolhidaEscondida && !_miraPresa.SoACabeca
                 && _miraPresa.ParteEscolhida == ParteDoCorpo.Todas[ParteDoCorpo.Peito];
             string onde = noPeitoNormal ? "" : " " + DescreverParteMirada();
             Fala.Pedir(Texto.De("Mira presa. {0}.", DescreverAlvo(alvo)) + onde);
@@ -135,19 +151,30 @@ namespace GtaAcessivel
 
         private bool PodePrenderMira()
         {
-            if (!MiraPresaVale || !InimigosEmDia)
+            if (!InimigosEmDia)
                 return false;
 
             Ped eu = Game.Player.Character;
+            if (PilotoCuidaDaMira())
+                return ArmaDaMiraPresa(eu);
+            if (!MiraPresaVale)
+                return false;
+
             return eu.IsInVehicle() ? PodePrenderDeDentro(eu) : PodePrenderAPe(eu);
         }
 
-        private static bool PodePrenderAPe(Ped eu)
+        private bool PodePrenderAPe(Ped eu)
         {
-            if (!Game.IsControlPressed(Control.Aim) || !Game.Player.IsAiming)
-                return false;
+            // Algumas cenas de missão põem o jogador mirando e desligam o botão, ou tratam a mira elas mesmas.
+            bool mirando = TravaNaMissao
+                ? Game.Player.IsAiming || (BotaoApertado(Control.Aim) && PessoaNaMira() != null)
+                : Game.IsControlPressed(Control.Aim) && Game.Player.IsAiming;
+            return mirando && ArmaDaMiraPresa(eu);
+        }
 
-            // O lança-mísseis teleguiado tem a trava dele.
+        /// <summary>O lança-mísseis teleguiado tem a trava dele.</summary>
+        private static bool ArmaDaMiraPresa(Ped eu)
+        {
             Weapon arma = eu.Weapons.Current;
             return Armas.EhDeFogo(arma) && arma.Hash != WeaponHash.HomingLauncher;
         }
@@ -187,8 +214,9 @@ namespace GtaAcessivel
             switch (_vigiaDaMira.Atualizar(naMira, Game.GameTime))
             {
                 case AvisoDaMira.AlvoNovo:
-                    string inimigo = InimigosVivos().Contains(naMira) ? Texto.De("Inimigo.") + " " : "";
-                    Fala.Pedir(inimigo + DescreverAlvo(naMira) + ".");
+                    string lado = EhAmigoDaMissao(naMira) ? Texto.De("Amigo.") + " "
+                        : InimigosVivos().Contains(naMira) ? Texto.De("Inimigo.") + " " : "";
+                    Fala.Pedir(lado + DescreverAlvo(naMira) + ".");
                     break;
                 case AvisoDaMira.AlvoMorreu:
                     // No tiroteio a próxima mira vem logo: ela espera o jogador saber que acertou.

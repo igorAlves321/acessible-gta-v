@@ -50,8 +50,9 @@ namespace GtaAcessivel
                 FalarAjuda(cru);
         }
 
-        private static void FalarAjuda(string cru)
+        private void FalarAjuda(string cru)
         {
+            _missaoPedeProtecao |= TextoCruDoJogo.MandaProteger(cru);
             string texto = TextoCruDoJogo.Limpar(cru);
             if (texto.Length > 0)
                 Fala.Pedir(texto);

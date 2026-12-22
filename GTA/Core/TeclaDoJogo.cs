@@ -85,6 +85,8 @@ namespace GtaAcessivel
         private static readonly Dictionary<string, Control[]> GruposDeBotoes = new Dictionary<string, Control[]>
         {
             ["MOVE"] = new[] { Control.MoveUpOnly, Control.MoveLeftOnly, Control.MoveDownOnly, Control.MoveRightOnly },
+            ["LOOK"] = new[] { Control.LookLeftRight, Control.LookUpDown },
+            ["WHEEL"] = new[] { Control.WeaponWheelLeftRight, Control.WeaponWheelUpDown },
             ["VEH_MOVE_ALL"] = new[]
             {
                 Control.VehicleAccelerate, Control.VehicleMoveLeftOnly, Control.VehicleBrake, Control.VehicleMoveRightOnly,
@@ -169,10 +171,13 @@ namespace GtaAcessivel
 
         /// <summary>
         /// A tecla do controle no grupo dado (0 = jogador a pé e dirigindo, 2 = menus).
-        /// Duas teclas viram "W e S".
+        /// Duas teclas viram "W e S". Jogando no controle, o botão dele.
         /// </summary>
         public static string De(Control controle, int grupo)
         {
+            if (!ControlesDoJogador.NoTecladoEMouse())
+                return BotaoDoControle.De(controle, grupo) ?? Texto.De(TeclaDesconhecida);
+
             string codigo = Function.Call<string>(Hash.GET_CONTROL_INSTRUCTIONAL_BUTTONS_STRING, grupo, (int)controle, true);
             return string.IsNullOrEmpty(codigo)
                 ? Texto.De(TeclaDesconhecida)

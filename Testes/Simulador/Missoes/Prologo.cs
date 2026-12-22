@@ -141,7 +141,7 @@ namespace Simulador
                 AoComecar = () => { _protegido = false; M.Marcar(Banco + V(-3, 20, 0), BlipColor.Yellow); },
                 Concluida = () =>
                 {
-                    if (Perto(M.Eu, Banco + V(-3, 20, 0), 3f) && M.AcabouDeApertar(Control.Cover)) _protegido = true;
+                    if (Perto(M.Eu, Banco + V(-3, 20, 0), 3f) && (M.AcabouDeApertar(Control.Cover) || M.EmCobertura)) _protegido = true;
                     return _protegido;
                 },
                 Pular = () => Teleportar(Banco + V(-3, 20, 0), 0),

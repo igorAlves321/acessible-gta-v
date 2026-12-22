@@ -37,6 +37,17 @@ namespace GtaAcessivel
         private static readonly Regex OrdemDeAtirar =
             new Regex("\\b(atir|(mate|matem|matar|mata)\\b|elimin|destru|derrub|shoot|fire|kill|destroy|dispar)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
+        private static readonly Regex OrdemDeProteger =
+            new Regex("~INPUT_COVER~|\\b(proteja|prote[cç]|cubra-se|take cover|get (in|to|into) cover|c[uú]br[ea]te)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
+        // A ajuda "Pressione RB de novo para sair da cobertura" traz o mesmo botão.
+        private static readonly Regex OrdemDeSairDaProtecao =
+            new Regex("\\b(sair|saia|leave|exit|salir)\\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
+        /// <summary>O texto manda se proteger: pelo verbo ou pelo botão da proteção.</summary>
+        public static bool MandaProteger(string cru) =>
+            OrdemDeProteger.IsMatch(cru ?? "") && !OrdemDeSairDaProtecao.IsMatch(cru);
+
         /// <summary>O objetivo manda mirar e não fala em atirar.</summary>
         public static bool MandaSoMirar(string cru)
         {
@@ -66,15 +77,13 @@ namespace GtaAcessivel
         }
 
         /// <summary>
-        /// Sem códigos, pronto pra falar. Cada botão vira a tecla que está nele ("Aperte E"),
-        /// ou "(uma tecla)" no controle e quando o jogo não diz qual. Pode voltar vazio.
+        /// Sem códigos, pronto pra falar. Cada botão vira a tecla que está nele ("Aperte E")
+        /// ou, no controle, o botão ("Aperte RB"); "(uma tecla)" quando o mod não sabe qual. Pode voltar vazio.
         /// </summary>
         public static string Limpar(string cru)
         {
-            // No controle o jogo dá o código do botão, e o mod só conhece os do teclado e do mouse.
-            bool noTeclado = ControlesDoJogador.NoTecladoEMouse();
             string comTeclas = Botao.Replace(cru, botao =>
-                " " + ((noTeclado ? TeclaDoJogo.DoBotaoNoTexto(botao.Groups[1].Value) : null) ?? Texto.De("(uma tecla)")) + " ");
+                " " + (TeclaDoJogo.DoBotaoNoTexto(botao.Groups[1].Value) ?? Texto.De("(uma tecla)")) + " ");
             return Espacos.Replace(Codigo.Replace(Quebra.Replace(comTeclas, " "), ""), " ").Trim();
         }
     }

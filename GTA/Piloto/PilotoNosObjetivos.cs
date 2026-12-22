@@ -37,11 +37,24 @@ namespace GtaAcessivel
             }
         }
 
+        /// <summary>Mandar andar agora tiraria o jogador da posição de tiro. Com outro destino marcado, é ele quem sabe.</summary>
+        private bool ObjetivoEhMirar() =>
+            Game.IsMissionActive && !EstaSeguindoAlvo && !Game.IsWaypointActive && !Game.Player.Character.IsInVehicle()
+            && _textoDoObjetivo != null && (_objetivoSoMirar || _objetivoDeAtirar)
+            && MarcadoresDaCor(CorDoObjetivo.Vermelho).Count > 0;
+
         /// <summary>O objetivo mudou: se o piloto levou até o anterior, leva até este também.</summary>
         private void ContinuarProObjetivo(Blip alvo)
         {
-            if (!VaiContinuarProObjetivo() || _pilotoLigado)
+            if (!VaiContinuarProObjetivo())
                 return;
+
+            if (_pilotoLigado)
+            {
+                // Primeiro a proteção: o objetivo novo vem depois dela.
+                _seguirDepoisDaProtecao |= IndoPraProtecao;
+                return;
+            }
 
             if (Geometria.Distancia2D(Game.Player.Character.Position, alvo.Position) > LongePraContinuarM)
                 LigarPiloto();
@@ -61,8 +74,17 @@ namespace GtaAcessivel
         /// <summary>O objetivo agora é mirar ou atirar: andando sozinho, o personagem atrapalha.</summary>
         private void PararPilotoPraMirar()
         {
+            // Na proteção também dá pra mirar, então ele termina de chegar nela.
+            if (IndoPraProtecao)
+            {
+                _seguirDepoisDaProtecao = false;
+                return;
+            }
+
             if (_jeitoDoPiloto is PilotoAPe)
-                DesligarPiloto(new FimDoPiloto(Texto.De("O piloto parou pra você mirar.")), false);
+                DesligarPiloto(new FimDoPiloto(_pilotoEsperaObjetivo && _config.Combate.MirarNoPiloto
+                    ? Texto.De("O piloto parou.") + " " + QuemMiraEQuemAtira()
+                    : Texto.De("O piloto parou pra você mirar.")), false);
         }
 
         /// <summary>O lugar exato conta: marcador de missão tem que ser pisado, e pode estar dentro de um prédio.</summary>

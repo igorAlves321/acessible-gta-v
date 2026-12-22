@@ -30,6 +30,18 @@ namespace GtaAcessivel
         /// </summary>
         public bool TravarNoAlvoDaMissao { get; set; } = true;
 
+        /// <summary>Em missão, o tiro não sai com um amigo na mira: matar ele falha a missão.</summary>
+        public bool NaoAtirarEmAmigo { get; set; } = true;
+
+        /// <summary>Quando a missão manda se proteger, ir até o ponto e encostar sem o jogador pedir.</summary>
+        public bool ProtegerSozinho { get; set; } = true;
+
+        /// <summary>Com o piloto a pé ligado, a mira vai sozinha pros inimigos, e o jogador só atira.</summary>
+        public bool MirarNoPiloto { get; set; } = true;
+
+        /// <summary>Com o piloto a pé ligado, ele vai sozinho pra proteção mais perto na luta.</summary>
+        public bool ProtegerNoPiloto { get; set; } = true;
+
         /// <summary>No que a mira presa segura: "Pessoas" (inimigos), "Veiculos" (com inimigo dentro ou marcados de vermelho) ou "Objetos" (marcados pela missão).</summary>
         [JsonConverter(typeof(StringEnumConverter))]
         public AlvoDaMira AlvoDaMira { get; set; } = AlvoDaMira.Pessoas;

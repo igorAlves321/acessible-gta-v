@@ -10,7 +10,9 @@ namespace GtaAcessivel
     {
         private MenuFalado CriarMenuDeComandos() => new MenuFalado("Comandos",
             // Primeiro: no controle, é o que mais se usa em missão, e fica a um A do atalho.
-            ItemDeMenu.Comando("Piloto automático", AlternarPilotoAutomatico, () => TextoDeEstado.LigadoOuDesligado(_pilotoLigado)),
+            ItemDeMenu.Comando("Piloto automático", AlternarPilotoAutomatico,
+                () => TextoDeEstado.LigadoOuDesligado(_pilotoLigado || _seguirDepoisDaProtecao || (PilotoNaEspera && ObjetivoEhMirar()))),
+            ItemDeMenu.Comando("Se proteger", SeProteger),
             ItemDeMenu.Comando("Onde estou", FalarLocalizacao),
             ItemDeMenu.Comando("O que tem em volta", () => FalarEmVolta(Relogio.Agora)),
             ItemDeMenu.Comando("O que tem à frente", () => FalarOQueTemAFrente(Relogio.Agora)),

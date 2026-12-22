@@ -20,7 +20,9 @@ namespace GtaAcessivel
         /// <summary>No ar, o segundo aperto da tecla vale até esse tempo depois do primeiro.</summary>
         private const int TempoPraConfirmarMs = 6000;
 
-        private readonly JeitoDeIr[] _jeitosDeIr =
+        private readonly JeitoDeIr[] _jeitosDeIr;
+
+        private JeitoDeIr[] CriarJeitosDeIr() => new JeitoDeIr[]
         {
             // Vem antes do carro comum: com um alvo andando, ir pro waypoint é ir pra onde ele já não está.
             new PilotoDePerseguicao(CarroDoMarcadorSeguido),
@@ -28,7 +30,7 @@ namespace GtaAcessivel
             new PilotoDeCarro(EstiloDoPiloto.Corrida, SeguindoMarcador),
             new PilotoDeCarro(EstiloDoPiloto.Agil, SeguindoMarcador),
             new PilotoDeCarro(EstiloDoPiloto.Jogador, SeguindoMarcador),
-            new PilotoAPe(DestinoEhExato),
+            new PilotoAPe(DestinoEhExato, CriarCombateDoPiloto()),
             new PilotoDeHelicoptero(),
             new PilotoDeAviao(_pistas, soPousar: false),
             new PilotoDeBarco(),
@@ -53,8 +55,28 @@ namespace GtaAcessivel
 
             if (_pilotoLigado)
                 PedirPraDesligarPiloto();
+            else if (_seguirDepoisDaProtecao)
+                SoltarPilotoNaProtecao();
             else
             {
+                if (ObjetivoEhMirar())
+                {
+                    if (_config.Combate.MirarNoPiloto)
+                    {
+                        AlternarMiraDoPiloto();
+                        return;
+                    }
+
+                    Fala.Pedir(Texto.De("O objetivo agora é mirar, não andar. {0}", _textoDoObjetivo));
+                    return;
+                }
+
+                if (_missaoPedeProtecao && PertoDoPontoDeProtecao())
+                {
+                    Encostar();
+                    return;
+                }
+
                 SeguirObjetivoSePreciso();
                 LigarPiloto();
                 _pilotoEsperaObjetivo = _pilotoLigado && Game.IsMissionActive;
@@ -85,9 +107,10 @@ namespace GtaAcessivel
         /// Dá a direção ao jeito escolhido, se ele aceitar. Se outro jeito estava
         /// ligado, este toma o lugar dele; se recusar, o de antes continua.
         /// </summary>
-        private void LigarPilotoCom(JeitoDeIr jeito, Ped jogador, Vehicle veiculo)
+        /// <param name="lugar">Pra onde ir quando não é o destino do mapa.</param>
+        private void LigarPilotoCom(JeitoDeIr jeito, Ped jogador, Vehicle veiculo, Vector3? lugar = null)
         {
-            Vector3? destino = LerDestino();
+            Vector3? destino = lugar ?? LerDestino();
             jeito.Preparar(jogador, veiculo);
             string recusa = MotivoDoJogo(jogador) != null
                 ? Texto.De("Agora não dá pra ligar o piloto automático.")
@@ -121,6 +144,8 @@ namespace GtaAcessivel
             }
 
             _pilotoEsperaObjetivo = false;
+            _protegerAoChegar = false;
+            _seguirDepoisDaProtecao = false;
             DesligarPiloto(new FimDoPiloto(Texto.De("Piloto automático desligado. Você está no controle."),
                 PrioridadeDaFala.Informativa), false);
         }
@@ -166,6 +191,7 @@ namespace GtaAcessivel
                 {
                     // Só a tecla do jogador para o piloto aqui: ele quis assumir o controle.
                     _pilotoEsperaObjetivo = false;
+                    _seguirDepoisDaProtecao = false;
                     DesligarPiloto(fim, false);
                 }
                 else if (_checagemDoPiloto.Passou(Game.GameTime))
@@ -193,8 +219,16 @@ namespace GtaAcessivel
                 return;
 
             FimDoPiloto fim = _jeitoDoPiloto.Conferir();
-            if (fim != null)
-                DesligarPiloto(fim, false);
+            if (fim == null)
+                return;
+
+            bool aPe = _jeitoDoPiloto is PilotoAPe;
+            bool iaPraProtecao = IndoPraProtecao;
+            DesligarPiloto(fim, false);
+            if (iaPraProtecao)
+                ChegouNaProtecao();
+            else if (aPe)
+                ProtegerSeChegou();
         }
 
         /// <summary>O jogador mexeu no mapa e o jeito de agora segue o mapa: o piloto já tratou disso.</summary>

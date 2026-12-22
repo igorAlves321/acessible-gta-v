@@ -31,6 +31,7 @@ namespace GtaAcessivel
             CarregarConfiguracao();
             _sondasDeParede = SondasDeParede();
             _recursoPorAcao = LigarAcoes();
+            _jeitosDeIr = CriarJeitosDeIr();
             _partesDoTick = CriarPartesDoTick();
             _menus = CriarMenus();
             Fala.Iniciar(_config.UsarSapiSeNaoHouverLeitor);
@@ -80,6 +81,8 @@ namespace GtaAcessivel
             // Antes dos que desligam controles do jogo.
             new ParteDoTick("no menu pelo controle", TickMenuPeloControle),
             new ParteDoTick("no piloto automático", TickPilotoAutomatico),
+            new ParteDoTick("ao se proteger", TickSeProteger),
+            new ParteDoTick("ao se proteger sozinho", TickProtegerSozinho),
             new ParteDoTick("no bipe do alvo", TickMarcadores),
             new ParteDoTick("ao seguir o destino do mapa", TickDestinoDoMapa),
             new ParteDoTick("no guia de manobra", TickGuiaDeManobra),

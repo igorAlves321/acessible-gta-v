@@ -49,6 +49,7 @@ namespace Simulador
         public bool Cena;
         public bool JogoNoControle;
         public int Procurado;
+        public bool EmCobertura;
         public Vector3? Waypoint;
         public float CameraRelativa;
         public float CameraInclinacao;
@@ -294,6 +295,8 @@ namespace Simulador
 
         private void ControlarJogador(float dt)
         {
+            if (Apertado(Control.MoveUpOnly) || Eu.Tarefa != null) EmCobertura = false;
+
             // Entrar e sair do veículo com F.
             if (_entrandoEm != null && Tempo.Agora >= _entrandoAte)
             {
@@ -523,12 +526,15 @@ namespace Simulador
 
             // O jogador atira: acerta quem está no meio da mira.
             bool armado = Eu.Arma != (uint)WeaponHash.Unarmed;
-            if (!armado || !Apertado(Control.Attack) || Tempo.Agora < _proximoTiro || Eu.Morta || Cena)
+            // Numa tarefa, o gatilho do jogador não faz nada: quem atira é a tarefa.
+            var indo = Eu.Tarefa as IrAPe;
+            bool atira = Eu.Tarefa == null ? Apertado(Control.Attack) && !Desligados.Contains(Control.Attack) : indo != null && indo.Atira;
+            if (!armado || !atira || Tempo.Agora < _proximoTiro || Eu.Morta || Cena)
                 return;
 
             _proximoTiro = Tempo.Agora + 300;
             Tiros++;
-            Coisa acertado = NaMira(3.5f);
+            Coisa acertado = indo?.MiraEm ?? NaMira(3.5f);
             if (acertado == null)
             {
                 Contar("tiro sem acertar ninguém");

@@ -23,7 +23,8 @@ namespace GtaAcessivel
         /// <summary>A cor com que o jogo desenha o marcador, no número dele de cores da tela.</summary>
         public static int CorNaTela(Blip marcador) => Function.Call<int>(Hash.GET_BLIP_HUD_COLOUR, marcador.Handle);
 
-        private static bool EhAmigo(Ped pessoa, Ped eu) =>
+        /// <summary>É do grupo do jogador, ou o jogo diz que gosta dele.</summary>
+        public static bool EhAmigo(Ped pessoa, Ped eu) =>
             pessoa.RelationshipGroup == eu.RelationshipGroup
             || Pessoas.EhCompanheiro(pessoa, eu, Pessoas.GrupoDoJogador());
     }

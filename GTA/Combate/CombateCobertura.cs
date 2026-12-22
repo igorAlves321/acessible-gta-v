@@ -13,6 +13,9 @@ namespace GtaAcessivel
     {
         private const int IntervaloDaCoberturaMs = 2500;
 
+        /// <summary>Com o piloto andando ferido: em 2,5 s ele passaria pela proteção sem ver.</summary>
+        private const int IntervaloDaCoberturaUrgenteMs = 500;
+
         /// <summary>Mais velha que isso, a leitura não serve mais pro menu: o jogador já se mexeu.</summary>
         private const int ValidadeDaCoberturaMs = 5000;
 
@@ -20,6 +23,7 @@ namespace GtaAcessivel
         private const float CoberturaLonge = 12f; // metros
 
         private readonly Intervalo _procuraDeCobertura = new Intervalo(IntervaloDaCoberturaMs);
+        private readonly Intervalo _procuraUrgente = new Intervalo(IntervaloDaCoberturaUrgenteMs);
         private readonly BuscaDeCobertura _buscaDeCobertura = new BuscaDeCobertura();
         private readonly ConfirmacaoDeCobertura _confirmacaoDeCobertura = new ConfirmacaoDeCobertura();
         private readonly VigiaDeCobertura _vigiaDeCobertura = new VigiaDeCobertura();
@@ -63,7 +67,8 @@ namespace GtaAcessivel
                 BiparCoberturaNaVez(agora);
 
             bool buscando = _buscaDeCobertura.Ativa || _confirmacaoDeCobertura.Ativa;
-            if (!buscando && _procuraDeCobertura.Passou(Game.GameTime))
+            if (!buscando && (_procuraDeCobertura.Passou(Game.GameTime)
+                || (PilotoFerido() && _procuraUrgente.Passou(Game.GameTime))))
             {
                 _inimigoDaCobertura = inimigos[0].Position;
                 _buscaDeCobertura.Lancar(Game.Player.Character, _inimigoDaCobertura, agora);
@@ -74,7 +79,7 @@ namespace GtaAcessivel
         private bool PodeProcurarCobertura(List<Ped> inimigos)
         {
             Ped eu = Game.Player.Character;
-            return _config.Combate.AvisarCobertura
+            return (_config.Combate.AvisarCobertura || PilotoUsaProtecao)
                 && EmLuta(inimigos)
                 && !eu.IsInVehicle()
                 && !eu.IsInCover
@@ -102,7 +107,7 @@ namespace GtaAcessivel
             GuardarCobertura(achou, lugar);
 
             // Enquanto as sondas voltavam, o jogador pode ter entrado num carro ou numa cobertura.
-            if (!achou || !PodeProcurarCobertura(inimigos))
+            if (!achou || !_config.Combate.AvisarCobertura || !PodeProcurarCobertura(inimigos))
                 return;
 
             _bipeDaCoberturaDesde = agora;

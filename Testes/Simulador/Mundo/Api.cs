@@ -240,7 +240,7 @@ namespace Simulador
             G("Ped.IsRunning", (s, a) => C(s).Velocidade2D >= 2.5f && C(s).Veiculo == null);
             G("Ped.IsStopped", (s, a) => (C(s).Veiculo ?? C(s)).Velocidade2D < 0.2f);
             G("Ped.IsGettingIntoVehicle", (s, a) => C(s).Tarefa is EntrarNoVeiculo);
-            G("Ped.IsInCover", (s, a) => false);
+            G("Ped.IsInCover", (s, a) => C(s) == M.Eu && M.EmCobertura);
             G("Ped.IsGoingIntoCover", (s, a) => false);
             G("Ped.IsReloading", (s, a) => false);
             G("Ped.IsDucking", (s, a) => false);
@@ -251,7 +251,8 @@ namespace Simulador
             G("Ped.TaskSequenceProgress", (s, a) => -1);
             G("Ped.Weapons", (s, a) => ArmasDe(C(s)));
             G("Ped.Bones", (s, a) => { var b = new PedBoneCollection(__Marca.Valor); b.__Bag["__dono"] = s; return b; });
-            G("Ped.Accuracy", (s, a) => 50);
+            G("Ped.Accuracy", (s, a) => C(s).Pontaria);
+            S("Ped.Accuracy", (s, a) => C(s).Pontaria = Convert.ToInt32(a[0]));
             G("Ped.Money", (s, a) => 0);
             G("Ped.CanBeTargetted", (s, a) => true);
             G("Ped.IsInPoliceVehicle", (s, a) => false);

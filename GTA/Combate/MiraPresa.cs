@@ -57,7 +57,16 @@ namespace GtaAcessivel
         /// <summary>Onde a mira está agora: a escolhida ou, com ela escondida, a de reserva.</summary>
         public ParteDoCorpo ParteMirada => ParteDoCorpo.Todas[_mirada];
 
-        public void Soltar() => Alvo = null;
+        /// <summary>Tem um amigo do jogador colado no alvo: só a cabeça é segura.</summary>
+        public bool SoACabeca { get; private set; }
+
+        public Vector3 PontoMirado => Alvo.Bones[_osso].Position;
+
+        public void Soltar()
+        {
+            Alvo = null;
+            SoACabeca = false;
+        }
 
         /// <summary>
         /// Sobe (-1) ou desce (1) pelo corpo, dando a volta, e a mira já vai pra parte nova.
@@ -76,7 +85,9 @@ namespace GtaAcessivel
 
         /// <summary>Chame a cada frame enquanto o jogador mira: a câmera precisa do ajuste em todos.</summary>
         /// <param name="vemPrimeiro">Quem é escolhido antes dos outros, mesmo mais longe do centro.</param>
-        public MudancaDaMira Atualizar(Ped jogador, IEnumerable<Ped> inimigos, Func<Ped, bool> vemPrimeiro, int agora)
+        /// <param name="temAmigoColado">Se um amigo cobre o corpo do alvo.</param>
+        public MudancaDaMira Atualizar(Ped jogador, IEnumerable<Ped> inimigos, Func<Ped, bool> vemPrimeiro,
+            Func<Ped, bool> temAmigoColado, int agora)
         {
             if (Alvo != null && Alvo.IsDead)
             {
@@ -86,10 +97,20 @@ namespace GtaAcessivel
 
             MudancaDaMira mudanca = MudancaDaMira.Nenhuma;
             if (_checagemDaVisao.Passou(agora))
+            {
+                // A cada checagem: o amigo pode se soltar.
+                if (Alvo != null)
+                    SoACabeca = temAmigoColado(Alvo);
                 mudanca = Alvo == null ? Procurar(jogador, inimigos, vemPrimeiro, agora) : ConferirAlvo(jogador, inimigos, agora);
+                if (mudanca == MudancaDaMira.Prendeu && temAmigoColado(Alvo))
+                {
+                    SoACabeca = true;
+                    AcharParteVisivel(jogador, Alvo);
+                }
+            }
 
             if (Alvo != null)
-                ApontarCamera(jogador, Alvo.Bones[_osso].Position);
+                ApontarCamera(jogador, PontoMirado);
             return mudanca;
         }
 
@@ -138,6 +159,9 @@ namespace GtaAcessivel
         {
             if (!Pessoas.TemLinhaDeVisao(jogador, pessoa))
                 return false;
+
+            if (SoACabeca)
+                return AcharOssoVisivel(jogador, pessoa, ParteDoCorpo.Cabeca);
 
             if (AcharOssoVisivel(jogador, pessoa, _escolhida))
             {

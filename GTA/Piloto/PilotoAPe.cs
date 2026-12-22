@@ -10,13 +10,21 @@ namespace GtaAcessivel
     /// malha só existe perto do jogador, então um caminho longo é feito em trechos:
     /// quando um acaba, o mod pede o próximo.
     /// </summary>
-    internal sealed class PilotoAPe : JeitoDeIr
+    internal class PilotoAPe : JeitoDeIr
     {
         private const string NomeDaTarefa = "SCRIPT_TASK_FOLLOW_NAV_MESH_TO_COORD";
+        private const string NomeDaTarefaMirando = "SCRIPT_TASK_GO_TO_COORD_WHILE_AIMING_AT_ENTITY";
 
-        // Ritmos do jogo: 1 anda, 2 corre.
+        // Ritmos do jogo: 1 anda, 2 corre, 3 corre o mais que pode.
         private const float RitmoAndando = 1f;
         private const float RitmoCorrendo = 2f;
+        private const float RitmoFugindo = 3f;
+
+        /// <summary>Tão perto do destino o jogo começa a frear, andando com a arma apontada.</summary>
+        private const float FreiaMirandoM = 0.5f;
+
+        /// <summary>De 0 a 100. O jogador não mira sozinho aqui, então o tiro dele tem que valer.</summary>
+        private const int PontariaDoPiloto = 90;
 
         private const float RaioDeChegada = 3f;
 
@@ -24,6 +32,7 @@ namespace GtaAcessivel
         private const float RaioNoLugarExato = 1f;
         private const float RaioDaTarefa = 1f;
         private const int SemLimiteDeTempo = -1;
+        private const int SemPontariaGuardada = -1;
 
         /// <summary>Destino fora da malha carregada: vai até onde dá em vez de nem sair do lugar.</summary>
         private const int IrAteOndeDer = 4;
@@ -54,6 +63,11 @@ namespace GtaAcessivel
         private readonly VigiaDeAvanco _avanco = new VigiaDeAvanco(TempoSemChegarMaisPertoMs, AvancoMinimo);
 
         private readonly Func<bool> _destinoEhExato;
+        private readonly CombateDoPiloto _combate;
+        private Ped _alvoDaMira;
+        private bool _atirando;
+        private bool _emPerigo;
+        private int _pontariaDeAntes = SemPontariaGuardada;
         private bool _exato;
         private bool _correndo;
         private Vector3 _waypoint;
@@ -63,12 +77,13 @@ namespace GtaAcessivel
         private bool _soltouOMovimento;
 
         /// <param name="destinoEhExato">Se o destino é um ponto pra pisar em cima, com a altura certa, e não um lugar no mapa.</param>
-        public PilotoAPe(Func<bool> destinoEhExato)
+        public PilotoAPe(Func<bool> destinoEhExato, CombateDoPiloto combate)
         {
             _destinoEhExato = destinoEhExato;
+            _combate = combate;
         }
 
-        private float Ritmo => _correndo ? RitmoCorrendo : RitmoAndando;
+        private float Ritmo => _emPerigo ? RitmoFugindo : _correndo ? RitmoCorrendo : RitmoAndando;
 
         public override bool Serve(Vehicle veiculo) => veiculo == null;
 
@@ -90,7 +105,7 @@ namespace GtaAcessivel
             bool exato = _destinoEhExato();
             if (Geometria.Distancia2D(Jogador.Position, destino.Value) > (exato ? RaioNoLugarExato : RaioDeChegada))
                 return null;
-            return exato ? Texto.De("Você já está no objetivo.") : Texto.De("Você já está no waypoint.");
+            return exato ? Texto.De("Você já está no objetivo. Se nada acontecer, escolha Se proteger no menu Comandos.") : Texto.De("Você já está no waypoint.");
         }
 
         public override void Partir(Vector3? destino)
@@ -98,17 +113,26 @@ namespace GtaAcessivel
             _soltouOMovimento = false;
             Function.Call(Hash.SET_PED_PATH_MAY_ENTER_WATER, Jogador, false);
 
+            _pontariaDeAntes = Jogador.Accuracy;
+            Jogador.Accuracy = PontariaDoPiloto;
+            LerCombate();
             IrPara(destino.Value);
-            string ateLa = AteLa(destino.Value);
+            Fala.Pedir(FalaDaPartida(AteLa(destino.Value)));
+        }
+
+        protected virtual string FalaDaPartida(string ateLa)
+        {
+            bool correndo = _correndo || _emPerigo;
             if (_exato)
             {
-                Fala.Pedir(Texto.De("Andando até o objetivo. {0}. Pra assumir o controle, ande.", ateLa));
-                return;
+                return correndo
+                    ? Texto.De("Correndo até o objetivo. {0}. Pra assumir o controle, ande.", ateLa)
+                    : Texto.De("Andando até o objetivo. {0}. Pra assumir o controle, ande.", ateLa);
             }
 
-            Fala.Pedir(_correndo
+            return correndo
                 ? Texto.De("Correndo até o waypoint. {0}. Pra assumir o controle, ande.", ateLa)
-                : Texto.De("Andando até o waypoint. {0}. Pra assumir o controle, ande.", ateLa));
+                : Texto.De("Andando até o waypoint. {0}. Pra assumir o controle, ande.", ateLa);
         }
 
         public override void IrPara(Vector3 destino)
@@ -150,9 +174,28 @@ namespace GtaAcessivel
             if (!mexendo)
                 _soltouOMovimento = true;
 
-            return mexendo && _soltouOMovimento
-                ? new FimDoPiloto(Texto.De("Piloto desligado. Você está no controle."), PrioridadeDaFala.Informativa)
-                : null;
+            if (mexendo && _soltouOMovimento)
+                return new FimDoPiloto(Texto.De("Piloto desligado. Você está no controle."), PrioridadeDaFala.Informativa);
+
+            // Só manda de novo quando algo muda: a tarefa recomeça a cada vez.
+            if (LerCombate())
+                MandarAndar();
+            return null;
+        }
+
+        /// <summary>Em quem mirar, se atira e se corre. True se algo mudou.</summary>
+        private bool LerCombate()
+        {
+            Ped alvo = _combate.Alvo();
+            bool atirando = alvo != null && _combate.Atirando();
+            bool emPerigo = _combate.EmPerigo();
+            if (alvo == _alvoDaMira && atirando == _atirando && emPerigo == _emPerigo)
+                return false;
+
+            _alvoDaMira = alvo;
+            _atirando = atirando;
+            _emPerigo = emPerigo;
+            return true;
         }
 
         public override FimDoPiloto Conferir()
@@ -193,13 +236,33 @@ namespace GtaAcessivel
             Fala.Pedir(correr ? Texto.De("Correndo.") : Texto.De("Andando."));
         }
 
-        public override bool TarefaAindaEhMinha() => TarefaDoJogo.EstaAtiva(Jogador, NomeDaTarefa);
+        public override bool TarefaAindaEhMinha() => 
+            TarefaDoJogo.EstaAtiva(Jogador, NomeDaTarefa) || TarefaDoJogo.EstaAtiva(Jogador, NomeDaTarefaMirando);
 
-        public override void Encerrar() => Function.Call(Hash.SET_PED_PATH_MAY_ENTER_WATER, Jogador, true);
+        public override void Encerrar()
+        {
+            Function.Call(Hash.SET_PED_PATH_MAY_ENTER_WATER, Jogador, true);
+            _alvoDaMira = null;
+            _atirando = _emPerigo = false;
+            if (_pontariaDeAntes == SemPontariaGuardada)
+                return;
+
+            Jogador.Accuracy = _pontariaDeAntes;
+            _pontariaDeAntes = SemPontariaGuardada;
+        }
 
         private void MandarAndar()
         {
             _mandadoEm = Game.GameTime;
+            if (_alvoDaMira != null)
+            {
+                // Mirando não dá pra correr o mais que pode: o passo mais rápido é o de correr.
+                Function.Call(Hash.TASK_GO_TO_COORD_WHILE_AIMING_AT_ENTITY, Jogador, _alvo.X, _alvo.Y, _alvo.Z,
+                    _alvoDaMira, RitmoCorrendo, _atirando, RaioDaTarefa, FreiaMirandoM, true, IrAteOndeDer, true,
+                    (uint)FiringPattern.FullAuto, SemLimiteDeTempo);
+                return;
+            }
+
             Function.Call(Hash.TASK_FOLLOW_NAV_MESH_TO_COORD, Jogador, _alvo.X, _alvo.Y, _alvo.Z,
                 Ritmo, SemLimiteDeTempo, RaioDaTarefa, IrAteOndeDer, SemDirecaoFinal);
         }
@@ -244,7 +307,7 @@ namespace GtaAcessivel
             return null;
         }
 
-        private FimDoPiloto Chegada()
+        protected virtual FimDoPiloto Chegada()
         {
             bool noWaypoint = Geometria.Distancia2D(Jogador.Position, _waypoint) <= RaioDeChegada * 2f;
             return new FimDoPiloto(noWaypoint
@@ -253,7 +316,7 @@ namespace GtaAcessivel
                     AteLa(_waypoint)));
         }
 
-        private FimDoPiloto SemCaminho()
+        protected virtual FimDoPiloto SemCaminho()
         {
             return new FimDoPiloto(Texto.De("Não achei caminho a pé. Parei. Waypoint a {0}. Você está no controle.",
                 AteLa(_waypoint)));

@@ -61,7 +61,10 @@ namespace GtaAcessivel
         {
             bool objetivo = TextoCruDoJogo.EhObjetivo(cru);
             if (objetivo)
+            {
                 AnotarObjetivo(cru);
+                AnotarOrdemDeProteger(cru);
+            }
             if (objetivo && !Legendas.LerObjetivos)
                 return;
 

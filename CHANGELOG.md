@@ -2,6 +2,15 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Piloto a pé: com inimigo por perto ou levando tiro, ele corre em vez de andar.
+- Piloto a pé: se protege sozinho na luta. Parado, vai pra proteção mais perto; andando, só quando leva tiro e a vida cai de 70%, e depois segue o caminho. Opção "Se proteger sozinho com o piloto", no menu Combate. Configuração nova: `Combate.ProtegerNoPiloto`.
+- Piloto a pé: a mira vai sozinha pros inimigos, andando ou parado, e você só atira. Quando o objetivo é atirar, ligar o piloto liga só a mira. Opção "Mirar sozinho com o piloto", no menu Combate. Configuração nova: `Combate.MirarNoPiloto`.
+- Se proteger sozinho: quando a missão manda se proteger e você fica parado, o mod vai até o ponto amarelo e encosta na proteção, sem abrir menu. Vale também parado no ponto quando a missão não anda e o mod não sabe o objetivo. Andar devolve o controle. Opção "Se proteger sozinho na missão", no menu Combate. Configuração nova: `Combate.ProtegerSozinho`. Item novo "Se proteger" no menu Comandos, que faz isso a qualquer hora. Se você já está no ponto e a missão não anda, o piloto lembra desse item.
+- Jogando no controle, as ajudas do jogo dizem o botão: "Pressione RB para se proteger", em vez de "uma tecla". Vale também pra entrar no carro, mirar, atirar e os menus de loja.
+- Em missão, o tiro não sai com um amigo na mira (o Michael no Prólogo, seguro pelo segurança). O mod diz "Amigo. Michael, 4 metros." e, se você apertar pra atirar, "Michael está na mira. Segurei o tiro." Opção "Não atirar em amigo na missão", no menu Combate. Configuração nova: `Combate.NaoAtirarEmAmigo`.
+- Quando o alvo usa um amigo de escudo, a mira presa vai na cabeça dele em vez do peito.
+- A mira presa também liga quando a própria missão põe você mirando. Se a câmera não obedecer, o mod diz pra que lado mexer: "Mire mais pra direita."
+- Quando o objetivo é mirar ou matar, ligar o piloto não tira mais você do lugar: ele repete o objetivo.
 - Piloto automático que segue os objetivos: em missão, ligue uma vez e pronto. Ele acha o marcador do objetivo sozinho, para ao chegar e continua quando o objetivo muda, a pé ou de carro. Quando é hora de mirar, ele para. Andar, desligar ou o fim da missão encerram. Opção nova "Continuar no próximo objetivo", no menu Piloto. Configuração nova: `Direcao.PilotoSegueObjetivos`.
 - Em missão, o bipe e o destino passam pro objetivo novo mesmo se você tinha escolhido outro marcador.
 - Marcou um lugar no mapa do jogo, o bipe já guia até ele quando você fecha o mapa, e o piloto vai pra lá. Em cima de um marcador, ele segue o próprio marcador. Em missão, com o bipe no objetivo, ele continua no objetivo.

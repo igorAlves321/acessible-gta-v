@@ -31,6 +31,7 @@ namespace Simulador
         public bool Visivel = true;
         public int Vida = 200;
         public int VidaMaxima = 200;
+        public int Pontaria = 50;
         public int Colete;
         public bool Morta => Vida <= 0;
         public bool DaMissao;
@@ -105,6 +106,8 @@ namespace Simulador
         public Vector3 Alvo;
         public float Velocidade = 5f;
         public float Chegada = 1f;
+        public Coisa MiraEm;
+        public bool Atira;
     }
 
     /// <summary>Dirigir até um ponto, ou vagar se Alvo é nulo.</summary>

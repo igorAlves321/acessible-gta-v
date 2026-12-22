@@ -76,7 +76,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Só acreditar num valor novo (rua, zona) que dura N ms | `MudancaEstavel<T>` |
 | Avisar uma vez quando uma fração (vida, dano) cai de faixa | `FaixasDeDano` |
 | Ignorar tecla segurada | `FiltroDeRepeticao` |
-| O nome da tecla que está num controle do jogo agora ("E", "Shift esquerdo") | `TeclaDoJogo` |
+| O nome da tecla ou do botão do controle que faz uma ação do jogo agora ("E", "Shift esquerdo", "RB") | `TeclaDoJogo` |
 | Saber se o jogador mexeu pra andar | `ControlesDoJogador.MexeuPraAndar` |
 | Vibrar o controle, e saber se o jogador está no controle ou no teclado | `VibracaoDoControle`, `ControlesDoJogador.NoTecladoEMouse` |
 | Menu só na fala, com valor lido na hora | `MenuFalado` (menu novo é uma linha em `CriarMenus`) |

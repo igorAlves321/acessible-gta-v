@@ -35,6 +35,7 @@ namespace GtaAcessivel
                 _objetivoAlcancado = null;
                 _textoDoObjetivo = null;
                 _pilotoEsperaObjetivo = false;
+                EsquecerOrdemDeProteger();
                 return;
             }
 

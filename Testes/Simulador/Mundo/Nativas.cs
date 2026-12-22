@@ -135,12 +135,21 @@ namespace Simulador
             N(Hash.GET_CURRENT_PED_VEHICLE_WEAPON, a => { Saida(a[1], 0); return false; });
 
             // Tarefas mandadas por native (o piloto do mod usa estas)
+            N(Hash.TASK_PUT_PED_DIRECTLY_INTO_COVER, a => { if (C(a[0]) == M.Eu) { M.EmCobertura = true; M.Contar("o mod encostou o personagem na proteção"); } return null; });
+            N(Hash.TASK_GO_TO_COORD_WHILE_AIMING_AT_ENTITY, a =>
+            {
+                Coisa c = C(a[0]);
+                bool mirava = (c.Tarefa as IrAPe)?.MiraEm == C(a[4]);
+                c.Tarefa = new IrAPe { Alvo = new Vector3(F(a[1]), F(a[2]), F(a[3])), Velocidade = 4f, Chegada = Math.Max(0.5f, F(a[7])), MiraEm = C(a[4]), Atira = Convert.ToBoolean(a[6]), Nome = "ir a pé mirando em " + C(a[4]) };
+                if (c == M.Eu && !mirava) M.Contar("o mod mandou o personagem: " + c.Tarefa.Nome);
+                return null;
+            });
             N(Hash.TASK_FOLLOW_NAV_MESH_TO_COORD, a =>
             {
                 Coisa c = C(a[0]);
                 var alvo = new Vector3(F(a[1]), F(a[2]), F(a[3]));
                 float vel = F(a[4]);
-                c.Tarefa = new IrAPe { Alvo = alvo, Velocidade = vel >= 2f ? 5f : 1.5f, Chegada = Math.Max(0.5f, a.Length > 6 ? F(a[6]) : 1f), Nome = $"ir a pé até ({alvo.X:0}, {alvo.Y:0})" };
+                c.Tarefa = new IrAPe { Alvo = alvo, Velocidade = vel >= 3f ? 7f : vel >= 2f ? 5f : 1.5f, Chegada = Math.Max(0.5f, a.Length > 6 ? F(a[6]) : 1f), Nome = $"ir a pé até ({alvo.X:0}, {alvo.Y:0})" };
                 if (c == M.Eu) M.Contar("o mod mandou o personagem: " + c.Tarefa.Nome);
                 return null;
             });
