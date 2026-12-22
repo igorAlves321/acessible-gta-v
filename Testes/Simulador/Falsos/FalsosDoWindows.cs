@@ -66,6 +66,22 @@ namespace GtaAcessivel
         public static void PararTodos() { }
     }
 
+    /// <summary>No lugar da voz gravada: o jogador simulado ouve o nome do arquivo, como um som.</summary>
+    public static class VozGravada
+    {
+        public static bool Tocando => false;
+
+        public static bool Tocar(string arquivo, float volume = 1f)
+        {
+            Ouvido.Som("voz gravada " + System.IO.Path.GetFileNameWithoutExtension(arquivo));
+            return true;
+        }
+
+        public static void Pausar() { }
+        public static void Continuar() { }
+        public static void Parar() { }
+    }
+
     /// <summary>Tempo de mentira: anda só quando o simulador manda.</summary>
     public static class Relogio
     {

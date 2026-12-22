@@ -41,10 +41,11 @@ namespace GtaAcessivel
             }
         }
 
-        public void Falou(int indice, TrechoDaCena trecho, int tempoMs)
+        public void Falou(int indice, TrechoDaCena trecho, int tempoMs, bool vozGravada)
         {
+            string como = vozGravada ? " na voz gravada" : " pelo leitor";
             Log.Info("Cena " + _nome + ": trecho " + (indice + 1) + " (previsto aos " + Segundos(trecho.Milissegundo)
-                + ") falado aos " + Segundos(tempoMs) + ".");
+                + ") falado aos " + Segundos(tempoMs) + como + ".");
         }
 
         public void Acabou(int naoFalados)

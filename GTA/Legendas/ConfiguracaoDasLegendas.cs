@@ -1,5 +1,19 @@
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+
 namespace GtaAcessivel
 {
+    /// <summary>Quem fala a audiodescrição das cenas.</summary>
+    [JsonConverter(typeof(StringEnumConverter))]
+    public enum VozDaAudiodescricao
+    {
+        /// <summary>A voz gravada de cada trecho; o trecho sem gravação sai pelo leitor de tela.</summary>
+        Gravada,
+
+        /// <summary>Sempre o leitor de tela.</summary>
+        LeitorDeTela,
+    }
+
     /// <summary>Leitura das legendas do jogo, dentro do gtaAcessivel.json.</summary>
     public class ConfiguracaoDasLegendas
     {
@@ -35,5 +49,8 @@ namespace GtaAcessivel
         /// acontece na imagem, nas pausas das falas. Nelas, a descrição pelos dados do jogo fica quieta.
         /// </summary>
         public bool Audiodescrever { get; set; } = true;
+
+        /// <summary>A audiodescrição sai na voz gravada, quando o trecho tem uma, ou pelo leitor de tela.</summary>
+        public VozDaAudiodescricao VozDaAudiodescricao { get; set; } = VozDaAudiodescricao.Gravada;
     }
 }

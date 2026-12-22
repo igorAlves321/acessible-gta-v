@@ -9,8 +9,10 @@ namespace GtaAcessivel
     /// arquivo do idioma (scripts\GtaAcessivel\cenas\pt.json), fala o que acontece
     /// na imagem, trecho por trecho, no segundo certo da cena e na primeira pausa
     /// das falas dos personagens. Com roteiro, a descrição pelos dados do jogo fica
-    /// quieta, pra não dizer a mesma cena duas vezes. Toda cena, com roteiro ou
-    /// não, deixa no log os tempos dela, pra acertar o arquivo depois.
+    /// quieta, pra não dizer a mesma cena duas vezes. Com a voz gravada escolhida,
+    /// o trecho que tem gravação (cenas\audio\pt\&lt;id&gt;.mp3) toca ela; o que não tem
+    /// sai pelo leitor de tela. Toda cena, com roteiro ou não, deixa no log os
+    /// tempos dela, pra acertar o arquivo depois.
     /// </summary>
     public partial class ModPrincipal
     {
@@ -37,6 +39,7 @@ namespace GtaAcessivel
         private RoteiroDaCena _roteiroAtual;
         private int _proximoTrecho;
         private bool _avisouRoteirosComProblema;
+        private bool _avisouVozGravadaComProblema;
 
         /// <summary>A cena tocando tem audiodescrição escrita, e ela está ligada.</summary>
         private bool CenaTemAudiodescricao => _roteiroAtual != null;
@@ -49,7 +52,14 @@ namespace GtaAcessivel
                 return;
             }
 
-            if (MenuDePausaAberto || !_olharAudiodescricao.Passou(Relogio.Agora))
+            if (MenuDePausaAberto)
+            {
+                VozGravada.Pausar();
+                return;
+            }
+
+            VozGravada.Continuar();
+            if (!_olharAudiodescricao.Passou(Relogio.Agora))
                 return;
 
             int tempo = CenaDoJogo.Tempo;
@@ -101,22 +111,53 @@ namespace GtaAcessivel
             if (tempo < trecho.Milissegundo || (trecho.Parte.HasValue && parte < trecho.Parte.Value))
                 return;
 
-            bool emPausa = !legendaNaTela && !Fala.Ocupada;
+            bool emPausa = !legendaNaTela && !Fala.Ocupada && !VozGravada.Tocando;
             bool pausaBasta = _pausaDasFalas.Durou(emPausa, Relogio.Agora, PausaParaDescreverMs);
             if (!pausaBasta && tempo - trecho.Milissegundo < EsperaMaximaPelaPausaMs)
                 return;
 
-            // Importante: a fala de personagem que vier logo depois espera o trecho acabar.
-            Fala.Pedir(trecho.Texto, PrioridadeDaFala.Importante);
-            _diarioDaCena.Falou(_proximoTrecho, trecho, tempo);
+            bool gravada = TocarVozGravada(trecho);
+            if (!gravada)
+            {
+                // Importante: a fala de personagem que vier logo depois espera o trecho acabar.
+                Fala.Pedir(trecho.Texto, PrioridadeDaFala.Importante);
+            }
+
+            _diarioDaCena.Falou(_proximoTrecho, trecho, tempo, gravada);
             _proximoTrecho++;
             _pausaDasFalas.Zerar();
+        }
+
+        /// <summary>Toca a gravação do trecho, se a voz gravada foi escolhida e ela existe. False: fala pelo leitor.</summary>
+        private bool TocarVozGravada(TrechoDaCena trecho)
+        {
+            if (Legendas.VozDaAudiodescricao != VozDaAudiodescricao.Gravada)
+                return false;
+
+            string arquivo = RoteirosDasCenas.VozGravadaDo(Caminhos.PastaDoMod, _idiomaDosRoteiros, trecho);
+            if (arquivo == null)
+                return false;
+
+            if (VozGravada.Tocar(arquivo))
+                return true;
+
+            // O texto sai pelo leitor; o aviso é uma vez só, pra não repetir a cada trecho.
+            if (!_avisouVozGravadaComProblema)
+            {
+                _avisouVozGravadaComProblema = true;
+                Fala.Pedir(Texto.De("A voz gravada da audiodescrição não tocou. Vou usar o leitor de tela. O log diz o motivo."), PrioridadeDaFala.Critica);
+            }
+
+            return false;
         }
 
         private void EncerrarCena()
         {
             if (!_cenaEmAndamento)
                 return;
+
+            // Cena pulada ou cortada: a descrição dela não pode continuar por cima do jogo.
+            VozGravada.Parar();
 
             int naoFalados = _roteiroAtual == null ? 0 : _roteiroAtual.Trechos.Count - _proximoTrecho;
             _diarioDaCena.Acabou(naoFalados);

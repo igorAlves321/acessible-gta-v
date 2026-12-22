@@ -26,6 +26,13 @@ namespace GtaAcessivel
     /// <summary>Uma frase da audiodescrição e quando ela pode ser dita.</summary>
     public sealed class TrechoDaCena
     {
+        /// <summary>
+        /// Nome do trecho, único no arquivo ("pro_mcs_1_01"). Dá nome à fala gravada
+        /// dele (cenas\audio\pt\pro_mcs_1_01.mp3). Sem ele, o trecho é só falado pelo leitor.
+        /// </summary>
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
         /// <summary>Segundos desde o começo da cena. A frase sai na primeira pausa das falas depois disso.</summary>
         [JsonProperty("segundo")]
         public double Segundo { get; set; }
