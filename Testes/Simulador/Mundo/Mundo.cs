@@ -47,6 +47,9 @@ namespace Simulador
         public bool MissaoAtiva;
         public bool MusicaDeConclusao;
         public bool Cena;
+        /// <summary>O nome interno da cena tocando (como "pro_mcs_1"), ou nulo se a etapa não diz.</summary>
+        public string NomeDaCena;
+        public int CenaComecouEm;
         public bool JogoNoControle;
         public int Procurado;
         public bool EmCobertura;

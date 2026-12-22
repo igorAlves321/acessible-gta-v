@@ -42,6 +42,7 @@ namespace Simulador
             {
                 Nome = "Cena de abertura",
                 Cena = true,
+                NomeDaCena = "pro_mcs_1",
                 Falas = { "Trevor: Todo mundo no chão!", "Michael: Ninguém se mexe e ninguém se machuca.", "Brad: Vamos logo com isso." },
             },
             new Etapa
@@ -207,6 +208,7 @@ namespace Simulador
             {
                 Nome = "Cena final",
                 Cena = true,
+                NomeDaCena = "pro_mcs_7_concat",
                 Falas = { "Michael: Vai, Trevor!" },
             },
         };

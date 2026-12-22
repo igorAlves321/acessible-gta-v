@@ -149,6 +149,8 @@ namespace Simulador
             _vidaNoComeco = M.Eu.Vida;
             M.LimparMarcadores();
             M.Cena = _etapa.Cena;
+            M.NomeDaCena = _etapa.Cena ? _etapa.NomeDaCena : null;
+            M.CenaComecouEm = Tempo.Agora;
             M.JogoNoControle = _etapa.Cena;
             _diario.Etapa(_etapa.Nome);
             _etapa.AoComecar?.Invoke();

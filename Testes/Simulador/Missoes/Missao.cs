@@ -27,6 +27,9 @@ namespace Simulador
         /// <summary>Uma cena: o jogo no controle, só falas, e passa sozinha.</summary>
         public bool Cena;
 
+        /// <summary>Numa cena, o nome interno dela no jogo, pra audiodescrição do mod reconhecer.</summary>
+        public string NomeDaCena;
+
         public Action AoComecar;
         public Func<bool> Concluida;
 
