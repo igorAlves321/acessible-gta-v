@@ -5,53 +5,92 @@ using GTA.Native;
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Tira de ré o carro que ficou preso numa parede ou num poste. Dar a tarefa de novo só
-    /// empurraria a parede outra vez. Não fala nada: quem usa avisa e, no fim, manda seguir.
+    /// Tira de ré um carro do piloto que empacou numa parede, e vai mudando o jeito
+    /// a cada tentativa no mesmo lugar: ré reta, ré virando pros dois lados e uma ré
+    /// mais longa. Num lugar apertado (uma garagem) a ré reta sozinha não basta, e
+    /// repetir ela sem fim deixava o carro preso falando "dando ré" em loop.
+    /// Fala só na primeira e na segunda tentativa; se nada der certo, desiste.
     /// </summary>
     internal sealed class SaidaDeRe
     {
-        /// <summary>Código da ação de dar ré, reto.</summary>
-        private const int AcaoDeRe = 22;
-        private const int DuracaoMs = 1500;
+        // Ações do TASK_VEHICLE_TEMP_ACTION.
+        private const int ReReta = 22;
+        private const int ReVirandoAEsquerda = 13;
+        private const int ReVirandoADireita = 14;
 
-        /// <summary>Se a ré curta não tirou o carro dali, vai mais longe.</summary>
-        private const int DuracaoLongaMs = 3000;
+        /// <summary>Andou mais que isso desde a última ré: é outro lugar, a conta recomeça.</summary>
+        private const float DistanciaDeOutroLugar = 10f;
 
-        private readonly DetectorDeEmpacado _empacado;
-        private readonly Tentativas _tentativas = new Tentativas(int.MaxValue);
-        private int _ate;
+        private const int TentativasNoMesmoLugar = 4;
 
-        /// <param name="empacadoMs">Quanto tempo no mesmo lugar conta como preso.</param>
-        /// <param name="raioDoMesmoLugar">Em metros.</param>
-        public SaidaDeRe(int empacadoMs, float raioDoMesmoLugar)
+        private Vector3 _lugar;
+        private int _feitas;
+
+        /// <summary>Até quando a ré em andamento dura (Game.GameTime).</summary>
+        public int Ate { get; private set; }
+
+        public bool DandoRe(int agora) => agora < Ate;
+
+        public void Reiniciar(Vector3 aqui)
         {
-            _empacado = new DetectorDeEmpacado(empacadoMs, raioDoMesmoLugar);
+            _lugar = aqui;
+            _feitas = 0;
+            Ate = 0;
         }
 
-        public bool EmAndamento(int agora) => agora < _ate;
-
-        public void Reiniciar(Vector3 aqui, int agora)
+        /// <summary>
+        /// Começa a próxima ré. False quando todas as tentativas neste lugar já foram
+        /// gastas: aí o piloto deve devolver o controle.
+        /// </summary>
+        /// <param name="alvo">Pra onde o carro quer ir: a ré virando aponta o nariz pra lá.</param>
+        /// <param name="quem">Nome do piloto, só pro log.</param>
+        public bool Tentar(Ped motorista, Vehicle carro, Vector3 alvo, int agora, string quem)
         {
-            _ate = 0;
-            _tentativas.Reiniciar(aqui);
-            _empacado.Reiniciar(aqui, agora);
-        }
+            if (Geometria.Distancia2D(carro.Position, _lugar) > DistanciaDeOutroLugar)
+            {
+                _lugar = carro.Position;
+                _feitas = 0;
+            }
 
-        /// <summary>Parado aqui não é preso: começa a contar de agora.</summary>
-        public void Desculpar(Vector3 aqui, int agora) => _empacado.Reiniciar(aqui, agora);
-
-        /// <summary>Preso há tempo bastante: começa a ré. A tarefa de dirigir que ele tinha acaba.</summary>
-        public bool Tentar(Ped motorista, Vehicle veiculo, int agora)
-        {
-            if (!_empacado.Empacou(veiculo.Position, agora))
+            _feitas++;
+            if (_feitas > TentativasNoMesmoLugar)
+            {
+                Log.Info(quem + ": carro preso, " + TentativasNoMesmoLugar + " rés sem sair do lugar. Desistindo.");
                 return false;
+            }
 
-            _tentativas.PodeTentar(veiculo.Position);
-            int duracao = _tentativas.Repetindo ? DuracaoLongaMs : DuracaoMs;
-            _ate = agora + duracao;
-            _empacado.Reiniciar(veiculo.Position, _ate);
-            Function.Call(Hash.TASK_VEHICLE_TEMP_ACTION, motorista, veiculo, AcaoDeRe, duracao);
+            // De ré, a traseira vai pro lado do volante e o nariz pro outro.
+            Vector3 frente = Geometria.DirecaoNoChao(carro.ForwardVector);
+            Vector3 praOAlvo = Geometria.DirecaoNoChao(alvo - carro.Position);
+            bool alvoADireita = Geometria.GrausPraDireita(frente, praOAlvo) >= 0f;
+            int virandoProAlvo = alvoADireita ? ReVirandoAEsquerda : ReVirandoADireita;
+            int virandoAoContrario = alvoADireita ? ReVirandoADireita : ReVirandoAEsquerda;
+
+            int acao;
+            int duracao;
+            switch (_feitas)
+            {
+                case 1: acao = ReReta; duracao = 2000; break;
+                case 2: acao = virandoProAlvo; duracao = 2500; break;
+                case 3: acao = virandoAoContrario; duracao = 2500; break;
+                default: acao = ReReta; duracao = 3500; break;
+            }
+
+            Ate = agora + duracao;
+            Function.Call(Hash.TASK_VEHICLE_TEMP_ACTION, motorista, carro, acao, duracao);
+            Log.Info(quem + ": carro preso, ré " + _feitas + " de " + TentativasNoMesmoLugar
+                + " (ação " + acao + ", " + duracao + " ms).");
+
+            if (_feitas == 1)
+                Fala.Pedir(Texto.De("Preso. Dando ré."));
+            else if (_feitas == 2)
+                Fala.Pedir(Texto.De("Ainda preso. Dando ré virando."));
+
             return true;
         }
+
+        /// <summary>O que falar ao desistir.</summary>
+        public static FimDoPiloto Desistir() =>
+            new FimDoPiloto(Texto.De("Não consegui sair daqui de ré. Você está no controle."));
     }
 }

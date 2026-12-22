@@ -1422,6 +1422,10 @@ O carro que eu seguia sumiu. Você está no controle.=El coche que seguía desap
 O motorista que eu seguia desceu do carro, a {0}. Você está no controle.=El conductor que seguía bajó del coche, a {0}. Tienes el control.
 Preso. Dando ré.=Atascado. Dando marcha atrás.
 
+# Piloto/SaidaDeRe
+Ainda preso. Dando ré virando.=Sigo atascado. Dando marcha atrás girando.
+Não consegui sair daqui de ré. Você está no controle.=No pude salir de aquí en marcha atrás. Tienes el control.
+
 # Piloto/PosicaoNaPerseguicao
 Ele está escapando. {0}.=Se está escapando. {0}.
 Alcançando. {0}.=Alcanzando. {0}.

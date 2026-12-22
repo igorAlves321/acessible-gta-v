@@ -45,6 +45,9 @@ namespace GtaAcessivel
         /// <summary>A fuga acabou: volta pra viagem, se tinha uma, ou devolve o carro ao jogador.</summary>
         private void DepoisDaFuga(PilotoDeFuga fuga)
         {
+            if (fuga.FicouPreso)
+                return;
+
             if (fuga.InterrompeuViagem || LerDestino() != null)
                 LigarPiloto();
             else

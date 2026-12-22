@@ -46,7 +46,8 @@ namespace GtaAcessivel
         private readonly EstiloDoPiloto _estilo;
         private readonly bool _noLimite;
         private readonly RitmoDoPiloto _ritmo = new RitmoDoPiloto(NaEsquinaMs);
-        private readonly SaidaDeRe _re = new SaidaDeRe(PresoMs, RaioDePreso);
+        private readonly DetectorDeEmpacado _empacado = new DetectorDeEmpacado(PresoMs, RaioDePreso);
+        private readonly SaidaDeRe _re = new SaidaDeRe();
         private bool _saindoDeRe;
         private readonly Func<bool> _destinoEhMarcador;
         private readonly RotaDeCarro _rota;
@@ -85,7 +86,8 @@ namespace GtaAcessivel
             {
                 ComecarNoLimite(RitmoDoPiloto.LimiteDoCarroKmh(Veiculo));
                 _ritmo.Reiniciar();
-                _re.Reiniciar(Veiculo.Position, Game.GameTime);
+                _empacado.Reiniciar(Veiculo.Position, Game.GameTime);
+                _re.Reiniciar(Veiculo.Position);
             }
             if (EstilosDoPiloto.DirigeComoJogador(_estilo))
                 RotaDeCarro.PrepararJogador(Jogador);
@@ -133,10 +135,12 @@ namespace GtaAcessivel
         }
 
         /// <summary>Bateu e ficou: dá ré e depois retoma a viagem. True enquanto cuida disso.</summary>
-        private bool SaindoDeRe()
+        /// <param name="desistiu">Nenhuma ré tirou o carro dali.</param>
+        private bool SaindoDeRe(out bool desistiu)
         {
+            desistiu = false;
             int agora = Game.GameTime;
-            if (!_noLimite || _encostando || _re.EmAndamento(agora))
+            if (!_noLimite || _encostando || _re.DandoRe(agora))
                 return _saindoDeRe;
 
             if (_saindoDeRe)
@@ -151,12 +155,13 @@ namespace GtaAcessivel
 
             // Chegando, parar é o certo.
             if (_destino != null && _rota.DistanciaQueFalta <= RaioDeChegada)
-                _re.Desculpar(Veiculo.Position, agora);
-            else if (_re.Tentar(Jogador, Veiculo, agora))
+                _empacado.Reiniciar(Veiculo.Position, agora);
+            else if (_empacado.Empacou(Veiculo.Position, agora))
             {
-                _saindoDeRe = true;
-                Log.Info("Piloto: carro preso, dando ré.");
-                Fala.Pedir(Texto.De("Preso. Dando ré."));
+                Vector3 antes = Veiculo.Position;
+                desistiu = !_re.Tentar(Jogador, Veiculo, _destino ?? antes + Veiculo.ForwardVector, agora, "Piloto");
+                _saindoDeRe = !desistiu;
+                _empacado.Reiniciar(antes, _re.Ate);
             }
 
             return _saindoDeRe;
@@ -164,8 +169,10 @@ namespace GtaAcessivel
 
         public override FimDoPiloto Conferir()
         {
-            if (SaindoDeRe())
+            if (SaindoDeRe(out bool desistiu))
                 return null;
+            if (desistiu)
+                return SaidaDeRe.Desistir();
             if (_destino == null)
                 return null;
             if (_encostando)

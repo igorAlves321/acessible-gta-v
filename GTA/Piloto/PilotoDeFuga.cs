@@ -38,7 +38,8 @@ namespace GtaAcessivel
         private readonly RotaDeCarro _rota = new RotaDeCarro(DistanciaDeParada, RaioDeChegada, ParadoAteRefazerMs,
             EstilosDoPiloto.Fugindo);
         private readonly RitmoDoPiloto _ritmo = new RitmoDoPiloto(NaEsquinaMs);
-        private readonly SaidaDeRe _re = new SaidaDeRe(PresoMs, RaioDePreso);
+        private readonly DetectorDeEmpacado _empacado = new DetectorDeEmpacado(PresoMs, RaioDePreso);
+        private readonly SaidaDeRe _re = new SaidaDeRe();
         private bool _saindoDeRe;
         private Vector3? _rua;
         private int _escolheuEm;
@@ -53,6 +54,9 @@ namespace GtaAcessivel
 
         public bool InterrompeuViagem { get; }
 
+        /// <summary>O carro ficou preso e nenhuma ré resolveu: ligar o piloto de novo daria no mesmo.</summary>
+        public bool FicouPreso { get; private set; }
+
         protected override string AvisoDeQuebra => Texto.De("O carro quebrou.");
 
         /// <summary>O mapa não manda: o destino do jogador espera a fuga acabar.</summary>
@@ -66,7 +70,8 @@ namespace GtaAcessivel
             _rota.Preparar(Jogador, Veiculo);
             RotaDeCarro.PrepararJogador(Jogador);
             _ritmo.Reiniciar();
-            _re.Reiniciar(Veiculo.Position, Game.GameTime);
+            _empacado.Reiniciar(Veiculo.Position, Game.GameTime);
+            _re.Reiniciar(Veiculo.Position);
             _saindoDeRe = false;
             TrocarDeRua(ContagemDaPolicia.Lugares(Jogador));
             Fala.Pedir(Texto.De("Fugindo da polícia, {0}.", MenuDoJogador.Procurado()), PrioridadeDaFala.Importante);
@@ -103,12 +108,19 @@ namespace GtaAcessivel
                 return new FimDoPiloto(Texto.De("Parei de fugir."), PrioridadeDaFala.Informativa);
 
             int agora = Game.GameTime;
-            if (_re.EmAndamento(agora))
+            if (_re.DandoRe(agora))
                 return null;
-            if (!_saindoDeRe && _re.Tentar(Jogador, Veiculo, agora))
+            if (!_saindoDeRe && _empacado.Empacou(Veiculo.Position, agora))
             {
+                Vector3 antes = Veiculo.Position;
+                if (!_re.Tentar(Jogador, Veiculo, _rua ?? antes + Veiculo.ForwardVector, agora, "Fuga"))
+                {
+                    FicouPreso = true;
+                    return SaidaDeRe.Desistir();
+                }
+
                 _saindoDeRe = true;
-                Fala.Pedir(Texto.De("Preso. Dando ré."));
+                _empacado.Reiniciar(antes, _re.Ate);
                 return null;
             }
 

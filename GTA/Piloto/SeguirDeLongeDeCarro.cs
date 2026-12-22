@@ -1,7 +1,6 @@
 using System;
 using GTA;
 using GTA.Math;
-using GTA.Native;
 
 namespace GtaAcessivel
 {
@@ -35,19 +34,17 @@ namespace GtaAcessivel
         private const int IntervaloDoRegistroMs = 5000;
         private const int TempoSemMotoristaMs = 2000;
 
-        // Preso numa parede com o alvo longe: ré curta, como o piloto de perseguição.
+        // Preso numa parede com o alvo longe: sai de ré, como o piloto de perseguição.
         private const int TempoEmpacadoMs = 3000;
         private const float RaioDoMesmoLugar = 3f;
-        private const int AcaoDeRe = 22;
-        private const int DuracaoDaReMs = 1500;
 
         private readonly Func<Entity> _lerAlvo;
         private readonly DistanciaDeSeguir _distancia = new DistanciaDeSeguir(20f, 60f, 150f, 10f);
         private readonly Persistencia _semMotorista = new Persistencia();
         private readonly DetectorDeEmpacado _empacado = new DetectorDeEmpacado(TempoEmpacadoMs, RaioDoMesmoLugar);
         private readonly Intervalo _registro = new Intervalo(IntervaloDoRegistroMs);
+        private readonly SaidaDeRe _re = new SaidaDeRe();
         private Vehicle _alvo;
-        private int _deReAte;
 
         /// <param name="lerAlvo">Quem o jogador escolheu com o marcador, ou null.</param>
         public SeguirDeLongeDeCarro(Func<Entity> lerAlvo) : base(minimaKmh: 0, inicialKmh: 0, maximaKmh: 0)
@@ -114,8 +111,8 @@ namespace GtaAcessivel
             if (aviso != null)
                 Fala.Pedir(aviso);
 
-            if (agora >= _deReAte)
-                AcertarMissao(distancia, agora);
+            if (!_re.DandoRe(agora) && !AcertarMissao(distancia, agora))
+                return SaidaDeRe.Desistir();
             if (_registro.Passou(agora))
                 Log.Info("Seguir de longe: alvo a " + distancia.ToString("F0") + " m e " + _alvo.Speed.ToString("F0")
                     + " m/s, pedi " + VelocidadeAgora(distancia).ToString("F0") + " m/s.");
@@ -127,33 +124,35 @@ namespace GtaAcessivel
         private void Seguir(Vehicle alvo)
         {
             _alvo = alvo;
-            _deReAte = 0;
+            _re.Reiniciar(Veiculo.Position);
             _semMotorista.Zerar();
             _distancia.Reiniciar();
             _empacado.Reiniciar(Veiculo.Position, Game.GameTime);
             Mandar();
         }
 
-        private void AcertarMissao(float distancia, int agora)
+        /// <summary>False quando o carro empacou e nenhuma ré tirou ele dali.</summary>
+        private bool AcertarMissao(float distancia, int agora)
         {
             // Parado de propósito, perto do alvo, não é estar preso.
             if (_distancia.PertoDemais(distancia) || Veiculo.Speed > RaioDoMesmoLugar)
                 _empacado.Reiniciar(Veiculo.Position, agora);
             else if (_empacado.Empacou(Veiculo.Position, agora))
             {
-                _deReAte = agora + DuracaoDaReMs;
-                _empacado.Reiniciar(Veiculo.Position, _deReAte);
+                Vector3 antes = Veiculo.Position;
+                if (!_re.Tentar(Jogador, Veiculo, _alvo.Position, agora, "Seguir de longe"))
+                    return false;
+
+                _empacado.Reiniciar(antes, _re.Ate);
                 Missao = VehicleMissionType.None;
-                Function.Call(Hash.TASK_VEHICLE_TEMP_ACTION, Jogador, Veiculo, AcaoDeRe, DuracaoDaReMs);
-                Log.Info("Seguir de longe: carro preso, dando ré.");
-                Fala.Pedir(Texto.De("Preso. Dando ré."));
-                return;
+                return true;
             }
 
             if (TarefaAindaEhMinha())
                 AplicarVelocidade();
             else
                 Mandar();
+            return true;
         }
 
         /// <summary>
