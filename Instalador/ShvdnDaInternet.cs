@@ -7,7 +7,8 @@ using System.Text.RegularExpressions;
 namespace GtaAcessivel.Instalador
 {
     /// <summary>
-    /// Baixa e instala o Script Hook V .NET. A licença dele (zlib) deixa distribuir,
+    /// Baixa e instala o Script Hook V .NET, quando o instalador foi montado sem ele
+    /// (veja ShvdnEmbutido). A licença dele (zlib) deixa distribuir,
     /// mas ele muda a cada atualização do jogo: por isso vem da internet na hora,
     /// da versão nightly mais nova, que é a que acompanha o jogo (a 3.6.0 fecha o
     /// jogo nas versões novas ao recarregar os scripts).

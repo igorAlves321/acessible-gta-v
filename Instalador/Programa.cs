@@ -166,8 +166,7 @@ namespace GtaAcessivel.Instalador
                 Dizer("O Script Hook V .NET já está instalado.");
             else
             {
-                Dizer("Baixando e instalando o Script Hook V .NET. Pode levar um minuto.");
-                string motivo = ShvdnDaInternet.Instalar(pasta);
+                string motivo = InstalarShvdn(pasta);
                 if (motivo == null)
                     Dizer("Script Hook V .NET instalado.");
                 else
@@ -194,6 +193,16 @@ namespace GtaAcessivel.Instalador
                 }
             }
             return tudoCerto;
+        }
+
+        /// <summary>O que vem dentro do instalador; a internet só entra se ele foi montado sem.</summary>
+        private static string InstalarShvdn(string pasta)
+        {
+            if (ShvdnEmbutido.Existe)
+                return ShvdnEmbutido.Instalar(pasta);
+
+            Dizer("Baixando e instalando o Script Hook V .NET. Pode levar um minuto.");
+            return ShvdnDaInternet.Instalar(pasta);
         }
 
         private static void Dizer(string texto) => Console.WriteLine(texto);

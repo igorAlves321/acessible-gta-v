@@ -27,24 +27,8 @@ namespace GtaAcessivel.Instalador
         /// </summary>
         public static string Copiar(string relativo, string pastaDoJogo)
         {
-            string destino = Path.Combine(pastaDoJogo, relativo);
             string nome = Prefixo + relativo.Replace(Path.DirectorySeparatorChar, '/');
-            try
-            {
-                Directory.CreateDirectory(Path.GetDirectoryName(destino));
-                using (Stream origem = Assembly.GetExecutingAssembly().GetManifestResourceStream(nome))
-                using (FileStream arquivo = File.Create(destino))
-                    origem.CopyTo(arquivo);
-                return null;
-            }
-            catch (IOException)
-            {
-                return "o arquivo está em uso. Feche o jogo e o iniciador e rode o instalador de novo.";
-            }
-            catch (UnauthorizedAccessException)
-            {
-                return "sem permissão pra escrever na pasta do jogo.";
-            }
+            return RecursoEmbutido.Copiar(nome, Path.Combine(pastaDoJogo, relativo));
         }
 
         /// <summary>O instalador foi montado sem o Tolk? Sem ele, o mod instalado fica mudo.</summary>

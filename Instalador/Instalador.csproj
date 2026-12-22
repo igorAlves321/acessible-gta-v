@@ -39,6 +39,7 @@
     <PropertyGroup>
       <SaidaDoMod>$(MSBuildThisFileDirectory)..\GTA\bin\$(Configuration)\</SaidaDoMod>
       <SaidaDoIniciador>$(MSBuildThisFileDirectory)..\Iniciador\bin\$(Configuration)\</SaidaDoIniciador>
+      <PastaDoShvdn>$(MSBuildThisFileDirectory)..\RecursosExternos\shvdn\</PastaDoShvdn>
       <PastaDoTolk>$(MSBuildThisFileDirectory)..\RecursosExternos\native\</PastaDoTolk>
     </PropertyGroup>
     <ItemGroup>
@@ -51,6 +52,13 @@
       <EmbeddedResource Include="@(DadosDoMod)" LogicalName="mod/scripts/GtaAcessivel/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
       <EmbeddedResource Include="@(Iniciador);@(Tolk)" LogicalName="mod/%(Filename)%(Extension)" />
     </ItemGroup>
+    <!-- O Script Hook V .NET pode vir junto (licença zlib). O Script Hook V nunca: o autor proíbe. -->
+    <ItemGroup Condition="Exists('$(PastaDoShvdn)ScriptHookVDotNet3.dll')">
+      <Shvdn Include="$(PastaDoShvdn)ScriptHookVDotNet*.*" />
+      <EmbeddedResource Include="@(Shvdn)" LogicalName="shvdn/%(Filename)%(Extension)" />
+    </ItemGroup>
+    <Warning Condition="!Exists('$(PastaDoShvdn)ScriptHookVDotNet3.dll')"
+             Text="Instalador sem o Script Hook V .NET: veja RecursosExternos\shvdn\LEIA-ME.md. Ele vai baixar da internet ao instalar." />
     <Warning Condition="!Exists('$(PastaDoTolk)Tolk.dll')"
              Text="Instalador sem o Tolk: coloque Tolk.dll e nvdaControllerClient64.dll em RecursosExternos\native, senão o mod instalado fica mudo." />
   </Target>

@@ -143,9 +143,9 @@ dotnet build -c Release
 - `Iniciador/`: o `IniciadorGtaAcessivel.exe`, um programa separado do mod que fica na pasta do `GTA5.exe`. Fala ao abrir o jogo (o mod só roda depois que o modo história carrega) e, quando o jogo fecha, explica por voz se foi por causa do Online (lendo a marca acima). Usa os mesmos `GTA/Tolk.cs` e `GTA/Core/Caminhos.cs`.
 - `GTA/Atualizador/`: atualizador de dentro do jogo. `VersoesPublicadas` pergunta ao GitHub a versão mais nova (a etiqueta `vX.Y.Z` com o `GtaAcessivel-vX.Y.Z.zip`), `InstalacaoDoPacote` troca os arquivos com o jogo aberto (o que estiver preso vira `.antigo` e é apagado no próximo carregamento) e `Atualizador.cs` faz o ciclo. Internet e disco rodam numa tarefa à parte: lá, nada de native nem `Fala`; o resultado volta pro tick.
 - `Directory.Build.props`: a versão de todos os programas. Quem muda é o `ferramentas/publicar-versao.ps1`, que também monta o zip e publica a versão no GitHub (textos em `ferramentas/versao/`).
-- `Instalador/`: o `InstaladorGtaAcessivel.exe`, um arquivo só com o mod, o iniciador e o Tolk dentro (recursos embutidos, montados no build a partir das saídas dos outros projetos). Acha a pasta do jogo (`PastaDoJogo`), copia (`ArquivosDoMod`), cria o atalho, baixa o Script Hook V .NET do GitHub (`ShvdnDaInternet`) e ajuda a baixar o Script Hook V do site do autor (`ScriptHookDoSite`: o leia-me dele proíbe redistribuir, então ele nunca vem junto nem é baixado por baixo dos panos). Fala só pelo console, porque o Tolk ainda não está instalado quando ele roda. Pede administrador; `-p:SemAdministrador=true` compila sem isso, pra testar com uma pasta falsa e `--sem-atalho --sem-pausa`.
+- `Instalador/`: o `InstaladorGtaAcessivel.exe`, um arquivo só com o mod, o iniciador e o Tolk dentro (recursos embutidos, montados no build a partir das saídas dos outros projetos). Acha a pasta do jogo (`PastaDoJogo`), copia (`ArquivosDoMod`), cria o atalho, instala o Script Hook V .NET que vem dentro dele (`ShvdnEmbutido`, de `RecursosExternos/shvdn/`; `ShvdnDaInternet` só se foi compilado sem) e ajuda a baixar o Script Hook V do site do autor (`ScriptHookDoSite`: o leia-me dele proíbe redistribuir, então ele nunca vem junto nem é baixado por baixo dos panos). Fala só pelo console, porque o Tolk ainda não está instalado quando ele roda. Pede administrador; `-p:SemAdministrador=true` compila sem isso, pra testar com uma pasta falsa e `--sem-atalho --sem-pausa`.
 - `GTA/scripts/`: dados do mod, copiados pra `scripts\GtaAcessivel\`.
-- `RecursosExternos/native/`: Tolk e clientes de leitor (fora do Git). `RecursosExternos/sons/`: os `.wav`.
+- `RecursosExternos/native/`: Tolk e clientes de leitor (fora do Git). `RecursosExternos/shvdn/`: o Script Hook V .NET do instalador (DLLs fora do Git). `RecursosExternos/sons/`: os `.wav`.
 - `docs/planos/`: um arquivo por plano ou etapa. `CHANGELOG.md`: toda mudança visível entra lá.
 
 ## Convenções
@@ -163,7 +163,7 @@ dotnet build -c Release
 - **Sonda (shape test) se perde** se passar um frame sem `Recolher()`. Lance com intervalo, mas recolha todo frame.
 - **Tick pesado trava o jogo.** Nada de loop grande, leitura de arquivo ou alocação por frame. Use intervalo (só a cada N ms) pra varreduras.
 - **Tolk** é 64 bits e fica na pasta do `GTA5.exe`, não em `scripts`. Sem ele, o mod roda mudo (o log diz).
-- **SHVDN 3.6.0** é o do NuGet e é o alvo. O `ScriptHookVDotNet3.dll` nunca vai junto do mod.
+- **SHVDN 3.6.0** é o do NuGet e é o alvo. O `ScriptHookVDotNet3.dll` nunca vai em `scripts` nem no zip do mod; só o instalador leva ele, pra raiz do jogo.
 - **GTA V Enhanced** não roda Script Hook V. Só Legacy.
 - **Script Hook V** quebra a cada atualização do jogo até sair versão nova. "Parou de falar depois de atualizar o jogo" quase sempre é isso.
 - **NumLock** desligado transforma NumPad0 em Insert: a tecla do mod não dispara.

@@ -41,7 +41,7 @@ Ele fala tudo pelo console, que o leitor de tela lê:
 1. Acha a pasta do GTA V sozinho: a da Steam (em qualquer biblioteca), a do launcher da Rockstar ou a da Epic. Se não achar, pede pra você digitar ou colar a pasta. Se só achar o GTA V Enhanced, avisa que o mod não funciona nele e não instala nada.
 2. Copia o mod, o iniciador e o Tolk pra pasta do jogo, por cima de uma versão antiga. A sua configuração não é apagada.
 3. Cria o atalho "GTA Acessível" na área de trabalho, que abre o jogo pelo iniciador.
-4. Se faltar o Script Hook V .NET, baixa a versão mais nova do GitHub e instala, já com o F11 pra recarregar o mod.
+4. Se faltar o Script Hook V .NET, instala a versão que vem dentro dele, sem precisar de internet, já com o F11 pra recarregar o mod.
 5. Se faltar o Script Hook V, que o autor só deixa baixar pelo site dele, abre a página no navegador. Você aperta Enter no link Download, e quando o download termina ele acha o zip na pasta Downloads e instala sozinho. Se o zip já estiver lá, usa ele direto. Pra pular, volte pro instalador e aperte Enter.
 
 Rodar o instalador de novo é seguro: ele troca o mod pela versão dele e só instala o que falta.
@@ -64,7 +64,7 @@ Precisa do .NET SDK 8 ou mais novo. Compila no Windows e também no Linux.
 dotnet build -c Release
 ```
 
-O resultado fica em `GTA/bin/Release/`. O instalador fica em `Instalador/bin/Release/InstaladorGtaAcessivel.exe`, já com o mod, o iniciador e o Tolk dentro (o Tolk só entra se as DLLs estiverem em `RecursosExternos/native/`; sem elas, o build avisa).
+O resultado fica em `GTA/bin/Release/`. O instalador fica em `Instalador/bin/Release/InstaladorGtaAcessivel.exe`, já com o mod, o iniciador e o Tolk dentro (o Tolk só entra se as DLLs estiverem em `RecursosExternos/native/`; sem elas, o build avisa). O Script Hook V .NET entra do mesmo jeito, de `RecursosExternos/shvdn/`.
 
 Se a pasta `scripts` do seu jogo existir, o build já copia o mod pra lá. O caminho padrão é o da Steam. Se o seu for outro, passe ele assim:
 
@@ -82,7 +82,7 @@ A versão de todos os programas fica no `Directory.Build.props`. Pra publicar um
 powershell -ExecutionPolicy Bypass -File ferramentas\publicar-versao.ps1 -Versao 0.2.0 -Teste
 ```
 
-O script muda a versão, compila, monta o zip em `dist\`, faz o commit e a etiqueta, manda pro GitHub e cria a versão com o instalador e o zip. Sem `-Teste`, ela sai como versão normal. Com `-SoMontar`, só monta os arquivos, sem publicar. Precisa do `gh` logado e do Tolk em `RecursosExternos/native/`. Os textos do leia-me e da página da versão ficam em `ferramentas/versao/`. É essa versão que o atualizador de dentro do mod acha.
+O script muda a versão, compila, monta o zip em `dist\`, faz o commit e a etiqueta, manda pro GitHub e cria a versão com o instalador e o zip. Sem `-Teste`, ela sai como versão normal. Com `-SoMontar`, só monta os arquivos, sem publicar. Precisa do `gh` logado e do Tolk em `RecursosExternos/native/` e do Script Hook V .NET em `RecursosExternos/shvdn/`. Os textos do leia-me e da página da versão ficam em `ferramentas/versao/`. É essa versão que o atualizador de dentro do mod acha.
 
 ## Onde colocar os arquivos
 

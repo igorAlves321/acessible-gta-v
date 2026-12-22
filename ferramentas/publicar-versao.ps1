@@ -9,7 +9,8 @@
     versão sozinho.
 
     Precisa: árvore sem mudanças, main igual à do GitHub, o gh logado, e o
-    Tolk.dll e o nvdaControllerClient64.dll em RecursosExternos\native.
+    Tolk.dll e o nvdaControllerClient64.dll em RecursosExternos\native, e o Script Hook V .NET em
+    RecursosExternos\shvdn.
 
 .EXAMPLE
     .\ferramentas\publicar-versao.ps1 -Versao 0.2.0 -Teste
@@ -46,6 +47,12 @@ $etiqueta = "v$Versao"
 foreach ($dll in 'Tolk.dll', 'nvdaControllerClient64.dll') {
     if (-not (Test-Path "RecursosExternos\native\$dll")) {
         Parar "falta RecursosExternos\native\$dll. Sem ele, o mod publicado fica mudo."
+    }
+}
+
+foreach ($arquivo in 'ScriptHookVDotNet-Loader.asi', 'ScriptHookVDotNet.dll', 'ScriptHookVDotNet2.dll', 'ScriptHookVDotNet3.dll') {
+    if (-not (Test-Path "RecursosExternos\shvdn\$arquivo")) {
+        Parar "falta RecursosExternos\shvdn\$arquivo. Sem ele, o instalador publicado depende da internet."
     }
 }
 

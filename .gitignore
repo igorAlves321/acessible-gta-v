@@ -15,6 +15,10 @@ packages/
 # DLLs do Tolk e dos leitores de tela: cada um coloca as suas (veja RecursosExternos/native/LEIA-ME.md)
 RecursosExternos/native/*.dll
 
+# Script Hook V .NET que vai dentro do instalador (veja RecursosExternos/shvdn/LEIA-ME.md)
+RecursosExternos/shvdn/*.dll
+RecursosExternos/shvdn/*.asi
+
 # Logs
 *.log
 

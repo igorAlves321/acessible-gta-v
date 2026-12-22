@@ -4,7 +4,7 @@ namespace GtaAcessivel.Instalador
 {
     /// <summary>
     /// O que precisa estar na pasta do jogo além do mod: o Script Hook V e o
-    /// Script Hook V .NET. Só confere; quem instala são ScriptHookDoSite e ShvdnDaInternet.
+    /// Script Hook V .NET. Só confere; quem instala são ScriptHookDoSite e ShvdnEmbutido.
     /// </summary>
     internal static class Requisitos
     {
