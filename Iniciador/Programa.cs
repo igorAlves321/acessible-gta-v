@@ -31,7 +31,9 @@ namespace GtaAcessivel.Iniciador
                 }
 
                 DateTime inicio = DateTime.Now;
-                Falar(Texto.De("Abrindo o GTA V. A fala do mod começa quando o modo história terminar de carregar. Escolha sempre o modo história."));
+                Falar(TelaInicialDoJogo.Pular()
+                    ? Texto.De("Abrindo o GTA V direto no modo história. Não aperte nada, a fala do mod começa quando ele terminar de carregar.")
+                    : Texto.De("Abrindo o GTA V. A fala do mod começa quando o modo história terminar de carregar. Escolha sempre o modo história."));
 
                 if (!AbrirJogo())
                 {
