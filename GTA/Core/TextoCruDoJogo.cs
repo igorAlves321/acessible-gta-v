@@ -46,6 +46,11 @@ namespace GtaAcessivel
                 + "chase|catch|race|run\\b|escape|flee|get away|lose (the|them|him|her)\\b|hurry|quick|before|beat|outrun|"
                 + "carrera|huy|alcanza|pierde|date prisa)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
+        // "Despiste a polícia", "Lose the cops", "Pierde a la policía".
+        private static readonly Regex OrdemDeDespistar =
+            new Regex("\\b(despist|perca|fuj|fug|escap|livre-se|lose|evade|flee|get away|pierde|huy)\\w*\\b.*\\b(pol[ií]ci|tiras|cops|police|law|wanted)",
+                RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
         private static readonly Regex OrdemDeProteger =
             new Regex("~INPUT_COVER~|\\b(proteja|prote[cç]|cubra-se|take cover|get (in|to|into) cover|c[uú]br[ea]te)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
@@ -63,6 +68,8 @@ namespace GtaAcessivel
             string texto = Limpar(cru);
             return OrdemDeMirar.IsMatch(texto) && !OrdemDeAtirar.IsMatch(texto);
         }
+
+        public static bool MandaDespistarAPolicia(string cru) => OrdemDeDespistar.IsMatch(Limpar(cru));
 
         public static bool MandaSeguir(string cru) => OrdemDeSeguir.IsMatch(Limpar(cru));
 

@@ -30,12 +30,15 @@ namespace GtaAcessivel
         private readonly Intervalo _entreTonsDeChao = new Intervalo(IntervaloEntreTonsDeChaoMs);
         private int _semRespostaDesde;
         private bool _avisouChaoSemResposta;
+        private bool _avisaQueda;
+        private bool _avisaAgua;
 
         private void TickAvisoDeChao()
         {
             Ped eu = Game.Player.Character;
-            bool ligado = _config.Arredores.AvisarQueda || _config.Arredores.AvisarAgua;
-            if (!ligado || !EstaAndandoNoChao(eu))
+            _avisaQueda = AvisoToca(AvisoCalavel.Queda, _config.Arredores.AvisarQueda);
+            _avisaAgua = AvisoToca(AvisoCalavel.Agua, _config.Arredores.AvisarAgua);
+            if ((!_avisaQueda && !_avisaAgua) || !EstaAndandoNoChao(eu))
             {
                 PararAvisoDeChao();
                 return;
@@ -93,7 +96,7 @@ namespace GtaAcessivel
         private void AvisarPerigoNoChao(PerigoNoChao perigo, Ped eu)
         {
             bool ehAgua = perigo.Tipo == TipoDePerigo.Agua;
-            if (!(ehAgua ? _config.Arredores.AvisarAgua : _config.Arredores.AvisarQueda))
+            if (!(ehAgua ? _avisaAgua : _avisaQueda))
                 return;
 
             bool novo = (ehAgua ? _aguaLembrada : _quedaLembrada).EhNovo(perigo);

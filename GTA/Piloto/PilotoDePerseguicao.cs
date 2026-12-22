@@ -64,25 +64,16 @@ namespace GtaAcessivel
         private const int TempoEmpacadoMs = 2000;
         private const float RaioDoMesmoLugar = 3f;
 
-        /// <summary>Encostado numa parede, dar a tarefa de novo só empurra a parede de novo: primeiro sai de ré.</summary>
-        private const int AcaoDeRe = 22;
-        private const int DuracaoDaReMs = 1500;
-
-        /// <summary>Se a ré curta não tirou o carro dali, vai mais longe.</summary>
-        private const int DuracaoDaReLongaMs = 3000;
-
         private const float DistanciaDeJuntoDoAlvo = 20f;
         private const int TempoSemMotoristaMs = 2000;
 
         private readonly Func<Vehicle> _lerAlvo;
-        private readonly DetectorDeEmpacado _empacado = new DetectorDeEmpacado(TempoEmpacadoMs, RaioDoMesmoLugar);
-        private readonly Tentativas _res = new Tentativas(int.MaxValue);
+        private readonly SaidaDeRe _re = new SaidaDeRe(TempoEmpacadoMs, RaioDoMesmoLugar);
         private readonly Persistencia _semMotorista = new Persistencia();
         private readonly PosicaoNaPerseguicao _posicao = new PosicaoNaPerseguicao();
         private readonly Intervalo _pontoAdiante = new Intervalo(IntervaloDoPontoMs);
         private readonly Intervalo _registro = new Intervalo(IntervaloDoRegistroMs);
         private Vehicle _alvo;
-        private int _deReAte;
 
         /// <param name="lerAlvo">O carro que o jogador escolheu seguir, com alguém dirigindo, ou null.</param>
         public PilotoDePerseguicao(Func<Vehicle> lerAlvo) : base(minimaKmh: 30, inicialKmh: 180, maximaKmh: 250)
@@ -153,9 +144,7 @@ namespace GtaAcessivel
         private void Seguir(Vehicle alvo)
         {
             _alvo = alvo;
-            _deReAte = 0;
-            _empacado.Reiniciar(Veiculo.Position, Game.GameTime);
-            _res.Reiniciar(Veiculo.Position);
+            _re.Reiniciar(Veiculo.Position, Game.GameTime);
             _semMotorista.Zerar();
             _posicao.Reiniciar();
             Mandar(VehicleMissionType.Follow);
@@ -163,14 +152,14 @@ namespace GtaAcessivel
 
         private void AcertarMissao(int agora)
         {
-            if (agora < _deReAte)
+            if (_re.EmAndamento(agora))
                 return;
 
             if (Distancia() <= DistanciaDeJuntoDoAlvo)
-                _empacado.Reiniciar(Veiculo.Position, agora);
-            else if (_empacado.Empacou(Veiculo.Position, agora))
+                _re.Desculpar(Veiculo.Position, agora);
+            else if (_re.Tentar(Jogador, Veiculo, agora))
             {
-                SairDeRe(agora);
+                AvisarRe();
                 return;
             }
 
@@ -183,14 +172,9 @@ namespace GtaAcessivel
         }
 
         /// <summary>Depois da ré a missão já não é a ativa, e o AcertarMissao dá ela de novo.</summary>
-        private void SairDeRe(int agora)
+        private void AvisarRe()
         {
-            _res.PodeTentar(Veiculo.Position);
-            int duracao = _res.Repetindo ? DuracaoDaReLongaMs : DuracaoDaReMs;
-            _deReAte = agora + duracao;
-            _empacado.Reiniciar(Veiculo.Position, _deReAte);
             Missao = VehicleMissionType.None;
-            Function.Call(Hash.TASK_VEHICLE_TEMP_ACTION, Jogador, Veiculo, AcaoDeRe, duracao);
             Log.Info("Perseguição: carro preso, dando ré.");
             Fala.Pedir(Texto.De("Preso. Dando ré."));
         }

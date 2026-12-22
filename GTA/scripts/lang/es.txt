@@ -385,7 +385,13 @@ Mirando: {0}.=Apuntando a: {0}.
 Não vejo o alvo agora. A parte não mudou.=No veo el objetivo ahora. La parte no cambió.
 
 # Combate/CombateCobertura
-Cobertura, {0}.=Cobertura, {0}.
+Pegar itens no caminho=Recoger objetos en el camino
+Calar avisos com o piloto=Silenciar avisos con el piloto
+Pegando: {0}.=Recogiendo: {0}.
+Proteção {0}, {1}.=Cobertura {0}, {1}.
+Proteção. Aperte {0}.=Cobertura. Pulsa {0}.
+Proteção aqui.=Cobertura aquí.
+Opções apelativas=Opciones de trampa
 só durante um combate=solo durante un combate
 você já está numa cobertura=ya estás en una cobertura
 só a pé=solo a pie
@@ -1032,7 +1038,7 @@ Não deu pra desvirar o veículo aqui.=No se pudo enderezar el vehículo aquí.
 Vida e colete cheios.=Vida y chaleco llenos.
 Você já está sem estrelas.=Ya estás sin estrellas.
 O jogo não deixa passar de {0} agora.=El juego no deja pasar de {0} ahora.
-A polícia ignora você. Desligue isso no menu Combate pra subir o procurado.=La policía te ignora. Desactívalo en el menú Combate para subir el nivel de búsqueda.
+A polícia ignora você. Desligue isso no menu Opções apelativas pra subir o procurado.=La policía te ignora. Desactívalo en el menú Opciones de trampa para subir el nivel de búsqueda.
 Procurado: {0}.=Búsqueda: {0}.
 Waypoint marcado aqui. {0}.=Punto de ruta marcado aquí. {0}.
 
@@ -1249,9 +1255,9 @@ Não consegui chegar na vaga. Ela está a {0}. Você está no controle.=No pude 
 # Piloto/EstilosDoPiloto
 ágil=ágil
 Desvia do trânsito, mas para no sinal e pra pedestre.=Esquiva el tráfico, pero para en los semáforos y por los peatones.
-Não espera sinal e ultrapassa.=No espera los semáforos y adelanta.
+No limite do carro. Não espera sinal e ultrapassa.=Al límite del coche. No espera los semáforos y adelanta.
 jogador=jugador
-Dirige como quem joga: rápido, ultrapassa pela contramão e não espera sinal.=Conduce como quien juega: rápido, adelanta por el carril contrario y no espera los semáforos.
+Dirige como quem joga: no limite do carro, freia antes das curvas, ultrapassa pela contramão e não espera sinal.=Conduce como quien juega: al límite del coche, frena antes de las curvas, adelanta por el carril contrario y no espera los semáforos.
 Respeita sinal e espera os outros carros.=Respeta los semáforos y espera a los otros coches.
 
 # Piloto/Manobras
@@ -1298,6 +1304,7 @@ Já está andando.=Ya está andando.
 Correndo.=Corriendo.
 Andando.=Andando.
 Refazendo o caminho.=Rehaciendo el camino.
+Tem algo no caminho. Dando a volta.=Hay algo en el camino. Lo estoy rodeando.
 Chegou ao destino. Você está no controle.=Llegaste al destino. Tienes el control.
 Chegando. Vou encostar na beira da rua.=Llegando. Voy a parar al lado de la calle.
 Waypoint a {0}. Você está no controle.=Punto de ruta a {0}. Tienes el control.
@@ -1377,7 +1384,12 @@ De lá faltam uns {0} por terra.=Desde allí faltan unos {0} por tierra.
 # Piloto/PilotoDeCarro
 O carro quebrou.=El coche se rompió.
 Piloto automático passeando a {0} quilômetros por hora. Marque um waypoint pra ir a um lugar.=Piloto automático paseando a {0} kilómetros por hora. Marca un punto de ruta para ir a un lugar.
-Piloto em corrida pro waypoint a {0} quilômetros por hora. {1}.=Piloto en carrera hacia el punto de ruta a {0} kilómetros por hora. {1}.
+Piloto indo pro waypoint, até {0} quilômetros por hora. {1}.=Piloto hacia el punto de ruta, hasta {0} kilómetros por hora. {1}.
+Fugindo da polícia, {0}.=Huyendo de la policía, {0}.
+Despistei a polícia.=Despisté a la policía.
+Parei de fugir.=Dejé de huir.
+Ligue o piloto automático pra fugir da polícia.=Enciende el piloto automático para huir de la policía.
+Fugir da polícia=Huir de la policía
 Piloto automático indo pro waypoint a {0} quilômetros por hora. {1}.=Piloto automático hacia el punto de ruta a {0} kilómetros por hora. {1}.
 Chegou ao marcador. Você está no controle.=Llegaste al marcador. Tienes el control.
 

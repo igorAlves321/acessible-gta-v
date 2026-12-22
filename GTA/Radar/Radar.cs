@@ -47,6 +47,7 @@ namespace GtaAcessivel
             try
             {
                 TickConsultaDoRadar(agora);
+                bool bipa = AvisoToca(AvisoCalavel.Radar, _config.Radar.Ligado);
 
                 if (!_config.Radar.Ligado || !PodeUsarRadarAgora())
                     return;
@@ -58,7 +59,7 @@ namespace GtaAcessivel
                 VarrerSeDeuOTempo(agora);
 
                 // Se a saída de som não abrir, Tons já avisa por voz e no log.
-                if (Tons.Iniciar())
+                if (bipa && Tons.Iniciar())
                     TocarBipesDoRadar(agora);
             }
             catch (Exception ex)

@@ -75,6 +75,22 @@ namespace GtaAcessivel
             Function.Call(Hash.SET_DRIVER_RACING_MODIFIER, motorista, 1f);
         }
 
+        /// <summary>
+        /// Como quem joga: arranca e ultrapassa sem medo, mas ainda respeita a curva. Também
+        /// fica na pessoa: ao terminar, volte com PrepararMotorista.
+        /// </summary>
+        public static void PrepararJogador(Ped motorista)
+        {
+            Function.Call(Hash.SET_DRIVER_ABILITY, motorista, 1f);
+            Function.Call(Hash.SET_DRIVER_AGGRESSIVENESS, motorista, 0.8f);
+            Function.Call(Hash.SET_DRIVER_RACING_MODIFIER, motorista, 0.5f);
+        }
+
+        /// <summary>A pessoa ainda está numa tarefa de dirigir como as daqui.</summary>
+        public static bool TarefaAtiva(Ped motorista) =>
+            TarefaDoJogo.EstaAtiva(motorista, "SCRIPT_TASK_VEHICLE_DRIVE_TO_COORD_LONGRANGE")
+            || TarefaDoJogo.EstaAtiva(motorista, "SCRIPT_TASK_VEHICLE_DRIVE_WANDER");
+
         public void IrPara(Vector3 destino, float velocidadeMs)
         {
             _destino = destino;

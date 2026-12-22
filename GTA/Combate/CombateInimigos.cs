@@ -22,6 +22,7 @@ namespace GtaAcessivel
 
         private List<Ped> _inimigos = new List<Ped>();
         private List<Ped> _marcadasDeVermelho = new List<Ped>();
+        private List<Ped> _quemFazRefem = new List<Ped>();
         private bool _procurouInimigos;
         private int _procurouInimigosEm;
 
@@ -58,6 +59,9 @@ namespace GtaAcessivel
             // Um tiro sem querer faz o amigo brigar, mas matar ele ainda falha a missão.
             _inimigos.RemoveAll(EhAmigoDaMissao);
             _marcadasDeVermelho = DetectorDeMarcadasDeVermelho.Filtrar(pessoas, _inimigos, jogador);
+            _quemFazRefem = TravaNaMissao
+                ? DetectorDeQuemFazRefem.Filtrar(pessoas, EhProtagonista, EhAmigoDaMissao)
+                : new List<Ped>();
             _retornoDeTiro.Acompanhar(pessoas, jogador, Game.GameTime);
 
             _procurouInimigos = true;
@@ -77,9 +81,14 @@ namespace GtaAcessivel
         /// marcou de vermelho (os reféns do Prólogo). Com inimigo por perto, só ele, pra
         /// mira nunca ir pra um refém no meio do tiroteio. Quem foge não é refém: em missão,
         /// o marcado que corre entra junto dos inimigos, senão escaparia, e o que o objetivo manda matar também.
+        /// Quem segura um personagem do jogador passa na frente de todos: o refém tem prazo.
         /// </summary>
         private List<Ped> AlvosDaMiraEmPessoas()
         {
+            _quemFazRefem.RemoveAll(pessoa => pessoa.IsDead);
+            if (_quemFazRefem.Count > 0)
+                return _quemFazRefem;
+
             List<Ped> inimigos = InimigosVivos();
             _marcadasDeVermelho.RemoveAll(pessoa => pessoa.IsDead);
             if (inimigos.Count == 0)

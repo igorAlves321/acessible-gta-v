@@ -26,12 +26,21 @@ namespace GtaAcessivel
             return marcadas;
         }
 
-        /// <summary>Vermelho é a cor que o jogo dá ao que é inimigo ou alvo da missão.</summary>
+        /// <summary>Vermelho é a cor que o jogo dá ao que é inimigo ou alvo da missão. A pessoa pode ter mais de um marcador.</summary>
         public static bool MarcadaDeVermelho(Ped pessoa)
         {
-            Blip marcador = pessoa.AttachedBlip;
-            return marcador != null && marcador.Exists() && marcador.Color == BlipColor.Red
-                && !ExibicaoDoMarcador.Escondido(marcador) && !MarcadorDeAmigo.Eh(marcador);
+            foreach (Blip marcador in pessoa.AttachedBlips)
+            {
+                if (marcador != null && marcador.Exists() && EhVermelho(marcador.Color)
+                    && !ExibicaoDoMarcador.Escondido(marcador) && !MarcadorDeAmigo.Eh(marcador))
+                    return true;
+            }
+
+            return false;
         }
+
+        /// <summary>O jogo tem vários números pro mesmo vermelho, e a missão usa qualquer um deles.</summary>
+        public static bool EhVermelho(BlipColor cor) =>
+            cor == BlipColor.Red || cor == BlipColor.Red2 || cor == BlipColor.Red3 || cor == BlipColor.Red4;
     }
 }

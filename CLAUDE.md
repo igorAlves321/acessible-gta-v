@@ -33,6 +33,7 @@ O código tem que ser legível pra gente e pra IA, seguindo boas práticas e os 
 | Escrever um texto que vai ser falado | `Texto.De("...")`, ou `Texto.De("... {0}", x)`, na hora de falar (tradução em `GTA/scripts/lang/`) |
 | Tocar um bipe gerado / um `.wav` | `Tons.Tocar` / `Sons.Tocar` |
 | Tocar um sino gerado (várias notas que somem) / o som do alvo marcado | `Tons.Tocar` com `TomDeSino` / `BipeDoAlvo` |
+| Tocar o bipe de um item no chão | `BipeDoItem` |
 | Tocar o som de navegar dos menus do jogo | `SonsDoJogo` |
 | Distância, lado, direção no chão | `Geometria` |
 | Ponto cardeal, "à direita", "a nordeste" | `Bussola` |
@@ -126,6 +127,10 @@ dotnet build -c Release
 - `GTA/Piloto/PilotoPegaVeiculo.cs` e `PilotoAteOVeiculo` levam o jogador a pé até o carro (pelo portão, se está na garagem) e entram; `PilotoTerminaAPe.cs` desce do carro quando ele não chega no ponto exato e segue a pé.
 - `GTA/Piloto/PilotoAPe` escolhe o passo (andar, correr, correr no máximo) pela escolha nas setas, pela pressa da missão (`MissaoTemPressa`, de `TextoCruDoJogo.PedePressa` e do prazo) e pela luta; `CorridaLiberada` diz se a missão deixa correr no máximo ali.
 - `GTA/Piloto/PilotoAcompanhaPessoa` vai a pé atrás de quem anda ("Siga o Lamar"), no passo da pessoa; `PilotoComPessoa.cs` diz quem é e desce do carro pra isso. `GTA/Combate/CombateArmaNaMao.cs` empunha a arma no tiroteio.
+- `GTA/Piloto/RitmoDoPiloto` diz a velocidade do piloto de carro a cada instante nos estilos jogador e corrida: `RuaAFrente` lê a rota do GPS, `VelocidadeSegura` faz a conta (curva e trânsito) e `SaidaDeRe` tira o carro preso. Quem vira o volante é o jogo.
+- `GTA/Piloto/SilencioDoPiloto` cala os avisos do que o piloto já resolve: aviso assim pergunta `AvisoToca(AvisoCalavel.X, ligado)` em vez de ler só a configuração. `ColetaNoCaminho` escolhe o item que o piloto a pé pega de passagem.
+- `GTA/Piloto/PilotoDeFuga` foge da polícia de carro; `RotaDeFuga` escolhe a rua e `FugaDaPolicia.cs` decide quando fugir (em missão, só se o objetivo manda) e o que vem depois.
+- `GTA/Piloto/BuscaDeDesvio` acha por onde o piloto a pé dá a volta quando fica preso em algo que a malha de caminhos do jogo não conhece (a porta torta do cofre no Prólogo).
 - `GTA/DestinoDaHistoria.cs`: marca sozinho o destino que o jogo mostra, a próxima missão no mapa ou a rota da missão.
 - `GTA/Voos/`: voos de avião entre pistas e até o waypoint, e táxi de helicóptero. Pista nova é uma linha em `PistasConhecidas` (conferida no mapa de alturas ao carregar). O voo de helicóptero e o pouso comuns ficam em `GTA/Piloto/` (`VooDeHelicoptero`, `PousoDeHelicoptero`).
 - `GTA/VooDePrecisao/`: o que pede chegar num ponto exato no ar. `VooDePrecisao.cs` (situação e tons do voo, e o tick), `AlvoDePrecisao` (o alvo de tudo: marcador seguido, waypoint ou marcador mais perto), `TonsDoVoo` e as manobras, filhas de `JeitoDeVeiculo` ligadas por `LigarManobra` (`PairarNoPonto`, `EngatarComOGancho`, `EncostarNoAviao`). A tecla Ctrl+NumPad 9 escolhe a manobra pela situação: opção nova é uma linha em `OpcoesDeManobra` (`ManobrasDePrecisao.cs`). O paraquedas não é veículo e tem o próprio ciclo (`Paraquedas.cs`, `PousoGuiadoDeParaquedas`).
@@ -146,8 +151,10 @@ dotnet build -c Release
 - `GTA/Lojas/`: o menu comum das lojas (Ammu-Nation, roupas e máscaras, barbeiro, tatuagem, Los Santos Customs). `MemoriaDoMenuDaLoja` tem os lugares (só versão 3889); `LeituraDoMenuDaLoja` acha a linha escolhida andando pelas listas por tipo, como o jogo faz ao desenhar, e monta o texto com a descrição e os botões; `LeitorDeLojas` fala o que mudou.
 - `GTA/Minigames/`: aviso e explicação dos minigames só de tela das missões (`MinigamesConhecidos`: minigame novo é uma linha lá, com o script da missão) e o eco dos analógicos.
 - `GTA/Extras/`: tumulto (opções em `OpcoesDoTumulto`), aviso de fogo, incêndios florestais e comer, beber e fumar (item novo do cardápio é uma linha em `Cardapio.cs`).
+- `GTA/Combate/CombateSeProteger.cs`: no ponto amarelo da missão encosta pelo botão (`PeloBotao`), porque com `TASK_PUT_PED_DIRECTLY_INTO_COVER` a missão tira o controle e espera pra sempre; `CombateDestravaProtecao.cs` percebe esse travamento e o desfaz.
+- `GTA/Combate/DetectorDeQuemFazRefem.cs`: quem segura um personagem do jogador com uma arma. O jogo não o trata como inimigo, então a mira presa pega ele por aqui.
 - `GTA/Combate/CombateDistanciaDoPiloto.cs`: o piloto a pé para a distância de tiro quando o destino é um inimigo.
-- `GTA/Combate/`, `GTA/Arredores/` (avisos a pé), `GTA/Funcoes/` (teleporte, criar veículo, levar o carro pra rua, rádio desligado e veículo indestrutível) e `GTA/Menu/` (menu do mod): um recurso por pasta.
+- `GTA/Combate/`, `GTA/Arredores/` (avisos a pé), `GTA/Funcoes/` (teleporte, criar veículo, levar o carro pra rua, rádio desligado e veículo indestrutível) e `GTA/Menu/` (menu do mod; trapaça vai em `MenuDasApelativas`, desligada de fábrica): um recurso por pasta.
 - `GTA/ProtecaoOnline.cs`: percebe a troca pro GTA Online, fala o aviso e grava `ModSettings\gtaAcessivel-online.txt`.
 - `Iniciador/`: o `IniciadorGtaAcessivel.exe`, um programa separado do mod que fica na pasta do `GTA5.exe`. Fala ao abrir o jogo (o mod só roda depois que o modo história carrega) e, quando o jogo fecha, explica por voz se foi por causa do Online (lendo a marca acima). Antes de abrir, `TelaInicialDoJogo` desliga a tela inicial nas configurações do jogo (opção 811 do `pc_settings.bin`, achada por teste), que nenhum leitor lê. Abre o jogo com `-nobattleye` (`AberturaDoJogo`), porque o BattlEye impede o Script Hook V de carregar; é a opção da própria Rockstar e bloqueia o Online. Usa os mesmos `GTA/Tolk.cs` e `GTA/Core/Caminhos.cs`.
 - `GTA/Atualizador/`: atualizador de dentro do jogo. `VersoesPublicadas` pergunta ao GitHub a versão mais nova (a etiqueta `vX.Y.Z` com o `GtaAcessivel-vX.Y.Z.zip`), `InstalacaoDoPacote` troca os arquivos com o jogo aberto (o que estiver preso vira `.antigo` e é apagado no próximo carregamento) e `Atualizador.cs` faz o ciclo. Internet e disco rodam numa tarefa à parte: lá, nada de native nem `Fala`; o resultado volta pro tick.

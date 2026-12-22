@@ -62,6 +62,7 @@ namespace GtaAcessivel
             _objetivoDeAtirar = TextoCruDoJogo.MandaAtirar(cru);
             _objetivoDeSeguir = TextoCruDoJogo.MandaSeguir(cru);
             _objetivoTemPressa = TextoCruDoJogo.PedePressa(cru);
+            _objetivoDeDespistar = TextoCruDoJogo.MandaDespistarAPolicia(cru);
             if (!Legendas.FalarOndeFicaOObjetivo || !Legendas.LerObjetivos)
                 return;
 
@@ -187,6 +188,9 @@ namespace GtaAcessivel
         /// <summary>A família de cor do marcador: o jogo tem vários números pro mesmo amarelo, azul, vermelho e verde.</summary>
         private static CorDoObjetivo CorDoMarcador(BlipColor cor)
         {
+            if (DetectorDeMarcadasDeVermelho.EhVermelho(cor))
+                return CorDoObjetivo.Vermelho;
+
             switch (cor)
             {
                 case BlipColor.Yellow:
@@ -204,11 +208,6 @@ namespace GtaAcessivel
                 case BlipColor.Blue6:
                 case BlipColor.Blue7:
                     return CorDoObjetivo.Azul;
-                case BlipColor.Red:
-                case BlipColor.Red2:
-                case BlipColor.Red3:
-                case BlipColor.Red4:
-                    return CorDoObjetivo.Vermelho;
                 case BlipColor.Green:
                 case BlipColor.Green2:
                     return CorDoObjetivo.Verde;

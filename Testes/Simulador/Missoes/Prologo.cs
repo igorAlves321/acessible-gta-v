@@ -127,11 +127,16 @@ namespace Simulador
                     _trevor.Lado = Lado.Jogador;
                     michael.Lado = Lado.Amigo;
                     _trevor = michael;
-                    Coisa seg = Inimigo(PedHash.Security01SMM, Banco + V(3, 25, 0), "segurança", 1f, 60);
-                    M.Marcar(seg, BlipColor.Red);
+                    Coisa seg = M.CriarPessoa(PedHash.Security01SMM, Banco + V(0.8f, 20.3f, 0), 180, "segurança", Lado.Neutro);
+                    // No jogo ele segura o Michael, e ninguém o trata como inimigo até o refém morrer.
+                    seg.Arma = (uint)WeaponHash.Pistol;
+                    seg.Vida = 60;
+                    michael.Tarefa = null; // preso pelo segurança, não segue o que o piloto mandou
+                    michael.Posicao = Banco + V(0, 20, 0);
+                    M.Marcar(seg, BlipColor.Red2);
                 },
                 Concluida = () => !M.Pessoas.Any(p => p.Rotulo == "segurança" && !p.Morta),
-                Falha = () => _brad.Morta ? "O Brad morreu." : null,
+                Falha = () => _brad.Morta ? "O Brad morreu." : _trevor.Morta ? "O Michael morreu." : null,
                 Pular = () => { foreach (Coisa p in M.Pessoas.Where(p => p.Rotulo == "segurança")) p.Vida = 0; },
             },
             new Etapa

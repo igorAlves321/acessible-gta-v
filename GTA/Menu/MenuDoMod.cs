@@ -42,6 +42,7 @@ namespace GtaAcessivel
             CriarVeiculo.Menu,
             MenuDeFuncoes.Criar(Segurancas.UsaOVeiculo, Segurancas.EhSeguranca,
                 () => _avisoDeProcurado.MudouPeloMenu(Game.GameTime), LevarCarroPraRua),
+            MenuDasApelativas.Criar(AplicarAjudas),
             MenuDosExtras.Criar(_tumulto, _apagador, _incendios),
             new MenuDeConsumo(_consumo).Menu,
             MenuDosSegurancas.Criar(Segurancas),

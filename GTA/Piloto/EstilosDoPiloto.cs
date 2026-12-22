@@ -18,19 +18,25 @@ namespace GtaAcessivel
         /// <summary>Passa sinal fechado e ultrapassa, mas ainda desvia de carro e de gente.</summary>
         private const VehicleDrivingFlags Corrida = VehicleDrivingFlags.DrivingModeAvoidVehicles
             | VehicleDrivingFlags.SteerAroundStationaryVehicles
+            | VehicleDrivingFlags.SteerAroundObjects
             | VehicleDrivingFlags.SteerAroundPeds;
 
         /// <summary>
         /// Como quem joga: costura o trânsito, usa a contramão pra ultrapassar e não
-        /// para no sinal, mas ainda desvia de carro parado e de gente. Corta caminho
-        /// nas esquinas, porque gravando um jogador as curvas fortes saíram a uns
-        /// 72 km/h e o piloto, seguindo o meio da faixa, caía pra uns 39.
+        /// para no sinal, mas desvia de tudo o que está parado e freia se não couber.
+        /// Não corta a esquina: por dentro dela ficam os postes, e gravando o piloto
+        /// que cortava deu umas 6 batidas por minuto.
         /// </summary>
-        private const VehicleDrivingFlags Jogador = VehicleDrivingFlags.DrivingModeAvoidVehiclesReckless
+        private const VehicleDrivingFlags Jogador = VehicleDrivingFlags.DrivingModeAvoidVehicles
             | VehicleDrivingFlags.AllowGoingWrongWay
-            | VehicleDrivingFlags.UseStringPullingAtJunctions
             | VehicleDrivingFlags.SteerAroundStationaryVehicles
+            | VehicleDrivingFlags.SteerAroundObjects
             | VehicleDrivingFlags.SteerAroundPeds;
+
+        /// <summary>Com a polícia atrás, também por beco, terra e estacionamento. Não é um estilo do menu.</summary>
+        public const VehicleDrivingFlags Fugindo = Jogador
+            | VehicleDrivingFlags.UseShortCutLinks
+            | VehicleDrivingFlags.UseSwitchedOffNodes;
 
         /// <summary>
         /// Pros últimos metros: esperando os outros, e por fora da rua se for preciso
@@ -84,10 +90,17 @@ namespace GtaAcessivel
         }
 
         /// <summary>
-        /// Se o motorista dirige agressivo e freia pouco nas curvas, como num jogo.
+        /// Se o motorista arranca e ultrapassa como quem está jogando.
         /// Quem usa volta ao normal com RotaDeCarro.PrepararMotorista ao terminar.
         /// </summary>
-        public static bool DirigeComoPiloto(EstiloDoPiloto estilo) => estilo == EstiloDoPiloto.Jogador;
+        public static bool DirigeComoJogador(EstiloDoPiloto estilo) => estilo == EstiloDoPiloto.Jogador;
+
+        /// <summary>
+        /// Se vai no limite do carro e o mod cuida do ritmo (freia antes da esquina e do
+        /// trânsito). Os outros estilos param no sinal e andam na velocidade deles.
+        /// </summary>
+        public static bool VaiNoLimite(EstiloDoPiloto estilo) =>
+            estilo == EstiloDoPiloto.Jogador || estilo == EstiloDoPiloto.Corrida;
 
         public static string Nome(EstiloDoPiloto estilo)
         {
@@ -106,8 +119,8 @@ namespace GtaAcessivel
             switch (estilo)
             {
                 case EstiloDoPiloto.Agil: return Texto.De("Desvia do trânsito, mas para no sinal e pra pedestre.");
-                case EstiloDoPiloto.Jogador: return Texto.De("Dirige como quem joga: rápido, ultrapassa pela contramão e não espera sinal.");
-                case EstiloDoPiloto.Corrida: return Texto.De("Não espera sinal e ultrapassa.");
+                case EstiloDoPiloto.Jogador: return Texto.De("Dirige como quem joga: no limite do carro, freia antes das curvas, ultrapassa pela contramão e não espera sinal.");
+                case EstiloDoPiloto.Corrida: return Texto.De("No limite do carro. Não espera sinal e ultrapassa.");
                 default: return Texto.De("Respeita sinal e espera os outros carros.");
             }
         }

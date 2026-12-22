@@ -139,8 +139,8 @@ namespace GtaAcessivel
         {
             EstiloDoPiloto estilo = _config.Direcao.EstiloDoPiloto;
             _rotaGuiada.Preparar(jogador, veiculo);
-            if (EstilosDoPiloto.DirigeComoPiloto(estilo))
-                RotaDeCarro.PrepararPiloto(jogador);
+            if (EstilosDoPiloto.DirigeComoJogador(estilo))
+                RotaDeCarro.PrepararJogador(jogador);
             _rotaGuiada.MudarEstilo(EstilosDoPiloto.Bandeiras(estilo)
                 | EstilosDoPiloto.OpcoesDeCaminho(_config.Direcao));
 
@@ -210,9 +210,7 @@ namespace GtaAcessivel
                 return;
             }
 
-            bool tarefaAtiva = TarefaDoJogo.EstaAtiva(jogador, "SCRIPT_TASK_VEHICLE_DRIVE_TO_COORD_LONGRANGE")
-                || TarefaDoJogo.EstaAtiva(jogador, "SCRIPT_TASK_VEHICLE_DRIVE_WANDER");
-            if (!tarefaAtiva && !_guiadaChegou)
+            if (!RotaDeCarro.TarefaAtiva(jogador) && !_guiadaChegou)
             {
                 Log.Info("Direção guiada: a tarefa de dirigir acabou sozinha, dando de novo.");
                 DarRotaGuiada(_destinoDaGuiada);

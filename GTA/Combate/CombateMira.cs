@@ -169,7 +169,7 @@ namespace GtaAcessivel
         {
             // Algumas cenas de missão põem o jogador mirando e desligam o botão, ou tratam a mira elas mesmas.
             bool mirando = TravaNaMissao
-                ? Game.Player.IsAiming || (BotaoApertado(Control.Aim) && PessoaNaMira() != null)
+                ? Game.Player.IsAiming || (BotaoApertado(Control.Aim) && (PessoaNaMira() != null || _quemFazRefem.Count > 0))
                 : Game.IsControlPressed(Control.Aim) && Game.Player.IsAiming;
             return mirando && ArmaDaMiraPresa(eu);
         }

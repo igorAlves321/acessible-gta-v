@@ -66,9 +66,9 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 
 **Atirar de dentro do carro ou do helicóptero:** com a mira presa ligada, sentado num veículo, segure o botão de mirar do veículo. A mira vira pro alvo do mesmo jeito, na arma pela janela ou numa arma fixa. Pilotando, não.
 
-**Onde se proteger:** numa luta a pé, duas notas macias subindo tocam do lado de uma parede, mureta ou carro que te esconde do inimigo mais perto, e o mod diz a distância. Ande até lá e aperte Q (ou RB). No menu "Combate", "Cobertura mais próxima" repete onde ela está.
+**Onde se proteger:** numa luta a pé, o mod diz onde tem uma parede, mureta ou carro que te esconde do inimigo mais perto: "Proteção à frente, 8 metros." Ande até lá. Quando chegar, toca o som de chegada e o mod diz o botão: "Proteção. Aperte RB." (Q no teclado). No menu "Combate", "Cobertura mais próxima" repete onde ela está.
 
-**Ajudas:** no fim do menu "Combate", "Munição infinita", "Jogador invencível" e "Polícia ignora você" deixam a luta mais fácil enquanto você aprende. Vêm desligadas, continuam ligadas depois de morrer ou trocar de personagem, e escolher de novo desliga.
+**Ajudas:** no menu "Opções apelativas", "Munição infinita", "Jogador invencível" e "Polícia ignora você" deixam a luta mais fácil enquanto você aprende. Vêm desligadas, continuam ligadas depois de morrer ou trocar de personagem, e escolher de novo desliga.
 
 - Q no teclado, ou RB no controle, encosta numa proteção.
 - R, ou B, recarrega. O mod avisa pente baixo.
@@ -89,7 +89,7 @@ Os sons do tiro: estalo agudo é acerto, estalo com uma nota mais aguda é na ca
 
 ## Polícia
 
-O menu "Jogador" diz quantas estrelas você tem e se a polícia perdeu você de vista. O mod também fala isso sozinho quando muda ("Procurado: 2 estrelas.") e quando as estrelas acabam ("A polícia parou de procurar você."). Desliga em "Avisar procurado", no menu "Jogador". Enquanto você estiver procurado, o mod diz sozinho quantos policiais e helicópteros da polícia estão por perto quando o número muda: "4 policiais por perto. 1 helicóptero da polícia." Desliga em "Polícia por perto", no menu "Avisos a pé". Pra despistar, saia da área e fique longe dela até as estrelas sumirem. O piloto no estilo "corrida" ajuda a fugir. No menu "Funções", "Baixar nível de procurado" tira estrelas. Pra polícia nem vir, ligue "Polícia ignora você" no menu "Combate".
+O menu "Jogador" diz quantas estrelas você tem e se a polícia perdeu você de vista. O mod também fala isso sozinho quando muda ("Procurado: 2 estrelas.") e quando as estrelas acabam ("A polícia parou de procurar você."). Desliga em "Avisar procurado", no menu "Jogador". Enquanto você estiver procurado, o mod diz sozinho quantos policiais e helicópteros da polícia estão por perto quando o número muda: "4 policiais por perto. 1 helicóptero da polícia." Desliga em "Polícia por perto", no menu "Avisos a pé". Pra despistar, saia da área e fique longe dela até as estrelas sumirem. De carro, ligue o piloto automático (**NumPad asterisco** ou, no controle, **R3 e R1** e depois **A**): ele diz "Fugindo da polícia" e corre pra longe até as estrelas sumirem. Em missão, só foge se o objetivo manda despistar a polícia. No menu "Funções", "Baixar nível de procurado" tira estrelas. Pra polícia nem vir, ligue "Polícia ignora você" no menu "Combate".
 
 ## Tumulto
 

@@ -10,6 +10,7 @@ namespace GtaAcessivel
 
         private readonly int _minimaKmh;
         private readonly int _maximaKmh;
+        private bool _jogadorEscolheu;
 
         protected JeitoDeVeiculo(int minimaKmh, int inicialKmh, int maximaKmh)
         {
@@ -38,6 +39,13 @@ namespace GtaAcessivel
             Missao = VehicleMissionType.None;
         }
 
+        /// <summary>Começa no limite deste veículo, a não ser que o jogador já tenha escolhido outra nas setas.</summary>
+        protected void ComecarNoLimite(int limiteKmh)
+        {
+            if (!_jogadorEscolheu)
+                VelocidadeKmh = Numeros.Limitar(limiteKmh, _minimaKmh, _maximaKmh);
+        }
+
         public override string MotivoPraParar()
         {
             if (Veiculo == null || !Veiculo.Exists() || Veiculo.IsDead)
@@ -57,6 +65,7 @@ namespace GtaAcessivel
                 return;
             }
 
+            _jogadorEscolheu = true;
             VelocidadeKmh = nova;
             AplicarVelocidade();
             Fala.Pedir(Texto.De("{0} quilômetros por hora", nova) + ".");

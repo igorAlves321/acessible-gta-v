@@ -5,8 +5,8 @@ using GTA.Math;
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Numa luta a pé, aponta onde se proteger do inimigo mais perto: bipe do
-    /// lado da cobertura e fala. A busca tem duas etapas, cada uma esperando as
+    /// Numa luta a pé, diz onde se proteger do inimigo mais perto: o lado, a
+    /// distância e, chegando nela, o botão de encostar. A busca tem duas etapas, cada uma esperando as
     /// sondas dela: a roda acha os candidatos e a confirmação vê se escondem.
     /// </summary>
     public partial class ModPrincipal
@@ -19,9 +19,6 @@ namespace GtaAcessivel
         /// <summary>Mais velha que isso, a leitura não serve mais pro menu: o jogador já se mexeu.</summary>
         private const int ValidadeDaCoberturaMs = 5000;
 
-        /// <summary>A essa distância o bipe da cobertura fica no volume mais baixo.</summary>
-        private const float CoberturaLonge = 12f; // metros
-
         private readonly Intervalo _procuraDeCobertura = new Intervalo(IntervaloDaCoberturaMs);
         private readonly Intervalo _procuraUrgente = new Intervalo(IntervaloDaCoberturaUrgenteMs);
         private readonly BuscaDeCobertura _buscaDeCobertura = new BuscaDeCobertura();
@@ -32,8 +29,8 @@ namespace GtaAcessivel
         private Vector3 _cobertura;
         private int _coberturaLidaEm;
 
-        /// <summary>Relogio.Agora de quando a cobertura achada ficou esperando a vez de bipar. Zero = nada esperando.</summary>
-        private int _bipeDaCoberturaDesde;
+        /// <summary>O aviso está ligado e o piloto não está cuidando da proteção.</summary>
+        private bool _falaCobertura;
 
         /// <summary>A última varredura viu inimigo vivo.</summary>
         private bool EmLuta(List<Ped> inimigos) => InimigosEmDia && inimigos.Count > 0;
@@ -42,6 +39,7 @@ namespace GtaAcessivel
         {
             List<Ped> inimigos = InimigosVivos();
             int agora = Relogio.Agora;
+            _falaCobertura = AvisoToca(AvisoCalavel.Cobertura, _config.Combate.AvisarCobertura);
 
             // Recolhe todo frame, mesmo que a busca não valha mais: senão o jogo perde as sondas.
             if (_buscaDeCobertura.Ativa && _buscaDeCobertura.Terminou(agora))
@@ -53,18 +51,13 @@ namespace GtaAcessivel
             {
                 _vigiaDeCobertura.Esquecer();
                 _coberturaLidaEm = 0;
-                _bipeDaCoberturaDesde = 0;
                 return;
             }
 
             if (!PodeProcurarCobertura(inimigos))
-            {
-                _bipeDaCoberturaDesde = 0;
                 return;
-            }
 
-            if (_bipeDaCoberturaDesde != 0)
-                BiparCoberturaNaVez(agora);
+            AvisarChegadaNaCobertura();
 
             bool buscando = _buscaDeCobertura.Ativa || _confirmacaoDeCobertura.Ativa;
             if (!buscando && (_procuraDeCobertura.Passou(Game.GameTime)
@@ -75,7 +68,7 @@ namespace GtaAcessivel
             }
         }
 
-        /// <summary>A pé, em terra e fora de uma cobertura. Já protegido, o bipe só atrapalharia.</summary>
+        /// <summary>A pé, em terra e fora de uma cobertura. Já protegido, o aviso só atrapalharia.</summary>
         private bool PodeProcurarCobertura(List<Ped> inimigos)
         {
             Ped eu = Game.Player.Character;
@@ -107,12 +100,29 @@ namespace GtaAcessivel
             GuardarCobertura(achou, lugar);
 
             // Enquanto as sondas voltavam, o jogador pode ter entrado num carro ou numa cobertura.
-            if (!achou || !_config.Combate.AvisarCobertura || !PodeProcurarCobertura(inimigos))
+            if (!achou || !_falaCobertura || !PodeProcurarCobertura(inimigos))
                 return;
 
-            _bipeDaCoberturaDesde = agora;
-            if (_vigiaDeCobertura.DeveFalar(lugar, Game.GameTime))
-                Fala.Pedir(Texto.De("Cobertura, {0}.", TextoDePosicao.NoChaoAte(lugar)));
+            Ped eu = Game.Player.Character;
+            float distancia = Geometria.Distancia2D(eu.Position, lugar);
+            if (!_vigiaDeCobertura.DeveFalar(lugar, distancia, Game.GameTime))
+                return;
+
+            Geometria.LadoDoAlvo(eu, lugar, out float frente, out float direita);
+            Fala.Pedir(Texto.De("Proteção {0}, {1}.", Bussola.LadoRelativo(frente, direita), TextoDeDistancia.Metros(distancia)));
+        }
+
+        /// <summary>Do lado da proteção ainda falta encostar: o som diz que chegou, e a fala, o botão.</summary>
+        private void AvisarChegadaNaCobertura()
+        {
+            bool vale = _falaCobertura && _achouCobertura && Game.GameTime - _coberturaLidaEm <= ValidadeDaCoberturaMs;
+            if (!vale || !_vigiaDeCobertura.AcabouDeChegar(Geometria.Distancia2D(Game.Player.Character.Position, _cobertura)))
+                return;
+
+            BipeDoAlvo.TocarChegada();
+            Fala.Pedir(TeclaDoJogo.TentarDoJogador(Control.Cover, out string tecla)
+                ? Texto.De("Proteção. Aperte {0}.", tecla)
+                : Texto.De("Proteção aqui."), PrioridadeDaFala.Importante);
         }
 
         private void GuardarCobertura(bool achou, Vector3 lugar)
@@ -120,25 +130,6 @@ namespace GtaAcessivel
             _achouCobertura = achou;
             _cobertura = lugar;
             _coberturaLidaEm = Game.GameTime;
-        }
-
-        /// <summary>Espera o bipe do radar ou dos inimigos acabar, como eles esperam um pelo outro, mas não pra sempre.</summary>
-        private void BiparCoberturaNaVez(int agora)
-        {
-            bool alguemAcabouDeBipar = agora - _ultimoBipe < FolgaDepoisDoRadarMs;
-            if (alguemAcabouDeBipar && agora - _bipeDaCoberturaDesde < EsperaMaximaPeloRadarMs)
-                return;
-
-            _bipeDaCoberturaDesde = 0;
-            TocarBipeDaCobertura(Game.Player.Character, _cobertura);
-            _ultimoBipe = agora + (int)(SonsDoCombate.DuracaoDaCobertura * 1000f);
-        }
-
-        private void TocarBipeDaCobertura(Ped eu, Vector3 lugar)
-        {
-            Geometria.LadoDoAlvo(eu, lugar, out float frente, out float direita);
-            float proximidade = 1f - Geometria.Distancia2D(eu.Position, lugar) / CoberturaLonge;
-            SonsDoCombate.Cobertura(direita, frente < 0f, proximidade, Numeros.Limitar01(_config.Combate.Volume));
         }
 
         /// <summary>Pro menu do combate: onde está a cobertura da última busca, a partir de onde o jogador está agora.</summary>

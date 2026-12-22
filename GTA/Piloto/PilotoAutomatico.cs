@@ -24,6 +24,8 @@ namespace GtaAcessivel
 
         private JeitoDeIr[] CriarJeitosDeIr() => new JeitoDeIr[]
         {
+            // Vem antes de todos: com a polícia atrás, primeiro é despistar.
+            new PilotoDeFuga(DeveFugirDaPolicia),
             // Vem antes do carro comum: com um alvo andando, ir pro waypoint é ir pra onde ele já não está.
             new PilotoDePerseguicao(CarroDoMarcadorSeguido),
             new PilotoDeCarro(EstiloDoPiloto.Calmo, SeguindoMarcador),
@@ -32,7 +34,8 @@ namespace GtaAcessivel
             new PilotoDeCarro(EstiloDoPiloto.Jogador, SeguindoMarcador),
             // Vem antes do piloto a pé comum: quem anda não está mais onde estava.
             new PilotoAcompanhaPessoa(PessoaPraAcompanhar, CriarCombateDoPiloto(), MissaoTemPressa),
-            new PilotoAPe(DestinoEhExato, CriarCombateDoPiloto(), MissaoTemPressa),
+            new PilotoAPe(DestinoEhExato, CriarCombateDoPiloto(), MissaoTemPressa,
+                new ColetaNoCaminho(() => _config.Direcao.PilotoPegaItens)),
             new PilotoDeHelicoptero(),
             new PilotoDeAviao(_pistas, soPousar: false),
             new PilotoDeBarco(),
@@ -220,7 +223,7 @@ namespace GtaAcessivel
                 return;
             }
 
-            if (MudouODestino())
+            if (TrocouAViagemPelaFuga() || MudouODestino())
                 return;
 
             FimDoPiloto fim = _jeitoDoPiloto.Conferir();
@@ -240,8 +243,11 @@ namespace GtaAcessivel
             }
 
             var ateOVeiculo = _jeitoDoPiloto as PilotoAteOVeiculo;
+            var fuga = _jeitoDoPiloto as PilotoDeFuga;
             DesligarPiloto(fim, false);
-            if (ateOVeiculo != null)
+            if (fuga != null)
+                DepoisDaFuga(fuga);
+            else if (ateOVeiculo != null)
                 SeguirDeCarroSePreciso(ateOVeiculo);
             else if (iaPraProtecao)
                 ChegouNaProtecao();

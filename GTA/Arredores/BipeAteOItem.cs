@@ -8,7 +8,8 @@ namespace GtaAcessivel
     /// Bipe que guia até o item de pegar mais perto: no lado do fone em que ele
     /// está, mais grave quando ele fica pra trás, e mais rápido conforme chega.
     /// A 2 metros diz o item ("Colete aqui."). Para sozinho quando o item some
-    /// (foi pego) ou fica longe demais.
+    /// (foi pego) ou fica longe demais. Com o bipe do objetivo tocando, ou com o piloto
+    /// ligado, não bipa: só diz o item.
     /// </summary>
     public partial class ModPrincipal
     {
@@ -26,6 +27,7 @@ namespace GtaAcessivel
 
         private void TickBipeAteOItem()
         {
+            bool bipa = AvisoToca(AvisoCalavel.BipeDoItem, _config.Arredores.GuiarAteItem) && !EstaSeguindoAlvo;
             if (!_config.Arredores.GuiarAteItem)
             {
                 PararBipeAteOItem();
@@ -49,9 +51,9 @@ namespace GtaAcessivel
             bool mesmaAltura = Math.Abs(item.Z - Corpo.AlturaDosPes(eu)) <= AlturaDoMesmoAndar;
             switch (_guiaAteOItem.Seguir(_itemGuiado.Handle, distancia, mesmaAltura, agora))
             {
-                case PassoDoGuia.Bipe:
+                case PassoDoGuia.Bipe when bipa:
                     Geometria.LadoDoAlvo(eu, _itemGuiado.Position, out float frente, out float direita);
-                    TocarBipeDoItem(direita, frente < 0f);
+                    BipeDoItem.Tocar(frente < 0f, direita, _config.Arredores.VolumeDosTons);
                     break;
                 case PassoDoGuia.Chegou:
                     Fala.Pedir(Texto.De("{0} aqui.", NomeDoItem(_itemGuiado)));

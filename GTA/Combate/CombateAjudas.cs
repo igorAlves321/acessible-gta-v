@@ -2,7 +2,7 @@ using GTA;
 
 namespace GtaAcessivel
 {
-    /// <summary>As ajudas do menu Combate (munição infinita, invencível, polícia que ignora), postas de novo de tempos em tempos.</summary>
+    /// <summary>As ajudas do menu Opções apelativas (munição infinita, invencível, polícia que ignora), postas de novo de tempos em tempos.</summary>
     public partial class ModPrincipal
     {
         // Curto pra estrela de procurado sumir antes de a polícia vir, e barato: são poucas chamadas ao jogo.

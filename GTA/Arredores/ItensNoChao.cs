@@ -79,6 +79,22 @@ namespace GtaAcessivel
             return null;
         }
 
+        /// <summary>A pessoa ganha algo pegando: vida e colete só se faltam. Pacote e modelo desconhecido podem ser da missão.</summary>
+        public static bool Falta(Prop objeto, Ped pessoa)
+        {
+            if (!TipoPorModelo.TryGetValue(objeto.Model.Hash, out TipoDeItem tipo))
+                return false;
+
+            switch (tipo)
+            {
+                case TipoDeItem.Vida: return pessoa.Health < pessoa.MaxHealth;
+                case TipoDeItem.Colete: return pessoa.Armor < Game.Player.MaxArmor;
+                case TipoDeItem.Dinheiro:
+                case TipoDeItem.Municao: return true;
+                default: return false;
+            }
+        }
+
         private static string NomeDo(TipoDeItem tipo)
         {
             switch (tipo)

@@ -81,8 +81,10 @@ namespace GtaAcessivel
             // Antes dos que desligam controles do jogo.
             new ParteDoTick("no menu pelo controle", TickMenuPeloControle),
             new ParteDoTick("no piloto automático", TickPilotoAutomatico),
+            new ParteDoTick("na dica de fugir da polícia", TickDicaDeFuga),
             new ParteDoTick("ao descer do carro e seguir a pé", TickTerminarAPe),
             new ParteDoTick("ao se proteger", TickSeProteger),
+            new ParteDoTick("ao destravar a proteção", TickDestravarProtecao),
             new ParteDoTick("ao se proteger sozinho", TickProtegerSozinho),
             new ParteDoTick("no bipe do alvo", TickMarcadores),
             new ParteDoTick("ao seguir o destino do mapa", TickDestinoDoMapa),

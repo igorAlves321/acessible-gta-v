@@ -27,7 +27,7 @@ namespace GtaAcessivel
 
         private void TickTransito()
         {
-            if (!_config.Arredores.AvisarTransito || !_buscaDoTransito.Passou(Game.GameTime))
+            if (!AvisoToca(AvisoCalavel.Transito, _config.Arredores.AvisarTransito) || !_buscaDoTransito.Passou(Game.GameTime))
                 return;
 
             Ped eu = Game.Player.Character;
@@ -41,7 +41,6 @@ namespace GtaAcessivel
                 return;
 
             Geometria.LadoDoAlvo(meu, outro.Position, out float frente, out float direita);
-            TocarTomDeVeiculoVindo(direita);
             Fala.Pedir(Texto.De("{0} vindo, {1}.", NomeCurto(outro), Bussola.LadoRelativo(frente, direita)),
                 PrioridadeDaFala.Critica);
         }

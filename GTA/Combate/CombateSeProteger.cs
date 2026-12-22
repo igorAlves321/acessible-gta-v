@@ -20,6 +20,9 @@ namespace GtaAcessivel
 
         private const int EsperaPraEncostarMs = 2500;
 
+        /// <summary>Por quanto tempo o mod segura o botão: num frame só, o jogo pode não ver o aperto.</summary>
+        private const int SegurarBotaoDeProtegerMs = 200;
+
         private enum PassoDaProtecao { Nenhum, PeloJogo, PeloBotao }
 
         /// <summary>A missão pediu pra se proteger, no objetivo ou na caixa de ajuda.</summary>
@@ -28,6 +31,10 @@ namespace GtaAcessivel
         private bool _protegerAoChegar;
         private PassoDaProtecao _passoDaProtecao = PassoDaProtecao.Nenhum;
         private int _passoDaProtecaoDesde;
+
+        /// <summary>O outro jeito de encostar, se o primeiro não der.</summary>
+        private PassoDaProtecao _passoReserva = PassoDaProtecao.Nenhum;
+        private Vector3 _lugarDaProtecao;
 
         private enum MotivoDaProtecao
         {
@@ -109,21 +116,32 @@ namespace GtaAcessivel
         private void Encostar(Vector3 lugar, MotivoDaProtecao motivo)
         {
             _motivoDaProtecao = motivo;
-            Ped eu = Game.Player.Character;
+            _lugarDaProtecao = lugar;
 
-            // Sem fim de tempo, sem espiar nem atirar sozinho: quem decide sair é o jogador.
-            Function.Call(Hash.TASK_PUT_PED_DIRECTLY_INTO_COVER, eu, lugar.X, lugar.Y, lugar.Z,
-                -1, false, 0f, false, false, 0, false);
-            IrProPasso(PassoDaProtecao.PeloJogo);
+            // No ponto da missão, só o botão conta: com a ordem do mod o corpo encosta, mas
+            // a missão não aceita e fica esperando o jogador se proteger (a bomba do Prólogo).
+            if (motivo != MotivoDaProtecao.Luta && PertoDoPontoDeProtecao())
+                IrProPasso(PassoDaProtecao.PeloBotao, PassoDaProtecao.PeloJogo);
+            else
+                IrProPasso(PassoDaProtecao.PeloJogo, PassoDaProtecao.PeloBotao);
         }
 
-        private void IrProPasso(PassoDaProtecao passo)
+        private void IrProPasso(PassoDaProtecao passo, PassoDaProtecao reserva)
         {
             _passoDaProtecao = passo;
+            _passoReserva = reserva;
             _passoDaProtecaoDesde = Game.GameTime;
+
+            Ped eu = Game.Player.Character;
+            if (passo == PassoDaProtecao.PeloBotao)
+                eu.Task.ClearAll();
+            else if (passo == PassoDaProtecao.PeloJogo)
+                // Sem fim de tempo, sem espiar nem atirar sozinho: quem decide sair é o jogador.
+                Function.Call(Hash.TASK_PUT_PED_DIRECTLY_INTO_COVER, eu, _lugarDaProtecao.X, _lugarDaProtecao.Y,
+                    _lugarDaProtecao.Z, -1, false, 0f, false, false, 0, false);
         }
 
-        /// <summary>Confere se encostou. Se o jogo não achou proteção no ponto, aperta o botão como o jogador faria.</summary>
+        /// <summary>Aperta o botão como o jogador faria, se é a vez dele, e confere se encostou. Se não deu, tenta do outro jeito.</summary>
         private void TickSeProteger()
         {
             if (_passoDaProtecao == PassoDaProtecao.Nenhum)
@@ -141,17 +159,18 @@ namespace GtaAcessivel
                 return;
             }
 
+            if (_passoDaProtecao == PassoDaProtecao.PeloBotao && passou <= SegurarBotaoDeProtegerMs)
+                Game.SetControlValueNormalized(Control.Cover, 1f);
+
             if (eu.IsDead || passou >= EsperaPraEncostarMs)
                 PassarDePasso(eu);
         }
 
         private void PassarDePasso(Ped eu)
         {
-            if (!eu.IsDead && _passoDaProtecao == PassoDaProtecao.PeloJogo)
+            if (!eu.IsDead && _passoReserva != PassoDaProtecao.Nenhum)
             {
-                eu.Task.ClearAll();
-                Game.SetControlValueNormalized(Control.Cover, 1f);
-                IrProPasso(PassoDaProtecao.PeloBotao);
+                IrProPasso(_passoReserva, PassoDaProtecao.Nenhum);
                 return;
             }
 

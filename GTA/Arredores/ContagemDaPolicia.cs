@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using GTA;
 using GTA.Math;
 
@@ -21,13 +22,7 @@ namespace GtaAcessivel
         public static ContagemDaPolicia Contar(Ped eu)
         {
             Vector3 aqui = eu.Position;
-            var contagem = new ContagemDaPolicia();
-
-            foreach (Ped pessoa in World.GetNearbyPeds(aqui, RaioDosPoliciais))
-            {
-                if (EhPolicialEmTerra(pessoa, eu))
-                    contagem.Policiais++;
-            }
+            var contagem = new ContagemDaPolicia { Policiais = Lugares(eu).Count };
 
             foreach (Vehicle veiculo in World.GetNearbyVehicles(aqui, RaioDosHelicopteros))
             {
@@ -36,6 +31,19 @@ namespace GtaAcessivel
             }
 
             return contagem;
+        }
+
+        /// <summary>Onde está cada policial em terra por perto.</summary>
+        public static List<Vector3> Lugares(Ped eu)
+        {
+            var lugares = new List<Vector3>();
+            foreach (Ped pessoa in World.GetNearbyPeds(eu.Position, RaioDosPoliciais))
+            {
+                if (EhPolicialEmTerra(pessoa, eu))
+                    lugares.Add(pessoa.Position);
+            }
+
+            return lugares;
         }
 
         /// <summary>Quem está no helicóptero já conta como helicóptero, não como policial.</summary>

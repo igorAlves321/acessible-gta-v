@@ -47,6 +47,15 @@ namespace GtaAcessivel
         /// <summary>Quando o carro não chega no ponto exato, o piloto desce e termina a pé.</summary>
         public bool PilotoTerminaAPe { get; set; } = true;
 
+        /// <summary>Procurado, o piloto de carro foge da polícia antes de seguir viagem.</summary>
+        public bool FugirDaPolicia { get; set; } = true;
+
+        /// <summary>Com o piloto ligado, calam os avisos do que ele já resolve: radar, trânsito, chão, cobertura e bipe do item.</summary>
+        public bool CalarAvisosComPiloto { get; set; } = true;
+
+        /// <summary>O piloto a pé pega de passagem arma, vida, colete, munição e dinheiro.</summary>
+        public bool PilotoPegaItens { get; set; } = true;
+
         // Fora desses limites o assistente viraria pro lado errado ou bateria no carro da frente.
         private const float ForcaMaxima = 2f;
         private const float MenorDistancia = 0.5f; // segundos

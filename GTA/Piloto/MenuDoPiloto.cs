@@ -20,6 +20,12 @@ namespace GtaAcessivel
                 () => _config.Direcao.PilotoEntraNoVeiculo, ligado => _config.Direcao.PilotoEntraNoVeiculo = ligado),
             OpcaoSalva.Criar("Descer e terminar a pé",
                 () => _config.Direcao.PilotoTerminaAPe, ligado => _config.Direcao.PilotoTerminaAPe = ligado),
+            OpcaoSalva.Criar("Fugir da polícia",
+                () => _config.Direcao.FugirDaPolicia, ligado => _config.Direcao.FugirDaPolicia = ligado),
+            OpcaoSalva.Criar("Pegar itens no caminho",
+                () => _config.Direcao.PilotoPegaItens, ligado => _config.Direcao.PilotoPegaItens = ligado),
+            OpcaoSalva.Criar("Calar avisos com o piloto",
+                () => _config.Direcao.CalarAvisosComPiloto, ligado => _config.Direcao.CalarAvisosComPiloto = ligado),
             OpcaoDoPiloto("Evitar rodovias", d => d.EvitarRodovias, (d, ligado) => d.EvitarRodovias = ligado),
             OpcaoDoPiloto("Estradas de terra e estacionamentos",
                 d => d.UsarEstradasDeTerra, (d, ligado) => d.UsarEstradasDeTerra = ligado));

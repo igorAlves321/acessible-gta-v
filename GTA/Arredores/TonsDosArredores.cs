@@ -41,19 +41,6 @@ namespace GtaAcessivel
             TocarNosArredores(tom);
         }
 
-        /// <summary>
-        /// Um "plim" agudo, curto e que sobe um pouco, do lado do item. Mais grave
-        /// quando o item fica pra trás, porque o lado do fone não diz frente ou trás.
-        /// </summary>
-        private void TocarBipeDoItem(float lado, bool atras) => TocarNosArredores(new Tom
-        {
-            Frequencia = atras ? 1100f : 1800f,
-            FrequenciaFinal = atras ? 1300f : 2100f,
-            Duracao = 0.07f,
-            Lado = lado,
-            Onda = FormaDeOnda.Seno,
-        });
-
         private void TocarNosArredores(Tom tom)
         {
             tom.Volume = Numeros.Limitar01(_config.Arredores.VolumeDosTons);

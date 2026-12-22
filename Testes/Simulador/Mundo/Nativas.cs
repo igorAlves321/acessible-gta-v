@@ -148,6 +148,15 @@ namespace Simulador
                 if (c == M.Eu && !mirava) M.Contar("o mod mandou o personagem: " + c.Tarefa.Nome);
                 return null;
             });
+            N(Hash.TASK_GO_STRAIGHT_TO_COORD, a =>
+            {
+                Coisa c = C(a[0]);
+                var alvo = new Vector3(F(a[1]), F(a[2]), F(a[3]));
+                float vel = F(a[4]);
+                c.Tarefa = new IrAPe { Alvo = alvo, Velocidade = vel >= 2f ? 5f : 1.5f, Chegada = 0.3f, Nome = $"ir reto até ({alvo.X:0}, {alvo.Y:0})" };
+                if (c == M.Eu) M.Contar("o mod mandou o personagem: " + c.Tarefa.Nome);
+                return null;
+            });
             N(Hash.TASK_FOLLOW_NAV_MESH_TO_COORD, a =>
             {
                 Coisa c = C(a[0]);
@@ -181,6 +190,17 @@ namespace Simulador
                 return null;
             });
             N(Hash.TASK_VEHICLE_TEMP_ACTION, a => null);
+            N(Hash.GET_VEHICLE_ESTIMATED_MAX_SPEED, a => 45f);
+            N(Hash.GET_VEHICLE_MAX_TRACTION, a => 2.2f);
+            N(Hash.GET_POS_ALONG_GPS_TYPE_ROUTE, a =>
+            {
+                // Sem ruas no mundo falso, a rota é a linha reta até o waypoint.
+                if (M.Waypoint == null || I(a[3]) != 0) return false;
+                Vector3 falta = M.Waypoint.Value - M.Eu.Onde;
+                falta.Z = 0;
+                Saida(a[0], M.Eu.Onde + falta.Normalized * Math.Min(falta.Length(), F(a[2])));
+                return true;
+            });
             N(Hash.SET_DRIVE_TASK_CRUISE_SPEED, a =>
             {
                 Coisa c = C(a[0]);

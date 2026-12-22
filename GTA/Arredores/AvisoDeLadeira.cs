@@ -16,7 +16,7 @@ namespace GtaAcessivel
 
         private void TickLadeira()
         {
-            if (!_config.Arredores.AvisarLadeira || !_medicaoDaLadeira.Passou(Game.GameTime))
+            if (!AvisoToca(AvisoCalavel.Ladeira, _config.Arredores.AvisarLadeira) || !_medicaoDaLadeira.Passou(Game.GameTime))
                 return;
 
             Ped eu = Game.Player.Character;

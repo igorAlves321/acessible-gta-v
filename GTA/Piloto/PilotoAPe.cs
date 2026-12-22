@@ -17,6 +17,7 @@ namespace GtaAcessivel
     internal class PilotoAPe : JeitoDeIr
     {
         private const string NomeDaTarefa = "SCRIPT_TASK_FOLLOW_NAV_MESH_TO_COORD";
+        private const string NomeDaTarefaReta = "SCRIPT_TASK_GO_STRAIGHT_TO_COORD";
         private const string NomeDaTarefaMirando = "SCRIPT_TASK_GO_TO_COORD_WHILE_AIMING_AT_ENTITY";
 
         // Ritmos do jogo: 1 anda, 2 corre, 3 corre o mais que pode.
@@ -41,6 +42,9 @@ namespace GtaAcessivel
         /// <summary>Marcador de missão tem que ser pisado.</summary>
         private const float RaioNoLugarExato = 1f;
         private const float RaioDaTarefa = 1f;
+
+        /// <summary>O jogo só entrega o item a quem passa em cima dele.</summary>
+        private const float RaioDoItem = 0.3f;
         private const int SemLimiteDeTempo = -1;
         private const int SemPontariaGuardada = -1;
 
@@ -68,6 +72,31 @@ namespace GtaAcessivel
         private const int TempoSemChegarMaisPertoMs = 180000;
         private const float AvancoMinimo = 10f;
 
+        // Preso num obstáculo, o personagem recua e tenta de novo sem parar: a velocidade engana.
+        private const int EmpacadoMs = 4000;
+        private const float RaioDeEmpacadoM = 1.5f;
+        private const int DesviosNoMesmoLugar = 4;
+
+        // Rodando num círculo maior perto do objetivo, sem chegar mais perto.
+        private const float PertoDoLugarExatoM = 30f;
+        private const int SemAproximarMs = 20000;
+        private const float AproximouM = 1f;
+
+        /// <summary>Virar pro destino antes de chegar no ponto da volta raspa no obstáculo.</summary>
+        private const float ChegouNoDesvioM = 0.3f;
+
+        /// <summary>O jogo pode dar a caminhada por terminada um pouco antes do ponto.</summary>
+        private const float ParouNoDesvioM = 1f;
+
+        /// <summary>Daqui pra perto, a volta já conferiu o caminho reto até o destino.</summary>
+        private const float RetoAteODestinoM = 10f;
+
+        private const float SemDeslizar = 0f;
+
+        private readonly DetectorDeEmpacado _empacado = new DetectorDeEmpacado(EmpacadoMs, RaioDeEmpacadoM);
+        private readonly VigiaDeAvanco _aproximacao = new VigiaDeAvanco(SemAproximarMs, AproximouM);
+        private readonly Tentativas _desvios = new Tentativas(DesviosNoMesmoLugar);
+        private readonly BuscaDeDesvio _busca = new BuscaDeDesvio();
         private readonly DetectorDeParado _parado = new DetectorDeParado(TempoParadoMs);
         private readonly Tentativas _tentativas = new Tentativas(TentativasNoMesmoLugar);
         private readonly VigiaDeAvanco _avanco = new VigiaDeAvanco(TempoSemChegarMaisPertoMs, AvancoMinimo);
@@ -75,6 +104,7 @@ namespace GtaAcessivel
         private readonly Func<bool> _destinoEhExato;
         private readonly CombateDoPiloto _combate;
         private readonly Func<bool> _temPressa;
+        private readonly ColetaNoCaminho _coleta;
         private readonly CorridaLiberada _corrida = new CorridaLiberada();
         private Ped _alvoDaMira;
         private bool _atirando;
@@ -90,16 +120,21 @@ namespace GtaAcessivel
         private Vector3 _waypoint;
         private Vector3 _alvo;
         private bool _alvoAcertado;
+
+        /// <summary>Dando a volta num obstáculo: o ponto pra ir em linha reta, sem a malha do jogo.</summary>
+        private Vector3? _reto;
         private int _mandadoEm;
         private bool _soltouOMovimento;
 
         /// <param name="destinoEhExato">Se o destino é um ponto pra pisar em cima, com a altura certa, e não um lugar no mapa.</param>
         /// <param name="temPressa">A missão pede pressa: corrida, perseguição, fuga ou prazo.</param>
-        public PilotoAPe(Func<bool> destinoEhExato, CombateDoPiloto combate, Func<bool> temPressa)
+        /// <param name="coleta">Os itens pra pegar de passagem, ou null se este jeito não desvia por nada.</param>
+        public PilotoAPe(Func<bool> destinoEhExato, CombateDoPiloto combate, Func<bool> temPressa, ColetaNoCaminho coleta = null)
         {
             _destinoEhExato = destinoEhExato;
             _combate = combate;
             _temPressa = temPressa;
+            _coleta = coleta;
         }
 
         /// <summary>O passo escolhido nas setas, ou o da missão: no máximo com pressa, correndo sem.</summary>
@@ -204,6 +239,11 @@ namespace GtaAcessivel
             _parado.Reiniciar();
             _tentativas.Reiniciar(Jogador.Position);
             _avanco.Reiniciar(-Geometria.Distancia2D(Jogador.Position, destino), Game.GameTime);
+            _reto = null;
+            _coleta?.Largar();
+            _busca.Reiniciar();
+            _desvios.Reiniciar(Jogador.Position);
+            RecomecarVigiasDeEmpacado();
             MandarAndar();
         }
 
@@ -233,11 +273,29 @@ namespace GtaAcessivel
 
             _corrida.Ler(Game.GameTime);
 
+            FimDoPiloto semVolta = AcompanharBusca();
+            if (semVolta != null)
+                return semVolta;
+
             // Só manda de novo quando algo muda: a tarefa recomeça a cada vez.
             bool mudouOPasso = LerPressa();
-            if (PodeRefazerATarefa && (LerCombate() | mudouOPasso))
+            if (PodeRefazerATarefa && (LerCombate() | mudouOPasso | MudouAColeta()))
                 MandarAndar();
             return null;
+        }
+
+        private bool PegandoItem => _coleta?.Lugar != null;
+
+        /// <summary>Começou a desviar pra um item, ou voltou pro caminho. O tempo do desvio não conta como estar preso.</summary>
+        private bool MudouAColeta()
+        {
+            bool podeDesviar = _reto == null && !_busca.Procurando && !_furtivo;
+            if (_coleta == null || !_coleta.Mudou(Jogador, _alvo, _emPerigo, _pressa, podeDesviar))
+                return false;
+
+            _parado.Reiniciar();
+            RecomecarVigiasDeEmpacado();
+            return true;
         }
 
         /// <summary>A pressa da missão e se o jogo deixa correr no máximo. True se o passo mudou.</summary>
@@ -304,12 +362,21 @@ namespace GtaAcessivel
             if (falta <= (_exato ? RaioNoLugarExato : RaioDeChegada))
                 return Chegada();
 
+            if (PegandoItem)
+                return null;
+
             if (!_alvoAcertado)
                 AcertarAlvo();
 
             int agora = Game.GameTime;
             if (_avanco.Parou(-Geometria.Distancia2D(Jogador.Position, _alvo), agora))
                 return SemCaminho();
+
+            if (_busca.Procurando || PassouDoDesvio())
+                return null;
+
+            if (Empacou(falta, agora))
+                return ProcurarDesvio();
 
             if (agora - _mandadoEm < EsperaDepoisDeMandarMs)
                 return null;
@@ -342,11 +409,15 @@ namespace GtaAcessivel
         }
 
         public override bool TarefaAindaEhMinha() => 
-            TarefaDoJogo.EstaAtiva(Jogador, NomeDaTarefa) || TarefaDoJogo.EstaAtiva(Jogador, NomeDaTarefaMirando);
+            TarefaDoJogo.EstaAtiva(Jogador, NomeDaTarefa) || TarefaDoJogo.EstaAtiva(Jogador, NomeDaTarefaMirando)
+            || TarefaDoJogo.EstaAtiva(Jogador, NomeDaTarefaReta);
 
         public override void Encerrar()
         {
             Function.Call(Hash.SET_PED_PATH_MAY_ENTER_WATER, Jogador, true);
+            _busca.Cancelar();
+            _coleta?.Largar();
+            _reto = null;
             _alvoDaMira = null;
             _atirando = _emPerigo = false;
             if (_pontariaDeAntes == SemPontariaGuardada)
@@ -362,17 +433,26 @@ namespace GtaAcessivel
         protected virtual void MandarAndar()
         {
             _mandadoEm = Game.GameTime;
+            Vector3 ponto = _reto ?? _coleta?.Lugar ?? _alvo;
+            bool pelaMalha = _reto == null;
             if (_alvoDaMira != null)
             {
                 // Mirando não dá pra correr o mais que pode: o passo mais rápido é o de correr.
-                Function.Call(Hash.TASK_GO_TO_COORD_WHILE_AIMING_AT_ENTITY, Jogador, _alvo.X, _alvo.Y, _alvo.Z,
-                    _alvoDaMira, RitmoCorrendo, _atirando, RaioDaTarefa, FreiaMirandoM, true, IrAteOndeDer, true,
+                Function.Call(Hash.TASK_GO_TO_COORD_WHILE_AIMING_AT_ENTITY, Jogador, ponto.X, ponto.Y, ponto.Z,
+                    _alvoDaMira, RitmoCorrendo, _atirando, RaioDaTarefa, FreiaMirandoM, pelaMalha, IrAteOndeDer, true,
                     (uint)FiringPattern.FullAuto, SemLimiteDeTempo);
                 return;
             }
 
-            Function.Call(Hash.TASK_FOLLOW_NAV_MESH_TO_COORD, Jogador, _alvo.X, _alvo.Y, _alvo.Z,
-                Ritmo, SemLimiteDeTempo, RaioDaTarefa, IrAteOndeDer, SemDirecaoFinal);
+            if (!pelaMalha)
+            {
+                Function.Call(Hash.TASK_GO_STRAIGHT_TO_COORD, Jogador, ponto.X, ponto.Y, ponto.Z,
+                    RitmoAndando, SemLimiteDeTempo, SemDirecaoFinal, SemDeslizar);
+                return;
+            }
+
+            Function.Call(Hash.TASK_FOLLOW_NAV_MESH_TO_COORD, Jogador, ponto.X, ponto.Y, ponto.Z,
+                Ritmo, SemLimiteDeTempo, PegandoItem ? RaioDoItem : RaioDaTarefa, IrAteOndeDer, SemDirecaoFinal);
         }
 
         /// <summary>
@@ -399,8 +479,66 @@ namespace GtaAcessivel
             MandarAndar();
         }
 
+        private void RecomecarVigiasDeEmpacado()
+        {
+            _empacado.Reiniciar(Jogador.Position, Game.GameTime);
+            _aproximacao.Reiniciar(-Geometria.Distancia2D(Jogador.Position, _alvo), Game.GameTime);
+        }
+
+        private bool Empacou(float falta, int agora)
+        {
+            bool rodando = _aproximacao.Parou(-falta, agora) && _exato && falta <= PertoDoLugarExatoM;
+            return _empacado.Empacou(Jogador.Position, agora) || rodando;
+        }
+
+        private FimDoPiloto ProcurarDesvio()
+        {
+            _reto = null;
+            if (!_desvios.PodeTentar(Jogador.Position))
+                return SemCaminho();
+
+            _busca.Comecar(Jogador, _alvo);
+            return null;
+        }
+
+        /// <summary>A resposta da busca pela volta, que leva alguns frames.</summary>
+        private FimDoPiloto AcompanharBusca()
+        {
+            if (!_busca.Terminou(out Vector3? desvio))
+                return null;
+
+            RecomecarVigiasDeEmpacado();
+            if (desvio == null)
+                return TentarDeNovo();
+
+            Log.Info("Piloto a pé: preso a " + Geometria.Distancia2D(Jogador.Position, _alvo).ToString("F0")
+                + " m do destino, dando a volta por " + desvio.Value + ".");
+            Fala.Pedir(Texto.De("Tem algo no caminho. Dando a volta."));
+            _parado.Reiniciar();
+            _reto = desvio;
+            MandarAndar();
+            return null;
+        }
+
+        /// <summary>No ponto da volta, segue pro destino: reto se ele está perto, senão pela malha.</summary>
+        private bool PassouDoDesvio()
+        {
+            if (_reto == null || _reto == _alvo)
+                return false;
+
+            float falta = Geometria.Distancia2D(Jogador.Position, _reto.Value);
+            if (falta > (TarefaAindaEhMinha() ? ChegouNoDesvioM : ParouNoDesvioM))
+                return false;
+
+            bool perto = Geometria.Distancia2D(Jogador.Position, _alvo) <= RetoAteODestinoM;
+            _reto = perto ? _alvo : (Vector3?)null;
+            MandarAndar();
+            return true;
+        }
+
         private FimDoPiloto TentarDeNovo()
         {
+            _reto = null;
             if (!_tentativas.PodeTentar(Jogador.Position))
                 return SemCaminho();
 

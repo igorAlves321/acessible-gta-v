@@ -385,7 +385,13 @@ Mirando: {0}.=Aiming at: {0}.
 Não vejo o alvo agora. A parte não mudou.=I cannot see the target right now. The body part did not change.
 
 # Combate/CombateCobertura
-Cobertura, {0}.=Cover, {0}.
+Pegar itens no caminho=Pick up items on the way
+Calar avisos com o piloto=Silence alerts with the autopilot
+Pegando: {0}.=Picking up: {0}.
+Proteção {0}, {1}.=Cover {0}, {1}.
+Proteção. Aperte {0}.=Cover. Press {0}.
+Proteção aqui.=Cover here.
+Opções apelativas=Cheat options
 só durante um combate=only during a fight
 você já está numa cobertura=you are already in cover
 só a pé=only on foot
@@ -1032,7 +1038,7 @@ Não deu pra desvirar o veículo aqui.=Could not flip the vehicle here.
 Vida e colete cheios.=Health and armor full.
 Você já está sem estrelas.=You already have no stars.
 O jogo não deixa passar de {0} agora.=The game won't go above {0} right now.
-A polícia ignora você. Desligue isso no menu Combate pra subir o procurado.=The police ignore you. Turn that off in the Combat menu to raise your wanted level.
+A polícia ignora você. Desligue isso no menu Opções apelativas pra subir o procurado.=The police ignore you. Turn that off in the Cheat options menu to raise your wanted level.
 Procurado: {0}.=Wanted: {0}.
 Waypoint marcado aqui. {0}.=Waypoint set here. {0}.
 
@@ -1249,9 +1255,9 @@ Não consegui chegar na vaga. Ela está a {0}. Você está no controle.=I couldn
 # Piloto/EstilosDoPiloto
 ágil=agile
 Desvia do trânsito, mas para no sinal e pra pedestre.=Goes around traffic, but stops at lights and for pedestrians.
-Não espera sinal e ultrapassa.=Runs red lights and overtakes.
+No limite do carro. Não espera sinal e ultrapassa.=At the car's limit. Runs red lights and overtakes.
 jogador=player
-Dirige como quem joga: rápido, ultrapassa pela contramão e não espera sinal.=Drives like a player: fast, overtakes in the oncoming lane and runs red lights.
+Dirige como quem joga: no limite do carro, freia antes das curvas, ultrapassa pela contramão e não espera sinal.=Drives like a player: at the car's limit, brakes before corners, overtakes in the oncoming lane and runs red lights.
 Respeita sinal e espera os outros carros.=Obeys lights and waits for other cars.
 
 # Piloto/Manobras
@@ -1298,6 +1304,7 @@ Já está andando.=Already walking.
 Correndo.=Running.
 Andando.=Walking.
 Refazendo o caminho.=Finding the way again.
+Tem algo no caminho. Dando a volta.=Something is in the way. Going around it.
 Chegou ao destino. Você está no controle.=You reached the destination. You are in control.
 Chegando. Vou encostar na beira da rua.=Arriving. I'll pull over at the side of the road.
 Waypoint a {0}. Você está no controle.=Waypoint {0}. You are in control.
@@ -1377,7 +1384,12 @@ De lá faltam uns {0} por terra.=From there it is about {0} by land.
 # Piloto/PilotoDeCarro
 O carro quebrou.=The car broke down.
 Piloto automático passeando a {0} quilômetros por hora. Marque um waypoint pra ir a um lugar.=Autopilot cruising at {0} kilometers per hour. Set a waypoint to go somewhere.
-Piloto em corrida pro waypoint a {0} quilômetros por hora. {1}.=Racing autopilot going to the waypoint at {0} kilometers per hour. {1}.
+Piloto indo pro waypoint, até {0} quilômetros por hora. {1}.=Autopilot going to the waypoint, up to {0} kilometers per hour. {1}.
+Fugindo da polícia, {0}.=Running from the police, {0}.
+Despistei a polícia.=I lost the police.
+Parei de fugir.=I stopped running.
+Ligue o piloto automático pra fugir da polícia.=Turn on the autopilot to run from the police.
+Fugir da polícia=Run from the police
 Piloto automático indo pro waypoint a {0} quilômetros por hora. {1}.=Autopilot going to the waypoint at {0} kilometers per hour. {1}.
 Chegou ao marcador. Você está no controle.=You reached the marker. You are in control.
 
