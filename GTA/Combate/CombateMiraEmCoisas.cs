@@ -45,7 +45,7 @@ namespace GtaAcessivel
             SoltarAsMiras();
 
             string texto = Texto.De("Mira presa em {0}.", AlvosDaMira.Nome(AlvoDaMiraAtual));
-            if (!_config.Combate.PrenderMira)
+            if (!MiraPresaVale)
                 texto += " " + Texto.De("A mira presa está desligada no menu Combate.");
             Fala.Pedir(texto);
         }
@@ -73,7 +73,19 @@ namespace GtaAcessivel
             if (_varreduraDaMira.Passou(agora))
                 _coisasDaMira = ProcurarCoisasDaMira(eu);
 
-            switch (_miraEmCoisa.Atualizar(eu, _coisasDaMira, agora))
+            AtualizarMiraEmCoisa(_coisasDaMira);
+            if (_miraEmCoisa.Alvo == null)
+                DizerSeNaoHaAlvo(agora);
+            else
+                _disseQueNaoHaAlvo = true;
+        }
+
+        /// <summary>Prende, segura e fala do que mudou no alvo, um destes candidatos.</summary>
+        private void AtualizarMiraEmCoisa(List<CoisaNaMira> candidatas)
+        {
+            Ped eu = Game.Player.Character;
+            int agora = Game.GameTime;
+            switch (_miraEmCoisa.Atualizar(eu, candidatas, agora))
             {
                 case MudancaDaMira.Prendeu:
                     _puxaoDaCamera.Desarmar();
@@ -85,7 +97,7 @@ namespace GtaAcessivel
                     break;
                 case MudancaDaMira.NaoEhMaisInimigo:
                     // Objeto sai da lista quando a missão tira o marcador, quase sempre porque ele foi acertado.
-                    Fala.Pedir(AlvoDaMiraAtual == AlvoDaMira.Objetos ? Texto.De("O marcador do alvo sumiu.") : Texto.De("Mira solta."));
+                    Fala.Pedir(AlvoDaMiraAtual != AlvoDaMira.Veiculos ? Texto.De("O marcador do alvo sumiu.") : Texto.De("Mira solta."));
                     break;
                 case MudancaDaMira.AlvoDestruido:
                     Fala.Pedir(Texto.De("Veículo destruído."), PrioridadeDaFala.Critica);
@@ -93,17 +105,13 @@ namespace GtaAcessivel
             }
 
             if (_miraEmCoisa.Alvo == null)
-            {
-                DizerSeNaoHaAlvo(agora);
                 return;
-            }
 
-            _disseQueNaoHaAlvo = true;
             if (_leituraDoEstrago.Passou(agora))
                 FalarDoEstrago(_miraEmCoisa.Alvo);
             if (_config.Combate.TrocarParteDoCorpo)
                 TrocarParteDaCoisa(eu);
-            TrocarCoisaDaMira(eu, agora);
+            TrocarCoisaDaMira(eu, candidatas, agora);
         }
 
         /// <summary>"Pneu furado.", "Motorista sem vida.", "Veículo com 50% de saúde.", "Acertou o objeto."</summary>
@@ -227,14 +235,14 @@ namespace GtaAcessivel
         }
 
         /// <summary>Puxão pra cima vai pro próximo alvo, pra baixo volta, pela distância.</summary>
-        private void TrocarCoisaDaMira(Ped eu, int agora)
+        private void TrocarCoisaDaMira(Ped eu, List<CoisaNaMira> candidatas, int agora)
         {
             // O eixo do jogo cresce pra baixo: pra cima é negativo.
             int sentido = -_puxaoVertical.Ler(agora);
             if (sentido == 0)
                 return;
 
-            string texto = _miraEmCoisa.TrocarAlvo(sentido, eu, _coisasDaMira, agora)
+            string texto = _miraEmCoisa.TrocarAlvo(sentido, eu, candidatas, agora)
                 ? DescreverCoisa(_miraEmCoisa.Alvo) + "." + ParteSeNaoForAPadrao()
                 : Texto.De("Não tem outro alvo à vista.");
             Fala.ResponderTecla(() => Fala.Pedir(texto));

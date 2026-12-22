@@ -50,14 +50,19 @@ namespace GtaAcessivel
                 return;
             }
 
-            _miraEmCoisa.Soltar();
-            SegurarMiraEmPessoa();
+            // Com a mira já no veículo ou objeto da missão, ela não pula pra uma pessoa que aparece.
+            if (_miraEmCoisa.Alvo == null)
+                SegurarMiraEmPessoa();
+            if (SegurouCoisaDaMissao())
+                return;
+
+            DizerOndeEstaOAlvoDaMissao(Game.GameTime);
             LembrarDosVeiculos(Game.GameTime);
         }
 
         private void SegurarMiraEmPessoa()
         {
-            switch (_miraPresa.Atualizar(Game.Player.Character, AlvosDaMiraEmPessoas(), Game.GameTime))
+            switch (_miraPresa.Atualizar(Game.Player.Character, AlvosDaMiraEmPessoas(), VemPrimeiroNaMira, Game.GameTime))
             {
                 case MudancaDaMira.Prendeu:
                     // O mouse ainda pode estar andando de quando o jogador procurava o alvo.
@@ -130,7 +135,7 @@ namespace GtaAcessivel
 
         private bool PodePrenderMira()
         {
-            if (!_config.Combate.PrenderMira || !InimigosEmDia)
+            if (!MiraPresaVale || !InimigosEmDia)
                 return false;
 
             Ped eu = Game.Player.Character;

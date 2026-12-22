@@ -27,7 +27,7 @@ namespace GtaAcessivel
         }
 
         /// <summary>Vermelho é a cor que o jogo dá ao que é inimigo ou alvo da missão.</summary>
-        private static bool MarcadaDeVermelho(Ped pessoa)
+        public static bool MarcadaDeVermelho(Ped pessoa)
         {
             Blip marcador = pessoa.AttachedBlip;
             return marcador != null && marcador.Exists() && marcador.Color == BlipColor.Red

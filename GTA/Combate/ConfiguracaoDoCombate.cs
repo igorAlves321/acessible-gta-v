@@ -24,6 +24,12 @@ namespace GtaAcessivel
         /// </summary>
         public bool PrenderMira { get; set; } = true;
 
+        /// <summary>
+        /// Em missão, a mira presa vale mesmo com PrenderMira desligado, e vai primeiro em
+        /// quem (ou no que) a missão marcou de vermelho.
+        /// </summary>
+        public bool TravarNoAlvoDaMissao { get; set; } = true;
+
         /// <summary>No que a mira presa segura: "Pessoas" (inimigos), "Veiculos" (com inimigo dentro ou marcados de vermelho) ou "Objetos" (marcados pela missão).</summary>
         [JsonConverter(typeof(StringEnumConverter))]
         public AlvoDaMira AlvoDaMira { get; set; } = AlvoDaMira.Pessoas;

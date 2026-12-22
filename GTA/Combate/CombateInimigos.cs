@@ -72,16 +72,22 @@ namespace GtaAcessivel
         /// <summary>
         /// Em quem a mira presa pode segurar: os inimigos e, sem nenhum, quem a missão
         /// marcou de vermelho (os reféns do Prólogo). Com inimigo por perto, só ele, pra
-        /// mira nunca ir pra um refém no meio do tiroteio.
+        /// mira nunca ir pra um refém no meio do tiroteio. Quem foge não é refém: em missão,
+        /// o marcado que corre entra junto dos inimigos, senão escaparia.
         /// </summary>
         private List<Ped> AlvosDaMiraEmPessoas()
         {
             List<Ped> inimigos = InimigosVivos();
-            if (inimigos.Count > 0)
+            _marcadasDeVermelho.RemoveAll(pessoa => pessoa.IsDead);
+            if (inimigos.Count == 0)
+                return _marcadasDeVermelho;
+
+            List<Ped> fugindo = TravaNaMissao ? _marcadasDeVermelho.FindAll(pessoa => pessoa.IsFleeing) : new List<Ped>();
+            if (fugindo.Count == 0)
                 return inimigos;
 
-            _marcadasDeVermelho.RemoveAll(pessoa => pessoa.IsDead);
-            return _marcadasDeVermelho;
+            fugindo.AddRange(inimigos);
+            return fugindo;
         }
 
         private void AvisarSobreInimigos()

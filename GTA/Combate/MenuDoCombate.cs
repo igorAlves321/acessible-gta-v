@@ -36,6 +36,7 @@ namespace GtaAcessivel
                 Opcao("Bipe dos inimigos", c => c.BiparInimigos, (c, ligado) => c.BiparInimigos = ligado),
                 Opcao("Falar quem está na mira", c => c.FalarNaMira, (c, ligado) => c.FalarNaMira = ligado),
                 Opcao("Prender a mira no inimigo", c => c.PrenderMira, (c, ligado) => c.PrenderMira = ligado),
+                Opcao("Travar a mira no alvo da missão", c => c.TravarNoAlvoDaMissao, (c, ligado) => c.TravarNoAlvoDaMissao = ligado),
                 ItemDeMenu.Escolha("Alvo da mira presa", () => opcoes().AlvoDaMira, alvo =>
                 {
                     opcoes().AlvoDaMira = alvo;

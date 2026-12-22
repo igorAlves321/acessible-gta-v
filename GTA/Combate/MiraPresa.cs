@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using GTA;
@@ -74,7 +75,8 @@ namespace GtaAcessivel
         }
 
         /// <summary>Chame a cada frame enquanto o jogador mira: a câmera precisa do ajuste em todos.</summary>
-        public MudancaDaMira Atualizar(Ped jogador, IEnumerable<Ped> inimigos, int agora)
+        /// <param name="vemPrimeiro">Quem é escolhido antes dos outros, mesmo mais longe do centro.</param>
+        public MudancaDaMira Atualizar(Ped jogador, IEnumerable<Ped> inimigos, Func<Ped, bool> vemPrimeiro, int agora)
         {
             if (Alvo != null && Alvo.IsDead)
             {
@@ -84,14 +86,14 @@ namespace GtaAcessivel
 
             MudancaDaMira mudanca = MudancaDaMira.Nenhuma;
             if (_checagemDaVisao.Passou(agora))
-                mudanca = Alvo == null ? Procurar(jogador, inimigos, agora) : ConferirAlvo(jogador, inimigos, agora);
+                mudanca = Alvo == null ? Procurar(jogador, inimigos, vemPrimeiro, agora) : ConferirAlvo(jogador, inimigos, agora);
 
             if (Alvo != null)
                 ApontarCamera(jogador, Alvo.Bones[_osso].Position);
             return mudanca;
         }
 
-        private MudancaDaMira Procurar(Ped jogador, IEnumerable<Ped> inimigos, int agora)
+        private MudancaDaMira Procurar(Ped jogador, IEnumerable<Ped> inimigos, Func<Ped, bool> vemPrimeiro, int agora)
         {
             if (agora < _podeProcurarEm)
                 return MudancaDaMira.Nenhuma;
@@ -100,7 +102,8 @@ namespace GtaAcessivel
             Alvo = inimigos
                 .Select(inimigo => new { Pessoa = inimigo, Angulo = AnguloDoCentro(inimigo) })
                 .Where(candidato => candidato.Angulo <= AnguloMaximo)
-                .OrderBy(candidato => candidato.Angulo)
+                .OrderBy(candidato => vemPrimeiro(candidato.Pessoa) ? 0 : 1)
+                .ThenBy(candidato => candidato.Angulo)
                 .Take(CandidatosPorBusca)
                 .Select(candidato => candidato.Pessoa)
                 .FirstOrDefault(pessoa => AcharParteVisivel(jogador, pessoa));
