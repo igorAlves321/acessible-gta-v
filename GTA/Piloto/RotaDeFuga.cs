@@ -14,11 +14,17 @@ namespace GtaAcessivel
         private const int Direcoes = 12;
         private static readonly float[] DistanciasM = { 450f, 800f };
 
+        /// <summary>O esconderijo é perto: a polícia já perdeu de vista, correr longe chamaria atenção de outra viatura.</summary>
+        private static readonly float[] DistanciasDoEsconderijoM = { 200f, 350f };
+
         /// <summary>A rua mais perto está mais longe que isso: ali é mar ou mato.</summary>
         private const float RuaLongeM = 150f;
 
         // Quanto vale cada coisa, em metros de distância de um policial.
         private const float ValorDeSeguirEmFrente = 350f;
+
+        /// <summary>Escondendo, o carro já não corre: virar pra trás custa pouco, desde que longe da polícia.</summary>
+        private const float ValorDeSeguirEmFrenteNoEsconderijo = 100f;
         private const float ValorDeUmPolicialNoCaminho = 600f;
         private const float ParteDaDistanciaDaBusca = 0.3f;
 
@@ -29,12 +35,21 @@ namespace GtaAcessivel
         private const float PolicialNoCaminhoM = 250f;
 
         /// <returns>Null se o jogo não achou rua nenhuma.</returns>
-        public static Vector3? Escolher(Vehicle veiculo, IReadOnlyCollection<Vector3> policiais, Vector3 centroDaBusca)
+        public static Vector3? Escolher(Vehicle veiculo, IReadOnlyCollection<Vector3> policiais, Vector3 centroDaBusca) =>
+            Melhor(veiculo, policiais, centroDaBusca, DistanciasM, ValorDeSeguirEmFrente);
+
+        /// <summary>Uma rua perto e quieta, longe dos policiais e de onde eles procuram, pra parar e esperar.</summary>
+        /// <returns>Null se o jogo não achou rua nenhuma.</returns>
+        public static Vector3? EscolherEsconderijo(Vehicle veiculo, IReadOnlyCollection<Vector3> policiais, Vector3 centroDaBusca) =>
+            Melhor(veiculo, policiais, centroDaBusca, DistanciasDoEsconderijoM, ValorDeSeguirEmFrenteNoEsconderijo);
+
+        private static Vector3? Melhor(Vehicle veiculo, IReadOnlyCollection<Vector3> policiais, Vector3 centroDaBusca,
+            float[] distancias, float valorDeSeguirEmFrente)
         {
             Vector3 aqui = veiculo.Position;
             Vector3? melhor = null;
             float maiorNota = float.MinValue;
-            foreach (float distancia in DistanciasM)
+            foreach (float distancia in distancias)
             {
                 for (int i = 0; i < Direcoes; i++)
                 {
@@ -42,7 +57,8 @@ namespace GtaAcessivel
                     if (!Terreno.TentarRua(alvo, false, out Vector3 rua, out _) || Geometria.Distancia2D(rua, alvo) > RuaLongeM)
                         continue;
 
-                    float nota = Nota(aqui, Geometria.DirecaoNoChao(veiculo.ForwardVector), rua, policiais, centroDaBusca);
+                    float nota = Nota(aqui, Geometria.DirecaoNoChao(veiculo.ForwardVector), rua, policiais, centroDaBusca,
+                        valorDeSeguirEmFrente);
                     if (nota <= maiorNota)
                         continue;
                     maiorNota = nota;
@@ -54,10 +70,10 @@ namespace GtaAcessivel
         }
 
         private static float Nota(Vector3 aqui, Vector3 frente, Vector3 rua, IReadOnlyCollection<Vector3> policiais,
-            Vector3 centroDaBusca)
+            Vector3 centroDaBusca, float valorDeSeguirEmFrente)
         {
             Vector3 rumo = Geometria.DirecaoNoChao(rua - aqui);
-            float nota = Vector3.Dot(rumo, frente) * ValorDeSeguirEmFrente
+            float nota = Vector3.Dot(rumo, frente) * valorDeSeguirEmFrente
                 + Math.Min(PolicialLongeM, Geometria.Distancia2D(rua, centroDaBusca)) * ParteDaDistanciaDaBusca;
 
             float maisPerto = PolicialLongeM;

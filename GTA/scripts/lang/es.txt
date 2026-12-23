@@ -1418,6 +1418,12 @@ Parado no ar, ainda no piloto. Marque outro waypoint, ou aperte a tecla do pilot
 {0} escolhe um marcador pra eu ir até ele. {1} segue alguém de longe.={0} elige un marcador para que yo vaya hasta él. {1} sigue a alguien de lejos.
 Não entendi o objetivo. Você está no controle.=No entendí el objetivo. Tienes el control.
 
+# Piloto/PilotoDeFuga
+Escondido. Esperando as estrelas sumirem.=Escondido. Esperando a que desaparezcan las estrellas.
+A polícia perdeu você de vista. Continuo me afastando.=La policía te perdió de vista. Sigo alejándome.
+A polícia perdeu você de vista. Indo pra um canto quieto, {0}.=La policía te perdió de vista. Voy a un rincón tranquilo, {0}.
+A polícia achou você. Fugindo de novo.=La policía te encontró. Huyendo de nuevo.
+
 # Piloto/PilotoDePerseguicao
 Correndo contra {0}, {1}.=Corriendo contra {0}, {1}.
 Seguindo {0}, {1}.=Siguiendo {0}, {1}.

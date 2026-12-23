@@ -56,6 +56,14 @@ namespace GtaAcessivel
         /// <summary>Chamado a cada meio segundo. Devolve null enquanto continua.</summary>
         public abstract FimDoPiloto Conferir();
 
+        /// <summary>
+        /// Algo mudou no jogo (estrelas, objetivo, alvo...), visto pelo leitor do piloto.
+        /// O jeito reage só ao que é dele; o resto ignora.
+        /// </summary>
+        public virtual void AoEvento(EventoDoPiloto evento)
+        {
+        }
+
         /// <summary>Chamado todo frame: só pra ler tecla.</summary>
         public virtual FimDoPiloto ConferirTodoFrame() => null;
 

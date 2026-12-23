@@ -1418,6 +1418,12 @@ Parado no ar, ainda no piloto. Marque outro waypoint, ou aperte a tecla do pilot
 {0} escolhe um marcador pra eu ir até ele. {1} segue alguém de longe.={0} picks a marker for me to go to. {1} follows someone from a distance.
 Não entendi o objetivo. Você está no controle.=I didn't understand the objective. You are in control.
 
+# Piloto/PilotoDeFuga
+Escondido. Esperando as estrelas sumirem.=Hidden. Waiting for the stars to go away.
+A polícia perdeu você de vista. Continuo me afastando.=The police lost sight of you. I keep moving away.
+A polícia perdeu você de vista. Indo pra um canto quieto, {0}.=The police lost sight of you. Going to a quiet spot, {0}.
+A polícia achou você. Fugindo de novo.=The police found you. Fleeing again.
+
 # Piloto/PilotoDePerseguicao
 Correndo contra {0}, {1}.=Racing against {0}, {1}.
 Seguindo {0}, {1}.=Following {0}, {1}.

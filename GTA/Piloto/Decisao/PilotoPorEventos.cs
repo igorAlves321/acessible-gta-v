@@ -34,7 +34,10 @@ namespace GtaAcessivel
 
             RetratoDoJogo agora = LerRetratoDoJogo();
             foreach (EventoDoPiloto evento in DetectorDeEventos.Comparar(_ultimoRetrato, agora))
+            {
                 DiarioDoPiloto.Viu(evento);
+                _jeitoDoPiloto.AoEvento(evento);
+            }
             _ultimoRetrato = agora;
             AnotarDecisao(DecisorDoPiloto.Decidir(agora, _config.Direcao.FugirDaPolicia), agora);
         }
