@@ -1,9 +1,10 @@
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Lê a tela de falha de missão: assim que ela aparece, o motivo ("Lamar morreu");
-    /// quando as opções chegam, cada uma com a tecla dela; e as perguntas de sim ou não
-    /// que vêm depois de escolher sair ou pular. Uma tecla repete o que está na tela.
+    /// Lê a tela de falha de missão assim que ela aparece: o motivo ("Lamar morreu") e as
+    /// opções, cada uma com a tecla dela. As opções só aparecem uns segundos depois, mas aí o
+    /// jogo se pausa e os scripts param junto: esperar por elas é não falar nunca. As outras
+    /// etapas continuam lidas, pra se em alguma situação o jogo não parar.
     /// </summary>
     public partial class ModPrincipal
     {
@@ -13,6 +14,7 @@ namespace GtaAcessivel
         private readonly Intervalo _olharTelaDeFalha = new Intervalo(IntervaloDaTelaDeFalhaMs);
         private EtapaDaFalha _etapaDaFalha = EtapaDaFalha.Nenhuma;
         private bool _motivoDaFalhaDito;
+        private string _opcoesDaFalhaDitas = "";
         private bool _avisouEstadoDaFalhaInvalido;
 
         /// <summary>True enquanto o jogo mostra a tela de falha. Aí o Esc é dela, e não abre o menu de pausa.</summary>
@@ -25,7 +27,11 @@ namespace GtaAcessivel
 
             EtapaDaFalha etapa = LerEtapaDaFalha();
             if (etapa == _etapaDaFalha)
+            {
+                if (etapa == EtapaDaFalha.Aviso && LeATelaDeFalha)
+                    FalarOpcoesQueMudaram();
                 return;
+            }
 
             EtapaDaFalha antes = _etapaDaFalha;
             _etapaDaFalha = etapa;
@@ -35,11 +41,26 @@ namespace GtaAcessivel
             if (etapa == EtapaDaFalha.Nenhuma)
             {
                 _motivoDaFalhaDito = false;
+                _opcoesDaFalhaDitas = "";
                 return;
             }
 
-            if (Legendas.LerTelaDeFalha && !MenuDePausaAberto)
+            if (LeATelaDeFalha)
                 FalarTelaDeFalha(etapa, antes);
+        }
+
+        private bool LeATelaDeFalha => Legendas.LerTelaDeFalha && !MenuDePausaAberto;
+
+        /// <summary>Durante o aviso, o jogo ainda pode oferecer pular, e o jogador pode trocar o teclado pelo controle.</summary>
+        private void FalarOpcoesQueMudaram()
+        {
+            string opcoes = TextoDaTelaDeFalha.Opcoes(EtapaDaFalha.Aviso);
+            if (opcoes == _opcoesDaFalhaDitas)
+                return;
+
+            _opcoesDaFalhaDitas = opcoes;
+            if (opcoes.Length > 0)
+                Fala.Pedir(opcoes);
         }
 
         private EtapaDaFalha LerEtapaDaFalha()
@@ -59,15 +80,16 @@ namespace GtaAcessivel
             // O motivo vai uma vez por falha. Se o jogo pulou o aviso, ele vem junto das opções.
             bool comMotivo = !_motivoDaFalhaDito && etapa != EtapaDaFalha.Confirmar && etapa != EtapaDaFalha.ConfirmarPular;
             string opcoes = TextoDaTelaDeFalha.Opcoes(etapa);
+            if (etapa == EtapaDaFalha.Aviso)
+                _opcoesDaFalhaDitas = opcoes;
+            else if (antes == EtapaDaFalha.Aviso && _opcoesDaFalhaDitas.Length > 0)
+                return;
+
             string texto = comMotivo ? (TextoDaTelaDeFalha.Aviso() + " " + opcoes).Trim() : opcoes;
             _motivoDaFalhaDito |= comMotivo;
 
-            // As opções que chegam logo depois do aviso esperam o motivo acabar; o resto vem de uma tecla e interrompe.
-            PrioridadeDaFala prioridade = antes == EtapaDaFalha.Aviso && !comMotivo
-                ? PrioridadeDaFala.Informativa
-                : PrioridadeDaFala.Critica;
             if (texto.Length > 0)
-                Fala.Pedir(texto, prioridade);
+                Fala.Pedir(texto, PrioridadeDaFala.Critica);
         }
 
         private void RepetirTelaDeFalha()

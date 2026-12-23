@@ -52,6 +52,13 @@ namespace GtaAcessivel
         private const int EstadoDeConfirmarPular = 5;
         private const int MaiorEstado = 13;
 
+        // Do tipo depende a tela que vem depois do aviso.
+        private const int TipoSemSair = 1;
+        private const int TipoSemOpcoes = 2;
+
+        // O bit 0 diz que a missão está sendo repetida pelo menu: aí dá pra sair.
+        private const int RepetindoMissaoGlobal = 80586;
+
         // O tipo de tela que troca o título pelo de minijogo.
         private const int TipoMinijogo = 5;
 
@@ -82,6 +89,21 @@ namespace GtaAcessivel
                     case EstadoDeConfirmarSaida: return EtapaDaFalha.Confirmar;
                     case EstadoDeConfirmarPular: return EtapaDaFalha.ConfirmarPular;
                     default: return EtapaDaFalha.Nenhuma;
+                }
+            }
+        }
+
+        /// <summary>A tela de opções que o jogo vai mostrar quando o aviso acabar. Já está decidida durante o aviso.</summary>
+        public static EtapaDaFalha DepoisDoAviso
+        {
+            get
+            {
+                switch (Global(Estado).Campo(CampoDoTipo).Inteiro())
+                {
+                    case TipoSemOpcoes: return EtapaDaFalha.Nenhuma;
+                    case TipoSemSair:
+                        return (Global(RepetindoMissaoGlobal).Inteiro() & 1) != 0 ? EtapaDaFalha.Opcoes : EtapaDaFalha.OpcoesSemSair;
+                    default: return EtapaDaFalha.Opcoes;
                 }
             }
         }

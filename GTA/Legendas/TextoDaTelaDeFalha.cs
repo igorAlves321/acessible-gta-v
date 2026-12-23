@@ -32,11 +32,18 @@ namespace GtaAcessivel
             return motivo == null ? Pontuado(titulo) : Pontuado(titulo) + " " + Pontuado(motivo);
         }
 
-        /// <summary>As opções ou a pergunta da etapa, cada uma com a tecla. Vazio no aviso, que ainda não tem opções.</summary>
+        /// <summary>
+        /// As opções ou a pergunta da etapa, cada uma com a tecla. No aviso, as opções que vêm
+        /// depois dele e como confirmar, porque nelas o jogo para e o mod não fala mais.
+        /// </summary>
         public static string Opcoes(EtapaDaFalha etapa)
         {
             switch (etapa)
             {
+                case EtapaDaFalha.Aviso:
+                    string opcoes = Opcoes(MemoriaDaFalha.DepoisDoAviso);
+                    return opcoes.Length == 0 ? "" : Juntar(opcoes, ComoConfirmar(), Texto.De("Eu fico mudo até você escolher."));
+
                 case EtapaDaFalha.Opcoes:
                     return Juntar(
                         Opcao("REPLAY_RETRY", Texto.De("Tentar de novo"), Control.FrontendAccept),
@@ -89,6 +96,16 @@ namespace GtaAcessivel
                 ? Opcao("REPLAY_SKIP_M", Texto.De("Pular a missão"), Control.FrontendX)
                 : Opcao("REPLAY_SKIP_S", Texto.De("Pular este trecho"), Control.FrontendX))
             : null;
+
+        /// <summary>Sair, pular e recomeçar do zero abrem uma pergunta antes; tentar de novo, não. Null se nada disso aparece.</summary>
+        private static string ComoConfirmar()
+        {
+            bool temPergunta = MemoriaDaFalha.DepoisDoAviso == EtapaDaFalha.Opcoes || MemoriaDaFalha.PodePular
+                || MemoriaDaFalha.TemPontoDeControle;
+            return temPergunta
+                ? Texto.De("Se o jogo pedir pra confirmar: {0} é sim, {1} é não.", Tecla(Control.FrontendAccept), Tecla(Control.FrontendCancel))
+                : null;
+        }
 
         private static string Pergunta(string chave, string reserva) => Juntar(
             Pontuado(DoJogo(chave) ?? reserva),
