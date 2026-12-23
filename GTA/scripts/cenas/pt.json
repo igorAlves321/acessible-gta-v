@@ -1066,6 +1066,274 @@
           "texto": "Na TV da parede, passa um clipe de música, e depois uma apresentação num palco."
         }
       ]
+    },
+    {
+      "nome": "fra_0_int",
+      "missao": "Chop: a rua do Franklin",
+      "trechos": [
+        {
+          "id": "fra_0_int_01",
+          "segundo": 0,
+          "texto": "Vista da cidade de Los Santos, num dia claro."
+        },
+        {
+          "id": "fra_0_int_02",
+          "segundo": 7,
+          "texto": "Na rua do Franklin, a tia Denise e uma amiga, de roupa de ginástica, saem andando."
+        },
+        {
+          "id": "fra_0_int_03",
+          "segundo": 21,
+          "texto": "As duas param na calçada, conversando com o Franklin."
+        },
+        {
+          "id": "fra_0_int_04",
+          "segundo": 35,
+          "texto": "Elas vão embora pela rua."
+        },
+        {
+          "id": "fra_0_int_05",
+          "segundo": 45,
+          "texto": "Franklin sai pela porta da casa."
+        },
+        {
+          "id": "fra_0_int_06",
+          "segundo": 50,
+          "texto": "Lamar chega pela calçada com um rottweiler de coleira verde: o Chop."
+        },
+        {
+          "id": "fra_0_int_07",
+          "segundo": 53,
+          "texto": "Lamar se abaixa e faz carinho no Chop."
+        },
+        {
+          "id": "fra_0_int_08",
+          "segundo": 58,
+          "texto": "Franklin e Lamar conversam no portão."
+        }
+      ]
+    },
+    {
+      "nome": "fra_0_mcs_1",
+      "missao": "Chop: o beco",
+      "trechos": [
+        {
+          "id": "fra_0_mcs_1_01",
+          "segundo": 0,
+          "texto": "Um beco com grafite, latões de lixo e um carrinho de supermercado."
+        },
+        {
+          "id": "fra_0_mcs_1_02",
+          "segundo": 5,
+          "texto": "Franklin e Lamar entram no beco."
+        },
+        {
+          "id": "fra_0_mcs_1_03",
+          "segundo": 10,
+          "texto": "Um homem de camiseta branca, o D, está mexendo com uma moça."
+        },
+        {
+          "id": "fra_0_mcs_1_04",
+          "segundo": 12,
+          "texto": "Franklin e Lamar puxam lenços verdes pro rosto e chegam perto dele."
+        },
+        {
+          "id": "fra_0_mcs_1_05",
+          "segundo": 22,
+          "texto": "Lamar saca a arma e aponta pro D."
+        },
+        {
+          "id": "fra_0_mcs_1_06",
+          "segundo": 25,
+          "texto": "A moça, de short rosa, se afasta. O D sobe numa moto vermelha."
+        },
+        {
+          "id": "fra_0_mcs_1_07",
+          "segundo": 30,
+          "texto": "Franklin e Lamar, mascarados, ficam olhando."
+        }
+      ]
+    },
+    {
+      "nome": "fra_0_mcs_4_p2_t3",
+      "missao": "Chop: o Chop pega o D no pátio do trem",
+      "trechos": [
+        {
+          "id": "fra_0_mcs_4_p2_t3_01",
+          "segundo": 0,
+          "texto": "No pátio do trem, o Chop derruba o D no chão."
+        },
+        {
+          "id": "fra_0_mcs_4_p2_t3_02",
+          "segundo": 4,
+          "texto": "Franklin, de lenço no rosto, segura o D."
+        },
+        {
+          "id": "fra_0_mcs_4_p2_t3_03",
+          "segundo": 8,
+          "texto": "Franklin arrasta o D até a van branca."
+        },
+        {
+          "id": "fra_0_mcs_4_p2_t3_04",
+          "segundo": 16,
+          "texto": "Franklin empurra o D pra dentro da van e fecha a porta."
+        },
+        {
+          "id": "fra_0_mcs_4_p2_t3_05",
+          "segundo": 26,
+          "texto": "Franklin volta andando pelo pátio."
+        }
+      ]
+    },
+    {
+      "nome": "fra_0_mcs_5_p1",
+      "missao": "Chop: o fim da missão",
+      "trechos": [
+        {
+          "id": "fra_0_mcs_5_p1_01",
+          "segundo": 0,
+          "texto": "A van branca para na rua. Lamar, de boné verde, está no banco do passageiro."
+        },
+        {
+          "id": "fra_0_mcs_5_p1_02",
+          "segundo": 5,
+          "texto": "Lamar desce, abre a porta de trás, e o Chop pula pra fora."
+        },
+        {
+          "id": "fra_0_mcs_5_p1_03",
+          "segundo": 12,
+          "texto": "Lamar sai andando com o Chop, e Franklin fica sozinho na van."
+        }
+      ]
+    },
+    {
+      "nome": "fra_0_int_p1_alt",
+      "missao": "Chop: cena a identificar pelo log",
+      "trechos": []
+    },
+    {
+      "nome": "family_2_int",
+      "missao": "Daddy's Little Girl: o Michael e o Jimmy",
+      "trechos": [
+        {
+          "id": "family_2_int_01",
+          "segundo": 0,
+          "texto": "Na sala, Michael está no sofá, comendo de uma tigela."
+        },
+        {
+          "id": "family_2_int_02",
+          "segundo": 12,
+          "texto": "Num quarto escuro, Jimmy, deitado num pufe vermelho, joga videogame."
+        },
+        {
+          "id": "family_2_int_03",
+          "segundo": 24,
+          "texto": "Michael levanta do sofá e atravessa a casa."
+        },
+        {
+          "id": "family_2_int_04",
+          "segundo": 32,
+          "texto": "Michael entra no quarto escuro do Jimmy. Na TV, um jogo de tiro."
+        },
+        {
+          "id": "family_2_int_05",
+          "segundo": 40,
+          "texto": "Jimmy continua no pufe, com o controle na mão."
+        },
+        {
+          "id": "family_2_int_06",
+          "segundo": 52,
+          "texto": "Jimmy, de camisa com o número 7, se levanta, e os dois ficam de frente."
+        }
+      ]
+    },
+    {
+      "nome": "family_2_mcs_2",
+      "missao": "Daddy's Little Girl: o fim da corrida no píer",
+      "trechos": [
+        {
+          "id": "family_2_mcs_2_01",
+          "segundo": 0,
+          "texto": "No píer de madeira, Jimmy cai da bicicleta. Michael para do lado."
+        },
+        {
+          "id": "family_2_mcs_2_02",
+          "segundo": 3,
+          "texto": "Jimmy aponta pro mar, falando com o Michael."
+        },
+        {
+          "id": "family_2_mcs_2_03",
+          "segundo": 7,
+          "texto": "Michael, só de bermuda, corre pelo píer e pula no mar."
+        }
+      ]
+    },
+    {
+      "nome": "family_2_mcs_3",
+      "missao": "Daddy's Little Girl: a festa no iate",
+      "trechos": [
+        {
+          "id": "family_2_mcs_3_01",
+          "segundo": 0,
+          "texto": "No convés de um iate, uma festa: gente de biquíni e de chapéu nos sofás."
+        },
+        {
+          "id": "family_2_mcs_3_02",
+          "segundo": 9,
+          "texto": "Tracey, de chapéu de palha e tranças, dança com um rapaz."
+        },
+        {
+          "id": "family_2_mcs_3_03",
+          "segundo": 23,
+          "texto": "Michael, sem camisa, aparece no meio do grupo, perto da Tracey."
+        },
+        {
+          "id": "family_2_mcs_3_04",
+          "segundo": 29,
+          "texto": "Michael agarra o braço da Tracey e puxa ela."
+        },
+        {
+          "id": "family_2_mcs_3_05",
+          "segundo": 38,
+          "texto": "Michael leva a Tracey pela beira do iate, e ela tenta se soltar."
+        },
+        {
+          "id": "family_2_mcs_3_06",
+          "segundo": 47,
+          "texto": "Michael desce pra um jet ski preso no iate."
+        },
+        {
+          "id": "family_2_mcs_3_07",
+          "segundo": 53,
+          "texto": "Tracey sobe no jet ski atrás do Michael, e os dois saem pela água."
+        }
+      ]
+    },
+    {
+      "nome": "family_2_mcs_4",
+      "missao": "Daddy's Little Girl: a praia",
+      "trechos": [
+        {
+          "id": "family_2_mcs_4_01",
+          "segundo": 0,
+          "texto": "Na praia, perto do píer, o jet ski para na areia. Tracey desce e sai correndo."
+        },
+        {
+          "id": "family_2_mcs_4_02",
+          "segundo": 3,
+          "texto": "Jimmy, de camisa vermelha e preta, está na areia."
+        },
+        {
+          "id": "family_2_mcs_4_03",
+          "segundo": 5,
+          "texto": "Tracey parte pra cima do Jimmy, e ele recua."
+        },
+        {
+          "id": "family_2_mcs_4_04",
+          "segundo": 10,
+          "texto": "Os dois discutem frente a frente."
+        }
+      ]
     }
   ]
 }

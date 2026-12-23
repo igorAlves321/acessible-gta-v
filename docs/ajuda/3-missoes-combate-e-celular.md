@@ -8,7 +8,7 @@ Como jogar a história, lutar, usar o celular e mexer no menu de pausa. Leia ant
 2. Vá até lá com o piloto automático ou seguindo o bipe.
 3. Entre no marcador. A missão começa sozinha, muitas vezes com uma cena.
 
-Durante a cena, só ouça. O mod diz quem aparece, onde e a hora, avisa quando a câmera corta pra outro lugar e lê as legendas. Nas cenas do Prólogo, de Franklin and Lamar, de Repossession, de Complications, de Father/Son, de Marriage Counseling e de Friend Request, ele também conta o que acontece na imagem, nas pausas entre as falas. Isso liga e desliga em "Audiodescrição das cenas", no menu Legendas. Enquanto ele conta, a cena anda bem devagar pra esperar, e volta ao normal quando um personagem fala; pra deixar sempre na velocidade normal, desligue "Cena espera a audiodescrição", no mesmo menu. O resto ele volta a falar quando a cena acaba.
+Durante a cena, só ouça. O mod diz quem aparece, onde e a hora, avisa quando a câmera corta pra outro lugar e lê as legendas. Nas cenas do Prólogo, de Franklin and Lamar, de Repossession, de Complications, de Father/Son, de Chop, de Marriage Counseling, de Daddy's Little Girl e de Friend Request, ele também conta o que acontece na imagem, nas pausas entre as falas. Isso liga e desliga em "Audiodescrição das cenas", no menu Legendas. Enquanto ele conta, a cena anda bem devagar pra esperar, e volta ao normal quando um personagem fala; pra deixar sempre na velocidade normal, desligue "Cena espera a audiodescrição", no mesmo menu. O resto ele volta a falar quando a cena acaba.
 
 ## O Prólogo, a primeira missão
 

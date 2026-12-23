@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Audiodescrição das cenas de Chop (a rua do Franklin, o beco, o Chop pegando o D e o fim) e de Daddy's Little Girl (o Michael e o Jimmy, o píer, a festa no iate e a praia). Tempos medidos em vídeo, ainda não conferidos no jogo.
 - Audiodescrição das cenas de Marriage Counseling (o professor de tênis, a casa no morro e o homem do taco de beisebol) e de Friend Request (a casa do Lester, a loja de roupas, a Lifeinvader e a Tracey na sala). Duas cenas curtas de Friend Request, depois da limpeza do computador, ainda estão sem texto. Tempos medidos em vídeo, ainda não conferidos no jogo.
 - Audiodescrição de todas as cenas de Repossession, Complications e Father/Son, incluindo o tiroteio nas garagens dos Vagos, o Michael com a arma no carro, a batida na vitrine, a surra no Simeon, a oficina e a volta do Jimmy pra casa, e as cenas que só tocam quando a missão falha. Qual nome de cena é qual veio dos scripts das missões publicados pela comunidade. Tempos medidos em vídeo, ainda não conferidos no jogo.
 - Cena sem audiodescrição: o log agora tenta achar o nome dela pelo jeito que o jogo dá nome às cenas das missões que já têm roteiro, pra dar pra escrever a audiodescrição que falta.
