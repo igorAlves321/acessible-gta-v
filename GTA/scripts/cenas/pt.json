@@ -367,6 +367,78 @@
       "nome": "pro_mcs_6_p2_alt1",
       "missao": "Prologue: parte da cena do trem (a conferir no log)",
       "trechos": []
+    },
+    {
+      "nome": "armenian_2_int",
+      "missao": "Repossession: o escritório do Simeon",
+      "trechos": [
+        {
+          "id": "armenian_2_int_01",
+          "segundo": 0,
+          "texto": "A concessionária do Simeon. Franklin entra e atravessa o salão."
+        },
+        {
+          "id": "armenian_2_int_02",
+          "segundo": 6,
+          "texto": "No escritório, Simeon, careca, de camisa roxa, recebe Franklin."
+        },
+        {
+          "id": "armenian_2_int_03",
+          "segundo": 23,
+          "texto": "Os dois apertam as mãos."
+        },
+        {
+          "id": "armenian_2_int_04",
+          "segundo": 38,
+          "texto": "Simeon fala gesticulando, perto da mesa dele."
+        },
+        {
+          "id": "armenian_2_int_05",
+          "segundo": 73,
+          "texto": "Lamar chega, de boné verde, camiseta cinza e corrente no pescoço."
+        },
+        {
+          "id": "armenian_2_int_06",
+          "segundo": 76,
+          "texto": "Franklin aponta pro Lamar."
+        },
+        {
+          "id": "armenian_2_int_07",
+          "segundo": 97,
+          "texto": "Simeon abre os braços pros dois."
+        },
+        {
+          "id": "armenian_2_int_08",
+          "segundo": 119,
+          "texto": "Franklin e Lamar saem pela porta do escritório."
+        }
+      ]
+    },
+    {
+      "nome": "armenian_2_mcs_6",
+      "missao": "Repossession: a entrega no lava-rápido",
+      "trechos": [
+        {
+          "id": "armenian_2_mcs_6_01",
+          "segundo": 0,
+          "texto": "Num lava-rápido, Franklin chega de moto e desce."
+        },
+        {
+          "id": "armenian_2_mcs_6_02",
+          "segundo": 3,
+          "texto": "Lamar, de boné verde, espera encostado na parede."
+        },
+        {
+          "id": "armenian_2_mcs_6_03",
+          "segundo": 8,
+          "texto": "Os dois conversam. Franklin aponta, explicando."
+        },
+        {
+          "id": "armenian_2_mcs_6_04",
+          "segundo": 12,
+          "texto": "Lamar sobe na moto verde, e Franklin fica olhando."
+        }
+      ]
     }
   ]
 }
