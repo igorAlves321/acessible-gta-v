@@ -758,6 +758,314 @@
           "texto": "Lamar saca a arma e atira. Começa o tiroteio."
         }
       ]
+    },
+    {
+      "nome": "family_3_int",
+      "missao": "Marriage Counseling: o Michael pega o professor de tênis",
+      "trechos": [
+        {
+          "id": "family_3_int_01",
+          "segundo": 0,
+          "texto": "A casa do Michael, por dentro: um salão com escadaria e tapete vermelho. Michael entra."
+        },
+        {
+          "id": "family_3_int_02",
+          "segundo": 12,
+          "texto": "Perto da porta da frente, Michael para e escuta, com a mão na boca."
+        },
+        {
+          "id": "family_3_int_03",
+          "segundo": 30,
+          "texto": "Michael sobe a escada correndo."
+        },
+        {
+          "id": "family_3_int_04",
+          "segundo": 34,
+          "texto": "No quarto, Amanda, enrolada numa toalha, e Michael se agarram, discutindo."
+        },
+        {
+          "id": "family_3_int_05",
+          "segundo": 42,
+          "texto": "O professor de tênis, só de cueca, pula de perto da cama."
+        },
+        {
+          "id": "family_3_int_06",
+          "segundo": 54,
+          "texto": "Ele foge pela sacada e pula lá de cima. Michael e Amanda olham da sacada."
+        },
+        {
+          "id": "family_3_int_07",
+          "segundo": 58,
+          "texto": "Lá embaixo, Franklin, de camisa amarela, vê tudo do pé da escada."
+        },
+        {
+          "id": "family_3_int_08",
+          "segundo": 62,
+          "texto": "Na porta, Michael passa pelo Franklin e pela Amanda e sai atrás do professor."
+        },
+        {
+          "id": "family_3_int_09",
+          "segundo": 74,
+          "texto": "Amanda fica sozinha, preocupada."
+        }
+      ]
+    },
+    {
+      "nome": "fam_3_mcs_1",
+      "missao": "Marriage Counseling: a casa no morro",
+      "trechos": [
+        {
+          "id": "fam_3_mcs_1_01",
+          "segundo": 0,
+          "texto": "No fim da tarde, a caminhonete branca para do lado de uma casa no alto do morro."
+        },
+        {
+          "id": "fam_3_mcs_1_02",
+          "segundo": 4,
+          "texto": "Michael desce e anda do lado da caminhonete."
+        },
+        {
+          "id": "fam_3_mcs_1_03",
+          "segundo": 8,
+          "texto": "Michael e Franklin, num mirante, com a cidade lá embaixo."
+        },
+        {
+          "id": "fam_3_mcs_1_04",
+          "segundo": 20,
+          "texto": "Na sacada da casa de cima, o professor de tênis, sem camisa, gesticula pra eles."
+        },
+        {
+          "id": "fam_3_mcs_1_05",
+          "segundo": 24,
+          "texto": "Lá de baixo, Michael grita pra ele, apontando."
+        },
+        {
+          "id": "fam_3_mcs_1_06",
+          "segundo": 36,
+          "texto": "Franklin vai até a caminhonete."
+        }
+      ]
+    },
+    {
+      "nome": "family_3_ext",
+      "missao": "Marriage Counseling: o homem do taco de beisebol",
+      "trechos": [
+        {
+          "id": "family_3_ext_01",
+          "segundo": 0,
+          "texto": "De noite, na casa do Michael. A caminhonete parada, e Michael e Franklin vão até a porta."
+        },
+        {
+          "id": "family_3_ext_02",
+          "segundo": 16,
+          "texto": "Um carro preto grande chega e para na entrada."
+        },
+        {
+          "id": "family_3_ext_03",
+          "segundo": 32,
+          "texto": "Um homem de terno escuro, cabelo grisalho e barba, vem andando com outro, de camisa azul e taco de beisebol."
+        },
+        {
+          "id": "family_3_ext_04",
+          "segundo": 52,
+          "texto": "O homem de terno fala gesticulando, de frente pro Michael."
+        },
+        {
+          "id": "family_3_ext_05",
+          "segundo": 72,
+          "texto": "Ele pega o taco e acerta o Michael, que cai no chão."
+        },
+        {
+          "id": "family_3_ext_06",
+          "segundo": 84,
+          "texto": "O homem de terno fica de pé em cima do Michael, falando."
+        },
+        {
+          "id": "family_3_ext_07",
+          "segundo": 100,
+          "texto": "Com o taco na mão, ele aponta pro Franklin."
+        },
+        {
+          "id": "family_3_ext_08",
+          "segundo": 120,
+          "texto": "O homem de terno e o grupo dele voltam pro carro preto e vão embora."
+        },
+        {
+          "id": "family_3_ext_09",
+          "segundo": 128,
+          "texto": "Franklin ajuda o Michael a se levantar."
+        },
+        {
+          "id": "family_3_ext_10",
+          "segundo": 148,
+          "texto": "Os dois conversam na porta da casa."
+        },
+        {
+          "id": "family_3_ext_11",
+          "segundo": 165,
+          "texto": "Eles batem os punhos. Michael entra em casa, e Franklin vai embora."
+        }
+      ]
+    },
+    {
+      "nome": "lester_1_int",
+      "missao": "Friend Request: a casa do Lester",
+      "trechos": [
+        {
+          "id": "lester_1_int_01",
+          "segundo": 0,
+          "texto": "Michael bate numa porta de madeira com um vidro fosco."
+        },
+        {
+          "id": "lester_1_int_02",
+          "segundo": 5,
+          "texto": "É a varanda de uma casa pequena e velha."
+        },
+        {
+          "id": "lester_1_int_03",
+          "segundo": 15,
+          "texto": "Por dentro, uma sala bagunçada, com papéis na parede e computadores."
+        },
+        {
+          "id": "lester_1_int_04",
+          "segundo": 20,
+          "texto": "Lester, careca, de óculos e camisa xadrez, anda de bengala."
+        },
+        {
+          "id": "lester_1_int_05",
+          "segundo": 30,
+          "texto": "Michael senta numa poltrona, e Lester fica de pé, apoiado na bengala."
+        },
+        {
+          "id": "lester_1_int_06",
+          "segundo": 55,
+          "texto": "Lester vai pra mesa dele, cheia de monitores."
+        },
+        {
+          "id": "lester_1_int_07",
+          "segundo": 80,
+          "texto": "Lester olha pro Michael bem de perto."
+        },
+        {
+          "id": "lester_1_int_08",
+          "segundo": 110,
+          "texto": "Lester digita no computador, e Michael fica olhando."
+        },
+        {
+          "id": "lester_1_int_09",
+          "segundo": 145,
+          "texto": "Lester esfrega o rosto com a mão."
+        }
+      ]
+    },
+    {
+      "nome": "les_1a_mcs_0",
+      "missao": "Friend Request: a loja de roupas",
+      "trechos": [
+        {
+          "id": "les_1a_mcs_0_01",
+          "segundo": 0,
+          "texto": "Uma loja de roupas. Michael entra com uma mochila."
+        },
+        {
+          "id": "les_1a_mcs_0_02",
+          "segundo": 6,
+          "texto": "No balcão, uma vendedora loira."
+        },
+        {
+          "id": "les_1a_mcs_0_03",
+          "segundo": 12,
+          "texto": "Michael fala com ela no balcão."
+        },
+        {
+          "id": "les_1a_mcs_0_04",
+          "segundo": 24,
+          "texto": "Michael anda entre as araras de roupa, de mochila azul nas costas."
+        }
+      ]
+    },
+    {
+      "nome": "les_1a_mcs_1",
+      "missao": "Friend Request: os fundos da Lifeinvader",
+      "trechos": [
+        {
+          "id": "les_1a_mcs_1_01",
+          "segundo": 0,
+          "texto": "Do lado de fora, a placa da Lifeinvader."
+        },
+        {
+          "id": "les_1a_mcs_1_02",
+          "segundo": 6,
+          "texto": "Nos fundos do prédio, Michael, de colete laranja e mochila, encontra um rapaz de camiseta verde."
+        },
+        {
+          "id": "les_1a_mcs_1_03",
+          "segundo": 12,
+          "texto": "Os dois fumam juntos, soltando fumaça."
+        },
+        {
+          "id": "les_1a_mcs_1_04",
+          "segundo": 36,
+          "texto": "Michael fala com a mochila na mão."
+        },
+        {
+          "id": "les_1a_mcs_1_05",
+          "segundo": 48,
+          "texto": "O rapaz leva Michael pra dentro."
+        }
+      ]
+    },
+    {
+      "nome": "les_1a_mcs_2",
+      "missao": "Friend Request: a mesa do rapaz",
+      "trechos": [
+        {
+          "id": "les_1a_mcs_2_01",
+          "segundo": 0,
+          "texto": "Um escritório cheio de computadores. O rapaz de camiseta verde mostra uma mesa."
+        },
+        {
+          "id": "les_1a_mcs_2_02",
+          "segundo": 6,
+          "texto": "A tela do computador está cheia de janelas de propaganda."
+        },
+        {
+          "id": "les_1a_mcs_2_03",
+          "segundo": 18,
+          "texto": "O rapaz e Michael ficam na frente do computador."
+        }
+      ]
+    },
+    {
+      "nome": "les_1a_mcs_3",
+      "missao": "Friend Request: cena a identificar pelo log",
+      "trechos": []
+    },
+    {
+      "nome": "les_1a_mcs_4",
+      "missao": "Friend Request: cena a identificar pelo log",
+      "trechos": []
+    },
+    {
+      "nome": "les_1b_mcs_1",
+      "missao": "Friend Request: a Tracey na sala",
+      "trechos": [
+        {
+          "id": "les_1b_mcs_1_01",
+          "segundo": 0,
+          "texto": "A sala da casa do Michael. Tracey, loira, está no sofá com o celular."
+        },
+        {
+          "id": "les_1b_mcs_1_02",
+          "segundo": 6,
+          "texto": "Tracey levanta e sai da sala."
+        },
+        {
+          "id": "les_1b_mcs_1_03",
+          "segundo": 12,
+          "texto": "Na TV da parede, passa um clipe de música, e depois uma apresentação num palco."
+        }
+      ]
     }
   ]
 }
