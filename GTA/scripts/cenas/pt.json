@@ -442,17 +442,17 @@
     },
     {
       "nome": "armenian_3_int",
-      "missao": "Complications: o Simeon no estacionamento",
+      "missao": "Complications: o Simeon manda o Franklin buscar um carro",
       "trechos": [
         {
           "id": "armenian_3_int_01",
           "segundo": 0,
-          "texto": "No estacionamento da concessionária, Simeon, careca, de camisa listrada, vem andando entre os carros."
+          "texto": "A concessionária do Simeon."
         },
         {
           "id": "armenian_3_int_02",
           "segundo": 4,
-          "texto": "Ele aperta a mão do Franklin."
+          "texto": "Simeon, careca, de camisa listrada, aperta a mão do Franklin."
         },
         {
           "id": "armenian_3_int_03",
@@ -473,38 +473,135 @@
     },
     {
       "nome": "armenian_3_mcs_3",
-      "missao": "Complications: cena a identificar pelo log",
-      "trechos": []
+      "missao": "Complications: falha, Jimmy vê o Franklin na casa",
+      "trechos": [
+        {
+          "id": "armenian_3_mcs_3_01",
+          "segundo": 0,
+          "texto": "Na casa do Michael, Jimmy vê Franklin no andar de cima e grita."
+        }
+      ]
     },
     {
       "nome": "armenian_3_mcs_4",
-      "missao": "Complications: cena a identificar pelo log",
-      "trechos": []
+      "missao": "Complications: falha, Tracey vê o Franklin na casa",
+      "trechos": [
+        {
+          "id": "armenian_3_mcs_4_01",
+          "segundo": 0,
+          "texto": "Na casa do Michael, Tracey vê Franklin dentro da casa."
+        }
+      ]
     },
     {
       "nome": "armenian_3_mcs_5",
-      "missao": "Complications: cena a identificar pelo log",
-      "trechos": []
+      "missao": "Complications: falha, Amanda pega o Franklin na casa",
+      "trechos": [
+        {
+          "id": "armenian_3_mcs_5_01",
+          "segundo": 0,
+          "texto": "No andar de baixo, Amanda e o professor de tênis pegam Franklin dentro da casa."
+        }
+      ]
     },
     {
       "nome": "armenian_3_mcs_6",
-      "missao": "Complications: cena a identificar pelo log",
-      "trechos": []
+      "missao": "Complications: o Michael com a arma no carro",
+      "trechos": [
+        {
+          "id": "armenian_3_mcs_6_01",
+          "segundo": 0,
+          "texto": "O carro amarelo segue pela rua, perto da concessionária."
+        },
+        {
+          "id": "armenian_3_mcs_6_02",
+          "segundo": 3,
+          "texto": "Dentro do carro, Michael, no banco de trás, aponta a arma pra cabeça do Franklin."
+        },
+        {
+          "id": "armenian_3_mcs_6_03",
+          "segundo": 9,
+          "texto": "Franklin levanta as mãos do volante, e Michael continua com a arma nele."
+        }
+      ]
     },
     {
       "nome": "armenian_3_mcs_7",
-      "missao": "Complications: cena a identificar pelo log",
-      "trechos": []
+      "missao": "Complications: falha, Michael bate no Franklin",
+      "trechos": [
+        {
+          "id": "armenian_3_mcs_7_01",
+          "segundo": 0,
+          "texto": "No carro, Michael bate com a arma na cabeça do Franklin."
+        }
+      ]
     },
     {
       "nome": "armenian_3_mcs_8",
-      "missao": "Complications: cena a identificar pelo log",
-      "trechos": []
+      "missao": "Complications: depois da batida na vitrine",
+      "trechos": [
+        {
+          "id": "armenian_3_mcs_8_01",
+          "segundo": 0,
+          "texto": "O carro amarelo está dentro do salão da concessionária, no meio dos cacos da vitrine."
+        },
+        {
+          "id": "armenian_3_mcs_8_02",
+          "segundo": 4,
+          "texto": "Simeon vem até o carro."
+        },
+        {
+          "id": "armenian_3_mcs_8_03",
+          "segundo": 10,
+          "texto": "Franklin põe as mãos na cabeça. Michael aponta pra porta, mandando ele embora."
+        },
+        {
+          "id": "armenian_3_mcs_8_04",
+          "segundo": 16,
+          "texto": "Franklin sai pela porta da concessionária."
+        }
+      ]
     },
     {
       "nome": "armenian_3_mcs_9_concat",
-      "missao": "Complications: cena a identificar pelo log (provavelmente a batida na vitrine e a surra no Simeon)",
-      "trechos": []
+      "missao": "Complications: o Michael acaba com o Simeon",
+      "trechos": [
+        {
+          "id": "armenian_3_mcs_9_concat_01",
+          "segundo": 0,
+          "texto": "Michael agarra Simeon pelo rosto, encostado no carro amarelo."
+        },
+        {
+          "id": "armenian_3_mcs_9_concat_02",
+          "segundo": 9,
+          "texto": "Michael prende o Simeon contra o carro."
+        },
+        {
+          "id": "armenian_3_mcs_9_concat_03",
+          "segundo": 14,
+          "texto": "Michael dá uma gravata no Simeon."
+        },
+        {
+          "id": "armenian_3_mcs_9_concat_04",
+          "segundo": 26,
+          "texto": "Michael joga o Simeon pro lado."
+        },
+        {
+          "id": "armenian_3_mcs_9_concat_05",
+          "segundo": 30,
+          "texto": "Michael segura o rosto do Simeon e fala bem perto dele."
+        },
+        {
+          "id": "armenian_3_mcs_9_concat_06",
+          "segundo": 38,
+          "texto": "Michael aponta pro Simeon."
+        },
+        {
+          "id": "armenian_3_mcs_9_concat_07",
+          "segundo": 42,
+          "texto": "Simeon fica caído no chão, e Michael vai embora."
+        }
+      ]
     },
     {
       "nome": "family_1_int",
@@ -564,23 +661,103 @@
     },
     {
       "nome": "fam_1_mcs_2",
-      "missao": "Father/Son: cena a identificar pelo log",
-      "trechos": []
+      "missao": "Father/Son: na oficina, depois da perseguição",
+      "trechos": [
+        {
+          "id": "fam_1_mcs_2_01",
+          "segundo": 0,
+          "texto": "O conversível vermelho parado. Michael, de pé do lado, fala com quem está dentro."
+        },
+        {
+          "id": "fam_1_mcs_2_02",
+          "segundo": 8,
+          "texto": "Jimmy, de boné, escuta sentado no carro."
+        },
+        {
+          "id": "fam_1_mcs_2_03",
+          "segundo": 15,
+          "texto": "Michael se afasta do carro."
+        },
+        {
+          "id": "fam_1_mcs_2_04",
+          "segundo": 22,
+          "texto": "Um táxi amarelo chega, e Michael vai embora nele."
+        }
+      ]
     },
     {
       "nome": "fam_1_ext_2",
-      "missao": "Father/Son: cena a identificar pelo log",
-      "trechos": []
+      "missao": "Father/Son: o Franklin deixa o Jimmy em casa",
+      "trechos": [
+        {
+          "id": "fam_1_ext_2_01",
+          "segundo": 0,
+          "texto": "Na frente da casa do Michael, Jimmy desce do carro, de camisa vermelha e preta com o número 7."
+        },
+        {
+          "id": "fam_1_ext_2_02",
+          "segundo": 8,
+          "texto": "Jimmy fala gesticulando, de frente pro Franklin."
+        },
+        {
+          "id": "fam_1_ext_2_03",
+          "segundo": 29,
+          "texto": "Franklin volta sozinho pro carro."
+        }
+      ]
     },
     {
       "nome": "fam_1_ext_alt2",
-      "missao": "Father/Son: cena a identificar pelo log",
-      "trechos": []
+      "missao": "Father/Son: falha, o carro quebra",
+      "trechos": [
+        {
+          "id": "fam_1_ext_alt2_01",
+          "segundo": 0,
+          "texto": "O carro quebra na estrada. Michael bate no volante, com raiva."
+        }
+      ]
     },
     {
       "nome": "fam_1_ext_alt3",
-      "missao": "Father/Son: cena a identificar pelo log",
-      "trechos": []
+      "missao": "Father/Son: falha, o carro quebra",
+      "trechos": [
+        {
+          "id": "fam_1_ext_alt3_01",
+          "segundo": 0,
+          "texto": "O carro quebra na estrada. Michael encosta sozinho e bate no volante."
+        }
+      ]
+    },
+    {
+      "nome": "arm_2_mcs_4",
+      "missao": "Repossession: as garagens dos Vagos",
+      "trechos": [
+        {
+          "id": "arm_2_mcs_4_01",
+          "segundo": 0,
+          "texto": "Uma fileira de garagens. Franklin se abaixa e levanta a porta de uma delas."
+        },
+        {
+          "id": "arm_2_mcs_4_02",
+          "segundo": 2,
+          "texto": "Lamar, de boné verde, entra junto. A garagem está quase vazia, sem a moto."
+        },
+        {
+          "id": "arm_2_mcs_4_03",
+          "segundo": 8,
+          "texto": "Dois homens de regata vêm andando pela rua na direção da garagem."
+        },
+        {
+          "id": "arm_2_mcs_4_04",
+          "segundo": 13,
+          "texto": "Um deles, careca, com Vagos escrito nas costas, para na porta."
+        },
+        {
+          "id": "arm_2_mcs_4_05",
+          "segundo": 17,
+          "texto": "Lamar saca a arma e atira. Começa o tiroteio."
+        }
+      ]
     }
   ]
 }
