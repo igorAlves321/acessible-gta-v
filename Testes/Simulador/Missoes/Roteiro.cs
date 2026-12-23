@@ -242,6 +242,9 @@ namespace Simulador
             M.Eu.Tarefa = null;
         }
 
+        /// <summary>Com as opções na tela o jogo de verdade se pausa, e os scripts do mod param junto.</summary>
+        public bool JogoParadoNaFalha => _emFalha && (int)M.Globais[GlobalDoEstado] == EstadoDasOpcoes;
+
         private void TelaDeFalha()
         {
             if ((int)M.Globais[GlobalDoEstado] == EstadoDoAviso && Tempo.Agora - _falhaEm > AvisoDaFalhaMs)

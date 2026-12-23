@@ -69,7 +69,8 @@ namespace GtaAcessivel
             // O encostar e a faixa do modo Completo seguiriam a rua de onde o carro saiu.
             CancelarEncostar("");
             ZerarAssistente();
-            Fala.Pedir(CarroPraRua.Levar(Veiculos.AtualDe(eu)));
+            CarroPraRua.Tentar(Veiculos.AtualDe(eu), out string fala);
+            Fala.Pedir(fala);
         }
 
         /// <summary>Erro larga a tarefa, então é avisado uma vez só e o próximo pedido começa limpo.</summary>

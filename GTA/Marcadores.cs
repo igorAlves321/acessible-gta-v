@@ -107,12 +107,14 @@ namespace GtaAcessivel
         /// O carro em que está o alvo do marcador seguido, com outra pessoa dirigindo,
         /// ou null. Encostar num alvo desses não é chegar: ele continua andando.
         /// </summary>
-        private static Vehicle CarroDoMarcadorSeguido()
+        private static Vehicle CarroDoMarcadorSeguido() => CarroDoMarcador(_marcadorSeguido);
+
+        private static Vehicle CarroDoMarcador(Blip marcador)
         {
-            if (_marcadorSeguido == null || !_marcadorSeguido.Exists())
+            if (marcador == null || !marcador.Exists())
                 return null;
 
-            Entity dono = _marcadorSeguido.Entity;
+            Entity dono = marcador.Entity;
             Vehicle carro = dono is Ped pessoa && pessoa.Exists() ? Veiculos.AtualDe(pessoa) : dono as Vehicle;
             return carro != null && carro.Exists() && Veiculos.TemOutroMotorista(carro) ? carro : null;
         }

@@ -137,12 +137,9 @@ namespace GtaAcessivel
 
         private void PegarODirigirGuiado(Ped jogador, Vehicle veiculo)
         {
-            EstiloDoPiloto estilo = _config.Direcao.EstiloDoPiloto;
             _rotaGuiada.Preparar(jogador, veiculo);
-            if (EstilosDoPiloto.DirigeComoJogador(estilo))
-                RotaDeCarro.PrepararJogador(jogador);
-            _rotaGuiada.MudarEstilo(EstilosDoPiloto.Bandeiras(estilo)
-                | EstilosDoPiloto.OpcoesDeCaminho(_config.Direcao));
+            RotaDeCarro.PrepararJogador(jogador);
+            _rotaGuiada.MudarEstilo(EstilosDoPiloto.Viagem | EstilosDoPiloto.OpcoesDeCaminho(_config.Direcao));
 
             _velocidadeDaGuiada = VelocidadePelosPedais();
             DarRotaGuiada(LerWaypoint());
@@ -164,7 +161,7 @@ namespace GtaAcessivel
                 _rotaGuiada.Passear(_velocidadeDaGuiada);
         }
 
-        /// <summary>Acelerador no fundo é a velocidade do estilo; solto ou freando, zero.</summary>
+        /// <summary>Acelerador no fundo é a velocidade de quem joga; solto ou freando, zero.</summary>
         private float VelocidadePelosPedais()
         {
             if (Game.GetControlValueNormalized(Control.VehicleBrake) > FreioQueConta)
@@ -174,8 +171,7 @@ namespace GtaAcessivel
             if (acelerador < AceleradorMinimo)
                 return 0f;
 
-            float maximaMs = EstilosDoPiloto.VelocidadeInicialKmh(_config.Direcao.EstiloDoPiloto)
-                / TextoDeVelocidade.KmhPorMetroPorSegundo;
+            float maximaMs = EstilosDoPiloto.VelocidadeDaGuiadaKmh / TextoDeVelocidade.KmhPorMetroPorSegundo;
             return Numeros.Limitar01(acelerador) * maximaMs;
         }
 

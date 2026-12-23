@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using GTA;
 using GTA.Math;
 
@@ -18,6 +19,9 @@ namespace GtaAcessivel
 
         /// <summary>Se o lugar escolhido estiver ocupado, tenta esses metros pra frente e pra trás no mesmo trecho.</summary>
         private static readonly float[] Deslocamentos = { 0f, 8f, -8f, 16f, -16f };
+
+        /// <summary>Quantos nós de rua com trânsito tentar: dá umas duas ruas em volta.</summary>
+        private const int NosPraTentar = 12;
 
         /// <summary>Folga em volta do carro, em metros, sem ninguém: nem outro carro nem pedestre.</summary>
         private const float FolgaEmVolta = 1.5f;
@@ -51,34 +55,65 @@ namespace GtaAcessivel
             return veiculo.Speed > VelocidadeMaxima ? Texto.De("Pare o veículo primeiro.") : null;
         }
 
-        /// <summary>Leva o veículo e devolve o que falar: onde ele ficou, ou por que não deu.</summary>
-        public static string Levar(Vehicle veiculo)
+        /// <summary>Leva o veículo pra rua. False se não deu.</summary>
+        /// <param name="fala">Onde ele ficou, ou por que não deu.</param>
+        public static bool Tentar(Vehicle veiculo, out string fala)
         {
             Vector3 aqui = veiculo.Position;
             if (!LeitorDePista.TemDados(aqui))
-                return Texto.De("O jogo ainda não carregou as ruas daqui. Tente de novo em instantes.");
+            {
+                fala = Texto.De("O jogo ainda não carregou as ruas daqui. Tente de novo em instantes.");
+                return false;
+            }
 
-            TrechoDePista trecho = TrechoNoSentidoDoTransito(aqui, veiculo.ForwardVector);
-            if (trecho == null)
-                return Texto.De("Não achei rua perto daqui.");
-
-            if (!TentarLugarLivre(trecho, aqui, veiculo, out Vector3 lugar))
-                return Texto.De("A rua mais perto está ocupada agora. Tente de novo em instantes.");
+            if (!TentarRuas(veiculo, out TrechoDePista trecho, out Vector3 lugar))
+            {
+                fala = trecho == null
+                    ? Texto.De("Não achei rua perto daqui.")
+                    : Texto.De("A rua mais perto está ocupada agora. Tente de novo em instantes.");
+                return false;
+            }
 
             Por(veiculo, lugar, Geometria.HeadingDe(trecho.Rumo));
             Log.Info("Veículo levado pra rua: de " + aqui + " pra " + lugar + ", trecho de " + trecho + ".");
 
             string rua = ModPrincipal.NomeDaRua(lugar, out _) ?? Texto.De("Rua desconhecida");
-            return Texto.De("Na rua: {0}, sentido {1}.", rua, Bussola.PontoCardeal(trecho.Rumo));
+            fala = Texto.De("Na rua: {0}, sentido {1}.", rua, Bussola.PontoCardeal(trecho.Rumo));
+            return true;
         }
 
-        /// <summary>O trecho de rua mais perto, virado pro lado em que o trânsito da faixa da direita anda.</summary>
-        private static TrechoDePista TrechoNoSentidoDoTransito(Vector3 aqui, Vector3 frente)
+        /// <param name="trecho">O último tentado, ou null se não há rua nenhuma.</param>
+        private static bool TentarRuas(Vehicle veiculo, out TrechoDePista trecho, out Vector3 lugar)
         {
-            TrechoDePista trecho = LeitorDePista.TrechoMaisPerto(aqui, frente, false);
-            if (trecho == null)
-                return null;
+            trecho = null;
+            lugar = Vector3.Zero;
+            foreach (TrechoDePista achado in RuasEmVolta(veiculo.Position, veiculo.ForwardVector))
+            {
+                trecho = NoSentidoDoTransito(achado);
+                if (TentarLugarLivre(trecho, veiculo.Position, veiculo, out lugar))
+                    return true;
+            }
 
+            return false;
+        }
+
+        /// <summary>
+        /// Primeiro as ruas com trânsito. O trecho mais perto de todos vem no fim: ele pode ser
+        /// só a entrada de uma garagem, mas numa estrada de terra é o que há.
+        /// </summary>
+        private static IEnumerable<TrechoDePista> RuasEmVolta(Vector3 aqui, Vector3 frente)
+        {
+            foreach (TrechoDePista trecho in LeitorDePista.TrechosComTransito(aqui, frente, NosPraTentar))
+                yield return trecho;
+
+            TrechoDePista maisPerto = LeitorDePista.TrechoMaisPerto(aqui, frente, false);
+            if (maisPerto != null)
+                yield return maisPerto;
+        }
+
+        /// <summary>O trecho virado pro lado em que o trânsito da faixa da direita anda.</summary>
+        private static TrechoDePista NoSentidoDoTransito(TrechoDePista trecho)
+        {
             LeitorDePista.Detalhar(trecho);
             if (trecho.Sentido != SentidoDaVia.Contra && trecho.FaixasNoSentido > 0)
                 return trecho;
@@ -100,7 +135,8 @@ namespace GtaAcessivel
                     continue;
 
                 lugar = NoAsfalto(trecho.Ponto(tentativa, lateral));
-                if (EspacoParaVeiculo.Livre(lugar, veiculo, FolgaEmVolta, true))
+                // Canteiro largo ou medida errada poriam o carro dentro de uma casa.
+                if (LeitorDePista.PontoNaRua(lugar, veiculo) && EspacoParaVeiculo.Livre(lugar, veiculo, FolgaEmVolta, true))
                     return true;
             }
 

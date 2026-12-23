@@ -117,7 +117,8 @@ namespace Simulador
         private static void Frame(ModPrincipal mod, Mundo mundo, Roteiro roteiro, JogadorCego jogador)
         {
             jogador?.Passo();
-            mod.DispararTick();
+            if (roteiro?.JogoParadoNaFalha != true)
+                mod.DispararTick();
             mundo.Passo();
             roteiro?.Passo();
             mundo.FimDoFrame();

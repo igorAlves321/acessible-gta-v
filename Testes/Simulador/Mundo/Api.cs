@@ -103,7 +103,7 @@ namespace Simulador
             G("Player.LockedOnEntity", (s, a) => null);
             G("Player.IsInvincible", (s, a) => M.Invencivel);
             S("Player.IsInvincible", (s, a) => M.Invencivel = (bool)a[0]);
-            G("Player.LastVehicle", (s, a) => V(M.Eu.Veiculo));
+            G("Player.LastVehicle", (s, a) => V(M.Eu.Veiculo ?? (M.UltimoVeiculo != null && M.UltimoVeiculo.Existe ? M.UltimoVeiculo : null)));
             G("Player.Money", (s, a) => 0);
             G("Player.MaxArmor", (s, a) => 100);
             G("Player.RemainingSprintStamina", (s, a) => 100f);

@@ -1,13 +1,15 @@
 using System;
 using GTA;
 using GTA.Math;
+using GTA.Native;
 
 namespace GtaAcessivel
 {
     /// <summary>
     /// Vai atrás de um carro em movimento, como nas missões de seguir alguém. Não
     /// espera sinal, anda na contramão se o alvo for por lá e acerta a velocidade
-    /// pela dele. No estilo corrida, tenta passar na frente quando chega perto.
+    /// pela dele. Numa corrida da missão, tenta passar na frente quando chega perto. Se a
+    /// missão quer a moto de quem foge, bate nela pra derrubar.
     /// </summary>
     internal sealed class PilotoDePerseguicao : JeitoDeVeiculo
     {
@@ -29,6 +31,21 @@ namespace GtaAcessivel
             | VehicleDrivingFlags.UseShortCutLinks
             | VehicleDrivingFlags.ChangeLanesAroundObstructions
             | VehicleDrivingFlags.UseSwitchedOffNodes;
+
+        /// <summary>O mesmo, sem desviar de veículo andando nem de gente: o alvo é um deles.</summary>
+        private const VehicleDrivingFlags EstiloDeBater = Estilo
+            & ~(VehicleDrivingFlags.SwerveAroundAllVehicles | VehicleDrivingFlags.SteerAroundPeds);
+
+        private const float DistanciaPraBater = 30f;
+        private const float DistanciaPraDesistirDeBater = 50f;
+        private const float SobraPraBaterMs = 8f;
+
+        private const int AcaoDeFrear = 1; // do TASK_VEHICLE_TEMP_ACTION
+        private const int FreandoMs = 3000;
+        private const float ParadoMs = 1f;
+
+        /// <summary>Longe do veículo largado, ainda falta dirigir até ele: não é hora de frear.</summary>
+        private const float PertoPraFrear = 40f;
 
         private const float DistanciaAtras = 10f;
 
@@ -66,7 +83,13 @@ namespace GtaAcessivel
         private const float DistanciaDeJuntoDoAlvo = 20f;
         private const int TempoSemMotoristaMs = 2000;
 
+        /// <summary>Se é pra pegar o veículo, cada segundo conta: quem caiu pode subir de novo.</summary>
+        private const int TempoSemMotoristaPraPegarMs = 500;
+
         private readonly Func<Vehicle> _lerAlvo;
+        private readonly Func<bool> _ehCorrida;
+        private readonly Func<Vehicle, bool> _deveDerrubar;
+        private readonly Func<Vehicle, bool> _ehPraPegar;
         private readonly DetectorDeEmpacado _empacado = new DetectorDeEmpacado(TempoEmpacadoMs, RaioDoMesmoLugar);
 
         /// <summary>Encostado numa parede, dar a tarefa de novo só empurra a parede de novo: primeiro sai de ré.</summary>
@@ -77,11 +100,23 @@ namespace GtaAcessivel
         private readonly Intervalo _registro = new Intervalo(IntervaloDoRegistroMs);
         private Vehicle _alvo;
 
+        /// <summary>Freando do lado do veículo largado. Até quando esperar o carro parar (Game.GameTime), ou null.</summary>
+        private int? _freandoAte;
+
         /// <param name="lerAlvo">O carro que o jogador escolheu seguir, com alguém dirigindo, ou null.</param>
-        public PilotoDePerseguicao(Func<Vehicle> lerAlvo) : base(minimaKmh: 30, inicialKmh: 180, maximaKmh: 250)
+        /// <param name="ehCorrida">A missão manda vencer uma corrida, e não só seguir.</param>
+        /// <param name="deveDerrubar">A missão quer quem dirige este veículo fora dele, e uma batida resolve.</param>
+        /// <param name="ehPraPegar">A missão manda o jogador entrar neste veículo.</param>
+        public PilotoDePerseguicao(Func<Vehicle> lerAlvo, Func<bool> ehCorrida, Func<Vehicle, bool> deveDerrubar,
+            Func<Vehicle, bool> ehPraPegar) : base(minimaKmh: 30, inicialKmh: 180, maximaKmh: 250)
         {
             _lerAlvo = lerAlvo;
+            _ehCorrida = ehCorrida;
+            _deveDerrubar = deveDerrubar;
+            _ehPraPegar = ehPraPegar;
         }
+
+        public Vehicle Alvo => _alvo;
 
         protected override string AvisoDeQuebra => Texto.De("O carro quebrou.");
 
@@ -96,7 +131,9 @@ namespace GtaAcessivel
         {
             RotaDeCarro.PrepararPiloto(Jogador);
             Seguir(_lerAlvo());
-            Fala.Pedir(QuerPassar()
+            Fala.Pedir(_deveDerrubar(_alvo)
+                ? Texto.De("Perseguindo {0}, {1}. Vou bater pra derrubar quem dirige.", Veiculos.Nome(_alvo), AteLa(_alvo.Position))
+                : _ehCorrida()
                 ? Texto.De("Correndo contra {0}, {1}.", Veiculos.Nome(_alvo), AteLa(_alvo.Position))
                 : Texto.De("Seguindo {0}, {1}.", Veiculos.Nome(_alvo), AteLa(_alvo.Position)));
         }
@@ -129,9 +166,16 @@ namespace GtaAcessivel
             int agora = Game.GameTime;
             if (!_alvo.Exists())
                 return new FimDoPiloto(Texto.De("O carro que eu seguia sumiu. Você está no controle."));
-            if (_semMotorista.Durou(!Veiculos.TemOutroMotorista(_alvo), agora, TempoSemMotoristaMs))
-                return new FimDoPiloto(Texto.De("O motorista que eu seguia desceu do carro, a {0}. Você está no controle.",
-                    AteLa(_alvo.Position)));
+            if (_freandoAte != null)
+                return Veiculo.Speed <= ParadoMs || agora >= _freandoAte ? AlvoLargado() : null;
+
+            bool praPegar = _ehPraPegar(_alvo);
+            if (_semMotorista.Durou(!Veiculos.TemOutroMotorista(_alvo), agora,
+                praPegar ? TempoSemMotoristaPraPegarMs : TempoSemMotoristaMs))
+            {
+                Log.Info("Perseguição: o alvo ficou sem motorista, a " + Distancia().ToString("F0") + " m.");
+                return praPegar && Distancia() <= PertoPraFrear ? Frear(agora) : AlvoLargado();
+            }
 
             string mudanca = _posicao.Atualizar(Veiculo, _alvo, agora);
             if (mudanca != null)
@@ -146,9 +190,22 @@ namespace GtaAcessivel
 
         protected override void AplicarVelocidade() => RotaDeCarro.MudarVelocidadeDe(Jogador, VelocidadeAgora());
 
+        private FimDoPiloto AlvoLargado() =>
+            new FimDoPiloto(Texto.De("O motorista que eu seguia desceu do carro, a {0}. Você está no controle.",
+                AteLa(_alvo.Position)));
+
+        /// <summary>Descer com o carro andando derrubaria o jogador: primeiro para.</summary>
+        private FimDoPiloto Frear(int agora)
+        {
+            _freandoAte = agora + FreandoMs;
+            Function.Call(Hash.TASK_VEHICLE_TEMP_ACTION, Jogador, Veiculo, AcaoDeFrear, FreandoMs);
+            return null;
+        }
+
         private void Seguir(Vehicle alvo)
         {
             _alvo = alvo;
+            _freandoAte = null;
             _empacado.Reiniciar(Veiculo.Position, Game.GameTime);
             _re.Reiniciar(Veiculo.Position);
             _semMotorista.Zerar();
@@ -191,8 +248,12 @@ namespace GtaAcessivel
 
         private VehicleMissionType MissaoCerta()
         {
+            float limiteDeBater = Missao == VehicleMissionType.Ram ? DistanciaPraDesistirDeBater : DistanciaPraBater;
+            if (Distancia() <= limiteDeBater && _deveDerrubar(_alvo))
+                return VehicleMissionType.Ram;
+
             float limite = Missao == Passar ? DistanciaPraDesistirDePassar : DistanciaPraTentarPassar;
-            bool daPraPassar = QuerPassar() && Distancia() <= limite
+            bool daPraPassar = _ehCorrida() && Distancia() <= limite
                 && _alvo.Speed >= VelocidadeDeQuemAndaMs
                 && Math.Abs(Geometria.GrausPraDireita(Rumo(Veiculo), Rumo(_alvo))) <= GrausDeMesmoRumo;
             return daPraPassar ? Passar : VehicleMissionType.Follow;
@@ -203,13 +264,16 @@ namespace GtaAcessivel
         private void Mandar(VehicleMissionType missao)
         {
             if (missao != Missao)
-                Log.Info("Perseguição: " + (missao == Passar ? "passando" : "seguindo") + ", alvo a "
+                Log.Info("Perseguição: " + (missao == Passar ? "passando" : missao == VehicleMissionType.Ram ? "batendo" : "seguindo") + ", alvo a "
                     + Distancia().ToString("F0") + " m.");
 
             Missao = missao;
             if (missao == Passar)
                 Jogador.Task.StartVehicleMission(Veiculo, PontoAdiante(), missao, VelocidadeAgora(), Estilo,
                     DistanciaAtras, DistanciaDeLinhaReta, true);
+            else if (missao == VehicleMissionType.Ram)
+                Jogador.Task.StartVehicleMission(Veiculo, _alvo, missao, VelocidadeAgora(), EstiloDeBater,
+                    0f, DistanciaDeLinhaReta, true);
             else
                 Jogador.Task.StartVehicleMission(Veiculo, _alvo, missao, VelocidadeAgora(), Estilo,
                     DistanciaAtras, DistanciaDeLinhaReta, true);
@@ -226,6 +290,8 @@ namespace GtaAcessivel
 
         private float Sobra()
         {
+            if (Missao == VehicleMissionType.Ram)
+                return SobraPraBaterMs;
             if (Missao != Passar)
                 return SobraPraAlcancarMs + Math.Max(0f, Distancia() - DistanciaAtras) * SobraPorMetro;
 
@@ -240,7 +306,5 @@ namespace GtaAcessivel
         }
 
         private float Distancia() => Geometria.Distancia2D(Veiculo.Position, _alvo.Position);
-
-        private static bool QuerPassar() => Configuracao.Atual.Direcao.EstiloDoPiloto == EstiloDoPiloto.Corrida;
     }
 }

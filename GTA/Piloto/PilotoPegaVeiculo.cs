@@ -6,7 +6,8 @@ namespace GtaAcessivel
 {
     /// <summary>
     /// Quando o piloto a pé vai até um veículo: ele é o destino, ou o destino é longe e o
-    /// carro do jogador está perto. No segundo caso, segue dirigindo pro destino.
+    /// carro em que o jogador chegou (ou o dele) está perto, ou o alvo foge num veículo
+    /// (PilotoPegaFugitivo.cs). Nesses dois casos, segue dirigindo pro destino.
     /// </summary>
     public partial class ModPrincipal
     {
@@ -23,9 +24,11 @@ namespace GtaAcessivel
             if (!_config.Direcao.PilotoEntraNoVeiculo)
                 return false;
 
-            Vehicle veiculo = VeiculoDoDestino();
+            Vehicle veiculo = VeiculoDoDestino() ?? VeiculoPraTomar();
             bool ehODestino = veiculo != null;
-            veiculo = veiculo ?? MeuCarroPraIrLonge(eu);
+            if (!ehODestino && Foge(_marcadorSeguido))
+                veiculo = CarroPraPerseguir(eu, CarroDoMarcadorSeguido());
+            veiculo = veiculo ?? CarroPraIrLonge(eu);
             if (veiculo == null)
                 return false;
 
@@ -43,14 +46,24 @@ namespace GtaAcessivel
             return DaPraEntrar(_marcadorSeguido.Entity as Vehicle);
         }
 
-        /// <summary>Em missão, ela diz qual carro usar.</summary>
-        private static Vehicle MeuCarroPraIrLonge(Ped eu)
+        /// <summary>O carro em que o jogador chegou, como depois de falar com o Simeon; senão, o carro dele.</summary>
+        private Vehicle CarroPraIrLonge(Ped eu)
         {
             Vector3? destino = LerDestino();
-            if (Game.IsMissionActive || destino == null
-                || Geometria.Distancia2D(eu.Position, destino.Value) <= LongePraIrDeCarroM)
+            if (destino == null || Geometria.Distancia2D(eu.Position, destino.Value) <= LongePraIrDeCarroM
+                || DesceuPraIrAPeAte(destino.Value))
                 return null;
 
+            Vehicle ultimo = DaPraEntrar(Game.Player.LastVehicle);
+            if (ultimo != null && Veiculos.EhDeRua(ultimo) && ultimo.Position.DistanceTo(eu.Position) <= CarroPertoM)
+                return ultimo;
+
+            // Em missão, o carro parado na casa do personagem não é o que ela espera.
+            return Game.IsMissionActive ? null : MeuCarroPerto(eu);
+        }
+
+        private static Vehicle MeuCarroPerto(Ped eu)
+        {
             return World.GetAllBlips(BlipSprite.PersonalVehicleCar, BlipSprite.PersonalVehicleBike)
                 .Select(marcador => DaPraEntrar(marcador.Entity as Vehicle))
                 .Where(veiculo => veiculo != null && veiculo.Position.DistanceTo(eu.Position) <= CarroPertoM)
@@ -58,8 +71,9 @@ namespace GtaAcessivel
                 .FirstOrDefault();
         }
 
+        /// <summary>Quem morreu no volante continua no banco, mas o jogador tira ele ao entrar.</summary>
         private static Vehicle DaPraEntrar(Vehicle veiculo) =>
-            veiculo != null && veiculo.Exists() && veiculo.IsDriveable && veiculo.IsSeatFree(VehicleSeat.Driver)
+            veiculo != null && veiculo.Exists() && veiculo.IsDriveable && !Veiculos.TemOutroMotorista(veiculo)
                 ? veiculo
                 : null;
 
@@ -69,7 +83,7 @@ namespace GtaAcessivel
             bool seguir = _seguirDepoisDeEntrar && jeito.Entrou;
             _seguirDepoisDeEntrar = false;
             if (seguir && LerDestino() != null)
-                LigarPiloto();
+                SairDeCarro();
         }
     }
 }

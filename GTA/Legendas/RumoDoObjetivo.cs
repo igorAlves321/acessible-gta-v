@@ -61,6 +61,7 @@ namespace GtaAcessivel
             _objetivoSoMirar = TextoCruDoJogo.MandaSoMirar(cru);
             _objetivoDeAtirar = TextoCruDoJogo.MandaAtirar(cru);
             _objetivoDeSeguir = TextoCruDoJogo.MandaSeguir(cru);
+            _objetivoDePegar = TextoCruDoJogo.MandaPegar(cru);
             _objetivoTemPressa = TextoCruDoJogo.PedePressa(cru);
             _objetivoDeDespistar = TextoCruDoJogo.MandaDespistarAPolicia(cru);
             if (!Legendas.FalarOndeFicaOObjetivo || !Legendas.LerObjetivos)

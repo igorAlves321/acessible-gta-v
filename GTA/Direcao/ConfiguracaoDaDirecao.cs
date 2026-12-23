@@ -12,26 +12,6 @@ namespace GtaAcessivel
         Tom,
     }
 
-    /// <summary>Como o piloto automático dirige carro.</summary>
-    [JsonConverter(typeof(StringEnumConverter))]
-    public enum EstiloDoPiloto
-    {
-        /// <summary>Respeita sinal. Seguindo alguém, fica atrás.</summary>
-        Calmo,
-
-        /// <summary>Passa sinal fechado. Seguindo alguém, tenta passar na frente.</summary>
-        Corrida,
-
-        /// <summary>Desvia do trânsito em vez de esperar, mas respeita sinal. Seguindo alguém, fica atrás.</summary>
-        Agil,
-
-        /// <summary>
-        /// Como quem está jogando: rápido, ultrapassa pela contramão, não espera
-        /// sinal e freia pouco nas curvas. Seguindo alguém, fica atrás.
-        /// </summary>
-        Jogador,
-    }
-
     /// <summary>
     /// Ajustes do assistente de direção que usam os dados de rua do jogo, dentro
     /// do gtaAcessivel.json. Os avisos valem nos modos Assistivo e Completo.
@@ -46,6 +26,9 @@ namespace GtaAcessivel
 
         /// <summary>Quando o carro não chega no ponto exato, o piloto desce e termina a pé.</summary>
         public bool PilotoTerminaAPe { get; set; } = true;
+
+        /// <summary>Fora de missão, o carro que nenhuma ré tira do lugar vai pra rua mais perto.</summary>
+        public bool PilotoTiraCarroPreso { get; set; } = true;
 
         /// <summary>Procurado, o piloto de carro foge da polícia antes de seguir viagem.</summary>
         public bool FugirDaPolicia { get; set; } = true;
@@ -63,9 +46,6 @@ namespace GtaAcessivel
 
         private float _forcaDoVolante = 1f;
         private float _segundosAteOCarroDaFrente = 1.6f;
-
-        /// <summary>Piloto automático de carro: "Calmo", "Agil", "Jogador" ou "Corrida".</summary>
-        public EstiloDoPiloto EstiloDoPiloto { get; set; } = EstiloDoPiloto.Calmo;
 
         /// <summary>Piloto de carro: foge das rodovias quando dá pra chegar sem elas.</summary>
         public bool EvitarRodovias { get; set; }

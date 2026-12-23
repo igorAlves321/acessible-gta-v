@@ -81,8 +81,9 @@ namespace GtaAcessivel
         {
             int agora = Game.GameTime;
             bool achou = _achouCobertura && _coberturaLidaEm != 0 && agora - _coberturaLidaEm <= ValidadeDaCoberturaMs;
-            if (!achou || !PilotoUsaProtecao || IndoPraProtecao || agora < _protecaoLiberadaEm
-                || _passoDaProtecao != PassoDaProtecao.Nenhum || _objetivoEhProteger || FaltaPegarArma()
+            // Com o alvo fugindo, parar pra se proteger é perder a missão.
+            if (!achou || !PilotoUsaProtecao || _alvoFugindo || IndoPraProtecao || agora < _protecaoLiberadaEm
+                || _passoDaProtecao != PassoDaProtecao.Nenhum || _objetivoEhProteger || FaltaPegarArma() || ProtecaoSemVista(_cobertura)
                 || MenuDePausaAberto || MomentoDoJogo.JogoNoControle)
                 return false;
 
@@ -96,7 +97,7 @@ namespace GtaAcessivel
 
         /// <summary>O piloto está andando, levou tiro agora há pouco e a vida está baixa.</summary>
         private bool PilotoFerido() =>
-            _jeitoDoPiloto is PilotoAPe && !IndoPraProtecao && PilotoUsaProtecao
+            _jeitoDoPiloto is PilotoAPe && !IndoPraProtecao && !IndoPraPosicaoDeTiro && PilotoUsaProtecao
             && Game.GameTime - _feridoEm < FeridoHaPoucoMs
             && Pessoas.FracaoDaVida(Game.Player.Character) < VidaPraLargarOCaminho;
 

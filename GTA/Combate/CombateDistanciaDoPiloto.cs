@@ -36,7 +36,7 @@ namespace GtaAcessivel
 
         private void TickDistanciaDoPiloto()
         {
-            if (!_checagemDaDistancia.Passou(Game.GameTime) || IndoPraProtecao)
+            if (!_checagemDaDistancia.Passou(Game.GameTime) || IndoPraProtecao || IndoPraPosicaoDeTiro)
                 return;
 
             if (_pilotoLigado)

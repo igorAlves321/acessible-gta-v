@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using GTA;
 using GTA.Math;
 using GTA.Native;
@@ -29,6 +30,7 @@ namespace GtaAcessivel
         // Busca do rumo de um nó. Inclui ruas de pouco movimento. O ponto da busca é
         // o próprio nó, com a altura dele, então altura e distância pesam igual.
         private const int IncluirNosDesligados = 1;
+        private const int SoNosComTransito = 0;
         private const float PesoDaAltura = 1f;
 
         /// <summary>Acima disso (cosseno de uns 45 graus) o rumo do nó tem lado certo.</summary>
@@ -76,6 +78,31 @@ namespace GtaAcessivel
                 return null;
 
             return Vector3.Dot(trecho.Rumo, Geometria.SemAltura(rumo)) >= 0f ? trecho : trecho.Invertido();
+        }
+
+        /// <summary>
+        /// Os trechos de rua com trânsito em volta, do mais perto pro mais longe. Beco e
+        /// entrada de garagem ficam de fora.
+        /// </summary>
+        public static IEnumerable<TrechoDePista> TrechosComTransito(Vector3 ponto, Vector3 rumo, int quantosNos)
+        {
+            for (int qual = 1; qual <= quantosNos; qual++)
+            {
+                var posicao = new OutputArgument();
+                bool achou = Function.Call<bool>(Hash.GET_NTH_CLOSEST_VEHICLE_NODE_WITH_HEADING,
+                    ponto.X, ponto.Y, ponto.Z, qual, posicao, new OutputArgument(), new OutputArgument(),
+                    SoNosComTransito, PesoDaAltura, 0f);
+                if (!achou)
+                    yield break;
+
+                Vector3 no = posicao.GetResult<Vector3>();
+                if (Geometria.Distancia2D(no, ponto) > RaioConhecido)
+                    yield break;
+
+                TrechoDePista trecho = TrechoMaisPerto(no, rumo, false);
+                if (trecho != null)
+                    yield return trecho;
+            }
         }
 
         /// <summary>Completa o trecho com o que exige mais perguntas: cruzamentos, sentido e largura.</summary>

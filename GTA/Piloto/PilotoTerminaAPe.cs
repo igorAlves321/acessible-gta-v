@@ -20,6 +20,9 @@ namespace GtaAcessivel
         private int _descendoDesde;
         private Vector3? _desceuNaMissaoEm;
 
+        /// <summary>O destino em que o carro não chegava: voltar pro carro por ele não acabaria nunca.</summary>
+        private Vector3? _destinoSoAPe;
+
         /// <summary>O piloto de carro parou antes do ponto: true se ele vai descer e continuar.</summary>
         private bool VaiTerminarAPe(FimDoPiloto fim)
         {
@@ -35,19 +38,29 @@ namespace GtaAcessivel
         {
             Ped eu = Game.Player.Character;
             _desceuNaMissaoEm = Game.IsMissionActive ? eu.Position : (Vector3?)null;
+            _destinoSoAPe = LerDestino();
             _descendoDoCarro = true;
             _descendoDesde = Game.GameTime;
             eu.Task.LeaveVehicle();
         }
 
+        private bool DesceuPraIrAPeAte(Vector3 destino) =>
+            _destinoSoAPe != null && Geometria.Distancia2D(destino, _destinoSoAPe.Value) <= MesmoLugarDeDescerM;
+
         private void TickTerminarAPe()
         {
             if (!Game.IsMissionActive)
                 _desceuNaMissaoEm = null;
-            if (!_descendoDoCarro)
-                return;
 
             Ped eu = Game.Player.Character;
+            if (!_descendoDoCarro)
+            {
+                // De volta ao volante, é outra viagem: o mesmo destino pode estar longe de novo.
+                if (eu.IsInVehicle())
+                    _destinoSoAPe = null;
+                return;
+            }
+
             if (_pilotoLigado || eu.IsDead || MomentoDoJogo.JogoNoControle)
             {
                 _descendoDoCarro = false;
@@ -71,6 +84,9 @@ namespace GtaAcessivel
                 return;
 
             _descendoDoCarro = false;
+            // O bipe pode ter chegado no alvo e largado ele enquanto o carro parava.
+            if (_pilotoEsperaObjetivo)
+                SeguirObjetivoSePreciso();
             LigarPiloto();
         }
     }

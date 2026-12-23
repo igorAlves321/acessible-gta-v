@@ -74,9 +74,6 @@ namespace GtaAcessivel
 
         public bool InterrompeuViagem { get; }
 
-        /// <summary>O carro ficou preso e nenhuma ré resolveu: ligar o piloto de novo daria no mesmo.</summary>
-        public bool FicouPreso { get; private set; }
-
         protected override string AvisoDeQuebra => Texto.De("O carro quebrou.");
 
         /// <summary>O mapa não manda: o destino do jogador espera a fuga acabar.</summary>
@@ -156,10 +153,7 @@ namespace GtaAcessivel
             {
                 Vector3 antes = Veiculo.Position;
                 if (!_re.Tentar(Jogador, Veiculo, _rua ?? antes + Veiculo.ForwardVector, agora, "Fuga"))
-                {
-                    FicouPreso = true;
                     return SaidaDeRe.Desistir();
-                }
 
                 _saindoDeRe = true;
                 _empacado.Reiniciar(antes, _re.Ate);

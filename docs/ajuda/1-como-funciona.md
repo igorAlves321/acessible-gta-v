@@ -103,7 +103,7 @@ Pra trocar os botões, mude `Atalho` em `Controle`, no arquivo de configuração
 - **Combate:** inimigos por perto e os avisos de luta.
 - **Avisos a pé:** queda, água, veículo vindo, trânsito dirigindo, portas, itens, bipe até o item, lugares úteis, ladeira, profundidade, dano do veículo e polícia por perto.
 - **Direção:** assistente, encostar o carro, avisos de rua e vibração do controle.
-- **Piloto:** estacionar na vaga mais perto, engatar o reboque mais perto, estilo do piloto de carro e por onde ele passa.
+- **Piloto:** estacionar na vaga mais perto, engatar o reboque mais perto, o que o piloto resolve sozinho e por onde ele passa.
 - **Teleporte:** waypoint, marcador, casa, loja de armas, oficina, hospital e outros.
 - **Criar veículo:** escolha a categoria e depois o modelo. No fim da lista de categorias, "Entrar no veículo criado" já põe você ao volante, e "Mordomo traz o veículo" faz o mordomo trazer o modelo escolhido até a rua.
 - **Funções:** reparar e desvirar o veículo, levar o carro pra rua, rádio sempre desligado (o rádio não liga sozinho quando você entra num veículo), encher vida e colete, nível de procurado, marcar waypoint aqui, explodir veículos por perto (nunca o seu nem os que estão perto de você ou da sua equipe).
@@ -119,7 +119,7 @@ Ao andar, o menu toca os mesmos sons dos menus do GTA. Pra tirar, desligue "Sons
 
 Item que é uma **ação**: escolher faz na hora. Item que é um **valor**, como Vida: escolher faz o mod acompanhar, e ele fala sozinho quando o valor muda. Escolha de novo pra parar.
 
-Item que é uma **opção**, como um aviso que liga e desliga ou o estilo do piloto, já diz o valor de agora quando você passa por ele: "Aviso de cobertura: ligado". Escolher troca e diz o valor novo. Numa opção de número, como "Raio das listas: 25 metros", escolher passa pro próximo valor e, depois do maior, volta pro menor.
+Item que é uma **opção**, como um aviso que liga e desliga, já diz o valor de agora quando você passa por ele: "Aviso de cobertura: ligado". Escolher troca e diz o valor novo. Numa opção de número, como "Raio das listas: 25 metros", escolher passa pro próximo valor e, depois do maior, volta pro menor.
 
 ## Configuração
 

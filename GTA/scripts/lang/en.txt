@@ -628,9 +628,6 @@ Tons do assistente=Assistant tones
 As falas continuam.=The spoken warnings continue.
 Volume dos tons do assistente=Assistant tone volume
 Os tons estão desligados.=The tones are off.
-Estilo do piloto de carro=Car autopilot style
-corrida=racing
-calmo=calm
 Aviso de saída da pista=Off-road alert
 Aviso de contramão=Wrong-way alert
 Aviso de cruzamento=Intersection alert
@@ -1252,14 +1249,6 @@ Carro estacionado na beira da rua.=Car parked at the side of the road.
 Você está no controle.=You are in control.
 Não consegui chegar na vaga. Ela está a {0}. Você está no controle.=I couldn't reach the spot. It is {0}. You are in control.
 
-# Piloto/EstilosDoPiloto
-ágil=agile
-Desvia do trânsito, mas para no sinal e pra pedestre.=Goes around traffic, but stops at lights and for pedestrians.
-No limite do carro. Não espera sinal e ultrapassa.=At the car's limit. Runs red lights and overtakes.
-jogador=player
-Dirige como quem joga: no limite do carro, freia antes das curvas, ultrapassa pela contramão e não espera sinal.=Drives like a player: at the car's limit, brakes before corners, overtakes in the oncoming lane and runs red lights.
-Respeita sinal e espera os outros carros.=Obeys lights and waits for other cars.
-
 # Piloto/Manobras
 Sente no banco do motorista primeiro.=Get in the driver's seat first.
 Manobra cancelada. Você está no controle.=Maneuver canceled. You are in control.
@@ -1308,7 +1297,6 @@ Tem algo no caminho. Dando a volta.=Something is in the way. Going around it.
 Chegou ao destino. Você está no controle.=You reached the destination. You are in control.
 Chegando. Vou encostar na beira da rua.=Arriving. I'll pull over at the side of the road.
 Waypoint a {0}. Você está no controle.=Waypoint {0}. You are in control.
-Não consegui encostar. O waypoint está a {0}. Você está no controle.=I couldn't pull over. The waypoint is {0}. You are in control.
 Cheguei ao ponto mais perto que dá a pé. Waypoint a {0}. Você está no controle.=I got as close as I can on foot. Waypoint {0}. You are in control.
 Não achei caminho a pé. Parei. Waypoint a {0}. Você está no controle.=I found no way on foot. I stopped. Waypoint {0}. You are in control.
 
@@ -1390,7 +1378,6 @@ Despistei a polícia.=I lost the police.
 Parei de fugir.=I stopped running.
 Ligue o piloto automático pra fugir da polícia.=Turn on the autopilot to run from the police.
 Fugir da polícia=Run from the police
-Piloto automático indo pro waypoint a {0} quilômetros por hora. {1}.=Autopilot going to the waypoint at {0} kilometers per hour. {1}.
 Chegou ao marcador. Você está no controle.=You reached the marker. You are in control.
 
 # Piloto/PilotoDeHelicoptero
@@ -1429,12 +1416,17 @@ Correndo contra {0}, {1}.=Racing against {0}, {1}.
 Seguindo {0}, {1}.=Following {0}, {1}.
 Agora {0}, {1}.=Now {0}, {1}.
 O carro que eu seguia sumiu. Você está no controle.=The car I was following is gone. You are in control.
+Ele está fugindo e não achei carro vazio por perto. Vou a pé.=He is getting away and I found no empty car nearby. Going on foot.
+Perseguindo {0}, {1}. Vou bater pra derrubar quem dirige.=Chasing {0}, {1}. I will ram it to knock the driver off.
+{0} está sem ninguém, {1}. Vou pegar.={0} has no one in it, {1}. Going to take it.
 O motorista que eu seguia desceu do carro, a {0}. Você está no controle.=The driver I was following got out of the car, {0}. You are in control.
 Preso. Dando ré.=Stuck. Reversing.
 
 # Piloto/SaidaDeRe
 Ainda preso. Dando ré virando.=Still stuck. Reversing while turning.
-Não consegui sair daqui de ré. Você está no controle.=I couldn't get out of here in reverse. You are in control.
+Não consegui sair daqui de ré. Você está no controle. Se não conseguir sair, escolha Levar o carro pra rua no menu Comandos.=I couldn't get out of here in reverse. You are in control. If you can't get out, choose Take the car to the road in the Commands menu.
+Carro preso. Levei pra rua.=Car stuck. I moved it to the road.
+Tirar o carro preso=Free the stuck car
 
 # Piloto/PosicaoNaPerseguicao
 Ele está escapando. {0}.=He is getting away. {0}.
@@ -2463,6 +2455,8 @@ Missão concluída.=Mission passed.
 Missão falhou.=Mission failed.
 Ler a tela de falha=Read the mission failed screen
 Repetir a tela de falha=Repeat the mission failed screen
+Eu fico mudo até você escolher.=I stay silent until you choose.
+Se o jogo pedir pra confirmar: {0} é sim, {1} é não.=If the game asks you to confirm: {0} is yes, {1} is no.
 Tentar de novo=Retry
 Sair=Quit
 Recomeçar a missão=Restart the mission
@@ -2742,15 +2736,20 @@ Próxima missão: {0}, {1}. Já marquei. Ligue o piloto automático pra ir.=Next
 {0} está do outro lado da parede. Ligue o piloto automático, que ele dá a volta e entra.={0} is on the other side of the wall. Turn on the autopilot, and it goes around and gets in.
 Marcar sozinho o destino do jogo=Set the game's destination automatically
 Pegar o carro sozinho=Get the car automatically
+Esperando {0} entrar.=Waiting for {0} to get in.
 Abrindo o GTA V direto no modo história. Não aperte nada, a fala do mod começa quando ele terminar de carregar.=Opening GTA V straight into story mode. Don't press anything, the mod starts speaking when it finishes loading.
 O carro só vem até aqui: o destino fica dentro de um prédio.=The car can only get this far: the destination is inside a building.
 O carro só vem até aqui: não achei passagem pra ele.=The car can only get this far: I found no way through for it.
 Desça e siga a pé, faltam {0}. Você está no controle.=Get out and go on foot, {0} to go. You are in control.
+O carro ficou preso.=The car got stuck.
 Vou descer e seguir a pé, faltam {0}.=I'll get out and go on foot, {0} to go.
 Não consegui descer do carro. Desça e ligue o piloto de novo.=I could not get out of the car. Get out and turn the autopilot on again.
 Descer e terminar a pé=Get out and finish on foot
 Acompanhando {0}, {1}. Pra assumir o controle, ande.=Following {0}, {1}. To take control, walk.
 {0} está a pé. Vou descer e acompanhar.={0} is on foot. I'll get out and follow.
 Arma na mão: {0}.=Weapon in hand: {0}.
+Daqui não acerto. Mudando de lugar, {0}.=I can't hit anyone from here. Moving, {0}.
+Mudei de lugar.=I moved.
+Não achei caminho até o inimigo.=I found no path to the enemy.
 Você está sem arma de fogo.=You have no firearm.
 Pegar a arma na mão sozinho=Draw the weapon automatically

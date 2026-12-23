@@ -107,6 +107,9 @@ namespace GtaAcessivel
                 && motorista != Game.Player.Character;
         }
 
+        /// <summary>Moto ou bicicleta: quem dirige cai numa batida.</summary>
+        public static bool EhDeDuasRodas(Vehicle veiculo) => veiculo.Model.IsMotorcycle || veiculo.Model.IsBicycle;
+
         /// <summary>Carro, moto, caminhão e afins: o que anda na rua.</summary>
         public static bool EhDeRua(Vehicle veiculo) => EhDeRua(veiculo.ClassType);
 

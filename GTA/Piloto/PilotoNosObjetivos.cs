@@ -81,7 +81,7 @@ namespace GtaAcessivel
         /// <summary>Só a pé e dirigindo na rua: no ar e na água, tomar o controle sem pedir é perigoso.</summary>
         private bool VaiContinuarProObjetivo()
         {
-            if (!_pilotoEsperaObjetivo || !_config.Direcao.PilotoSegueObjetivos)
+            if (!_pilotoEsperaObjetivo || _esperandoPassageiro || !_config.Direcao.PilotoSegueObjetivos)
                 return false;
 
             Ped eu = Game.Player.Character;
@@ -99,14 +99,17 @@ namespace GtaAcessivel
                 return;
             }
 
-            if (_jeitoDoPiloto is PilotoAPe)
+            if (_jeitoDoPiloto is PilotoAPe && !IndoPraPosicaoDeTiro)
                 DesligarPiloto(new FimDoPiloto(_pilotoEsperaObjetivo && _config.Combate.MirarNoPiloto
                     ? Texto.De("O piloto parou.") + " " + QuemMiraEQuemAtira()
                     : Texto.De("O piloto parou pra você mirar.")), false);
         }
 
-        /// <summary>A missão tem pressa: o objetivo pede (corrida, perseguição, fuga) ou tem prazo correndo.</summary>
-        private bool MissaoTemPressa() => Game.IsMissionActive && (_objetivoTemPressa || _prazoAcabaEm >= 0);
+        /// <summary>A missão tem pressa: o objetivo pede (corrida, perseguição, fuga), o alvo está fugindo ou tem prazo correndo.</summary>
+        private bool MissaoTemPressa() => Game.IsMissionActive && (_objetivoTemPressa || _alvoFugindo || _prazoAcabaEm >= 0);
+
+        private bool MissaoEhCorrida() =>
+            Game.IsMissionActive && _textoDoObjetivo != null && TextoCruDoJogo.MandaVencerCorrida(_textoDoObjetivo);
 
         /// <summary>O lugar exato conta: marcador de missão tem que ser pisado, e pode estar dentro de um prédio.</summary>
         private static bool DestinoEhExato()

@@ -35,6 +35,9 @@ namespace GtaAcessivel
         /// <summary>Terminou sentado no volante.</summary>
         public bool Entrou { get; private set; }
 
+        /// <summary>Aonde ele vai.</summary>
+        public Vehicle Veiculo => _veiculo;
+
         public override DestinoDoJeito Destino => DestinoDoJeito.Proprio;
 
         /// <summary>Só liga com um veículo escolhido.</summary>

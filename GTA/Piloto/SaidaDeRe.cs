@@ -91,6 +91,9 @@ namespace GtaAcessivel
 
         /// <summary>O que falar ao desistir.</summary>
         public static FimDoPiloto Desistir() =>
-            new FimDoPiloto(Texto.De("Não consegui sair daqui de ré. Você está no controle."));
+            new FimDoPiloto(Texto.De("Não consegui sair daqui de ré. Você está no controle. Se não conseguir sair, escolha Levar o carro pra rua no menu Comandos."))
+            {
+                CarroPreso = true,
+            };
     }
 }

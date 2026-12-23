@@ -61,7 +61,7 @@ namespace GtaAcessivel
                 SegurarMiraEmPessoa();
 
             // O resto responde a quem apertou o botão procurando o alvo. Aqui foi o mod.
-            if (!BotaoApertado(Control.Aim) && PilotoCuidaDaMira())
+            if ((!BotaoApertado(Control.Aim) || IndoPraPosicaoDeTiro) && PilotoCuidaDaMira())
             {
                 _miraEmCoisa.Soltar();
                 return;

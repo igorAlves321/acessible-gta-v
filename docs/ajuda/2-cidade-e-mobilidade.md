@@ -69,7 +69,8 @@ Marque um destino, entre no carro e aperte **NumPad asterisco**. O piloto leva v
 
 - As setas esquerda e direita mudam a velocidade. A pé, são 3 passos: andar, correr e correr no máximo. No controle, use "Piloto mais rápido" e "Piloto mais devagar", no menu Comandos.
 - Sem destino, ele passeia pela cidade. Numa missão, sem destino nem alvo, ele não liga: diz "Não entendi o objetivo" e as teclas pra escolher um marcador ou seguir alguém.
-- No menu "Piloto", o estilo **calmo** respeita o sinal e espera os outros carros, **ágil** desvia do trânsito mas para no sinal, **jogador** dirige como gente jogando (no limite do carro, freia antes das curvas, ultrapassa pela contramão e não espera sinal), e **corrida** também vai no limite e, seguindo alguém, tenta passar na frente. Com a polícia atrás, o piloto foge sozinho. Quando as estrelas piscam, ele para num canto quieto e espera elas sumirem; se a polícia achar você, volta a fugir. Depois volta pro seu destino.
+- De carro, ele decide sozinho quando correr: acelera na reta, freia antes da curva e do trânsito, ultrapassa e não espera sinal. Com a polícia atrás, foge sozinho. Quando as estrelas piscam, ele para num canto quieto e espera elas sumirem; se a polícia achar você, volta a fugir. Depois volta pro seu destino.
+- Se o carro não consegue chegar, ele para, desce e termina a pé.
 - A pé, o piloto pega armas, vida e colete que estão no caminho, e diz "Pegando: Colete.".
 - Com o piloto ligado, os avisos do que ele já resolve (radar, trânsito, queda, água, ladeira, proteção e bipe do item) ficam calados, e voltam quando ele desliga. "Calar avisos com o piloto", no menu "Piloto", muda isso.
 - No mesmo menu dá pra evitar rodovias e deixar o piloto passar por estrada de terra e estacionamento. Vale da próxima vez que você ligar o piloto.
@@ -88,7 +89,7 @@ O assistente já vem no modo Completo, então dá pra entrar no carro e sair dir
 
 - **Assistivo:** você dirige, e ele avisa e freia antes de bater.
 - **Completo:** você acelera, e ele segura a faixa, reduz nas curvas e mantém distância.
-- **Guiado:** você só acelera e freia, e o piloto vira o volante e faz as curvas até o waypoint. Acelerador no fundo, ele vai na velocidade do estilo do piloto; soltou, ele para. Mexeu no volante, o carro é seu; largou por 2 segundos, o piloto volta.
+- **Guiado:** você só acelera e freia, e o piloto vira o volante e faz as curvas até o waypoint. Acelerador no fundo, ele vai a 110 km/h; soltou, ele para. Mexeu no volante, o carro é seu; largou por 2 segundos, o piloto volta.
 
 Os sons: um tom limpo que sobe quer dizer que tem algo à frente. Um zumbido quer dizer freie agora. Um ronco grave quer dizer que você está colado num obstáculo: dê ré. No menu "Direção", "Tons do assistente" desliga os tons e deixa só as falas, e "Volume dos tons do assistente" muda o volume deles, tocando um exemplo.
 

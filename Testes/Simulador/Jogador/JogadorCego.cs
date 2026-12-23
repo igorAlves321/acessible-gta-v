@@ -75,7 +75,8 @@ namespace Simulador
             if (Regex.IsMatch(t, @"Tentar de novo: Enter|Tentar novamente: Enter"))
             {
                 _naTelaDeFalha = true;
-                Agendar(1500, () => Tocar(Control.FrontendAccept, "a tela de falha disse que Enter tenta de novo"));
+                // As opções são ditas durante o aviso: espera a tela chegar nelas.
+                Agendar(4000, () => Tocar(Control.FrontendAccept, "a tela de falha disse que Enter tenta de novo"));
                 return;
             }
 

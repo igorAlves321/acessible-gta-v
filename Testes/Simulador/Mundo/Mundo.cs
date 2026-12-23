@@ -189,12 +189,16 @@ namespace Simulador
 
         // ---------- Veículos ----------
 
+        /// <summary>O último veículo do jogador, mesmo depois de descer.</summary>
+        public Coisa UltimoVeiculo;
+
         public void Entrar(Coisa pessoa, Coisa veiculo, int assento = -1)
         {
             if (pessoa.Veiculo != null) Sair(pessoa);
             Coisa ocupado = veiculo.Ocupantes.FirstOrDefault(o => o.Assento == assento);
             if (ocupado != null) Sair(ocupado);
             pessoa.Veiculo = veiculo;
+            if (pessoa == Eu) UltimoVeiculo = veiculo;
             pessoa.Assento = assento;
             pessoa.Tarefa = null;
             veiculo.Ocupantes.Add(pessoa);

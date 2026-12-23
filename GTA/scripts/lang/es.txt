@@ -628,9 +628,6 @@ Tons do assistente=Tonos del asistente
 As falas continuam.=Los avisos hablados siguen.
 Volume dos tons do assistente=Volumen de los tonos del asistente
 Os tons estão desligados.=Los tonos están apagados.
-Estilo do piloto de carro=Estilo del piloto de coche
-corrida=carrera
-calmo=tranquilo
 Aviso de saída da pista=Aviso de salida de la carretera
 Aviso de contramão=Aviso de sentido contrario
 Aviso de cruzamento=Aviso de cruce
@@ -1252,14 +1249,6 @@ Carro estacionado na beira da rua.=Coche aparcado al lado de la calle.
 Você está no controle.=Tienes el control.
 Não consegui chegar na vaga. Ela está a {0}. Você está no controle.=No pude llegar al sitio. Está a {0}. Tienes el control.
 
-# Piloto/EstilosDoPiloto
-ágil=ágil
-Desvia do trânsito, mas para no sinal e pra pedestre.=Esquiva el tráfico, pero para en los semáforos y por los peatones.
-No limite do carro. Não espera sinal e ultrapassa.=Al límite del coche. No espera los semáforos y adelanta.
-jogador=jugador
-Dirige como quem joga: no limite do carro, freia antes das curvas, ultrapassa pela contramão e não espera sinal.=Conduce como quien juega: al límite del coche, frena antes de las curvas, adelanta por el carril contrario y no espera los semáforos.
-Respeita sinal e espera os outros carros.=Respeta los semáforos y espera a los otros coches.
-
 # Piloto/Manobras
 Sente no banco do motorista primeiro.=Siéntate primero en el asiento del conductor.
 Manobra cancelada. Você está no controle.=Maniobra cancelada. Tienes el control.
@@ -1308,7 +1297,6 @@ Tem algo no caminho. Dando a volta.=Hay algo en el camino. Lo estoy rodeando.
 Chegou ao destino. Você está no controle.=Llegaste al destino. Tienes el control.
 Chegando. Vou encostar na beira da rua.=Llegando. Voy a parar al lado de la calle.
 Waypoint a {0}. Você está no controle.=Punto de ruta a {0}. Tienes el control.
-Não consegui encostar. O waypoint está a {0}. Você está no controle.=No pude parar al lado. El punto de ruta está a {0}. Tienes el control.
 Cheguei ao ponto mais perto que dá a pé. Waypoint a {0}. Você está no controle.=Llegué al punto más cercano a pie. Punto de ruta a {0}. Tienes el control.
 Não achei caminho a pé. Parei. Waypoint a {0}. Você está no controle.=No encontré camino a pie. Me detuve. Punto de ruta a {0}. Tienes el control.
 
@@ -1390,7 +1378,6 @@ Despistei a polícia.=Despisté a la policía.
 Parei de fugir.=Dejé de huir.
 Ligue o piloto automático pra fugir da polícia.=Enciende el piloto automático para huir de la policía.
 Fugir da polícia=Huir de la policía
-Piloto automático indo pro waypoint a {0} quilômetros por hora. {1}.=Piloto automático hacia el punto de ruta a {0} kilómetros por hora. {1}.
 Chegou ao marcador. Você está no controle.=Llegaste al marcador. Tienes el control.
 
 # Piloto/PilotoDeHelicoptero
@@ -1429,12 +1416,17 @@ Correndo contra {0}, {1}.=Corriendo contra {0}, {1}.
 Seguindo {0}, {1}.=Siguiendo {0}, {1}.
 Agora {0}, {1}.=Ahora {0}, {1}.
 O carro que eu seguia sumiu. Você está no controle.=El coche que seguía desapareció. Tienes el control.
+Ele está fugindo e não achei carro vazio por perto. Vou a pé.=Se está escapando y no encontré ningún coche vacío cerca. Voy a pie.
+Perseguindo {0}, {1}. Vou bater pra derrubar quem dirige.=Persiguiendo {0}, {1}. Voy a chocar para tirar a quien conduce.
+{0} está sem ninguém, {1}. Vou pegar.={0} está sin nadie, {1}. Voy a tomarlo.
 O motorista que eu seguia desceu do carro, a {0}. Você está no controle.=El conductor que seguía bajó del coche, a {0}. Tienes el control.
 Preso. Dando ré.=Atascado. Dando marcha atrás.
 
 # Piloto/SaidaDeRe
 Ainda preso. Dando ré virando.=Sigo atascado. Dando marcha atrás girando.
-Não consegui sair daqui de ré. Você está no controle.=No pude salir de aquí en marcha atrás. Tienes el control.
+Não consegui sair daqui de ré. Você está no controle. Se não conseguir sair, escolha Levar o carro pra rua no menu Comandos.=No pude salir de aquí en marcha atrás. Tienes el control. Si no puedes salir, elige Llevar el coche a la calle en el menú Comandos.
+Carro preso. Levei pra rua.=Coche atascado. Lo llevé a la calle.
+Tirar o carro preso=Sacar el coche atascado
 
 # Piloto/PosicaoNaPerseguicao
 Ele está escapando. {0}.=Se está escapando. {0}.
@@ -2463,6 +2455,8 @@ Missão concluída.=Misión cumplida.
 Missão falhou.=Misión fallida.
 Ler a tela de falha=Leer la pantalla de misión fallida
 Repetir a tela de falha=Repetir la pantalla de misión fallida
+Eu fico mudo até você escolher.=Me quedo en silencio hasta que elijas.
+Se o jogo pedir pra confirmar: {0} é sim, {1} é não.=Si el juego pide confirmar: {0} es sí, {1} es no.
 Tentar de novo=Reintentar
 Sair=Salir
 Recomeçar a missão=Reiniciar la misión
@@ -2819,15 +2813,20 @@ Próxima missão: {0}, {1}. Já marquei. Ligue o piloto automático pra ir.=Pró
 {0} está do outro lado da parede. Ligue o piloto automático, que ele dá a volta e entra.={0} está al otro lado de la pared. Activa el piloto automático, que da la vuelta y sube.
 Marcar sozinho o destino do jogo=Marcar solo el destino del juego
 Pegar o carro sozinho=Tomar el coche solo
+Esperando {0} entrar.=Esperando a que suba {0}.
 Abrindo o GTA V direto no modo história. Não aperte nada, a fala do mod começa quando ele terminar de carregar.=Abriendo GTA V directo en el modo historia. No pulses nada, el mod empieza a hablar cuando termina de cargar.
 O carro só vem até aqui: o destino fica dentro de um prédio.=El coche solo llega hasta aquí: el destino está dentro de un edificio.
 O carro só vem até aqui: não achei passagem pra ele.=El coche solo llega hasta aquí: no encontré paso para él.
 Desça e siga a pé, faltam {0}. Você está no controle.=Baja y sigue a pie, faltan {0}. Tienes el control.
+O carro ficou preso.=El coche se quedó atascado.
 Vou descer e seguir a pé, faltam {0}.=Voy a bajar y seguir a pie, faltan {0}.
 Não consegui descer do carro. Desça e ligue o piloto de novo.=No pude bajar del coche. Baja y activa el piloto otra vez.
 Descer e terminar a pé=Bajar y terminar a pie
 Acompanhando {0}, {1}. Pra assumir o controle, ande.=Acompañando a {0}, {1}. Para tomar el control, camina.
 {0} está a pé. Vou descer e acompanhar.={0} va a pie. Voy a bajar y acompañar.
 Arma na mão: {0}.=Arma en la mano: {0}.
+Daqui não acerto. Mudando de lugar, {0}.=Desde aquí no acierto. Cambio de sitio, {0}.
+Mudei de lugar.=Cambié de sitio.
+Não achei caminho até o inimigo.=No encontré camino hasta el enemigo.
 Você está sem arma de fogo.=No tienes arma de fuego.
 Pegar a arma na mão sozinho=Sacar el arma solo

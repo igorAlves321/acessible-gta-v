@@ -3,8 +3,8 @@ using System;
 namespace GtaAcessivel
 {
     /// <summary>
-    /// Menu "Piloto": manobras que o piloto faz sozinho, como dirige e por onde
-    /// passa. As escolhas ficam na configuração, em Direcao.
+    /// Menu "Piloto": manobras que o piloto faz sozinho, o que ele resolve e por
+    /// onde passa. As escolhas ficam na configuração, em Direcao.
     /// </summary>
     public partial class ModPrincipal
     {
@@ -12,8 +12,6 @@ namespace GtaAcessivel
             ItemDeMenu.Comando("Estacionar na vaga mais perto", EstacionarNaVagaMaisPerto),
             ItemDeMenu.Comando("Engatar o reboque mais perto", EngatarReboqueMaisPerto),
             ItemDeMenu.Comando("Pousar o avião", PousarOAviao),
-            ItemDeMenu.Comando("Estilo do piloto de carro", TrocarEstiloDoPiloto,
-                () => EstilosDoPiloto.Nome(_config.Direcao.EstiloDoPiloto)),
             OpcaoSalva.Criar("Continuar no próximo objetivo",
                 () => _config.Direcao.PilotoSegueObjetivos, ligado => _config.Direcao.PilotoSegueObjetivos = ligado),
             OpcaoSalva.Criar("Pegar o carro sozinho",
@@ -22,6 +20,8 @@ namespace GtaAcessivel
                 () => _config.Direcao.PilotoTerminaAPe, ligado => _config.Direcao.PilotoTerminaAPe = ligado),
             OpcaoSalva.Criar("Fugir da polícia",
                 () => _config.Direcao.FugirDaPolicia, ligado => _config.Direcao.FugirDaPolicia = ligado),
+            OpcaoSalva.Criar("Tirar o carro preso",
+                () => _config.Direcao.PilotoTiraCarroPreso, ligado => _config.Direcao.PilotoTiraCarroPreso = ligado),
             OpcaoSalva.Criar("Pegar itens no caminho",
                 () => _config.Direcao.PilotoPegaItens, ligado => _config.Direcao.PilotoPegaItens = ligado),
             OpcaoSalva.Criar("Calar avisos com o piloto",
@@ -29,16 +29,6 @@ namespace GtaAcessivel
             OpcaoDoPiloto("Evitar rodovias", d => d.EvitarRodovias, (d, ligado) => d.EvitarRodovias = ligado),
             OpcaoDoPiloto("Estradas de terra e estacionamentos",
                 d => d.UsarEstradasDeTerra, (d, ligado) => d.UsarEstradasDeTerra = ligado));
-
-        /// <summary>Calmo, ágil, jogador, corrida, e de volta ao calmo.</summary>
-        private void TrocarEstiloDoPiloto()
-        {
-            EstiloDoPiloto novo = EstilosDoPiloto.Seguinte(_config.Direcao.EstiloDoPiloto);
-            _config.Direcao.EstiloDoPiloto = novo;
-            _config.Salvar();
-            Fala.Pedir(Texto.De("Estilo do piloto de carro") + ": " + EstilosDoPiloto.Nome(novo) + ". "
-                + EstilosDoPiloto.Explicacao(novo) + (_jeitoDoPiloto is PilotoDeCarro ? AvisoDeValerSoDepois() : ""));
-        }
 
         /// <summary>Escolher liga ou desliga, salva e fala o estado novo.</summary>
         private ItemDeMenu OpcaoDoPiloto(string nome, Func<ConfiguracaoDaDirecao, bool> ler,
@@ -53,10 +43,6 @@ namespace GtaAcessivel
             () => _pilotoLigado ? AvisoDeValerSoDepois().Trim() : null);
         }
 
-        /// <summary>
-        /// O piloto de carro lê o estilo só ao ligar; a perseguição lê o tempo todo,
-        /// então nela a escolha do estilo já vale. Quem chama decide quando avisar.
-        /// </summary>
         private static string AvisoDeValerSoDepois() => " " + Texto.De("Vale quando você ligar o piloto de novo.");
     }
 }

@@ -7,6 +7,8 @@ namespace GtaAcessivel
     /// A missão que manda se proteger às vezes tira o controle do jogador e espera, e a ordem
     /// de proteção que o mod deu continua valendo por cima da dela: as duas se esperam e nada
     /// mais acontece. Quando isso dura, o mod retira a ordem dele e encosta pelo botão, que a missão aceita.
+    /// Só quando era mesmo pra se proteger: a missão também tira o controle num ponto amarelo por outros
+    /// motivos (abrir uma garagem), e mexer no personagem ali trava ela.
     /// </summary>
     public partial class ModPrincipal
     {
@@ -36,8 +38,12 @@ namespace GtaAcessivel
                 return false;
 
             Ped eu = Game.Player.Character;
-            return !eu.IsDead && !eu.IsInVehicle() && PertoDoPontoDeProtecao();
+            return !eu.IsDead && !eu.IsInVehicle() && EraPraProteger(eu) && PertoDoPontoDeProtecao();
         }
+
+        /// <summary>A missão pediu, ou a ordem do mod ainda está valendo (recarregar o mod apaga o pedido, mas não a ordem).</summary>
+        private bool EraPraProteger(Ped eu) =>
+            _missaoPedeProtecao || TarefaDoJogo.EstaAtiva(eu, TarefaDeProteger);
 
         private string EstadoDaProtecao(Ped eu)
         {

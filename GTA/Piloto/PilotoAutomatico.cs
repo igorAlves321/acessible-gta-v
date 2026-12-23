@@ -27,11 +27,8 @@ namespace GtaAcessivel
             // Vem antes de todos: com a polícia atrás, primeiro é despistar.
             new PilotoDeFuga(DeveFugirDaPolicia),
             // Vem antes do carro comum: com um alvo andando, ir pro waypoint é ir pra onde ele já não está.
-            new PilotoDePerseguicao(CarroDoMarcadorSeguido),
-            new PilotoDeCarro(EstiloDoPiloto.Calmo, SeguindoMarcador),
-            new PilotoDeCarro(EstiloDoPiloto.Corrida, SeguindoMarcador),
-            new PilotoDeCarro(EstiloDoPiloto.Agil, SeguindoMarcador),
-            new PilotoDeCarro(EstiloDoPiloto.Jogador, SeguindoMarcador),
+            new PilotoDePerseguicao(CarroDoMarcadorSeguido, MissaoEhCorrida, DeveDerrubar, EhPraPegar),
+            new PilotoDeCarro(() => SeguindoMarcador() ? _marcadorSeguido : null),
             // Vem antes do piloto a pé comum: quem anda não está mais onde estava.
             new PilotoAcompanhaPessoa(PessoaPraAcompanhar, CriarCombateDoPiloto(), MissaoTemPressa),
             new PilotoAPe(DestinoEhExato, CriarCombateDoPiloto(), MissaoTemPressa,
@@ -84,7 +81,9 @@ namespace GtaAcessivel
 
                 SeguirObjetivoSePreciso();
                 LigarPiloto();
-                _pilotoEsperaObjetivo = (_pilotoLigado || _descendoDoCarro) && Game.IsMissionActive;
+                // Apertar com o jogo no controle não liga nada, mas também não é desistir: continua quando ele soltar.
+                bool jaEsperava = _pilotoEsperaObjetivo && MomentoDoJogo.JogoNoControle;
+                _pilotoEsperaObjetivo = (_pilotoLigado || _descendoDoCarro || jaEsperava) && Game.IsMissionActive;
             }
         }
 
@@ -162,6 +161,7 @@ namespace GtaAcessivel
             _pilotoEsperaObjetivo = false;
             _protegerAoChegar = false;
             _seguirDepoisDaProtecao = false;
+            _seguraPosicao = false;
             DesligarPiloto(new FimDoPiloto(Texto.De("Piloto automático desligado. Você está no controle."),
                 PrioridadeDaFala.Informativa), false);
         }
@@ -208,6 +208,7 @@ namespace GtaAcessivel
                     // Só a tecla do jogador para o piloto aqui: ele quis assumir o controle.
                     _pilotoEsperaObjetivo = false;
                     _seguirDepoisDaProtecao = false;
+                    _seguraPosicao = false;
                     DesligarPiloto(fim, false);
                 }
                 else if (_checagemDoPiloto.Passou(Game.GameTime))
@@ -231,16 +232,23 @@ namespace GtaAcessivel
                 return;
             }
 
-            if (TrocouAViagemPelaFuga() || MudouODestino())
+            if (TrocouAViagemPelaFuga() || TrocouPraPerseguirDeCarro() || MudouODestino())
                 return;
 
             FimDoPiloto fim = _jeitoDoPiloto.Conferir();
             if (fim == null)
                 return;
 
-            bool aPe = _jeitoDoPiloto is PilotoAPe;
+            if (VaiPegarOVeiculoDoObjetivo(fim))
+                return;
+
+            bool aPe = _jeitoDoPiloto is PilotoAPe && !IndoPraPosicaoDeTiro;
             bool iaPraProtecao = IndoPraProtecao;
             if (_jeitoDoPiloto is PilotoDeCarro && DescerPraAcompanhar(Veiculos.AtualDe(_jeitoDoPiloto.Jogador)))
+                return;
+
+            // Longe do destino, tirar o carro do aperto vale mais do que largar ele. Perto, quem enxerga vai a pé.
+            if (fim.LongePraIrAPe && TirouOCarroPreso(fim))
                 return;
 
             if (VaiTerminarAPe(fim))
@@ -250,9 +258,15 @@ namespace GtaAcessivel
                 return;
             }
 
+            if (TirouOCarroPreso(fim))
+                return;
+
             var ateOVeiculo = _jeitoDoPiloto as PilotoAteOVeiculo;
             var fuga = _jeitoDoPiloto as PilotoDeFuga;
             DesligarPiloto(fim, false);
+            // Preso, ligar o piloto de novo daria no mesmo.
+            if (fim.CarroPreso)
+                return;
             if (fuga != null)
                 DepoisDaFuga(fuga);
             else if (ateOVeiculo != null)
@@ -300,6 +314,11 @@ namespace GtaAcessivel
             }
 
             _jeitoDoPiloto.IrPara(waypoint.Value);
+
+            // O alvo anda: dizer a distância a cada 30 metros cobriria todo o resto.
+            if (!outroMarcador && CarroDoMarcadorSeguido() != null)
+                return true;
+
             float distancia = Geometria.Distancia2D(_jeitoDoPiloto.Jogador.Position, waypoint.Value);
             Fala.Pedir(Texto.De("Novo destino. {0}.", TextoDeDistancia.MetrosOuQuilometros(distancia)));
             return true;

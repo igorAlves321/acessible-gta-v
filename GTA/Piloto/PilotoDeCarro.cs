@@ -1,6 +1,7 @@
 using System;
 using GTA;
 using GTA.Math;
+using GTA.Native;
 
 namespace GtaAcessivel
 {
@@ -9,6 +10,9 @@ namespace GtaAcessivel
     /// fica passeando pela cidade se não houver waypoint. Perto do waypoint,
     /// procura uma vaga na beira da rua e encosta lá, do mesmo jeito que entra
     /// devagar num marcador de missão. Sem vaga, para onde a tarefa do jogo parar.
+    ///
+    /// Vai no limite do carro, e o RitmoDoPiloto freia antes da curva e do trânsito. Onde o
+    /// carro não passa, faz como uma pessoa: para, e o resto é a pé (PilotoTerminaAPe.cs).
     /// </summary>
     internal sealed class PilotoDeCarro : JeitoDeVeiculo
     {
@@ -43,13 +47,33 @@ namespace GtaAcessivel
         private const float SaidaMs = 15f;
         private const float NaEsquinaMs = 12f;
 
-        private readonly EstiloDoPiloto _estilo;
-        private readonly bool _noLimite;
+        // Batendo de leve numa parede o carro nunca fica parado de vez: o que conta é não chegar mais perto.
+        private const int SemAproximarMs = 7000;
+        private const int SemAproximarNaMissaoMs = 14000; // a porta da garagem pode estar abrindo
+        private const float AproximouM = 1.5f;
+
+        // Rodando em volta do destino sem achar a entrada.
+        private const float EmVoltaDoDestinoM = 150f;
+        private const int EmVoltaMs = 40000;
+        private const float AvancoNaViagemM = 10f;
+
+        /// <summary>Preso mais longe que isso, ir a pé deixaria o jogador sem carro à toa.</summary>
+        private const float PertoPraIrAPeM = 150f;
+        private const float MaximoAPeM = 500f;
+
+        private const int AcaoDeFrear = 1; // do TASK_VEHICLE_TEMP_ACTION
+        private const int FreandoMs = 3000;
+        private const float ParadoMs = 0.5f;
+
         private readonly RitmoDoPiloto _ritmo = new RitmoDoPiloto(NaEsquinaMs);
         private readonly DetectorDeEmpacado _empacado = new DetectorDeEmpacado(PresoMs, RaioDePreso);
         private readonly SaidaDeRe _re = new SaidaDeRe();
         private bool _saindoDeRe;
-        private readonly Func<bool> _destinoEhMarcador;
+        private readonly VigiaDeAvanco _chegandoPerto = new VigiaDeAvanco(SemAproximarMs, AproximouM);
+        private readonly VigiaDeAvanco _chegandoPertoNaMissao = new VigiaDeAvanco(SemAproximarNaMissaoMs, AproximouM);
+        private readonly VigiaDeAvanco _emVolta = new VigiaDeAvanco(EmVoltaMs, AvancoNaViagemM);
+        private readonly RotaNoMapa _rotaNoMapa = new RotaNoMapa();
+        private readonly Func<Blip> _lerMarcador;
         private readonly RotaDeCarro _rota;
         private readonly RotaDeCarro _rotaFinal = new RotaDeCarro(
             ParadaNoMarcador, RaioNoMarcador, ParadoNoMarcadorMs, EstilosDoPiloto.Manobrando);
@@ -58,41 +82,39 @@ namespace GtaAcessivel
         private bool _ateOMarcador;
         private bool _encostando;
 
+        /// <summary>O marcador fica dentro de um prédio, onde o carro não entra.</summary>
+        private bool _soAPe;
+
+        /// <summary>Freando pra descer. Até quando esperar o carro parar (Game.GameTime), ou null.</summary>
+        private int? _freandoAte;
+
         /// <summary>A vaga na beira perto do waypoint, quando o carro já está indo pra ela.</summary>
         private VagaNaRua _vaga;
 
-        /// <param name="destinoEhMarcador">Se o destino de agora é um marcador do mapa, e não um waypoint solto.</param>
-        public PilotoDeCarro(EstiloDoPiloto estilo, Func<bool> destinoEhMarcador)
-            : base(minimaKmh: 10, inicialKmh: EstilosDoPiloto.VelocidadeInicialKmh(estilo), maximaKmh: 250)
+        /// <param name="lerMarcador">O marcador do mapa que é o destino de agora, ou null se é um waypoint solto.</param>
+        public PilotoDeCarro(Func<Blip> lerMarcador)
+            : base(minimaKmh: 10, inicialKmh: EstilosDoPiloto.VelocidadeDaGuiadaKmh, maximaKmh: 250)
         {
-            _estilo = estilo;
-            _noLimite = EstilosDoPiloto.VaiNoLimite(estilo);
-            _destinoEhMarcador = destinoEhMarcador;
+            _lerMarcador = lerMarcador;
             _rota = new RotaDeCarro(DistanciaDeParadaDaTarefa, RaioDeChegada, TempoParadoAteReplanejarMs,
-                EstilosDoPiloto.Bandeiras(estilo));
+                EstilosDoPiloto.Viagem);
         }
 
         protected override string AvisoDeQuebra => Texto.De("O carro quebrou.");
 
-        public override bool Serve(Vehicle veiculo) => veiculo != null && Veiculos.EhDeRua(veiculo)
-            && Configuracao.Atual.Direcao.EstiloDoPiloto == _estilo;
+        public override bool Serve(Vehicle veiculo) => veiculo != null && Veiculos.EhDeRua(veiculo);
 
         public override void Partir(Vector3? destino)
         {
             _rotaFinal.Preparar(Jogador, Veiculo);
             _rota.Preparar(Jogador, Veiculo);
             _saindoDeRe = false;
-            if (_noLimite)
-            {
-                ComecarNoLimite(RitmoDoPiloto.LimiteDoCarroKmh(Veiculo));
-                _ritmo.Reiniciar();
-                _empacado.Reiniciar(Veiculo.Position, Game.GameTime);
-                _re.Reiniciar(Veiculo.Position);
-            }
-            if (EstilosDoPiloto.DirigeComoJogador(_estilo))
-                RotaDeCarro.PrepararJogador(Jogador);
-            _rota.MudarEstilo(EstilosDoPiloto.Bandeiras(_estilo)
-                | EstilosDoPiloto.OpcoesDeCaminho(Configuracao.Atual.Direcao));
+            ComecarNoLimite(RitmoDoPiloto.LimiteDoCarroKmh(Veiculo));
+            _ritmo.Reiniciar();
+            _empacado.Reiniciar(Veiculo.Position, Game.GameTime);
+            _re.Reiniciar(Veiculo.Position);
+            RotaDeCarro.PrepararJogador(Jogador);
+            _rota.MudarEstilo(EstilosDoPiloto.Viagem | EstilosDoPiloto.OpcoesDeCaminho(Configuracao.Atual.Direcao));
 
             if (destino == null)
             {
@@ -105,15 +127,19 @@ namespace GtaAcessivel
             IrPara(destino.Value);
             string distancia = TextoDeDistancia.MetrosOuQuilometros(
                 Geometria.Distancia2D(Jogador.Position, destino.Value));
-            Fala.Pedir(_noLimite
-                ? Texto.De("Piloto indo pro waypoint, até {0} quilômetros por hora. {1}.", VelocidadeKmh, distancia)
-                : Texto.De("Piloto automático indo pro waypoint a {0} quilômetros por hora. {1}.", VelocidadeKmh, distancia));
+            Fala.Pedir(Texto.De("Piloto indo pro waypoint, até {0} quilômetros por hora. {1}.", VelocidadeKmh, distancia));
         }
 
         public override void IrPara(Vector3 destino)
         {
             _destino = destino;
-            _ateOMarcador = _destinoEhMarcador();
+            Blip marcador = _lerMarcador();
+            _ateOMarcador = marcador != null;
+            // Em missão, o interior pode ser a garagem em que é pra entrar com o carro.
+            _soAPe = _ateOMarcador && !Game.IsMissionActive && Corpo.EhInterior(destino);
+            _freandoAte = null;
+            _emVolta.Reiniciar(-Geometria.Distancia2D(Veiculo.Position, destino), Game.GameTime);
+            _rotaNoMapa.Mostrar(marcador);
             _encostando = false;
             _vaga = null;
             _saindoDeRe = false;
@@ -121,11 +147,11 @@ namespace GtaAcessivel
         }
 
         /// <summary>No limite, o ritmo sobe a velocidade logo depois, já sabendo o que tem na frente.</summary>
-        private float VelocidadeDeSaida => _noLimite ? Math.Min(VelocidadeMs, Math.Max(Veiculo.Speed, SaidaMs)) : VelocidadeMs;
+        private float VelocidadeDeSaida => Math.Min(VelocidadeMs, Math.Max(Veiculo.Speed, SaidaMs));
 
         public override FimDoPiloto ConferirTodoFrame()
         {
-            if (!_noLimite || _encostando || _saindoDeRe)
+            if (_encostando || _saindoDeRe || _freandoAte != null)
                 return null;
 
             float? velocidade = _ritmo.Conferir(Veiculo, VelocidadeMs, _destino);
@@ -140,7 +166,7 @@ namespace GtaAcessivel
         {
             desistiu = false;
             int agora = Game.GameTime;
-            if (!_noLimite || _encostando || _re.DandoRe(agora))
+            if (_encostando || _re.DandoRe(agora))
                 return _saindoDeRe;
 
             if (_saindoDeRe)
@@ -169,20 +195,26 @@ namespace GtaAcessivel
 
         public override FimDoPiloto Conferir()
         {
+            if (_freandoAte != null)
+                return Veiculo.Speed <= ParadoMs || Game.GameTime >= _freandoAte ? NaoPassaDaqui() : null;
             if (SaindoDeRe(out bool desistiu))
                 return null;
             if (desistiu)
-                return SaidaDeRe.Desistir();
+                return PresoNaViagem();
             if (_destino == null)
                 return null;
             if (_encostando)
-                return _vaga != null ? ConferirVaga() : ConferirMarcador();
+                return NaoChegaMaisPerto() ? FrearEDescer("encostando") : _vaga != null ? ConferirVaga() : ConferirMarcador();
+            if (RodandoEmVolta())
+                return FrearEDescer("rodando em volta");
             if (_ateOMarcador && _rota.DistanciaQueFalta <= RaioDeChegada)
             {
+                if (_soAPe)
+                    return FrearEDescer("o destino é dentro de um prédio");
                 EncostarNoMarcador();
                 return null;
             }
-            if (!_ateOMarcador && _rota.DistanciaQueFalta <= DistanciaPraProcurarVaga && TentarEncostarNaBeira())
+            if ((!_ateOMarcador || _soAPe) && _rota.DistanciaQueFalta <= DistanciaPraProcurarVaga && TentarEncostarNaBeira())
                 return null;
 
             switch (_rota.Conferir())
@@ -205,20 +237,24 @@ namespace GtaAcessivel
         /// </summary>
         public override void Encerrar()
         {
-            if (EstilosDoPiloto.DirigeComoJogador(_estilo) && Jogador != null && Jogador.Exists())
+            _rotaNoMapa.Tirar();
+            if (Jogador != null && Jogador.Exists())
                 RotaDeCarro.PrepararMotorista(Jogador);
         }
 
-        /// <summary>Encostar é devagar e com cuidado, qualquer que seja o estilo da viagem.</summary>
-        private void ComecarAEncostar()
+        /// <summary>Encostar é devagar e com cuidado.</summary>
+        private void ComecarAEncostar(Vector3 lugar)
         {
             _encostando = true;
+            float perto = -Geometria.Distancia2D(Veiculo.Position, lugar);
+            _chegandoPerto.Reiniciar(perto, Game.GameTime);
+            _chegandoPertoNaMissao.Reiniciar(perto, Game.GameTime);
             RotaDeCarro.PrepararMotorista(Jogador);
         }
 
         private void EncostarNoMarcador()
         {
-            ComecarAEncostar();
+            ComecarAEncostar(_destino.Value);
             _tentativas.Reiniciar(Veiculo.Position);
             _rotaFinal.IrPara(_destino.Value, Math.Min(VelocidadeMs, VelocidadeNoMarcadorMs));
             Log.Info("Piloto: entrando no marcador, a " + _rota.DistanciaQueFalta.ToString("F0") + " m.");
@@ -233,7 +269,7 @@ namespace GtaAcessivel
                 return false;
 
             _vaga = vaga;
-            ComecarAEncostar();
+            ComecarAEncostar(vaga.Ponto);
             _tentativas.Reiniciar(Veiculo.Position);
             _rotaFinal.IrPara(vaga.Ponto, Math.Min(VelocidadeMs, VelocidadeNoMarcadorMs));
             Fala.Pedir(Texto.De("Chegando. Vou encostar na beira da rua."));
@@ -246,14 +282,13 @@ namespace GtaAcessivel
         {
             switch (_rotaFinal.Conferir())
             {
+                case AndamentoDaRota.Chegou when _soAPe:
+                    return NaoPassaDaqui();
                 case AndamentoDaRota.Chegou:
                     return new FimDoPiloto(_vaga.DescreverParada(Veiculo) + " "
                         + Texto.De("Waypoint a {0}. Você está no controle.", TextoDePosicao.NoChaoAte(_destino.Value)));
                 case AndamentoDaRota.Refeita:
-                    return _tentativas.PodeTentar(Veiculo.Position)
-                        ? null
-                        : new FimDoPiloto(Texto.De("Não consegui encostar. O waypoint está a {0}. Você está no controle.",
-                            AteLa(_destino.Value)));
+                    return _tentativas.PodeTentar(Veiculo.Position) ? null : NaoPassaDaqui();
                 default:
                     return null;
             }
@@ -274,6 +309,52 @@ namespace GtaAcessivel
             }
         }
 
+        /// <summary>Encostando, o carro parou de chegar mais perto: bateu em algo que não vai sair do caminho.</summary>
+        private bool NaoChegaMaisPerto()
+        {
+            float perto = -_rotaFinal.DistanciaQueFalta;
+            bool parou = _chegandoPerto.Parou(perto, Game.GameTime);
+            bool parouNaMissao = _chegandoPertoNaMissao.Parou(perto, Game.GameTime);
+            return Game.IsMissionActive ? parouNaMissao : parou;
+        }
+
+        /// <summary>Perto do destino há tempo demais, sem achar por onde o carro entra.</summary>
+        private bool RodandoEmVolta()
+        {
+            float falta = _rota.DistanciaQueFalta;
+            if (falta > EmVoltaDoDestinoM)
+            {
+                _emVolta.Reiniciar(-falta, Game.GameTime);
+                return false;
+            }
+
+            return _emVolta.Parou(-falta, Game.GameTime);
+        }
+
+        /// <summary>Descer com o carro andando derrubaria o jogador: primeiro para.</summary>
+        private FimDoPiloto FrearEDescer(string porque)
+        {
+            Log.Info("Piloto: o carro não vai mais perto (" + porque + "), faltam "
+                + _rota.DistanciaQueFalta.ToString("F0") + " m. Parando pra seguir a pé.");
+            _freandoAte = Game.GameTime + FreandoMs;
+            Function.Call(Hash.TASK_VEHICLE_TEMP_ACTION, Jogador, Veiculo, AcaoDeFrear, FreandoMs);
+            return null;
+        }
+
+        /// <summary>Nenhuma ré tirou o carro: se o destino não é longe demais, dá pra ir a pé.</summary>
+        private FimDoPiloto PresoNaViagem()
+        {
+            FimDoPiloto fim = SaidaDeRe.Desistir();
+            if (_destino == null || _rota.DistanciaQueFalta > MaximoAPeM)
+                return fim;
+
+            fim.FaltaIrAPe = true;
+            fim.LongePraIrAPe = _rota.DistanciaQueFalta > PertoPraIrAPeM;
+            fim.AvisoIndoAPe = Texto.De("O carro ficou preso.") + " "
+                + Texto.De("Vou descer e seguir a pé, faltam {0}.", AteLa(_destino.Value));
+            return fim;
+        }
+
         private FimDoPiloto NaoPassaDaqui()
         {
             string motivo = Corpo.EhInterior(_destino.Value)
@@ -287,7 +368,7 @@ namespace GtaAcessivel
             };
         }
 
-        public override bool TarefaAindaEhMinha() => _saindoDeRe || RotaDeCarro.TarefaAtiva(Jogador);
+        public override bool TarefaAindaEhMinha() => _saindoDeRe || _freandoAte != null || RotaDeCarro.TarefaAtiva(Jogador);
 
         protected override void AplicarVelocidade()
         {
@@ -299,6 +380,7 @@ namespace GtaAcessivel
         {
             _destino = null;
             _encostando = false;
+            _freandoAte = null;
             _vaga = null;
             _rota.Passear(VelocidadeDeSaida);
         }

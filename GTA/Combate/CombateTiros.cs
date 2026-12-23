@@ -83,8 +83,13 @@ namespace GtaAcessivel
             if (arma.Group == WeaponGroup.Unarmed && Game.Player.Character.IsInVehicle())
                 return;
 
+            Fala.Pedir(NomeEMunicao(arma) + ".");
+        }
+
+        private static string NomeEMunicao(Weapon arma)
+        {
             bool temMunicao = Armas.EhDeFogo(arma) || arma.Group == WeaponGroup.Thrown;
-            Fala.Pedir(Armas.Nome(arma) + (temMunicao ? ", " + Armas.Municao(arma) : "") + ".");
+            return Armas.Nome(arma) + (temMunicao ? ", " + Armas.Municao(arma) : "");
         }
     }
 }
