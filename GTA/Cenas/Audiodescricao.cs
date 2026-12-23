@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using GTA.Native;
 
 namespace GtaAcessivel
@@ -100,10 +101,17 @@ namespace GtaAcessivel
             _cenaReconhecida = true;
             RoteiroDaCena roteiro = nome == null ? null : _roteiros[nome];
             if (Legendas.Audiodescrever && roteiro != null && roteiro.Trechos.Count > 0)
+            {
                 _roteiroAtual = roteiro;
+                _proximoTrecho = TrechosQueJaPassaram(roteiro, tempo);
+            }
 
             _diarioDaCena.Comecou(nome, roteiro?.Trechos.Count ?? 0, CenaDoJogo.Duracao);
         }
+
+        /// <summary>Com o mod carregado no meio da cena, os trechos do que já passou não podem sair em fila.</summary>
+        private static int TrechosQueJaPassaram(RoteiroDaCena roteiro, int tempo) =>
+            roteiro.Trechos.TakeWhile(trecho => tempo - trecho.Milissegundo > EsperaMaximaPelaPausaMs).Count();
 
         private void DescreverTrechoDaVez(int tempo, bool legendaNaTela, int parte)
         {
