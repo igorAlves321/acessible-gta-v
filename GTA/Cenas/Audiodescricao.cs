@@ -106,7 +106,9 @@ namespace GtaAcessivel
                 _proximoTrecho = TrechosQueJaPassaram(roteiro, tempo);
             }
 
-            _diarioDaCena.Comecou(nome, roteiro?.Trechos.Count ?? 0, CenaDoJogo.Duracao);
+            // Sem roteiro, procura o nome pelos jeitos que o jogo dá nome às cenas, só pro log.
+            string nomeProvavel = nome ?? CenaDoJogo.QualDestas(NomesProvaveis.Montar(_roteiros.Keys));
+            _diarioDaCena.Comecou(nome ?? nomeProvavel, roteiro?.Trechos.Count ?? 0, CenaDoJogo.Duracao);
         }
 
         /// <summary>Com o mod carregado no meio da cena, os trechos do que já passou não podem sair em fila.</summary>
