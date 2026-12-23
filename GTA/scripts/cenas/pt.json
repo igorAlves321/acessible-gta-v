@@ -505,6 +505,82 @@
       "nome": "armenian_3_mcs_9_concat",
       "missao": "Complications: cena a identificar pelo log (provavelmente a batida na vitrine e a surra no Simeon)",
       "trechos": []
+    },
+    {
+      "nome": "family_1_int",
+      "missao": "Father/Son: o Michael na piscina",
+      "trechos": [
+        {
+          "id": "family_1_int_01",
+          "segundo": 0,
+          "texto": "A casa do Michael, de dia: uma mansão com jardim."
+        },
+        {
+          "id": "family_1_int_02",
+          "segundo": 6,
+          "texto": "Na cozinha, Amanda, de viseira rosa, discute com Tracey, de biquíni."
+        },
+        {
+          "id": "family_1_int_03",
+          "segundo": 12,
+          "texto": "No quintal, perto da piscina, um homem de bermuda anda até as espreguiçadeiras."
+        },
+        {
+          "id": "family_1_int_04",
+          "segundo": 18,
+          "texto": "O sol forte no céu. Michael está deitado numa espreguiçadeira laranja."
+        },
+        {
+          "id": "family_1_int_05",
+          "segundo": 27,
+          "texto": "Franklin, de boné e camisa bege, chega perto da espreguiçadeira."
+        },
+        {
+          "id": "family_1_int_06",
+          "segundo": 45,
+          "texto": "Michael bebe, ainda deitado."
+        },
+        {
+          "id": "family_1_int_07",
+          "segundo": 51,
+          "texto": "Franklin senta numa cadeira do lado dele."
+        },
+        {
+          "id": "family_1_int_08",
+          "segundo": 76,
+          "texto": "Michael se senta na espreguiçadeira, de frente pro Franklin."
+        },
+        {
+          "id": "family_1_int_09",
+          "segundo": 114,
+          "texto": "Michael deita de novo, de olhos fechados, e Franklin fica olhando pra ele."
+        },
+        {
+          "id": "family_1_int_10",
+          "segundo": 154,
+          "texto": "Michael se senta e pega o celular."
+        }
+      ]
+    },
+    {
+      "nome": "fam_1_mcs_2",
+      "missao": "Father/Son: cena a identificar pelo log",
+      "trechos": []
+    },
+    {
+      "nome": "fam_1_ext_2",
+      "missao": "Father/Son: cena a identificar pelo log",
+      "trechos": []
+    },
+    {
+      "nome": "fam_1_ext_alt2",
+      "missao": "Father/Son: cena a identificar pelo log",
+      "trechos": []
+    },
+    {
+      "nome": "fam_1_ext_alt3",
+      "missao": "Father/Son: cena a identificar pelo log",
+      "trechos": []
     }
   ]
 }
