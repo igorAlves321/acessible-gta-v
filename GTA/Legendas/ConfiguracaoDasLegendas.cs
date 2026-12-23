@@ -45,7 +45,7 @@ namespace GtaAcessivel
         public bool DescreverCenas { get; set; } = true;
 
         /// <summary>
-        /// Nas cenas que têm audiodescrição escrita (por enquanto, as do Prólogo, de Franklin and Lamar e de Repossession), fala o que
+        /// Nas cenas que têm audiodescrição escrita (por enquanto, as do Prólogo, de Franklin and Lamar, de Repossession e a primeira de Complications), fala o que
         /// acontece na imagem, nas pausas das falas. Nelas, a descrição pelos dados do jogo fica quieta.
         /// </summary>
         public bool Audiodescrever { get; set; } = true;

@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Audiodescrição da primeira cena de Complications (o Simeon no estacionamento). As outras cenas da missão já aparecem no log com o nome, pra saber qual é qual antes de escrever. Tempos medidos em vídeo, ainda não conferidos no jogo.
 - Audiodescrição das cenas de Repossession: o escritório do Simeon e a entrega da moto no lava-rápido. Tempos medidos em vídeo, ainda não conferidos no jogo.
 - Com o piloto automático ligado, calam os avisos do que ele já resolve: bipes do radar, trânsito, queda, água, ladeira, cobertura e bipe até o item. Voltam sozinhos quando ele desliga, e a sua configuração não muda. Se você ligar um deles na mão com o piloto ligado, ele toca até o piloto desligar. Opção "Calar avisos com o piloto", no menu Piloto. Configuração nova: `Direcao.CalarAvisosComPiloto`.
 - O piloto a pé pega no caminho armas, vida, colete, munição e dinheiro, e diz "Pegando: Colete.". Desvia até 10 metros; lutando ou com pressa, até 5 e só o que está à frente. Não pega o que você já tem cheio nem mexe em pacote, que pode ser da missão. Opção "Pegar itens no caminho", no menu Piloto. Configuração nova: `Direcao.PilotoPegaItens`.

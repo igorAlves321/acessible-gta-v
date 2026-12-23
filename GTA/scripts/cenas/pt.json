@@ -439,6 +439,72 @@
           "texto": "Lamar sobe na moto verde, e Franklin fica olhando."
         }
       ]
+    },
+    {
+      "nome": "armenian_3_int",
+      "missao": "Complications: o Simeon no estacionamento",
+      "trechos": [
+        {
+          "id": "armenian_3_int_01",
+          "segundo": 0,
+          "texto": "No estacionamento da concessionária, Simeon, careca, de camisa listrada, vem andando entre os carros."
+        },
+        {
+          "id": "armenian_3_int_02",
+          "segundo": 4,
+          "texto": "Ele aperta a mão do Franklin."
+        },
+        {
+          "id": "armenian_3_int_03",
+          "segundo": 25,
+          "texto": "Simeon abre os braços, falando."
+        },
+        {
+          "id": "armenian_3_int_04",
+          "segundo": 34,
+          "texto": "Simeon acompanha Franklin pelo estacionamento e aponta o caminho."
+        },
+        {
+          "id": "armenian_3_int_05",
+          "segundo": 40,
+          "texto": "Franklin segue sozinho pelo estacionamento."
+        }
+      ]
+    },
+    {
+      "nome": "armenian_3_mcs_3",
+      "missao": "Complications: cena a identificar pelo log",
+      "trechos": []
+    },
+    {
+      "nome": "armenian_3_mcs_4",
+      "missao": "Complications: cena a identificar pelo log",
+      "trechos": []
+    },
+    {
+      "nome": "armenian_3_mcs_5",
+      "missao": "Complications: cena a identificar pelo log",
+      "trechos": []
+    },
+    {
+      "nome": "armenian_3_mcs_6",
+      "missao": "Complications: cena a identificar pelo log",
+      "trechos": []
+    },
+    {
+      "nome": "armenian_3_mcs_7",
+      "missao": "Complications: cena a identificar pelo log",
+      "trechos": []
+    },
+    {
+      "nome": "armenian_3_mcs_8",
+      "missao": "Complications: cena a identificar pelo log",
+      "trechos": []
+    },
+    {
+      "nome": "armenian_3_mcs_9_concat",
+      "missao": "Complications: cena a identificar pelo log (provavelmente a batida na vitrine e a surra no Simeon)",
+      "trechos": []
     }
   ]
 }
