@@ -25,6 +25,7 @@ namespace GtaAcessivel
         public ModPrincipal()
         {
             Log.Limpar();
+            DiarioDoPiloto.Limpar();
             Log.Info("Iniciando o GTA Acessível.");
 
             Idioma.CodigoDoJogo = CodigoDoIdiomaDoJogo;
@@ -32,6 +33,7 @@ namespace GtaAcessivel
             _sondasDeParede = SondasDeParede();
             _recursoPorAcao = LigarAcoes();
             _jeitosDeIr = CriarJeitosDeIr();
+            CarregarFichasDeMissao();
             _partesDoTick = CriarPartesDoTick();
             _menus = CriarMenus();
             Fala.Iniciar(_config.UsarSapiSeNaoHouverLeitor);
@@ -80,6 +82,7 @@ namespace GtaAcessivel
 
             // Antes dos que desligam controles do jogo.
             new ParteDoTick("no menu pelo controle", TickMenuPeloControle),
+            new ParteDoTick("no leitor do piloto", TickLeitorDoPiloto),
             new ParteDoTick("no piloto automático", TickPilotoAutomatico),
             new ParteDoTick("na dica de fugir da polícia", TickDicaDeFuga),
             new ParteDoTick("ao descer do carro e seguir a pé", TickTerminarAPe),

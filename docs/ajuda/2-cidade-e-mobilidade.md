@@ -68,7 +68,7 @@ No jogo: W acelera, S freia e dá ré, A e D viram, Espaço é o freio de mão, 
 Marque um destino, entre no carro e aperte **NumPad asterisco**. O piloto leva você e avisa quando chega. Perto do destino, se achar lugar, ele encosta na beira da rua antes de parar e diz de que lado ficou o waypoint.
 
 - As setas esquerda e direita mudam a velocidade. A pé, são 3 passos: andar, correr e correr no máximo. No controle, use "Piloto mais rápido" e "Piloto mais devagar", no menu Comandos.
-- Sem destino, ele passeia pela cidade.
+- Sem destino, ele passeia pela cidade. Numa missão, sem destino nem alvo, ele não liga: diz "Não entendi o objetivo" e as teclas pra escolher um marcador ou seguir alguém.
 - No menu "Piloto", o estilo **calmo** respeita o sinal e espera os outros carros, **ágil** desvia do trânsito mas para no sinal, **jogador** dirige como gente jogando (no limite do carro, freia antes das curvas, ultrapassa pela contramão e não espera sinal), e **corrida** também vai no limite e, seguindo alguém, tenta passar na frente. Com a polícia atrás, o piloto foge sozinho e depois volta pro seu destino.
 - A pé, o piloto pega armas, vida e colete que estão no caminho, e diz "Pegando: Colete.".
 - Com o piloto ligado, os avisos do que ele já resolve (radar, trânsito, queda, água, ladeira, proteção e bipe do item) ficam calados, e voltam quando ele desliga. "Calar avisos com o piloto", no menu "Piloto", muda isso.

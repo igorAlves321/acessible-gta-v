@@ -1414,6 +1414,10 @@ Não consegui pousar.=No pude aterrizar.
 O pouso falhou. Tentando outro lugar.=Falló el aterrizaje. Probando otro lugar.
 Parado no ar, ainda no piloto. Marque outro waypoint, ou aperte a tecla do piloto duas vezes pra assumir.=Quieto en el aire, todavía con el piloto. Marca otro punto de ruta, o pulsa la tecla del piloto dos veces para tomar el control.
 
+# Piloto/Decisao/PilotoPorEventos
+{0} escolhe um marcador pra eu ir até ele. {1} segue alguém de longe.={0} elige un marcador para que yo vaya hasta él. {1} sigue a alguien de lejos.
+Não entendi o objetivo. Você está no controle.=No entendí el objetivo. Tienes el control.
+
 # Piloto/PilotoDePerseguicao
 Correndo contra {0}, {1}.=Corriendo contra {0}, {1}.
 Seguindo {0}, {1}.=Siguiendo {0}, {1}.

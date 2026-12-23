@@ -42,6 +42,9 @@ namespace GtaAcessivel
 
         public static string ArquivoDeLog => Path.Combine(PastaDeConfiguracao, "gtaAcessivel.log");
 
+        /// <summary>O diário do piloto: o que ele viu, o modo que escolheu e por quê.</summary>
+        public static string ArquivoDoDiarioDoPiloto => Path.Combine(PastaDeConfiguracao, "gtaAcessivel-piloto.log");
+
         /// <summary>Onde o gravador de direção guarda as amostras, pra ajustar o piloto.</summary>
         public static string ArquivoDaGravacaoDeDirecao => Path.Combine(PastaDeConfiguracao, "gtaAcessivel-direcao.csv");
 

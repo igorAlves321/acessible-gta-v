@@ -32,6 +32,9 @@ namespace GtaAcessivel
 
         public virtual DestinoDoJeito Destino => DestinoDoJeito.Waypoint;
 
+        /// <summary>O modo do piloto que este jeito faz. O decisor escolhe o modo; o modo escolhe o jeito.</summary>
+        public virtual ModoDoPiloto Modo => ModoDoPiloto.IrAoDestino;
+
         /// <summary>Guarda quem vai. É chamado antes das recusas e não dá tarefa nenhuma.</summary>
         public virtual void Preparar(Ped jogador, Vehicle veiculo) => Jogador = jogador;
 

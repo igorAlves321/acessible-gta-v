@@ -1414,6 +1414,10 @@ Não consegui pousar.=I couldn't land.
 O pouso falhou. Tentando outro lugar.=The landing failed. Trying another place.
 Parado no ar, ainda no piloto. Marque outro waypoint, ou aperte a tecla do piloto duas vezes pra assumir.=Hovering, autopilot still on. Set another waypoint, or press the autopilot key twice to take over.
 
+# Piloto/Decisao/PilotoPorEventos
+{0} escolhe um marcador pra eu ir até ele. {1} segue alguém de longe.={0} picks a marker for me to go to. {1} follows someone from a distance.
+Não entendi o objetivo. Você está no controle.=I didn't understand the objective. You are in control.
+
 # Piloto/PilotoDePerseguicao
 Correndo contra {0}, {1}.=Racing against {0}, {1}.
 Seguindo {0}, {1}.=Following {0}, {1}.

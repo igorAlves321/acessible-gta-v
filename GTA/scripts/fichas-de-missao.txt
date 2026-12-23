@@ -1,0 +1,22 @@
+# Fichas de missão do piloto automático.
+#
+# O piloto segue uma regra padrão em todas as missões. Quando uma missão foge
+# da regra, ela ganha uma ficha aqui, em vez de uma exceção no código.
+#
+# Cada ficha começa com o nome do script da missão entre colchetes (os nomes
+# vêm do missions.xml do jogo: armenian1 é Franklin and Lamar, armenian2 é
+# Repossession) e tem uma opção por linha. Linha com # é comentário.
+#
+# Opções:
+#   policia=padrao   fora de missão foge; em missão, só se o objetivo manda
+#                    despistar ou se não há destino nem alvo (é o padrão)
+#   policia=ignorar  nunca foge: as estrelas fazem parte da missão
+#   policia=fugir    foge mesmo com destino: a missão quer despistar antes
+#
+# Exemplo (tire o # da frente pra valer):
+# [armenian1]
+# policia=ignorar
+#
+# Depois de mudar, recarregue o mod (F11) ou reabra o jogo. O que der errado
+# aqui vai pro gtaAcessivel.log, e o diário do piloto
+# (gtaAcessivel-piloto.log) diz qual ficha estava valendo.

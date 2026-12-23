@@ -101,7 +101,14 @@ namespace GtaAcessivel
             if (veiculo == null ? PegarVeiculo(jogador) : DescerPraAcompanhar(veiculo))
                 return;
 
-            JeitoDeIr jeito = Array.Find(_jeitosDeIr, j => j.Serve(veiculo));
+            Decisao decisao = DecidirAgora();
+            if (decisao.Modo == ModoDoPiloto.SemObjetivo)
+            {
+                PlanoBDoPiloto(decisao);
+                return;
+            }
+
+            JeitoDeIr jeito = EscolherJeito(decisao.Modo, veiculo);
             if (jeito == null)
             {
                 Fala.Pedir(Texto.De("O piloto automático não funciona neste veículo."));
@@ -139,6 +146,7 @@ namespace GtaAcessivel
             jeito.Partir(destino);
 
             Log.Info(jeito.GetType().Name + " ligado. Destino: " + (destino?.ToString() ?? "nenhum"));
+            DiarioDoPiloto.Anotar("quem faz: " + jeito.GetType().Name);
         }
 
         /// <summary>No chão desliga na hora. No ar, avisa antes e espera o segundo aperto.</summary>
@@ -350,6 +358,7 @@ namespace GtaAcessivel
             Fala.Pedir(forcadoNoAr ? fim.Aviso + " " + Texto.De("Você está no ar.") : fim.Aviso,
                 forcadoNoAr ? PrioridadeDaFala.Critica : fim.Prioridade);
             Log.Info(fim.Aviso);
+            DiarioDoPiloto.Anotar("desligou: " + fim.Aviso);
 
             if (!jogador.Exists())
                 return;

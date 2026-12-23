@@ -25,6 +25,8 @@ namespace GtaAcessivel
 
         public static string ArquivoDeLog => Path.Combine(PastaDeConfiguracao, "gtaAcessivel.log");
 
+        public static string ArquivoDoDiarioDoPiloto => Path.Combine(PastaDeConfiguracao, "gtaAcessivel-piloto.log");
+
         public static string ArquivoDaGravacaoDeDirecao => Path.Combine(PastaDeConfiguracao, "gtaAcessivel-direcao.csv");
 
         public static string ArquivoMarcaOnline => Path.Combine(PastaDeConfiguracao, "gtaAcessivel-online.txt");

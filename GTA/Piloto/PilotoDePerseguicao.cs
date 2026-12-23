@@ -87,6 +87,8 @@ namespace GtaAcessivel
 
         public override DestinoDoJeito Destino => DestinoDoJeito.Alvo;
 
+        public override ModoDoPiloto Modo => ModoDoPiloto.Perseguir;
+
         public override bool Serve(Vehicle veiculo) =>
             veiculo != null && Veiculos.EhDeRua(veiculo) && _lerAlvo() != null;
 

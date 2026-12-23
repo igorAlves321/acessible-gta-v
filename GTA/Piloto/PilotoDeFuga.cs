@@ -62,6 +62,8 @@ namespace GtaAcessivel
         /// <summary>O mapa não manda: o destino do jogador espera a fuga acabar.</summary>
         public override DestinoDoJeito Destino => DestinoDoJeito.Proprio;
 
+        public override ModoDoPiloto Modo => ModoDoPiloto.FugirDaPolicia;
+
         public override bool Serve(Vehicle veiculo) => veiculo != null && Veiculos.EhDeRua(veiculo) && _deveFugir();
 
         public override void Partir(Vector3? destino)

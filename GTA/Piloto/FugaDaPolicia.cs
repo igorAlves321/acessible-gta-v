@@ -19,14 +19,15 @@ namespace GtaAcessivel
         private bool _objetivoDeDespistar;
 
         /// <summary>
-        /// Em missão, as estrelas podem fazer parte dela, e ir pro objetivo é o certo: só foge
-        /// se ele manda, ou se não há pra onde ir.
+        /// Quem decide é o DecisorDoPiloto: em missão, as estrelas podem fazer parte dela, e
+        /// ir pro objetivo é o certo; a ficha da missão pode mudar isso.
         /// </summary>
         private bool DeveFugirDaPolicia()
         {
-            if (!_config.Direcao.FugirDaPolicia || Game.Player.WantedLevel <= 0)
+            if (Game.Player.WantedLevel <= 0)
                 return false;
-            return !Game.IsMissionActive || _objetivoDeDespistar || LerDestino() == null;
+            ModoDoPiloto modo = DecisorDoPiloto.Decidir(LerRetratoDoJogo(), _config.Direcao.FugirDaPolicia).Modo;
+            return NomeDoModo.JeitoQueFaz(modo) == ModoDoPiloto.FugirDaPolicia;
         }
 
         /// <summary>A viagem de carro virou fuga. Seguindo alguém, não: perder o alvo falha a missão.</summary>

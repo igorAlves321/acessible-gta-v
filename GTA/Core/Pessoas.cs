@@ -89,7 +89,7 @@ namespace GtaAcessivel
         }
 
         /// <summary>Uma pessoa enxerga a outra, sem parede nem objeto no meio.</summary>
-        public static bool TemLinhaDeVisao(Ped de, Ped ate)
+        public static bool TemLinhaDeVisao(Entity de, Entity ate)
         {
             const int mundoEObjetos = (int)(IntersectFlags.Map | IntersectFlags.Objects);
             return Function.Call<bool>(Hash.HAS_ENTITY_CLEAR_LOS_TO_ENTITY, de, ate, mundoEObjetos);
