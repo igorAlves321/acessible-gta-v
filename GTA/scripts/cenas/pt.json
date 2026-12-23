@@ -1334,6 +1334,322 @@
           "texto": "Os dois discutem frente a frente."
         }
       ]
+    },
+    {
+      "nome": "fam_4_int_alt1",
+      "missao": "Fame or Shame: o Trevor na casa do Michael",
+      "trechos": [
+        {
+          "id": "fam_4_int_alt1_01",
+          "segundo": 0,
+          "texto": "A mansão do Michael, vista da rua."
+        },
+        {
+          "id": "fam_4_int_alt1_02",
+          "segundo": 6,
+          "texto": "Na cozinha, Michael abre a geladeira."
+        },
+        {
+          "id": "fam_4_int_alt1_03",
+          "segundo": 12,
+          "texto": "Amanda, de viseira rosa e regata vermelha, entra na cozinha."
+        },
+        {
+          "id": "fam_4_int_alt1_04",
+          "segundo": 70,
+          "texto": "O professor de ioga da Amanda, de regata preta e rabo de cavalo, aparece."
+        },
+        {
+          "id": "fam_4_int_alt1_05",
+          "segundo": 85,
+          "texto": "Jimmy, de boné vermelho e jaqueta branca e preta, chega na cozinha."
+        },
+        {
+          "id": "fam_4_int_alt1_06",
+          "segundo": 101,
+          "texto": "Trevor, de camisa xadrez vermelha, aparece no meio da cozinha."
+        },
+        {
+          "id": "fam_4_int_alt1_07",
+          "segundo": 109,
+          "texto": "Trevor fica de frente pro Michael e o Jimmy."
+        },
+        {
+          "id": "fam_4_int_alt1_08",
+          "segundo": 125,
+          "texto": "Trevor abre os braços, no meio da família."
+        },
+        {
+          "id": "fam_4_int_alt1_09",
+          "segundo": 189,
+          "texto": "Trevor encara de perto o professor de ioga."
+        },
+        {
+          "id": "fam_4_int_alt1_10",
+          "segundo": 242,
+          "texto": "Trevor aponta pro Michael."
+        },
+        {
+          "id": "fam_4_int_alt1_11",
+          "segundo": 248,
+          "texto": "Michael e Trevor saem da cozinha."
+        }
+      ]
+    },
+    {
+      "nome": "family_4_mcs_2",
+      "missao": "Fame or Shame: o palco",
+      "trechos": [
+        {
+          "id": "family_4_mcs_2_01",
+          "segundo": 0,
+          "texto": "Nos bastidores do Fame or Shame, Michael passa por candidatos sentados, esperando a vez."
+        },
+        {
+          "id": "family_4_mcs_2_02",
+          "segundo": 8,
+          "texto": "No palco, um candidato dança rolando no chão."
+        },
+        {
+          "id": "family_4_mcs_2_03",
+          "segundo": 13,
+          "texto": "Lazlow, o apresentador, de cabelo loiro e paletó preto, está no palco."
+        },
+        {
+          "id": "family_4_mcs_2_04",
+          "segundo": 18,
+          "texto": "O estúdio, com câmeras e plateia na frente do palco."
+        },
+        {
+          "id": "family_4_mcs_2_05",
+          "segundo": 28,
+          "texto": "Tracey sobe ao palco ao lado do Lazlow, de marias-chiquinhas, blusa branca amarrada e saia xadrez vermelha."
+        },
+        {
+          "id": "family_4_mcs_2_06",
+          "segundo": 33,
+          "texto": "Michael e Trevor assistem de trás das câmeras."
+        },
+        {
+          "id": "family_4_mcs_2_07",
+          "segundo": 43,
+          "texto": "Tracey começa a dançar, e o Lazlow fica olhando."
+        },
+        {
+          "id": "family_4_mcs_2_08",
+          "segundo": 58,
+          "texto": "Lazlow abraça a Tracey pelo ombro."
+        },
+        {
+          "id": "family_4_mcs_2_09",
+          "segundo": 68,
+          "texto": "Tracey dança, jogando os braços pra cima."
+        },
+        {
+          "id": "family_4_mcs_2_10",
+          "segundo": 78,
+          "texto": "Michael põe a mão na cabeça."
+        },
+        {
+          "id": "family_4_mcs_2_11",
+          "segundo": 88,
+          "texto": "Lazlow dança colado na Tracey."
+        },
+        {
+          "id": "family_4_mcs_2_12",
+          "segundo": 93,
+          "texto": "Michael sobe no palco e agarra o Lazlow."
+        },
+        {
+          "id": "family_4_mcs_2_13",
+          "segundo": 98,
+          "texto": "Trevor e Michael puxam a Tracey, e começa a confusão no palco."
+        },
+        {
+          "id": "family_4_mcs_2_14",
+          "segundo": 103,
+          "texto": "Michael empurra um homem, e o Lazlow foge."
+        }
+      ]
+    },
+    {
+      "nome": "family_4_mcs_3_concat",
+      "missao": "Fame or Shame: o Lazlow no rio",
+      "trechos": [
+        {
+          "id": "family_4_mcs_3_concat_01",
+          "segundo": 0,
+          "texto": "No leito de concreto do rio, o caminhão para perto do carro vermelho do Lazlow."
+        },
+        {
+          "id": "family_4_mcs_3_concat_02",
+          "segundo": 2,
+          "texto": "Lazlow, encurralado, levanta as mãos."
+        },
+        {
+          "id": "family_4_mcs_3_concat_03",
+          "segundo": 5,
+          "texto": "Trevor e Michael cercam o Lazlow junto do carro."
+        },
+        {
+          "id": "family_4_mcs_3_concat_04",
+          "segundo": 14,
+          "texto": "Trevor chega bem perto do Lazlow, que se encosta no carro."
+        },
+        {
+          "id": "family_4_mcs_3_concat_05",
+          "segundo": 57,
+          "texto": "Lazlow se abaixa e tira a calça."
+        },
+        {
+          "id": "family_4_mcs_3_concat_06",
+          "segundo": 60,
+          "texto": "Trevor filma com o celular o Lazlow de cueca."
+        },
+        {
+          "id": "family_4_mcs_3_concat_07",
+          "segundo": 69,
+          "texto": "Lazlow dança na frente do celular do Trevor."
+        },
+        {
+          "id": "family_4_mcs_3_concat_08",
+          "segundo": 81,
+          "texto": "Lazlow cai no chão."
+        },
+        {
+          "id": "family_4_mcs_3_concat_09",
+          "segundo": 90,
+          "texto": "Michael se abaixa e fala com o Lazlow."
+        },
+        {
+          "id": "family_4_mcs_3_concat_10",
+          "segundo": 93,
+          "texto": "Trevor sai andando até o caminhão."
+        },
+        {
+          "id": "family_4_mcs_3_concat_11",
+          "segundo": 96,
+          "texto": "Michael fica pra trás, olhando o Lazlow."
+        }
+      ]
+    },
+    {
+      "nome": "lamar_1_int",
+      "missao": "The Long Stretch: o Stretch na casa do Franklin",
+      "trechos": [
+        {
+          "id": "lamar_1_int_01",
+          "segundo": 0,
+          "texto": "Vista do centro de Los Santos."
+        },
+        {
+          "id": "lamar_1_int_02",
+          "segundo": 14,
+          "texto": "Na casa da tia Denise, Franklin, de jaqueta branca listrada, passa pela sala."
+        },
+        {
+          "id": "lamar_1_int_03",
+          "segundo": 26,
+          "texto": "Na sala, a tia Denise e outras mulheres fazem uma reunião."
+        },
+        {
+          "id": "lamar_1_int_04",
+          "segundo": 40,
+          "texto": "Franklin sai da casa."
+        },
+        {
+          "id": "lamar_1_int_05",
+          "segundo": 46,
+          "texto": "No quintal da frente, Lamar, de camisa verde e boné, espera com um amigo de camiseta branca: o Stretch."
+        },
+        {
+          "id": "lamar_1_int_06",
+          "segundo": 58,
+          "texto": "Os três conversam no quintal."
+        },
+        {
+          "id": "lamar_1_int_07",
+          "segundo": 76,
+          "texto": "Franklin anda pelo quintal enquanto os dois falam."
+        },
+        {
+          "id": "lamar_1_int_08",
+          "segundo": 120,
+          "texto": "Stretch gesticula, falando com o Franklin."
+        }
+      ]
+    },
+    {
+      "nome": "lam_1_mcs_1_concat",
+      "missao": "The Long Stretch: a armadilha no galpão",
+      "trechos": [
+        {
+          "id": "lam_1_mcs_1_concat_01",
+          "segundo": 0,
+          "texto": "Franklin, Lamar e o Stretch entram por uma porta num galpão de reciclagem."
+        },
+        {
+          "id": "lam_1_mcs_1_concat_02",
+          "segundo": 15,
+          "texto": "Um homem de jaqueta roxa e boné recebe os três num escritório."
+        },
+        {
+          "id": "lam_1_mcs_1_concat_03",
+          "segundo": 23,
+          "texto": "Stretch aperta a mão do homem."
+        },
+        {
+          "id": "lam_1_mcs_1_concat_04",
+          "segundo": 31,
+          "texto": "Franklin olha pela janela, desconfiado."
+        },
+        {
+          "id": "lam_1_mcs_1_concat_05",
+          "segundo": 35,
+          "texto": "Franklin se vira de repente."
+        },
+        {
+          "id": "lam_1_mcs_1_concat_06",
+          "segundo": 39,
+          "texto": "O homem de roxo sai andando."
+        },
+        {
+          "id": "lam_1_mcs_1_concat_07",
+          "segundo": 43,
+          "texto": "Um homem cai no chão, e o Lamar se abaixa pra se proteger."
+        }
+      ]
+    },
+    {
+      "nome": "lam_1_mcs_3",
+      "missao": "The Long Stretch: a volta pra casa",
+      "trechos": [
+        {
+          "id": "lam_1_mcs_3_01",
+          "segundo": 0,
+          "texto": "Na rua, de noite, o carro para e os três descem."
+        },
+        {
+          "id": "lam_1_mcs_3_02",
+          "segundo": 3,
+          "texto": "Lamar e o Stretch ficam na calçada com o Franklin."
+        },
+        {
+          "id": "lam_1_mcs_3_03",
+          "segundo": 9,
+          "texto": "Lamar e o Stretch vão embora a pé pela rua."
+        },
+        {
+          "id": "lam_1_mcs_3_04",
+          "segundo": 15,
+          "texto": "Franklin fica sozinho e sai andando."
+        }
+      ]
+    },
+    {
+      "nome": "lam_1_mcs_2",
+      "missao": "The Long Stretch: cena a identificar pelo log",
+      "trechos": []
     }
   ]
 }

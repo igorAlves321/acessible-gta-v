@@ -45,7 +45,7 @@ namespace GtaAcessivel
         public bool DescreverCenas { get; set; } = true;
 
         /// <summary>
-        /// Nas cenas que têm audiodescrição escrita (por enquanto, as do Prólogo, de Franklin and Lamar, de Repossession, de Complications, de Father/Son, de Chop, de Marriage Counseling, de Daddy's Little Girl e de Friend Request), fala o que
+        /// Nas cenas que têm audiodescrição escrita (por enquanto, as do Prólogo, de Franklin and Lamar, de Repossession, de Complications, de Father/Son, de Chop, de Marriage Counseling, de Daddy's Little Girl, de Friend Request, de Fame or Shame e de The Long Stretch), fala o que
         /// acontece na imagem, nas pausas das falas. Nelas, a descrição pelos dados do jogo fica quieta.
         /// </summary>
         public bool Audiodescrever { get; set; } = true;
