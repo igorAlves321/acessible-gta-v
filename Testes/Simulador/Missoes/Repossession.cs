@@ -42,6 +42,7 @@ namespace Simulador
             {
                 Nome = "Cena de abertura",
                 Cena = true,
+                NomeDaCena = "armenian_2_int",
                 Falas = { "Lamar: O Simeon quer uma moto de volta, lá em Vespucci.", "Franklin: Então bora." },
                 AoComecar = () => { M.Entrar(M.Eu, _carro); M.Entrar(_lamar, _carro, 0); },
             },
