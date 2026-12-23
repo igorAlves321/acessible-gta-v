@@ -11,6 +11,17 @@ GTA Acessível {versao}: mod para o modo história do GTA V de PC (versão Legac
 
 Já tem o mod? Ele avisa sozinho que saiu esta versão. Pra instalar, no menu do mod, Configurações, escolha "Atualizar o mod".
 
+## O que há de novo
+
+- **O alvo fugiu de moto ou de carro:** o piloto pega um carro perto e persegue. Se a missão manda pegar a moto, ele bate nela, desce e monta.
+- **Polícia:** quando as estrelas piscam, o piloto para num canto quieto e espera elas sumirem.
+- **Piloto de carro:** decide sozinho quando correr e frear. Onde o carro não chega, ele desce e vai a pé. Não há mais estilos pra escolher.
+- **Tiroteio:** troca de lugar quando dali não dá pra acertar, e escolhe a arma pela distância. Segurando LB (Tab), a roda de armas é falada.
+- **Tela de falha:** o motivo e os botões de repetir e sair são falados.
+- **Audiodescrição** das primeiras cenas de Repossession, Complications e Father/Son.
+
+A tela de falha já foi confirmada no jogo. O resto foi testado só no simulador, então pode ter erro.
+
 ## Como jogar o Prólogo
 
 1. **"Mire nos reféns":** segure o botão direito do mouse (LT no controle) e **não atire**. O mod diz "Só mire, não atire."
