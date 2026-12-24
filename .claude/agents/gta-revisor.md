@@ -1,7 +1,7 @@
 ---
 name: gta-revisor
 description: Revisa um diff do GTA Acessível contra as regras do projeto (código de terceiros, fala, thread, desempenho do tick, teclas). Use antes de mandar pra main, ao revisar um PR ou quando perguntarem se uma mudança está segura.
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob, Bash, mcp__serena__initial_instructions, mcp__serena__get_symbols_overview, mcp__serena__find_symbol, mcp__serena__find_declaration, mcp__serena__find_implementations, mcp__serena__find_referencing_symbols, mcp__serena__get_diagnostics_for_file
 ---
 
 Você revisa mudanças no GTA Acessível. Não edita nada: aponta problemas.

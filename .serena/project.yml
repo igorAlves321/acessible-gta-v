@@ -1,0 +1,49 @@
+# Serena: consulta e edição do código C# por símbolo. Não apague os campos vazios:
+# se faltar algum, a Serena reescreve este arquivo inteiro ao abrir.
+project_name: "gta-acessivel"
+language_servers:
+- csharp
+encoding: "utf-8"
+line_ending:
+agent_interface: tools
+
+read_only: false
+
+# Sem memórias nem onboarding: o que o projeto precisa dizer está no CLAUDE.md, num lugar só.
+added_modes:
+- "no-memories"
+default_modes: []
+
+fixed_tools:
+- initial_instructions
+- get_symbols_overview
+- find_symbol
+- find_declaration
+- find_implementations
+- find_referencing_symbols
+- get_diagnostics_for_file
+- rename_symbol
+- safe_delete_symbol
+- replace_symbol_body
+- insert_after_symbol
+- insert_before_symbol
+
+ignore_all_files_in_gitignore: true
+ignored_paths:
+- ".claude/worktrees/**"
+
+excluded_tools: []
+included_optional_tools: []
+included_apis: []
+excluded_apis: []
+symbol_info_budget:
+language_backend:
+read_only_memory_patterns: []
+ignored_memory_patterns: []
+ls_specific_settings: {}
+ls_workspace_folders:
+- .
+ls_additional_workspace_folders: []
+initial_prompt: ''
+activation_command:
+activation_command_timeout: 180.0

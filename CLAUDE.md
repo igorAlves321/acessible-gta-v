@@ -196,6 +196,16 @@ dotnet build -c Release
 - **Os globais dos scripts mudam de lugar a cada versão do jogo.** Antes de ler, confira a versão e o tamanho da lista. Errado, o mod falaria um nome trocado.
 - `GET_NAME_OF_ZONE` devolve código ("DOWNT"); o nome vem de `Game.GetLocalizedString`.
 
+## Serena (código por símbolo)
+
+O `.mcp.json` liga a Serena, um servidor MCP que entende o C# do projeto.
+
+- **Use a Serena** pra saber quem usa um símbolo, quem herda de uma classe, o esqueleto de um arquivo ou o corpo de um método só. Antes de mudar a assinatura de algo do `Core`, veja quem usa com `find_referencing_symbols` (ela olha também o `Testes/`).
+- **Renomear e apagar é com ela**: `rename_symbol` troca todos os usos e `safe_delete_symbol` recusa se alguém ainda usa. Comentário e nome do arquivo ficam por sua conta. Mudança de poucas linhas é com Edit.
+- **Use Grep** pra falas, chaves de tradução, JSON e Markdown.
+- O jeito de escrever o caminho de um símbolo e os limites estão em `.serena/contexto.yml`. As ferramentas ligadas estão em `.serena/project.yml`.
+- Precisa do `uv` e do .NET Runtime 10 (o build continua no SDK 8). Se ela não abrir, siga com Grep e Read e avise.
+
 ## Agentes e skills
 
 - `.claude/agents/`: `gta-implementador` (escreve recursos), `gta-revisor` (revisa diff contra estas regras), `pesquisador-natives` (descobre qual native ou API do SHVDN usar, sem escrever código).

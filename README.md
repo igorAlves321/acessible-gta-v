@@ -918,6 +918,12 @@ O repo já vem pronto pro Claude Code:
 - `.claude/skills/`: `novo-recurso`, `nova-tecla` e `usar-native`. O `README.md` de lá explica como usar.
 - `.claude/rules/`: lembretes que carregam ao abrir certos arquivos.
 - `.claude/settings.json`: libera `dotnet build` e comandos de leitura do git sem perguntar.
+- `.mcp.json` e `.serena/`: ligam a Serena, que deixa o Claude consultar e renomear o código por símbolo (quem usa, quem herda, onde está). Não é obrigatória. Pra usar, instale os dois programas abaixo, abra o Claude Code de novo na pasta e aprove o servidor `serena`. Na primeira vez ela baixa o leitor de C# e demora mais.
+
+```
+winget install --id astral-sh.uv -e
+winget install --id Microsoft.DotNet.Runtime.10 -e
+```
 
 ## Automações no GitHub
 

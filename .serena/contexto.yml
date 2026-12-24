@@ -1,0 +1,23 @@
+description: GTA Acessível, consulta e edição do código C# por símbolo
+prompt: |
+  A Serena consulta o código C# deste projeto por símbolo. Use quando a pergunta for sobre o
+  código em si: quem chama ou usa um símbolo, onde ele é declarado, quem herda de uma classe,
+  o esqueleto de um arquivo ou o corpo de um método só. Para texto literal, falas, chaves de
+  tradução, Markdown e JSON, use Grep.
+  Para renomear um símbolo, use rename_symbol: troca a declaração e todos os usos, também em
+  Testes/. Não troca comentário nem o nome do arquivo: ache o nome velho com Grep e acerte.
+  Para apagar, use safe_delete_symbol: ela recusa se alguém ainda usa. Para trocar um método
+  inteiro ou pôr um novo ao lado, replace_symbol_body e insert_*_symbol. Mudança de poucas
+  linhas é com Edit. Depois de editar, compile.
+  O caminho do símbolo começa pelo namespace: "GtaAcessivel/Fala/Pedir". Só "Fala" pode dar
+  duas respostas, a classe e o construtor. No get_symbols_overview use depth=2, senão só vem
+  o namespace.
+  As linhas que a Serena devolve começam em 0: some 1 antes de citar caminho:linha.
+  Símbolo muito usado (Fala.Pedir, Texto.De) devolve texto demais: conte com Grep antes.
+  Nome citado em texto ou comentário não aparece como referência. O servidor olha a pasta em
+  que a sessão abriu: em outro worktree, confirme com Read/Grep
+  e não edite pela Serena, porque a mudança cairia na outra pasta.
+excluded_tools: []
+tool_description_overrides: {}
+single_project: true
+structured_tool_output: false
