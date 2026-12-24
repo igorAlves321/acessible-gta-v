@@ -206,6 +206,15 @@ O `.mcp.json` liga a Serena, um servidor MCP que entende o C# do projeto.
 - O jeito de escrever o caminho de um símbolo e os limites estão em `.serena/contexto.yml`. As ferramentas ligadas estão em `.serena/project.yml`.
 - Precisa do `uv` e do .NET Runtime 10 (o build continua no SDK 8). Se ela não abrir, siga com Grep e Read e avise.
 
+## Context7 (documentação das bibliotecas)
+
+O `.mcp.json` também liga o Context7, que busca a documentação das bibliotecas na internet. Use quando não souber que classe ou native resolve o problema, não em toda tarefa: sem chave são umas 200 consultas por mês.
+
+- **Ele descreve o SHVDN em desenvolvimento, não o 3.6.0 que a gente usa**, mesmo pedindo `version: "3.6.0"`. Já devolveu coisa que não existe no nosso: `Notification.PostTicker`, `FollowNavMeshTo`. Serve pra achar o nome; a assinatura quem confirma é o `dotnet build`.
+- Vá direto no `query-docs` com o ID, sem o `resolve-library-id`, que gasta outra consulta: SHVDN `/scripthookvdotnet/scripthookvdotnet`, natives `/citizenfx/natives`, NAudio `/naudio/naudio` (`version: "2.2.1"`), Newtonsoft.Json `/jamesnk/newtonsoft.json`.
+- Os exemplos em C# das natives são do FiveM: valem pelos parâmetros, não pra colar.
+- A pergunta sai pra internet: só nome de biblioteca e dúvida de API, nunca código nosso nem dado pessoal.
+
 ## Agentes e skills
 
 - `.claude/agents/`: `gta-implementador` (escreve recursos), `gta-revisor` (revisa diff contra estas regras), `pesquisador-natives` (descobre qual native ou API do SHVDN usar, sem escrever código).

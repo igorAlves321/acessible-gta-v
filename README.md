@@ -925,6 +925,8 @@ winget install --id astral-sh.uv -e
 winget install --id Microsoft.DotNet.Runtime.10 -e
 ```
 
+- O `.mcp.json` também liga o Context7, a documentação das bibliotecas (Script Hook V .NET, natives, NAudio). Não precisa instalar nada nem de conta: só aprove o servidor `context7`.
+
 ## Automações no GitHub
 
 - **Build** (`.github/workflows/build.yml`): compila a cada push na main e em todo PR, e guarda o mod compilado por 7 dias na aba Actions. Roda no Linux, leva de 1 a 2 minutos e não roda quando só muda documentação.
