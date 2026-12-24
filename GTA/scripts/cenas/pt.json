@@ -1650,6 +1650,104 @@
       "nome": "lam_1_mcs_2",
       "missao": "The Long Stretch: cena a identificar pelo log",
       "trechos": []
+    },
+    {
+      "nome": "jh_1_int",
+      "missao": "Casing the Jewel Store: a casa do Lester",
+      "trechos": [
+        {
+          "id": "jh_1_int_01",
+          "segundo": 0,
+          "texto": "Michael, de terno cinza, chega na porta da casa do Lester."
+        },
+        {
+          "id": "jh_1_int_02",
+          "segundo": 15,
+          "texto": "Num escritório bagunçado, cheio de arquivos de metal, Lester conversa com o Michael. Ele é careca, de óculos, camisa xadrez e anda de bengala."
+        },
+        {
+          "id": "jh_1_int_03",
+          "segundo": 45,
+          "texto": "Michael e o Lester saem andando do escritório, o Lester apoiado na bengala."
+        },
+        {
+          "id": "jh_1_int_04",
+          "segundo": 65,
+          "texto": "Lester para perto da porta, e o Michael espera atrás dele."
+        },
+        {
+          "id": "jh_1_int_05",
+          "segundo": 78,
+          "texto": "Do lado de fora, Michael sai pra rua de óculos escuros."
+        }
+      ]
+    },
+    {
+      "nome": "jh_1_ig_3",
+      "missao": "Casing the Jewel Store: cena a identificar pelo log",
+      "trechos": []
+    },
+    {
+      "nome": "jh_2a_intp4",
+      "missao": "The Jewel Store Job: cena a identificar pelo log",
+      "trechos": []
+    },
+    {
+      "nome": "jh_2b_int",
+      "missao": "The Jewel Store Job: cena a identificar pelo log",
+      "trechos": []
+    },
+    {
+      "nome": "jh_2a_mcs_1",
+      "missao": "The Jewel Store Job: cena a identificar pelo log",
+      "trechos": []
+    },
+    {
+      "nome": "jh_2b_mcs_1",
+      "missao": "The Jewel Store Job: cena a identificar pelo log",
+      "trechos": []
+    },
+    {
+      "nome": "jh_2_fin_a_mcs4_a1",
+      "missao": "The Jewel Store Job: o fim na garagem",
+      "trechos": [
+        {
+          "id": "jh_2_fin_a_mcs4_a1_01",
+          "segundo": 0,
+          "texto": "Na frente de uma garagem pichada, no fim da tarde."
+        },
+        {
+          "id": "jh_2_fin_a_mcs4_a1_02",
+          "segundo": 12,
+          "texto": "Michael chega com a equipe, todos de macacão vermelho, e o Lester espera de bengala."
+        },
+        {
+          "id": "jh_2_fin_a_mcs4_a1_03",
+          "segundo": 30,
+          "texto": "Lester, de casaco bege, conversa com o Michael e a equipe."
+        }
+      ]
+    },
+    {
+      "nome": "jh2_fina_mcs4_a1a2",
+      "missao": "The Jewel Store Job: o fim na garagem",
+      "trechos": [
+        {
+          "id": "jh2_fina_mcs4_a1a2_01",
+          "segundo": 0,
+          "texto": "Na frente de uma garagem pichada, no fim da tarde."
+        },
+        {
+          "id": "jh2_fina_mcs4_a1a2_02",
+          "segundo": 12,
+          "texto": "Michael chega com a equipe, todos de macacão vermelho, e o Lester espera de bengala."
+        },
+        {
+          "id": "jh2_fina_mcs4_a1a2_03",
+          "segundo": 30,
+          "texto": "Lester, de casaco bege, conversa com o Michael e a equipe."
+        }
+      ]
     }
   ]
 }

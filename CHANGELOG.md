@@ -2,6 +2,7 @@
 
 ## Próxima versão (não testada no jogo)
 
+- Audiodescrição da abertura de Casing the Jewel Store (a casa do Lester) e do fim de The Jewel Store Job (a equipe na garagem com o Lester). As outras cenas dessas missões ficam registradas, sem texto ainda. Tempos medidos em vídeo, ainda não conferidos no jogo.
 - Audiodescrição das cenas de Fame or Shame (o Trevor na casa do Michael, o palco e o Lazlow no rio) e de The Long Stretch (o Stretch na casa do Franklin, a armadilha no galpão e a volta pra casa). Tempos medidos em vídeo, ainda não conferidos no jogo.
 - Audiodescrição das cenas de Chop (a rua do Franklin, o beco, o Chop pegando o D e o fim) e de Daddy's Little Girl (o Michael e o Jimmy, o píer, a festa no iate e a praia). Tempos medidos em vídeo, ainda não conferidos no jogo.
 - Audiodescrição das cenas de Marriage Counseling (o professor de tênis, a casa no morro e o homem do taco de beisebol) e de Friend Request (a casa do Lester, a loja de roupas, a Lifeinvader e a Tracey na sala). Duas cenas curtas de Friend Request, depois da limpeza do computador, ainda estão sem texto. Tempos medidos em vídeo, ainda não conferidos no jogo.
